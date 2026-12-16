@@ -46,6 +46,10 @@ class WatchWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
                 runCatching { announceTest(startedAt) }
                 Result.failure()
             } else if (runAttemptCount < 3) Result.retry() else Result.failure()
+        } finally {
+            // Ce que le passage a differe (notes, prix, jaquettes : voir StateStore.updateLater) est ecrit avant que le systeme
+            // ne reprenne la main : le processus peut s'arreter des que le travail rend la sienne.
+            runCatching { Graph.store.flush() }
         }
     }
 

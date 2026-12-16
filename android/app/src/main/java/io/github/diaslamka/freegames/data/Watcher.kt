@@ -208,7 +208,7 @@ object Watcher {
         if (s.oddsAt != null && now - s.oddsAt < Odds.PASS_EVERY_MS) return
         if (Odds.targets(s).none { Odds.needsInfo(s, it, now) }) return
         val next = Odds.refresh(Graph.http, s, now, Countries.of(s.settings.country).code)
-        Graph.store.update { st -> st.copy(odds = next, oddsAt = now) }
+        Graph.store.updateLater { st -> st.copy(odds = next, oddsAt = now) }
     }
 
     /** Le taux du jour (1.43.0) : une lecture par jour au plus, dans la devise du pays choisi. */
@@ -217,7 +217,7 @@ object Watcher {
         val base = Countries.of(s.settings.country).currency
         if (!Rates.due(s.rates, base, now)) return
         val next = Rates.refresh(Graph.http, s, now, base) ?: return
-        if (next != s.rates) Graph.store.update { st -> st.copy(rates = next) }
+        if (next != s.rates) Graph.store.updateLater { st -> st.copy(rates = next) }
     }
 
     /** Les souhaits en detail (1.42.0) : six au plus, toutes les demi-heures au plus ; les prix releves s'accumulent. */
@@ -229,7 +229,7 @@ object Watcher {
         if (Wish.targets(s).none { Wish.needs(s.wishInfo[Wish.key(it.first)], now, itad != null) }) return
         val next = Wish.refresh(Graph.http, s, now, Countries.of(s.settings.country).code, itad)
         // Fusionne : un souhait ajoute ou retire pendant la lecture n'est ni perdu ni ressuscite.
-        Graph.store.update { st ->
+        Graph.store.updateLater { st ->
             val keep = Wish.targets(st).map { Wish.key(it.first) }.toSet()
             st.copy(
                 wishInfo = (st.wishInfo + next).filterKeys { it in keep }, wishAt = now,
@@ -249,7 +249,7 @@ object Watcher {
         val s = Graph.store.value
         if (Covers.missing(s, now).isEmpty()) return
         val next = Covers.refresh(Graph.http, s, now, Countries.of(s.settings.country).code)
-        Graph.store.update { st -> st.copy(covers = st.covers + next) }
+        Graph.store.updateLater { st -> st.copy(covers = st.covers + next) }
     }
 
     /** « Ce soir je joue a... » (1.8.0) : les fiches Steam de la pile, cent au plus, une fois par heure au plus. */
@@ -257,7 +257,7 @@ object Watcher {
         val s = Graph.store.value
         if (!Tonight.due(s, now) || Tonight.buildPile(s).isEmpty()) return
         val (apps, titles) = Tonight.refresh(Graph.http, s, now, Countries.of(s.settings.country).code)
-        Graph.store.update { st -> st.copy(tonightApps = apps, tonightTitles = titles, tonightAt = now) }
+        Graph.store.updateLater { st -> st.copy(tonightApps = apps, tonightTitles = titles, tonightAt = now) }
     }
 
     /** « Tes gouts » (1.14.0) : les etiquettes des jeux que tu aimes et des offres en cours, deux lots de cinquante au plus, toutes les six heures. */
@@ -266,7 +266,7 @@ object Watcher {
         if (!Taste.due(s, now)) return
         val next = Taste.refresh(Graph.http, s, now, Countries.of(s.settings.country).code)
         // Le profil de l'extension a pu arriver pendant la lecture : on ne l'ecrase pas.
-        Graph.store.update { st -> st.copy(taste = next.copy(imported = st.taste.imported)) }
+        Graph.store.updateLater { st -> st.copy(taste = next.copy(imported = st.taste.imported)) }
     }
 
     /** Huit notes au plus par passage : poli envers Steam. */
@@ -285,7 +285,7 @@ object Watcher {
                 null
             }
         }
-        Graph.store.update { st ->
+        Graph.store.updateLater { st ->
             val all = st.ratings + found
             st.copy(ratings = if (all.size > 400) all.entries.sortedByDescending { it.value.at }.take(400).associate { it.toPair() } else all)
         }
@@ -299,7 +299,7 @@ object Watcher {
         if (todo.isEmpty()) return
         val found = try { Evening.refresh(Graph.http, todo, now) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { return }
         if (found.isEmpty()) return
-        Graph.store.update { st ->
+        Graph.store.updateLater { st ->
             val all = st.medians + found
             st.copy(medians = if (all.size > 600) all.entries.sortedByDescending { it.value.at }.take(600).associate { it.toPair() } else all)
         }
@@ -322,7 +322,7 @@ object Watcher {
             return
         }
         if (found.isEmpty()) return
-        Graph.store.update { st -> st.copy(checks = Bargain.trimmed(st.checks + found)) }
+        Graph.store.updateLater { st -> st.copy(checks = Bargain.trimmed(st.checks + found)) }
     }
 
     fun openOffers(s: AppState, now: Long): List<Offer> = s.offers.values.filter { it.isOpen(now) }

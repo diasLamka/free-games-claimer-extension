@@ -116,6 +116,34 @@ class DiagnosticTest {
     }
 
     @Test
+    fun whatTheAppCostsIsSaidInNumbersOnly() {
+        val perf = Diagnostic.Perf(
+            store = StateStore.Stats(loadBytes = 312_000, loadMs = 18, saves = 3, lastBytes = 313_000, lastMs = 12, slowestMs = 15, deferred = 9),
+            appInitMs = 64, firstFrameMs = 410, processAgeMs = 1_280,
+        )
+        val t = Diagnostic.build(secretive, env.copy(perf = perf), now)
+        for (needle in listOf(
+            "== performance", "state read: 304.7 KB in 18 ms at start",
+            "state writes since start: 3 (last 305.7 KB in 12 ms, slowest 15 ms)", "updates held for a later write: 9",
+            "app init: 64 ms", "first screen: 410 ms after the activity started, process 1280 ms old then",
+        )) assertTrue("manque « $needle » dans :\n$t", t.contains(needle))
+        // Des nombres, pas de contenu : rien de personnel n'y entre.
+        for (secret in listOf("UtilisateurSecret", "Mon Souhait Prive", "Livre Prive", "Mamie Jeanne", "c0ffee01", "serveur-secret")) assertFalse(t.contains(secret))
+        // Sans mesure (l'appel d'un test), la section ne figure pas ; le lecteur du diagnostic ne la cherche pas en vain.
+        assertFalse(text.contains("== performance"))
+    }
+
+    @Test
+    fun aFreshProcessSaysWhatItHasNotDoneYet() {
+        val t = Diagnostic.build(secretive, env.copy(perf = Diagnostic.Perf(StateStore.Stats(loadBytes = 2_048, loadMs = 3))), now)
+        assertTrue(t, t.contains("state read: 2.0 KB in 3 ms at start"))
+        assertTrue(t, t.contains("state writes since start: none"))
+        // Pas d'ecran dessine dans ce processus (la veille seule) : pas de ligne inventee.
+        assertFalse(t, t.contains("first screen"))
+        assertFalse(t, t.contains("app init"))
+    }
+
+    @Test
     fun itCarriesNothingPersonal() {
         for (secret in listOf(
             "UtilisateurSecret", "jeton-confidentiel", "SESSION=", "Mon Souhait Prive", "Souhait Importe Prive",

@@ -4,6 +4,20 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.49.0 -- 2026-12-16 (extension inchangee, 2.125.0)
+
+**Mesurer ce que l'appli coute, et ecrire son etat une fois par passage au lieu d'une douzaine de fois**
+
+Demande : « optimiser l'appli, et voir si Rust est interessant ». Verdict apres lecture du code et de l'APK (2,66 Mo) : le calcul est negligeable (quelques dizaines d'offres, caches plafonnes) et le temps est dans le reseau et la WebView -- Rust n'y changerait rien. Ce que le code montre : chaque modification de l'etat le reecrit en entier (JSON, fichier temporaire, ancienne copie, renommage), et un passage de veille en fait une douzaine ; l'etat est lu sur le fil principal au demarrage. Cette version mesure, puis supprime les ecritures inutiles.
+
+- **Mesures dans le diagnostic** (Reglages -> Sante -> « Partager le diagnostic », section `== performance`) : taille du fichier d'etat et temps de sa lecture au demarrage, nombre d'ecritures depuis le lancement (la derniere : taille et duree ; la plus lente), nombre de mises a jour differees, duree de l'initialisation de l'appli, et temps du premier ecran avec l'age du processus a ce moment (quelques secondes : demarrage a froid). Des durees et des tailles, jamais un contenu : le test « rien de personnel » couvre la nouvelle section.
+- **`StateStore.updateLater`** (`data/StateStore.kt`) : la memoire (donc l'ecran) change tout de suite, le fichier recoit le changement avec les suivants. Les neuf lectures de cache de la veille l'utilisent -- cotes de jeux, temps de jeu, « Tes gouts », prix Steam, taux de change, jaquettes, fiches de la pile, odds, souhaits : ce qu'on relit sans peine. Ce qui ne doit jamais se perdre (offres, reglages, ce qui a ete annonce, recupere ou rappele) reste `update`, ecrit tout de suite.
+- **Quand le fichier est ecrit** : a la fin du passage (la note du journal est une mise a jour ordinaire, elle emporte tout ce qui attendait -- meme pour un passage en echec ou interrompu), a la fin du travail de fond (`WatchWorker`, dans `finally`), quand l'ecran s'arrete (`onStop`), et au plus tard vingt secondes apres une mise a jour differee. Une coupure entre-temps ne perd que des caches, relus au passage suivant.
+- Une ecriture qui echoue (disque plein) laisse le changement « a ecrire » : le prochain flush reessaie.
+- Tests (`StateStoreTest`, `DiagnosticTest`) : memoire tout de suite et fichier au flush ; dix mises a jour differees = une ecriture ; une mise a jour ordinaire ecrit aussi ce qui attendait ; rien ne change = rien d'ecrit ; le delai ecrit tout seul ; `flushSoon` ; une ecriture ratee est retentee ; vingt mises a jour concurrentes ne se perdent pas ; la note de fin de passage emporte les mises a jour differees ; les tailles et durees sont celles du fichier.
+- **Ce que ca pese, mesure** (sonde jetable, JVM de bureau deja chaude -- un telephone est plus lent, surtout au premier appel) : un etat realiste fait ~0,5 Mo et s'ecrit en ~2 ms ; ~1,4 Mo, ~4 ms ; au maximum des plafonds (~4,2 Mo), ~16 ms. L'economie est donc reelle (onze ecritures de moins par passage, moins d'usure de la memoire flash) mais petite en temps : c'est pour ca que le diagnostic mesure sur le vrai telephone avant de decider de la suite.
+- **Non fait, a dessein** : lire l'etat hors du fil principal (il faut d'abord le chiffre : voir `state read` dans le diagnostic), et un profil de demarrage (il se genere sur un appareil). Ce que la mesure dira decidera de la suite.
+
 ## Extension 2.125.0 -- 2026-11-06 (appli inchangee, 1.48.0)
 
 **La bande noire du popup, le nom du prochain jeu en entier, et des sections qui se replient**

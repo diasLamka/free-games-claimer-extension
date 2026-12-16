@@ -26,6 +26,18 @@ object Diagnostic {
         val updateSilence: String?,
         val stateOrigin: StateStore.Origin = StateStore.Origin.FILE,
         val restrictions: Restrictions.Snapshot? = null,
+        val perf: Perf? = null,
+    )
+
+    /**
+     * Ce que l'appli coute, mesure sur ce telephone (1.49.0) : des durees et des tailles, jamais un contenu. C'est ce qui dit si le
+     * fichier d'etat ou le demarrage meritent d'etre travailles, au lieu de le supposer.
+     */
+    data class Perf(
+        val store: StateStore.Stats,
+        val appInitMs: Long? = null,
+        val firstFrameMs: Long? = null,
+        val processAgeMs: Long? = null,
     )
 
     fun env(context: Context): Env = Env(
@@ -36,6 +48,7 @@ object Diagnostic {
         updateSilence = runCatching { Install.silence(context).name }.getOrNull(),
         stateOrigin = Graph.store.origin,
         restrictions = Restrictions.read(context),
+        perf = Perf(Graph.store.stats, Startup.appInitMs, Startup.firstFrameMs, Startup.processAgeMs),
     )
 
     private fun iso(t: Long): String = java.time.Instant.ofEpochMilli(t).truncatedTo(java.time.temporal.ChronoUnit.SECONDS).toString()
@@ -51,6 +64,8 @@ object Diagnostic {
     }
 
     private fun yes(b: Boolean) = if (b) "yes" else "no"
+
+    private fun kb(bytes: Long): String = String.format(java.util.Locale.ROOT, "%.1f KB", bytes / 1024.0)
 
     fun build(s: AppState, env: Env, now: Long): String = buildString {
         fun line(text: String = "") = append(text).append('\n')
@@ -129,5 +144,20 @@ object Diagnostic {
         line("offers ${s.offers.size}, library ${s.library.size}, wishlist ${s.wishlist.size}, imported wishes ${s.importedWishes.size}, family ${s.family.size}, steam owned ${s.steamOwned.size}")
         val r = s.relay
         line("relay: " + if (r == null) "not paired" else "paired ${age(r.pairedAt, now)} ago, sync ${r.lastSync?.let { age(it, now) + " ago" } ?: "never"}, alive ${r.lastAlive?.let { age(it, now) + " ago" } ?: "never"}")
+        env.perf?.let { p ->
+            line()
+            line("== performance")
+            val st = p.store
+            line("state read: ${kb(st.loadBytes)} in ${st.loadMs} ms at start")
+            line(
+                "state writes since start: " + if (st.saves == 0) "none" else
+                    "${st.saves} (last ${kb(st.lastBytes)} in ${st.lastMs} ms, slowest ${st.slowestMs} ms)",
+            )
+            line("updates held for a later write: ${st.deferred}")
+            p.appInitMs?.let { line("app init: $it ms") }
+            p.firstFrameMs?.let { f ->
+                line("first screen: $f ms after the activity started" + (p.processAgeMs?.let { ", process ${it} ms old then" } ?: ""))
+            }
+        }
     }
 }

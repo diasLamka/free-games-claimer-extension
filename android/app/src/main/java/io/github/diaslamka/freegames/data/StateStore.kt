@@ -2,10 +2,14 @@ package io.github.diaslamka.freegames.data
 
 import io.github.diaslamka.freegames.model.AppState
 import io.github.diaslamka.freegames.sources.JSON
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -20,12 +24,48 @@ import java.nio.file.StandardCopyOption
  *
  * Un seul ecrivain a la fois (le verrou) : la veille de fond et l'ecran
  * peuvent modifier l'etat en meme temps, chacun part de la derniere version.
+ *
+ * Deux sortes de mise a jour (1.49.0) :
+ *   - [update] ecrit tout de suite : ce qui ne doit jamais se perdre (les offres, les reglages, ce qui a ete annonce
+ *     ou recupere) ;
+ *   - [updateLater] publie tout de suite pour l'ecran, mais laisse l'ecriture pour plus tard : ce qu'on relit sans
+ *     peine (notes, prix, jaquettes, taux). Les mises a jour de ce genre d'un meme passage partent en UNE ecriture --
+ *     a la fin du passage (la note du journal est une mise a jour ordinaire), a l'arret de l'ecran, par [flush], ou
+ *     au bout de [laterMs] au plus.
+ * Chaque ecriture reecrit tout l'etat : les compter (et les mesurer, voir [stats]) est ce qui donne ce choix.
  */
-class StateStore(private val file: File) {
+class StateStore(
+    private val file: File,
+    /** Le delai au bout duquel une mise a jour differee part toute seule, si rien d'autre ne l'a ecrite avant. */
+    private val laterMs: Long = LATER_MS,
+) {
+    companion object {
+        /** Assez long pour qu'un passage de veille tienne dans une ecriture, assez court pour qu'un oubli ne coute presque rien. */
+        const val LATER_MS = 20_000L
+    }
+
     /** D'ou vient l'etat au demarrage : le fichier, rien (premiere ouverture), une copie, ou plus rien de lisible. */
     enum class Origin { FILE, NEW, COPY, RESET }
 
+    /** Ce que le fichier d'etat coute, mesure sur ce telephone (diagnostic) : jamais de contenu, que des nombres. */
+    data class Stats(
+        /** La lecture du fichier au demarrage : sa taille (octets) et sa duree (ms). 0 : pas de fichier (premiere ouverture). */
+        val loadBytes: Long = 0,
+        val loadMs: Long = 0,
+        /** Les ecritures faites depuis le demarrage du processus : leur nombre, la derniere (octets, ms) et la plus lente (ms). */
+        val saves: Int = 0,
+        val lastBytes: Long = 0,
+        val lastMs: Long = 0,
+        val slowestMs: Long = 0,
+        /** Les mises a jour differees depuis le demarrage : chacune aurait ete une ecriture de plus. */
+        val deferred: Int = 0,
+    )
+
     @Volatile var origin: Origin = Origin.FILE
+        private set
+
+    /** Declare AVANT `flow` : `load()` la renseigne pendant la construction. */
+    @Volatile var stats: Stats = Stats()
         private set
 
     private val mutex = Mutex()
@@ -40,7 +80,30 @@ class StateStore(private val file: File) {
     @Volatile var lastSaveError: String? = null
         private set
 
-    suspend fun update(block: (AppState) -> AppState): AppState = mutex.withLock {
+    /** Le temps des ecritures differees ; jamais arrete : il vit autant que le processus, et ne tient aucun thread en attente. */
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /** Sous le verrou : l'etat en memoire est plus recent que le fichier. */
+    private var dirty = false
+
+    /** Sous le verrou : une ecriture differee est deja programmee. */
+    private var armed = false
+
+    /** Une mise a jour qui s'ecrit tout de suite : voir la description de la classe. */
+    suspend fun update(block: (AppState) -> AppState): AppState = write(block, later = false)
+
+    /** Une mise a jour que l'ecran voit tout de suite et que le fichier recevra avec les suivantes : voir la description de la classe. */
+    suspend fun updateLater(block: (AppState) -> AppState): AppState = write(block, later = true)
+
+    /** Ecrit ce qui attend, maintenant. Sans effet quand le fichier est deja a jour. Ne se laisse pas annuler : on l'appelle en fin de travail. */
+    suspend fun flush() = flushNow()
+
+    /** Comme [flush], sans attendre : pour l'arret de l'ecran, ou aucun appelant ne peut suspendre. */
+    fun flushSoon() {
+        scope.launch { flushNow() }
+    }
+
+    private suspend fun write(block: (AppState) -> AppState, later: Boolean): AppState = mutex.withLock {
         // Tout d'un bloc, hors du fil de l'appelant et sans annulation possible : le bloc peut etre lourd (l'import d'une
         // sauvegarde lit plusieurs Mo de JSON) et l'appelant est souvent l'ecran ; il est pur (etat -> etat) et le verrou
         // le garde seul. Une mise a jour commencee va jusqu'au bout -- calcul, publication, ecriture -- : sinon la memoire
@@ -49,18 +112,54 @@ class StateStore(private val file: File) {
             val next = block(flow.value)
             if (next != flow.value) {
                 flow.value = next
-                // Un disque qui refuse (plein, droits) ne fait pas planter l'appelant : l'echec est retenu, le prochain
-                // changement reecrit tout l'etat.
-                withContext(Dispatchers.IO) {
-                    try {
-                        save(next)
-                        lastSaveError = null
-                    } catch (e: Exception) {
-                        lastSaveError = e.message ?: e.javaClass.simpleName
-                    }
+                if (later) {
+                    dirty = true
+                    stats = stats.copy(deferred = stats.deferred + 1)
+                    arm()
+                } else {
+                    // Un disque qui refuse (plein, droits) ne fait pas planter l'appelant : l'echec est retenu, le prochain
+                    // changement reecrit tout l'etat. Cette ecriture emporte aussi tout ce qui attendait.
+                    withContext(Dispatchers.IO) { persist(next) }
                 }
             }
             next
+        }
+    }
+
+    /** Sous le verrou. */
+    private fun arm() {
+        if (armed) return
+        armed = true
+        scope.launch {
+            delay(laterMs)
+            flushNow()
+        }
+    }
+
+    private suspend fun flushNow() {
+        withContext(NonCancellable) {
+            mutex.withLock {
+                armed = false
+                if (dirty) {
+                    withContext(Dispatchers.IO) { persist(flow.value) }
+                }
+            }
+        }
+    }
+
+    /** Ecrit `s` et le dit dans [stats]. Appele sous le verrou, hors du fil principal. */
+    private fun persist(s: AppState) {
+        val t0 = System.nanoTime()
+        try {
+            val bytes = save(s)
+            lastSaveError = null
+            dirty = false
+            val ms = (System.nanoTime() - t0) / 1_000_000
+            stats = stats.copy(saves = stats.saves + 1, lastBytes = bytes, lastMs = ms, slowestMs = maxOf(stats.slowestMs, ms))
+        } catch (e: Exception) {
+            lastSaveError = e.message ?: e.javaClass.simpleName
+            // Le fichier n'a pas ce changement : il reste « a ecrire », le prochain flush reessaie.
+            dirty = true
         }
     }
 
@@ -72,6 +171,13 @@ class StateStore(private val file: File) {
         }
 
     private fun load(): AppState {
+        val t0 = System.nanoTime()
+        val s = read()
+        stats = Stats(loadBytes = file.length(), loadMs = (System.nanoTime() - t0) / 1_000_000)
+        return s
+    }
+
+    private fun read(): AppState {
         if (!file.exists() && !temp.exists() && !backup.exists()) {
             origin = Origin.NEW
             return AppState()
@@ -86,14 +192,17 @@ class StateStore(private val file: File) {
         return copy ?: AppState()
     }
 
-    private fun save(s: AppState) {
+    /** Ecrit l'etat d'un bloc, et rend la taille du fichier ecrit (octets). */
+    private fun save(s: AppState): Long {
         val tmp = temp
         tmp.writeText(JSON.encodeToString(AppState.serializer(), s))
+        val bytes = tmp.length()
         // La generation precedente reste a cote : si le nouveau fichier se revele illisible, on repart d'elle plutot que de zero.
         if (file.exists()) runCatching { Files.move(file.toPath(), backup.toPath(), StandardCopyOption.REPLACE_EXISTING) }
         if (!tmp.renameTo(file)) {
             file.delete()
             tmp.renameTo(file)
         }
+        return bytes
     }
 }

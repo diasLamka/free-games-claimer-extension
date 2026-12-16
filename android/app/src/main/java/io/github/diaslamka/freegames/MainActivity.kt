@@ -2,12 +2,14 @@ package io.github.diaslamka.freegames
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.lifecycleScope
 import io.github.diaslamka.freegames.claim.ClaimSession
 import io.github.diaslamka.freegames.data.Graph
+import io.github.diaslamka.freegames.data.Startup
 import io.github.diaslamka.freegames.ui.AppRoot
 import io.github.diaslamka.freegames.ui.theme.FreeGamesTheme
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,7 +39,9 @@ class MainActivity : ComponentActivity() {
     private val intents = MutableStateFlow<Intent?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val t0 = Startup.begin()
         super.onCreate(savedInstanceState)
+        Startup.activityStarted()
         enableEdgeToEdge()
         Graph.init(this)
         session = ClaimSession(this, lifecycleScope)
@@ -47,6 +51,15 @@ class MainActivity : ComponentActivity() {
                 AppRoot(session = session, intents = intents, onIntentHandled = { intents.value = null })
             }
         }
+        // Le premier dessin, pour le diagnostic (Startup) : mesure une fois, puis plus rien n'ecoute.
+        val decor = window.decorView
+        decor.viewTreeObserver.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener {
+            override fun onPreDraw(): Boolean {
+                decor.viewTreeObserver.removeOnPreDrawListener(this)
+                Startup.firstFrameDone(t0)
+                return true
+            }
+        })
     }
 
     override fun onStart() {
@@ -56,6 +69,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         io.github.diaslamka.freegames.data.Install.visible = false
+        // Ce qui attendait d'etre ecrit (StateStore.updateLater) l'est avant que le systeme ne puisse arreter le processus.
+        Graph.store.flushSoon()
         super.onStop()
     }
 
