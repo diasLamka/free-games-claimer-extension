@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.49.4 -- 2026-12-17 (extension inchangee, 2.126.0)
+
+**Correction de la 1.49.3 : un appel de Java 9 que les Android 8 a 12 n'ont pas, et la meme erreur trouvee ailleurs dans l'appli**
+
+La 1.49.3 est a eviter sur Android 8 a 12. Le compteur de passages par jour appelait `LocalDate.ofInstant`, une methode de Java 9 qu'Android n'a qu'a partir de la version 13 : sur un Android plus ancien, elle manque (`NoSuchMethodError`) au moment ou chaque passage ecrit son journal. Les tests de l'ordinateur (JDK 21) ne peuvent pas le voir. Ce sont les tests d'appareil de la CI, sur l'emulateur Android 11, qui l'ont revele -- deux echecs (« un test lance par WorkManager finit en notification » et « le planificateur du systeme connait les contraintes de charge et de reseau »), les memes a la seconde tentative, tandis que l'Android 14 passait. Le tort est reconnu : je les ai d'abord pris pour un incident de la CI, et c'est la seconde tentative qui a dit le contraire. La release 1.49.3 avait deja ete publiee, la CI de la release ne dependant pas des tests d'appareil.
+
+- **Le correctif** (`PassLog.dayKey`, `PassLog.perDay`) : `instant.atZone(zone).toLocalDate()`, disponible depuis Android 8 (API 26). Le compteur et le diagnostic de la 1.49.3 sont inchanges.
+- **La meme erreur, plus ancienne, trouvee en cherchant** : « Restaurer une sauvegarde » lisait le fichier avec `InputStream.readNBytes`, methode de Java 11 qui n'existe qu'a partir d'Android 13. Sur un Android 8 a 12, la restauration echouait **toujours**, en « echec de la restauration », l'erreur etant avalee par un `runCatching`. Remplacee par `BackupVault.readAtMost`, une lecture bornee qui marche partout (test : coupe a la limite, lit un flux court en entier, un flux au compte-gouttes).
+- **La porte est fermee** (`AndroidApiLevelTest`) : un test parcourt les sources de l'appli et refuse toute methode de Java 9 a 11 absente d'Android 8 a 12 (`ofInstant`, `List.of`, `Map.of`, `Optional.isEmpty`, `readAllBytes`/`readNBytes`/`transferTo`, `strip`, `Collectors.toUnmodifiable*`, `Objects.requireNonNullElse`), en disant par quoi la remplacer. Il echoue sur le code de la 1.49.3 et sur `readNBytes`, passe sur celui-ci. Le lint d'Android ne voit pas ces appels (il n'a signale ni l'un ni l'autre), d'ou le test.
+- Ce que le lint signale, lui, et qui n'est pas touche : `Restrictions.kt` appelle des methodes d'API 28 et 30 derriere un `sdk >= 28 / 30` que le lint ne reconnait pas (gardees, et l'emulateur Android 11 les exerce) ; deux autres avertissements anciens (`startActivityAndCollapse`, `StateFlow.value` dans `AppRoot`).
+- Tests : `AndroidApiLevelTest` (2), `BackupVaultTest` (+1). Suite complete : 634 tests, 0 echec.
+
 ## Appli 1.49.3 -- 2026-12-17 (extension inchangee, 2.126.0)
 
 **Le diagnostic dit enfin pourquoi la veille de fond tourne si peu -- sans rien depenser de plus sur la batterie**

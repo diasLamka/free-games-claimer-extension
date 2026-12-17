@@ -37,7 +37,7 @@ object PassLog {
 
     /** Le jour local d'un instant, « 2026-12-17 ». */
     fun dayKey(at: Long, zone: ZoneId = ZoneId.systemDefault()): String =
-        LocalDate.ofInstant(Instant.ofEpochMilli(at), zone).toString()
+        Instant.ofEpochMilli(at).atZone(zone).toLocalDate().toString()
 
     /**
      * Compte un passage : le jour du compte est fixe au premier passage vu, et seul un passage de FOND (le travail planifie, pas
@@ -58,7 +58,7 @@ object PassLog {
      */
     fun perDay(days: PassDays, now: Long, zone: ZoneId = ZoneId.systemDefault()): List<Pair<String, Int>> {
         val since = days.since ?: return emptyList()
-        val today = LocalDate.ofInstant(Instant.ofEpochMilli(now), zone)
+        val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
         return (0 until DAYS).map { today.minusDays(it.toLong()).toString() }.filter { it >= since }.map { it to (days.fond[it] ?: 0) }
     }
 

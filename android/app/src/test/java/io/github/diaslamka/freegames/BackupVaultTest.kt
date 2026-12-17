@@ -225,4 +225,23 @@ class BackupVaultTest {
         BackupVault.open(bytes, phrase)
         assertArrayEquals(copy, bytes)
     }
+
+    @Test
+    fun aBoundedReadStopsAtTheLimitAndReadsAShortStreamWhole() {
+        // 1.49.4 : readNBytes n'existe qu'a partir d'Android 13, la restauration echouait avant.
+        val data = ByteArray(100_000) { (it % 251).toByte() }
+        val cut = BackupVault.readAtMost(java.io.ByteArrayInputStream(data), 40_000)
+        assertEquals(40_000, cut.size)
+        assertArrayEquals(data.copyOf(40_000), cut)
+        assertArrayEquals(data, BackupVault.readAtMost(java.io.ByteArrayInputStream(data), 200_000))
+        assertEquals(0, BackupVault.readAtMost(java.io.ByteArrayInputStream(ByteArray(0)), 10).size)
+        assertEquals(0, BackupVault.readAtMost(java.io.ByteArrayInputStream(data), 0).size)
+        // Un flux qui rend ses octets au compte-gouttes est lu en entier.
+        val slow = object : java.io.InputStream() {
+            var i = 0
+            override fun read(): Int = if (i < 3_000) (i++ % 200) else -1
+            override fun read(b: ByteArray, off: Int, len: Int): Int = if (i >= 3_000) -1 else { b[off] = (i++ % 200).toByte(); 1 }
+        }
+        assertEquals(3_000, BackupVault.readAtMost(slow, 8_000).size)
+    }
 }

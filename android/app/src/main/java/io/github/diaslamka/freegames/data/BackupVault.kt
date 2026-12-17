@@ -147,5 +147,22 @@ object BackupVault {
         }
     }
 
+    /**
+     * Lit au plus `max` octets d'un flux (1.49.4). `InputStream.readNBytes` fait la meme chose mais n'existe qu'a partir d'Android 13 :
+     * sur un Android 8 a 12, « Restaurer une sauvegarde » echouait toujours (NoSuchMethodError, avalee en « echec de la restauration »).
+     */
+    fun readAtMost(input: java.io.InputStream, max: Int): ByteArray {
+        val out = java.io.ByteArrayOutputStream(minOf(max, 64 * 1024))
+        val buffer = ByteArray(8 * 1024)
+        var left = max
+        while (left > 0) {
+            val n = input.read(buffer, 0, minOf(buffer.size, left))
+            if (n < 0) break
+            out.write(buffer, 0, n)
+            left -= n
+        }
+        return out.toByteArray()
+    }
+
     fun fileName(now: Long): String = "fgc-sauvegarde-" + Instant.ofEpochMilli(now).atZone(ZoneOffset.UTC).toLocalDate() + ".fgcbak"
 }

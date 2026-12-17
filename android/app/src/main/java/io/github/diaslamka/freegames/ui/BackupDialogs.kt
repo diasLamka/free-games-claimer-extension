@@ -147,7 +147,7 @@ fun rememberVaultFlow(onSettingsChanged: suspend (Settings, Settings) -> Unit): 
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
             val bytes = withContext(Dispatchers.IO) {
-                runCatching { context.contentResolver.openInputStream(uri)?.use { it.readNBytes(BackupVault.MAX_BYTES + 64 * 1024) } }.getOrNull()
+                runCatching { context.contentResolver.openInputStream(uri)?.use { BackupVault.readAtMost(it, BackupVault.MAX_BYTES + 64 * 1024) } }.getOrNull()
             }
             if (bytes == null || bytes.isEmpty()) toast(R.string.restore_vault_failed) else asking = VaultAsk.Restore(bytes)
         }
