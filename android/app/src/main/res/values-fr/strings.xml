@@ -5,7 +5,7 @@
     <string name="tab_games">Jeux gratuits</string>
     <string name="tab_games_short">Jeux</string>
     <string name="claim_count">Récupération %1$d/%2$d</string>
-    <string name="tab_claimed">Récupérés</string>
+    <string name="tab_claimed">Butin</string>
     <string name="tab_wishlist">Souhaits</string>
     <string name="tab_settings">Réglages</string>
     <string name="search">Chercher</string>
@@ -65,7 +65,7 @@
     <string name="section_others">Autres magasins</string>
     <string name="mobile_hint">dans l\'appli Epic Games Store</string>
     <string name="fab_hint">à ajouter sur fab.com</string>
-    <string name="tab_recovery">Récupération</string>
+    <string name="tab_recovery">Récup</string>
     <string name="rec_title">Centre de récupération</string>
     <string name="rec_status_busy">Récupération en cours…</string>
     <string name="rec_status_quiet">Rien à récupérer pour l’instant</string>

@@ -129,6 +129,21 @@ export function storeFromTitle(title) {
 }
 
 /**
+ * Les CDN d'images d'Epic rendent l'image a la taille demandee (`?resize=1&w=`),
+ * proportions gardees : l'original d'une carte (2560 x 1440) pese 500 a 750 Ko,
+ * la version a 480 px en pese 43 (mesure du 2026-12-17). Pour une vignette de
+ * popup, c'est la difference entre une image qui arrive et une initiale quand
+ * la connexion est lente. Toute autre adresse, ou deja parametree, reste telle quelle.
+ */
+const RESIZABLE_IMAGE = /^https:\/\/cdn\d\.(epicgames|unrealengine)\.com\//i;
+const IMAGE_WIDTHS = [320, 480, 720, 1080];
+export function sizedImage(url, width) {
+  if (typeof url !== 'string' || url.includes('?') || !RESIZABLE_IMAGE.test(url)) return url;
+  const w = IMAGE_WIDTHS.find((x) => width <= x) || IMAGE_WIDTHS[IMAGE_WIDTHS.length - 1];
+  return `${url}?resize=1&w=${w}`;
+}
+
+/**
  * Le titre tel qu'on le MONTRE : sans le suffixe de l'agregateur.
  *
  * « Deadshot (Steam) Giveaway », « Dwarven Realms (Steam) Key Giveaway » : le

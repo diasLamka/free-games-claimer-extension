@@ -4,6 +4,33 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.49.2 -- 2026-12-17 (extension 2.126.0)
+
+**Des jaquettes qui arrivent, et une interface qui ne coupe plus les mots**
+
+Demande : « voir l'UI, et les images parfois manquantes pour les jeux », puis tout ce que la revue de l'interface avait releve. Mesure faite sur les vrais flux le 17 decembre : **toutes les adresses d'image que les sources donnent chargent** (Epic, GamerPower, Steam, y compris avec le User-Agent d'OkHttp). Les manques viennent donc du telephone, de trois facons.
+
+Les images :
+- **Epic : l'image a la taille de sa case** (`Images.sized`, `Images.withSizes`, `Cover`). Une carte telechargeait l'original d'Epic, 500 a 750 Ko (2560 x 1440) ; le CDN rend la meme image a la largeur demandee (`?resize=1&w=480`, proportions gardees) : **43 Ko**, douze fois moins, mesure sur « My Time at Sandrock ». Sur une connexion lente, l'image qui n'arrive pas a temps devient l'initiale. Largeurs par palier (320, 480, 720, 1080) pour que le cache serve plusieurs cases ; l'original reste la derniere adresse essayee si la petite echoue. Les autres magasins ne changent pas.
+- **Les notifications aussi** (`Notifier.cover`) : la fenetre d'un recepteur d'alarme est de cinq secondes, et l'original de 500 Ko la depassait sur un reseau lent -- la notification sonnait sans image. Elle demande maintenant la version a 720 px (70 Ko) d'abord, l'originale s'il reste du temps.
+- **Une jaquette qui echoue est retentee** (`Cover`) : quand plus aucune adresse ne charge, l'initiale s'affiche, mais l'image est redemandee 6 puis 20 secondes plus tard, deux fois et pas plus. Avant, un trou de reseau passager la privait d'image jusqu'a ce qu'on quitte l'ecran.
+- **Des delais de reseau plus larges pour les images** (`App.kt`) : Coil passe par le client reseau de l'appli (15 s de connexion, 25 s de lecture) au lieu de ses 10 s.
+- **Les jeux d'Epic sans jaquette en trouvent une** (`Covers.refresh`, `EpicSource.contentUrl/slugOf/contentImage`) : un jeu obtenu par le PC dont l'offre a expire n'a plus d'image dans le flux, et la recherche Steam par titre ne trouve rien pour un exclusif Epic. L'appli lit maintenant la fiche de sa page (`store-content.ak.epicgames.com/api/en-US/content/products/<nom de page>`, le nom de page se lit dans l'adresse du jeu) et prend son image d'en-tete 16:9. Steam reste le recours quand la fiche ne repond pas ou quand le jeu n'a pas d'adresse Epic. GOG n'est pas traite : le registre n'y garde pas l'identifiant numerique que son API demande.
+
+L'interface :
+- **Les deux onglets qui se confondaient** (« RECUPERA... », « RECUPER... ») : « Recuperes » devient **Butin** (EN Loot, DE Beute, ES Botin), « Recuperation » devient **Recup** pour le francais. Le titre de l'ecran suit le nom de l'onglet.
+- **Les boutons ne sont plus coupes** (`BrutButton`) : le libelle passe sur deux ou trois lignes. Dans Sante, « OUVRIR LES REGLAGES DE... » et « EMPECHER ANDROID DE LIMITER LA... » se lisent en entier -- le second est celui qui compte quand la veille ne tourne pas.
+- **L'echec d'une recuperation, en clair sur la carte** : « Echec, nouvel essai plus tard » sur deux lignes, sans le detail technique (« bouton introuvable »), qui reste dans Sante et le panneau de recuperation.
+- **Un accueil moins haut** : le titre tient sur une ligne (il retrouve deux lignes en grande police), le grand chiffre est plus compact sur l'accueil. Le premier jeu monte d'environ 5 % de la hauteur de l'ecran.
+- **Plus de « 0,00 EUR, 0 jeu » en grand** dans l'onglet Butin quand rien n'a encore ete obtenu (l'accueil ne le montrait deja pas).
+- **Le « NON » choisi se voit en theme sombre** : en noir sur noir, la case disparaissait ; elle est grise.
+- **Plus de « > » seul** sous « Verifie a l'instant » quand aucune source n'a repondu.
+- Non fait, a dessein : « Ce soir je joue a... » reste dans l'onglet Butin -- il tire ses jeux de la pile et du registre, ce que l'onglet renomme dit mieux.
+- Non fait : les prix en dollars. Le melange vu sur les captures venait des donnees d'essai, sans taux de change ; avec des taux charges, le code convertit deja en euros (« ~ »). Si le dollar reste sur un telephone, c'est que les taux n'y sont pas charges.
+- Tests : `ImagesTest` (+2 : tailles et ordre des adresses), `CoversEpicTest` (5 : nom de page, image de la fiche, fiche avant Steam, repli sur Steam, un autre magasin ne demande jamais Epic), `CoverRetryTest` (3 : sans reseau, petite puis grande puis deux reprises et jamais plus ; un autre magasin tel quel ; sans image, rien).
+- **Extension 2.126.0** : les vignettes du popup demandent aussi l'image d'Epic a la taille de la case (`sizedImage` dans `watch/offer.js`), l'original puis l'initiale en repli, sans boucle (un drapeau, pas une comparaison d'adresses). `test/image-size.test.mjs` (3).
+- Non verifie : le rendu sur votre telephone. Les captures ci-dessus viennent de l'emulateur de test (sans reseau : les jaquettes y sont des initiales).
+
 ## Appli 1.49.1 -- 2026-12-17 (extension inchangee, 2.125.0)
 
 **Les jeux mystere d'Epic : deux passages de plus apres chaque devoilement**

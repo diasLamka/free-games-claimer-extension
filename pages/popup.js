@@ -17,7 +17,7 @@
  *     which is the only way a missing translation shows up before shipping.
  */
 import { t, translateDocument, setLocale, intlLocale } from '../lib/i18n.js';
-import { STORE_LABELS, STORES, normaliseTitle, displayTitle } from '../watch/offer.js';
+import { STORE_LABELS, STORES, normaliseTitle, displayTitle, sizedImage } from '../watch/offer.js';
 import {
   preview, judge, REASONS, readWorth, isExtraContent, baseGameMissing,
 } from '../watch/filters.js';
@@ -562,11 +562,16 @@ function artwork(offer) {
   const box = el('div', 'art');
   if (offer.image) {
     const img = el('img');
-    img.src = offer.image;
+    /* L'image d'Epic a la taille de la vignette (2.126.0), l'original si elle echoue, l'initiale ensuite. */
+    img.src = sizedImage(offer.image, 160);
     img.alt = '';
     img.loading = 'lazy';
     img.referrerPolicy = 'no-referrer';
-    img.addEventListener('error', () => img.replaceWith(letterTile(offer)));
+    let original = img.src === offer.image;
+    img.addEventListener('error', () => {
+      if (!original) { original = true; img.src = offer.image; return; }
+      img.replaceWith(letterTile(offer));
+    });
     box.append(img);
   } else {
     box.append(letterTile(offer));
@@ -580,11 +585,15 @@ function letterTile(offer) {
 
 function thumb(src) {
   const img = el('img', 'mini');
-  img.src = src;
+  img.src = sizedImage(src, 160);
   img.alt = '';
   img.loading = 'lazy';
   img.referrerPolicy = 'no-referrer';
-  img.addEventListener('error', () => img.remove());
+  let original = img.src === src;
+  img.addEventListener('error', () => {
+    if (!original) { original = true; img.src = src; return; }
+    img.remove();
+  });
   return img;
 }
 

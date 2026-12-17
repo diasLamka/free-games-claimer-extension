@@ -68,7 +68,8 @@ fun ClaimedScreen(state: AppState, onOpen: (String) -> Unit, now: Long = System.
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
-                item("hero", span = full) {
+                // Le grand chiffre n'a de sens qu'une fois un jeu obtenu (1.49.2), comme sur l'accueil : pas de « 0,00 EUR, 0 jeu » en grand.
+                if (entries.isNotEmpty()) item("hero", span = full) {
                     val cur = Countries.of(state.settings.country).currency
                     // En devise de base quand un taux sert (1.47.0) : plus de « 123 $ » parce que GamerPower ecrit en dollars.
                     val total = io.github.diaslamka.freegames.data.Rates.showTotal(state.library.values.map { it.worth }, state.rates, cur, System.currentTimeMillis())

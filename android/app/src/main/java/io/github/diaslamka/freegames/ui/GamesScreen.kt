@@ -186,7 +186,7 @@ fun GamesScreen(
                     val cur = Countries.of(state.settings.country).currency
                     // En devise de base quand un taux sert (1.47.0) : plus de « 123 $ » parce que GamerPower ecrit en dollars.
                     val total = io.github.diaslamka.freegames.data.Rates.showTotal(state.library.values.map { it.worth }, state.rates, cur, System.currentTimeMillis())
-                    Hero(total ?: Money.format(0.0, cur), state.library.size, stringResource(R.string.hero_caption))
+                    Hero(total ?: Money.format(0.0, cur), state.library.size, stringResource(R.string.hero_caption), compact = true)
                 }
                 val next = pc.filter { it.end != null && it.end > now && it.end - now < 8 * 86_400_000L }.minByOrNull { it.end!! }
                 if (next != null) item("timecode", span = full) {
@@ -291,7 +291,8 @@ private fun SourcesLine(state: AppState, now: Long) {
     val names = mapOf("epic-api" to "EPIC", "gog" to "GOG", "steam" to "STEAM", "gamerpower" to "GAMERPOWER", "epic-mobile" to "MOBILE", "fab" to "FAB")
     val parts = names.mapNotNull { (k, label) -> state.sources[k]?.let { "$label[${if (it.ok) "OK" else "KO"}]" } }
     Text(
-        "> " + stringResource(R.string.checked_ago, Fmt.ago(context, last, now)).uppercase() + "\n> " + parts.joinToString(" "),
+        // La seconde ligne seulement quand une source a repondu (1.49.2) : sinon un « > » seul pendait sous le texte.
+        "> " + stringResource(R.string.checked_ago, Fmt.ago(context, last, now)).uppercase() + (if (parts.isEmpty()) "" else "\n> " + parts.joinToString(" ")),
         style = MaterialTheme.typography.bodySmall, color = b.mute,
         modifier = Modifier.padding(top = 8.dp),
     )

@@ -1,6 +1,9 @@
 package io.github.diaslamka.freegames
 
 import android.app.Application
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import io.github.diaslamka.freegames.data.Graph
 import io.github.diaslamka.freegames.data.Startup
 import io.github.diaslamka.freegames.notify.Notifier
@@ -11,6 +14,9 @@ class App : Application() {
         super.onCreate()
         val t0 = Startup.begin()
         Graph.init(this)
+        // Les jaquettes passent par le client reseau de l'appli (1.49.2) : ses delais (15 s de connexion, 25 s de lecture)
+        // plutot que les 10 s de celui de Coil, trop courts sur une connexion lente.
+        SingletonImageLoader.setSafe { ctx -> ImageLoader.Builder(ctx).components { add(OkHttpNetworkFetcherFactory(callFactory = { Graph.http.client })) }.build() }
         Notifier.createChannels(this)
         Scheduler.periodic(this, Graph.store.value.settings.checkHours)
         // La sauvegarde automatique, si elle est activee : le travail periodique survit, on le repose au cas ou.

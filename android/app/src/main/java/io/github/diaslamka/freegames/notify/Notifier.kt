@@ -18,6 +18,7 @@ import io.github.diaslamka.freegames.MainActivity
 import io.github.diaslamka.freegames.R
 import io.github.diaslamka.freegames.data.Fmt
 import io.github.diaslamka.freegames.data.Graph
+import io.github.diaslamka.freegames.data.Images
 import io.github.diaslamka.freegames.sources.Localize
 import io.github.diaslamka.freegames.data.Rules
 import io.github.diaslamka.freegames.data.Taste
@@ -99,9 +100,18 @@ object Notifier {
     private suspend fun cover(url: String?): Bitmap? {
         if (url == null) return null
         // Un recepteur d'alarme n'a que dix secondes : fenetre epuisee ou reseau lent, la notification sonne sans image.
-        val timeout = coverTimeoutMs(kotlin.coroutines.coroutineContext[CoverBudget]?.untilMs, System.currentTimeMillis())
+        val until = kotlin.coroutines.coroutineContext[CoverBudget]?.untilMs
+        val timeout = coverTimeoutMs(until, System.currentTimeMillis())
         if (timeout <= 0) return null
-        val bytes = Graph.http.bytes(url, timeoutMs = timeout) ?: return null
+        // L'image d'Epic a la taille de la notification d'abord (70 Ko au lieu de 500 a 750) : dans les cinq secondes
+        // d'un reseau lent, c'est la difference entre une notification avec image et sans. L'original ensuite, s'il reste du temps.
+        val small = Images.sized(url, 720)
+        var bytes = Graph.http.bytes(small, timeoutMs = timeout)
+        if (bytes == null && small != url) {
+            val left = coverTimeoutMs(until, System.currentTimeMillis())
+            if (left > 0) bytes = Graph.http.bytes(url, timeoutMs = left)
+        }
+        if (bytes == null) return null
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
         var sample = 1

@@ -4,6 +4,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -176,16 +179,35 @@ val LocalMoney = compositionLocalOf { MoneyFmt({ a, c -> io.github.diaslamka.fre
 /** Les images connues de l'appli (1.40.0), par titre : une jaquette manquante se retrouve ailleurs avant l'initiale. */
 val LocalImages = compositionLocalOf<Images.Index?> { null }
 
+/** Quand on retente une jaquette dont aucune adresse n'a charge (1.49.2) : deux fois, pas plus, de plus en plus tard. */
+private val COVER_RETRY_MS = listOf(6_000L, 20_000L)
+
 /**
  * La jaquette, cernee de noir. La sienne d'abord ; si elle manque ou ne charge pas, celle que l'appli connait ailleurs
  * pour ce jeu (une autre offre, le registre, l'en-tete Steam) ; l'initiale, en police d'affichage sur blanc, en dernier.
+ *
+ * Les images d'Epic sont demandees a la taille de la case (1.49.2), l'original en dernier recours : 43 Ko au lieu de 500.
+ * Quand plus aucune adresse ne charge (reseau coupe, delai), l'initiale s'affiche, mais la jaquette est retentee deux
+ * fois ensuite : un trou de reseau passager ne la prive plus d'image jusqu'a ce qu'on quitte l'ecran.
  */
 @Composable
 fun Cover(url: String?, title: String, store: String?, modifier: Modifier = Modifier, radius: Dp = 0.dp, letterSize: Int = 28, alt: String? = null) {
     val index = LocalImages.current
-    val candidates = remember(url, title, index, alt) { (Images.candidates(url, title, index) + listOfNotNull(alt?.takeIf { it.startsWith("https://") })).distinct() }
-    var failed by remember(candidates) { mutableIntStateOf(0) }
-    Box(modifier.background(Color.White).border(3.dp, Color.Black).clipToBounds(), contentAlignment = Alignment.Center) {
+    BoxWithConstraints(modifier.background(Color.White).border(3.dp, Color.Black).clipToBounds(), contentAlignment = Alignment.Center) {
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else 720
+        val candidates = remember(url, title, index, alt, width) {
+            Images.withSizes((Images.candidates(url, title, index) + listOfNotNull(alt?.takeIf { it.startsWith("https://") })).distinct(), width)
+        }
+        var failed by remember(candidates) { mutableIntStateOf(0) }
+        var round by remember(candidates) { mutableIntStateOf(0) }
+        val gaveUp = candidates.isNotEmpty() && failed >= candidates.size
+        LaunchedEffect(gaveUp, round) {
+            if (gaveUp && round < COVER_RETRY_MS.size) {
+                delay(COVER_RETRY_MS[round])
+                round += 1
+                failed = 0
+            }
+        }
         Text(title.trim().take(1).uppercase(), fontFamily = Display, fontSize = letterSize.sp, color = Color.Black)
         candidates.getOrNull(failed)?.let { shown ->
             AsyncImage(
@@ -260,22 +282,23 @@ fun Notice(text: String, color: Color, modifier: Modifier = Modifier, inverted: 
  * deborde du bloc.
  */
 @Composable
-fun Hero(value: String?, count: Int, caption: String, modifier: Modifier = Modifier) {
+fun Hero(value: String?, count: Int, caption: String, modifier: Modifier = Modifier, compact: Boolean = false) {
     val b = LocalBrut.current
-    Box(modifier.fillMaxWidth().padding(end = 36.dp, bottom = 14.dp)) {
+    val valueStyle = if (compact) MaterialTheme.typography.displaySmall else MaterialTheme.typography.displayMedium
+    Box(modifier.fillMaxWidth().padding(end = 36.dp, bottom = if (compact) 10.dp else 14.dp)) {
         val fill = if (b.dark) b.accent else Color.Black
         val ink = if (b.dark) Color.Black else Color.White
         Column(
-            Modifier.fillMaxWidth().brut(fill, shadow = if (b.dark) Color.White else b.accent, offset = 7.dp).padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 22.dp),
+            Modifier.fillMaxWidth().brut(fill, shadow = if (b.dark) Color.White else b.accent, offset = 7.dp).padding(start = 16.dp, top = if (compact) 10.dp else 14.dp, end = 16.dp, bottom = if (compact) 16.dp else 22.dp),
         ) {
             Text(caption.uppercase(), style = MaterialTheme.typography.labelSmall, color = ink)
             // Taille ajustee : en grande police (accessibilite), le chiffre retrecit au lieu d'etre coupe.
             BasicText(
                 value ?: "0",
-                style = MaterialTheme.typography.displayMedium.copy(color = if (b.dark) Color.Black else b.accent),
+                style = valueStyle.copy(color = if (b.dark) Color.Black else b.accent),
                 maxLines = 1,
-                autoSize = TextAutoSize.StepBased(minFontSize = 18.sp, maxFontSize = MaterialTheme.typography.displayMedium.fontSize),
-                modifier = Modifier.padding(top = 6.dp),
+                autoSize = TextAutoSize.StepBased(minFontSize = 18.sp, maxFontSize = valueStyle.fontSize),
+                modifier = Modifier.padding(top = if (compact) 2.dp else 6.dp),
             )
         }
         Text(
@@ -314,7 +337,8 @@ fun BrutButton(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (icon != null) Icon(icon, null, tint = Color.Black, modifier = Modifier.size(18.dp))
-        Text(text.uppercase(), style = MaterialTheme.typography.labelLarge, color = Color.Black, maxLines = 1)
+        // Le libelle passe a la ligne (1.49.2) au lieu d'etre coupe : « EMPECHER ANDROID DE LIMITER LA... » ne disait pas ce que le bouton fait.
+        Text(text.uppercase(), style = MaterialTheme.typography.labelLarge, color = Color.Black, maxLines = 3, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
     }
 }
 
@@ -360,12 +384,16 @@ fun TopBlock(title: String, modifier: Modifier = Modifier, actions: @Composable 
     val b = LocalBrut.current
     Row(modifier.fillMaxWidth().padding(start = 14.dp, end = 10.dp, top = 12.dp, bottom = 10.dp), verticalAlignment = Alignment.Top) {
         val style = MaterialTheme.typography.displaySmall
+        // Sur une ligne (1.49.2) : « JEUX GRATUITS » en deux lignes prenait la place d'une carte avant le premier jeu.
+        // Le titre retrecit pour tenir ; en grande police (accessibilite), il retrouve ses deux lignes.
+        val oneLine = androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.15f
         BasicText(
             title.uppercase(),
             style = style.copy(color = b.ink),
-            maxLines = 2,
-            autoSize = WholeWords(min = 20.sp, max = style.fontSize),
-            modifier = Modifier.weight(1f).semantics { heading() },
+            maxLines = if (oneLine) 1 else 2,
+            overflow = TextOverflow.Ellipsis,
+            autoSize = if (oneLine) TextAutoSize.StepBased(minFontSize = 18.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp) else WholeWords(min = 20.sp, max = style.fontSize),
+            modifier = Modifier.weight(1f).padding(end = 10.dp).semantics { heading() },
         )
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 4.dp)) { actions() }
     }
@@ -373,6 +401,9 @@ fun TopBlock(title: String, modifier: Modifier = Modifier, actions: @Composable 
 
 /** L'encre des textes secondaires sur blanc : l'option inactive d'un interrupteur, le texte d'un champ vide. */
 internal val MutedInk = Color(0xFF595959)
+
+/** Le « NON » choisi, sur fond sombre (1.49.2) : en noir il se confondait avec la page et la case disparaissait. */
+private val OffFill = Color(0xFF555555)
 
 /** L'interrupteur de la charte : deux cases, OUI / NON, l'active en aplat. */
 @Composable
@@ -385,7 +416,7 @@ fun BrutToggle(checked: Boolean, onChange: (Boolean) -> Unit) {
                 stringResource(name),
                 style = MaterialTheme.typography.labelMedium,
                 color = if (on) (if (v) b.onAccent else Color.White) else MutedInk,
-                modifier = Modifier.background(if (on) (if (v) b.accent else Color.Black) else Color.White)
+                modifier = Modifier.background(if (on) (if (v) b.accent else if (b.dark) OffFill else Color.Black) else Color.White)
                     // `selectable` : un lecteur d'ecran dit « selectionne » ; clickableNoRipple n'en disait rien.
                     .selectable(selected = on, interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.RadioButton) { onChange(v) }
                     .heightIn(min = 48.dp).wrapContentHeight().padding(horizontal = 12.dp, vertical = 6.dp),

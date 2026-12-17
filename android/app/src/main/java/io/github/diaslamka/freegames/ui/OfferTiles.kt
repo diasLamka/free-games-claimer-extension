@@ -148,12 +148,13 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
             if (o.end != null) {
                 Text("> " + stringResource(R.string.until, Fmt.dateTime(o.end)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
             }
+            // Le verdict seul sur la carte (1.49.2) : le detail technique (« bouton introuvable ») est dans Sante et le panneau de recuperation.
             // Piege ou bonne affaire ? (1.22.0) : rien a juger sur un jeu qu'on a deja.
             if (l.claimed == null && !l.owned) BargainRow(o, state)
             if (l.claimed?.ts != null) {
                 Text("> " + stringResource(R.string.claimed_on, Fmt.date(l.claimed.ts)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
             } else if (l.attempt?.verdict != null && l.attempt.verdict !in Verdicts.ACQUIRED) {
-                Text("! " + verdictText(l.attempt.verdict, l.attempt.details), style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text("! " + verdictText(l.attempt.verdict, null), style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -203,7 +204,7 @@ fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mod
                 LocalMoney.current.worth(o.worth)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Color.Black, textDecoration = TextDecoration.LineThrough, maxLines = 1) }
             }
             if (l.attempt?.verdict != null && l.claimed == null && l.attempt.verdict !in Verdicts.ACQUIRED) {
-                Text("! " + verdictText(l.attempt.verdict, l.attempt.details), style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("! " + verdictText(l.attempt.verdict, null), style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
         TimeLeft(o, now, l.urgent)

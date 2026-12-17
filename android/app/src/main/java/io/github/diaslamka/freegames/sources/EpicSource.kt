@@ -59,6 +59,24 @@ object EpicSource {
         return images.firstOrNull { !it["url"].str.isNullOrEmpty() }?.get("url").str
     }
 
+    /**
+     * La fiche d'un jeu chez Epic (1.49.2) : le contenu de sa page, par son nom de page (le `slug` de `/p/<slug>`). Elle
+     * porte l'image d'en-tete, 16:9, qu'un jeu dont l'offre a expire n'a plus nulle part dans le flux des offres.
+     */
+    fun contentUrl(slug: String): String = "https://store-content.ak.epicgames.com/api/en-US/content/products/$slug"
+
+    /** Le nom de page d'une adresse de boutique Epic (`/p/<slug>` ou `/bundles/<slug>`), s'il y en a un. */
+    fun slugOf(url: String?): String? =
+        Regex("^https://(?:www\\.)?store\\.epicgames\\.com/(?:[a-zA-Z-]{2,8}/)?(?:p|bundles)/([^/?#]+)").find(url.orEmpty())?.groupValues?.get(1)?.let(::normaliseSlug)
+
+    /** L'image d'en-tete de la fiche (`pages[0].data.hero.backgroundImageUrl`), a defaut la premiere de `_images_`. */
+    fun contentImage(body: String?): String? {
+        val page = parseJson(body)["pages"][0]
+        val hero = page["data"]["hero"]["backgroundImageUrl"].str
+        val first = page["_images_"].arr?.mapNotNull { it.str }?.firstOrNull { !it.endsWith(".png", ignoreCase = true) }
+        return listOfNotNull(hero, first).firstOrNull { it.startsWith("https://") }
+    }
+
     fun pathBase(el: JsonElement?): String {
         val bundle = el["offerType"].str == "BUNDLE" || el["categories"].arr.orEmpty().any { it["path"].str == "bundles" }
         return if (bundle) "/bundles/" else "/p/"

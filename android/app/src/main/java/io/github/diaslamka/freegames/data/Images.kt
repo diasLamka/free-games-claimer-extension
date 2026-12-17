@@ -69,4 +69,23 @@ object Images {
     /** Les adresses a essayer, dans l'ordre : la sienne, puis celles trouvees ailleurs. Une qui echoue laisse la suivante. */
     fun candidates(own: String?, title: String?, index: Index?): List<String> =
         (listOfNotNull(https(own)) + index?.all(title).orEmpty()).distinct()
+
+    /** Les CDN d'images d'Epic : ils rendent l'image a la taille demandee (`?resize=1&w=`), proportions gardees. */
+    private val RESIZABLE = Regex("^https://cdn\\d\\.(epicgames|unrealengine)\\.com/", RegexOption.IGNORE_CASE)
+    private val WIDTHS = listOf(320, 480, 720, 1080)
+
+    /** La plus petite largeur de la serie qui couvre `px` : on ne demande pas une image au pixel pres, le cache y gagne. */
+    fun bucket(px: Int): Int = WIDTHS.firstOrNull { px <= it } ?: WIDTHS.last()
+
+    /**
+     * L'image d'Epic a la taille d'affichage (1.49.2). L'original d'une carte pese 500 a 750 Ko (2560 x 1440) ; a 480 px
+     * il en pese 43. Sur une connexion lente, c'est la difference entre la jaquette et l'initiale (l'image est
+     * abandonnee quand le delai tombe), et entre la notification avec image et sans. Toute autre adresse reste telle quelle.
+     */
+    fun sized(url: String, widthPx: Int): String =
+        if ('?' in url || !RESIZABLE.containsMatchIn(url)) url else url + "?resize=1&w=" + bucket(widthPx)
+
+    /** Chaque adresse redimensionnable, redimensionnee d'abord, puis l'originale : une miniature refusee laisse l'original. */
+    fun withSizes(urls: List<String>, widthPx: Int): List<String> =
+        urls.flatMap { u -> sized(u, widthPx).let { if (it == u) listOf(u) else listOf(it, u) } }.distinct()
 }

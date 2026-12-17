@@ -98,4 +98,28 @@ class ImagesTest {
         assertEquals(listOf("https://img.test/h.jpg"), Images.candidates("https://img.test/h.jpg", "Hades", idx))
         assertEquals(emptyList<String>(), Images.candidates(null, "Inconnu", idx))
     }
+
+    private val epic = "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5"
+
+    @Test
+    fun anEpicImageIsAskedAtTheSizeOfItsBoxNotAtFiveHundredKilobytes() {
+        // 1.49.2 : l'original pese 500 a 750 Ko, la version a 480 px en pese 43 ; mesure sur le CDN le 2026-12-17.
+        assertEquals("$epic?resize=1&w=480", Images.sized(epic, 400))
+        assertEquals("$epic?resize=1&w=1080", Images.sized(epic, 2000))
+        assertEquals("$epic?resize=1&w=320", Images.sized(epic, 100))
+        assertEquals("https://cdn2.unrealengine.com/a/b.jpg?resize=1&w=720", Images.sized("https://cdn2.unrealengine.com/a/b.jpg", 700))
+        // Les autres magasins, une adresse deja parametree, du http : tels quels.
+        assertEquals("https://www.gamerpower.com/offers/1/x.jpg", Images.sized("https://www.gamerpower.com/offers/1/x.jpg", 400))
+        assertEquals("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1/header.jpg", Images.sized("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1/header.jpg", 400))
+        assertEquals("$epic?h=270", Images.sized("$epic?h=270", 400))
+        assertEquals("http://cdn1.epicgames.com/x", Images.sized("http://cdn1.epicgames.com/x", 400))
+        assertEquals("https://evil.test/https://cdn1.epicgames.com/x", Images.sized("https://evil.test/https://cdn1.epicgames.com/x", 400))
+    }
+
+    @Test
+    fun theSizedImageComesFirstAndTheOriginalIsTheFallback() {
+        val other = "https://img.test/h.jpg"
+        assertEquals(listOf("$epic?resize=1&w=480", epic, other), Images.withSizes(listOf(epic, other), 400))
+        assertEquals(emptyList<String>(), Images.withSizes(emptyList(), 400))
+    }
 }

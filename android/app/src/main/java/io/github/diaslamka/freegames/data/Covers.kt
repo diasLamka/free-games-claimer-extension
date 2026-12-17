@@ -2,7 +2,9 @@ package io.github.diaslamka.freegames.data
 
 import io.github.diaslamka.freegames.model.AppState
 import io.github.diaslamka.freegames.model.CoverNote
+import io.github.diaslamka.freegames.model.Stores
 import io.github.diaslamka.freegames.model.Titles
+import io.github.diaslamka.freegames.sources.EpicSource
 import io.github.diaslamka.freegames.sources.Fetcher
 
 /**
@@ -25,10 +27,32 @@ object Covers {
         }.distinctBy { Titles.normalise(it) }
     }
 
+    /**
+     * Le nom de page Epic d'un titre : celui de l'adresse de son entree au registre (un jeu obtenu par le PC porte
+     * l'adresse de sa page) ou d'une offre Epic de ce nom.
+     */
+    internal fun epicSlug(s: AppState, key: String): String? {
+        val libraryUrls = s.library.values.filter { it.store == Stores.EPIC && Titles.normalise(it.title) == key }.map { it.url }
+        val offerUrls = s.offers.values.filter { it.store == Stores.EPIC && it.normalisedTitle == key }.map { it.url }
+        return (libraryUrls + offerUrls).firstNotNullOfOrNull { EpicSource.slugOf(it) }
+    }
+
     suspend fun refresh(fetcher: Fetcher, s: AppState, now: Long, country: String): Map<String, CoverNote> {
         val next = s.covers.toMutableMap()
         for (title in missing(s, now).take(PER_RUN)) {
             val k = Titles.normalise(title)
+            // Un jeu d'Epic : l'image de sa propre fiche (1.49.2). Elle ne se trompe pas de jeu, et un jeu qui n'est
+            // pas sur Steam (un exclusif Epic) n'en avait aucune. Le reste, ou un echec : la recherche Steam par le titre.
+            val epic = epicSlug(s, k)?.let { slug ->
+                runCatchingSuspend {
+                    val r = fetcher.get(EpicSource.contentUrl(slug))
+                    if (r.ok) EpicSource.contentImage(r.body) else null
+                }.getOrNull()
+            }
+            if (epic != null) {
+                next[k] = CoverNote(now, epic, null)
+                continue
+            }
             val hit = runCatchingSuspend {
                 val r = fetcher.get(Wish.steamSearchUrl(Titles.display(title), country))
                 if (r.ok) Wish.parseSteam(r.body).firstOrNull { Titles.normalise(it.title) == k } else null
