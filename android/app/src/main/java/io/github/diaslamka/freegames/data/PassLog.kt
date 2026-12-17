@@ -1,8 +1,12 @@
 package io.github.diaslamka.freegames.data
 
+import io.github.diaslamka.freegames.model.PassDays
 import io.github.diaslamka.freegames.model.PassRecord
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
@@ -24,7 +28,38 @@ object PassLog {
     fun add(log: List<PassRecord>, r: PassRecord): List<PassRecord> = (listOf(r) + log).take(MAX)
 
     private suspend fun note(store: StateStore, r: PassRecord) {
-        store.update { it.copy(watchLog = add(it.watchLog, r)) }
+        // Le compte du jour part avec le journal, dans la meme ecriture : le suivre ne coute rien en plus.
+        store.update { it.copy(watchLog = add(it.watchLog, r), passDays = countDay(it.passDays, r)) }
+    }
+
+    /** Les jours gardes : aujourd'hui et les treize precedents. */
+    const val DAYS = 14
+
+    /** Le jour local d'un instant, « 2026-12-17 ». */
+    fun dayKey(at: Long, zone: ZoneId = ZoneId.systemDefault()): String =
+        LocalDate.ofInstant(Instant.ofEpochMilli(at), zone).toString()
+
+    /**
+     * Compte un passage : le jour du compte est fixe au premier passage vu, et seul un passage de FOND (le travail planifie, pas
+     * l'ouverture de l'appli ni un test) s'ajoute au jour. Les jours de plus de quatorze jours sortent. Pure.
+     */
+    fun countDay(days: PassDays, r: PassRecord, zone: ZoneId = ZoneId.systemDefault()): PassDays {
+        val today = dayKey(r.at, zone)
+        val first = days.since ?: today
+        val oldest = LocalDate.parse(today).minusDays(DAYS - 1L).toString()
+        val kept = days.fond.filterKeys { it >= oldest }
+        val next = if (r.reason == "fond") kept + (today to (kept[today] ?: 0) + 1) else kept
+        return PassDays(since = first, fond = next)
+    }
+
+    /**
+     * Les passages de fond de chaque jour, aujourd'hui d'abord, sur quatorze jours au plus : un jour sans passage vaut zero une fois
+     * le compte commence, et les jours d'avant n'y figurent pas (on ne les a pas comptes). Vide tant que rien n'a ete vu.
+     */
+    fun perDay(days: PassDays, now: Long, zone: ZoneId = ZoneId.systemDefault()): List<Pair<String, Int>> {
+        val since = days.since ?: return emptyList()
+        val today = LocalDate.ofInstant(Instant.ofEpochMilli(now), zone)
+        return (0 until DAYS).map { today.minusDays(it.toLong()).toString() }.filter { it >= since }.map { it to (days.fond[it] ?: 0) }
     }
 
     /**

@@ -163,4 +163,45 @@ class DiagnosticTest {
         assertTrue(silent, silent.contains("silent: yes"))
         assertTrue(Diagnostic.build(secretive.copy(lastCheck = now - hour), env, now).contains("silent: no"))
     }
+
+    @Test
+    fun itSaysWhatHoldsTheBackgroundWatchBackAndHowOftenItReallyRan() {
+        val withDays = secretive.copy(
+            settings = secretive.settings.copy(wifiOnly = true, chargingOnly = true, checkHours = 6),
+            passDays = io.github.diaslamka.freegames.model.PassDays(
+                since = PassLog.dayKey(now - 2 * 24 * hour), fond = mapOf(PassLog.dayKey(now) to 2, PassLog.dayKey(now - 2 * 24 * hour) to 1),
+            ),
+        )
+        val work = Diagnostic.WorkStatus(
+            state = "ENQUEUED", nextAt = now + 3 * hour, attempts = 0, stopReason = 6, network = "UNMETERED", charging = true, batteryNotLow = false,
+        )
+        val t = Diagnostic.build(withDays, env.copy(work = work), now)
+        assertTrue(t, t.contains("background constraints: wifi only yes, charging only yes"))
+        assertTrue(t, t.contains("background passes per day (about 4 expected, counted since ${PassLog.dayKey(now - 2 * 24 * hour)}, today first):"))
+        // Aujourd'hui 2, hier 0 (le compte avait commence : un vrai zero), avant-hier 1.
+        val day = { d: Long -> PassLog.dayKey(now - d * 24 * hour).substring(5) }
+        assertTrue(t, t.contains("${day(0)} 2, ${day(1)} 0, ${day(2)} 1"))
+        assertTrue(t, t.contains("scheduler: ENQUEUED, next run "))
+        assertTrue(t, t.contains("(in 3 h)"))
+        assertTrue(t, t.contains("scheduler constraints: network UNMETERED, charging yes, battery not low no"))
+        assertTrue(t, t.contains("scheduler last stop: constraint: charging"))
+    }
+
+    @Test
+    fun withoutACountOrAScheduleItSaysSoInsteadOfInventingAnything() {
+        val t = Diagnostic.build(secretive, env, now)
+        assertTrue(t, t.contains("background constraints: wifi only no, charging only no"))
+        assertTrue(t, t.contains("background passes per day: not counted yet"))
+        assertTrue(t, t.contains("scheduler: no work found"))
+    }
+
+    @Test
+    fun everyStopReasonHasAReadableName() {
+        for (code in listOf(Diagnostic.STOP_NOT_STOPPED, -512) + (1..15)) {
+            assertFalse("code $code", Diagnostic.stopReasonName(code).startsWith("code "))
+        }
+        assertTrue(Diagnostic.stopReasonName(11) == "background restriction")
+        assertTrue(Diagnostic.stopReasonName(12) == "app standby")
+        assertTrue(Diagnostic.stopReasonName(99) == "code 99")
+    }
 }

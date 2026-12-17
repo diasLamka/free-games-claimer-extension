@@ -155,6 +155,15 @@ data class PassRecord(
     val errors: List<String> = emptyList(),
 )
 
+/**
+ * Les passages de la veille de fond, par jour (1.49.3) : combien de fois le travail planifie a vraiment tourne chaque jour,
+ * quinze jours au plus. Le journal garde trente passages, et ceux de l'ouverture de l'appli l'ont vite vide de ceux du fond :
+ * il ne dit pas si la veille tourne. `since` : le jour ou le compte a commence -- avant, on ne sait pas, ce n'est pas zero.
+ * Mis a jour dans l'ecriture que fait deja chaque passage : pas une ecriture de plus.
+ */
+@Serializable
+data class PassDays(val since: String? = null, val fond: Map<String, Int> = emptyMap())
+
 /** Ce que la derniere lecture du compte d'un magasin a donne (1.26.0) : a quelle heure, et si la reponse etait lisible. */
 @Serializable
 data class OracleNote(val at: Long, val readable: Boolean)
@@ -431,6 +440,8 @@ data class AppState(
     val family: List<Member> = emptyList(),
     /** Le journal de la veille (1.27.0) : les trente derniers passages, le plus recent d'abord. */
     val watchLog: List<PassRecord> = emptyList(),
+    /** Les passages de fond de chaque jour (1.49.3). */
+    val passDays: PassDays = PassDays(),
     /** Quand la sentinelle a prevenu pour la derniere fois (1.27.0) : une fois par jour au plus. */
     val watchdogAt: Long? = null,
 ) {

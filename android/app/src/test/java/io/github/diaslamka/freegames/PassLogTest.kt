@@ -155,4 +155,81 @@ class PassLogTest {
         PassLog.track(StateStore(file), "test") { Watcher.Summary(1, 0, emptyList()) }
         assertEquals("test", StateStore(file).value.watchLog.single().reason)
     }
+
+    // ---- Les passages de fond par jour (1.49.3)
+
+    private val paris = java.time.ZoneId.of("Europe/Paris")
+    private fun at(day: String, hhmm: String = "10:00", zone: java.time.ZoneId = paris): Long =
+        java.time.LocalDateTime.parse("${day}T$hhmm").atZone(zone).toInstant().toEpochMilli()
+    private fun recAt(t: Long, reason: String = "fond") = PassRecord(at = t, ms = 1, reason = reason, outcome = PassLog.OK)
+
+    @Test
+    fun onlyTheScheduledWorkIsCountedAndTheFirstDayIsKept() {
+        var d = io.github.diaslamka.freegames.model.PassDays()
+        d = PassLog.countDay(d, recAt(at("2026-12-10", "08:00"), "ecran"), paris)
+        assertEquals("2026-12-10", d.since)
+        // L'ouverture de l'appli et un test ne sont pas la veille de fond.
+        assertEquals(emptyMap<String, Int>(), d.fond)
+        d = PassLog.countDay(d, recAt(at("2026-12-10", "09:00"), "test"), paris)
+        assertEquals(emptyMap<String, Int>(), d.fond)
+        d = PassLog.countDay(d, recAt(at("2026-12-10", "10:00")), paris)
+        d = PassLog.countDay(d, recAt(at("2026-12-10", "16:00")), paris)
+        d = PassLog.countDay(d, recAt(at("2026-12-11", "04:00")), paris)
+        assertEquals(mapOf("2026-12-10" to 2, "2026-12-11" to 1), d.fond)
+        // Le premier jour du compte ne bouge plus.
+        assertEquals("2026-12-10", d.since)
+    }
+
+    @Test
+    fun theDayIsTheLocalDayNotTheUtcOne() {
+        // 23 h 30 a Paris est encore le 10 ; 00 h 30 est deja le 11 (22 h 30 UTC la veille, 23 h 30 UTC).
+        val late = PassLog.countDay(io.github.diaslamka.freegames.model.PassDays(), recAt(at("2026-12-10", "23:30")), paris)
+        val after = PassLog.countDay(late, recAt(at("2026-12-11", "00:30")), paris)
+        assertEquals(mapOf("2026-12-10" to 1, "2026-12-11" to 1), after.fond)
+        // En UTC, le meme instant tombe sur le 10 pour les deux.
+        val utc = PassLog.countDay(PassLog.countDay(io.github.diaslamka.freegames.model.PassDays(), recAt(at("2026-12-10", "23:30")), java.time.ZoneOffset.UTC), recAt(at("2026-12-11", "00:30")), java.time.ZoneOffset.UTC)
+        assertEquals(mapOf("2026-12-10" to 2), utc.fond)
+    }
+
+    @Test
+    fun onlyTheLastFourteenDaysAreKept() {
+        var d = io.github.diaslamka.freegames.model.PassDays()
+        for (n in 1..20) d = PassLog.countDay(d, recAt(at("2026-12-%02d".format(n))), paris)
+        // Le 20 et les treize precedents : du 7 au 20.
+        assertEquals((7..20).map { "2026-12-%02d".format(it) }, d.fond.keys.sorted())
+        assertEquals("2026-12-01", d.since)
+    }
+
+    @Test
+    fun aDayWithoutPassIsZeroOnceCountingHasStartedAndUnknownBefore() {
+        val now = at("2026-12-17", "12:00")
+        val d = io.github.diaslamka.freegames.model.PassDays(since = "2026-12-15", fond = mapOf("2026-12-15" to 3, "2026-12-17" to 1))
+        // Aujourd'hui d'abord ; le 16 n'a aucun passage : zero ; avant le 15, rien n'etait compte.
+        assertEquals(listOf("2026-12-17" to 1, "2026-12-16" to 0, "2026-12-15" to 3), PassLog.perDay(d, now, paris))
+        // Rien de vu : rien a montrer.
+        assertEquals(emptyList<Pair<String, Int>>(), PassLog.perDay(io.github.diaslamka.freegames.model.PassDays(), now, paris))
+    }
+
+    @Test
+    fun theCountTravelsInTheSameWriteAsTheLog() = runBlocking {
+        val file = File(tmp.root, "etat.json")
+        val st = StateStore(file)
+        val before = st.stats.saves
+        PassLog.track(st, "fond") { Watcher.Summary(1, 0, emptyList()) }
+        // Une seule ecriture pour le journal ET le compte : le suivre ne coute rien en plus.
+        assertEquals(before + 1, st.stats.saves)
+        val back = StateStore(file).value
+        assertEquals(1, back.watchLog.size)
+        assertEquals(1, back.passDays.fond.values.sum())
+        assertEquals(PassLog.dayKey(back.watchLog.single().at), back.passDays.since)
+    }
+
+    @Test
+    fun anOldStateWithoutTheCountStillLoads() = runBlocking {
+        val file = File(tmp.root, "etat.json")
+        file.writeText("""{"watchLog":[],"settings":{}}""")
+        val s = StateStore(file).value
+        assertEquals(null, s.passDays.since)
+        assertEquals(emptyMap<String, Int>(), s.passDays.fond)
+    }
 }

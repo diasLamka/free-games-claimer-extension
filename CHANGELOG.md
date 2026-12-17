@@ -4,6 +4,20 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.49.3 -- 2026-12-17 (extension inchangee, 2.126.0)
+
+**Le diagnostic dit enfin pourquoi la veille de fond tourne si peu -- sans rien depenser de plus sur la batterie**
+
+Demande : ajouter au diagnostic les reglages « Wi-Fi seulement » et « en charge seulement », et le nombre de passages de fond par jour, « en economisant la batterie ». Constat de depart (diagnostic du telephone, 1.49.0) : la veille, reglee toutes les 6 h, n'avait tourne qu'environ huit fois en 33 jours, et le diagnostic ne disait ni ce qui la retenait, ni combien de fois elle tournait par jour (le journal ne garde que trente passages, et l'ouverture de l'appli les remplit).
+
+Ce qui est ajoute, et ce que cela coute :
+- **Les contraintes de la veille de fond** (`== settings`) : « background constraints: wifi only yes/no, charging only yes/no ». Les deux la retiennent jusqu'a la prochaine charge sur Wi-Fi : sur un telephone qu'on ne charge qu'une nuit, cela fait un passage par jour au mieux. Lecture des reglages : rien a depenser.
+- **Les passages de fond par jour** (`PassDays`, `PassLog.countDay/perDay`) : un compteur par jour local, quatorze jours, ne comptant que le travail planifie (pas l'ouverture de l'appli, pas un test). Un jour sans passage vaut zero une fois le compte commence ; avant, c'est « pas compte », jamais un zero invente. La ligne dit aussi le nombre attendu (24 / intervalle). **Il voyage dans l'ecriture que fait deja chaque passage** (le test `theCountTravelsInTheSameWriteAsTheLog` verifie qu'il n'y a qu'une ecriture, la meme qu'avant) : pas d'ecriture de plus, une centaine d'octets dans le fichier d'etat.
+- **Ce que le planificateur d'Android dit de la veille** (`Scheduler.status`, `== watch`) : l'etat du travail (ENQUEUED = il attend son heure ou ses contraintes), la prochaine heure prevue, les contraintes posees, et **la raison de son dernier arret** (Android 12+ : contrainte de charge ou de reseau non remplie, restriction de batterie, seau de veille, quota...). C'est la ligne qui designe le coupable, la ou les compteurs disent seulement « combien ». Une lecture de la base de WorkManager, **faite uniquement quand on appuie sur « Partager le diagnostic »**, hors du fil principal : rien ne tourne en fond pour la produire.
+- Aucun reveil, aucune tache, aucun acces reseau ni ecriture supplementaire ; les contraintes de la veille ne changent pas. Rien de personnel dans le diagnostic (le test `itCarriesNothingPersonal` passe toujours).
+- Tests : `PassLogTest` (+6 : seul le fond est compte, jour local et non UTC, quatorze jours, zero contre inconnu, une seule ecriture, un ancien etat se charge), `DiagnosticTest` (+3 : contraintes, compte, planificateur, raisons d'arret, repli quand rien n'est compte).
+- A faire apres l'installation : laisser tourner un jour ou deux, puis « Partager le diagnostic » et le renvoyer. Les lignes `background passes per day` et `scheduler last stop` diront ce qui retient la veille.
+
 ## Appli 1.49.2 -- 2026-12-17 (extension 2.126.0)
 
 **Des jaquettes qui arrivent, et une interface qui ne coupe plus les mots**

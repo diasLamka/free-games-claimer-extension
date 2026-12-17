@@ -27,7 +27,47 @@ object Diagnostic {
         val stateOrigin: StateStore.Origin = StateStore.Origin.FILE,
         val restrictions: Restrictions.Snapshot? = null,
         val perf: Perf? = null,
+        /** Ce que le planificateur d'Android dit de la veille de fond (1.49.3). */
+        val work: WorkStatus? = null,
     )
+
+    /**
+     * La veille de fond vue du planificateur (1.49.3) : l'etat (ENQUEUED = en attente de son heure ou de ses contraintes), la prochaine
+     * heure prevue, les contraintes posees, et la raison du dernier arret (un entier d'Android 12+, voir `stopReasonName`).
+     */
+    data class WorkStatus(
+        val state: String,
+        val nextAt: Long? = null,
+        val attempts: Int = 0,
+        val stopReason: Int = STOP_NOT_STOPPED,
+        val network: String = "CONNECTED",
+        val charging: Boolean = false,
+        val batteryNotLow: Boolean = false,
+    )
+
+    const val STOP_NOT_STOPPED = -256
+
+    /** Les raisons d'arret de WorkManager (`WorkInfo.STOP_REASON_*`, Android 12+) : un nom lisible, pas un numero. */
+    fun stopReasonName(code: Int): String = when (code) {
+        STOP_NOT_STOPPED -> "not stopped"
+        -512 -> "unknown"
+        1 -> "cancelled by the app"
+        2 -> "preempted"
+        3 -> "timeout"
+        4 -> "device state"
+        5 -> "constraint: battery not low"
+        6 -> "constraint: charging"
+        7 -> "constraint: connectivity"
+        8 -> "constraint: device idle"
+        9 -> "constraint: storage not low"
+        10 -> "quota"
+        11 -> "background restriction"
+        12 -> "app standby"
+        13 -> "user"
+        14 -> "system processing"
+        15 -> "launch time estimate changed"
+        else -> "code $code"
+    }
 
     /**
      * Ce que l'appli coute, mesure sur ce telephone (1.49.0) : des durees et des tailles, jamais un contenu. C'est ce qui dit si le
@@ -40,7 +80,8 @@ object Diagnostic {
         val processAgeMs: Long? = null,
     )
 
-    fun env(context: Context): Env = Env(
+    /** `work` : lu hors du fil principal par l'appelant (`Scheduler.status`), pas ici -- c'est une lecture de base de donnees. */
+    fun env(context: Context, work: WorkStatus? = null): Env = Env(
         appVersion = BuildConfig.VERSION_NAME, versionCode = BuildConfig.VERSION_CODE, engineVersion = BuildConfig.ENGINE_VERSION,
         androidRelease = Build.VERSION.RELEASE, sdk = Build.VERSION.SDK_INT, device = Build.MANUFACTURER + " " + Build.MODEL,
         notificationsAllowed = Notifier.allowed(context),
@@ -49,6 +90,7 @@ object Diagnostic {
         stateOrigin = Graph.store.origin,
         restrictions = Restrictions.read(context),
         perf = Perf(Graph.store.stats, Startup.appInitMs, Startup.firstFrameMs, Startup.processAgeMs),
+        work = work,
     )
 
     private fun iso(t: Long): String = java.time.Instant.ofEpochMilli(t).truncatedTo(java.time.temporal.ChronoUnit.SECONDS).toString()
@@ -95,6 +137,8 @@ object Diagnostic {
         val c = s.settings
         line("== settings")
         line("country ${c.country}, check every ${c.checkHours} h")
+        // Ce qui fait attendre la veille de fond (1.49.3) : « Wi-Fi seulement » et « en charge seulement » la retiennent jusqu'a la prochaine charge sur Wi-Fi.
+        line("background constraints: wifi only ${yes(c.wifiOnly)}, charging only ${yes(c.chargingOnly)}")
         line("claim on open: ${yes(c.claimOnOpen)}")
         line("claim in background: ${yes(c.claimInBackground)}")
         line("claim epic ${yes(c.claimEpic)}, gog ${yes(c.claimGog)}, amazon ${yes(c.claimAmazon)}, steam ${yes(c.claimSteam)}")
@@ -108,6 +152,19 @@ object Diagnostic {
         PassLog.cost(s.watchLog, now).takeIf { it.passes > 0 }?.let { c ->
             line("work last 24 h: " + (if (c.atLeast) "at least " else "") + "${c.passes} passes, ${PassLog.duration(c.ms)}")
         }
+        // Les passages de fond par jour (1.49.3) : le journal ci-dessous est plein des ouvertures de l'appli, ceci ne compte que le travail planifie.
+        val expected = (24 / c.checkHours.coerceIn(1, 24)).coerceAtLeast(1)
+        val days = PassLog.perDay(s.passDays, now)
+        if (days.isEmpty()) line("background passes per day: not counted yet")
+        else {
+            line("background passes per day (about $expected expected, counted since ${s.passDays.since}, today first):")
+            line(days.joinToString(", ") { (d, n) -> "${d.substring(5)} $n" })
+        }
+        env.work?.let { w ->
+            line("scheduler: ${w.state}" + (w.nextAt?.let { ", next run ${iso(it)} (in ${age(now, it)})" } ?: "") + ", attempts ${w.attempts}")
+            line("scheduler constraints: network ${w.network}, charging ${yes(w.charging)}, battery not low ${yes(w.batteryNotLow)}")
+            line("scheduler last stop: ${stopReasonName(w.stopReason)}")
+        } ?: line("scheduler: no work found")
         line("passes (newest first, ${s.watchLog.size}):")
         if (s.watchLog.isEmpty()) line("- none recorded")
         for (r in s.watchLog) {

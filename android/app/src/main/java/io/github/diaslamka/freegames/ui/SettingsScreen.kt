@@ -118,6 +118,7 @@ fun SettingsScreen(
     open: List<String> = emptyList(),
 ) {
     val s = state.settings
+    val shareScope = rememberCoroutineScope()
     var steamWarning by remember { mutableStateOf(false) }
     var clearConfirm by remember { mutableStateOf(false) }
     var backgroundInfo by remember { mutableStateOf(false) }
@@ -147,7 +148,11 @@ fun SettingsScreen(
                     Scheduler.testNow(context)
                     android.widget.Toast.makeText(context, context.getString(R.string.health_test_started), android.widget.Toast.LENGTH_LONG).show()
                 }, onShareDiagnostic = {
-                    shareText(context, io.github.diaslamka.freegames.data.Diagnostic.build(state, io.github.diaslamka.freegames.data.Diagnostic.env(context), System.currentTimeMillis()), context.getString(R.string.diag_subject))
+                    // L'etat du planificateur est une lecture de base de donnees : hors du fil principal, puis le partage.
+                    shareScope.launch {
+                        val work = withContext(Dispatchers.IO) { Scheduler.status(context) }
+                        shareText(context, io.github.diaslamka.freegames.data.Diagnostic.build(state, io.github.diaslamka.freegames.data.Diagnostic.env(context, work), System.currentTimeMillis()), context.getString(R.string.diag_subject))
+                    }
                 })
                     },
         Entry(

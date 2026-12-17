@@ -154,6 +154,26 @@ object Scheduler {
         )
     }
 
+    /**
+     * Ce que le planificateur d'Android dit de la veille de fond (1.49.3) : son etat, quand il la relancera, les contraintes posees
+     * dessus, et pourquoi il l'a arretee la derniere fois (contrainte non remplie, restriction de batterie, seau de veille...).
+     * Une lecture de la base de WorkManager, a faire hors du fil principal, et seulement quand on partage le diagnostic : rien
+     * ne tourne en fond pour la produire. Null sans planificateur (environnement de test) ou sans travail pose.
+     */
+    fun status(context: Context): io.github.diaslamka.freegames.data.Diagnostic.WorkStatus? {
+        val info = runCatching { manager(context)?.getWorkInfosForUniqueWork(PERIODIC)?.get()?.firstOrNull() }.getOrNull() ?: return null
+        val c = info.constraints
+        return io.github.diaslamka.freegames.data.Diagnostic.WorkStatus(
+            state = info.state.name,
+            nextAt = info.nextScheduleTimeMillis.takeIf { it != Long.MAX_VALUE && it > 0 },
+            attempts = info.runAttemptCount,
+            stopReason = info.stopReason,
+            network = c.requiredNetworkType.name,
+            charging = c.requiresCharging(),
+            batteryNotLow = c.requiresBatteryNotLow(),
+        )
+    }
+
     /** Il reste des jeux apres un passage de fond : on revient dans un quart d'heure. */
     fun soon(context: Context) {
         val req = OneTimeWorkRequestBuilder<WatchWorker>()
