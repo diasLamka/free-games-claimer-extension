@@ -6,6 +6,7 @@ import io.github.diaslamka.freegames.model.AppState
 import io.github.diaslamka.freegames.model.Offer
 import io.github.diaslamka.freegames.model.SourceStatus
 import io.github.diaslamka.freegames.model.Stores
+import io.github.diaslamka.freegames.model.Upcoming
 import io.github.diaslamka.freegames.notify.Digest
 import io.github.diaslamka.freegames.notify.Notifier
 import io.github.diaslamka.freegames.sources.Countries
@@ -53,6 +54,14 @@ object Watcher {
             !o.isExpired(now) && !(o.source == GamerPowerSource.NAME && ("${o.store}:${o.normalisedTitle}" in native || sameEpicWindow(o, nativeOffers)))
         }
     }
+
+    /**
+     * Les devoilements de jeux mystere a suivre (1.49.1) : le debut des trois prochaines offres annoncees dont le titre est celui
+     * d'un jeu mystere (« Mystery Game 3 - Holiday Sale 2026 »). Les autres annonces gardent la seule verification de l'ouverture :
+     * leur jeu est dans le flux d'Epic des l'ouverture.
+     */
+    fun mysteryReveals(upcoming: List<Upcoming>, now: Long): List<Long> =
+        upcoming.filter { it.start > now && Scheduler.isMystery(it.title) }.map { it.start }.distinct().sorted().take(3)
 
     /** Epic donne ses titres dans la langue du pays, l'agregateur en anglais : le meme jeu n'a pas le meme titre (1.41.0). */
     private const val SAME_END_MS = 36 * 3_600_000L
@@ -181,6 +190,9 @@ object Watcher {
         runCatchingSuspend { io.github.diaslamka.freegames.widget.FreeNowWidget.refresh(context) }
         // Depuis la veille ("fond"), sans remplacer : c'est peut-etre le passage d'une ouverture, et il tourne sous ce nom.
         after.upcoming.firstOrNull()?.let { Scheduler.checkAt(context, it.start + 90_000, replace = reason == "ecran") }
+        // Un jeu mystere (1.49.1) : l'agregateur n'a le jeu que quelques minutes apres son devoilement, bien apres la verification
+        // de 90 secondes. Deux passages de plus, sous des noms a eux : voir Scheduler.afterOpening.
+        mysteryReveals(after.upcoming, now).forEach { Scheduler.afterOpening(context, it) }
         runCatchingSuspend { RelayLink.alive(context, System.currentTimeMillis()) }
         // La sentinelle (1.27.0) : la veille vient de tourner, son alarme est repoussee.
         io.github.diaslamka.freegames.notify.Watchdog.arm(context, Graph.store.value, System.currentTimeMillis())

@@ -4,6 +4,20 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.49.1 -- 2026-12-17 (extension inchangee, 2.125.0)
+
+**Les jeux mystere d'Epic : deux passages de plus apres chaque devoilement**
+
+Demande : les jeux mystere de fin d'annee (un par jour, caches jusqu'a l'ouverture) sont-ils trouves ? Constat sur le flux d'Epic, relu le 17 decembre :
+- **Avant l'ouverture, il n'y a rien a trouver.** Le flux public donne « Mystery Game 3 - Holiday Sale 2026 » avec un identifiant de page vide ; l'element garde le meme identifiant et se remplit au devoilement (« Mystery Game 2 » est devenu « My Time at Sandrock »). Rien n'est fouille hors du flux public.
+- **Apres l'ouverture, le jeu est dans le flux d'Epic, mais l'appli l'ecarte** : son prix d'origine y est 0 (« gratuit de toute facon »), et rien n'y dit sa valeur. Elle le recoit par l'agregateur GamerPower, avec sa valeur, **cinq a sept minutes plus tard** (deux releves : 4 min 49 s et 6 min 42 s). Le passage que l'appli programme a l'ouverture (+90 s) tombe trop tot : le jeu n'etait vu qu'au passage suivant, des heures plus tard -- et la veille de fond tourne rarement sur certains telephones.
+
+- **Deux passages de plus par jeu mystere annonce** (`Scheduler.afterOpening`, `Watcher.mysteryReveals`) : 8 et 20 minutes apres l'ouverture. Seules les annonces dont le titre est celui d'un jeu mystere (« Mystery Game », « Jeu mystere », « Misterio ») sont suivies, les trois prochaines. Les autres annonces gardent leur seul passage de 90 secondes : leur jeu est dans le flux d'Epic des l'ouverture.
+- **Un nom par devoilement et par delai** (`apres-ouverture-<debut>-<minutes>`) : un passage qui tourne sous l'un de ces noms ne bloque pas la pose des suivants (`KEEP` ignore une demande tant qu'un travail du meme nom court), et reposer le meme devoilement ne double rien. Un devoilement passe ou a plus de huit jours ne pose rien. Les contraintes des reglages (Wi-Fi, charge) s'appliquent comme pour tout passage de veille.
+- **L'extension n'a pas ce defaut** : son ordonnanceur repasse toutes les 7 minutes pendant 30 minutes autour de chaque ouverture annoncee. Elle est inchangee.
+- **Non fait, a dessein** : lire le jeu mystere directement dans le flux d'Epic. Il n'y a pas de valeur (le filtre de valeur refuserait la recuperation automatique) et la deduplication ferait disparaitre la version de l'agregateur, la seule qui l'a. A concevoir a part.
+- Tests : `SchedulerTest` (5 de plus : deux passages armes une fois, devoilement passe ou lointain, un passage d'ouverture ne bloque pas la pose, le delai tombe apres la publication de l'agregateur, seuls les titres de jeu mystere), `MysteryRevealTest` (3).
+
 ## Appli 1.49.0 -- 2026-12-16 (extension inchangee, 2.125.0)
 
 **Mesurer ce que l'appli coute, et ecrire son etat une fois par passage au lieu d'une douzaine de fois**

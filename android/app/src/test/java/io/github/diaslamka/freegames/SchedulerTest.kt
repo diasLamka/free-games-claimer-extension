@@ -14,6 +14,7 @@ import androidx.work.testing.WorkManagerTestInitHelper
 import io.github.diaslamka.freegames.work.Scheduler
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -147,5 +148,59 @@ class SchedulerTest {
         val after = opening().single()
         assertTrue(after.id != first)
         assertEquals(WorkInfo.State.ENQUEUED, after.state)
+    }
+
+    // --- Le devoilement d'un jeu mystere (1.49.1) ---
+
+    private fun waitingNamed(name: String) = manager.getWorkInfosForUniqueWork(name).get()
+
+    private fun followUps(start: Long) = Scheduler.AFTER_REVEAL_MS.map { waitingNamed(Scheduler.followUpName(start, it)) }
+
+    @Test
+    fun aMysteryRevealArmsTwoFollowUpsAndPostingItAgainDoublesNothing() {
+        val start = System.currentTimeMillis() + 3 * 3_600_000L
+        Scheduler.afterOpening(context, start)
+        val first = followUps(start).map { it.single() }
+        assertEquals(2, first.size)
+        assertTrue(first.all { it.state == WorkInfo.State.ENQUEUED })
+        // Chaque passage de la veille repose le meme devoilement : ce qui attend reste.
+        Scheduler.afterOpening(context, start)
+        assertEquals(first.map { it.id }, followUps(start).map { it.single().id })
+    }
+
+    @Test
+    fun aRevealThatIsPastOrTooFarAwayArmsNothing() {
+        val past = System.currentTimeMillis() - 3_600_000L
+        val far = System.currentTimeMillis() + 9 * 24 * 3_600_000L
+        Scheduler.afterOpening(context, past)
+        Scheduler.afterOpening(context, far)
+        for (start in listOf(past, far)) assertTrue(followUps(start).all { it.isEmpty() })
+    }
+
+    @Test
+    fun aFollowUpIsNotBlockedByTheOpeningPassThatArmsIt() {
+        // Le passage de 90 secondes tourne sous le nom de l'ouverture ; les passages suivants ont leurs noms : KEEP ne les ignore pas.
+        val pass = OneTimeWorkRequestBuilder<LongPass>().build()
+        manager.enqueueUniqueWork(Scheduler.OPENING, ExistingWorkPolicy.REPLACE, pass).result.get()
+        assertTrue(LongPass.started.await(10, TimeUnit.SECONDS))
+        val start = System.currentTimeMillis() + 24 * 3_600_000L
+        Scheduler.afterOpening(context, start)
+        assertEquals(WorkInfo.State.RUNNING, state(pass.id))
+        assertTrue(followUps(start).all { it.single().state == WorkInfo.State.ENQUEUED })
+        LongPass.release.countDown()
+        awaitState(pass.id, WorkInfo.State.SUCCEEDED)
+    }
+
+    @Test
+    fun theFirstFollowUpComesAfterTheAggregatorHasPublished() {
+        // Mesure sur deux devoilements (1.49.1) : l'agregateur publie le jeu 5 a 7 minutes apres. Avant, on regarde trop tot.
+        assertTrue(Scheduler.AFTER_REVEAL_MS.first() > 7 * 60_000L)
+        assertTrue(Scheduler.AFTER_REVEAL_MS.sorted() == Scheduler.AFTER_REVEAL_MS)
+    }
+
+    @Test
+    fun onlyAMysteryTitleIsFollowed() {
+        for (t in listOf("Mystery Game 3 - Holiday Sale 2026", "MYSTERY GAME", "Jeu myst\u00e8re", "Juego Misterio")) assertTrue(t, Scheduler.isMystery(t))
+        for (t in listOf("Hades", "Cardpocalypse Standard Edition", "")) assertFalse(t, Scheduler.isMystery(t))
     }
 }

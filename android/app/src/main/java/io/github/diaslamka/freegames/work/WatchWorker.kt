@@ -179,6 +179,38 @@ object Scheduler {
         manager(context)?.enqueueUniqueWork(DIGEST, if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP, req)
     }
 
+    /** Combien de temps apres le devoilement d'un jeu mystere on repasse : l'agregateur le publie cinq a sept minutes plus tard (deux releves). */
+    internal val AFTER_REVEAL_MS = listOf(8 * 60_000L, 20 * 60_000L)
+
+    /** Le nom du passage qui suit le devoilement qui commence a `start` : un par devoilement et par delai, jamais deux fois le meme. */
+    internal fun followUpName(start: Long, afterMs: Long): String = "apres-ouverture-$start-${afterMs / 60_000}"
+
+    private val MYSTERY = Regex("myst[e\\u00e8]r|misterio", RegexOption.IGNORE_CASE)
+
+    /** Le titre d'un jeu mystere d'Epic, avant son devoilement : « Mystery Game 3 - Holiday Sale 2026 », « Jeu mystere »... */
+    fun isMystery(title: String): Boolean = MYSTERY.containsMatchIn(title)
+
+    /**
+     * Les passages qui suivent le devoilement d'un jeu mystere (1.49.1). Epic ne donne le jeu que dans un flux qui ne dit ni sa valeur ni
+     * qu'il est a garder ; l'agregateur le publie quelques minutes apres, avec sa valeur. Le passage de 90 secondes (`checkAt`) arrive
+     * trop tot : sans ces deux-la, le jeu n'est vu qu'au passage suivant, des heures plus tard.
+     *
+     * Un nom par devoilement et par delai : un passage qui tourne sous un de ces noms ne bloque pas la pose des suivants (`KEEP` ignore une
+     * demande tant qu'un travail du meme nom court), et poser deux fois le meme devoilement ne double rien.
+     */
+    fun afterOpening(context: Context, start: Long, now: Long = System.currentTimeMillis()) {
+        val m = manager(context) ?: return
+        for (after in AFTER_REVEAL_MS) {
+            val delay = start + after - now
+            if (delay <= 0 || delay > 8L * 24 * 3_600_000) continue
+            val req = OneTimeWorkRequestBuilder<WatchWorker>()
+                .setInitialDelay(delay, TimeUnit.MILLISECONDS)
+                .setConstraints(current())
+                .build()
+            m.enqueueUniqueWork(followUpName(start, after), ExistingWorkPolicy.KEEP, req)
+        }
+    }
+
     /** Resume coupe : plus rien a reveiller. */
     fun cancelDigest(context: Context) {
         manager(context)?.cancelUniqueWork(DIGEST)
