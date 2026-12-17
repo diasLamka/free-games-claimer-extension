@@ -428,6 +428,7 @@ S = {
  'share_no_end': ('no end date', 'sans date de fin', 'ohne Enddatum', 'sin fecha de fin'),
  'share_upcoming': ('Coming soon on Epic:', 'Bientôt sur Epic :', 'Bald bei Epic:', 'Pronto en Epic:'),
  'share_from': ('from %1$s', 'à partir du %1$s', 'ab %1$s', 'desde el %1$s'),
+ 'mystery_game': ('Mystery game %1$s', 'Jeu mystère %1$s', 'Mystery-Spiel %1$s', 'Juego misterioso %1$s'),
  'teach_help': ('%1$s: I did not recognise the button. Tap it once in the page below, I will remember — or tell me you already own it, or that it is no longer free.', "%1$s : je n'ai pas reconnu le bouton. Touche-le une fois dans la page ci-dessous, je m'en souviendrai — ou dis-moi que le jeu est déjà à toi, ou qu'il n'est plus offert.", '%1$s: Ich habe den Button nicht erkannt. Tippe ihn einmal auf der Seite unten an, ich merke es mir — oder sag mir, dass du das Spiel schon hast oder dass es nicht mehr gratis ist.', '%1$s: no reconocí el botón. Tócalo una vez en la página de abajo y lo recordaré — o dime que ya lo tienes, o que ya no es gratis.'),
  'verdict_teach': ('Show me the button', 'Montre-moi le bouton', 'Zeig mir den Button', 'Enséñame el botón'),
  'update_banner': ('Version %1$s available', 'Version %1$s disponible', 'Version %1$s verfügbar', 'Versión %1$s disponible'),

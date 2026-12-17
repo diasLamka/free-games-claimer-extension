@@ -30,7 +30,7 @@ object ShareText {
         if (next.isNotEmpty()) {
             lines += listOf("", context.getString(R.string.share_upcoming))
             for (w in next) {
-                lines += "• " + listOf(w.title, context.getString(R.string.share_from, Fmt.dateTime(w.start))).joinToString(" — ")
+                lines += "• " + listOf(UpcomingText.title(context, w), context.getString(R.string.share_from, Fmt.dateTime(w.start))).joinToString(" — ")
                 w.url?.let { lines += "  $it" }
             }
         }

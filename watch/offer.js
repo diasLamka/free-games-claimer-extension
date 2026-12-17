@@ -143,6 +143,24 @@ export function sizedImage(url, width) {
   return `${url}?resize=1&w=${w}`;
 }
 
+/* Le titre d'un jeu mystere d'Epic avant son devoilement : « Mystery Game 3 »,
+   suivi ou non d'un nom de campagne (« - Holiday Sale 2026 »). */
+const MYSTERY_TITLE = /^\s*mystery\s+game\b\s*#?\s*(\d*)(?!\w)/i;
+
+/**
+ * Le numero d'un jeu mystere (« 3 »), une chaine vide quand il n'en porte
+ * pas, ou null quand le titre n'est pas celui d'un jeu mystere. Sans numero,
+ * « Mystery Game » ne compte que seul ou suivi d'un nom de campagne
+ * (« Mystery Game - Holiday Sale ») : « Mystery Game Deluxe » est un vrai jeu.
+ */
+export function mysteryNumber(title) {
+  const m = MYSTERY_TITLE.exec(String(title || ''));
+  if (!m) return null;
+  const reste = String(title).slice(m[0].length).trim();
+  if (m[1] === '' && reste && !/^[-–—:|]/.test(reste)) return null;
+  return m[1];
+}
+
 /**
  * Le titre tel qu'on le MONTRE : sans le suffixe de l'agregateur.
  *
@@ -152,8 +170,15 @@ export function sizedImage(url, width) {
  * qui NOMME un magasin, et le mot final -- et une parenthese comme
  * « (Remastered) » reste a sa place. La donnee stockee, elle, ne change pas.
  */
-export function displayTitle(title) {
+export function displayTitle(title, mystery = null) {
   const brut = String(title || '');
+  /* Le jeu mystere d'Epic arrive avec un titre de marketing, en anglais quelle
+     que soit la langue de la boutique : « Mystery Game 3 - Holiday Sale 2026 ».
+     Qui sait dire ce titre dans sa langue le passe en second argument. */
+  if (typeof mystery === 'function') {
+    const n = mysteryNumber(brut);
+    if (n !== null) return String(mystery(n) || '').trim() || brut.trim();
+  }
   const propre = brut
     .replace(/\s*\(([^)]*)\)/g, (bloc, dedans) => (
       TITLE_SUFFIXES.some(([motif]) => motif.test(dedans)) ? '' : bloc))

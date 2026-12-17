@@ -167,7 +167,13 @@ export function upcomingEvents(windows, { now, label, storeLabel = (s) => s }) {
   const out = [];
   for (const w of windows || []) {
     if (!w || typeof w.start !== 'number' || w.start <= now) continue;
-    const titre = String(w.title || '').trim() || label.mystery;
+    /* Un jeu mystere qui porte deja son titre de marketing anglais
+       (« Mystery Game 3 - Holiday Sale 2026 ») se dit dans la langue de
+       l'agenda quand l'appelant sait le faire (`label.mysteryGame(titre)`
+       rend le titre dit, ou null) ; l'UID, lui, garde le titre d'origine pour
+       ne pas bouger. */
+    const brut = String(w.title || '').trim();
+    const titre = (brut && label.mysteryGame ? label.mysteryGame(brut) : null) || brut || label.mystery;
     /* Le titre fait l'UID quand il existe : si Epic decale l'heure, le
        prochain export deplace l'evenement au lieu d'en ajouter un second. Un
        jeu mystere n'a que son heure pour se distinguer. */

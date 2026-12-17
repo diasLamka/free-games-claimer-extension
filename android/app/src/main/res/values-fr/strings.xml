@@ -425,6 +425,7 @@
     <string name="share_no_end">sans date de fin</string>
     <string name="share_upcoming">Bientôt sur Epic :</string>
     <string name="share_from">à partir du %1$s</string>
+    <string name="mystery_game">Jeu mystère %1$s</string>
     <string name="teach_help">%1$s : je n\'ai pas reconnu le bouton. Touche-le une fois dans la page ci-dessous, je m\'en souviendrai — ou dis-moi que le jeu est déjà à toi, ou qu\'il n\'est plus offert.</string>
     <string name="verdict_teach">Montre-moi le bouton</string>
     <string name="update_banner">Version %1$s disponible</string>

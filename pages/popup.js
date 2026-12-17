@@ -17,7 +17,7 @@
  *     which is the only way a missing translation shows up before shipping.
  */
 import { t, translateDocument, setLocale, intlLocale } from '../lib/i18n.js';
-import { STORE_LABELS, STORES, normaliseTitle, displayTitle, sizedImage } from '../watch/offer.js';
+import { STORE_LABELS, STORES, normaliseTitle, displayTitle as plainTitle, mysteryNumber, sizedImage } from '../watch/offer.js';
 import {
   preview, judge, REASONS, readWorth, isExtraContent, baseGameMissing,
 } from '../watch/filters.js';
@@ -96,6 +96,11 @@ import { autonomyReport, LEVEL as AUT_LEVEL, BLOCK as AUT_BLOCK, WINDOW_DAYS as 
 import {
   KEY_SESSIONS, SESSION, PROBED_STORES, LOGIN_URLS, readSession, summarise, isStale,
 } from '../watch/session.js';
+
+/* Le titre tel que le popup le montre. Le jeu mystere d'Epic arrive avec un
+   titre de marketing en anglais (« Mystery Game 3 - Holiday Sale 2026 ») : on
+   le dit dans la langue choisie, et plus court, pour qu'il tienne sur la ligne. */
+const displayTitle = (title) => plainTitle(title, (n) => t('mysteryGame', n));
 
 const api = (typeof browser !== 'undefined' && browser.runtime) ? browser : chrome;
 /* Les liens vers les magasins s'ouvrent dans la langue du reglage (watch/localize.js). */
@@ -1765,7 +1770,7 @@ function renderUpcoming(all) {
      * apprendrait a se mefier de tous les autres. */
     const row = el(w.url ? 'button' : 'div', `row${w.url ? ' go' : ''}`);
     if (w.url) {
-      row.title = t('upcomingOpen', w.title || '');
+      row.title = t('upcomingOpen', displayTitle(w.title || ''));
       row.addEventListener('click', () => openTab(w.url));
     }
     /* La meme grammaire qu'une carte de jeu, en plus sobre : la jaquette,
@@ -1773,7 +1778,7 @@ function renderUpcoming(all) {
        part, une fleche qui le dit sans avoir a survoler. */
     const art = el('span', 'soon-art');
     if (w.image) art.append(thumb(w.image));
-    else art.append(el('span', 'letter', (w.title || '?').trim().charAt(0).toUpperCase()));
+    else art.append(el('span', 'letter', mysteryNumber(w.title) !== null ? '?' : (w.title || '?').trim().charAt(0).toUpperCase()));
     row.append(art);
     const body = el('span', 'soon-body');
     body.append(el('span', 'label', w.title ? displayTitle(w.title) : t('upcomingUnannounced')));
@@ -4462,6 +4467,7 @@ document.getElementById('export-ics').addEventListener('click', async () => {
       starting: (title, store) => t('icsStarting', withStore(title, store)),
       code: (title, store) => t('icsCode', withStore(title, store)),
       mystery: t('upcomingUnannounced'),
+      mysteryGame: (title) => (mysteryNumber(title) === null ? null : t('mysteryGame', mysteryNumber(title))),
       untitled: t('untitledGame'),
     },
   };

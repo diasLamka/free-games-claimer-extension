@@ -426,6 +426,7 @@
     <string name="share_no_end">no end date</string>
     <string name="share_upcoming">Coming soon on Epic:</string>
     <string name="share_from">from %1$s</string>
+    <string name="mystery_game">Mystery game %1$s</string>
     <string name="teach_help">%1$s: I did not recognise the button. Tap it once in the page below, I will remember — or tell me you already own it, or that it is no longer free.</string>
     <string name="verdict_teach">Show me the button</string>
     <string name="update_banner">Version %1$s available</string>

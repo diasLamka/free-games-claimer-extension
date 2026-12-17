@@ -158,6 +158,9 @@
   "upcomingUnannounced": {
     "message": "Titre pas encore annoncé"
   },
+  "mysteryGame": {
+    "message": "Jeu mystère $1"
+  },
   "upcomingOpen": {
     "message": "Ouvrir $1 sur la boutique"
   },

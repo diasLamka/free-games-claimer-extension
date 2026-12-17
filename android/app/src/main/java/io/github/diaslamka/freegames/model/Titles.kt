@@ -43,6 +43,22 @@ object Titles {
         rx("\\blegacy\\s*games?\\b") to Stores.LEGACY,
     )
 
+    private val MYSTERY = Regex("^\\s*mystery\\s+game\\b\\s*#?\\s*(\\d*)(?!\\w)", RegexOption.IGNORE_CASE)
+
+    /**
+     * Le numero d'un jeu mystere d'Epic (« Mystery Game 3 - Holiday Sale 2026 » -> « 3 »), une chaine vide
+     * quand il n'en porte pas, ou null quand le titre n'est pas celui d'un jeu mystere. Sans numero,
+     * « Mystery Game » ne compte que seul ou suivi d'un nom de campagne : « Mystery Game Deluxe » est un
+     * vrai jeu. Meme regle que watch/offer.js (mysteryNumber).
+     */
+    fun mysteryNumber(title: String?): String? {
+        val brut = title.orEmpty()
+        val m = MYSTERY.find(brut) ?: return null
+        val reste = brut.substring(m.range.last + 1).trim()
+        if (m.groupValues[1].isEmpty() && reste.isNotEmpty() && reste[0] !in "-\u2013\u2014:|") return null
+        return m.groupValues[1]
+    }
+
     /** Le titre a afficher : sans « (Epic Games) », sans « Giveaway ». */
     fun display(title: String?): String {
         val brut = title.orEmpty()

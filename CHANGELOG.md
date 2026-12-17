@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.49.5 -- 2026-12-17 (extension 2.127.0)
+
+**Le jeu mystere d'Epic se lit dans la langue de l'application, et tient sur la ligne**
+
+Demande : la ligne « Bientot gratuit » du popup affichait « Mystery Game 3 ... » (coupe) en anglais, dans une interface francaise. Epic nomme ses jeux mystere d'un titre de marketing, « Mystery Game 3 - Holiday Sale 2026 », identique quelle que soit la langue de la boutique (verifie avec `locale=fr-FR` : il ne change pas). Il n'y a donc rien a recuperer cote Epic : c'est a l'affichage de le dire.
+
+- **Le titre dit dans la langue choisie** : « Jeu mystere 3 » (fr), « Mystery game 3 » (en), « Mystery-Spiel 3 » (de), « Juego misterioso 3 » (es). Le nom de campagne (« Holiday Sale 2026 ») disparait : la date de la pastille dit deja quand. Nouveau message `mysteryGame` dans les quatre `_locales`, et `mystery_game` dans `tools/strings.py` pour l'appli.
+- **Reconnaissance prudente** (`mysteryNumber` dans `watch/offer.js`, `Titles.mysteryNumber` dans l'appli, meme regle des deux cotes) : « Mystery Game » suivi d'un numero, ou seul, ou suivi d'un nom de campagne. « Mystery Game Deluxe », « Mystery Game 3D », « Mystery Games 2 » restent des titres de jeux et ne sont pas touches.
+- **Seul l'affichage change** : la donnee gardee reste le titre d'Epic (la detection des jeux mystere, les passages de rattrapage apres chaque devoilement et l'identifiant des evenements d'agenda continuent de le lire tel quel).
+- **Ou** : dans l'extension, le popup (toutes les listes de titres, l'infobulle de la ligne, une pastille « ? » a la place de la lettre quand il n'y a pas de jaquette), la liste a copier, le recap du jeudi et l'export d'agenda ; dans l'appli, la ligne des ouvertures annoncees et le texte partage.
+- Tests : `test/mystery-title.test.mjs` (8 : reconnaissance, faux positifs, quatre langues, liste a copier, recap, agenda sans UID qui bouge, branchement du popup), `MysteryTitleTest` (8, dont les quatre langues et le texte partage). Extension : 2169 tests ; appli : suite complete, 642 tests, 0 echec.
+
 ## Appli 1.49.4 -- 2026-12-17 (extension inchangee, 2.126.0)
 
 **Correction de la 1.49.3 : un appel de Java 9 que les Android 8 a 12 n'ont pas, et la meme erreur trouvee ailleurs dans l'appli**

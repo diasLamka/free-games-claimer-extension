@@ -59,6 +59,7 @@ import io.github.diaslamka.freegames.data.Ratings
 import io.github.diaslamka.freegames.data.Relay
 import io.github.diaslamka.freegames.data.Rules
 import io.github.diaslamka.freegames.data.Taste
+import io.github.diaslamka.freegames.data.UpcomingText
 import io.github.diaslamka.freegames.data.Verdicts
 import io.github.diaslamka.freegames.model.AppState
 import io.github.diaslamka.freegames.model.Offer
@@ -321,7 +322,9 @@ fun verdictText(verdict: String, details: String?): String {
 @Composable
 private fun UpcomingRow(w: Upcoming, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
     val b = LocalBrut.current
+    val context = LocalContext.current
     val at = Instant.ofEpochMilli(w.start).atZone(ZoneId.systemDefault())
+    val name = remember(w.title) { UpcomingText.title(context, w) }
     Row(
         modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp)
             .then(if (w.url != null) Modifier.clickableNoRipple { onOpen(w.url) } else Modifier),
@@ -337,7 +340,7 @@ private fun UpcomingRow(w: Upcoming, onOpen: (String) -> Unit, modifier: Modifie
         Box(Modifier.width(3.dp).height(64.dp).background(Color.Black))
         Cover(w.image, w.title, Stores.EPIC, Modifier.padding(start = 10.dp).width(78.dp).height(44.dp), letterSize = 18)
         Text(
-            w.title.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black,
+            name.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black,
             maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(horizontal = 10.dp),
         )
     }

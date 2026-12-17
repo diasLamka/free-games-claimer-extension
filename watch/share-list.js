@@ -39,9 +39,11 @@ export function composeShareList({
   t, storeLabel = (s) => s, dateText = (ms) => new Date(ms).toISOString(), dayText = dateText, worthText = () => null,
 }) {
   const lignes = [t('shareHeader', dayText(now)), ''];
+  /* Le jeu mystere d'Epic se dit dans la langue choisie, pas en anglais. */
+  const nom = (titre) => displayTitle(titre, (n) => t('mysteryGame', n));
 
   for (const o of offers.slice(0, MAX_GAMES)) {
-    const morceaux = [displayTitle(o.title), storeLabel(o.store) + (isExtraContent(o) ? ` · ${t('tagDlc')}` : '')];
+    const morceaux = [nom(o.title), storeLabel(o.store) + (isExtraContent(o) ? ` · ${t('tagDlc')}` : '')];
     const valeur = worthText(o);
     if (valeur) morceaux.push(valeur);
     morceaux.push(typeof o.end === 'number' ? t('shareUntil', dateText(o.end)) : t('shareNoEnd'));
@@ -55,7 +57,7 @@ export function composeShareList({
   if (bientot.length) {
     lignes.push('', t('shareUpcoming'));
     for (const w of bientot) {
-      lignes.push(`• ${[displayTitle(w.title), w.store ? storeLabel(w.store) : null, t('shareFrom', dateText(w.start))].filter(Boolean).join(' — ')}`);
+      lignes.push(`• ${[nom(w.title), w.store ? storeLabel(w.store) : null, t('shareFrom', dateText(w.start))].filter(Boolean).join(' — ')}`);
       const u = lien(w.url);
       if (u) lignes.push(`  ${u}`);
     }
@@ -65,7 +67,7 @@ export function composeShareList({
   if (essais.length) {
     lignes.push('', t('shareWeekends'));
     for (const w of essais) {
-      lignes.push(`• ${displayTitle(w.title)} — ${t('shareUntil', dateText(w.end))}`);
+      lignes.push(`• ${nom(w.title)} — ${t('shareUntil', dateText(w.end))}`);
       const u = lien(w.url);
       if (u) lignes.push(`  ${u}`);
     }

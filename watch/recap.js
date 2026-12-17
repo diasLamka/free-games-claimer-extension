@@ -161,7 +161,7 @@ export function composeRecap(recap, { t, storeLabel = (s) => s, total = null }) 
   const n = recap.claimed.length;
   /* Le titre tel que le popup l'affiche : « Dwarven Realms (Steam) Key
      Giveaway » de l'agregateur redevient « Dwarven Realms ». */
-  const nom = (x) => displayTitle(x || '');
+  const nom = (x) => displayTitle(x || '', (n) => t('mysteryGame', n));
   const title = n === 0 ? t('recapTitle') : t(n === 1 ? 'recapTitleOne' : 'recapTitleMany', String(n));
   const lines = [];
   // Une icone par ligne, pour les services qui savent les montrer (Telegram, 2.99.1).
