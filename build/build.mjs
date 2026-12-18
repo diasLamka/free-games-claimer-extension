@@ -308,7 +308,7 @@ for (const fichier of ['pages/popup.js', 'pages/journal.js', 'pages/sentinel.js'
  */
 /* Le code de la langue, et le dossier que Chrome lui attend : il veut « pt_BR »
    et « zh_CN », pas « pt » ni « zh ». Nos tables gardent le code court. */
-const DOSSIERS = { pt: 'pt_BR', zh: 'zh_CN' };
+const DOSSIERS = { pt: 'pt_BR', zh: 'zh_CN', es419: 'es_419', zhtw: 'zh_TW' };
 
 function lireLocale(code) {
   const brut = JSON.parse(readFileSync(join(ROOT, '_locales', DOSSIERS[code] || code, 'messages.json'), 'utf8'));
@@ -317,7 +317,7 @@ function lireLocale(code) {
   return table;
 }
 
-const LOCALES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'pl', 'ru', 'tr', 'zh'];
+const LOCALES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'pl', 'ru', 'tr', 'zh', 'es419', 'zhtw'];
 const tables = {};
 for (const code of LOCALES) tables[code] = lireLocale(code);
 

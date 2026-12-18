@@ -2922,10 +2922,10 @@
     "message": "Geprüft: Der Preis stammt vom Shop selbst oder wurde mit dem Steam-Preis abgeglichen. Zu bestätigen: von einer Drittseite angegeben, ohne Beleg. Abgezogen: so weit ein aufgeblähter Wert über dem Steam-Preis liegt."
   },
   "botHelp": {
-    "message": "Ich antworte auf: Status · Spiele · hol alles · Pause 3 (Urlaubsmodus, in Tagen) · weiter · warum <Spiel> · heute Abend · Stopp. Einlösecodes, Tokens und Passwörter gebe ich nie heraus."
+    "message": "Ich antworte auf: status · games · claim all · pause 3 (Urlaubsmodus, in Tagen) · resume · why <Spiel> · tonight · stop. Einlösecodes, Tokens und Passwörter gebe ich nie heraus."
   },
   "botUnknown": {
-    "message": "Das habe ich nicht verstanden. Schreib „Hilfe“ für die Liste."
+    "message": "Das habe ich nicht verstanden. Schreib „help“ für die Liste."
   },
   "botStale": {
     "message": "Ich war aus, als du geschrieben hast (vor $1). So alte Befehle führe ich nicht aus: schick sie noch einmal, falls sie noch gelten."
@@ -2982,7 +2982,7 @@
     "message": "Fertig: $1 geholt, $2 noch offen."
   },
   "botPauseBad": {
-    "message": "Wie viele Tage? Zum Beispiel „Pause 3“ (1 bis 60)."
+    "message": "Wie viele Tage? Zum Beispiel „pause 3“ (1 bis 60)."
   },
   "botPauseDone": {
     "message": "Urlaubsmodus für $1 Tag(e), bis $2. Ich bin still, hole aber weiter. Schreib „weiter“, um früher zurückzukehren."

@@ -118,9 +118,12 @@ test('l\'allemand et l\'espagnol sont livres, et suivis', () => {
   assert.equal(currentLocale(), 'de');
   assert.equal(intlLocale(), 'de-DE');
   uiLanguage = 'nl-NL';
-  setNavigator(['es-MX', 'en-US']);
+  setNavigator(['es-ES', 'en-US']);
   assert.equal(currentLocale(), 'es', 'un lecteur hispanophone sur un navigateur neerlandais');
   assert.equal(intlLocale(), 'es-ES');
+  setNavigator(['es-MX', 'en-US']);
+  assert.equal(currentLocale(), 'es419', 'l\'espagnol d\'Amerique latine a ses tables');
+  assert.equal(intlLocale(), 'es-419');
 });
 
 test('les durees ont leur unite en allemand et en espagnol', () => {

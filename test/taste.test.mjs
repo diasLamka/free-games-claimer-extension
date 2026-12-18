@@ -152,6 +152,11 @@ test('les requetes ne portent que des numeros de jeux, sans cookie, et rien que 
   assert.equal(tagLanguage('it'), 'italian');
   assert.equal(tagLanguage('zh-CN'), 'schinese');
   assert.equal(tagLanguage('nl'), 'english');
+  // Les langues de 2.134.0 : Steam sert l'espagnol latino et le chinois traditionnel a part ; le slovaque et le slovene, pas du tout.
+  assert.equal(tagLanguage('es419'), 'latam');
+  assert.equal(tagLanguage('zhtw'), 'tchinese');
+  assert.equal(tagLanguage('sk'), 'english');
+  assert.equal(tagLanguage('sl'), 'english');
 });
 
 /** Un faux Steam : rend les fiches du fixture, et note ce qu'on lui demande. */

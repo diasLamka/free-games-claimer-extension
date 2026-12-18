@@ -1,0 +1,3464 @@
+{
+  "appName": {
+    "message": "Free Games Auto-Claimer"
+  },
+  "appDesc": {
+    "message": "Encuentra juegos gratis en Epic Games Store, GOG, Amazon Luna y Steam, y los reclama por ti."
+  },
+  "workingLabel": {
+    "message": "Comprobando"
+  },
+  "tabsLabel": {
+    "message": "Vistas"
+  },
+  "tabGames": {
+    "message": "Juegos"
+  },
+  "tabCodes": {
+    "message": "Códigos"
+  },
+  "tabSettings": {
+    "message": "Configuración"
+  },
+  "searchPlaceholder": {
+    "message": "Buscar título o tienda"
+  },
+  "sortLabel": {
+    "message": "Ordenar por"
+  },
+  "sortEnding": {
+    "message": "Terminan antes"
+  },
+  "sortAdded": {
+    "message": "Más recientes"
+  },
+  "sortWorth": {
+    "message": "Mayor valor"
+  },
+  "sortStore": {
+    "message": "Por tienda"
+  },
+  "chipAll": {
+    "message": "Todos"
+  },
+  "chipsLabel": {
+    "message": "Filtrar por tienda"
+  },
+  "freeNow": {
+    "message": "Gratis ahora"
+  },
+  "claimAll": {
+    "message": "Reclamar todo"
+  },
+  "comingUp": {
+    "message": "Próximamente"
+  },
+  "alreadyClaimed": {
+    "message": "Ya reclamado"
+  },
+  "resetLog": {
+    "message": "Empezar de nuevo"
+  },
+  "resetLogHint": {
+    "message": "Vacía esta lista. Se reconstruye en tu próxima visita a cada tienda: los juegos que ya tienes vuelven como ya reclamados, no como fallos."
+  },
+  "undoResetLog": {
+    "message": "Lista vaciada. Se reconstruye en tu próxima visita a la tienda."
+  },
+  "codesToRedeem": {
+    "message": "Códigos por canjear"
+  },
+  "statusNeverRan": {
+    "message": "La vigilancia aún no se ha ejecutado."
+  },
+  "statusChecked": {
+    "message": "Comprobado $1"
+  },
+  "statusNext": {
+    "message": "siguiente $1"
+  },
+  "ago": {
+    "message": "hace $1"
+  },
+  "inFuture": {
+    "message": "en $1"
+  },
+  "durationDaysHours": {
+    "message": "$1 d $2 h"
+  },
+  "durationHoursMinutes": {
+    "message": "$1 h $2"
+  },
+  "durationMinutes": {
+    "message": "$1 min"
+  },
+  "never": {
+    "message": "nunca"
+  },
+  "checkNow": {
+    "message": "Comprobar ahora"
+  },
+  "checking": {
+    "message": "Comprobando..."
+  },
+  "emptyGames": {
+    "message": "No hay nada gratis a la vista. La vigilancia busca por su cuenta y te avisará."
+  },
+  "emptyGamesFiltered": {
+    "message": "Ninguna oferta coincide con esta búsqueda."
+  },
+  "emptyCodes": {
+    "message": "Nada que canjear. Los códigos de GOG y Microsoft obtenidos en Luna llegan aquí, con su fecha límite."
+  },
+  "emptyLog": {
+    "message": "Aún no se ha reclamado nada."
+  },
+  "emptySources": {
+    "message": "Aún no se ha consultado ninguna fuente."
+  },
+  "noEndDate": {
+    "message": "sin fecha de fin"
+  },
+  "alreadyOwned": {
+    "message": "en propiedad"
+  },
+  "openOfferTitle": {
+    "message": "Abrir la página de la oferta"
+  },
+  "pinTitle": {
+    "message": "Mantener arriba"
+  },
+  "unpinTitle": {
+    "message": "Dejar de mantener arriba"
+  },
+  "wishTitle": {
+    "message": "Vigilar este título"
+  },
+  "unwishTitle": {
+    "message": "Dejar de vigilar este título"
+  },
+  "wishSteamTitle": {
+    "message": "En tu lista de deseos de Steam: quítalo allí, o volverá en la próxima importación"
+  },
+  "claimThisTitle": {
+    "message": "Reclamar esta ahora"
+  },
+  "snoozeTitle": {
+    "message": "Apartar un tiempo"
+  },
+  "snoozedFor": {
+    "message": "en pausa $1"
+  },
+  "alsoFreeOn": {
+    "message": "también en $1"
+  },
+  "approxFrom": {
+    "message": "Convertido desde $1, al tipo del BCE de $2"
+  },
+  "upcomingUnannounced": {
+    "message": "Título aún no anunciado"
+  },
+  "mysteryGame": {
+    "message": "Juego misterioso $1"
+  },
+  "upcomingOpen": {
+    "message": "Abrir $1 en la tienda"
+  },
+  "summary": {
+    "message": "Resumen"
+  },
+  "foldTallyCount": {
+    "message": "$1 reclamados"
+  },
+  "tallyNone": {
+    "message": "Aún no se ha reclamado nada."
+  },
+  "tallyOne": {
+    "message": "$1 juego reclamado"
+  },
+  "tallyMany": {
+    "message": "$1 juegos reclamados"
+  },
+  "tallyValued": {
+    "message": ", $1 con precio conocido: $2"
+  },
+  "foldTallyAlready": {
+    "message": "$1 ya tuyos"
+  },
+  "tallyNoneTaken": {
+    "message": "La extensión aún no ha reclamado nada"
+  },
+  "tallyAlready": {
+    "message": " · $1 ya tuyos"
+  },
+  "claimForMe": {
+    "message": "Reclamar sin mí"
+  },
+  "foldClaimOn": {
+    "message": "automático"
+  },
+  "foldClaimOff": {
+    "message": "manual"
+  },
+  "autonomousLabel": {
+    "message": "Reclamar sin mí"
+  },
+  "autonomousHint": {
+    "message": "Abre una pestaña en segundo plano y se queda con la oferta"
+  },
+  "minWorthLabel": {
+    "message": "Reclamar solo a partir de"
+  },
+  "noThreshold": {
+    "message": "sin umbral"
+  },
+  "includeDlcLabel": {
+    "message": "Incluir el botín del juego"
+  },
+  "includeDlcHint": {
+    "message": "Skins, objetos y moneda de los agregadores. Los DLC que regalan Steam, Epic y GOG siempre se reclaman."
+  },
+  "tagDlc": {
+    "message": "DLC"
+  },
+  "filtersPreview": {
+    "message": "De $1 ofertas abiertas: $2 reclamables sin ti, $3 para ti."
+  },
+  "filtersPreviewNone": {
+    "message": "Ninguna oferta abierta ahora mismo."
+  },
+  "stores": {
+    "message": "Tiendas"
+  },
+  "foldStoresCount": {
+    "message": "$1 vigiladas"
+  },
+  "moreStores": {
+    "message": "Otras tiendas"
+  },
+  "moreStoresCount": {
+    "message": "$1 activas"
+  },
+  "moreStoresHint": {
+    "message": "Vigiladas y notificadas, nunca reclamadas por ti: no existe módulo de reclamación para estas tiendas."
+  },
+  "storeReady": {
+    "message": "lista"
+  },
+  "storeReadyCount": {
+    "message": "lista, $1 reclamados"
+  },
+  "storePaused": {
+    "message": "en pausa $1"
+  },
+  "storeAutoOff": {
+    "message": "automático desactivado"
+  },
+  "storeDetectOnly": {
+    "message": "solo detectada"
+  },
+  "storeOff": {
+    "message": "desactivada"
+  },
+  "watch": {
+    "message": "Vigilancia en segundo plano"
+  },
+  "foldSourcesCount": {
+    "message": "$1 fuentes"
+  },
+  "floorLabel": {
+    "message": "Comprobaciones mínimas al día"
+  },
+  "backgroundLabel": {
+    "message": "Seguir vigilando al cerrar el navegador"
+  },
+  "backgroundGranted": {
+    "message": "La vigilancia sigue funcionando al cerrar la última ventana, mientras la computadora esté encendida."
+  },
+  "backgroundOffered": {
+    "message": "La vigilancia solo funciona con el navegador abierto. Marca la casilla de arriba para que continúe."
+  },
+  "backgroundUnsupported": {
+    "message": "La vigilancia solo funciona con el navegador abierto. Este navegador no permite cambiarlo."
+  },
+  "predictionTitle": {
+    "message": "Próximas 24 horas"
+  },
+  "predictionLearning": {
+    "message": "Aún aprendiendo: necesita unas cuantas ofertas por fuente."
+  },
+  "predictionPeak": {
+    "message": "pico hacia las $1"
+  },
+  "predictionNothing": {
+    "message": "nada previsto antes de mañana"
+  },
+  "predictionBandTitle": {
+    "message": "Próximas 24 horas. Cuanto más brillante es una barra, más a menudo publica esta fuente a esa hora."
+  },
+  "now": {
+    "message": "ahora"
+  },
+  "plus24h": {
+    "message": "+24 h"
+  },
+  "notifications": {
+    "message": "Notificaciones"
+  },
+  "notifyModeLabel": {
+    "message": "Avisarme"
+  },
+  "notifyEvery": {
+    "message": "De cada oferta"
+  },
+  "notifyDigest": {
+    "message": "Un resumen diario"
+  },
+  "notifyOff": {
+    "message": "Nunca"
+  },
+  "quietLabel": {
+    "message": "Horas de silencio"
+  },
+  "quietHint": {
+    "message": "Retenidas, no descartadas: llegan después"
+  },
+  "quietFrom": {
+    "message": "De"
+  },
+  "quietTo": {
+    "message": "a"
+  },
+  "reminderLabel": {
+    "message": "Recordarme antes de que acabe una oferta, horas:"
+  },
+  "reminderOff": {
+    "message": "desactivado"
+  },
+  "onPagesIOpen": {
+    "message": "En las páginas que abro"
+  },
+  "epicAutoLabel": {
+    "message": "Epic: rotación semanal"
+  },
+  "lunaAutoLabel": {
+    "message": "Luna: reclamar en la página"
+  },
+  "lunaDlcLabel": {
+    "message": "Luna: contenido del juego"
+  },
+  "openEpic": {
+    "message": "Abrir Epic"
+  },
+  "openLuna": {
+    "message": "Abrir Luna"
+  },
+  "appearance": {
+    "message": "Apariencia"
+  },
+  "themeLabel": {
+    "message": "Tema"
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeDark": {
+    "message": "Oscuro"
+  },
+  "themeLight": {
+    "message": "Claro"
+  },
+  "languageLabel": {
+    "message": "Idioma"
+  },
+  "languageAuto": {
+    "message": "Idioma del navegador"
+  },
+  "countryLabel": {
+    "message": "País de la tienda"
+  },
+  "countryHint": {
+    "message": "Epic sirve sus precios y fechas para este país. GOG y GamerPower no aceptan ningún parámetro de país, así que este ajuste no los cambia. La moneda mostrada sigue esta elección."
+  },
+  "hideOwnedLabel": {
+    "message": "Ocultar los juegos que ya tengo"
+  },
+  "backup": {
+    "message": "Copia de seguridad"
+  },
+  "exportJson": {
+    "message": "Exportar JSON"
+  },
+  "exportCsv": {
+    "message": "Exportar CSV"
+  },
+  "exportIcs": {
+    "message": "Calendario (.ics)"
+  },
+  "exportIcsHint": {
+    "message": "Fin de las ofertas, próximas ofertas y códigos por canjear, para el calendario de tu celular. Exporta de nuevo para ver las ofertas siguientes: los recordatorios ya importados se actualizan, no se duplican."
+  },
+  "phoneLabel": {
+    "message": "Alertas en el celular (ntfy, Discord, Telegram)"
+  },
+  "phoneHint": {
+    "message": "Averías, captchas, juegos esperados y el resumen del jueves, enviados por ntfy, a un canal de Discord o a Telegram."
+  },
+  "phoneUrlLabel": {
+    "message": "Dirección del tema"
+  },
+  "phoneNewTopic": {
+    "message": "Nuevo tema"
+  },
+  "phoneCopy": {
+    "message": "Copiar"
+  },
+  "phoneCopied": {
+    "message": "Dirección copiada: pégala en la app ntfy"
+  },
+  "phoneTest": {
+    "message": "Enviar una prueba"
+  },
+  "phoneWishedLabel": {
+    "message": "También los juegos de mi lista de deseos"
+  },
+  "phoneTokenLabel": {
+    "message": "Token de acceso (servidor privado)"
+  },
+  "phoneSecretHint": {
+    "message": "En ntfy.sh, cualquiera que conozca el nombre del tema puede leer tus alertas: que sea largo y secreto. Nunca se envía un código de canje."
+  },
+  "phoneInvalid": {
+    "message": "Dirección no válida: usa https://servidor/tema"
+  },
+  "phoneDenied": {
+    "message": "Permiso denegado: las alertas siguen desactivadas"
+  },
+  "storeHostDenied": {
+    "message": "Permiso denegado: esta tienda sigue desactivada"
+  },
+  "phoneSent": {
+    "message": "Prueba enviada: mira tu celular"
+  },
+  "phoneFailed": {
+    "message": "Prueba no enviada: $1"
+  },
+  "phoneLastOk": {
+    "message": "Último envío: $1"
+  },
+  "phoneLastFailed": {
+    "message": "Último envío fallido, $1: $2"
+  },
+  "phoneIncidentTitle": {
+    "message": "Free Games te necesita"
+  },
+  "phoneKindSelector": {
+    "message": "$1 ha cambiado su página: la extensión no encuentra el botón"
+  },
+  "phoneKindSource": {
+    "message": "La fuente $1 lleva un tiempo fallando"
+  },
+  "phoneKindSession": {
+    "message": "$1: has cerrado sesión, vuelve a iniciarla en el navegador"
+  },
+  "phoneKindStalled": {
+    "message": "La vigilancia se ha detenido: abre el navegador de la computadora"
+  },
+  "phoneKindMuted": {
+    "message": "Tu computadora bloquea las notificaciones de la extensión"
+  },
+  "phoneWishedTitle": {
+    "message": "Un juego que esperas está gratis: $1"
+  },
+  "phoneTestTitle": {
+    "message": "Free Games: prueba recibida"
+  },
+  "phoneTestBody": {
+    "message": "Las alertas de la extensión llegarán aquí."
+  },
+  "deckVerified": {
+    "message": "Verificado en Steam Deck"
+  },
+  "deckPlayable": {
+    "message": "Jugable en Steam Deck"
+  },
+  "deckVerifiedShort": {
+    "message": "Deck ✓"
+  },
+  "deckPlayableShort": {
+    "message": "Deck ~"
+  },
+  "deckFilterLabel": {
+    "message": "Steam Deck"
+  },
+  "deckFilterAll": {
+    "message": "Steam Deck: todos"
+  },
+  "deckFilterPlayable": {
+    "message": "Jugable en Deck"
+  },
+  "deckFilterVerified": {
+    "message": "Verificado para Deck"
+  },
+  "updateTitle": {
+    "message": "Actualización"
+  },
+  "updateVersion": {
+    "message": "Versión $1, cargada desde tu carpeta."
+  },
+  "updateNow": {
+    "message": "Actualizar ahora"
+  },
+  "updateHint": {
+    "message": "Trae la última versión de GitHub a tu carpeta y recarga la extensión, sin esperar a la actualización de cada hora. Necesita el asistente que instala tools\\maj-auto.ps1 -Installer."
+  },
+  "updateWorking": {
+    "message": "Actualizando…"
+  },
+  "updateDenied": {
+    "message": "Permiso denegado: el botón necesita hablar con el asistente instalado en este PC."
+  },
+  "updateNoHost": {
+    "message": "Falta el asistente. En la carpeta de la extensión, ejecuta: $1"
+  },
+  "updateWrongId": {
+    "message": "El asistente no reconoce esta extensión. En la carpeta de la extensión, ejecuta: $1"
+  },
+  "updateNoGit": {
+    "message": "Git no está instalado en este PC."
+  },
+  "updateNotRepo": {
+    "message": "La carpeta de la extensión no es un clon de Git."
+  },
+  "updateModified": {
+    "message": "No se hizo nada: hay archivos modificados a mano en la carpeta. Se quedan como están."
+  },
+  "updateBranch": {
+    "message": "No se hizo nada: la carpeta no está en la rama main."
+  },
+  "updateDiverged": {
+    "message": "No se hizo nada: el historial de la carpeta difiere del de GitHub. El registro de actualización dice qué ejecutar."
+  },
+  "updateNetwork": {
+    "message": "No se puede acceder a GitHub. Inténtalo más tarde."
+  },
+  "updateBusyHost": {
+    "message": "Ya hay otra actualización en curso."
+  },
+  "updateFailed": {
+    "message": "La actualización falló: $1"
+  },
+  "updateReloading": {
+    "message": "Versión $1 descargada: la extensión se reinicia."
+  },
+  "updateAfterClaim": {
+    "message": "Versión $1 descargada. La extensión se reiniciará al terminar la reclamación en curso."
+  },
+  "updatePulled": {
+    "message": "Archivos actualizados, misma versión ($1): nada que recargar."
+  },
+  "updateUpToDate": {
+    "message": "Ya está al día ($1)."
+  },
+  "updatedTitle": {
+    "message": "Free Games Auto-Claimer actualizado"
+  },
+  "updatedBody": {
+    "message": "La versión $1 ya está en marcha."
+  },
+  "engReady": {
+    "message": "Listo"
+  },
+  "engSearching": {
+    "message": "Buscando…"
+  },
+  "engAutoWeeklyRunning": {
+    "message": "Rotación semanal: reclamando…"
+  },
+  "engUrlNotFound": {
+    "message": "Dirección no encontrada: $1"
+  },
+  "engEpicClaiming": {
+    "message": "Epic: reclamando…"
+  },
+  "engEpicPurchaseWaiting": {
+    "message": "Epic: ventana de compra abierta, esperando…"
+  },
+  "engEpicPurchaseStuck": {
+    "message": "Epic: la ventana de compra se quedó abierta"
+  },
+  "engEpicWrongPage": {
+    "message": "Página no encontrada: vuelve a /free-games"
+  },
+  "engEpicNotLoggedIn": {
+    "message": "No has iniciado sesión en Epic"
+  },
+  "engCaptcha": {
+    "message": "Captcha o verificación en dos pasos detectada"
+  },
+  "engEpicPageNotLoaded": {
+    "message": "La página de Epic no se cargó"
+  },
+  "engEpicAllClaimed": {
+    "message": "Ya tienes todos los juegos gratis de esta semana"
+  },
+  "engEpicWorking": {
+    "message": "Epic: $1…"
+  },
+  "engEpicUnconfirmed": {
+    "message": "Epic: sin confirmar ($1)"
+  },
+  "engEpicClaimed": {
+    "message": "Epic: $1 reclamado"
+  },
+  "engEpicFailed": {
+    "message": "Epic: error ($1) — $2"
+  },
+  "engEpicTally": {
+    "message": "Epic: $1 de $2 reclamado(s)"
+  },
+  "engEpicFindingCard": {
+    "message": "Epic: buscando «$1»…"
+  },
+  "engRepeatedFailure": {
+    "message": "Fallos repetidos: $1"
+  },
+  "engNoFreeGameHere": {
+    "message": "Aquí no hay juegos gratis"
+  },
+  "engGogChecking": {
+    "message": "GOG: comprobando…"
+  },
+  "engGogNotLoggedIn": {
+    "message": "No has iniciado sesión en GOG"
+  },
+  "engGogNoGiveaway": {
+    "message": "Aquí no hay ningún giveaway activo"
+  },
+  "engAlreadyClaimed": {
+    "message": "Ya reclamado"
+  },
+  "engGogClaimed": {
+    "message": "GOG: $1 reclamado"
+  },
+  "engGogFailed": {
+    "message": "GOG: error ($1)"
+  },
+  "engLunaSummary": {
+    "message": "Luna: $1 reclamado(s), $2 código(s), $3 omitido(s), $4 con error"
+  },
+  "engLunaRemaining": {
+    "message": "Luna: quedan $1 oferta(s)…"
+  },
+  "engLunaClaimed": {
+    "message": "Luna: $1 reclamado"
+  },
+  "engLunaGogCode": {
+    "message": "Luna: código de GOG obtenido para $1"
+  },
+  "engLunaCodeCopied": {
+    "message": "Luna: código de $1 copiado ($2)"
+  },
+  "engLunaLinkNeeded": {
+    "message": "Luna: vincula tu cuenta de $1 ($2)"
+  },
+  "engLunaFailed": {
+    "message": "Luna: error ($1)"
+  },
+  "engLunaEmergency": {
+    "message": "Luna: parada de emergencia activa"
+  },
+  "engLunaPageDone": {
+    "message": "Luna: ficha ya procesada, nada que hacer"
+  },
+  "engLunaPlatformSkipped": {
+    "message": "Luna: plataforma $1 omitida"
+  },
+  "engLunaPageUnreadable": {
+    "message": "Luna: ficha ilegible ($1)"
+  },
+  "engLunaUnexpectedLabel": {
+    "message": "Luna: etiqueta inesperada ($1)"
+  },
+  "engLunaCodeReceived": {
+    "message": "Luna: código obtenido para $1"
+  },
+  "engLunaAlreadyClaimed": {
+    "message": "Luna: ya reclamado ($1)"
+  },
+  "engLunaButtonMissing": {
+    "message": "Luna: botón no encontrado ($1)"
+  },
+  "engLunaClickRefused": {
+    "message": "Luna: clic rechazado ($1)"
+  },
+  "engLunaWorkingOn": {
+    "message": "Luna: $1 ($2)…"
+  },
+  "engLunaNoOffer": {
+    "message": "Luna: no se encontró ninguna oferta"
+  },
+  "engLunaNothingNew": {
+    "message": "Luna: nada nuevo que reclamar"
+  },
+  "engLunaWorking": {
+    "message": "Luna: $1…"
+  },
+  "engLunaPagesToDo": {
+    "message": "Luna: $1 ficha(s) por procesar…"
+  },
+  "engLunaRelogin": {
+    "message": "Luna: vuelve a iniciar sesión en Amazon"
+  },
+  "engLunaChecking": {
+    "message": "Luna: comprobando…"
+  },
+  "engLunaOldDomain": {
+    "message": "Dominio antiguo: ve a luna.amazon.*"
+  },
+  "engAmazonNotLoggedIn": {
+    "message": "No has iniciado sesión en Amazon"
+  },
+  "engGoTo": {
+    "message": "Ve a $1"
+  },
+  "engLunaAutoChecking": {
+    "message": "Luna: comprobación automática…"
+  },
+  "engGogManualCodes": {
+    "message": "GOG: $1 código(s) para introducir a mano (pestaña Códigos del popup)"
+  },
+  "engGogNoPendingCode": {
+    "message": "GOG: ningún código pendiente"
+  },
+  "engGogRedeeming": {
+    "message": "GOG: canjeando el código de $1…"
+  },
+  "engGogLoginNeeded": {
+    "message": "GOG: hay que iniciar sesión"
+  },
+  "engGogSubmitUnknown": {
+    "message": "GOG: botón de envío no reconocido"
+  },
+  "engGogClickRefused": {
+    "message": "GOG: clic rechazado"
+  },
+  "engGogAdded": {
+    "message": "GOG: $1 añadido"
+  },
+  "engGogCodeUsed": {
+    "message": "GOG: código ya usado ($1)"
+  },
+  "engGogCaptcha": {
+    "message": "GOG: resuelve el captcha a mano"
+  },
+  "engGogUnconfirmed": {
+    "message": "GOG: canje sin confirmar ($1)"
+  },
+  "engGogError": {
+    "message": "GOG: $1"
+  },
+  "engGogAutoRedeem": {
+    "message": "GOG: canjeando los códigos automáticamente…"
+  },
+  "engUnsupportedDomain": {
+    "message": "Sitio no compatible"
+  },
+  "engError": {
+    "message": "Error: $1"
+  },
+  "engNotifyEpicWaitingClick": {
+    "message": "Una ventana de Epic espera un clic en «$1». Termínala en la pestaña."
+  },
+  "engNotifyPaymentCheck": {
+    "message": "Verificación de seguridad durante el pago: te toca a ti."
+  },
+  "engNotifyEpicFound": {
+    "message": "$1 juego(s) gratis detectado(s): $2."
+  },
+  "engNotifyEpicAutoOff": {
+    "message": "$1 juego(s) gratis nuevo(s). La reclamación automática está desactivada: abre el botón de la extensión en la página y presiona «Reclamar todo»."
+  },
+  "engNotifyEpicRelogin": {
+    "message": "Hay juegos gratis nuevos, pero tienes que volver a iniciar sesión en Epic."
+  },
+  "engNotifyUrlNotFound": {
+    "message": "Dirección no encontrada para «$1». Reclama este juego a mano desde la página de juegos gratis."
+  },
+  "engNotifyPurchaseWaiting": {
+    "message": "Una ventana de compra de Epic espera confirmación desde hace $1 s. Échale un vistazo si sigue bloqueada."
+  },
+  "engNotifyPurchaseStuck": {
+    "message": "Una ventana de compra de Epic se quedó abierta: termínala a mano."
+  },
+  "engNotifyEpicLogin": {
+    "message": "Hay que iniciar sesión en Epic: hazlo y vuelve a lanzar la reclamación."
+  },
+  "engNotifyCaptcha": {
+    "message": "Captcha o verificación en dos pasos detectada: te toca a ti."
+  },
+  "engNotifyEpicUnconfirmed": {
+    "message": "Reclamación sin confirmar para «$1»: termínala a mano si hace falta."
+  },
+  "engNotifyEpicFailed": {
+    "message": "Error con «$1»: $2"
+  },
+  "engNotifyEpicCannotClaim": {
+    "message": "No se pudo reclamar «$1» automáticamente: reclámalo a mano en su página."
+  },
+  "engNotifyGogLogin": {
+    "message": "Hay que iniciar sesión en GOG."
+  },
+  "engNotifySecurityCheck": {
+    "message": "Verificación de seguridad detectada: te toca a ti."
+  },
+  "engNotifyGogCodesOpen": {
+    "message": "$1 código(s) de GOG por canjear: se abre gog.com/redeem y el canje es automático si has iniciado sesión en GOG."
+  },
+  "engNotifyGogCodesOpenShort": {
+    "message": "$1 código(s) de GOG por canjear: se abre gog.com/redeem."
+  },
+  "engNotifyLunaCode": {
+    "message": "Código de $1 para «$2»: $3."
+  },
+  "engNotifyCopied": {
+    "message": "Copiado al portapapeles."
+  },
+  "engNotifyDeadline": {
+    "message": "Úsalo antes del $1."
+  },
+  "engNotifyPasteAt": {
+    "message": "Pégalo en $1."
+  },
+  "engNotifyPasteOnSite": {
+    "message": "Pégalo en la web de $1."
+  },
+  "engNotifyLunaLink": {
+    "message": "«$1»: primero vincula tu cuenta de $2 en la configuración de Luna y vuelve a intentarlo."
+  },
+  "engNotifyAmazonRelogin": {
+    "message": "Amazon pide que vuelvas a iniciar sesión: hazlo y la reclamación continuará."
+  },
+  "engNotifyLunaOldDomain": {
+    "message": "Dominio antiguo. Ve a luna.amazon.com$1 (o a tu versión local, p. ej. luna.amazon.es)."
+  },
+  "engNotifyAmazonLogin": {
+    "message": "Hay que iniciar sesión en Amazon: hazlo en Luna y la reclamación empezará en la próxima carga."
+  },
+  "engNotifyAmazonCaptcha": {
+    "message": "Captcha o verificación en dos pasos de Amazon detectada: te toca a ti."
+  },
+  "engNotifyGogReopen": {
+    "message": "Inicia sesión en GOG y vuelve a abrir gog.com/redeem: $1 código(s) en espera."
+  },
+  "engNotifyGogAdded": {
+    "message": "«$1» añadido a tu biblioteca de GOG."
+  },
+  "engNotifyGogCaptcha": {
+    "message": "Captcha de GOG: resuélvelo y vuelve a abrir gog.com/redeem para reintentarlo."
+  },
+  "engNotifyGogManual": {
+    "message": "No se pudo canjear automáticamente el código de «$1»: $2 (copiado al portapapeles). Introdúcelo en gog.com/redeem."
+  },
+  "phoneMobileLabel": {
+    "message": "También los juegos móviles gratis de Epic (se reclaman en la app de Epic)"
+  },
+  "phoneMobileTitle": {
+    "message": "Gratis en Epic móvil: $1"
+  },
+  "mobileInApp": {
+    "message": "en la app de Epic"
+  },
+  "launcherButton": {
+    "message": "Free Games Auto-Claimer: haz clic para abrir, arrastra para mover"
+  },
+  "launcherThisPage": {
+    "message": "En esta página"
+  },
+  "launcherFreeNow": {
+    "message": "Gratis ahora mismo"
+  },
+  "launcherSeeAll": {
+    "message": "Ver todo"
+  },
+  "launcherFreeLeft": {
+    "message": "Gratis en $1 · quedan $2"
+  },
+  "launcherFreeNoEnd": {
+    "message": "Gratis en $1 · fin desconocido"
+  },
+  "launcherCardLeft": {
+    "message": "Gratis · quedan $1"
+  },
+  "launcherCardNoEnd": {
+    "message": "Gratis · fin desconocido"
+  },
+  "launcherNothing": {
+    "message": "Ahora mismo no hay juegos gratis."
+  },
+  "overlayOwned": {
+    "message": "Ya lo tienes en $1."
+  },
+  "overlayFreeNow": {
+    "message": "Gratis ahora mismo en $1."
+  },
+  "overlayFreeNowUntil": {
+    "message": "Gratis ahora mismo en $1, hasta el $2."
+  },
+  "overlayClaimed": {
+    "message": "Reclamado por la extensión."
+  },
+  "overlayClaimedOn": {
+    "message": "Reclamado por la extensión el $1."
+  },
+  "overlayRecurring": {
+    "message": "Regalado ya $1 veces desde que lo sigues. Este puedes esperarlo."
+  },
+  "overlayMissed": {
+    "message": "Ya se regaló una vez y te lo perdiste. Puede volver."
+  },
+  "overlayMissedOn": {
+    "message": "Ya se regaló una vez ($1) y te lo perdiste. Puede volver."
+  },
+  "icsCalendarName": {
+    "message": "Juegos gratis"
+  },
+  "icsEnding": {
+    "message": "Última hora para reclamar $1"
+  },
+  "icsEndingSoon": {
+    "message": "Quedan 24 horas para reclamar $1"
+  },
+  "icsStarting": {
+    "message": "Gratis ahora: $1"
+  },
+  "icsCode": {
+    "message": "Último día para canjear el código de $1"
+  },
+  "icsExported": {
+    "message": "$1 recordatorio(s) en el archivo: ábrelo con tu calendario"
+  },
+  "icsNothing": {
+    "message": "Nada que poner en tu calendario por ahora"
+  },
+  "import": {
+    "message": "Importar"
+  },
+  "exported": {
+    "message": "$1 código(s) y $2 reclamación(es) exportados."
+  },
+  "exportedCsv": {
+    "message": "$1 fila(s) exportada(s)."
+  },
+  "importNotOurs": {
+    "message": "Ese archivo no es una exportación de esta extensión."
+  },
+  "importNoNew": {
+    "message": "Ningún código nuevo; configuración aplicada."
+  },
+  "importFailed": {
+    "message": "Error al importar: $1"
+  },
+  "backupHint": {
+    "message": "La copia guarda todo lo que no se reconstruye solo: juegos obtenidos, su historial, códigos, listas de deseos, colección, etiquetas aprendidas, configuración. Restaurar fusiona: no se pierde nada de lo que ya está. La alerta del celular no se incluye, su dirección es un secreto."
+  },
+  "shortcutsTitle": {
+    "message": "Atajos de teclado"
+  },
+  "shortcutsBody": {
+    "message": "1 2 3 cambian de pestaña. / lleva a la búsqueda. Intro abre el primer juego. Escape borra la búsqueda."
+  },
+  "undo": {
+    "message": "Deshacer"
+  },
+  "undoRemovedCode": {
+    "message": "Código de $1 eliminado."
+  },
+  "copy": {
+    "message": "Copiar"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "redeemOnGog": {
+    "message": "Canjear en GOG"
+  },
+  "openRedeemPage": {
+    "message": "Abrir la página de canje"
+  },
+  "redeemUnknownHint": {
+    "message": "Todavía no se ha medido ninguna página de canje para esta tienda. Pega el código en la web de la tienda."
+  },
+  "codesAddTitle": {
+    "message": "Añadir claves a mano"
+  },
+  "codesAddHint": {
+    "message": "Pega lo que sea: se ignoran títulos, viñetas y líneas vacías."
+  },
+  "codesAddPlaceholder": {
+    "message": "ABCDE-12345-FGHIJ"
+  },
+  "codesAddStore": {
+    "message": "Tienda de estas claves"
+  },
+  "codesAddButton": {
+    "message": "Añadir"
+  },
+  "codesNoneFound": {
+    "message": "No se ha encontrado ninguna clave en ese texto."
+  },
+  "codesAdded": {
+    "message": "$1 clave(s) añadida(s)."
+  },
+  "codesAllKnown": {
+    "message": "Todas las claves ya estaban en la lista."
+  },
+  "remove": {
+    "message": "Eliminar"
+  },
+  "untitledGame": {
+    "message": "Juego sin título"
+  },
+  "deadlineBefore": {
+    "message": "Usar antes del $1"
+  },
+  "deadlineExpired": {
+    "message": "Caducado desde el $1"
+  },
+  "deadlineLastDay": {
+    "message": "Último día: $1"
+  },
+  "deadlineDaysLeft": {
+    "message": "Quedan $1 días, antes del $2"
+  },
+  "claimAllDone": {
+    "message": "Hecho: $1 reclamados, $2 quedan para ti."
+  },
+  "footPaused": {
+    "message": "La reclamación descansa entre pasadas, para no reiniciarse en cada página."
+  },
+  "footIdle": {
+    "message": "Abre una tienda: la reclamación empieza sola."
+  },
+  "diagnostics": {
+    "message": "Diagnóstico"
+  },
+  "verdictClaimed": {
+    "message": "reclamado"
+  },
+  "verdictRedeemed": {
+    "message": "añadido a GOG"
+  },
+  "verdictAlreadyRedeemed": {
+    "message": "código ya usado"
+  },
+  "verdictCodePending": {
+    "message": "código por canjear"
+  },
+  "verdictCodeCopied": {
+    "message": "código copiado"
+  },
+  "verdictNeedsLink": {
+    "message": "cuenta por vincular"
+  },
+  "verdictNeedsLogin": {
+    "message": "hay que iniciar sesión"
+  },
+  "verdictChallenge": {
+    "message": "confírmalo tú"
+  },
+  "verdictSkipped": {
+    "message": "omitido"
+  },
+  "verdictBadUrl": {
+    "message": "página no encontrada"
+  },
+  "verdictFailed": {
+    "message": "fallido"
+  },
+  "verdictExpired": {
+    "message": "oferta terminada"
+  },
+  "verdictUpcoming": {
+    "message": "aún no abierta"
+  },
+  "verdictUndetermined": {
+    "message": "dudoso, sin tocar"
+  },
+  "verdictQuota": {
+    "message": "límite de la tienda alcanzado"
+  },
+  "reasonAlreadyOwned": {
+    "message": "ya en propiedad"
+  },
+  "reasonAlreadyClaimed": {
+    "message": "ya reclamado"
+  },
+  "reasonStop": {
+    "message": "interrumpido"
+  },
+  "notifyOneTitle": {
+    "message": "Gratis: $1"
+  },
+  "notifyDigestTitle": {
+    "message": "$1 juegos gratis esperando"
+  },
+  "notifyEndingTitle": {
+    "message": "Termina pronto: $1"
+  },
+  "notifyEndingBody": {
+    "message": "Quedan $1 para llevártelo."
+  },
+  "notifyOneStore": {
+    "message": "Gratis en $1"
+  },
+  "notifyOneStoreLeft": {
+    "message": "Gratis en $1 · quedan $2"
+  },
+  "notifyManyTitle": {
+    "message": "$1 juegos gratis detectados"
+  },
+  "incidentOneTitle": {
+    "message": "Algo no funciona"
+  },
+  "incidentManyTitle": {
+    "message": "$1 problemas que revisar"
+  },
+  "notifyActionClaim": {
+    "message": "Reclamar"
+  },
+  "notifyActionSnooze": {
+    "message": "Más tarde"
+  },
+  "notifyActionJournal": {
+    "message": "Abrir el registro"
+  },
+  "healthStalled": {
+    "message": "La vigilancia en segundo plano se detuvo $1."
+  },
+  "healthMuted": {
+    "message": "Tu sistema bloquea las notificaciones de esta extensión."
+  },
+  "notifyManyBody": {
+    "message": "$1 y $2 más"
+  },
+  "notifyClaimedOne": {
+    "message": "Juego reclamado"
+  },
+  "notifyClaimedMany": {
+    "message": "$1 juegos reclamados"
+  },
+  "notifyChallengeTitle": {
+    "message": "Una oferta te necesita"
+  },
+  "notifyChallengeBody": {
+    "message": "Un desafío de seguridad bloquea la reclamación. La pestaña se ha dejado abierta."
+  },
+  "keepableOnlyLabel": {
+    "message": "Solo juegos que se pueden conservar"
+  },
+  "keepableOnlyHint": {
+    "message": "Omite los free-to-play y lo gratuito para siempre: no hay nada que reclamar"
+  },
+  "emergency": {
+    "message": "Parada de emergencia"
+  },
+  "emergencyHint": {
+    "message": "Detiene cada clic y cada pestaña en segundo plano, de golpe. No se pierde nada: el catálogo y tus códigos se quedan."
+  },
+  "stopAll": {
+    "message": "Detenerlo todo"
+  },
+  "stoppedBanner": {
+    "message": "Detenido. La extensión no hace clic en nada."
+  },
+  "resume": {
+    "message": "Reanudar"
+  },
+  "waitingOnYou": {
+    "message": "Esperándote"
+  },
+  "horizonUnknown": {
+    "message": "Sin fecha de fin"
+  },
+  "horizonToday": {
+    "message": "Termina hoy"
+  },
+  "horizonWeek": {
+    "message": "Esta semana"
+  },
+  "horizonLater": {
+    "message": "Más adelante"
+  },
+  "changedSome": {
+    "message": "$1 nuevas desde tu última visita"
+  },
+  "changedNone": {
+    "message": "Nada nuevo. Comprobado $1."
+  },
+  "alreadyYours": {
+    "message": "tuyo en $1 desde $2"
+  },
+  "dropUnsupported": {
+    "message": "ábrelo tú"
+  },
+  "dropUnknownStore": {
+    "message": "tienda no identificada"
+  },
+  "dropDisabled": {
+    "message": "tienda desactivada"
+  },
+  "dropBelow": {
+    "message": "por debajo de tu umbral"
+  },
+  "dropNoWorth": {
+    "message": "precio desconocido"
+  },
+  "dropNothingToKeep": {
+    "message": "gratis de todos modos, nada que reclamar"
+  },
+  "dropAlreadyOwned": {
+    "message": "ya es tuyo"
+  },
+  "dropExtra": {
+    "message": "DLC o botín"
+  },
+  "dropExcluded": {
+    "message": "título en tu lista de «nunca»"
+  },
+  "dropNoPage": {
+    "message": "ninguna página que abrir"
+  },
+  "neverThis": {
+    "message": "No me interesa — no reclamar nunca este título"
+  },
+  "undoNever": {
+    "message": "$1 no se reclamará nunca."
+  },
+  "retryNow": {
+    "message": "Reintentar"
+  },
+  "copyReport": {
+    "message": "Informe"
+  },
+  "reportCopied": {
+    "message": "Copiado"
+  },
+  "copyReportHint": {
+    "message": "Copiar un informe de este fallo: lo que mostraba la página, para pegarlo en un mensaje"
+  },
+  "autTitle": {
+    "message": "Autonomía"
+  },
+  "autOn": {
+    "message": "Reclama sola"
+  },
+  "autPartial": {
+    "message": "Reclama sola, con frenos"
+  },
+  "autOff": {
+    "message": "No reclama sola"
+  },
+  "autWhyOff": {
+    "message": "La reclamación automática está desactivada."
+  },
+  "autWhyStopped": {
+    "message": "La parada de emergencia está activa."
+  },
+  "autWhyClosed": {
+    "message": "Chrome debe seguir abierto: el permiso en segundo plano está desactivado."
+  },
+  "autWhySessions": {
+    "message": "Sesión perdida: $1."
+  },
+  "autWhyChallenges": {
+    "message": "$1 pidió una verificación. La extensión nunca la resuelve."
+  },
+  "autCounts": {
+    "message": "Últimos $1 días: $2 por la vigilancia, $3 a petición tuya."
+  },
+  "skipNeedsBaseLabel": {
+    "message": "Ignorar los DLC si no tengo el juego base"
+  },
+  "skipNeedsBaseHint": {
+    "message": "Sin intentos, sin consultas, sin avisos, oculto de la lista. Solo con la biblioteca de Steam importada."
+  },
+  "dropNeedsBase": {
+    "message": "Necesita el juego base"
+  },
+  "minScoreLabel": {
+    "message": "Valoración mínima en Steam"
+  },
+  "minScoreValue": {
+    "message": "$1 % positivas"
+  },
+  "minScoreOff": {
+    "message": "ninguna"
+  },
+  "minScoreHint": {
+    "message": "Un juego por debajo de esta valoración no se canjea solo, pero sigue en la lista con su motivo y se canjea con un toque. Con menos de 20 reseñas, la valoración no cuenta."
+  },
+  "skipAdultLabel": {
+    "message": "Omitir contenido para adultos"
+  },
+  "skipAdultHint": {
+    "message": "Contenido sexual solo para adultos o desnudez frecuente, según la ficha de Steam. Un juego del que Steam no dice nada nunca se omite."
+  },
+  "skipTagsLabel": {
+    "message": "Etiquetas que evitar"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "Acceso anticipado"
+  },
+  "tagPresetHorror": {
+    "message": "Terror"
+  },
+  "tagPresetGore": {
+    "message": "Gore"
+  },
+  "tagPresetAnime": {
+    "message": "Anime"
+  },
+  "tagPresetVisualNovel": {
+    "message": "Novela visual"
+  },
+  "tagPresetIdle": {
+    "message": "Idle / clicker"
+  },
+  "tagPresetGambling": {
+    "message": "Apuestas"
+  },
+  "dropLowScore": {
+    "message": "Valoración de Steam bajo tu mínimo"
+  },
+  "dropAdult": {
+    "message": "Contenido para adultos"
+  },
+  "dropTag": {
+    "message": "Etiqueta que evitas"
+  },
+  "claimAnywayTitle": {
+    "message": "Canjear de todos modos"
+  },
+  "welcomeTitle": {
+    "message": "Bienvenido: tres pasos y funciona solo"
+  },
+  "welcomeProgress": {
+    "message": "$1 de $2"
+  },
+  "welcomeStoresTitle": {
+    "message": "Inicia sesión en tus tiendas"
+  },
+  "welcomeStoresHint": {
+    "message": "Canjea con tus propias sesiones: nada sale de tu navegador. Inicia sesión y luego comprueba."
+  },
+  "welcomeTestTitle": {
+    "message": "Prueba sin canjear nada"
+  },
+  "welcomeTestHint": {
+    "message": "Abre la página de un juego gratis de cada tienda y busca el botón que presionaría. No se presiona nada."
+  },
+  "welcomeTestResult": {
+    "message": "$1 de $2 tiendas listas"
+  },
+  "welcomeTestAttention": {
+    "message": "A revisar: $1. Mira Configuración."
+  },
+  "welcomeTestNone": {
+    "message": "Ahora no hay ningún juego gratis que abrir. Vuelve a probar cuando una tienda ofrezca uno."
+  },
+  "welcomeFirstTitle": {
+    "message": "Consigue tu primer juego"
+  },
+  "welcomeFirstHint": {
+    "message": "Canjea lo que es gratis ahora en las tiendas donde has iniciado sesión."
+  },
+  "welcomeFirstDone": {
+    "message": "En tu biblioteca: $1"
+  },
+  "welcomeAllDone": {
+    "message": "Todo listo: la extensión vigila ahora por sí sola."
+  },
+  "welcomeClose": {
+    "message": "Saltar la guía"
+  },
+  "welcomeFinish": {
+    "message": "Listo"
+  },
+  "tallyBestMonth": {
+    "message": "mejor mes: $1 con $2"
+  },
+  "tallyMainStore": {
+    "message": "sobre todo $1"
+  },
+  "journalTitle": {
+    "message": "Registro de la vigilancia"
+  },
+  "journalSub": {
+    "message": "Las últimas 500 acciones de la vigilancia, conservadas entre reinicios. Un service worker se lleva su consola al detenerse: esta es la única huella que sobrevive a la noche."
+  },
+  "journalInfo": {
+    "message": "info"
+  },
+  "journalWarn": {
+    "message": "avisos"
+  },
+  "journalError": {
+    "message": "errores"
+  },
+  "journalLevelAll": {
+    "message": "Todo"
+  },
+  "journalLevelWarn": {
+    "message": "Avisos y errores"
+  },
+  "journalLevelError": {
+    "message": "Solo errores"
+  },
+  "journalSearch": {
+    "message": "Buscar"
+  },
+  "journalRefresh": {
+    "message": "Actualizar"
+  },
+  "journalCopy": {
+    "message": "Copiar"
+  },
+  "journalCopied": {
+    "message": "Copiado"
+  },
+  "journalCopyFailed": {
+    "message": "Copia rechazada"
+  },
+  "journalDownload": {
+    "message": "Descargar"
+  },
+  "journalClear": {
+    "message": "Vaciar"
+  },
+  "journalWhen": {
+    "message": "Cuándo"
+  },
+  "journalLevel": {
+    "message": "Nivel"
+  },
+  "journalWhat": {
+    "message": "Qué pasó"
+  },
+  "journalEmpty": {
+    "message": "Nada registrado aún. La vigilancia escribe aquí cada vez que se despierta."
+  },
+  "journalNoMatch": {
+    "message": "Ninguna entrada coincide con este filtro."
+  },
+  "journalNote": {
+    "message": "Adjunta el archivo descargado a un informe de error: se lee en el orden en que pasaron las cosas."
+  },
+  "historyTitle": {
+    "message": "Historial"
+  },
+  "historySub": {
+    "message": "Lo que pasó, conseguido o perdido. Se congela al terminar cada oferta, para sobrevivir a la purga del catálogo."
+  },
+  "historyTaken": {
+    "message": "conseguido"
+  },
+  "historyMissed": {
+    "message": "perdido"
+  },
+  "historyUnknown": {
+    "message": "dudoso"
+  },
+  "historySearch": {
+    "message": "Buscar un título"
+  },
+  "historyRefresh": {
+    "message": "Actualizar"
+  },
+  "historyDownload": {
+    "message": "Descargar CSV"
+  },
+  "historyGame": {
+    "message": "Juego"
+  },
+  "historyStore": {
+    "message": "Tienda"
+  },
+  "historyOutcome": {
+    "message": "Resultado"
+  },
+  "historyRate": {
+    "message": "El $1 % de las ofertas resueltas acabó en tu cuenta. Perdido: $2 de valor."
+  },
+  "historyRateNone": {
+    "message": "Todavía no ha terminado nada. Vuelve cuando una oferta haya acabado."
+  },
+  "historyEmpty": {
+    "message": "Ninguna oferta ha terminado desde que se instaló esta versión."
+  },
+  "historyNoMatch": {
+    "message": "Ninguna entrada coincide con estos filtros."
+  },
+  "historyNote": {
+    "message": "Solo lectura. Se conservan las últimas 1000 ofertas terminadas."
+  },
+  "historyRecurring": {
+    "message": "Lo que vuelve"
+  },
+  "historyRecurringSub": {
+    "message": "Títulos que esta extensión ha visto en oferta más de una vez. Estos puedes esperarlos en lugar de comprarlos."
+  },
+  "historyTimes": {
+    "message": "Veces"
+  },
+  "historyLastSeen": {
+    "message": "Visto por última vez"
+  },
+  "openJournal": {
+    "message": "Registro de la vigilancia"
+  },
+  "navJournal": {
+    "message": "Registro"
+  },
+  "dashboardOpen": {
+    "message": "Abrir en grande, en una pestaña"
+  },
+  "dashboardTitle": {
+    "message": "Free Games — panel"
+  },
+  "openHistory": {
+    "message": "Historial"
+  },
+  "canaryStreak": {
+    "message": "$1 fallos seguidos"
+  },
+  "canaryAck": {
+    "message": "Visto"
+  },
+  "canaryHint": {
+    "message": "Lo más probable es que esta tienda haya cambiado su página. La reclamación se reintenta con espera; el mensaje de arriba indica lo que el motor no pudo encontrar."
+  },
+  "teachAsk": {
+    "message": "¿Qué botón debería haberse presionado?"
+  },
+  "teachRefused": {
+    "message": "Esta etiqueta menciona dinero. No se puede aprender."
+  },
+  "teachLearned": {
+    "message": "Aprendido: $1."
+  },
+  "teachForget": {
+    "message": "olvidar"
+  },
+  "syncCodesLabel": {
+    "message": "Guardar mis códigos pendientes"
+  },
+  "syncCodesHint": {
+    "message": "Los copia en tu cuenta del navegador, para que una reinstalación los recupere. No se copia nada más."
+  },
+  "syncCodesState": {
+    "message": "$1 código(s) guardado(s)"
+  },
+  "syncCodesEmpty": {
+    "message": "Aún no se ha guardado nada."
+  },
+  "syncLibraryLabel": {
+    "message": "Reconocer mis juegos reclamados en mis otras computadoras"
+  },
+  "syncLibraryHint": {
+    "message": "Copia el nombre y la tienda de cada juego reclamado en tu cuenta del navegador, para que otra computadora no vuelva a abrir lo que ya se ha conseguido. Actívalo en cada computadora; desactivarlo elimina la copia."
+  },
+  "syncLibraryState": {
+    "message": "$1 juego(s) compartido(s) con tus otras computadoras"
+  },
+  "syncLibraryEmpty": {
+    "message": "Aún no se ha compartido nada."
+  },
+  "syncUnavailable": {
+    "message": "Este navegador no tiene almacenamiento sincronizado."
+  },
+  "durationSeconds": {
+    "message": "$1 s"
+  },
+  "sentinelTitle": {
+    "message": "Vigilancia de respaldo"
+  },
+  "sentinelSub": {
+    "message": "Una o varias fuentes han fallado tres veces seguidas. Mientras esta pestaña esté abierta, las reintenta a un ritmo fiable — algo que la vigilancia en segundo plano no puede hacer, porque tres fallos dejan una fuente dormida durante horas. Cierra la pestaña y todo vuelve a la normalidad."
+  },
+  "sentinelWhy": {
+    "message": "Por qué está abierta esta pestaña"
+  },
+  "sentinelJournal": {
+    "message": "Lo que está haciendo la vigilancia"
+  },
+  "sentinelNote": {
+    "message": "Esto nunca se convierte en el modo por defecto. Nada aquí suspende la vigilancia normal, y cerrar la pestaña — o todo el navegador — no deja nada que limpiar."
+  },
+  "sentinelTryNow": {
+    "message": "Reintentar ahora"
+  },
+  "sentinelClose": {
+    "message": "Cerrar"
+  },
+  "sentinelTrying": {
+    "message": "Reintentando…"
+  },
+  "sentinelNextTry": {
+    "message": "Próximo intento en $1"
+  },
+  "sentinelAttempts": {
+    "message": "$1 intento(s) desde la apertura"
+  },
+  "sentinelRecovered": {
+    "message": "$1 ha vuelto. La vigilancia normal vuelve a bastar — puedes cerrar esta pestaña."
+  },
+  "sentinelNothingFailing": {
+    "message": "Ninguna fuente falla. Nada que forzar, y no se está pidiendo nada."
+  },
+  "sentinelStillFailing": {
+    "message": "$1 fallos seguidos"
+  },
+  "sentinelBack": {
+    "message": "de vuelta"
+  },
+  "sentinelLastSuccess": {
+    "message": "Último éxito: $1"
+  },
+  "sentinelNeverSucceeded": {
+    "message": "Todavía sin éxito."
+  },
+  "openSentinel": {
+    "message": "Vigilancia de respaldo"
+  },
+  "sentinelBanner": {
+    "message": "$1 sigue fallando"
+  },
+  "sentinelBannerHint": {
+    "message": "Tras tres fallos, una fuente duerme durante horas. La pestaña de respaldo la reintenta mientras miras."
+  },
+  "openCollection": {
+    "message": "Mi colección"
+  },
+  "collectionTitle": {
+    "message": "Mi colección"
+  },
+  "collectionSub": {
+    "message": "Todo lo que tienes en Steam, GOG y Epic, leído con tu propia sesión y solo en lectura, más lo que la extensión ha reclamado. Nada sale de tu navegador, y nada se lee hasta que lo pides."
+  },
+  "collectionTitles": {
+    "message": "Títulos"
+  },
+  "collectionDuplicates": {
+    "message": "En varias tiendas"
+  },
+  "collectionClaimed": {
+    "message": "Reclamados por la extensión"
+  },
+  "collectionSearch": {
+    "message": "Buscar un juego"
+  },
+  "collectionAllStores": {
+    "message": "Todas las tiendas"
+  },
+  "collectionKindLabel": {
+    "message": "Tipo"
+  },
+  "collectionKindGames": {
+    "message": "Juegos"
+  },
+  "collectionKindDlc": {
+    "message": "DLC"
+  },
+  "collectionKindAll": {
+    "message": "Todo"
+  },
+  "collectionSortLabel": {
+    "message": "Orden"
+  },
+  "collectionSortTitle": {
+    "message": "Por título"
+  },
+  "collectionSortSince": {
+    "message": "Más recientes primero"
+  },
+  "collectionSortStores": {
+    "message": "En más tiendas"
+  },
+  "collectionDuplicatesOnly": {
+    "message": "Solo duplicados"
+  },
+  "collectionImportAll": {
+    "message": "Importarlo todo"
+  },
+  "collectionImport": {
+    "message": "Importar"
+  },
+  "collectionReimport": {
+    "message": "Importar de nuevo"
+  },
+  "collectionImporting": {
+    "message": "Importando…"
+  },
+  "collectionBusy": {
+    "message": "Ya hay una importación en curso."
+  },
+  "collectionCopyReport": {
+    "message": "Copiar el informe"
+  },
+  "collectionReportCopied": {
+    "message": "Copiado"
+  },
+  "collectionCopyFailed": {
+    "message": "Copia rechazada"
+  },
+  "collectionSignIn": {
+    "message": "Iniciar sesión"
+  },
+  "collectionNever": {
+    "message": "Nunca importado"
+  },
+  "collectionStateOk": {
+    "message": "Importado el $1"
+  },
+  "collectionStateLoggedOut": {
+    "message": "Sin sesión: inicia sesión y vuelve a importar."
+  },
+  "collectionStateShape": {
+    "message": "Respuesta inesperada: copia el informe y envíalo, dirá qué ha cambiado."
+  },
+  "collectionStateError": {
+    "message": "Error: $1"
+  },
+  "collectionStateStale": {
+    "message": "Importación interrumpida: vuelve a importar."
+  },
+  "collectionKept": {
+    "message": "Se sigue mostrando la lista del $1."
+  },
+  "collectionAmazonState": {
+    "message": "Solo lo que la extensión ha reclamado: la biblioteca de Amazon todavía no se lee."
+  },
+  "collectionColTitle": {
+    "message": "Juego"
+  },
+  "collectionColStores": {
+    "message": "Tiendas"
+  },
+  "collectionColSince": {
+    "message": "Desde"
+  },
+  "collectionEmpty": {
+    "message": "Nada todavía: importa una tienda arriba."
+  },
+  "collectionNoMatch": {
+    "message": "Ningún juego coincide."
+  },
+  "collectionNote": {
+    "message": "Steam: tus juegos y sus nombres públicos. GOG: la lista de juegos de tu cuenta. Epic: tu historial de pedidos, juegos gratis incluidos (allí un DLC parece un juego). Un título encontrado en dos tiendas se empareja por su nombre: es una pista, no una prueba, y ninguna reclamación se decide con ello. Lo que una tienda dice que tienes, en cambio, evita que su oferta se vuelva a abrir: por identificador exacto, nunca por nombre."
+  },
+  "mirrorRead": {
+    "message": "Leer el tiempo de juego de Steam"
+  },
+  "mirrorReading": {
+    "message": "Leyendo tu tiempo de juego de Steam..."
+  },
+  "mirrorDenied": {
+    "message": "Permiso denegado. No se ha leído nada."
+  },
+  "mirrorDone": {
+    "message": "$1 juegos leídos."
+  },
+  "mirrorFailed": {
+    "message": "No se pudo leer: $1"
+  },
+  "bridgeSend": {
+    "message": "Enviar al puente local"
+  },
+  "bridgeSending": {
+    "message": "Enviando al puente local..."
+  },
+  "bridgeDenied": {
+    "message": "Permiso denegado. No se ha enviado nada."
+  },
+  "bridgeDone": {
+    "message": "Escrito en $1"
+  },
+  "bridgeFailed": {
+    "message": "Puente inaccesible: $1"
+  },
+  "backlogColStatus": {
+    "message": "Pendientes"
+  },
+  "backlogFilterLabel": {
+    "message": "Filtrar por estado de pendientes"
+  },
+  "backlogAll": {
+    "message": "Cualquier estado"
+  },
+  "backlogUntouched": {
+    "message": "Sin marcar"
+  },
+  "backlogToTry": {
+    "message": "Por probar"
+  },
+  "backlogPlaying": {
+    "message": "Jugando"
+  },
+  "backlogDone": {
+    "message": "Terminado"
+  },
+  "backlogDropped": {
+    "message": "Abandonado"
+  },
+  "backlogSurprise": {
+    "message": "Elige uno por mí"
+  },
+  "backlogNothingToTry": {
+    "message": "Todavía no hay nada marcado para probar."
+  },
+  "backlogPicked": {
+    "message": "Esta noche: $1"
+  },
+  "collectionUntitled": {
+    "message": "Sin título (#$1)"
+  },
+  "collectionClaimedTag": {
+    "message": "reclamado por la extensión"
+  },
+  "collectionLaunch": {
+    "message": "Iniciar en Steam"
+  },
+  "steamAutoLabel": {
+    "message": "También Steam"
+  },
+  "steamAutoHint": {
+    "message": "Desactivado por defecto: el acuerdo de Steam lo prohíbe"
+  },
+  "steamAutoWarn": {
+    "message": "El Acuerdo de suscriptor de Steam (sección 4.C) prohíbe los scripts que interactúan con Steam, y Valve puede cerrar una cuenta por ello sin previo aviso (4.D). La extensión solo añade ofertas que el propio Steam marca como gratis para siempre, una por pasada y despacio, pero el riesgo sigue siendo total y afecta a toda tu cuenta de Steam."
+  },
+  "steamAutoAccept": {
+    "message": "Activar de todos modos"
+  },
+  "steamAutoCancel": {
+    "message": "Cancelar"
+  },
+  "storeSteamAuto": {
+    "message": "automático, bajo tu propio riesgo"
+  },
+  "sessionsCheck": {
+    "message": "Comprobar sesiones"
+  },
+  "sessionsChecking": {
+    "message": "Comprobando..."
+  },
+  "sessionsChecked": {
+    "message": "comprobado $1"
+  },
+  "sessionsNever": {
+    "message": "nunca comprobado"
+  },
+  "sessionIn": {
+    "message": "sesión iniciada"
+  },
+  "sessionOut": {
+    "message": "sesión cerrada"
+  },
+  "sessionUnknown": {
+    "message": "desconocido"
+  },
+  "sessionNever": {
+    "message": "aún sin comprobar"
+  },
+  "sessionSignIn": {
+    "message": "Iniciar sesión"
+  },
+  "densityLabel": {
+    "message": "Densidad"
+  },
+  "densityCosy": {
+    "message": "Cómoda"
+  },
+  "densityCompact": {
+    "message": "Compacta"
+  },
+  "dryRunButton": {
+    "message": "Probar la obtención"
+  },
+  "dryRunRunning": {
+    "message": "Probando..."
+  },
+  "dryRunHint": {
+    "message": "Abre en segundo plano la página de un juego gratis de cada tienda y comprueba que la extensión encuentra ahí el botón correcto. No se hace clic en nada."
+  },
+  "dryRunWhen": {
+    "message": "probado $1"
+  },
+  "dryRunNever": {
+    "message": "nunca probado"
+  },
+  "dryRunStopped": {
+    "message": "La parada de emergencia está activa: no se abrió nada."
+  },
+  "dryRunNoStore": {
+    "message": "No hay tienda que probar: ninguna de las tiendas que sigues se obtiene automáticamente."
+  },
+  "dryStateReady": {
+    "message": "botón encontrado"
+  },
+  "dryStateOwned": {
+    "message": "página reconocida"
+  },
+  "dryStateLogin": {
+    "message": "hay que iniciar sesión"
+  },
+  "dryStateChallenge": {
+    "message": "verificación antirrobot"
+  },
+  "dryStateNoButton": {
+    "message": "ningún botón"
+  },
+  "dryStateRefused": {
+    "message": "rechazado"
+  },
+  "dryStateWrongPage": {
+    "message": "página equivocada"
+  },
+  "dryStateNothing": {
+    "message": "nada que probar"
+  },
+  "dryStateError": {
+    "message": "prueba fallida"
+  },
+  "dryStateRunning": {
+    "message": "en curso..."
+  },
+  "dryTextReady": {
+    "message": "Se haría clic en «$1» en $2."
+  },
+  "dryTextOwned": {
+    "message": "$1 ya está en tu biblioteca, y la página lo indica como se esperaba."
+  },
+  "dryTextLogin": {
+    "message": "Inicia sesión en esta tienda y vuelve a lanzar la prueba."
+  },
+  "dryTextChallenge": {
+    "message": "La tienda muestra una verificación de seguridad: ábrela una vez tú mismo."
+  },
+  "dryTextNoButton": {
+    "message": "Ningún botón conocido en la página de $1. Probablemente la tienda cambió su página."
+  },
+  "dryTextRefused": {
+    "message": "El botón «$1» sería rechazado por las comprobaciones de seguridad."
+  },
+  "dryTextWrongPage": {
+    "message": "El enlace de $1 no lleva a la página de la tienda."
+  },
+  "dryTextNothing": {
+    "message": "Ahora mismo no hay juegos gratis en esta tienda."
+  },
+  "dryTextError": {
+    "message": "La prueba no terminó: $1"
+  },
+  "dryErrorNoAnswer": {
+    "message": "la página no respondió."
+  },
+  "dryErrorLoad": {
+    "message": "la página no terminó de cargar."
+  },
+  "dryErrorSteamAge": {
+    "message": "Steam pide tu edad. Abre la página una vez tú mismo."
+  },
+  "dryErrorEngineAbsent": {
+    "message": "la extensión no arrancó en la página."
+  },
+  "dryErrorEngineSilent": {
+    "message": "la extensión no respondió en la página."
+  },
+  "drySeen": {
+    "message": "Botones vistos: $1"
+  },
+  "justNow": {
+    "message": "justo ahora"
+  },
+  "recapLabel": {
+    "message": "Resumen del jueves por la tarde"
+  },
+  "recapHint": {
+    "message": "Una vez por semana, después de los juegos nuevos de Epic: lo obtenido, lo que te queda y lo que se perdió"
+  },
+  "phoneRecapLabel": {
+    "message": "También el resumen del jueves por la tarde"
+  },
+  "recapTitle": {
+    "message": "Tu semana de juegos gratis"
+  },
+  "recapTitleOne": {
+    "message": "Tu semana: 1 juego obtenido"
+  },
+  "recapTitleMany": {
+    "message": "Tu semana: $1 juegos obtenidos"
+  },
+  "recapClaimed": {
+    "message": "Obtenidos: $1"
+  },
+  "recapClaimedWorth": {
+    "message": "Obtenidos: $1 (valor $2)"
+  },
+  "recapManual": {
+    "message": "Para obtener tú: $1"
+  },
+  "recapMissed": {
+    "message": "Perdidos: $1"
+  },
+  "recapNext": {
+    "message": "Próximamente: $1"
+  },
+  "wishGogTitle": {
+    "message": "En tu lista de deseos de GOG: quítalo allí, o volverá en la próxima importación"
+  },
+  "cmdOpenPopup": {
+    "message": "Abrir la extensión"
+  },
+  "cmdOpenDashboard": {
+    "message": "Abrir el panel"
+  },
+  "cmdCheckNow": {
+    "message": "Buscar juegos gratis"
+  },
+  "shortcutsHint": {
+    "message": "Funcionan desde cualquier página del navegador. La búsqueda se hace en segundo plano: los juegos nuevos llegan como notificación."
+  },
+  "shortcutsEdit": {
+    "message": "Cambiar los atajos"
+  },
+  "shortcutNone": {
+    "message": "sin asignar"
+  },
+  "shortcutsCount": {
+    "message": "$1 activo(s)"
+  },
+  "phoneServiceLabel": {
+    "message": "Servicio"
+  },
+  "phoneUrlLabelDiscord": {
+    "message": "Dirección del webhook de Discord"
+  },
+  "phoneTokenLabelTelegram": {
+    "message": "Token del bot (de @BotFather)"
+  },
+  "phoneChatLabel": {
+    "message": "Chat: tu ID numérico, o @canal"
+  },
+  "phoneSecretHintDiscord": {
+    "message": "Configuración del canal, Integraciones, Webhooks, Nuevo webhook, Copiar URL. Quien conozca la dirección puede escribir en el canal: mantenla en secreto. Nunca se envía un código de canje."
+  },
+  "phoneSecretHintTelegram": {
+    "message": "Crea un bot con @BotFather, escríbele una vez y luego indica tu ID (@userinfobot te lo da). El token se queda en este navegador. Nunca se envía un código de canje."
+  },
+  "phoneInvalidDiscord": {
+    "message": "Dirección no válida: debe ser https://discord.com/api/webhooks/…"
+  },
+  "phoneInvalidTelegram": {
+    "message": "Hacen falta el token del bot y el chat"
+  },
+  "phoneSentTo": {
+    "message": "Prueba enviada: mira $1"
+  },
+  "chartTitle": {
+    "message": "Juegos obtenidos, mes a mes"
+  },
+  "chartTable": {
+    "message": "Ver como tabla"
+  },
+  "chartOne": {
+    "message": "1 juego"
+  },
+  "chartMany": {
+    "message": "$1 juegos"
+  },
+  "chartWorth": {
+    "message": "valor $1"
+  },
+  "chartMonth": {
+    "message": "Mes"
+  },
+  "chartGames": {
+    "message": "Juegos"
+  },
+  "chartValue": {
+    "message": "Valor"
+  },
+  "codeRemindTitleOne": {
+    "message": "Un código de $1 que usar $2"
+  },
+  "codeRemindTitleMany": {
+    "message": "$1 códigos que usar pronto"
+  },
+  "codeRemindToday": {
+    "message": "hoy"
+  },
+  "codeRemindTomorrow": {
+    "message": "antes de mañana"
+  },
+  "codeRemindDays": {
+    "message": "en los próximos $1 días"
+  },
+  "codeRemindLine": {
+    "message": "$1: canjéalo en $2 antes del $3"
+  },
+  "codeRemindWhere": {
+    "message": "El código está en la pestaña Códigos."
+  },
+  "codeRemindWhereMany": {
+    "message": "Los códigos están en la pestaña Códigos."
+  },
+  "shortcutsInPopup": {
+    "message": "En la ventana:"
+  },
+  "importRestoredAll": {
+    "message": "Restaurado: $1 juego(s) obtenido(s), $2 código(s), $3 deseo(s) añadidos. El resto ya estaba."
+  },
+  "weekendsTitle": {
+    "message": "Para probar este fin de semana"
+  },
+  "weekendsOpen": {
+    "message": "Abrir $1 en Steam"
+  },
+  "weekendsPrice": {
+    "message": "después $1"
+  },
+  "weekendsPriceDiscount": {
+    "message": "-$1 % · $2"
+  },
+  "weekendsUntil": {
+    "message": "hasta el $1"
+  },
+  "weekendsLabel": {
+    "message": "Fines de semana gratis de Steam"
+  },
+  "weekendsToggleHint": {
+    "message": "Juegos para probar gratis unos días. Nada que conservar: la extensión los muestra, no los obtiene."
+  },
+  "heroLabel": {
+    "message": "Ahorrado desde el principio"
+  },
+  "heroGamesOne": {
+    "message": "1 juego obtenido"
+  },
+  "heroGamesMany": {
+    "message": "$1 juegos obtenidos"
+  },
+  "heroGamesPriced": {
+    "message": "$1 juegos obtenidos, $2 con precio conocido"
+  },
+  "heroThisMonth": {
+    "message": "+$1 este mes"
+  },
+  "autoBackupLabel": {
+    "message": "Copia de seguridad automática cada semana"
+  },
+  "autoBackupHint": {
+    "message": "Se guarda en Descargas/free-games-claimer, se conservan las 4 últimas. Pide a Chrome acceso a las descargas."
+  },
+  "autoBackupState": {
+    "message": "Última copia: $1 · archivos conservados: $2"
+  },
+  "autoBackupNone": {
+    "message": "Aún no hay copia."
+  },
+  "autoBackupFailed": {
+    "message": "Último intento fallido: $1. Se reintentará en unas horas."
+  },
+  "autoBackupDone": {
+    "message": "Copia guardada: $1"
+  },
+  "autoBackupRunning": {
+    "message": "Primera copia…"
+  },
+  "autoBackupShow": {
+    "message": "Mostrar archivo"
+  },
+  "steamScore1": {
+    "message": "Extremadamente negativas"
+  },
+  "steamScore2": {
+    "message": "Muy negativas"
+  },
+  "steamScore3": {
+    "message": "Negativas"
+  },
+  "steamScore4": {
+    "message": "Mayormente negativas"
+  },
+  "steamScore5": {
+    "message": "Variadas"
+  },
+  "steamScore6": {
+    "message": "Mayormente positivas"
+  },
+  "steamScore7": {
+    "message": "Positivas"
+  },
+  "steamScore8": {
+    "message": "Muy positivas"
+  },
+  "steamScore9": {
+    "message": "Extremadamente positivas"
+  },
+  "ratingShort": {
+    "message": "$1 % positivas"
+  },
+  "ratingLong": {
+    "message": "$1 · $2 %"
+  },
+  "ratingTitle": {
+    "message": "Reseñas de Steam, todos los idiomas: $1 — el $2 % de $3 reseñas son positivas"
+  },
+  "ratingLine": {
+    "message": "Steam: $1 ($2 %)"
+  },
+  "ratingsLabel": {
+    "message": "Valoraciones de Steam"
+  },
+  "ratingsHint": {
+    "message": "Lo que opinan los jugadores de Steam, junto a cada juego gratis y en su notificación, con la nota «¿trampa o buena oferta?» (de A a D) y sus motivos. Leído de store.steampowered.com, sin cookies."
+  },
+  "ctxWishMenu": {
+    "message": "Avisarme cuando este juego sea gratis"
+  },
+  "ctxWishAdded": {
+    "message": "Añadido a tu lista de deseos: $1"
+  },
+  "ctxWishAlready": {
+    "message": "Ya está en tu lista de deseos: $1"
+  },
+  "ctxWishBody": {
+    "message": "Te avisaremos en cuanto sea gratis, en cualquier tienda que sigas."
+  },
+  "ctxWishFreeNow": {
+    "message": "¡Ahora mismo es gratis en $1!"
+  },
+  "ctxWishFailTitle": {
+    "message": "Nombre del juego no encontrado"
+  },
+  "ctxWishFail": {
+    "message": "No se pudo leer el nombre del juego en esta página. Añádelo desde el popup."
+  },
+  "shareButton": {
+    "message": "Copiar la lista"
+  },
+  "shareButtonTitle": {
+    "message": "Copiar los juegos mostrados, con sus enlaces, para pegarlos en Discord, WhatsApp o donde quieras"
+  },
+  "shareHeader": {
+    "message": "Juegos gratis para conseguir — $1"
+  },
+  "shareUntil": {
+    "message": "hasta el $1"
+  },
+  "shareNoEnd": {
+    "message": "sin fecha de fin"
+  },
+  "shareUpcoming": {
+    "message": "Próximamente:"
+  },
+  "shareFrom": {
+    "message": "a partir del $1"
+  },
+  "shareWeekends": {
+    "message": "Para probar gratis este fin de semana en Steam:"
+  },
+  "verdictNeedsBase": {
+    "message": "requiere el juego base"
+  },
+  "historyChipAll": {
+    "message": "Todo"
+  },
+  "historyRecurringNone": {
+    "message": "Ningún título ha vuelto todavía."
+  },
+  "vacationLabel": {
+    "message": "Modo vacaciones"
+  },
+  "vacationHint": {
+    "message": "Silencia notificaciones, alertas y teléfono; la obtención continúa. A tu vuelta, un solo mensaje resume lo que pasó."
+  },
+  "vacationDays": {
+    "message": "$1 días"
+  },
+  "vacationGo": {
+    "message": "Empezar"
+  },
+  "vacationExtend": {
+    "message": "Prolongar"
+  },
+  "vacationOn": {
+    "message": "De vacaciones hasta el $1: la obtención continúa, en silencio."
+  },
+  "vacationBack": {
+    "message": "He vuelto"
+  },
+  "vacationBackTitle": {
+    "message": "¡Hola de nuevo!"
+  },
+  "vacationBackTitleOne": {
+    "message": "Hola de nuevo: 1 juego obtenido durante tu ausencia"
+  },
+  "vacationBackTitleMany": {
+    "message": "Hola de nuevo: $1 juegos obtenidos durante tu ausencia"
+  },
+  "vacationBackNothing": {
+    "message": "Nada perdido: ninguna oferta pasó durante tu ausencia."
+  },
+  "omniDefault": {
+    "message": "Buscar «%s» en Free Games"
+  },
+  "omniFree": {
+    "message": "$1 — gratis en $2 hasta el $3"
+  },
+  "omniFreeNoEnd": {
+    "message": "$1 — gratis en $2 ahora mismo"
+  },
+  "omniSoon": {
+    "message": "$1 — gratis en $2 a partir del $3"
+  },
+  "omniClaimed": {
+    "message": "$1 — obtenido en $2 el $3"
+  },
+  "omniClaimedNoDate": {
+    "message": "$1 — obtenido en $2"
+  },
+  "omniOwned": {
+    "message": "$1 — ya está en tu biblioteca de $2"
+  },
+  "omniWished": {
+    "message": "$1 — en tu lista de deseos: te avisaremos"
+  },
+  "omniAlsoYours": {
+    "message": "ya es tuyo"
+  },
+  "relayTitle": {
+    "message": "Relé con el teléfono"
+  },
+  "relayIntro": {
+    "message": "La app de Android y la extensión se dicen lo que consiguen: el que está encendido se queda el juego y el otro no lo reintenta. Cifrado de extremo a extremo, por ntfy — ningún servidor nuestro."
+  },
+  "relayPair": {
+    "message": "Vincular mi teléfono"
+  },
+  "relayScanHint": {
+    "message": "En la app: Configuración → Relé con el PC → Escanear. ¿Sin cámara? Copia el código y pégalo en la app."
+  },
+  "relayQrLabel": {
+    "message": "Código QR de vinculación"
+  },
+  "relayCopy": {
+    "message": "Copiar el código"
+  },
+  "relayCopied": {
+    "message": "Código copiado. Pégalo en la app y guárdalo para ti."
+  },
+  "relayDone": {
+    "message": "Hecho"
+  },
+  "relayShowAgain": {
+    "message": "Volver a ver el código QR"
+  },
+  "relayUnpair": {
+    "message": "Desvincular"
+  },
+  "relayUnpairConfirm": {
+    "message": "Presiona otra vez para desvincular"
+  },
+  "relayUnpaired": {
+    "message": "Desvinculado. Desvincula también en la app: ya no oye a esta computadora."
+  },
+  "relaySecretHint": {
+    "message": "El código es la llave del relé: no lo compartas. Nunca se sincroniza ni entra en una copia."
+  },
+  "relayPairedOn": {
+    "message": "Vinculado el $1."
+  },
+  "relaySeen": {
+    "message": "Teléfono oído por última vez $1."
+  },
+  "relayNeverSeen": {
+    "message": "El teléfono aún no ha dado señales: escanea el código en la app."
+  },
+  "relayLastError": {
+    "message": "Último problema: $1."
+  },
+  "relayDenied": {
+    "message": "Sin acceso a ntfy.sh, el relé no puede funcionar."
+  },
+  "relayOnSay": {
+    "message": "vinculado"
+  },
+  "relayOffSay": {
+    "message": "apagado"
+  },
+  "relayConfirmed": {
+    "message": "Teléfono vinculado: ya se hablan."
+  },
+  "guardHeading": {
+    "message": "Ya es tuyo"
+  },
+  "guardIntro": {
+    "message": "Comprarlo aquí sería un duplicado. La extensión sabe lo que consiguió, lo que consiguió el teléfono y lo que importó Mi colección."
+  },
+  "guardClaimedOn": {
+    "message": "en $1 — conseguido el $2"
+  },
+  "guardClaimedByPhone": {
+    "message": "en $1 — conseguido por el teléfono el $2"
+  },
+  "guardOwnedSince": {
+    "message": "en $1 — en tu biblioteca desde el $2"
+  },
+  "guardOwned": {
+    "message": "en $1 — en tu biblioteca"
+  },
+  "guardSitesTitle": {
+    "message": "Antiduplicados."
+  },
+  "guardSitesHint": {
+    "message": "En las fichas de Epic, GOG y Steam, un aviso te dice cuando un juego de pago ya es tuyo en otra tienda. También en estas tiendas:"
+  },
+  "guardDenied": {
+    "message": "Sin acceso a esta tienda, el antiduplicados no puede leer sus fichas."
+  },
+  "guardOn": {
+    "message": "$1: las fichas ya avisan de los duplicados."
+  },
+  "timecodeLabel": {
+    "message": "Próximo fin"
+  },
+  "timecodeDays": {
+    "message": "$1D"
+  },
+  "stampClaimed": {
+    "message": "Conseguido"
+  },
+  "phoneChallengeHere": {
+    "message": "Toque para terminarlo en el teléfono."
+  },
+  "phoneLastChanceTitle": {
+    "message": "Última oportunidad: $1"
+  },
+  "scanButton": {
+    "message": "Esta página"
+  },
+  "scanButtonTitle": {
+    "message": "Los juegos citados en la página abierta, y lo que tiene de ellos"
+  },
+  "scanTitle": {
+    "message": "En esta página"
+  },
+  "scanNone": {
+    "message": "Ningún juego reconocido en esta página."
+  },
+  "scanBlocked": {
+    "message": "Esta página no se puede leer: una página del navegador o la tienda de extensiones."
+  },
+  "scanFree": {
+    "message": "Gratis ahora"
+  },
+  "scanWished": {
+    "message": "Deseado"
+  },
+  "scanUnknown": {
+    "message": "No es suyo"
+  },
+  "scanOwned": {
+    "message": "Ya es suyo"
+  },
+  "scanWish": {
+    "message": "Desear"
+  },
+  "scanOpen": {
+    "message": "Ficha"
+  },
+  "scanClaim": {
+    "message": "Conseguir"
+  },
+  "scanFromText": {
+    "message": "citado en el texto"
+  },
+  "dlcTitle": {
+    "message": "DLC gratis de sus juegos de Steam"
+  },
+  "dlcHint": {
+    "message": "Encontrados en Mi colección. Steam solo los añade desde su aplicación: en la ficha, «Descargar»."
+  },
+  "dlcFor": {
+    "message": "para $1"
+  },
+  "dlcOpen": {
+    "message": "Abrir"
+  },
+  "dlcOpenTitle": {
+    "message": "La ficha de Steam: «Descargar» lo añade con la aplicación de Steam"
+  },
+  "dlcHide": {
+    "message": "Ocultar"
+  },
+  "dlcFoundOne": {
+    "message": "Un DLC gratis para $1"
+  },
+  "dlcFoundMany": {
+    "message": "$1 DLC gratis para sus juegos de Steam"
+  },
+  "dlcFoundBody": {
+    "message": "$1 -- en la ventana, «DLC gratis de sus juegos de Steam»."
+  },
+  "dlcLabel": {
+    "message": "DLC gratis de mis juegos de Steam"
+  },
+  "dlcToggleHint": {
+    "message": "Buscados con calma entre los juegos de Steam de Mi colección; Steam los añade desde su aplicación."
+  },
+  "yearButton": {
+    "message": "Mi año en imagen"
+  },
+  "yearPick": {
+    "message": "Año"
+  },
+  "yearTitle": {
+    "message": "Mi año $1"
+  },
+  "yearSubtitle": {
+    "message": "en juegos gratis"
+  },
+  "yearValueLabel": {
+    "message": "Valor conseguido"
+  },
+  "yearGamesOne": {
+    "message": "1 juego"
+  },
+  "yearGamesMany": {
+    "message": "$1 juegos"
+  },
+  "yearTop": {
+    "message": "Los más caros"
+  },
+  "yearBestMonth": {
+    "message": "Mes récord: $1, $2 juegos"
+  },
+  "yearBestRated": {
+    "message": "El mejor valorado: $1, $2 % en Steam"
+  },
+  "yearPhone": {
+    "message": "$1 conseguidos por el teléfono"
+  },
+  "yearFooter": {
+    "message": "Conseguidos con Free Games Auto-Claimer"
+  },
+  "yearDownload": {
+    "message": "Descargar"
+  },
+  "yearCopy": {
+    "message": "Copiar imagen"
+  },
+  "yearCopied": {
+    "message": "Imagen copiada"
+  },
+  "yearCopyFailed": {
+    "message": "No se puede copiar: descárguela"
+  },
+  "yearEmpty": {
+    "message": "Ningún juego conseguido ese año."
+  },
+  "wishesTitle": {
+    "message": "Sus deseos"
+  },
+  "oddsHint": {
+    "message": "Las posibilidades de que salga gratis: una estimación, según lo que la extensión ha visto, el editor y la ficha de Steam. No es una promesa."
+  },
+  "oddsHigh": {
+    "message": "Buenas posibilidades"
+  },
+  "oddsMedium": {
+    "message": "Posibilidades medias"
+  },
+  "oddsLow": {
+    "message": "Pocas posibilidades"
+  },
+  "oddsUnknown": {
+    "message": "Desconocidas"
+  },
+  "oddsF2p": {
+    "message": "Ya gratis"
+  },
+  "oddsGivenBefore": {
+    "message": "ya regalado $1 vez/veces"
+  },
+  "oddsGivenBeforeOn": {
+    "message": "ya regalado $1 vez/veces, la última en $2 en $3"
+  },
+  "oddsPublisherGave": {
+    "message": "$1 ya ha regalado $2 juego(s)"
+  },
+  "oddsUnreleased": {
+    "message": "aún no ha salido"
+  },
+  "oddsRecent": {
+    "message": "salió hace menos de un año"
+  },
+  "oddsOld": {
+    "message": "salió hace $1 años"
+  },
+  "oddsExpensive": {
+    "message": "precio de catálogo alto ($1)"
+  },
+  "oddsCheap": {
+    "message": "precio de catálogo modesto ($1)"
+  },
+  "oddsFreeToPlay": {
+    "message": "ya es gratuito"
+  },
+  "wishRemove": {
+    "message": "Quitar de los deseos"
+  },
+  "wishesMore": {
+    "message": "+ $1 más, en el panel"
+  },
+  "oddsPending": {
+    "message": "ficha de Steam aún sin leer"
+  },
+  "oddsNotOnSteam": {
+    "message": "no encontrado en Steam con este nombre"
+  },
+  "backlogNotForMe": {
+    "message": "No es para mí"
+  },
+  "tonightTitle": {
+    "message": "Esta noche juego a…"
+  },
+  "tonightHint": {
+    "message": "Un juego de tu pila nunca iniciada, para el tiempo que tienes: elegido según la nota de Steam, el formato que le dan los jugadores de Steam y, si lo pides, la Steam Deck."
+  },
+  "tonightTimeLabel": {
+    "message": "Esta noche tengo"
+  },
+  "tonightHour": {
+    "message": "1 hora"
+  },
+  "tonightEvening": {
+    "message": "Una noche"
+  },
+  "tonightWeekend": {
+    "message": "Un fin de semana"
+  },
+  "tonightAny": {
+    "message": "Da igual"
+  },
+  "tonightDeckOnly": {
+    "message": "En Steam Deck"
+  },
+  "tonightKicker": {
+    "message": "Esta noche"
+  },
+  "tonightLaunch": {
+    "message": "Iniciar en Steam"
+  },
+  "tonightOpen": {
+    "message": "Ver ficha"
+  },
+  "tonightPlaying": {
+    "message": "Lo juego"
+  },
+  "tonightPlayingTitle": {
+    "message": "Lo marca «En curso» en Mi colección."
+  },
+  "tonightAnother": {
+    "message": "Otro"
+  },
+  "tonightOther": {
+    "message": "Elegir otro juego"
+  },
+  "tonightNotForMe": {
+    "message": "No es para mí"
+  },
+  "tonightNotForMeTitle": {
+    "message": "No se te volverá a proponer. Reversible en Mi colección."
+  },
+  "tonightStarted": {
+    "message": "¡Buena partida! Está «En curso» en Mi colección."
+  },
+  "tonightDropped": {
+    "message": "«$1» no se te volverá a proponer."
+  },
+  "tonightWrapped": {
+    "message": "Los has visto todos: volvemos a empezar."
+  },
+  "tonightEmptyFilter": {
+    "message": "Nada de tu pila encaja: prueba otro tiempo, o sin Steam Deck ni juego en compañía."
+  },
+  "tonightReading": {
+    "message": "Su ficha de Steam se lee en la próxima pasada: nota, formato, Steam Deck."
+  },
+  "tonightToTry": {
+    "message": "Lo marcaste «para probar»"
+  },
+  "tonightNever": {
+    "message": "Nunca iniciado, según Steam"
+  },
+  "tonightShort": {
+    "message": "Corto, según los jugadores de Steam"
+  },
+  "tonightSessions": {
+    "message": "Partidas cortas"
+  },
+  "tonightLong": {
+    "message": "Para largo"
+  },
+  "tonightRating": {
+    "message": "$1 % de reseñas positivas en Steam"
+  },
+  "tonightDeckVerified": {
+    "message": "Verificado para Steam Deck"
+  },
+  "tonightDeckPlayable": {
+    "message": "Jugable en Steam Deck"
+  },
+  "tonightLabel": {
+    "message": "Esta noche juego a…"
+  },
+  "tonightToggleHint": {
+    "message": "Lee, sin cookies, la nota, el formato y la Steam Deck de los juegos de tu pila."
+  },
+  "stampOwned": {
+    "message": "Ya es tuyo"
+  },
+  "stampSkipped": {
+    "message": "Ignorado"
+  },
+  "stampFailed": {
+    "message": "Fallido"
+  },
+  "stampWaiting": {
+    "message": "En espera"
+  },
+  "stampMissed": {
+    "message": "Perdido"
+  },
+  "stampUnknown": {
+    "message": "Incierto"
+  },
+  "tonightCoopOnly": {
+    "message": "En compañía"
+  },
+  "tonightCoop": {
+    "message": "Se juega en compañía"
+  },
+  "notifySecondChanceTitle": {
+    "message": "Segunda oportunidad: $1"
+  },
+  "notifySecondChanceLine": {
+    "message": "No lo conseguiste en $1 ($2)."
+  },
+  "tagSecondChance": {
+    "message": "2ª vez"
+  },
+  "tagForYou": {
+    "message": "Para ti"
+  },
+  "tasteLine": {
+    "message": "Cerca de tus gustos: $1."
+  },
+  "tasteLineBare": {
+    "message": "Cerca de tus gustos."
+  },
+  "tonightTaste": {
+    "message": "Va con tus gustos: $1"
+  },
+  "tonightTasteBare": {
+    "message": "Va con tus gustos"
+  },
+  "tasteLabel": {
+    "message": "Tus gustos"
+  },
+  "tasteHint": {
+    "message": "Detecta las ofertas que se parecen a los juegos que te gustan (los más jugados, terminados, descartados), según las etiquetas de los jugadores de Steam. Se lee sin cookie: solo números de juego."
+  },
+  "tgBtnGame": {
+    "message": "Ver el juego"
+  },
+  "tgBtnRedeem": {
+    "message": "Canjear el código"
+  },
+  "tgBtnOpen": {
+    "message": "Abrir la página"
+  },
+  "tasteQuietLabel": {
+    "message": "Silencio inteligente"
+  },
+  "tasteQuietHint": {
+    "message": "Un juego nuevo que no encaja con tus gustos espera al resumen del día en vez de sonar. Tus deseos, las segundas oportunidades y lo que encaja suenan enseguida; ante la duda, suena. Requiere «Tus gustos»."
+  },
+  "sessionAutoLabel": {
+    "message": "Comprobar las sesiones automáticamente"
+  },
+  "sessionAutoHint": {
+    "message": "Cada 4 h, en segundo plano. En Steam y Epic, la página de la cuenta se abre un instante en una ventana minimizada: no se hace clic en nada."
+  },
+  "engNotifyLearned": {
+    "message": "«$1» aprendido en $2: se reintentará la obtención."
+  },
+  "notifyTeachTitle": {
+    "message": "Enséñame el botón"
+  },
+  "notifyTeachBody": {
+    "message": "No reconocí el botón: la página está abierta. Haz clic una vez, o di que ya tienes el juego. No lo volveré a preguntar."
+  },
+  "teachBanner": {
+    "message": "Free Games Claimer: no reconocí el botón que consigue el juego. Haz clic una vez y lo recordaré — o dime que ya lo tienes, o que ya no es gratis."
+  },
+  "verdictTeach": {
+    "message": "botón por enseñar"
+  },
+  "teachAnswerOwned": {
+    "message": "Ya lo tengo"
+  },
+  "teachAnswerGone": {
+    "message": "Ya no es gratis"
+  },
+  "verdictOwned": {
+    "message": "ya es tuyo"
+  },
+  "verdictGone": {
+    "message": "nada que conseguir"
+  },
+  "bargainGradeA": {
+    "message": "Una verdadera ganga"
+  },
+  "bargainGradeB": {
+    "message": "Buena oferta"
+  },
+  "bargainGradeC": {
+    "message": "Míralo con cuidado"
+  },
+  "bargainGradeD": {
+    "message": "No es una verdadera oferta"
+  },
+  "bargainGradeNone": {
+    "message": "Sin evaluar"
+  },
+  "bargainTitle": {
+    "message": "¿Trampa o buena oferta? $1: $2"
+  },
+  "bargainLine": {
+    "message": "Veredicto $1: $2. $3"
+  },
+  "bargainFreeForever": {
+    "message": "Gratis siempre de todos modos: no se gana nada."
+  },
+  "bargainDemo": {
+    "message": "Una demo o una prueba, no el juego completo."
+  },
+  "bargainNotAGame": {
+    "message": "No es un juego (música, video o publicidad)."
+  },
+  "bargainRatedHigh": {
+    "message": "Muy bien valorado en Steam ($1 % de $2 reseñas)."
+  },
+  "bargainRatedGood": {
+    "message": "Bien valorado en Steam ($1 % de $2 reseñas)."
+  },
+  "bargainRatedMixed": {
+    "message": "Reseñas mixtas en Steam ($1 % de $2)."
+  },
+  "bargainRatedLow": {
+    "message": "Mal valorado en Steam ($1 % de $2 reseñas)."
+  },
+  "bargainFewReviews": {
+    "message": "Solo $1 reseñas en Steam: la nota no es fiable."
+  },
+  "bargainValueConfirmed": {
+    "message": "Valor confirmado: $1."
+  },
+  "bargainValueSmall": {
+    "message": "Poco valor: $1."
+  },
+  "bargainValueUnconfirmed": {
+    "message": "Valor anunciado por un sitio de terceros ($1), sin confirmar."
+  },
+  "bargainInflated": {
+    "message": "Valor inflado: anunciado $1, pero $2 en Steam."
+  },
+  "bargainNeedsBase": {
+    "message": "Requiere «$1», que no tienes."
+  },
+  "bargainNeedsBaseBare": {
+    "message": "Requiere el juego base, que no tienes."
+  },
+  "bargainNeedsBaseUnknown": {
+    "message": "Requiere el juego base; tu biblioteca de Steam no está importada, no se puede comprobar."
+  },
+  "bargainBaseOwned": {
+    "message": "Tienes el juego base."
+  },
+  "bargainExtra": {
+    "message": "Contenido ligado a un juego, no un juego."
+  },
+  "bargainNoData": {
+    "message": "No hay información suficiente para juzgar."
+  },
+  "heroVerified": {
+    "message": "Verificado: $1"
+  },
+  "heroUnverified": {
+    "message": "por confirmar: $1"
+  },
+  "heroTrimmed": {
+    "message": "descartado (inflado): $1"
+  },
+  "heroExcluded": {
+    "message": "$1 gratis de todos modos, sin contar"
+  },
+  "heroVerifiedTitle": {
+    "message": "Verificado: el precio viene de la propia tienda o se cotejó con el precio de Steam. Por confirmar: anunciado por un sitio de terceros, sin prueba. Descartado: lo que un valor inflado supera el precio de Steam."
+  },
+  "botHelp": {
+    "message": "Respondo a: status · games · claim all · pause 3 (modo vacaciones, en días) · resume · why <juego> · tonight · stop. Nunca doy códigos de canje, tokens ni contraseñas."
+  },
+  "botUnknown": {
+    "message": "No entendí. Escribe «help» para ver la lista."
+  },
+  "botStale": {
+    "message": "Estaba apagado cuando escribiste (hace $1). No ejecuto nada tan antiguo: vuelve a enviarlo si aún importa."
+  },
+  "botSlowDown": {
+    "message": "Demasiados comandos en una hora: descanso un rato."
+  },
+  "botError": {
+    "message": "No lo he conseguido. El detalle está en el registro de la extensión."
+  },
+  "botStatusGames": {
+    "message": "$1 juego(s) gratis ahora, $2 de los que puedo tomar yo solo."
+  },
+  "botStatusNone": {
+    "message": "Nada gratis ahora en las tiendas que sigo."
+  },
+  "botStatusLast": {
+    "message": "Última comprobación: hace $1."
+  },
+  "botStatusNever": {
+    "message": "La vigilancia aún no se ha ejecutado."
+  },
+  "botStatusStopped": {
+    "message": "Parada de emergencia activa: no consigo nada. Escribe «reanudar» para continuar."
+  },
+  "botStatusAuto": {
+    "message": "La obtención automática está desactivada en la configuración."
+  },
+  "botStatusVacation": {
+    "message": "Modo vacaciones hasta el $1: me callo y sigo consiguiendo juegos."
+  },
+  "botStatusIncidents": {
+    "message": "$1 incidente(s) abierto(s): abre el panel para verlos."
+  },
+  "botGamesHeader": {
+    "message": "Gratis ahora:"
+  },
+  "botGameLine": {
+    "message": "• $1 — $2 — quedan $3"
+  },
+  "botGamesMore": {
+    "message": "… y $1 más."
+  },
+  "botClaimStart": {
+    "message": "Empiezo a conseguir $1 juego(s)…"
+  },
+  "botClaimNothing": {
+    "message": "Ahora no hay nada que pueda conseguir yo solo."
+  },
+  "botClaimStopped": {
+    "message": "Parada de emergencia activa: no se ha conseguido nada. Escribe «reanudar» para continuar."
+  },
+  "botClaimDone": {
+    "message": "Terminado: $1 conseguido(s), $2 por reintentar."
+  },
+  "botPauseBad": {
+    "message": "¿Cuántos días? Por ejemplo «pause 3» (de 1 a 60)."
+  },
+  "botPauseDone": {
+    "message": "Modo vacaciones durante $1 día(s), hasta el $2. Me callo pero sigo consiguiendo juegos. Escribe «reanudar» para volver antes."
+  },
+  "botResumeDone": {
+    "message": "Vuelvo a la normalidad: el modo vacaciones ha terminado."
+  },
+  "botResumeStop": {
+    "message": "Reanudado: la parada de emergencia se ha levantado."
+  },
+  "botResumeNothing": {
+    "message": "Nada que reanudar: ni vacaciones ni parada de emergencia."
+  },
+  "botStopDone": {
+    "message": "Parada de emergencia: no se consigue nada más y se cierran las pestañas controladas. Escribe «reanudar» para continuar."
+  },
+  "botWhyAsk": {
+    "message": "¿Qué juego? Por ejemplo «por qué Hades»."
+  },
+  "botWhyNone": {
+    "message": "No veo ninguna oferta actual que se parezca a «$1»."
+  },
+  "botWhyOwned": {
+    "message": "«$1» ya está en tu biblioteca ($2, el $3)."
+  },
+  "botWhyHeader": {
+    "message": "«$1» ($2):"
+  },
+  "botWhyEnds": {
+    "message": "Termina en $1."
+  },
+  "botWhyDrop": {
+    "message": "No lo consigo yo solo: $1."
+  },
+  "botWhyVerdict": {
+    "message": "Último intento: $1."
+  },
+  "botWhyBackoff": {
+    "message": "Lo reintentaré en $1."
+  },
+  "botWhyWaiting": {
+    "message": "Está en la cola: lo consigo en la próxima pasada."
+  },
+  "botTonight": {
+    "message": "Esta noche: $1"
+  },
+  "botTonightNone": {
+    "message": "Nada de tu pila encaja (importa Mi colección para que la conozca)."
+  },
+  "phoneBotLabel": {
+    "message": "El bot responde a mis mensajes"
+  },
+  "phoneBotHint": {
+    "message": "Escribe «ayuda» al bot. Lee tus mensajes cada minuto mientras la computadora esté encendida y el navegador abierto, y solo responde a TI, en un chat privado. No lo uses en un grupo."
+  },
+  "phoneBotListening": {
+    "message": "El bot escucha · última lectura $1"
+  },
+  "phoneBotWaiting": {
+    "message": "El bot empezará a escuchar en un minuto."
+  },
+  "phoneBotFailed": {
+    "message": "El bot no puede leer ($1) · $2"
+  },
+  "phoneBotGroup": {
+    "message": "El bot solo responde en un chat privado: usa tu propio número, no el de un grupo o canal."
+  },
+  "ledgerTitle": {
+    "message": "Registro"
+  },
+  "ledgerHint": {
+    "message": "Un registro de lo que ha conseguido la extensión: cada línea lleva la huella (SHA-256) de la anterior, así que modificar o quitar una línea se nota. Es MI registro, no un recibo firmado por una tienda: no prueba nada a un tercero. Anota la huella de cabecera en otro sitio para notar también que quiten las últimas líneas."
+  },
+  "ledgerCount": {
+    "message": "$1 línea(s) · huella de cabecera $2"
+  },
+  "ledgerEmpty": {
+    "message": "El registro está vacío: se llena con cada juego conseguido."
+  },
+  "ledgerVerify": {
+    "message": "Verificar la cadena"
+  },
+  "ledgerOk": {
+    "message": "Cadena intacta: $1 línea(s), huella de cabecera $2."
+  },
+  "ledgerBad": {
+    "message": "Cadena rota en la línea $1: $2."
+  },
+  "ledgerReasonHash": {
+    "message": "esta línea fue modificada"
+  },
+  "ledgerReasonPrev": {
+    "message": "se quitó, añadió o movió una línea antes"
+  },
+  "ledgerReasonN": {
+    "message": "la numeración está rota"
+  },
+  "ledgerReasonHead": {
+    "message": "la huella de cabecera ya no es la anunciada"
+  },
+  "ledgerExport": {
+    "message": "Exportar el registro"
+  },
+  "ledgerCheckFile": {
+    "message": "Comprobar un archivo"
+  },
+  "ledgerFileOk": {
+    "message": "Archivo intacto: $1 línea(s), huella de cabecera $2."
+  },
+  "ledgerFileInLive": {
+    "message": "Esta huella figura en el registro actual: no se ha reescrito nada desde entonces."
+  },
+  "ledgerFileNotInLive": {
+    "message": "Esta huella NO figura en el registro actual: se reescribió, o este archivo es de otro registro."
+  },
+  "ledgerFileBad": {
+    "message": "Archivo ilegible o cadena rota ($1)."
+  },
+  "libWatchLabel": {
+    "message": "Vigilar mi biblioteca (una vez al mes)"
+  },
+  "libWatchHint": {
+    "message": "Vuelve a leer la colección de Steam, GOG y Epic que ya importaste (con tu sesión) y te dice si un juego conseguido ya no figura: retirada de la tienda, reembolso o título distinto, no sé cuál. Dos lecturas con un día de diferencia antes de cualquier aviso."
+  },
+  "libWatchState": {
+    "message": "Última lectura: $1 · próxima: $2"
+  },
+  "libWatchNever": {
+    "message": "Aún sin leer."
+  },
+  "libWatchNeedsImport": {
+    "message": "Importa primero tu colección (Mi colección): el vigilante vuelve a leer lo que ya importaste."
+  },
+  "libWatchPending": {
+    "message": "Por confirmar en la próxima lectura: $1"
+  },
+  "libWatchLost": {
+    "message": "Desaparecidos de tu biblioteca: $1"
+  },
+  "libWatchTitleOne": {
+    "message": "Un juego conseguido ha desaparecido de tu biblioteca"
+  },
+  "libWatchTitleMany": {
+    "message": "$1 juegos conseguidos han desaparecido de tu biblioteca"
+  },
+  "libWatchLine": {
+    "message": "«$1» ($2), conseguido el $3"
+  },
+  "libWatchMore": {
+    "message": "… y $1 más."
+  },
+  "libWatchWhy": {
+    "message": "Retirada de la tienda, reembolso o título distinto: abre tu biblioteca para comprobarlo."
+  },
+  "homeLabel": {
+    "message": "Casa: Home Assistant"
+  },
+  "homeHint": {
+    "message": "Cada juego nuevo, cada juego obtenido y el estado «juegos por obtener» van a su Home Assistant, para una luz, un sensor, un aviso de voz."
+  },
+  "homeUrlLabel": {
+    "message": "Dirección del webhook"
+  },
+  "homeTest": {
+    "message": "Enviar una prueba"
+  },
+  "homeSent": {
+    "message": "Prueba enviada: mire el registro de la automatización en Home Assistant"
+  },
+  "homeFailed": {
+    "message": "Prueba no enviada: $1"
+  },
+  "homeDenied": {
+    "message": "Permiso denegado: la casa sigue apagada"
+  },
+  "homeInvalid": {
+    "message": "Dirección no válida: debe ser http(s)://host:8123/api/webhook/id (http solo en la red local)"
+  },
+  "homeLastOk": {
+    "message": "Último envío correcto: $1"
+  },
+  "homeLastFailed": {
+    "message": "Último envío fallido, $1: $2"
+  },
+  "homeSecretHint": {
+    "message": "La dirección del webhook es el secreto: elija un id largo. Nunca se envía un código de canje ni datos de cuenta. Ejemplos de automatizaciones: docs/home-assistant.md en el repositorio."
+  },
+  "seasonsLabel": {
+    "message": "Grandes temporadas: un juego cada día"
+  },
+  "seasonsHint": {
+    "message": "Durante los días de regalos de fin de año, Epic regala un juego cada día a la misma hora. Esas semanas, la vigilancia mira en cada apertura, no solo los jueves. Las fechas se pueden cambiar; el año se ignora."
+  },
+  "seasonsFrom": {
+    "message": "Del"
+  },
+  "seasonsUntil": {
+    "message": "Al"
+  },
+  "seasonsOn": {
+    "message": "Temporada en curso: Epic se revisa cada día a las 11:00, hora de Nueva York, hasta el $1."
+  },
+  "seasonsSoon": {
+    "message": "Próxima temporada: a partir del $1. Hasta entonces, nada cambia."
+  },
+  "reportIssue": {
+    "message": "Avisar"
+  },
+  "reportIssueHint": {
+    "message": "Abrir una incidencia de GitHub ya rellenada con este informe. Usted la revisa: no se envía nada hasta que pulse « Submit new issue », y la incidencia es pública."
+  },
+  "hotteTitle": {
+    "message": "El saco de regalos"
+  },
+  "hotteHint": {
+    "message": "Los códigos duplicados se convierten en un stock para regalar. « Regalar » saca un código de la lista de canje (la extensión no lo canjeará por su cuenta) y lo guarda aquí, con un código QR para que lo escaneen. Un código es un valor al portador: el saco se queda en esta computadora, nunca en una copia de seguridad, una alerta ni el relé."
+  },
+  "hotteEmpty": {
+    "message": "El saco está vacío. Un código que no piensa canjear se guarda aquí con « Regalar »."
+  },
+  "hotteGive": {
+    "message": "Regalar"
+  },
+  "hotteGiveHint": {
+    "message": "Sacar este código de la lista de canje y guardarlo en el saco, para regalarlo"
+  },
+  "hotteDuplicate": {
+    "message": "Probablemente ya es suyo: el juego está en su registro o su colección de esta tienda."
+  },
+  "hotteShelved": {
+    "message": "« $1 » está en el saco"
+  },
+  "hotteQrShow": {
+    "message": "Código QR"
+  },
+  "hotteQrHide": {
+    "message": "Ocultar QR"
+  },
+  "hotteGiven": {
+    "message": "Regalado"
+  },
+  "hotteNotGiven": {
+    "message": "Por regalar"
+  },
+  "hotteGivenOn": {
+    "message": "Regalado el $1"
+  },
+  "hotteTakeBack": {
+    "message": "Recuperar"
+  },
+  "hotteTakeBackHint": {
+    "message": "Volver a poner este código en la lista de canje"
+  },
+  "preflightOneTitle": {
+    "message": "Antes del lanzamiento de Epic: 1 cosa por revisar"
+  },
+  "preflightManyTitle": {
+    "message": "Antes del lanzamiento de Epic: $1 cosas por revisar"
+  },
+  "preflightSession": {
+    "message": "$1: ya no ha iniciado sesión. Vuelva a iniciarla antes del lanzamiento."
+  },
+  "preflightRelay": {
+    "message": "El teléfono no se ha dejado oír por el relé desde hace más de 12 h."
+  },
+  "preflightPhone": {
+    "message": "La alerta del teléfono falló en su último envío: no le avisará."
+  },
+  "preflightSetting": {
+    "message": "Comprobar antes del lanzamiento de Epic"
+  },
+  "preflightSettingHint": {
+    "message": "Dos horas antes de la apertura revisa las sesiones, el relé y la alerta del teléfono, y no dice nada si todo va bien."
+  },
+  "breatheLabel": {
+    "message": "Respiro: evitar las horas con verificaciones"
+  },
+  "breatheHint": {
+    "message": "Cuando una recogida puede esperar (la oferta termina en más de un día), la extensión la aplaza, doce horas como máximo, a una hora en la que la tienda le ha puesto menos verificaciones, según lo que ella misma ha observado. Sin conclusiones sin datos suficientes; nunca ante algo que usted pida; nunca más allá del fin de la oferta. Una verificación nunca se esquiva."
+  },
+  "shieldHeadingWarn": {
+    "message": "Atención: esta página puede no ser lo que dice"
+  },
+  "shieldHeadingDanger": {
+    "message": "Página sospechosa: no introduzca ninguna contraseña"
+  },
+  "shieldReasonTypo": {
+    "message": "La dirección $1 imita la de $2 sin serlo."
+  },
+  "shieldReasonBrandInName": {
+    "message": "La dirección $1 reutiliza el nombre de $2: no es su sitio."
+  },
+  "shieldReasonSameName": {
+    "message": "La dirección $1 lleva el mismo nombre que $2 con otra extensión."
+  },
+  "shieldReasonFakeLogin": {
+    "message": "Pide una contraseña presentándose como $1."
+  },
+  "shieldReasonLure": {
+    "message": "Promete regalos gratuitos (tarjetas, V-Bucks, generadores de claves): la marca de las estafas."
+  },
+  "shieldOfficial": {
+    "message": "Los sitios oficiales: $1."
+  },
+  "shieldLabel": {
+    "message": "Escudo antiestafas"
+  },
+  "shieldHint": {
+    "message": "Avisa cuando una página se hace pasar por Epic, Steam o GOG: dirección que imita la verdadera, falsa página de inicio de sesión, promesas de regalos. Calculado en su equipo, no se envía nada. Pide acceso a todos los sitios; se retira al desmarcar."
+  },
+  "shieldOn": {
+    "message": "El escudo vigila ahora las páginas que abre."
+  },
+  "shieldDenied": {
+    "message": "Sin acceso a los sitios, el escudo no puede leer las páginas. El botón « Esta página » sigue disponible."
+  },
+  "wishPricesLabel": {
+    "message": "Precios de los deseos"
+  },
+  "wishPricesHint": {
+    "message": "El mejor precio actual y el más bajo jamás visto para cada deseo, con la tienda. El título (o el id de Steam) de cada deseo se envía a IsThereAnyDeal o a CheapShark. Desactivado por defecto."
+  },
+  "itadKeyLabel": {
+    "message": "Clave de IsThereAnyDeal (opcional, personal)"
+  },
+  "itadKeyPlaceholder": {
+    "message": "Pegue su clave"
+  },
+  "itadKeyStored": {
+    "message": "Clave guardada (oculta): pegue otra para sustituirla"
+  },
+  "itadSave": {
+    "message": "Guardar"
+  },
+  "itadTest": {
+    "message": "Probar la clave"
+  },
+  "itadClear": {
+    "message": "Borrar la clave"
+  },
+  "itadCreate": {
+    "message": "Crear una clave"
+  },
+  "pricesRefresh": {
+    "message": "Actualizar precios"
+  },
+  "itadHelp": {
+    "message": "Con clave, los precios son los de IsThereAnyDeal, en euros (el país elegido), como en la app. Sin clave: CheapShark, dólares leídos en euros al cambio del día (≈). La clave es gratuita (isthereanydeal.com/apps/my/, uso personal). Se queda en esta computadora: nunca en una copia de seguridad, nunca enviada a otro sitio que IsThereAnyDeal."
+  },
+  "itadSaved": {
+    "message": "Clave guardada."
+  },
+  "itadCleared": {
+    "message": "Clave borrada."
+  },
+  "itadBadKey": {
+    "message": "Esta clave no tiene la forma correcta (letras, cifras, guiones)."
+  },
+  "itadNoKey": {
+    "message": "Ninguna clave guardada."
+  },
+  "itadOk": {
+    "message": "La clave funciona."
+  },
+  "itadRefused": {
+    "message": "IsThereAnyDeal rechaza esta clave."
+  },
+  "itadBusy": {
+    "message": "IsThereAnyDeal pide ir más despacio: inténtelo de nuevo en unos minutos."
+  },
+  "itadNet": {
+    "message": "No se puede contactar con IsThereAnyDeal."
+  },
+  "itadUnexpected": {
+    "message": "Respuesta inesperada de IsThereAnyDeal."
+  },
+  "priceSourceItad": {
+    "message": "Fuente de precios: IsThereAnyDeal (euros)."
+  },
+  "priceSourceShark": {
+    "message": "Fuente de precios: CheapShark (dólares leídos en euros al cambio del día)."
+  },
+  "priceKeyRefused": {
+    "message": "IsThereAnyDeal rechaza la clave guardada: CheapShark toma el relevo."
+  },
+  "priceBest": {
+    "message": "Mejor precio: $1 en $2"
+  },
+  "priceLow": {
+    "message": "más bajo: $1"
+  },
+  "priceVia": {
+    "message": "Precio: $1"
+  },
+  "priceOpenDeal": {
+    "message": "Ver la oferta"
+  },
+  "priceCredit": {
+    "message": "Precios proporcionados por $1."
+  },
+  "foldsCollapseAll": {
+    "message": "Contraer todo"
+  },
+  "foldsExpandAll": {
+    "message": "Expandir todo"
+  },
+  "horizonFold": {
+    "message": "Contraer el grupo «$1»"
+  },
+  "horizonUnfold": {
+    "message": "Expandir el grupo «$1»"
+  },
+  "diffHead": {
+    "message": "Desde el último éxito en esta tienda ($1):"
+  },
+  "diffWhere": {
+    "message": "La página ya no está en el mismo sitio: $1 → $2"
+  },
+  "diffTitle": {
+    "message": "El título de la página ha cambiado: «$1» → «$2»"
+  },
+  "diffGone": {
+    "message": "Frase desaparecida: «$1»"
+  },
+  "diffNew": {
+    "message": "Frase nueva: «$1»"
+  },
+  "diffSame": {
+    "message": "No hay ninguna diferencia visible con la página del último éxito: el fallo está probablemente en otra parte."
+  },
+  "diffRecovered": {
+    "message": "Hubo un éxito después de este fallo: la tienda funciona, solo esta oferta se atasca."
+  },
+  "passportToggle": {
+    "message": "Pasaporte"
+  },
+  "passportToggleHint": {
+    "message": "Todo lo que la extensión sabe de este juego"
+  },
+  "passportOffered": {
+    "message": "Ofrecido del $1 al $2."
+  },
+  "passportSeen": {
+    "message": "Visto por primera vez el $1."
+  },
+  "passportEnded": {
+    "message": "Oferta terminada el $1."
+  },
+  "passportWorth": {
+    "message": "Valor: $1."
+  },
+  "passportWorthStore": {
+    "message": "Valor: $1, precio leído en la tienda."
+  },
+  "passportWorthAggregator": {
+    "message": "Valor: $1, estimación de un comparador de precios."
+  },
+  "passportTaken": {
+    "message": "Añadido a tu cuenta el $1."
+  },
+  "passportMissed": {
+    "message": "La oferta terminó sin que el juego llegara a tu cuenta."
+  },
+  "passportUnknown": {
+    "message": "La oferta terminó y nada dice si el juego está en tu cuenta."
+  },
+  "passportVerdict": {
+    "message": "Último estado: $1."
+  },
+  "passportLedger": {
+    "message": "Línea n.º $1 del registro (huella $2…)."
+  },
+  "passportBacklog": {
+    "message": "En tu backlog: $1."
+  },
+  "passportNote": {
+    "message": "Tu nota: «$1»"
+  }
+}

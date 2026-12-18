@@ -1,5 +1,7 @@
-/* Les six langues ajoutees en 2.130.0 : italien, portugais (Bresil), polonais,
- * russe, turc, chinois simplifie.
+/* Les langues ajoutees apres le francais, l'anglais, l'allemand et l'espagnol :
+ * en 2.130.0 l'italien, le portugais (Bresil), le polonais, le russe, le turc et
+ * le chinois simplifie ; en 2.134.0 l'espagnol d'Amerique latine et le chinois
+ * traditionnel (tire du simplifie par OpenCC, puis relu terme a terme).
  *
  * Ces traductions sont faites a la machine, sans relecture native : ce fichier
  * ne juge donc pas leur QUALITE, il tient ce qu'un test peut tenir -- que
@@ -23,12 +25,17 @@ Object.defineProperty(globalThis, 'navigator', {
   value: { languages: ['en-US'], language: 'en-US' }, configurable: true, writable: true,
 });
 
-const { t, currentLocale, setLocale, LOCALES, intlLocale } = await import('../lib/i18n.js');
+const { t, currentLocale, setLocale, LOCALES, RTL_LOCALES, intlLocale, localeOfTag, translateDocument } = await import('../lib/i18n.js');
 const { TABLES } = await import('../lib/i18n-tables.js');
 const { parseCommand, COMMANDS } = await import('../watch/bot.js');
 
 const NEW = ['it', 'pt', 'pl', 'ru', 'tr', 'zh'];
-const FOLDERS = { it: 'it', pt: 'pt_BR', pl: 'pl', ru: 'ru', tr: 'tr', zh: 'zh_CN' };
+const PLUS = ['es419', 'zhtw'];
+const ALL = [...NEW, ...PLUS];
+const FOLDERS = {
+  it: 'it', pt: 'pt_BR', pl: 'pl', ru: 'ru', tr: 'tr', zh: 'zh_CN',
+  es419: 'es_419', zhtw: 'zh_TW', uk: 'uk', sk: 'sk', sl: 'sl', vi: 'vi', ar: 'ar',
+};
 const lire = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
 test.afterEach(() => {
@@ -37,22 +44,22 @@ test.afterEach(() => {
   chromeAnswer = '';
 });
 
-test('dix langues sont livrees, l\'anglais en tete', () => {
-  assert.deepEqual([...LOCALES], ['en', 'fr', 'de', 'es', ...NEW]);
-  for (const code of NEW) assert.ok(TABLES[code], `${code} : table absente de i18n-tables.js`);
+test('douze langues sont livrees, l\'anglais en tete', () => {
+  assert.deepEqual([...LOCALES], ['en', 'fr', 'de', 'es', ...ALL]);
+  for (const code of ALL) assert.ok(TABLES[code], `${code} : table absente de i18n-tables.js`);
 });
 
 test('chaque langue ajoutee porte exactement les cles de l\'anglais', () => {
   const ref = Object.keys(TABLES.en).sort();
   assert.ok(ref.length > 1000);
-  for (const code of NEW) {
+  for (const code of ALL) {
     assert.deepEqual(Object.keys(TABLES[code]).sort(), ref, code);
   }
 });
 
 test('les variables $1..$9 et %s survivent a la traduction', () => {
   const marques = (s) => (String(s).match(/\$\d|%s/g) || []).sort().join(',');
-  for (const code of NEW) {
+  for (const code of ALL) {
     for (const [cle, texte] of Object.entries(TABLES.en)) {
       assert.equal(marques(TABLES[code][cle]), marques(texte), `${code} ${cle}`);
     }
@@ -60,7 +67,7 @@ test('les variables $1..$9 et %s survivent a la traduction', () => {
 });
 
 test('aucune traduction n\'est vide, ni une variable $nom$ que Chrome refuserait', () => {
-  for (const code of NEW) {
+  for (const code of ALL) {
     for (const [cle, texte] of Object.entries(TABLES[code])) {
       assert.ok(texte.trim().length > 0, `${code} ${cle} est vide`);
       assert.doesNotMatch(texte, /\$[A-Za-z_@][A-Za-z0-9_@]*\$/, `${code} ${cle}`);
@@ -70,7 +77,7 @@ test('aucune traduction n\'est vide, ni une variable $nom$ que Chrome refuserait
 
 test('rien n\'est resté en anglais : moins d\'une phrase sur dix est identique', () => {
   const longues = Object.entries(TABLES.en).filter(([, v]) => v.length > 24);
-  for (const code of NEW) {
+  for (const code of ALL) {
     const memes = longues.filter(([k, v]) => TABLES[code][k] === v).length;
     assert.ok(memes / longues.length < 0.1, `${code} : ${memes} phrases identiques a l'anglais`);
   }
@@ -83,11 +90,14 @@ test('l\'ecriture est la bonne : cyrillique en russe, caracteres chinois en chin
   };
   assert.ok(part('ru', /[\u0400-\u04FF]/g) > 0.5, 'ru');
   assert.ok(part('zh', /[\u4E00-\u9FFF]/g) > 0.3, 'zh');
-  for (const code of ['it', 'pt', 'pl', 'tr']) assert.equal(part(code, /[\u0400-\u04FF\u4E00-\u9FFF]/g), 0, code);
+  assert.ok(part('zhtw', /[\u4E00-\u9FFF]/g) > 0.3, 'zhtw');
+  // Le traditionnel ne garde aucun caractere que seul le simplifie ecrit.
+  assert.doesNotMatch(Object.values(TABLES.zhtw).join(''), /[这个们来对说时没还让从东车见发问间机关开无应现样两种动书长门风马电网视频软设录户扩]/);
+  for (const code of ['it', 'pt', 'pl', 'tr', 'es419']) assert.equal(part(code, /[\u0400-\u04FF\u4E00-\u9FFF]/g), 0, code);
 });
 
 test('Chrome trouve un dossier par langue, et la langue par defaut reste l\'anglais', () => {
-  for (const code of NEW) {
+  for (const code of ALL) {
     const f = `_locales/${FOLDERS[code]}/messages.json`;
     assert.ok(existsSync(new URL(`../${f}`, import.meta.url)), `${f} manque`);
     const table = JSON.parse(lire(f));
@@ -105,13 +115,16 @@ test('la description du magasin tient dans les 132 signes de Chrome', () => {
 test('le selecteur de langue du popup les propose toutes', () => {
   const html = lire('pages/popup.html');
   const bloc = /<select id="language">([\s\S]*?)<\/select>/.exec(html)[1];
-  const valeurs = [...bloc.matchAll(/<option value="([a-z]+)"/g)].map((m) => m[1]);
+  const valeurs = [...bloc.matchAll(/<option value="([a-z0-9]+)"/g)].map((m) => m[1]);
   assert.deepEqual(valeurs, ['auto', ...LOCALES]);
 });
 
 test('la langue du navigateur est reconnue avec sa region', () => {
   for (const [ui, attendu, intl] of [
-    ['pt-BR', 'pt', 'pt-BR'], ['pt-PT', 'pt', 'pt-BR'], ['zh-CN', 'zh', 'zh-CN'], ['zh-TW', 'zh', 'zh-CN'],
+    ['pt-BR', 'pt', 'pt-BR'], ['pt-PT', 'pt', 'pt-BR'], ['zh-CN', 'zh', 'zh-CN'], ['zh-TW', 'zhtw', 'zh-TW'],
+    ['zh-HK', 'zhtw', 'zh-TW'], ['zh-Hant', 'zhtw', 'zh-TW'], ['zh-Hans-CN', 'zh', 'zh-CN'], ['zh', 'zh', 'zh-CN'],
+    ['es-ES', 'es', 'es-ES'], ['es', 'es', 'es-ES'], ['es-419', 'es419', 'es-419'], ['es-MX', 'es419', 'es-419'],
+    ['es-AR', 'es419', 'es-419'], ['es_CO', 'es419', 'es-419'], ['es-US', 'es419', 'es-419'],
     ['it-IT', 'it', 'it-IT'], ['pl', 'pl', 'pl-PL'], ['ru-RU', 'ru', 'ru-RU'], ['tr-TR', 'tr', 'tr-TR'],
   ]) {
     uiLanguage = ui;
@@ -122,16 +135,19 @@ test('la langue du navigateur est reconnue avec sa region', () => {
 
 test('Chrome ne repond que pour une langue dont il a le dossier', () => {
   chromeAnswer = 'REPONSE-DE-CHROME';
-  for (const ui of ['it-IT', 'pt-BR', 'zh-CN', 'ru', 'pl-PL', 'tr']) {
+  for (const ui of ['it-IT', 'pt-BR', 'zh-CN', 'zh-TW', 'es-419', 'es-ES', 'ru', 'pl-PL', 'tr']) {
     uiLanguage = ui;
     assert.equal(t('claimAll'), 'REPONSE-DE-CHROME', `${ui} : Chrome a son dossier`);
   }
-  // pt-PT et zh-TW n'ont pas de dossier : Chrome tomberait sur l'anglais, alors
-  // que nos tables portent le portugais et le chinois.
+  // pt-PT, es-MX et zh-HK n'ont pas de dossier a leur nom : Chrome tomberait sur
+  // l'anglais (ou, pour es-MX, repondrait par le dossier « es »), alors que nos
+  // tables portent le portugais, l'espagnol latino et le chinois traditionnel.
   uiLanguage = 'pt-PT';
   assert.equal(t('claimAll'), TABLES.pt.claimAll);
-  uiLanguage = 'zh-TW';
-  assert.equal(t('claimAll'), TABLES.zh.claimAll);
+  uiLanguage = 'es-MX';
+  assert.equal(t('claimAll'), TABLES.es419.claimAll);
+  uiLanguage = 'zh-HK';
+  assert.equal(t('claimAll'), TABLES.zhtw.claimAll);
 });
 
 test('le choix explicite d\'une langue donne la bonne phrase, avec ses variables', () => {
@@ -159,11 +175,38 @@ test('le robot reste commandable : l\'aide cite les mots qu\'il comprend vraimen
     ['tonight', COMMANDS.TONIGHT], ['stop', COMMANDS.STOP], ['help', COMMANDS.HELP],
   ];
   for (const [mot, cmd] of attendus) assert.equal(parseCommand(mot).cmd, cmd, mot);
-  for (const code of NEW) {
+  for (const code of ['en', 'de', 'es', ...ALL]) {
     for (const mot of ['status', 'games', 'claim all', 'pause 3', 'resume', 'why', 'tonight', 'stop']) {
       assert.ok(TABLES[code].botHelp.includes(mot), `${code} : l'aide du robot ne cite pas « ${mot} »`);
     }
     assert.ok(TABLES[code].botUnknown.includes('help'), `${code} : botUnknown`);
     assert.ok(TABLES[code].botPauseBad.includes('pause 3'), `${code} : botPauseBad`);
+  }
+});
+
+test('localeOfTag : la region compte pour le chinois et l\'espagnol, pas pour le reste', () => {
+  const cas = {
+    'zh-TW': 'zhtw', zh_tw: 'zhtw', 'zh-HK': 'zhtw', 'zh-MO': 'zhtw', 'zh-Hant': 'zhtw', 'zh-Hant-TW': 'zhtw',
+    zh: 'zh', 'zh-CN': 'zh', 'zh-SG': 'zh', 'zh-Hans': 'zh',
+    es: 'es', 'es-ES': 'es', 'es-419': 'es419', 'es-MX': 'es419', es_AR: 'es419', 'es-CO': 'es419', 'es-US': 'es419',
+    'pt-PT': 'pt', 'pt-BR': 'pt', 'de-AT': 'de', 'en-GB': 'en', nl: 'nl', '': '', undefined: '',
+  };
+  for (const [tag, attendu] of Object.entries(cas)) assert.equal(localeOfTag(tag === 'undefined' ? undefined : tag), attendu, tag);
+});
+
+test('la page porte la langue et le sens d\'ecriture de la langue choisie', () => {
+  const page = () => ({ documentElement: { lang: '', dir: '' }, querySelectorAll: () => [] });
+  for (const [code, lang, dir] of [['fr', 'fr', 'ltr'], ['zhtw', 'zh-TW', 'ltr'], ['es419', 'es-419', 'ltr'], ['zh', 'zh', 'ltr']]) {
+    setLocale(code);
+    const root = page();
+    translateDocument(root);
+    assert.equal(root.documentElement.lang, lang, code);
+    assert.equal(root.documentElement.dir, dir, code);
+  }
+  for (const code of RTL_LOCALES.filter((c) => LOCALES.includes(c))) {
+    setLocale(code);
+    const root = page();
+    translateDocument(root);
+    assert.equal(root.documentElement.dir, 'rtl', code);
   }
 });

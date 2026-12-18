@@ -73,14 +73,16 @@ const AFFECTION = Object.freeze({
   [STATUS.NOT_FOR_ME]: -1,
 });
 
+/* Les langues de l'API de Steam. Le slovaque et le slovene n'y sont pas : leurs descriptions et etiquettes restent en anglais. */
 const STEAM_LANGS = Object.freeze({
   fr: 'french', en: 'english', de: 'german', es: 'spanish',
   it: 'italian', pt: 'brazilian', pl: 'polish', ru: 'russian', tr: 'turkish', zh: 'schinese',
+  es419: 'latam', zhtw: 'tchinese', uk: 'ukrainian', vi: 'vietnamese', ar: 'arabic',
 });
 
 /** La langue des noms d'etiquettes, dans le vocabulaire de Steam. */
 export function tagLanguage(locale) {
-  return STEAM_LANGS[String(locale || 'en').toLowerCase().slice(0, 2)] || 'english';
+  return STEAM_LANGS[String(locale || 'en').toLowerCase().split('-')[0]] || 'english';
 }
 
 /* ---------------------------------------------------------------- l'etat */

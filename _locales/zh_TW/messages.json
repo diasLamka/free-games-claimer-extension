@@ -1,0 +1,3464 @@
+{
+  "appName": {
+    "message": "Free Games Auto-Claimer"
+  },
+  "appDesc": {
+    "message": "在 Epic Games Store、GOG、Amazon Luna 和 Steam 上發現免費遊戲，並替你領取。"
+  },
+  "workingLabel": {
+    "message": "檢查中"
+  },
+  "tabsLabel": {
+    "message": "檢視"
+  },
+  "tabGames": {
+    "message": "遊戲"
+  },
+  "tabCodes": {
+    "message": "兌換碼"
+  },
+  "tabSettings": {
+    "message": "設定"
+  },
+  "searchPlaceholder": {
+    "message": "搜尋標題或商店"
+  },
+  "sortLabel": {
+    "message": "排序方式"
+  },
+  "sortEnding": {
+    "message": "即將結束優先"
+  },
+  "sortAdded": {
+    "message": "最新優先"
+  },
+  "sortWorth": {
+    "message": "價值最高優先"
+  },
+  "sortStore": {
+    "message": "按商店"
+  },
+  "chipAll": {
+    "message": "全部"
+  },
+  "chipsLabel": {
+    "message": "按商店篩選"
+  },
+  "freeNow": {
+    "message": "現在免費"
+  },
+  "claimAll": {
+    "message": "全部領取"
+  },
+  "comingUp": {
+    "message": "即將推出"
+  },
+  "alreadyClaimed": {
+    "message": "已領取"
+  },
+  "resetLog": {
+    "message": "重新開始"
+  },
+  "resetLogHint": {
+    "message": "清空此清單。下次造訪各商店時會重新生成：你已擁有的遊戲會顯示為「已領取」，而不是失敗。"
+  },
+  "undoResetLog": {
+    "message": "清單已清空。下次造訪商店時會重新生成。"
+  },
+  "codesToRedeem": {
+    "message": "待兌換的兌換碼"
+  },
+  "statusNeverRan": {
+    "message": "監控尚未執行。"
+  },
+  "statusChecked": {
+    "message": "檢查於 $1"
+  },
+  "statusNext": {
+    "message": "下次 $1"
+  },
+  "ago": {
+    "message": "$1前"
+  },
+  "inFuture": {
+    "message": "$1後"
+  },
+  "durationDaysHours": {
+    "message": "$1天 $2小時"
+  },
+  "durationHoursMinutes": {
+    "message": "$1小時 $2"
+  },
+  "durationMinutes": {
+    "message": "$1分鐘"
+  },
+  "never": {
+    "message": "從未"
+  },
+  "checkNow": {
+    "message": "立即檢查"
+  },
+  "checking": {
+    "message": "檢查中..."
+  },
+  "emptyGames": {
+    "message": "暫時沒有發現免費遊戲。監控會自動檢視，有了會通知你。"
+  },
+  "emptyGamesFiltered": {
+    "message": "沒有符合此搜尋的優惠。"
+  },
+  "emptyCodes": {
+    "message": "沒有需要兌換的內容。在 Luna 上獲得的 GOG 和 Microsoft 兌換碼會連同截止時間顯示在這裡。"
+  },
+  "emptyLog": {
+    "message": "尚未領取任何遊戲。"
+  },
+  "emptySources": {
+    "message": "尚未尋找任何來源。"
+  },
+  "noEndDate": {
+    "message": "無截止日期"
+  },
+  "alreadyOwned": {
+    "message": "已擁有"
+  },
+  "openOfferTitle": {
+    "message": "開啟優惠頁面"
+  },
+  "pinTitle": {
+    "message": "置頂"
+  },
+  "unpinTitle": {
+    "message": "取消置頂"
+  },
+  "wishTitle": {
+    "message": "關注此遊戲"
+  },
+  "unwishTitle": {
+    "message": "取消關注此遊戲"
+  },
+  "wishSteamTitle": {
+    "message": "在你的 Steam 願望單中：請在那裡移除，否則下次匯入時它會重新出現"
+  },
+  "claimThisTitle": {
+    "message": "立即領取這個"
+  },
+  "snoozeTitle": {
+    "message": "先擱置一段時間"
+  },
+  "snoozedFor": {
+    "message": "已暫停 $1"
+  },
+  "alsoFreeOn": {
+    "message": "也在 $1"
+  },
+  "approxFrom": {
+    "message": "由 $1 換算，採用 $2 的歐洲央行匯率"
+  },
+  "upcomingUnannounced": {
+    "message": "標題尚未公佈"
+  },
+  "mysteryGame": {
+    "message": "神秘遊戲 $1"
+  },
+  "upcomingOpen": {
+    "message": "在商店中開啟 $1"
+  },
+  "summary": {
+    "message": "摘要"
+  },
+  "foldTallyCount": {
+    "message": "已領取 $1"
+  },
+  "tallyNone": {
+    "message": "尚未領取任何遊戲。"
+  },
+  "tallyOne": {
+    "message": "已領取 $1 款遊戲"
+  },
+  "tallyMany": {
+    "message": "已領取 $1 款遊戲"
+  },
+  "tallyValued": {
+    "message": "，其中 $1 款已知價格：$2"
+  },
+  "foldTallyAlready": {
+    "message": "$1 款已歸你所有"
+  },
+  "tallyNoneTaken": {
+    "message": "擴充功能尚未領取任何遊戲"
+  },
+  "tallyAlready": {
+    "message": " · $1 款已歸你所有"
+  },
+  "claimForMe": {
+    "message": "無需我操作，自動領取"
+  },
+  "foldClaimOn": {
+    "message": "自動"
+  },
+  "foldClaimOff": {
+    "message": "手動"
+  },
+  "autonomousLabel": {
+    "message": "無需我操作，自動領取"
+  },
+  "autonomousHint": {
+    "message": "在背景開啟一個分頁並領取優惠"
+  },
+  "minWorthLabel": {
+    "message": "僅領取價值高於"
+  },
+  "noThreshold": {
+    "message": "無門檻"
+  },
+  "includeDlcLabel": {
+    "message": "包含遊戲內物品"
+  },
+  "includeDlcHint": {
+    "message": "來自聚合站的皮膚、道具和遊戲貨幣。Steam、Epic 和 GOG 提供的 DLC 始終會領取。"
+  },
+  "tagDlc": {
+    "message": "DLC"
+  },
+  "filtersPreview": {
+    "message": "在 $1 個開放優惠中：$2 個無需你操作即可領取，$3 個需要你自己處理。"
+  },
+  "filtersPreviewNone": {
+    "message": "目前沒有開放的優惠。"
+  },
+  "stores": {
+    "message": "商店"
+  },
+  "foldStoresCount": {
+    "message": "已監控 $1 個"
+  },
+  "moreStores": {
+    "message": "其他商店"
+  },
+  "moreStoresCount": {
+    "message": "已開啟 $1 個"
+  },
+  "moreStoresHint": {
+    "message": "僅監控和通知，不會替你領取：這些商店沒有領取模組。"
+  },
+  "storeReady": {
+    "message": "就緒"
+  },
+  "storeReadyCount": {
+    "message": "就緒，已領取 $1 款"
+  },
+  "storePaused": {
+    "message": "已暫停 $1"
+  },
+  "storeAutoOff": {
+    "message": "自動已關閉"
+  },
+  "storeDetectOnly": {
+    "message": "僅檢測"
+  },
+  "storeOff": {
+    "message": "已關閉"
+  },
+  "watch": {
+    "message": "背景監控"
+  },
+  "foldSourcesCount": {
+    "message": "$1 個來源"
+  },
+  "floorLabel": {
+    "message": "每天最少檢查次數"
+  },
+  "backgroundLabel": {
+    "message": "瀏覽器關閉後繼續監控"
+  },
+  "backgroundGranted": {
+    "message": "最後一個視窗關閉後，只要電腦開著，監控就會繼續執行。"
+  },
+  "backgroundOffered": {
+    "message": "監控僅在瀏覽器開啟時執行。勾選上方的核取方塊可讓它繼續執行。"
+  },
+  "backgroundUnsupported": {
+    "message": "監控僅在瀏覽器開啟時執行。此瀏覽器無法更改這一點。"
+  },
+  "predictionTitle": {
+    "message": "未來 24 小時"
+  },
+  "predictionLearning": {
+    "message": "仍在學習：每個來源需要幾次優惠記錄。"
+  },
+  "predictionPeak": {
+    "message": "高峰在 $1 前後"
+  },
+  "predictionNothing": {
+    "message": "明天之前預計沒有"
+  },
+  "predictionBandTitle": {
+    "message": "未來 24 小時。柱條越亮，此來源在該小時釋出優惠越頻繁。"
+  },
+  "now": {
+    "message": "現在"
+  },
+  "plus24h": {
+    "message": "+24 小時"
+  },
+  "notifications": {
+    "message": "通知"
+  },
+  "notifyModeLabel": {
+    "message": "通知我"
+  },
+  "notifyEvery": {
+    "message": "每個優惠"
+  },
+  "notifyDigest": {
+    "message": "每日摘要"
+  },
+  "notifyOff": {
+    "message": "從不"
+  },
+  "quietLabel": {
+    "message": "免打擾時段"
+  },
+  "quietHint": {
+    "message": "暫緩而非丟棄：稍後送達"
+  },
+  "quietFrom": {
+    "message": "從"
+  },
+  "quietTo": {
+    "message": "到"
+  },
+  "reminderLabel": {
+    "message": "優惠結束前提醒我，小時數："
+  },
+  "reminderOff": {
+    "message": "關閉"
+  },
+  "onPagesIOpen": {
+    "message": "在我開啟的頁面上"
+  },
+  "epicAutoLabel": {
+    "message": "Epic：每週輪換"
+  },
+  "lunaAutoLabel": {
+    "message": "Luna：在頁面上領取"
+  },
+  "lunaDlcLabel": {
+    "message": "Luna：遊戲內內容"
+  },
+  "openEpic": {
+    "message": "開啟 Epic"
+  },
+  "openLuna": {
+    "message": "開啟 Luna"
+  },
+  "appearance": {
+    "message": "外觀"
+  },
+  "themeLabel": {
+    "message": "主題"
+  },
+  "themeSystem": {
+    "message": "跟隨系統"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "themeLight": {
+    "message": "淺色"
+  },
+  "languageLabel": {
+    "message": "語言"
+  },
+  "languageAuto": {
+    "message": "瀏覽器語言"
+  },
+  "countryLabel": {
+    "message": "商店所在國家/地區"
+  },
+  "countryHint": {
+    "message": "Epic 會按此國家/地區提供價格和日期。GOG 和 GamerPower 不接受國家/地區引數，因此此設定不會影響它們。顯示的貨幣遵循此選擇。"
+  },
+  "hideOwnedLabel": {
+    "message": "隱藏我已擁有的遊戲"
+  },
+  "backup": {
+    "message": "備份"
+  },
+  "exportJson": {
+    "message": "匯出 JSON"
+  },
+  "exportCsv": {
+    "message": "匯出 CSV"
+  },
+  "exportIcs": {
+    "message": "日曆 (.ics)"
+  },
+  "exportIcsHint": {
+    "message": "優惠結束時間、即將推出的優惠和待兌換的兌換碼，可匯入手機日曆。再次匯出即可看到之後的優惠：已匯入的提醒會被更新，不會重複。"
+  },
+  "phoneLabel": {
+    "message": "手機提醒（ntfy、Discord、Telegram）"
+  },
+  "phoneHint": {
+    "message": "故障、驗證碼、等待中的遊戲和週四彙總，透過 ntfy、Discord 頻道或 Telegram 傳送。"
+  },
+  "phoneUrlLabel": {
+    "message": "主題網址"
+  },
+  "phoneNewTopic": {
+    "message": "新主題"
+  },
+  "phoneCopy": {
+    "message": "複製"
+  },
+  "phoneCopied": {
+    "message": "網址已複製：請貼上到 ntfy 應用程式中"
+  },
+  "phoneTest": {
+    "message": "傳送測試"
+  },
+  "phoneWishedLabel": {
+    "message": "同時包含我願望單中的遊戲"
+  },
+  "phoneTokenLabel": {
+    "message": "存取權杖（私有伺服器）"
+  },
+  "phoneSecretHint": {
+    "message": "在 ntfy.sh 上，任何知道主題名稱的人都能讀到你的提醒：請把名稱設得又長又保密。絕不會傳送任何兌換碼。"
+  },
+  "phoneInvalid": {
+    "message": "網址無效：請使用 https://伺服器/主題"
+  },
+  "phoneDenied": {
+    "message": "權限被拒絕：提醒保持關閉"
+  },
+  "storeHostDenied": {
+    "message": "權限被拒絕：此商店保持關閉"
+  },
+  "phoneSent": {
+    "message": "測試已傳送：請檢視手機"
+  },
+  "phoneFailed": {
+    "message": "測試未傳送：$1"
+  },
+  "phoneLastOk": {
+    "message": "上次傳送：$1"
+  },
+  "phoneLastFailed": {
+    "message": "上次傳送失敗，$1：$2"
+  },
+  "phoneIncidentTitle": {
+    "message": "Free Games 需要你"
+  },
+  "phoneKindSelector": {
+    "message": "$1 更改了頁面：擴充功能找不到按鈕"
+  },
+  "phoneKindSource": {
+    "message": "來源 $1 已經失敗一段時間了"
+  },
+  "phoneKindSession": {
+    "message": "$1：你已退出登入，請在瀏覽器中重新登入"
+  },
+  "phoneKindStalled": {
+    "message": "監控已停止：請在電腦上開啟瀏覽器"
+  },
+  "phoneKindMuted": {
+    "message": "你的電腦正在封鎖擴充功能的通知"
+  },
+  "phoneWishedTitle": {
+    "message": "你在等的遊戲免費了：$1"
+  },
+  "phoneTestTitle": {
+    "message": "Free Games：已收到測試"
+  },
+  "phoneTestBody": {
+    "message": "擴充功能的提醒將送達這裡。"
+  },
+  "deckVerified": {
+    "message": "已透過 Steam Deck 驗證"
+  },
+  "deckPlayable": {
+    "message": "可在 Steam Deck 上游玩"
+  },
+  "deckVerifiedShort": {
+    "message": "Deck ✓"
+  },
+  "deckPlayableShort": {
+    "message": "Deck ~"
+  },
+  "deckFilterLabel": {
+    "message": "Steam Deck"
+  },
+  "deckFilterAll": {
+    "message": "Steam Deck：全部"
+  },
+  "deckFilterPlayable": {
+    "message": "Deck 可玩"
+  },
+  "deckFilterVerified": {
+    "message": "Deck 已驗證"
+  },
+  "updateTitle": {
+    "message": "更新"
+  },
+  "updateVersion": {
+    "message": "版本 $1，從你的資料夾載入。"
+  },
+  "updateNow": {
+    "message": "立即更新"
+  },
+  "updateHint": {
+    "message": "從 GitHub 獲取最新版本到你的資料夾，然後重新載入擴充功能，無需等待每小時一次的更新。需要由 tools\\maj-auto.ps1 -Installer 安裝的輔助程式。"
+  },
+  "updateWorking": {
+    "message": "正在更新…"
+  },
+  "updateDenied": {
+    "message": "權限被拒絕：該按鈕需要與安裝在這台電腦上的輔助程式通訊。"
+  },
+  "updateNoHost": {
+    "message": "輔助程式未安裝。請在擴充功能資料夾中執行：$1"
+  },
+  "updateWrongId": {
+    "message": "輔助程式不認識此擴充功能。請在擴充功能資料夾中執行：$1"
+  },
+  "updateNoGit": {
+    "message": "這台電腦上未安裝 Git。"
+  },
+  "updateNotRepo": {
+    "message": "擴充功能資料夾不是 Git 克隆。"
+  },
+  "updateModified": {
+    "message": "未執行任何操作：資料夾中的檔案被手動修改過。它們保持原樣。"
+  },
+  "updateBranch": {
+    "message": "未執行任何操作：資料夾不在 main 分支上。"
+  },
+  "updateDiverged": {
+    "message": "未執行任何操作：資料夾的歷史與 GitHub 不同。更新日誌會說明該執行什麼。"
+  },
+  "updateNetwork": {
+    "message": "無法連線 GitHub。請稍後再試。"
+  },
+  "updateBusyHost": {
+    "message": "另一個更新已在執行。"
+  },
+  "updateFailed": {
+    "message": "更新失敗：$1"
+  },
+  "updateReloading": {
+    "message": "版本 $1 已到：擴充功能正在重啟。"
+  },
+  "updateAfterClaim": {
+    "message": "版本 $1 已到。當前領取結束後，擴充功能將重啟。"
+  },
+  "updatePulled": {
+    "message": "檔案已更新，版本相同（$1）：無需重新載入。"
+  },
+  "updateUpToDate": {
+    "message": "已是最新（$1）。"
+  },
+  "updatedTitle": {
+    "message": "Free Games Auto-Claimer 已更新"
+  },
+  "updatedBody": {
+    "message": "版本 $1 正在執行。"
+  },
+  "engReady": {
+    "message": "就緒"
+  },
+  "engSearching": {
+    "message": "搜尋中…"
+  },
+  "engAutoWeeklyRunning": {
+    "message": "每週輪換：領取中…"
+  },
+  "engUrlNotFound": {
+    "message": "找不到網址：$1"
+  },
+  "engEpicClaiming": {
+    "message": "Epic：領取中…"
+  },
+  "engEpicPurchaseWaiting": {
+    "message": "Epic：結帳視窗已開啟，等待中…"
+  },
+  "engEpicPurchaseStuck": {
+    "message": "Epic：結帳視窗一直開著"
+  },
+  "engEpicWrongPage": {
+    "message": "找不到頁面：請返回 /free-games"
+  },
+  "engEpicNotLoggedIn": {
+    "message": "未登入 Epic"
+  },
+  "engCaptcha": {
+    "message": "檢測到驗證碼或兩步驗證"
+  },
+  "engEpicPageNotLoaded": {
+    "message": "Epic 頁面未載入"
+  },
+  "engEpicAllClaimed": {
+    "message": "本週所有免費遊戲均已領取"
+  },
+  "engEpicWorking": {
+    "message": "Epic：$1…"
+  },
+  "engEpicUnconfirmed": {
+    "message": "Epic：未確認（$1）"
+  },
+  "engEpicClaimed": {
+    "message": "Epic：已領取 $1"
+  },
+  "engEpicFailed": {
+    "message": "Epic：失敗（$1）— $2"
+  },
+  "engEpicTally": {
+    "message": "Epic：已領取 $1/$2"
+  },
+  "engEpicFindingCard": {
+    "message": "Epic：正在尋找「$1」…"
+  },
+  "engRepeatedFailure": {
+    "message": "再次失敗：$1"
+  },
+  "engNoFreeGameHere": {
+    "message": "這裡沒有免費遊戲"
+  },
+  "engGogChecking": {
+    "message": "GOG：檢查中…"
+  },
+  "engGogNotLoggedIn": {
+    "message": "未登入 GOG"
+  },
+  "engGogNoGiveaway": {
+    "message": "這裡沒有正在進行的贈送活動"
+  },
+  "engAlreadyClaimed": {
+    "message": "已領取"
+  },
+  "engGogClaimed": {
+    "message": "GOG：已領取 $1"
+  },
+  "engGogFailed": {
+    "message": "GOG：失敗（$1）"
+  },
+  "engLunaSummary": {
+    "message": "Luna：已領取 $1，$2 個兌換碼，跳過 $3，失敗 $4"
+  },
+  "engLunaRemaining": {
+    "message": "Luna：還剩 $1 個優惠…"
+  },
+  "engLunaClaimed": {
+    "message": "Luna：已領取 $1"
+  },
+  "engLunaGogCode": {
+    "message": "Luna：已收到 $1 的 GOG 兌換碼"
+  },
+  "engLunaCodeCopied": {
+    "message": "Luna：已複製 $1 兌換碼（$2）"
+  },
+  "engLunaLinkNeeded": {
+    "message": "Luna：請連結你的 $1 帳號（$2）"
+  },
+  "engLunaFailed": {
+    "message": "Luna：失敗（$1）"
+  },
+  "engLunaEmergency": {
+    "message": "Luna：緊急停止已開啟"
+  },
+  "engLunaPageDone": {
+    "message": "Luna：頁面已處理，無需操作"
+  },
+  "engLunaPlatformSkipped": {
+    "message": "Luna：已跳過 $1 平台"
+  },
+  "engLunaPageUnreadable": {
+    "message": "Luna：頁面無法讀取（$1）"
+  },
+  "engLunaUnexpectedLabel": {
+    "message": "Luna：按鈕文字異常（$1）"
+  },
+  "engLunaCodeReceived": {
+    "message": "Luna：已收到 $1 的兌換碼"
+  },
+  "engLunaAlreadyClaimed": {
+    "message": "Luna：已領取（$1）"
+  },
+  "engLunaButtonMissing": {
+    "message": "Luna：未找到按鈕（$1）"
+  },
+  "engLunaClickRefused": {
+    "message": "Luna：點選被拒絕（$1）"
+  },
+  "engLunaWorkingOn": {
+    "message": "Luna：$1（$2）…"
+  },
+  "engLunaNoOffer": {
+    "message": "Luna：未找到優惠"
+  },
+  "engLunaNothingNew": {
+    "message": "Luna：沒有新的可領取內容"
+  },
+  "engLunaWorking": {
+    "message": "Luna：$1…"
+  },
+  "engLunaPagesToDo": {
+    "message": "Luna：還有 $1 個頁面…"
+  },
+  "engLunaRelogin": {
+    "message": "Luna：請重新登入 Amazon"
+  },
+  "engLunaChecking": {
+    "message": "Luna：檢查中…"
+  },
+  "engLunaOldDomain": {
+    "message": "舊域名：請前往 luna.amazon.*"
+  },
+  "engAmazonNotLoggedIn": {
+    "message": "未登入 Amazon"
+  },
+  "engGoTo": {
+    "message": "請前往 $1"
+  },
+  "engLunaAutoChecking": {
+    "message": "Luna：自動檢查中…"
+  },
+  "engGogManualCodes": {
+    "message": "GOG：有 $1 個兌換碼需手動輸入（彈出視窗的「兌換碼」分頁）"
+  },
+  "engGogNoPendingCode": {
+    "message": "GOG：沒有待處理的兌換碼"
+  },
+  "engGogRedeeming": {
+    "message": "GOG：正在兌換 $1 的兌換碼…"
+  },
+  "engGogLoginNeeded": {
+    "message": "GOG：需要登入"
+  },
+  "engGogSubmitUnknown": {
+    "message": "GOG：無法識別提交按鈕"
+  },
+  "engGogClickRefused": {
+    "message": "GOG：點選被拒絕"
+  },
+  "engGogAdded": {
+    "message": "GOG：已新增 $1"
+  },
+  "engGogCodeUsed": {
+    "message": "GOG：兌換碼已被使用（$1）"
+  },
+  "engGogCaptcha": {
+    "message": "GOG：請手動完成驗證碼"
+  },
+  "engGogUnconfirmed": {
+    "message": "GOG：兌換未確認（$1）"
+  },
+  "engGogError": {
+    "message": "GOG：$1"
+  },
+  "engGogAutoRedeem": {
+    "message": "GOG：正在自動兌換兌換碼…"
+  },
+  "engUnsupportedDomain": {
+    "message": "不支援此網站"
+  },
+  "engError": {
+    "message": "錯誤：$1"
+  },
+  "engNotifyEpicWaitingClick": {
+    "message": "有一個 Epic 視窗正等待你點選「$1」。請在該分頁中完成。"
+  },
+  "engNotifyPaymentCheck": {
+    "message": "結帳時出現安全檢查：請你親自操作。"
+  },
+  "engNotifyEpicFound": {
+    "message": "發現 $1 款免費遊戲：$2。"
+  },
+  "engNotifyEpicAutoOff": {
+    "message": "有 $1 款新的免費遊戲。自動領取已關閉：請在頁面上開啟擴充功能按鈕，然後點選「全部領取」。"
+  },
+  "engNotifyEpicRelogin": {
+    "message": "新的免費遊戲已上線，但你需要重新登入 Epic。"
+  },
+  "engNotifyUrlNotFound": {
+    "message": "找不到「$1」的網址。請在免費遊戲頁面手動領取這款遊戲。"
+  },
+  "engNotifyPurchaseWaiting": {
+    "message": "有一個 Epic 結帳視窗已等待確認 $1 秒。如果一直卡住，請看一下。"
+  },
+  "engNotifyPurchaseStuck": {
+    "message": "有一個 Epic 結帳視窗一直開著：請手動完成。"
+  },
+  "engNotifyEpicLogin": {
+    "message": "需要登入 Epic：請登入，然後重新開始領取。"
+  },
+  "engNotifyCaptcha": {
+    "message": "檢測到驗證碼或兩步驗證：輪到你了。"
+  },
+  "engNotifyEpicUnconfirmed": {
+    "message": "「$1」的領取未確認：如有需要請手動完成。"
+  },
+  "engNotifyEpicFailed": {
+    "message": "「$1」失敗：$2"
+  },
+  "engNotifyEpicCannotClaim": {
+    "message": "無法自動領取「$1」：請在它的頁面上手動領取。"
+  },
+  "engNotifyGogLogin": {
+    "message": "需要登入 GOG。"
+  },
+  "engNotifySecurityCheck": {
+    "message": "檢測到安全檢查：請你親自操作。"
+  },
+  "engNotifyGogCodesOpen": {
+    "message": "有 $1 個 GOG 兌換碼待兌換：將開啟 gog.com/redeem，若你已登入 GOG，則會自動兌換。"
+  },
+  "engNotifyGogCodesOpenShort": {
+    "message": "有 $1 個 GOG 兌換碼待兌換：將開啟 gog.com/redeem。"
+  },
+  "engNotifyLunaCode": {
+    "message": "「$2」的 $1 兌換碼：$3。"
+  },
+  "engNotifyCopied": {
+    "message": "已複製到剪貼簿。"
+  },
+  "engNotifyDeadline": {
+    "message": "請在 $1 之前使用。"
+  },
+  "engNotifyPasteAt": {
+    "message": "請貼上到 $1。"
+  },
+  "engNotifyPasteOnSite": {
+    "message": "請貼上到 $1 網站上。"
+  },
+  "engNotifyLunaLink": {
+    "message": "「$1」：請先在 Luna 設定中連結你的 $2 帳號，然後重試。"
+  },
+  "engNotifyAmazonRelogin": {
+    "message": "Amazon 要求你重新登入：登入後領取將繼續。"
+  },
+  "engNotifyLunaOldDomain": {
+    "message": "舊域名。請前往 luna.amazon.com$1（或你所在地區的版本，例如 luna.amazon.co.uk）。"
+  },
+  "engNotifyAmazonLogin": {
+    "message": "需要登入 Amazon：請在 Luna 上登入，領取將在下次頁面載入時開始。"
+  },
+  "engNotifyAmazonCaptcha": {
+    "message": "檢測到 Amazon 驗證碼或兩步驗證：輪到你了。"
+  },
+  "engNotifyGogReopen": {
+    "message": "請登入 GOG，然後重新開啟 gog.com/redeem：有 $1 個兌換碼在等待。"
+  },
+  "engNotifyGogAdded": {
+    "message": "「$1」已新增到你的 GOG 遊戲庫。"
+  },
+  "engNotifyGogCaptcha": {
+    "message": "GOG 驗證碼：請完成驗證，然後重新開啟 gog.com/redeem 再試一次。"
+  },
+  "engNotifyGogManual": {
+    "message": "無法自動兌換「$1」的兌換碼：$2（已複製到剪貼簿）。請在 gog.com/redeem 輸入。"
+  },
+  "phoneMobileLabel": {
+    "message": "同時包含 Epic 的免費手遊（在 Epic 應用程式中領取）"
+  },
+  "phoneMobileTitle": {
+    "message": "Epic 手遊免費：$1"
+  },
+  "mobileInApp": {
+    "message": "在 Epic 應用程式中"
+  },
+  "launcherButton": {
+    "message": "Free Games Auto-Claimer：點選開啟，拖動移動"
+  },
+  "launcherThisPage": {
+    "message": "在此頁面"
+  },
+  "launcherFreeNow": {
+    "message": "當前免費"
+  },
+  "launcherSeeAll": {
+    "message": "檢視全部"
+  },
+  "launcherFreeLeft": {
+    "message": "在 $1 免費 · 剩餘 $2"
+  },
+  "launcherFreeNoEnd": {
+    "message": "在 $1 免費 · 結束時間未知"
+  },
+  "launcherCardLeft": {
+    "message": "免費 · 剩餘 $1"
+  },
+  "launcherCardNoEnd": {
+    "message": "免費 · 結束時間未知"
+  },
+  "launcherNothing": {
+    "message": "目前沒有免費遊戲。"
+  },
+  "overlayOwned": {
+    "message": "你已在 $1 擁有它。"
+  },
+  "overlayFreeNow": {
+    "message": "當前在 $1 免費。"
+  },
+  "overlayFreeNowUntil": {
+    "message": "當前在 $1 免費，截止 $2。"
+  },
+  "overlayClaimed": {
+    "message": "已由擴充功能領取。"
+  },
+  "overlayClaimedOn": {
+    "message": "已由擴充功能於 $1 領取。"
+  },
+  "overlayRecurring": {
+    "message": "自你開始關注以來已送出 $1 次。這款可以等。"
+  },
+  "overlayMissed": {
+    "message": "以前送過一次，你錯過了。可能會再來。"
+  },
+  "overlayMissedOn": {
+    "message": "以前送過一次（$1），你錯過了。可能會再來。"
+  },
+  "icsCalendarName": {
+    "message": "免費遊戲"
+  },
+  "icsEnding": {
+    "message": "領取 $1 的最後一小時"
+  },
+  "icsEndingSoon": {
+    "message": "領取 $1 還剩 24 小時"
+  },
+  "icsStarting": {
+    "message": "當前免費：$1"
+  },
+  "icsCode": {
+    "message": "兌換 $1 兌換碼的最後一天"
+  },
+  "icsExported": {
+    "message": "檔案中有 $1 條提醒：請用日曆開啟"
+  },
+  "icsNothing": {
+    "message": "目前沒有可放入日曆的內容"
+  },
+  "import": {
+    "message": "匯入"
+  },
+  "exported": {
+    "message": "已匯出 $1 個兌換碼和 $2 條領取記錄。"
+  },
+  "exportedCsv": {
+    "message": "已匯出 $1 行。"
+  },
+  "importNotOurs": {
+    "message": "該檔案不是此擴充功能的匯出檔案。"
+  },
+  "importNoNew": {
+    "message": "沒有新的兌換碼；設定已套用。"
+  },
+  "importFailed": {
+    "message": "匯入失敗：$1"
+  },
+  "backupHint": {
+    "message": "備份包含所有無法自行重建的內容：已領取的遊戲及其歷史、兌換碼、願望單、收藏、已教的標籤、設定。還原時是合併：已有的內容不會丟失。手機提醒不會儲存，因為它的網址是機密。"
+  },
+  "shortcutsTitle": {
+    "message": "鍵盤快捷鍵"
+  },
+  "shortcutsBody": {
+    "message": "1 2 3 切換分頁。/ 聚焦搜尋框。Enter 開啟第一個遊戲。Esc 清除搜尋。"
+  },
+  "undo": {
+    "message": "撤銷"
+  },
+  "undoRemovedCode": {
+    "message": "已移除 $1 的兌換碼。"
+  },
+  "copy": {
+    "message": "複製"
+  },
+  "copied": {
+    "message": "已複製"
+  },
+  "redeemOnGog": {
+    "message": "在 GOG 兌換"
+  },
+  "openRedeemPage": {
+    "message": "開啟兌換頁面"
+  },
+  "redeemUnknownHint": {
+    "message": "尚未測得該商店的兌換頁面。請把兌換碼貼上到商店網站上。"
+  },
+  "codesAddTitle": {
+    "message": "手動新增金鑰"
+  },
+  "codesAddHint": {
+    "message": "可貼上任何內容：標題、專案符號和空行都會被忽略。"
+  },
+  "codesAddPlaceholder": {
+    "message": "ABCDE-12345-FGHIJ"
+  },
+  "codesAddStore": {
+    "message": "這些金鑰所屬的商店"
+  },
+  "codesAddButton": {
+    "message": "新增"
+  },
+  "codesNoneFound": {
+    "message": "在該文字中未找到金鑰。"
+  },
+  "codesAdded": {
+    "message": "已新增 $1 個金鑰。"
+  },
+  "codesAllKnown": {
+    "message": "這些金鑰都已在清單中。"
+  },
+  "remove": {
+    "message": "移除"
+  },
+  "untitledGame": {
+    "message": "無標題遊戲"
+  },
+  "deadlineBefore": {
+    "message": "請在 $1 之前使用"
+  },
+  "deadlineExpired": {
+    "message": "已於 $1 過期"
+  },
+  "deadlineLastDay": {
+    "message": "最後一天：$1"
+  },
+  "deadlineDaysLeft": {
+    "message": "還剩 $1 天，截止 $2"
+  },
+  "claimAllDone": {
+    "message": "完成：已領取 $1 款，還有 $2 款留給你。"
+  },
+  "footPaused": {
+    "message": "領取在兩輪之間會休息，因此不會在每個頁面都重新開始。"
+  },
+  "footIdle": {
+    "message": "開啟一個商店：領取會自動開始。"
+  },
+  "diagnostics": {
+    "message": "診斷"
+  },
+  "verdictClaimed": {
+    "message": "已領取"
+  },
+  "verdictRedeemed": {
+    "message": "已新增到 GOG"
+  },
+  "verdictAlreadyRedeemed": {
+    "message": "兌換碼已被使用"
+  },
+  "verdictCodePending": {
+    "message": "待兌換的兌換碼"
+  },
+  "verdictCodeCopied": {
+    "message": "兌換碼已複製"
+  },
+  "verdictNeedsLink": {
+    "message": "需連結帳號"
+  },
+  "verdictNeedsLogin": {
+    "message": "需要登入"
+  },
+  "verdictChallenge": {
+    "message": "請你自己確認"
+  },
+  "verdictSkipped": {
+    "message": "已跳過"
+  },
+  "verdictBadUrl": {
+    "message": "找不到頁面"
+  },
+  "verdictFailed": {
+    "message": "失敗"
+  },
+  "verdictExpired": {
+    "message": "優惠已結束"
+  },
+  "verdictUpcoming": {
+    "message": "尚未開放"
+  },
+  "verdictUndetermined": {
+    "message": "不明確，未處理"
+  },
+  "verdictQuota": {
+    "message": "已達商店限額"
+  },
+  "reasonAlreadyOwned": {
+    "message": "已擁有"
+  },
+  "reasonAlreadyClaimed": {
+    "message": "已領取"
+  },
+  "reasonStop": {
+    "message": "已中斷"
+  },
+  "notifyOneTitle": {
+    "message": "免費：$1"
+  },
+  "notifyDigestTitle": {
+    "message": "有 $1 款免費遊戲等你"
+  },
+  "notifyEndingTitle": {
+    "message": "即將結束：$1"
+  },
+  "notifyEndingBody": {
+    "message": "還剩 $1 可領取。"
+  },
+  "notifyOneStore": {
+    "message": "在 $1 免費"
+  },
+  "notifyOneStoreLeft": {
+    "message": "在 $1 免費 · 剩餘 $2"
+  },
+  "notifyManyTitle": {
+    "message": "發現 $1 款免費遊戲"
+  },
+  "incidentOneTitle": {
+    "message": "出了點問題"
+  },
+  "incidentManyTitle": {
+    "message": "有 $1 個問題需要檢視"
+  },
+  "notifyActionClaim": {
+    "message": "領取"
+  },
+  "notifyActionSnooze": {
+    "message": "稍後"
+  },
+  "notifyActionJournal": {
+    "message": "開啟日誌"
+  },
+  "healthStalled": {
+    "message": "背景監控已停止執行 $1。"
+  },
+  "healthMuted": {
+    "message": "你的系統正在封鎖此擴充功能的通知。"
+  },
+  "notifyManyBody": {
+    "message": "$1，另有 $2 款"
+  },
+  "notifyClaimedOne": {
+    "message": "遊戲已領取"
+  },
+  "notifyClaimedMany": {
+    "message": "已領取 $1 款遊戲"
+  },
+  "notifyChallengeTitle": {
+    "message": "有一個優惠需要你"
+  },
+  "notifyChallengeBody": {
+    "message": "安全驗證阻止了領取。分頁已保持開啟。"
+  },
+  "keepableOnlyLabel": {
+    "message": "僅含可留存內容的遊戲"
+  },
+  "keepableOnlyHint": {
+    "message": "跳過免費開玩遊戲和永久免費的內容：沒有可領取的東西"
+  },
+  "emergency": {
+    "message": "緊急停止"
+  },
+  "emergencyHint": {
+    "message": "立即停止所有點選和所有背景分頁。不會丟失任何內容：目錄和你的兌換碼都保留原樣。"
+  },
+  "stopAll": {
+    "message": "全部停止"
+  },
+  "stoppedBanner": {
+    "message": "已停止。擴充功能不會點選任何內容。"
+  },
+  "resume": {
+    "message": "繼續"
+  },
+  "waitingOnYou": {
+    "message": "等你處理"
+  },
+  "horizonUnknown": {
+    "message": "無截止日期"
+  },
+  "horizonToday": {
+    "message": "今天結束"
+  },
+  "horizonWeek": {
+    "message": "本週"
+  },
+  "horizonLater": {
+    "message": "稍後"
+  },
+  "changedSome": {
+    "message": "自上次檢視以來有 $1 個新內容"
+  },
+  "changedNone": {
+    "message": "沒有新內容。檢查於 $1。"
+  },
+  "alreadyYours": {
+    "message": "自 $2 起已在 $1 擁有"
+  },
+  "dropUnsupported": {
+    "message": "請自行開啟"
+  },
+  "dropUnknownStore": {
+    "message": "無法識別商店"
+  },
+  "dropDisabled": {
+    "message": "商店已關閉"
+  },
+  "dropBelow": {
+    "message": "低於你的門檻"
+  },
+  "dropNoWorth": {
+    "message": "價格未知"
+  },
+  "dropNothingToKeep": {
+    "message": "本來就免費，無需領取"
+  },
+  "dropAlreadyOwned": {
+    "message": "已歸你所有"
+  },
+  "dropExtra": {
+    "message": "DLC 或遊戲內物品"
+  },
+  "dropExcluded": {
+    "message": "標題在你的「永不領取」名單中"
+  },
+  "dropNoPage": {
+    "message": "沒有可開啟的頁面"
+  },
+  "neverThis": {
+    "message": "不感興趣 — 永不領取此遊戲"
+  },
+  "undoNever": {
+    "message": "不再領取 $1。"
+  },
+  "retryNow": {
+    "message": "重試"
+  },
+  "copyReport": {
+    "message": "報告"
+  },
+  "reportCopied": {
+    "message": "已複製"
+  },
+  "copyReportHint": {
+    "message": "複製此次失敗的報告：頁面顯示的內容，可貼上到訊息中"
+  },
+  "autTitle": {
+    "message": "自主性"
+  },
+  "autOn": {
+    "message": "自動領取"
+  },
+  "autPartial": {
+    "message": "自動領取，但有限制"
+  },
+  "autOff": {
+    "message": "不會自動領取"
+  },
+  "autWhyOff": {
+    "message": "自動領取已關閉。"
+  },
+  "autWhyStopped": {
+    "message": "緊急停止已開啟。"
+  },
+  "autWhyClosed": {
+    "message": "必須保持 Chrome 開啟：背景權限已關閉。"
+  },
+  "autWhySessions": {
+    "message": "已退出登入：$1。"
+  },
+  "autWhyChallenges": {
+    "message": "$1 要求進行真人驗證。擴充功能絕不會代為透過。"
+  },
+  "autCounts": {
+    "message": "最近 $1 天：監控領取 $2，應你的要求領取 $3。"
+  },
+  "skipNeedsBaseLabel": {
+    "message": "沒有基礎遊戲時跳過 DLC"
+  },
+  "skipNeedsBaseHint": {
+    "message": "不嘗試、不尋找、不提醒，並從清單中隱藏。僅在匯入你的 Steam 遊戲庫後生效。"
+  },
+  "dropNeedsBase": {
+    "message": "需要基礎遊戲"
+  },
+  "minScoreLabel": {
+    "message": "Steam 最低評分"
+  },
+  "minScoreValue": {
+    "message": "$1 % 好評"
+  },
+  "minScoreOff": {
+    "message": "無"
+  },
+  "minScoreHint": {
+    "message": "評分低於此值的遊戲不會自動領取，但會連同原因保留在清單中，點一下即可領取。評價少於 20 條時，評分不計入。"
+  },
+  "skipAdultLabel": {
+    "message": "跳過成人內容"
+  },
+  "skipAdultHint": {
+    "message": "僅限成人的性內容或頻繁裸露，以 Steam 頁面標註為準。Steam 未作說明的遊戲絕不會被跳過。"
+  },
+  "skipTagsLabel": {
+    "message": "要避開的標籤"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "搶先體驗"
+  },
+  "tagPresetHorror": {
+    "message": "恐怖"
+  },
+  "tagPresetGore": {
+    "message": "血腥"
+  },
+  "tagPresetAnime": {
+    "message": "動漫"
+  },
+  "tagPresetVisualNovel": {
+    "message": "視覺小說"
+  },
+  "tagPresetIdle": {
+    "message": "放置/點選"
+  },
+  "tagPresetGambling": {
+    "message": "賭博"
+  },
+  "dropLowScore": {
+    "message": "Steam 評分低於你的最低值"
+  },
+  "dropAdult": {
+    "message": "成人內容"
+  },
+  "dropTag": {
+    "message": "你要避開的標籤"
+  },
+  "claimAnywayTitle": {
+    "message": "仍然領取"
+  },
+  "welcomeTitle": {
+    "message": "歡迎：三步，之後它會自行執行"
+  },
+  "welcomeProgress": {
+    "message": "$1/$2"
+  },
+  "welcomeStoresTitle": {
+    "message": "登入你的商店"
+  },
+  "welcomeStoresHint": {
+    "message": "它使用你自己的會話領取：任何內容都不會離開你的瀏覽器。先登入，再檢查。"
+  },
+  "welcomeTestTitle": {
+    "message": "測試而不領取任何東西"
+  },
+  "welcomeTestHint": {
+    "message": "為每個商店開啟一款免費遊戲的頁面，尋找它會點選的按鈕。不會點選任何東西。"
+  },
+  "welcomeTestResult": {
+    "message": "$2 個商店中有 $1 個就緒"
+  },
+  "welcomeTestAttention": {
+    "message": "需要檢視：$1。請見「設定」。"
+  },
+  "welcomeTestNone": {
+    "message": "目前沒有可開啟的免費遊戲。等商店推出後再試。"
+  },
+  "welcomeFirstTitle": {
+    "message": "領取你的第一款遊戲"
+  },
+  "welcomeFirstHint": {
+    "message": "領取你已登入的商店中當前免費的內容。"
+  },
+  "welcomeFirstDone": {
+    "message": "已在你的遊戲庫中：$1"
+  },
+  "welcomeAllDone": {
+    "message": "一切就緒：擴充功能現在會自行監控。"
+  },
+  "welcomeClose": {
+    "message": "跳過引導"
+  },
+  "welcomeFinish": {
+    "message": "全部完成"
+  },
+  "tallyBestMonth": {
+    "message": "最佳月份：$1，共 $2"
+  },
+  "tallyMainStore": {
+    "message": "主要是 $1"
+  },
+  "journalTitle": {
+    "message": "監控日誌"
+  },
+  "journalSub": {
+    "message": "監控器所做的最近 500 件事，重啟後仍會保留。service worker 停止時會帶走它的控制檯，所以這是唯一能熬過一夜的記錄。"
+  },
+  "journalInfo": {
+    "message": "資訊"
+  },
+  "journalWarn": {
+    "message": "警告"
+  },
+  "journalError": {
+    "message": "錯誤"
+  },
+  "journalLevelAll": {
+    "message": "全部"
+  },
+  "journalLevelWarn": {
+    "message": "警告和錯誤"
+  },
+  "journalLevelError": {
+    "message": "僅錯誤"
+  },
+  "journalSearch": {
+    "message": "搜尋"
+  },
+  "journalRefresh": {
+    "message": "重新整理"
+  },
+  "journalCopy": {
+    "message": "複製"
+  },
+  "journalCopied": {
+    "message": "已複製"
+  },
+  "journalCopyFailed": {
+    "message": "複製被拒絕"
+  },
+  "journalDownload": {
+    "message": "下載"
+  },
+  "journalClear": {
+    "message": "清空"
+  },
+  "journalWhen": {
+    "message": "時間"
+  },
+  "journalLevel": {
+    "message": "級別"
+  },
+  "journalWhat": {
+    "message": "發生了什麼"
+  },
+  "journalEmpty": {
+    "message": "尚無記錄。監控器每次喚醒都會在這裡寫入。"
+  },
+  "journalNoMatch": {
+    "message": "沒有符合此篩選的條目。"
+  },
+  "journalNote": {
+    "message": "請把下載的檔案附在錯誤報告中：它按事件發生的順序閱讀。"
+  },
+  "historyTitle": {
+    "message": "歷史記錄"
+  },
+  "historySub": {
+    "message": "過去的優惠，已領取或錯過。每個優惠結束時即被固定，因此不會隨目錄清理而消失。"
+  },
+  "historyTaken": {
+    "message": "已領取"
+  },
+  "historyMissed": {
+    "message": "已錯過"
+  },
+  "historyUnknown": {
+    "message": "不明確"
+  },
+  "historySearch": {
+    "message": "搜尋標題"
+  },
+  "historyRefresh": {
+    "message": "重新整理"
+  },
+  "historyDownload": {
+    "message": "下載 CSV"
+  },
+  "historyGame": {
+    "message": "遊戲"
+  },
+  "historyStore": {
+    "message": "商店"
+  },
+  "historyOutcome": {
+    "message": "結果"
+  },
+  "historyRate": {
+    "message": "在已評估的優惠中，$1% 進入了你的帳號。錯過：價值 $2。"
+  },
+  "historyRateNone": {
+    "message": "尚無優惠結束。等優惠結束後再來看。"
+  },
+  "historyEmpty": {
+    "message": "自安裝此版本以來，沒有優惠結束。"
+  },
+  "historyNoMatch": {
+    "message": "沒有符合這些篩選的條目。"
+  },
+  "historyNote": {
+    "message": "只讀。保留最近結束的 1000 個優惠。"
+  },
+  "historyRecurring": {
+    "message": "會迴歸的遊戲"
+  },
+  "historyRecurringSub": {
+    "message": "此擴充功能見過不止一次被送出的遊戲。這些可以等，不必購買。"
+  },
+  "historyTimes": {
+    "message": "次數"
+  },
+  "historyLastSeen": {
+    "message": "最後一次見到"
+  },
+  "openJournal": {
+    "message": "監控日誌"
+  },
+  "navJournal": {
+    "message": "日誌"
+  },
+  "dashboardOpen": {
+    "message": "在分頁中全尺寸開啟"
+  },
+  "dashboardTitle": {
+    "message": "Free Games — 儀表板"
+  },
+  "openHistory": {
+    "message": "歷史記錄"
+  },
+  "canaryStreak": {
+    "message": "連續失敗 $1 次"
+  },
+  "canaryAck": {
+    "message": "已看到"
+  },
+  "canaryHint": {
+    "message": "該商店很可能更改了頁面。領取會以遞增的間隔重試；上面的訊息指出了引擎沒有找到什麼。"
+  },
+  "teachAsk": {
+    "message": "本應點選哪個按鈕？"
+  },
+  "teachRefused": {
+    "message": "此標籤提到了金錢，無法學習。"
+  },
+  "teachLearned": {
+    "message": "已學習：$1。"
+  },
+  "teachForget": {
+    "message": "忘記"
+  },
+  "syncCodesLabel": {
+    "message": "備份我待兌換的兌換碼"
+  },
+  "syncCodesHint": {
+    "message": "將它們複製到你的瀏覽器帳號中，重灌後即可找回。除此之外不會複製其他內容。"
+  },
+  "syncCodesState": {
+    "message": "已備份 $1 個兌換碼"
+  },
+  "syncCodesEmpty": {
+    "message": "尚未備份任何內容。"
+  },
+  "syncLibraryLabel": {
+    "message": "在我的其他電腦上識別我已領取的遊戲"
+  },
+  "syncLibraryHint": {
+    "message": "將每款已領取遊戲的名稱和商店複製到你的瀏覽器帳號中，這樣另一台電腦就不會重複開啟已領取的優惠。請在每台電腦上開啟；關閉會刪除該副本。"
+  },
+  "syncLibraryState": {
+    "message": "已與你的其他電腦共享 $1 款遊戲"
+  },
+  "syncLibraryEmpty": {
+    "message": "尚未共享任何內容。"
+  },
+  "syncUnavailable": {
+    "message": "此瀏覽器沒有可用的同步儲存。"
+  },
+  "durationSeconds": {
+    "message": "$1 秒"
+  },
+  "sentinelTitle": {
+    "message": "備用監控"
+  },
+  "sentinelSub": {
+    "message": "一個或多個發現來源已連續失敗三次。此分頁開啟期間，它會按可靠的時鐘重試——背景監控做不到這一點，因為三次失敗會讓來源休眠數小時。關閉分頁後一切恢復正常。"
+  },
+  "sentinelWhy": {
+    "message": "為什麼開啟此分頁"
+  },
+  "sentinelJournal": {
+    "message": "監控器正在做什麼"
+  },
+  "sentinelNote": {
+    "message": "這絕不會成為預設模式。這裡的任何內容都不會暫停常規監控，關閉分頁（或整個瀏覽器）也不會留下任何需要清理的東西。"
+  },
+  "sentinelTryNow": {
+    "message": "立即重試"
+  },
+  "sentinelClose": {
+    "message": "關閉"
+  },
+  "sentinelTrying": {
+    "message": "重試中…"
+  },
+  "sentinelNextTry": {
+    "message": "$1後再次嘗試"
+  },
+  "sentinelAttempts": {
+    "message": "開啟後已嘗試 $1 次"
+  },
+  "sentinelRecovered": {
+    "message": "$1 已恢復。常規監控再次夠用——你可以關閉此分頁。"
+  },
+  "sentinelNothingFailing": {
+    "message": "沒有來源在失敗。無需強制，也沒有發出任何請求。"
+  },
+  "sentinelStillFailing": {
+    "message": "連續失敗 $1 次"
+  },
+  "sentinelBack": {
+    "message": "已恢復"
+  },
+  "sentinelLastSuccess": {
+    "message": "上次成功：$1"
+  },
+  "sentinelNeverSucceeded": {
+    "message": "尚未成功過。"
+  },
+  "openSentinel": {
+    "message": "備用監控"
+  },
+  "sentinelBanner": {
+    "message": "$1 持續失敗"
+  },
+  "sentinelBannerHint": {
+    "message": "連續失敗三次後，來源會休眠數小時。備用分頁會在你觀看時重試。"
+  },
+  "openCollection": {
+    "message": "我的收藏"
+  },
+  "collectionTitle": {
+    "message": "我的收藏"
+  },
+  "collectionSub": {
+    "message": "你在 Steam、GOG 和 Epic 上擁有的一切，使用你自己的會話以只讀方式讀取，再加上擴充功能領取的內容。任何內容都不會離開你的瀏覽器，在你要求之前也不會讀取任何內容。"
+  },
+  "collectionTitles": {
+    "message": "標題"
+  },
+  "collectionDuplicates": {
+    "message": "在多個商店"
+  },
+  "collectionClaimed": {
+    "message": "擴充功能已領取"
+  },
+  "collectionSearch": {
+    "message": "搜尋遊戲"
+  },
+  "collectionAllStores": {
+    "message": "所有商店"
+  },
+  "collectionKindLabel": {
+    "message": "類型"
+  },
+  "collectionKindGames": {
+    "message": "遊戲"
+  },
+  "collectionKindDlc": {
+    "message": "DLC"
+  },
+  "collectionKindAll": {
+    "message": "全部"
+  },
+  "collectionSortLabel": {
+    "message": "順序"
+  },
+  "collectionSortTitle": {
+    "message": "按標題"
+  },
+  "collectionSortSince": {
+    "message": "最新優先"
+  },
+  "collectionSortStores": {
+    "message": "商店最多優先"
+  },
+  "collectionDuplicatesOnly": {
+    "message": "僅重複項"
+  },
+  "collectionImportAll": {
+    "message": "全部匯入"
+  },
+  "collectionImport": {
+    "message": "匯入"
+  },
+  "collectionReimport": {
+    "message": "重新匯入"
+  },
+  "collectionImporting": {
+    "message": "匯入中…"
+  },
+  "collectionBusy": {
+    "message": "已有匯入正在進行。"
+  },
+  "collectionCopyReport": {
+    "message": "複製報告"
+  },
+  "collectionReportCopied": {
+    "message": "已複製"
+  },
+  "collectionCopyFailed": {
+    "message": "複製被拒絕"
+  },
+  "collectionSignIn": {
+    "message": "登入"
+  },
+  "collectionNever": {
+    "message": "從未匯入"
+  },
+  "collectionStateOk": {
+    "message": "已匯入 $1"
+  },
+  "collectionStateLoggedOut": {
+    "message": "未登入：請登入後重新匯入。"
+  },
+  "collectionStateShape": {
+    "message": "意外的響應：請複製報告併傳送，它會說明發生了什麼變化。"
+  },
+  "collectionStateError": {
+    "message": "失敗：$1"
+  },
+  "collectionStateStale": {
+    "message": "匯入已中斷：請重新匯入。"
+  },
+  "collectionKept": {
+    "message": "仍顯示 $1 的清單。"
+  },
+  "collectionAmazonState": {
+    "message": "僅限擴充功能領取的內容：尚未讀取亞馬遜自己的遊戲庫。"
+  },
+  "collectionColTitle": {
+    "message": "遊戲"
+  },
+  "collectionColStores": {
+    "message": "商店"
+  },
+  "collectionColSince": {
+    "message": "自"
+  },
+  "collectionEmpty": {
+    "message": "暫無內容：請在上方匯入一個商店。"
+  },
+  "collectionNoMatch": {
+    "message": "沒有匹配的遊戲。"
+  },
+  "collectionNote": {
+    "message": "Steam：已擁有的遊戲及其公開名稱。GOG：你帳號的遊戲清單。Epic：你的訂單歷史，包含免費遊戲（DLC 在那裡看起來像遊戲）。在兩個商店中找到的同名標題按名稱匹配：這只是提示，不是證據，也不會被用來決定領取。不過，商店宣告你擁有的內容會避免其優惠被再次開啟：按精確識別符號，絕不按名稱。"
+  },
+  "mirrorRead": {
+    "message": "讀取 Steam 遊玩時長"
+  },
+  "mirrorReading": {
+    "message": "正在讀取你的 Steam 遊玩時長..."
+  },
+  "mirrorDenied": {
+    "message": "權限被拒絕。未讀取任何內容。"
+  },
+  "mirrorDone": {
+    "message": "已讀取 $1 款遊戲。"
+  },
+  "mirrorFailed": {
+    "message": "無法讀取：$1"
+  },
+  "bridgeSend": {
+    "message": "傳送到本地橋接"
+  },
+  "bridgeSending": {
+    "message": "正在傳送到本地橋接..."
+  },
+  "bridgeDenied": {
+    "message": "權限被拒絕。未傳送任何內容。"
+  },
+  "bridgeDone": {
+    "message": "已寫入 $1"
+  },
+  "bridgeFailed": {
+    "message": "無法連線橋接：$1"
+  },
+  "backlogColStatus": {
+    "message": "待玩庫"
+  },
+  "backlogFilterLabel": {
+    "message": "按待玩狀態篩選"
+  },
+  "backlogAll": {
+    "message": "任意狀態"
+  },
+  "backlogUntouched": {
+    "message": "未設定"
+  },
+  "backlogToTry": {
+    "message": "想試玩"
+  },
+  "backlogPlaying": {
+    "message": "正在玩"
+  },
+  "backlogDone": {
+    "message": "已通關"
+  },
+  "backlogDropped": {
+    "message": "已放棄"
+  },
+  "backlogSurprise": {
+    "message": "幫我挑一款"
+  },
+  "backlogNothingToTry": {
+    "message": "尚未標記任何想試玩的遊戲。"
+  },
+  "backlogPicked": {
+    "message": "今晚：$1"
+  },
+  "collectionUntitled": {
+    "message": "無標題（#$1）"
+  },
+  "collectionClaimedTag": {
+    "message": "已由擴充功能領取"
+  },
+  "collectionLaunch": {
+    "message": "在 Steam 中啟動"
+  },
+  "steamAutoLabel": {
+    "message": "也包含 Steam"
+  },
+  "steamAutoHint": {
+    "message": "預設關閉：Steam 的協議禁止此行為"
+  },
+  "steamAutoWarn": {
+    "message": "Steam 訂戶協議（第 4.C 條）禁止與 Steam 互動的指令碼，Valve 可因此不經通知關閉帳號（4.D）。擴充功能只新增 Steam 自己標記為可永久保留的免費優惠，每個週期一個且速度很慢，但風險依然完整存在，並涉及你的整個 Steam 帳號。"
+  },
+  "steamAutoAccept": {
+    "message": "仍然開啟"
+  },
+  "steamAutoCancel": {
+    "message": "取消"
+  },
+  "storeSteamAuto": {
+    "message": "自動，風險自負"
+  },
+  "sessionsCheck": {
+    "message": "檢查登入狀態"
+  },
+  "sessionsChecking": {
+    "message": "檢查中..."
+  },
+  "sessionsChecked": {
+    "message": "已檢查 $1"
+  },
+  "sessionsNever": {
+    "message": "從未檢查"
+  },
+  "sessionIn": {
+    "message": "已登入"
+  },
+  "sessionOut": {
+    "message": "已退出"
+  },
+  "sessionUnknown": {
+    "message": "未知"
+  },
+  "sessionNever": {
+    "message": "尚未檢查"
+  },
+  "sessionSignIn": {
+    "message": "登入"
+  },
+  "densityLabel": {
+    "message": "密度"
+  },
+  "densityCosy": {
+    "message": "舒適"
+  },
+  "densityCompact": {
+    "message": "緊湊"
+  },
+  "dryRunButton": {
+    "message": "測試領取"
+  },
+  "dryRunRunning": {
+    "message": "測試中..."
+  },
+  "dryRunHint": {
+    "message": "在背景開啟每個商店中一款免費遊戲的頁面，檢查擴充功能能否在那裡找到正確的按鈕。不會點選任何東西。"
+  },
+  "dryRunWhen": {
+    "message": "測試於 $1"
+  },
+  "dryRunNever": {
+    "message": "從未測試"
+  },
+  "dryRunStopped": {
+    "message": "緊急停止已開啟：未開啟任何內容。"
+  },
+  "dryRunNoStore": {
+    "message": "沒有可測試的商店：你關注的商店都不會自動領取。"
+  },
+  "dryStateReady": {
+    "message": "已找到按鈕"
+  },
+  "dryStateOwned": {
+    "message": "已識別頁面"
+  },
+  "dryStateLogin": {
+    "message": "需要登入"
+  },
+  "dryStateChallenge": {
+    "message": "機器人驗證"
+  },
+  "dryStateNoButton": {
+    "message": "沒有按鈕"
+  },
+  "dryStateRefused": {
+    "message": "被拒絕"
+  },
+  "dryStateWrongPage": {
+    "message": "頁面錯誤"
+  },
+  "dryStateNothing": {
+    "message": "沒有可測試的內容"
+  },
+  "dryStateError": {
+    "message": "測試失敗"
+  },
+  "dryStateRunning": {
+    "message": "測試中..."
+  },
+  "dryTextReady": {
+    "message": "將在 $2 上點選「$1」。"
+  },
+  "dryTextOwned": {
+    "message": "$1 已在你的遊戲庫中，頁面也如預期那樣說明了這一點。"
+  },
+  "dryTextLogin": {
+    "message": "請登入此商店，然後再次執行測試。"
+  },
+  "dryTextChallenge": {
+    "message": "商店正在顯示安全檢查：請自己開啟一次。"
+  },
+  "dryTextNoButton": {
+    "message": "$1 的頁面上沒有已知按鈕。該商店可能已更改頁面。"
+  },
+  "dryTextRefused": {
+    "message": "按鈕「$1」會被安全檢查拒絕。"
+  },
+  "dryTextWrongPage": {
+    "message": "$1 的連結沒有指向商店頁面。"
+  },
+  "dryTextNothing": {
+    "message": "此商店目前沒有免費遊戲。"
+  },
+  "dryTextError": {
+    "message": "測試未完成：$1"
+  },
+  "dryErrorNoAnswer": {
+    "message": "頁面沒有響應。"
+  },
+  "dryErrorLoad": {
+    "message": "頁面未載入完成。"
+  },
+  "dryErrorSteamAge": {
+    "message": "Steam 正在詢問你的年齡。請自己開啟一次頁面。"
+  },
+  "dryErrorEngineAbsent": {
+    "message": "擴充功能未在該頁面上啟動。"
+  },
+  "dryErrorEngineSilent": {
+    "message": "擴充功能在該頁面上沒有響應。"
+  },
+  "drySeen": {
+    "message": "看到的按鈕：$1"
+  },
+  "justNow": {
+    "message": "剛剛"
+  },
+  "recapLabel": {
+    "message": "週四晚間彙總"
+  },
+  "recapHint": {
+    "message": "每週一次，在 Epic 新遊戲上線之後：領取了什麼、還剩什麼留給你、錯過了什麼"
+  },
+  "phoneRecapLabel": {
+    "message": "同時傳送週四晚間彙總"
+  },
+  "recapTitle": {
+    "message": "你這週的免費遊戲"
+  },
+  "recapTitleOne": {
+    "message": "你這週：已領取 1 款遊戲"
+  },
+  "recapTitleMany": {
+    "message": "你這週：已領取 $1 款遊戲"
+  },
+  "recapClaimed": {
+    "message": "已領取：$1"
+  },
+  "recapClaimedWorth": {
+    "message": "已領取：$1（價值 $2）"
+  },
+  "recapManual": {
+    "message": "待你領取：$1"
+  },
+  "recapMissed": {
+    "message": "已錯過：$1"
+  },
+  "recapNext": {
+    "message": "即將推出：$1"
+  },
+  "wishGogTitle": {
+    "message": "在你的 GOG 願望單中：請在那裡移除，否則下次匯入時它會重新出現"
+  },
+  "cmdOpenPopup": {
+    "message": "開啟擴充功能"
+  },
+  "cmdOpenDashboard": {
+    "message": "開啟儀表板"
+  },
+  "cmdCheckNow": {
+    "message": "檢查免費遊戲"
+  },
+  "shortcutsHint": {
+    "message": "它們在瀏覽器的任何頁面上都有效。檢查在背景執行：新遊戲會以通知形式送達。"
+  },
+  "shortcutsEdit": {
+    "message": "更改快捷鍵"
+  },
+  "shortcutNone": {
+    "message": "未設定"
+  },
+  "shortcutsCount": {
+    "message": "已啟用 $1 個"
+  },
+  "phoneServiceLabel": {
+    "message": "服務"
+  },
+  "phoneUrlLabelDiscord": {
+    "message": "Discord Webhook 網址"
+  },
+  "phoneTokenLabelTelegram": {
+    "message": "機器人權杖（來自 @BotFather）"
+  },
+  "phoneChatLabel": {
+    "message": "聊天：你的數字 ID，或 @頻道"
+  },
+  "phoneSecretHintDiscord": {
+    "message": "頻道設定，整合，Webhooks，新建 Webhook，複製 URL。任何知道該網址的人都能在頻道中發訊息：請保密。絕不會傳送任何兌換碼。"
+  },
+  "phoneSecretHintTelegram": {
+    "message": "用 @BotFather 建立機器人，給它發一條訊息，然後輸入你的 ID（@userinfobot 可以告訴你）。權杖保留在此瀏覽器中。絕不會傳送任何兌換碼。"
+  },
+  "phoneInvalidDiscord": {
+    "message": "網址無效：必須是 https://discord.com/api/webhooks/…"
+  },
+  "phoneInvalidTelegram": {
+    "message": "機器人權杖和聊天都需要填寫"
+  },
+  "phoneSentTo": {
+    "message": "測試已傳送：請檢視 $1"
+  },
+  "chartTitle": {
+    "message": "已領取的遊戲，按月統計"
+  },
+  "chartTable": {
+    "message": "以表格顯示"
+  },
+  "chartOne": {
+    "message": "1 款遊戲"
+  },
+  "chartMany": {
+    "message": "$1 款遊戲"
+  },
+  "chartWorth": {
+    "message": "價值 $1"
+  },
+  "chartMonth": {
+    "message": "月份"
+  },
+  "chartGames": {
+    "message": "遊戲"
+  },
+  "chartValue": {
+    "message": "價值"
+  },
+  "codeRemindTitleOne": {
+    "message": "一個 $1 兌換碼需在 $2 使用"
+  },
+  "codeRemindTitleMany": {
+    "message": "有 $1 個兌換碼即將到期"
+  },
+  "codeRemindToday": {
+    "message": "今天"
+  },
+  "codeRemindTomorrow": {
+    "message": "明天之前"
+  },
+  "codeRemindDays": {
+    "message": "$1 天內"
+  },
+  "codeRemindLine": {
+    "message": "$1：請在 $3 之前於 $2 兌換"
+  },
+  "codeRemindWhere": {
+    "message": "兌換碼在「兌換碼」分頁中。"
+  },
+  "codeRemindWhereMany": {
+    "message": "這些兌換碼在「兌換碼」分頁中。"
+  },
+  "shortcutsInPopup": {
+    "message": "在彈出視窗中："
+  },
+  "importRestoredAll": {
+    "message": "已還原：已領取遊戲 $1 款，兌換碼 $2 個，新增願望 $3 個。其餘內容本來就在這裡。"
+  },
+  "weekendsTitle": {
+    "message": "本週末免費試玩"
+  },
+  "weekendsOpen": {
+    "message": "在 Steam 上開啟 $1"
+  },
+  "weekendsPrice": {
+    "message": "之後 $1"
+  },
+  "weekendsPriceDiscount": {
+    "message": "-$1% · $2"
+  },
+  "weekendsUntil": {
+    "message": "至 $1"
+  },
+  "weekendsLabel": {
+    "message": "Steam 免費週末"
+  },
+  "weekendsToggleHint": {
+    "message": "可免費遊玩幾天的遊戲。沒有可留存的內容：擴充功能只顯示它們，不會領取。"
+  },
+  "heroLabel": {
+    "message": "自開始以來節省"
+  },
+  "heroGamesOne": {
+    "message": "已領取 1 款遊戲"
+  },
+  "heroGamesMany": {
+    "message": "已領取 $1 款遊戲"
+  },
+  "heroGamesPriced": {
+    "message": "已領取 $1 款遊戲，其中 $2 款已知價格"
+  },
+  "heroThisMonth": {
+    "message": "本月 +$1"
+  },
+  "autoBackupLabel": {
+    "message": "每週自動備份"
+  },
+  "autoBackupHint": {
+    "message": "儲存到「下載/free-games-claimer」，保留最近 4 份。會向 Chrome 請求下載權限。"
+  },
+  "autoBackupState": {
+    "message": "上次備份：$1 · 保留檔案：$2"
+  },
+  "autoBackupNone": {
+    "message": "尚無備份。"
+  },
+  "autoBackupFailed": {
+    "message": "上次嘗試失敗：$1。幾小時後重試。"
+  },
+  "autoBackupDone": {
+    "message": "備份已儲存：$1"
+  },
+  "autoBackupRunning": {
+    "message": "首次備份…"
+  },
+  "autoBackupShow": {
+    "message": "顯示檔案"
+  },
+  "steamScore1": {
+    "message": "差評如潮"
+  },
+  "steamScore2": {
+    "message": "特別差評"
+  },
+  "steamScore3": {
+    "message": "差評"
+  },
+  "steamScore4": {
+    "message": "多半差評"
+  },
+  "steamScore5": {
+    "message": "褒貶不一"
+  },
+  "steamScore6": {
+    "message": "多半好評"
+  },
+  "steamScore7": {
+    "message": "好評"
+  },
+  "steamScore8": {
+    "message": "特別好評"
+  },
+  "steamScore9": {
+    "message": "好評如潮"
+  },
+  "ratingShort": {
+    "message": "$1% 好評"
+  },
+  "ratingLong": {
+    "message": "$1 · $2%"
+  },
+  "ratingTitle": {
+    "message": "Steam 評測，所有語言：$1 — $3 條評測中 $2% 為好評"
+  },
+  "ratingLine": {
+    "message": "Steam：$1（$2%）"
+  },
+  "ratingsLabel": {
+    "message": "Steam 評分"
+  },
+  "ratingsHint": {
+    "message": "Steam 玩家的看法，顯示在每款免費遊戲旁及其通知中，附帶「陷阱還是好價？」評級（A 到 D）及其理由。從 store.steampowered.com 讀取，不使用 Cookie。"
+  },
+  "ctxWishMenu": {
+    "message": "此遊戲免費時通知我"
+  },
+  "ctxWishAdded": {
+    "message": "已新增到你的願望單：$1"
+  },
+  "ctxWishAlready": {
+    "message": "已在你的願望單中：$1"
+  },
+  "ctxWishBody": {
+    "message": "它一旦在你關注的任何商店免費，你就會收到通知。"
+  },
+  "ctxWishFreeNow": {
+    "message": "它現在在 $1 免費！"
+  },
+  "ctxWishFailTitle": {
+    "message": "未找到遊戲名稱"
+  },
+  "ctxWishFail": {
+    "message": "無法在此頁面讀取遊戲名稱。請從彈出視窗中新增。"
+  },
+  "shareButton": {
+    "message": "複製清單"
+  },
+  "shareButtonTitle": {
+    "message": "複製顯示的遊戲及其連結，可貼上到 Discord、WhatsApp 或任何地方"
+  },
+  "shareHeader": {
+    "message": "可領取的免費遊戲 — $1"
+  },
+  "shareUntil": {
+    "message": "至 $1"
+  },
+  "shareNoEnd": {
+    "message": "無截止日期"
+  },
+  "shareUpcoming": {
+    "message": "即將推出："
+  },
+  "shareFrom": {
+    "message": "自 $1 起"
+  },
+  "shareWeekends": {
+    "message": "本週末在 Steam 免費試玩："
+  },
+  "verdictNeedsBase": {
+    "message": "需要基礎遊戲"
+  },
+  "historyChipAll": {
+    "message": "全部"
+  },
+  "historyRecurringNone": {
+    "message": "還沒有標題迴歸。"
+  },
+  "vacationLabel": {
+    "message": "度假模式"
+  },
+  "vacationHint": {
+    "message": "靜音通知、提醒和手機推送；領取照常進行。你回來後，會有一條訊息告訴你發生了什麼。"
+  },
+  "vacationDays": {
+    "message": "$1 天"
+  },
+  "vacationGo": {
+    "message": "開始"
+  },
+  "vacationExtend": {
+    "message": "延長"
+  },
+  "vacationOn": {
+    "message": "度假至 $1：領取照常進行，靜默無聲。"
+  },
+  "vacationBack": {
+    "message": "我回來了"
+  },
+  "vacationBackTitle": {
+    "message": "歡迎回來！"
+  },
+  "vacationBackTitleOne": {
+    "message": "歡迎回來：你不在時已領取 1 款遊戲"
+  },
+  "vacationBackTitleMany": {
+    "message": "歡迎回來：你不在時已領取 $1 款遊戲"
+  },
+  "vacationBackNothing": {
+    "message": "沒有錯過：你不在時沒有任何優惠來了又走。"
+  },
+  "omniDefault": {
+    "message": "在 Free Games 中搜尋「%s」"
+  },
+  "omniFree": {
+    "message": "$1 — 在 $2 免費至 $3"
+  },
+  "omniFreeNoEnd": {
+    "message": "$1 — 現在在 $2 免費"
+  },
+  "omniSoon": {
+    "message": "$1 — 自 $3 起在 $2 免費"
+  },
+  "omniClaimed": {
+    "message": "$1 — 於 $3 在 $2 領取"
+  },
+  "omniClaimedNoDate": {
+    "message": "$1 — 已在 $2 領取"
+  },
+  "omniOwned": {
+    "message": "$1 — 已在你的 $2 遊戲庫中"
+  },
+  "omniWished": {
+    "message": "$1 — 在你的願望單中：你會收到通知"
+  },
+  "omniAlsoYours": {
+    "message": "已歸你所有"
+  },
+  "relayTitle": {
+    "message": "手機中繼"
+  },
+  "relayIntro": {
+    "message": "Android 應用程式和擴充功能會互相告知各自領取了什麼：誰開著誰就領取遊戲，另一方不會再重試。端到端加密，經由 ntfy——沒有我們自己的伺服器。"
+  },
+  "relayPair": {
+    "message": "配對我的手機"
+  },
+  "relayScanHint": {
+    "message": "在應用程式中：設定 → 電腦中繼 → 掃描。沒有可用的相機？複製程式碼並貼上到應用程式中。"
+  },
+  "relayQrLabel": {
+    "message": "配對 QR 碼"
+  },
+  "relayCopy": {
+    "message": "複製程式碼"
+  },
+  "relayCopied": {
+    "message": "程式碼已複製。請貼上到應用程式中，然後妥善保管。"
+  },
+  "relayDone": {
+    "message": "完成"
+  },
+  "relayShowAgain": {
+    "message": "再次顯示 QR 碼"
+  },
+  "relayUnpair": {
+    "message": "取消配對"
+  },
+  "relayUnpairConfirm": {
+    "message": "再次點選以取消配對"
+  },
+  "relayUnpaired": {
+    "message": "已取消配對。請同樣在應用程式中取消配對：它不會再收到這台電腦的訊息。"
+  },
+  "relaySecretHint": {
+    "message": "該程式碼是中繼的金鑰：請勿分享。它絕不會同步，也不會包含在備份中。"
+  },
+  "relayPairedOn": {
+    "message": "配對於 $1。"
+  },
+  "relaySeen": {
+    "message": "手機上次有響應：$1。"
+  },
+  "relayNeverSeen": {
+    "message": "手機尚未響應：請在應用程式中掃描程式碼。"
+  },
+  "relayLastError": {
+    "message": "最近的問題：$1。"
+  },
+  "relayDenied": {
+    "message": "沒有 ntfy.sh 的存取權限，中繼無法工作。"
+  },
+  "relayOnSay": {
+    "message": "已配對"
+  },
+  "relayOffSay": {
+    "message": "已關閉"
+  },
+  "relayConfirmed": {
+    "message": "手機已配對：它們現在可以互相通訊。"
+  },
+  "guardHeading": {
+    "message": "已歸你所有"
+  },
+  "guardIntro": {
+    "message": "在這裡購買會造成重複。擴充功能只知道它自己領取了什麼、手機領取了什麼，以及「我的收藏」匯入了什麼。"
+  },
+  "guardClaimedOn": {
+    "message": "在 $1 — 於 $2 領取"
+  },
+  "guardClaimedByPhone": {
+    "message": "在 $1 — 手機於 $2 領取"
+  },
+  "guardOwnedSince": {
+    "message": "在 $1 — 自 $2 起在你的遊戲庫中"
+  },
+  "guardOwned": {
+    "message": "在 $1 — 在你的遊戲庫中"
+  },
+  "guardSitesTitle": {
+    "message": "重複檢查。"
+  },
+  "guardSitesHint": {
+    "message": "在 Epic、GOG 和 Steam 的遊戲頁面上，如果某款付費遊戲你已在別處擁有，會有橫幅提示。以下商店也適用："
+  },
+  "guardDenied": {
+    "message": "沒有此商店的存取權限，檢查無法讀取其頁面。"
+  },
+  "guardOn": {
+    "message": "$1：遊戲頁面現在會提示重複。"
+  },
+  "timecodeLabel": {
+    "message": "下次結束"
+  },
+  "timecodeDays": {
+    "message": "$1天"
+  },
+  "stampClaimed": {
+    "message": "已領取"
+  },
+  "phoneChallengeHere": {
+    "message": "點選以在手機上完成。"
+  },
+  "phoneLastChanceTitle": {
+    "message": "最後機會：$1"
+  },
+  "scanButton": {
+    "message": "此頁面"
+  },
+  "scanButtonTitle": {
+    "message": "開啟的頁面上提到的遊戲，以及你擁有的情況"
+  },
+  "scanTitle": {
+    "message": "在此頁面"
+  },
+  "scanNone": {
+    "message": "此頁面上沒有識別到遊戲。"
+  },
+  "scanBlocked": {
+    "message": "無法讀取此頁面：它是瀏覽器頁面或擴充功能商店。"
+  },
+  "scanFree": {
+    "message": "現在免費"
+  },
+  "scanWished": {
+    "message": "已加願望單"
+  },
+  "scanUnknown": {
+    "message": "未擁有"
+  },
+  "scanOwned": {
+    "message": "已擁有"
+  },
+  "scanWish": {
+    "message": "加願望單"
+  },
+  "scanOpen": {
+    "message": "頁面"
+  },
+  "scanClaim": {
+    "message": "領取"
+  },
+  "scanFromText": {
+    "message": "文中提到"
+  },
+  "dlcTitle": {
+    "message": "你的 Steam 遊戲的免費 DLC"
+  },
+  "dlcHint": {
+    "message": "在「我的收藏」中發現。Steam 只能透過其應用程式新增它們：在頁面上點「下載」。"
+  },
+  "dlcFor": {
+    "message": "適用於 $1"
+  },
+  "dlcOpen": {
+    "message": "開啟"
+  },
+  "dlcOpenTitle": {
+    "message": "Steam 頁面：「下載」會透過 Steam 應用程式新增"
+  },
+  "dlcHide": {
+    "message": "隱藏"
+  },
+  "dlcFoundOne": {
+    "message": "$1 的免費 DLC"
+  },
+  "dlcFoundMany": {
+    "message": "你的 Steam 遊戲有 $1 個免費 DLC"
+  },
+  "dlcFoundBody": {
+    "message": "$1 -- 在彈出視窗中，「你的 Steam 遊戲的免費 DLC」。"
+  },
+  "dlcLabel": {
+    "message": "我的 Steam 遊戲的免費 DLC"
+  },
+  "dlcToggleHint": {
+    "message": "在「我的收藏」的 Steam 遊戲中輕柔地搜尋；Steam 透過其應用程式新增它們。"
+  },
+  "yearButton": {
+    "message": "我的年度圖片"
+  },
+  "yearPick": {
+    "message": "年份"
+  },
+  "yearTitle": {
+    "message": "我的 $1"
+  },
+  "yearSubtitle": {
+    "message": "免費遊戲"
+  },
+  "yearValueLabel": {
+    "message": "已領取價值"
+  },
+  "yearGamesOne": {
+    "message": "1 款遊戲"
+  },
+  "yearGamesMany": {
+    "message": "$1 款遊戲"
+  },
+  "yearTop": {
+    "message": "最貴的"
+  },
+  "yearBestMonth": {
+    "message": "最佳月份：$1，$2 款遊戲"
+  },
+  "yearBestRated": {
+    "message": "評分最高：$1，Steam $2 %"
+  },
+  "yearPhone": {
+    "message": "手機領取了 $1 款"
+  },
+  "yearFooter": {
+    "message": "透過 Free Games Auto-Claimer 領取"
+  },
+  "yearDownload": {
+    "message": "下載"
+  },
+  "yearCopy": {
+    "message": "複製圖片"
+  },
+  "yearCopied": {
+    "message": "圖片已複製"
+  },
+  "yearCopyFailed": {
+    "message": "無法複製：請改為下載"
+  },
+  "yearEmpty": {
+    "message": "那一年沒有領取任何遊戲。"
+  },
+  "wishesTitle": {
+    "message": "你的願望單"
+  },
+  "oddsHint": {
+    "message": "它變成免費的機率：根據擴充功能所見、發行商和 Steam 頁面作出的估計。不是承諾。"
+  },
+  "oddsHigh": {
+    "message": "機率較高"
+  },
+  "oddsMedium": {
+    "message": "有一些機率"
+  },
+  "oddsLow": {
+    "message": "機率渺茫"
+  },
+  "oddsUnknown": {
+    "message": "未知"
+  },
+  "oddsF2p": {
+    "message": "已經免費"
+  },
+  "oddsGivenBefore": {
+    "message": "已送出 $1 次"
+  },
+  "oddsGivenBeforeOn": {
+    "message": "已送出 $1 次，最近一次在 $3 的 $2"
+  },
+  "oddsPublisherGave": {
+    "message": "$1 已送出 $2 款遊戲"
+  },
+  "oddsUnreleased": {
+    "message": "尚未發售"
+  },
+  "oddsRecent": {
+    "message": "發售不到一年"
+  },
+  "oddsOld": {
+    "message": "發售於 $1 年前"
+  },
+  "oddsExpensive": {
+    "message": "標價較高（$1）"
+  },
+  "oddsCheap": {
+    "message": "標價適中（$1）"
+  },
+  "oddsFreeToPlay": {
+    "message": "已經是免費開玩"
+  },
+  "wishRemove": {
+    "message": "從願望單移除"
+  },
+  "wishesMore": {
+    "message": "另有 $1 款，請在儀表板檢視"
+  },
+  "oddsPending": {
+    "message": "尚未讀取 Steam 頁面"
+  },
+  "oddsNotOnSteam": {
+    "message": "在 Steam 上找不到此名稱"
+  },
+  "backlogNotForMe": {
+    "message": "不適合我"
+  },
+  "tonightTitle": {
+    "message": "今晚我玩……"
+  },
+  "tonightHint": {
+    "message": "從你從未啟動的遊戲堆裡挑一款，適合你有的時間：依據 Steam 評分、Steam 玩家給它的形式，以及（如果你要求）Steam Deck。"
+  },
+  "tonightTimeLabel": {
+    "message": "今晚我有"
+  },
+  "tonightHour": {
+    "message": "1 小時"
+  },
+  "tonightEvening": {
+    "message": "一個晚上"
+  },
+  "tonightWeekend": {
+    "message": "一個週末"
+  },
+  "tonightAny": {
+    "message": "不限"
+  },
+  "tonightDeckOnly": {
+    "message": "在 Steam Deck 上"
+  },
+  "tonightKicker": {
+    "message": "今晚"
+  },
+  "tonightLaunch": {
+    "message": "在 Steam 中啟動"
+  },
+  "tonightOpen": {
+    "message": "檢視頁面"
+  },
+  "tonightPlaying": {
+    "message": "我正在玩"
+  },
+  "tonightPlayingTitle": {
+    "message": "在「我的收藏」中將其標記為「正在玩」。"
+  },
+  "tonightAnother": {
+    "message": "換一款"
+  },
+  "tonightOther": {
+    "message": "挑另一款遊戲"
+  },
+  "tonightNotForMe": {
+    "message": "不適合我"
+  },
+  "tonightNotForMeTitle": {
+    "message": "不會再推薦。可在「我的收藏」中撤銷。"
+  },
+  "tonightStarted": {
+    "message": "玩得開心！它在「我的收藏」中已是「正在玩」。"
+  },
+  "tonightDropped": {
+    "message": "不會再推薦「$1」。"
+  },
+  "tonightWrapped": {
+    "message": "你已經全部看過了：重新開始。"
+  },
+  "tonightEmptyFilter": {
+    "message": "你的遊戲堆裡沒有合適的：換個時間試試，或不要求 Steam Deck 或多人遊戲。"
+  },
+  "tonightReading": {
+    "message": "它的 Steam 頁面會在下一輪讀取：評分、形式、Steam Deck。"
+  },
+  "tonightToTry": {
+    "message": "你標記為「想試玩」"
+  },
+  "tonightNever": {
+    "message": "從未啟動過，Steam 顯示"
+  },
+  "tonightShort": {
+    "message": "很短，Steam 玩家說"
+  },
+  "tonightSessions": {
+    "message": "短時遊玩"
+  },
+  "tonightLong": {
+    "message": "漫長的旅程"
+  },
+  "tonightRating": {
+    "message": "Steam 上 $1% 好評"
+  },
+  "tonightDeckVerified": {
+    "message": "Steam Deck 已驗證"
+  },
+  "tonightDeckPlayable": {
+    "message": "可在 Steam Deck 上游玩"
+  },
+  "tonightLabel": {
+    "message": "今晚我玩……"
+  },
+  "tonightToggleHint": {
+    "message": "不使用 Cookie，讀取你遊戲堆中游戲的評分、形式和 Steam Deck 狀態。"
+  },
+  "stampOwned": {
+    "message": "已歸你所有"
+  },
+  "stampSkipped": {
+    "message": "已跳過"
+  },
+  "stampFailed": {
+    "message": "失敗"
+  },
+  "stampWaiting": {
+    "message": "等待中"
+  },
+  "stampMissed": {
+    "message": "已錯過"
+  },
+  "stampUnknown": {
+    "message": "不確定"
+  },
+  "tonightCoopOnly": {
+    "message": "與他人同玩"
+  },
+  "tonightCoop": {
+    "message": "可與他人同玩"
+  },
+  "notifySecondChanceTitle": {
+    "message": "第二次機會：$1"
+  },
+  "notifySecondChanceLine": {
+    "message": "你在 $1（$2）沒有領到。"
+  },
+  "tagSecondChance": {
+    "message": "二次機會"
+  },
+  "tagForYou": {
+    "message": "為你推薦"
+  },
+  "tasteLine": {
+    "message": "接近你的口味：$1。"
+  },
+  "tasteLineBare": {
+    "message": "接近你的口味。"
+  },
+  "tonightTaste": {
+    "message": "你喜歡的類型：$1"
+  },
+  "tonightTasteBare": {
+    "message": "你喜歡的類型"
+  },
+  "tasteLabel": {
+    "message": "你的口味"
+  },
+  "tasteHint": {
+    "message": "根據 Steam 玩家的標籤，找出與你喜歡的遊戲（玩得最多、已通關、已擱置）相似的優惠。讀取時不使用 Cookie：只用遊戲編號。"
+  },
+  "tgBtnGame": {
+    "message": "檢視遊戲"
+  },
+  "tgBtnRedeem": {
+    "message": "兌換程式碼"
+  },
+  "tgBtnOpen": {
+    "message": "開啟頁面"
+  },
+  "tasteQuietLabel": {
+    "message": "智慧靜音"
+  },
+  "tasteQuietHint": {
+    "message": "與你口味不符的新遊戲會等待每日摘要，而不是立刻提醒。你的願望單、二次機會以及符合你口味的內容會立即提醒；拿不準時，也會提醒。需要啟用「你的口味」。"
+  },
+  "sessionAutoLabel": {
+    "message": "自動檢查登入狀態"
+  },
+  "sessionAutoHint": {
+    "message": "每 4 小時一次，在背景進行。對於 Steam 和 Epic，帳號頁面會在最小化的視窗中短暫開啟：不會點選任何東西。"
+  },
+  "engNotifyLearned": {
+    "message": "已在 $2 學會「$1」：將重試領取。"
+  },
+  "notifyTeachTitle": {
+    "message": "請給我指出按鈕"
+  },
+  "notifyTeachBody": {
+    "message": "我沒認出這個按鈕：頁面已開啟。請點一次，或告訴我你已擁有這款遊戲。我不會再問。"
+  },
+  "teachBanner": {
+    "message": "Free Games Claimer：我沒認出領取遊戲的按鈕。請點一次，我會記住——或者告訴我你已擁有它，或者它已不再免費。"
+  },
+  "verdictTeach": {
+    "message": "需要給我指出按鈕"
+  },
+  "teachAnswerOwned": {
+    "message": "我已經擁有"
+  },
+  "teachAnswerGone": {
+    "message": "不再免費"
+  },
+  "verdictOwned": {
+    "message": "已歸你所有"
+  },
+  "verdictGone": {
+    "message": "沒有可領取的了"
+  },
+  "bargainGradeA": {
+    "message": "真正的超值"
+  },
+  "bargainGradeB": {
+    "message": "不錯的優惠"
+  },
+  "bargainGradeC": {
+    "message": "請仔細看看"
+  },
+  "bargainGradeD": {
+    "message": "不是真正的優惠"
+  },
+  "bargainGradeNone": {
+    "message": "未評級"
+  },
+  "bargainTitle": {
+    "message": "陷阱還是好價？$1：$2"
+  },
+  "bargainLine": {
+    "message": "評級 $1：$2。$3"
+  },
+  "bargainFreeForever": {
+    "message": "反正永久免費：沒有任何收益。"
+  },
+  "bargainDemo": {
+    "message": "試玩版或測試版，不是完整遊戲。"
+  },
+  "bargainNotAGame": {
+    "message": "不是遊戲（音樂、影片或廣告）。"
+  },
+  "bargainRatedHigh": {
+    "message": "Steam 上評價很高（$2 條評測中 $1% 好評）。"
+  },
+  "bargainRatedGood": {
+    "message": "Steam 上評價不錯（$2 條評測中 $1% 好評）。"
+  },
+  "bargainRatedMixed": {
+    "message": "Steam 上評價褒貶不一（$2 條評測中 $1% 好評）。"
+  },
+  "bargainRatedLow": {
+    "message": "Steam 上評價較差（$2 條評測中 $1% 好評）。"
+  },
+  "bargainFewReviews": {
+    "message": "Steam 上只有 $1 條評測：評分不可靠。"
+  },
+  "bargainValueConfirmed": {
+    "message": "價值已確認：$1。"
+  },
+  "bargainValueSmall": {
+    "message": "價值很小：$1。"
+  },
+  "bargainValueUnconfirmed": {
+    "message": "價值由第三方網站聲稱（$1），未經確認。"
+  },
+  "bargainInflated": {
+    "message": "價值虛高：宣稱 $1，但 Steam 上為 $2。"
+  },
+  "bargainNeedsBase": {
+    "message": "需要你沒有的「$1」。"
+  },
+  "bargainNeedsBaseBare": {
+    "message": "需要基礎遊戲，而你沒有。"
+  },
+  "bargainNeedsBaseUnknown": {
+    "message": "需要基礎遊戲；你的 Steam 遊戲庫尚未匯入，因此無法檢查。"
+  },
+  "bargainBaseOwned": {
+    "message": "你擁有基礎遊戲。"
+  },
+  "bargainExtra": {
+    "message": "與某款遊戲繫結的內容，不是遊戲。"
+  },
+  "bargainNoData": {
+    "message": "資訊不足，無法判斷。"
+  },
+  "heroVerified": {
+    "message": "已驗證：$1"
+  },
+  "heroUnverified": {
+    "message": "待確認：$1"
+  },
+  "heroTrimmed": {
+    "message": "已擱置（虛高）：$1"
+  },
+  "heroExcluded": {
+    "message": "$1 款本來就免費，不計入"
+  },
+  "heroVerifiedTitle": {
+    "message": "已驗證：價格來自商店本身，或已與 Steam 價格交叉核對。待確認：由第三方網站聲稱，沒有證據。已擱置：虛高的價值超出 Steam 價格的部分。"
+  },
+  "botHelp": {
+    "message": "我能回應：status · games · claim all · pause 3（度假模式，單位為天）· resume · why <遊戲> · tonight · stop。我絕不會提供兌換碼、權杖或密碼。"
+  },
+  "botUnknown": {
+    "message": "我沒聽懂。輸入「help」檢視清單。"
+  },
+  "botStale": {
+    "message": "你傳送訊息時我處於關閉狀態（那是 $1 前）。我不會執行這麼久以前的指令：如果仍然需要，請重新傳送。"
+  },
+  "botSlowDown": {
+    "message": "一小時內命令太多：我先休息一下。"
+  },
+  "botError": {
+    "message": "我沒能完成。詳情見擴充功能的日誌。"
+  },
+  "botStatusGames": {
+    "message": "目前有 $1 款免費遊戲，其中 $2 款我可以自己領取。"
+  },
+  "botStatusNone": {
+    "message": "我關注的商店目前沒有免費內容。"
+  },
+  "botStatusLast": {
+    "message": "上次檢查：$1前。"
+  },
+  "botStatusNever": {
+    "message": "監控尚未執行。"
+  },
+  "botStatusStopped": {
+    "message": "緊急停止已開啟：我不領取任何內容。輸入「resume」繼續。"
+  },
+  "botStatusAuto": {
+    "message": "設定中已關閉自動領取。"
+  },
+  "botStatusVacation": {
+    "message": "度假模式至 $1：我保持安靜並繼續領取。"
+  },
+  "botStatusIncidents": {
+    "message": "有 $1 個未解決的事件：請開啟儀表板檢視。"
+  },
+  "botGamesHeader": {
+    "message": "現在免費："
+  },
+  "botGameLine": {
+    "message": "• $1 — $2 — 剩餘 $3"
+  },
+  "botGamesMore": {
+    "message": "……另有 $1 款。"
+  },
+  "botClaimStart": {
+    "message": "開始領取 $1 款遊戲……"
+  },
+  "botClaimNothing": {
+    "message": "目前沒有我能自己領取的內容。"
+  },
+  "botClaimStopped": {
+    "message": "緊急停止已開啟：未領取任何內容。輸入「resume」繼續。"
+  },
+  "botClaimDone": {
+    "message": "完成：已領取 $1 款，還有 $2 款待重試。"
+  },
+  "botPauseBad": {
+    "message": "多少天？例如「pause 3」（1 到 60）。"
+  },
+  "botPauseDone": {
+    "message": "度假模式 $1 天，至 $2。我保持安靜但繼續領取。輸入「resume」可提前恢復。"
+  },
+  "botResumeDone": {
+    "message": "恢復正常：度假模式已結束。"
+  },
+  "botResumeStop": {
+    "message": "已恢復：緊急停止已解除。"
+  },
+  "botResumeNothing": {
+    "message": "沒有可恢復的：既沒有度假，也沒有緊急停止。"
+  },
+  "botStopDone": {
+    "message": "緊急停止：不再領取，受控分頁已關閉。輸入「resume」繼續。"
+  },
+  "botWhyAsk": {
+    "message": "哪款遊戲？例如「why Hades」。"
+  },
+  "botWhyNone": {
+    "message": "我沒看到與「$1」相似的當前優惠。"
+  },
+  "botWhyOwned": {
+    "message": "「$1」已在你的遊戲庫中（$2，在 $3）。"
+  },
+  "botWhyHeader": {
+    "message": "「$1」（$2）："
+  },
+  "botWhyEnds": {
+    "message": "還有 $1 結束。"
+  },
+  "botWhyDrop": {
+    "message": "我不會自己領取：$1。"
+  },
+  "botWhyVerdict": {
+    "message": "上次嘗試：$1。"
+  },
+  "botWhyBackoff": {
+    "message": "我會在 $1 後重試。"
+  },
+  "botWhyWaiting": {
+    "message": "它在佇列中：我會在下一輪領取。"
+  },
+  "botTonight": {
+    "message": "今晚：$1"
+  },
+  "botTonightNone": {
+    "message": "你的遊戲堆裡沒有合適的（請匯入「我的收藏」，我才能知道）。"
+  },
+  "phoneBotLabel": {
+    "message": "機器人回覆我的訊息"
+  },
+  "phoneBotHint": {
+    "message": "給機器人傳送「help」。電腦開著、瀏覽器開啟時，它每分鐘讀取一次你的訊息，並且只在私聊中回覆你本人。不要在群組中使用。"
+  },
+  "phoneBotListening": {
+    "message": "機器人正在監聽 · 上次讀取 $1"
+  },
+  "phoneBotWaiting": {
+    "message": "機器人將在一分鐘內開始監聽。"
+  },
+  "phoneBotFailed": {
+    "message": "機器人無法讀取（$1）· $2"
+  },
+  "phoneBotGroup": {
+    "message": "機器人只在私聊中回覆：請使用你自己的號碼，而不是群組或頻道的。"
+  },
+  "ledgerTitle": {
+    "message": "帳本"
+  },
+  "ledgerHint": {
+    "message": "擴充功能領取內容的記錄：每一行都帶有前一行的指紋（SHA-256），因此行被編輯或刪除會被發現。這是我自己的記錄，不是商店簽發的收據：它無法向第三方證明任何事。請把頭部指紋記在別處，這樣最後幾行被刪除也能發現。"
+  },
+  "ledgerCount": {
+    "message": "$1 行 · 頭部指紋 $2"
+  },
+  "ledgerEmpty": {
+    "message": "帳本是空的：每領取一款遊戲就會增加。"
+  },
+  "ledgerVerify": {
+    "message": "驗證鏈"
+  },
+  "ledgerOk": {
+    "message": "鏈完好：$1 行，頭部指紋 $2。"
+  },
+  "ledgerBad": {
+    "message": "鏈在第 $1 行斷裂：$2。"
+  },
+  "ledgerReasonHash": {
+    "message": "這一行被編輯過"
+  },
+  "ledgerReasonPrev": {
+    "message": "它之前有行被刪除、新增或移動"
+  },
+  "ledgerReasonN": {
+    "message": "編號已損壞"
+  },
+  "ledgerReasonHead": {
+    "message": "頭部指紋不再是公佈的那個"
+  },
+  "ledgerExport": {
+    "message": "匯出帳本"
+  },
+  "ledgerCheckFile": {
+    "message": "檢查檔案"
+  },
+  "ledgerFileOk": {
+    "message": "檔案完好：$1 行，頭部指紋 $2。"
+  },
+  "ledgerFileInLive": {
+    "message": "此指紋在當前帳本中：此後沒有任何改寫。"
+  },
+  "ledgerFileNotInLive": {
+    "message": "此指紋不在當前帳本中：它被改寫過，或者此檔案來自另一個帳本。"
+  },
+  "ledgerFileBad": {
+    "message": "檔案無法讀取或鏈已斷裂（$1）。"
+  },
+  "libWatchLabel": {
+    "message": "監控我的遊戲庫（每月一次）"
+  },
+  "libWatchHint": {
+    "message": "重新讀取你已匯入的 Steam、GOG 和 Epic 收藏（使用你的會話），並在已領取的遊戲不再位於其中時告訴你：商店下架、退款或標題不同，我無法分辨是哪種。每次提醒前會間隔一天讀取兩次。"
+  },
+  "libWatchState": {
+    "message": "上次讀取：$1 · 下次：$2"
+  },
+  "libWatchNever": {
+    "message": "尚未讀取。"
+  },
+  "libWatchNeedsImport": {
+    "message": "請先匯入你的收藏（我的收藏）：監控會重新讀取你已匯入的內容。"
+  },
+  "libWatchPending": {
+    "message": "下次讀取時確認：$1"
+  },
+  "libWatchLost": {
+    "message": "已從你的遊戲庫中消失：$1"
+  },
+  "libWatchTitleOne": {
+    "message": "你領取的一款遊戲已從遊戲庫中消失"
+  },
+  "libWatchTitleMany": {
+    "message": "你領取的 $1 款遊戲已從遊戲庫中消失"
+  },
+  "libWatchLine": {
+    "message": "「$1」（$2），於 $3 領取"
+  },
+  "libWatchMore": {
+    "message": "……另有 $1 款。"
+  },
+  "libWatchWhy": {
+    "message": "商店下架、退款或標題不同：請開啟你的遊戲庫核實。"
+  },
+  "homeLabel": {
+    "message": "家居：Home Assistant"
+  },
+  "homeHint": {
+    "message": "每個新遊戲、每次領取的遊戲以及「待領取遊戲」狀態都會傳送到你的 Home Assistant，用於燈光、感測器或語音播報。"
+  },
+  "homeUrlLabel": {
+    "message": "Webhook 網址"
+  },
+  "homeTest": {
+    "message": "傳送測試"
+  },
+  "homeSent": {
+    "message": "測試已傳送：請在 Home Assistant 中檢查自動化追蹤"
+  },
+  "homeFailed": {
+    "message": "測試未傳送：$1"
+  },
+  "homeDenied": {
+    "message": "權限被拒絕：家居保持關閉"
+  },
+  "homeInvalid": {
+    "message": "網址無效：必須是 http(s)://主機:8123/api/webhook/標識（http 僅限本地網路）"
+  },
+  "homeLastOk": {
+    "message": "上次傳送成功：$1"
+  },
+  "homeLastFailed": {
+    "message": "上次傳送失敗，$1：$2"
+  },
+  "homeSecretHint": {
+    "message": "Webhook 網址就是機密：請選擇較長的標識。不會傳送任何兌換碼或帳號資訊。自動化示例：倉庫中的 docs/home-assistant.md。"
+  },
+  "seasonsLabel": {
+    "message": "大型活動季：每天一款遊戲"
+  },
+  "seasonsHint": {
+    "message": "在年末的兩週贈送期間，Epic 每天在同一時間送出一款遊戲。在這些週裡，監控會在每次開放時檢查，而不僅僅是週四。日期可以修改；年份會被忽略。"
+  },
+  "seasonsFrom": {
+    "message": "從"
+  },
+  "seasonsUntil": {
+    "message": "到"
+  },
+  "seasonsOn": {
+    "message": "活動季進行中：Epic 每天按紐約時間 11:00 檢查，直到 $1。"
+  },
+  "seasonsSoon": {
+    "message": "下一個活動季：從 $1 起。在此之前一切照舊。"
+  },
+  "reportIssue": {
+    "message": "標記問題"
+  },
+  "reportIssueHint": {
+    "message": "開啟一個已用此報告填好的 GitHub issue。你可以先檢查：在你點選「Submit new issue」之前不會傳送任何內容，而且 issue 是公開的。"
+  },
+  "hotteTitle": {
+    "message": "禮物袋"
+  },
+  "hotteHint": {
+    "message": "重複的兌換碼會成為可贈送的庫存。「贈送」會把兌換碼從待兌換清單中取出（這樣擴充功能不會自己兌換），並存放在這裡，附帶朋友可掃描的 QR 碼。兌換碼相當於無記名憑證：禮物袋留在這台電腦上，絕不會進入備份、提醒或中繼。"
+  },
+  "hotteEmpty": {
+    "message": "禮物袋是空的。你不打算兌換的兌換碼會透過「贈送」放到這裡。"
+  },
+  "hotteGive": {
+    "message": "贈送"
+  },
+  "hotteGiveHint": {
+    "message": "把此兌換碼從待兌換清單中取出，放進禮物袋，用於贈送"
+  },
+  "hotteDuplicate": {
+    "message": "很可能已歸你所有：這款遊戲在你於該商店的記錄或收藏中。"
+  },
+  "hotteShelved": {
+    "message": "「$1」在禮物袋中"
+  },
+  "hotteQrShow": {
+    "message": "QR 碼"
+  },
+  "hotteQrHide": {
+    "message": "隱藏 QR 碼"
+  },
+  "hotteGiven": {
+    "message": "已贈送"
+  },
+  "hotteNotGiven": {
+    "message": "待贈送"
+  },
+  "hotteGivenOn": {
+    "message": "贈送於 $1"
+  },
+  "hotteTakeBack": {
+    "message": "取回"
+  },
+  "hotteTakeBackHint": {
+    "message": "把此兌換碼放回待兌換清單"
+  },
+  "preflightOneTitle": {
+    "message": "Epic 放出前：有 1 件事要檢查"
+  },
+  "preflightManyTitle": {
+    "message": "Epic 放出前：有 $1 件事要檢查"
+  },
+  "preflightSession": {
+    "message": "$1：你已退出登入。放出前請重新登入。"
+  },
+  "preflightRelay": {
+    "message": "你的手機已超過 12 小時沒有在中繼上響應。"
+  },
+  "preflightPhone": {
+    "message": "手機提醒上次傳送失敗：它不會警告你。"
+  },
+  "preflightSetting": {
+    "message": "Epic 放出前檢查"
+  },
+  "preflightSettingHint": {
+    "message": "在開放前兩小時，檢視登入狀態、中繼和手機提醒，一切正常時不會提示任何內容。"
+  },
+  "breatheLabel": {
+    "message": "喘息：避開驗證高發時段"
+  },
+  "breatheHint": {
+    "message": "當領取可以等待（優惠還有一天以上才結束）時，擴充功能會把它最多推遲十二個小時，挪到商店給你的驗證較少的時段，依據是它自己觀察到的情況。資料不足時不下結論；絕不用於你主動要求的領取；絕不超過優惠結束時間。驗證絕不會被繞過。"
+  },
+  "shieldHeadingWarn": {
+    "message": "警告：此頁面可能並非它聲稱的那樣"
+  },
+  "shieldHeadingDanger": {
+    "message": "可疑頁面：請勿輸入任何密碼"
+  },
+  "shieldReasonTypo": {
+    "message": "網址 $1 模仿 $2 的網址，但並不是它。"
+  },
+  "shieldReasonBrandInName": {
+    "message": "網址 $1 重用了 $2 的名稱：它不是後者的網站。"
+  },
+  "shieldReasonSameName": {
+    "message": "網址 $1 與另一個擴充功能下的 $2 同名。"
+  },
+  "shieldReasonFakeLogin": {
+    "message": "它冒充 $1 並索要密碼。"
+  },
+  "shieldReasonLure": {
+    "message": "它承諾免費禮物（卡片、V-Bucks、金鑰生成器）：這是騙局的標誌。"
+  },
+  "shieldOfficial": {
+    "message": "官方網站：$1。"
+  },
+  "shieldLabel": {
+    "message": "防詐騙盾"
+  },
+  "shieldHint": {
+    "message": "當頁面冒充 Epic、Steam 或 GOG 時發出警告：模仿真實位址的網址、虛假登入頁面、禮物承諾。在你的電腦上計算，不傳送任何內容。會請求存取所有網站；取消勾選後會撤銷。"
+  },
+  "shieldOn": {
+    "message": "防護盾現在會監視你開啟的頁面。"
+  },
+  "shieldDenied": {
+    "message": "沒有網站存取權限，防護盾無法讀取頁面。「此頁面」按鈕仍可使用。"
+  },
+  "wishPricesLabel": {
+    "message": "願望價格"
+  },
+  "wishPricesHint": {
+    "message": "每個願望的當前最低價和歷史最低價，並附上商店。每個願望的標題（或 Steam 編號）會傳送到 IsThereAnyDeal 或 CheapShark。預設關閉。"
+  },
+  "itadKeyLabel": {
+    "message": "IsThereAnyDeal 金鑰（可選，個人）"
+  },
+  "itadKeyPlaceholder": {
+    "message": "貼上你的金鑰"
+  },
+  "itadKeyStored": {
+    "message": "金鑰已儲存（隱藏）：貼上另一個可替換"
+  },
+  "itadSave": {
+    "message": "儲存"
+  },
+  "itadTest": {
+    "message": "測試金鑰"
+  },
+  "itadClear": {
+    "message": "清除金鑰"
+  },
+  "itadCreate": {
+    "message": "建立金鑰"
+  },
+  "pricesRefresh": {
+    "message": "重新整理價格"
+  },
+  "itadHelp": {
+    "message": "使用金鑰時，價格來自 IsThereAnyDeal，以歐元計（所選國家/地區），與應用程式一致。沒有金鑰時：CheapShark，美元按今日匯率當作歐元讀取（≈）。金鑰免費（isthereanydeal.com/apps/my/，個人使用）。它保留在這台電腦上：絕不進入備份，也只會傳送給 IsThereAnyDeal。"
+  },
+  "itadSaved": {
+    "message": "金鑰已儲存。"
+  },
+  "itadCleared": {
+    "message": "金鑰已清除。"
+  },
+  "itadBadKey": {
+    "message": "此金鑰的格式不對（字母、數字、連字元）。"
+  },
+  "itadNoKey": {
+    "message": "沒有已儲存的金鑰。"
+  },
+  "itadOk": {
+    "message": "金鑰有效。"
+  },
+  "itadRefused": {
+    "message": "IsThereAnyDeal 拒絕此金鑰。"
+  },
+  "itadBusy": {
+    "message": "IsThereAnyDeal 要求放慢速度：請幾分鐘後再試。"
+  },
+  "itadNet": {
+    "message": "無法連線 IsThereAnyDeal。"
+  },
+  "itadUnexpected": {
+    "message": "IsThereAnyDeal 返回了意外的響應。"
+  },
+  "priceSourceItad": {
+    "message": "價格來源：IsThereAnyDeal（歐元）。"
+  },
+  "priceSourceShark": {
+    "message": "價格來源：CheapShark（美元按今日匯率當作歐元讀取）。"
+  },
+  "priceKeyRefused": {
+    "message": "IsThereAnyDeal 拒絕已儲存的金鑰：由 CheapShark 接替。"
+  },
+  "priceBest": {
+    "message": "最低價：$1，在 $2"
+  },
+  "priceLow": {
+    "message": "最低：$1"
+  },
+  "priceVia": {
+    "message": "價格：$1"
+  },
+  "priceOpenDeal": {
+    "message": "檢視優惠"
+  },
+  "priceCredit": {
+    "message": "價格由 $1 提供。"
+  },
+  "foldsCollapseAll": {
+    "message": "全部摺疊"
+  },
+  "foldsExpandAll": {
+    "message": "全部展開"
+  },
+  "horizonFold": {
+    "message": "摺疊「$1」分組"
+  },
+  "horizonUnfold": {
+    "message": "展開「$1」分組"
+  },
+  "diffHead": {
+    "message": "自該商店上次成功以來（$1）："
+  },
+  "diffWhere": {
+    "message": "頁面已不在原來的位置：$1 → $2"
+  },
+  "diffTitle": {
+    "message": "頁面標題已更改：「$1」 → 「$2」"
+  },
+  "diffGone": {
+    "message": "消失的語句：「$1」"
+  },
+  "diffNew": {
+    "message": "新出現的語句：「$1」"
+  },
+  "diffSame": {
+    "message": "與上次成功的頁面相比沒有可見差異：問題很可能出在別處。"
+  },
+  "diffRecovered": {
+    "message": "此次失敗之後曾有過成功：商店正常，只有這個優惠卡住了。"
+  },
+  "passportToggle": {
+    "message": "遊戲護照"
+  },
+  "passportToggleHint": {
+    "message": "擴充功能對這款遊戲所知道的一切"
+  },
+  "passportOffered": {
+    "message": "優惠時間：$1 至 $2。"
+  },
+  "passportSeen": {
+    "message": "首次發現於 $1。"
+  },
+  "passportEnded": {
+    "message": "優惠於 $1 結束。"
+  },
+  "passportWorth": {
+    "message": "價值：$1。"
+  },
+  "passportWorthStore": {
+    "message": "價值：$1，價格讀取自商店。"
+  },
+  "passportWorthAggregator": {
+    "message": "價值：$1，來自比價工具的估算。"
+  },
+  "passportTaken": {
+    "message": "已於 $1 新增到你的帳戶。"
+  },
+  "passportMissed": {
+    "message": "優惠已結束，遊戲沒有進入你的帳戶。"
+  },
+  "passportUnknown": {
+    "message": "優惠已結束，無法確定遊戲是否在你的帳戶中。"
+  },
+  "passportVerdict": {
+    "message": "最近狀態：$1。"
+  },
+  "passportLedger": {
+    "message": "帳本第 $1 行（指紋 $2…）。"
+  },
+  "passportBacklog": {
+    "message": "在你的待玩清單中：$1。"
+  },
+  "passportNote": {
+    "message": "你的備註：「$1」"
+  }
+}

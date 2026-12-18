@@ -2922,10 +2922,10 @@
     "message": "Verificado: el precio viene de la propia tienda o se cotejó con el precio de Steam. Por confirmar: anunciado por un sitio de terceros, sin prueba. Descartado: lo que un valor inflado supera el precio de Steam."
   },
   "botHelp": {
-    "message": "Respondo a: estado · juegos · coge todo · pausa 3 (modo vacaciones, en días) · reanudar · por qué <juego> · esta noche · stop. Nunca doy códigos de canje, tokens ni contraseñas."
+    "message": "Respondo a: status · games · claim all · pause 3 (modo vacaciones, en días) · resume · why <juego> · tonight · stop. Nunca doy códigos de canje, tokens ni contraseñas."
   },
   "botUnknown": {
-    "message": "No he entendido. Escribe «ayuda» para ver la lista."
+    "message": "No he entendido. Escribe «help» para ver la lista."
   },
   "botStale": {
     "message": "Estaba apagado cuando escribiste (hace $1). No ejecuto nada tan antiguo: vuelve a enviarlo si aún importa."
@@ -2982,7 +2982,7 @@
     "message": "Terminado: $1 conseguido(s), $2 por reintentar."
   },
   "botPauseBad": {
-    "message": "¿Cuántos días? Por ejemplo «pausa 3» (de 1 a 60)."
+    "message": "¿Cuántos días? Por ejemplo «pause 3» (de 1 a 60)."
   },
   "botPauseDone": {
     "message": "Modo vacaciones durante $1 día(s), hasta el $2. Me callo pero sigo consiguiendo juegos. Escribe «reanudar» para volver antes."

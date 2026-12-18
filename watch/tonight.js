@@ -137,6 +137,7 @@ export const MAX_DESCRIPTION = 300;
 const STEAM_LANGS = Object.freeze({
   fr: 'french', en: 'english', de: 'german', es: 'spanish',
   it: 'italian', pt: 'brazilian', pl: 'polish', ru: 'russian', tr: 'turkish', zh: 'schinese',
+  es419: 'latam', zhtw: 'tchinese', uk: 'ukrainian', vi: 'vietnamese', ar: 'arabic',
 });
 export function steamLanguage(locale) {
   return STEAM_LANGS[String(locale || '').toLowerCase().split('-')[0]] || 'english';

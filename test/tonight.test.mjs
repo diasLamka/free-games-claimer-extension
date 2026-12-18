@@ -67,6 +67,9 @@ test('une fiche GetItems : note, Deck, vignette, format', () => {
   assert.equal(steamLanguage('fr'), 'french');
   assert.equal(steamLanguage('de-DE'), 'german');
   assert.equal(steamLanguage('pt'), 'brazilian');
+  assert.equal(steamLanguage('es419'), 'latam');
+  assert.equal(steamLanguage('zhtw'), 'tchinese');
+  assert.equal(steamLanguage('sk'), 'english');
   assert.equal(steamLanguage('zh-CN'), 'schinese');
   assert.equal(steamLanguage('nl'), 'english');
 });

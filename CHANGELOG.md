@@ -4,6 +4,19 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.134.0 -- 2026-12-18 (appli inchangee, 1.52.0)
+
+**L'espagnol d'Amerique latine et le chinois traditionnel, et le robot qui comprend enfin l'espagnol et l'allemand**
+
+Un navigateur en `es-MX` lisait l'espagnol d'Espagne (« ordenador », « movil », « coger » -- un verbe qui, dans plusieurs pays, ne se dit pas), un navigateur en `zh-TW` ou `zh-HK` le chinois simplifie du continent. Deux langues de plus, et une langue d'interface qui tient compte de la region.
+
+- **`es_419`** : l'espagnol de la table `es`, passe a la lime pour l'Amerique latine -- computadora, celular, video, configuracion, presionar, tomar, « obtencion » ou « reclamo » pour la recogida. Les formes en « tu » restent (neutre, comprises partout). **`zh_TW`** : le chinois simplifie converti par OpenCC (`s2twp`), puis relu terme a terme sur les 548 endroits ou la conversion change de mot : permission, extension, compte, arriere-plan, jeton, QR, liste... ont leur mot de Taiwan ; guillemets en coins (「」).
+- **Une langue d'interface qui lit la region** (`localeOfTag`, `lib/i18n.js`) : `zh-TW`, `zh-HK`, `zh-MO` et `zh-Hant` -> chinois traditionnel, `zh`/`zh-CN`/`zh-Hans` -> simplifie ; `es-419`, `es-MX`, `es-AR`, `es-CO`... et `es-US` -> espagnol latino, `es`/`es-ES` -> Espagne. Chrome ne repond lui-meme que pour les dossiers qu'il trouve a leur nom (`es_419`, `zh_TW`) ; les autres regions passent par nos tables. La page porte `lang="zh-TW"`/`"es-419"` et `dir`.
+- **Steam** : les descriptions et etiquettes d'un lecteur latino ou en chinois traditionnel sont demandees a Steam en `latam` et `tchinese` (watch/taste.js, watch/tonight.js).
+- **Le robot (Telegram/ntfy) ne repondait pas a l'aide allemande et espagnole** : l'aide disait « estado · juegos · coge todo · pausa 3 » et « Status · Spiele · hol alles », mais le robot ne comprend que le francais et l'anglais (`watch/bot.js`) -- seul « stop » passait. L'aide, le message « pas compris » et celui du nombre de jours de `de` et `es` (et donc `es_419`) citent maintenant les mots qui marchent (`status`, `games`, `claim all`, `pause 3`, `resume`, `why`, `tonight`, `stop`, `help`), comme les six autres langues. Le test qui le tenait ne couvrait que les six dernieres : il couvre maintenant l'anglais, l'allemand et l'espagnol aussi.
+- **Machine, sans relecture par un natif**, comme les six precedentes. Rien de nouveau dans le moteur ni la veille. Tests : `locales-more.test.mjs` (16, dont la region et la direction de la page), `i18n.test.mjs`, `mystery-title.test.mjs`, `taste.test.mjs`, `tonight.test.mjs`.
+- A suivre : l'ukrainien, le slovaque, le slovene, le vietnamien et l'arabe (de droite a gauche) -- et le portage de ces langues dans l'appli Android.
+
 ## Extension 2.133.0 -- 2026-12-18 (appli inchangee, 1.52.0)
 
 **Le nom du jeu lisible dans « Ce qui vous attend »**
