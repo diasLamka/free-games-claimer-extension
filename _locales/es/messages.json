@@ -1340,6 +1340,51 @@
   "claimAnywayTitle": {
     "message": "Canjear de todos modos"
   },
+  "welcomeTitle": {
+    "message": "Bienvenido: tres pasos y funciona solo"
+  },
+  "welcomeProgress": {
+    "message": "$1 de $2"
+  },
+  "welcomeStoresTitle": {
+    "message": "Inicia sesión en tus tiendas"
+  },
+  "welcomeStoresHint": {
+    "message": "Canjea con tus propias sesiones: nada sale de tu navegador. Inicia sesión y luego comprueba."
+  },
+  "welcomeTestTitle": {
+    "message": "Prueba sin canjear nada"
+  },
+  "welcomeTestHint": {
+    "message": "Abre la página de un juego gratis de cada tienda y busca el botón que pulsaría. No se pulsa nada."
+  },
+  "welcomeTestResult": {
+    "message": "$1 de $2 tiendas listas"
+  },
+  "welcomeTestAttention": {
+    "message": "A revisar: $1. Mira Ajustes."
+  },
+  "welcomeTestNone": {
+    "message": "Ahora no hay ningún juego gratis que abrir. Vuelve a probar cuando una tienda ofrezca uno."
+  },
+  "welcomeFirstTitle": {
+    "message": "Consigue tu primer juego"
+  },
+  "welcomeFirstHint": {
+    "message": "Canjea lo que es gratis ahora en las tiendas donde has iniciado sesión."
+  },
+  "welcomeFirstDone": {
+    "message": "En tu biblioteca: $1"
+  },
+  "welcomeAllDone": {
+    "message": "Todo listo: la extensión vigila ahora por sí sola."
+  },
+  "welcomeClose": {
+    "message": "Saltar la guía"
+  },
+  "welcomeFinish": {
+    "message": "Listo"
+  },
   "tallyBestMonth": {
     "message": "mejor mes: $1 con $2"
   },

@@ -1340,6 +1340,51 @@
   "claimAnywayTitle": {
     "message": "Claim it anyway"
   },
+  "welcomeTitle": {
+    "message": "Welcome: three steps and it runs on its own"
+  },
+  "welcomeProgress": {
+    "message": "$1 of $2"
+  },
+  "welcomeStoresTitle": {
+    "message": "Sign in to your stores"
+  },
+  "welcomeStoresHint": {
+    "message": "It claims with your own sessions: nothing leaves your browser. Sign in, then check."
+  },
+  "welcomeTestTitle": {
+    "message": "Test without taking anything"
+  },
+  "welcomeTestHint": {
+    "message": "Opens a free game's page for each store and looks for the button it would click. Nothing is clicked."
+  },
+  "welcomeTestResult": {
+    "message": "$1 of $2 stores ready"
+  },
+  "welcomeTestAttention": {
+    "message": "To look at: $1. See Settings."
+  },
+  "welcomeTestNone": {
+    "message": "No free game to open right now. Try again when a store offers one."
+  },
+  "welcomeFirstTitle": {
+    "message": "Take your first game"
+  },
+  "welcomeFirstHint": {
+    "message": "Claims what is free right now in the stores you are signed in to."
+  },
+  "welcomeFirstDone": {
+    "message": "In your library: $1"
+  },
+  "welcomeAllDone": {
+    "message": "Everything is ready: the extension now watches on its own."
+  },
+  "welcomeClose": {
+    "message": "Skip the guide"
+  },
+  "welcomeFinish": {
+    "message": "All set"
+  },
   "tallyBestMonth": {
     "message": "best month: $1 with $2"
   },

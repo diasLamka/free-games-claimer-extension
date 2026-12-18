@@ -1340,6 +1340,51 @@
   "claimAnywayTitle": {
     "message": "Trotzdem holen"
   },
+  "welcomeTitle": {
+    "message": "Willkommen: drei Schritte, dann läuft es von selbst"
+  },
+  "welcomeProgress": {
+    "message": "$1 von $2"
+  },
+  "welcomeStoresTitle": {
+    "message": "Melde dich bei deinen Shops an"
+  },
+  "welcomeStoresHint": {
+    "message": "Sie holt mit deinen eigenen Sitzungen: nichts verlässt deinen Browser. Melde dich an, dann prüfe."
+  },
+  "welcomeTestTitle": {
+    "message": "Teste, ohne etwas zu holen"
+  },
+  "welcomeTestHint": {
+    "message": "Öffnet die Seite eines Gratisspiels pro Shop und sucht den Button, den sie klicken würde. Es wird nichts geklickt."
+  },
+  "welcomeTestResult": {
+    "message": "$1 von $2 Shops bereit"
+  },
+  "welcomeTestAttention": {
+    "message": "Ansehen: $1. Siehe Einstellungen."
+  },
+  "welcomeTestNone": {
+    "message": "Gerade kein Gratisspiel zum Öffnen. Versuche es erneut, sobald ein Shop eines anbietet."
+  },
+  "welcomeFirstTitle": {
+    "message": "Hol dir dein erstes Spiel"
+  },
+  "welcomeFirstHint": {
+    "message": "Holt, was gerade gratis ist, in den Shops, bei denen du angemeldet bist."
+  },
+  "welcomeFirstDone": {
+    "message": "In deiner Bibliothek: $1"
+  },
+  "welcomeAllDone": {
+    "message": "Alles bereit: die Erweiterung wacht jetzt von selbst."
+  },
+  "welcomeClose": {
+    "message": "Anleitung überspringen"
+  },
+  "welcomeFinish": {
+    "message": "Alles klar"
+  },
   "tallyBestMonth": {
     "message": "bester Monat: $1 mit $2"
   },

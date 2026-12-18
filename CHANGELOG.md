@@ -4,6 +4,17 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.129.0 -- 2026-12-18 (appli inchangee, 1.50.0)
+
+**Le parcours d'accueil : trois gestes, et l'extension tourne toute seule**
+
+Demande (f48) : une installation neuve ne dit pas ce qu'il lui manque -- etre connecte aux magasins, que leur page se laisse lire, qu'un premier jeu soit pris. Tout cela existait deja, disperse dans Reglages (les sessions, l'essai a blanc) et sur la liste (« Tout recuperer »). Le parcours ne fait rien de plus : il range ces gestes dans l'ordre, dit ou on en est, et s'efface.
+
+- **Un encart en haut de « Jeux »** (`watch/welcome.js`, `renderWelcome` du popup) : 1. **se connecter** -- une ligne par magasin reclame pour ces reglages (`storesToTest` : pas Steam quand sa recuperation est coupee), son etat tel que la veille le mesure, « Se connecter » vers la page du magasin et « Verifier les sessions » ; fait quand une session est mesuree connectee et qu'aucune n'est perdue (un magasin pas encore mesure n'est ni une reussite ni un echec) ; 2. **essayer sans rien prendre** -- l'essai a blanc existant, avec son bilan (« 1 magasin(s) pret(s) sur 2 », « A regarder : GOG.com ») ; un magasin sans jeu offert ne compte ni pour ni contre, une connexion manquante est l'etape 1, pas un echec du test ; 3. **prendre un premier jeu** -- « Tout recuperer », puis le titre du jeu qui est dans la bibliotheque.
+- **Les boutons sont les gestes qui existent** : la sonde de session, l'essai a blanc et « Tout recuperer » ont ete sortis de leurs ecouteurs (`runSessionProbe`, `runDryRun`, `runClaimAll`) pour que les deux endroits les partagent, sans second code.
+- **Qui le voit** : seule une installation vide. A la premiere ouverture apres la mise a jour, un utilisateur qui a deja des jeux pris (`welcomeFlags`) est range dans « deja accueilli » sans rien voir ; une installation vide est marquee `welcomeSeen`. Sans ce marqueur, un premier jeu pris PENDANT le parcours le ferait passer pour un ancien utilisateur : il disparaitrait sur son premier succes au lieu de le feliciter (« Tout est pret : l'extension veille maintenant toute seule. » puis « C'est bon »). « Passer le guide » le ferme pour de bon ; il ne revient pas.
+- Quatre langues (15 cles). Tests : `welcome.test.mjs` (11 : qui le voit, les trois etapes et leurs seuils, jamais jete sur des donnees abimees). Verifie dans un vrai navigateur (`npm run preview`) : utilisateur avec jeux -> rien, installation vide -> 0 sur 3, essai partiel -> 1 sur 3, tout fait -> felicitations, fermeture.
+
 ## Appli 1.50.0 -- 2026-12-18 (extension inchangee, 2.128.0)
 
 **Les regles d'ecart Steam sur le telephone : une note minimale, le contenu adulte, des etiquettes a eviter -- le jeu ecarte reste sur l'accueil, avec son motif, et se prend d'un geste**

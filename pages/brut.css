@@ -126,7 +126,7 @@
 /* Les blocs blancs (cartes, champs, tickets) : a l'interieur, le texte est
    noir quel que soit le theme. Les jetons y sont redefinis, et tout ce qui
    les lit suit. */
-.game, .ticket, .canary, .risk, .ext-block {
+.game, .ticket, .canary, .risk, .ext-block, .onboard {
   --ink-2: #FFFFFF;
   --ink-3: #EFEFEF;
   --paper: #000000;
@@ -374,12 +374,16 @@ input[type="range"]::-webkit-slider-thumb { width: 16px; height: 16px; backgroun
 /* ------------------------------------------------------ bandes d'etat */
 .stopped { background: #000; color: var(--accent); border-bottom: 3px solid var(--accent); }
 .stopped.vacation { background: var(--accent); color: #000; border-bottom: 3px solid #000; }
-.canary, .risk {
+.canary, .risk, .onboard {
   background: var(--block);
   color: #000;
   border: 3px solid #000;
+  border-radius: 0;
   box-shadow: 4px 4px 0 var(--shadow);
 }
+/* Le parcours d'accueil (2.129.0) : l'etape en avant en aplat jaune, les faites en noir. */
+.onboard .step.current .mark { background: var(--accent); border-color: #000; color: #000; }
+.onboard .step.done .mark { background: #000; border-color: #000; color: #FFFFFF; }
 .working::after { background: var(--accent); border-radius: 0; }
 
 /* -------------------------------------------------------------- codes */

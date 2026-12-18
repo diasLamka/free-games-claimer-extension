@@ -1340,6 +1340,51 @@
   "claimAnywayTitle": {
     "message": "Récupérer quand même"
   },
+  "welcomeTitle": {
+    "message": "Bienvenue : trois gestes et ça tourne tout seul"
+  },
+  "welcomeProgress": {
+    "message": "$1 sur $2"
+  },
+  "welcomeStoresTitle": {
+    "message": "Connecte-toi à tes magasins"
+  },
+  "welcomeStoresHint": {
+    "message": "Elle récupère avec tes propres sessions : rien ne quitte ton navigateur. Connecte-toi, puis vérifie."
+  },
+  "welcomeTestTitle": {
+    "message": "Essaie sans rien prendre"
+  },
+  "welcomeTestHint": {
+    "message": "Ouvre la page d'un jeu gratuit de chaque magasin et cherche le bouton qu'elle cliquerait. Rien n'est cliqué."
+  },
+  "welcomeTestResult": {
+    "message": "$1 magasin(s) prêt(s) sur $2"
+  },
+  "welcomeTestAttention": {
+    "message": "À regarder : $1. Voir Réglages."
+  },
+  "welcomeTestNone": {
+    "message": "Aucun jeu gratuit à ouvrir pour l'instant. Réessaie quand un magasin en offre un."
+  },
+  "welcomeFirstTitle": {
+    "message": "Prends ton premier jeu"
+  },
+  "welcomeFirstHint": {
+    "message": "Récupère ce qui est gratuit maintenant dans les magasins où tu es connecté."
+  },
+  "welcomeFirstDone": {
+    "message": "Dans ta bibliothèque : $1"
+  },
+  "welcomeAllDone": {
+    "message": "Tout est prêt : l'extension veille maintenant toute seule."
+  },
+  "welcomeClose": {
+    "message": "Passer le guide"
+  },
+  "welcomeFinish": {
+    "message": "C'est bon"
+  },
   "tallyBestMonth": {
     "message": "meilleur mois : $1 avec $2"
   },

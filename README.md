@@ -103,6 +103,13 @@ la page ouverte cite, et ce que vous en avez (`watch/page-scan.js`).
 en billet poinconne et perfore, le tampon « RECUPERE » de travers, la bande
 timecode de la prochaine fin d'offre (fin de `pages/brut.css`).
 
+**Le parcours d'accueil** (2.129.0) : sur une installation vide, un encart en haut de « Jeux » range
+en trois gestes ce qu'il faut pour que tout tourne -- se connecter a ses magasins (l'etat des sessions,
+avec « Se connecter » et « Verifier »), essayer sans rien prendre (l'essai a blanc), puis prendre un premier
+jeu (« Tout recuperer »). Chaque etape dit ou on en est, la premiere pas faite est en jaune, et l'encart se
+ferme quand on veut (« Passer le guide ») ou quand tout est fait (« C'est bon »). Un utilisateur qui a deja
+des jeux dans son registre ne le voit jamais.
+
 **Les regles d'ecart** (2.128.0) : une note Steam minimale, le contenu adulte, des etiquettes a
 eviter -- coupees au depart, lues dans la fiche Steam du jeu (une requete, cinquante jeux). Un jeu ecarte
 reste dans la liste avec son motif et se prend d'un clic (« Recuperer quand meme ») ; jamais ecarte sur une
@@ -297,6 +304,7 @@ est declare `"type": "module"`.
 | `steam-weekends.js` | les week-ends gratuits de Steam : la page d'accueil designe, GetItems confirme et date -- montres, jamais reclames |
 | `full-backup.js` | la sauvegarde complete et sa restauration : ce qui ne se reconstruit pas, fusionne sans rien ecraser -- jamais le telephone |
 | `steam-ratings.js` | la note Steam des jeux offerts : le titre exact trouve par la recherche du magasin, puis le resume de ses evaluations, toutes langues -- relu une fois par semaine |
+| `welcome.js` | le parcours d'accueil : qui le voit (jamais un utilisateur qui a deja des jeux) et ou il en est -- connexions, essai a blanc, premier jeu ; module pur, le popup branche les boutons sur les gestes existants |
 | `steam-facts.js` | la fiche Steam d'un jeu pour les regles d'ecart (note minimale, contenu adulte, etiquettes a eviter) : une requete, cinquante jeux ; ne joue jamais sur une ignorance, et un jeu ecarte se prend d'un clic |
 | `covers.js` | les jaquettes de « Deja recupere » que ni le catalogue ni le registre ne connaissent : cherchees une fois sur Steam, au titre exact |
 | `omnibox.js` | la barre d'adresse : « fg » puis un titre -- gratuit, bientot, recupere, possede ou souhaite, en une suggestion par jeu |

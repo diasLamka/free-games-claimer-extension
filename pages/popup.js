@@ -67,6 +67,7 @@ import { DASHBOARD_PAGE, isDashboard } from '../lib/dashboard.js';
 import { ALL, byStore, storeChips } from '../lib/store-chips.js';
 import { barHeight, labelledMonths, monthlySeries, worthDrawing } from '../lib/month-chart.js';
 import { DRY, DRY_ERRORS, KEY_DRY_RUN, recognised, storesToTest } from '../watch/dry-run.js';
+import { welcome, welcomeFlags, STEPS as WELCOME_STEPS } from '../watch/welcome.js';
 import { announcedWindows } from '../watch/recap.js';
 import { KEY_WEEKENDS, openWeekends } from '../watch/steam-weekends.js';
 import { KEY_RATINGS, percent, ratingFor, scoreLabel, steamAppId, tone } from '../watch/steam-ratings.js';
@@ -1140,6 +1141,91 @@ function renderTimecode(offers, now) {
 }
 
 /* ------------------------------------------------------------------ liste */
+
+/* Le parcours d'accueil (2.129.0) : trois etapes, chacune branchee sur le geste qui existe deja
+   (la sonde de session, l'essai a blanc, « Tout recuperer »). Le calcul est dans watch/welcome.js. */
+function welcomeStep(step, n, current) {
+  const li = el('li', `step${step.done ? ' done' : ''}${current ? ' current' : ''}`);
+  li.append(el('span', 'mark', step.done ? '\u2713' : String(n)));
+  const body = el('div');
+  const buttons = el('div', 'btns');
+  const bouton = (cle, action, disabled = false) => {
+    const b = el('button', 'btn-sm', t(cle));
+    b.disabled = disabled;
+    b.addEventListener('click', () => action(b));
+    return b;
+  };
+
+  if (step.id === WELCOME_STEPS.STORES) {
+    body.append(el('strong', null, t('welcomeStoresTitle')), el('p', null, t('welcomeStoresHint')));
+    for (const r of step.rows) {
+      const row = el('div', 'store-row');
+      const ok = r.status === SESSION.OK;
+      row.append(
+        el('span', null, STORE_LABELS[r.store] || r.store),
+        el('span', `who ${ok ? 'ok' : r.status === SESSION.OUT ? 'out' : ''}`.trim(), ok ? t('sessionIn') : r.status === SESSION.OUT ? t('sessionOut') : t('sessionUnknown')),
+      );
+      if (!ok && LOGIN_URLS[r.store]) {
+        const lien = el('button', 'btn-sm', t('sessionSignIn'));
+        lien.addEventListener('click', () => openTab(LOGIN_URLS[r.store]));
+        row.append(lien);
+      }
+      body.append(row);
+    }
+    buttons.append(bouton('sessionsCheck', runSessionProbe));
+  } else if (step.id === WELCOME_STEPS.TEST) {
+    body.append(el('strong', null, t('welcomeTestTitle')), el('p', null, t('welcomeTestHint')));
+    if (step.done) {
+      body.append(el('p', 'verdict', step.total
+        ? t('welcomeTestResult', String(step.ready.length), String(step.total))
+        : t('welcomeTestNone')));
+      if (step.attention.length) {
+        body.append(el('p', 'verdict', t('welcomeTestAttention', step.attention.map((s) => STORE_LABELS[s] || s).join(', '))));
+      }
+    }
+    buttons.append(step.running
+      ? bouton('dryRunRunning', runDryRun, true)
+      : bouton('dryRunButton', runDryRun));
+  } else {
+    body.append(el('strong', null, t('welcomeFirstTitle')));
+    if (step.done) body.append(el('p', 'verdict', t('welcomeFirstDone', step.title || '\u2014')));
+    else {
+      body.append(el('p', null, t('welcomeFirstHint')));
+      buttons.append(bouton('claimAll', runClaimAll));
+    }
+  }
+  body.append(buttons);
+  li.append(body);
+  return li;
+}
+
+function renderWelcome(all, behaviour) {
+  const host = document.getElementById('welcome');
+  if (!host) return;
+  const w = welcome({
+    ui,
+    sessions: get(all, KEY_SESSIONS, {}),
+    behaviour,
+    dryRun: get(all, KEY_DRY_RUN, null),
+    library: get(all, KEY_LIBRARY, {}),
+  });
+  host.hidden = !w.visible;
+  host.textContent = '';
+  if (!w.visible) return;
+
+  const head = el('div', 'head');
+  head.append(el('h3', null, t('welcomeTitle')), el('span', 'count', t('welcomeProgress', String(w.done), String(w.total))));
+  host.append(head);
+  const liste = el('ol', 'steps');
+  w.steps.forEach((step, i) => liste.append(welcomeStep(step, i + 1, w.current === step.id)));
+  host.append(liste);
+  if (w.complete) host.append(el('p', 'verdict', t('welcomeAllDone')));
+  const pied = el('div', 'foot');
+  const fermer = el('button', 'btn-sm', t(w.complete ? 'welcomeFinish' : 'welcomeClose'));
+  fermer.addEventListener('click', () => writeUi({ onboarded: true }));
+  pied.append(fermer);
+  host.append(pied);
+}
 
 function renderGames(all, behaviour) {
   const catalog = get(all, KEY_CATALOG, {});
@@ -3246,6 +3332,14 @@ async function render() {
   behaviourCache = { ...DEFAULT_BEHAVIOUR, ...get(all, KEY_SETTINGS, {}) };
   ratesCache = get(all, KEY_RATES, null);
 
+  /* Le parcours d'accueil (2.129.0) : un utilisateur qui a deja des jeux n'est pas accueilli, une
+     installation vide l'est une fois. Les marqueurs s'ecrivent ici, avant d'afficher quoi que ce soit. */
+  const accueil = welcomeFlags(ui, get(all, KEY_LIBRARY, {}));
+  if (accueil) {
+    ui = { ...ui, ...accueil };
+    await setValue(KEY_UI, ui);
+  }
+
   /* Les etoiles posees avant la 2.29.0 deviennent de vraies priorites.
    *
    * Elles vivaient dans les preferences d'affichage, que le service worker ne
@@ -3276,6 +3370,7 @@ async function render() {
   document.getElementById('version').textContent = `v${api.runtime.getManifest().version}`;
 
   renderStatus(all);
+  renderWelcome(all, behaviourCache);
   renderGames(all, behaviourCache);
   renderUpcoming(all);
   renderWeekends(all, behaviourCache);
@@ -3491,8 +3586,7 @@ document.getElementById('undo-do').addEventListener('click', async () => {
 
 /* --- claim all */
 
-document.getElementById('claim-all').addEventListener('click', async (e) => {
-  const button = e.currentTarget;
+async function runClaimAll(button) {
   button.disabled = true;
   try {
     const answer = await withWorking(() => tell('fgc-claim-all'), { immediate: true });
@@ -3503,7 +3597,8 @@ document.getElementById('claim-all').addEventListener('click', async (e) => {
     button.disabled = false;
     await load();
   }
-});
+}
+document.getElementById('claim-all').addEventListener('click', (e) => runClaimAll(e.currentTarget));
 
 /* --- filters and behaviour */
 
@@ -3728,8 +3823,7 @@ for (const [id, champ] of [['seasons-from', 'from'], ['seasons-until', 'until']]
 /* Sonder les sessions, a la demande. Depuis la 2.99.6 la verification part
    aussi toute seule (reglage « Verifier les connexions automatiquement ») ;
    ce bouton la force sans attendre. */
-document.getElementById('session-probe').addEventListener('click', async (e) => {
-  const button = e.currentTarget;
+async function runSessionProbe(button) {
   button.disabled = true;
   const avant = button.textContent;
   button.textContent = t('sessionsChecking');
@@ -3740,14 +3834,14 @@ document.getElementById('session-probe').addEventListener('click', async (e) => 
     button.textContent = avant;
     await load();
   }
-});
+}
+document.getElementById('session-probe').addEventListener('click', (e) => runSessionProbe(e.currentTarget));
 
 /* Tester la recuperation. Un geste explicite, pour la meme raison que la
    sonde de session : chaque essai ouvre une page de magasin avec la session
    de l'utilisateur. L'avancement arrive par le stockage, magasin par
    magasin ; la reponse finale ne sert qu'aux deux cas sans ecriture. */
-document.getElementById('dry-run').addEventListener('click', async (e) => {
-  const button = e.currentTarget;
+async function runDryRun(button) {
   button.disabled = true;
   button.textContent = t('dryRunRunning');
   dryNotice = null;
@@ -3762,7 +3856,8 @@ document.getElementById('dry-run').addEventListener('click', async (e) => {
     button.textContent = t('dryRunButton');
     await load();
   }
-});
+}
+document.getElementById('dry-run').addEventListener('click', (e) => runDryRun(e.currentTarget));
 
 document.getElementById('shortcuts-edit').addEventListener('click', () => {
   if (SHORTCUTS_PAGE) openTab(SHORTCUTS_PAGE);

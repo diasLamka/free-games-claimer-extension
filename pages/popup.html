@@ -1195,6 +1195,26 @@
     line-height: 1.5;
   }
   .onboard h3 { margin: 0 0 5px; font-size: 12px; font-family: var(--display); letter-spacing: .04em; }
+  /* Le parcours d'accueil (2.129.0) : trois etapes, la premiere pas faite est en avant. */
+  .onboard .head { display: flex; align-items: baseline; gap: 8px; }
+  .onboard .head h3 { margin: 0; }
+  .onboard .head .count { margin-left: auto; flex: none; white-space: nowrap; font-family: var(--mono); font-size: 11px; color: var(--mute); }
+  .onboard .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+  .onboard .step { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; }
+  .onboard .mark { width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font: 600 10px var(--mono); }
+  .onboard .step.current .mark { border-color: var(--amber); color: var(--amber); }
+  .onboard .step.done .mark { background: var(--jade); border-color: var(--jade); color: var(--ink); }
+  .onboard .step strong { display: block; font-size: 12px; }
+  .onboard .step.done:not(.current) strong { color: var(--mute); }
+  /* Une etape faite se resume : son titre et son etat, plus l'explication. */
+  .onboard .step.done p:not(.verdict) { display: none; }
+  .onboard .step p { margin: 2px 0 6px; color: var(--mute); font-size: 11px; line-height: 1.45; }
+  .onboard .step .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .onboard .step .store-row { display: flex; align-items: center; gap: 6px; margin: 2px 0; font-size: 11px; }
+  .onboard .step .store-row .who.out { color: var(--rose); }
+  .onboard .step .store-row .who.ok { color: var(--jade); }
+  .onboard .step .verdict { margin: 3px 0 6px; font-size: 11px; font-family: var(--mono); }
+  .onboard .foot { display: flex; justify-content: flex-end; margin-top: 9px; }
 
   /* --------------------------------------------------------------- undo */
   .undo {
@@ -1396,6 +1416,8 @@
   <!-- ------------------------------------------------------------ games -->
   <div class="pane" id="pane-games" role="tabpanel" aria-labelledby="tab-games">
     <h2 class="pane-title" data-i18n="tabGames"></h2>
+    <!-- Le parcours d'accueil (2.129.0) : trois gestes pour une installation vide, rempli par popup.js. -->
+    <section class="onboard" id="welcome" hidden aria-live="polite"></section>
     <div class="toolbar">
       <input type="search" id="search" data-i18n-attr="placeholder:searchPlaceholder,aria-label:searchPlaceholder">
       <select id="sort" data-i18n-attr="aria-label:sortLabel">
