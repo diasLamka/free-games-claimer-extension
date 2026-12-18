@@ -193,6 +193,28 @@ Le script demarre l'appareil s'il ne tourne pas et lance Gradle contre lui SEUL 
 tests, et un telephone branche verrait sa vraie appli remplacee et ses donnees effacees. Les tests refusent d'ailleurs de tourner
 ailleurs que sur un emulateur (`EmulatorOnly`). Ne lance jamais `connectedDebugAndroidTest` a la main avec un telephone branche.
 
+### Verifier un telephone
+
+Pour regarder ce que fait l'appli sur un VRAI telephone (une jaquette qui manque, une veille qui ne tourne pas), sans rien y installer :
+
+```
+android\tools\phone-check.cmd                                          # double-clic, telephone deja connecte a adb
+powershell -File android\tools\phone-check.ps1 -Connect 192.168.1.20:37215   # adb sans fil : l'adresse de « Debogage sans fil »
+```
+
+Le telephone doit avoir le **debogage sans fil** (Parametres > Options pour les developpeurs), appaire une fois avec `adb pair`, puis `adb connect`.
+Le script ne fait que LIRE : il n'installe rien, n'efface rien, ne change aucun reglage (a l'inverse de `emulator.ps1`, qui installe l'appli de
+test et ne doit jamais viser un telephone). Il ouvre l'appli, attend que tu ailles a l'ecran du probleme, puis ecrit dans `fgc-check-<date>` :
+
+- `rapport.txt` : le telephone et la version de l'appli, la batterie (niveau, economiseur, tranche de veille, optimisation), les travaux que le
+  planificateur d'Android connait pour l'appli (contraintes requises et satisfaites : c'est ainsi qu'on voit si « batterie non faible » est posee),
+  les pastilles-lettre a l'ecran (une jaquette absente s'affiche en une seule lettre), et le journal de l'appli. Les cles, jetons et liens de
+  webhook y sont masques ;
+- `ecran.png` et `ecran.xml` : la capture et le texte de l'ecran. Ils montrent tes jeux : relis avant de partager.
+
+L'etat de l'appli (`etat.json`) n'est pas lisible par adb (l'appli publiee n'est pas « debuggable ») : pour cela, **Reglages > Sante >
+Partager le diagnostic**.
+
 ### La cle de signature
 
 La cle qui signe l'APK doit rester la meme d'une version a l'autre : c'est ce
