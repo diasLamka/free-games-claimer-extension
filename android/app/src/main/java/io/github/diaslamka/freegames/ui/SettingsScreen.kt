@@ -660,10 +660,10 @@ private fun HubRow(e: Entry, onOpen: () -> Unit) {
 }
 
 @Composable
-internal fun Group(content: @Composable () -> Unit) {
+internal fun Group(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val b = LocalBrut.current
     Column(
-        Modifier.fillMaxWidth().padding(end = 6.dp, bottom = 6.dp).brut(Color.White, shadow = b.shadow, offset = 6.dp).padding(14.dp),
+        modifier.fillMaxWidth().padding(end = 6.dp, bottom = 6.dp).brut(Color.White, shadow = b.shadow, offset = 6.dp).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) { content() }
 }

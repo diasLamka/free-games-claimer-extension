@@ -332,6 +332,12 @@ data class Settings(
     /** Comment les jeux sont poses sur l'accueil (1.25.0) : « cards » (grandes), « list » (liste), « grid » (grille). */
     val tiles: String = Tiles.CARDS,
     val onboarded: Boolean = false,
+    /**
+     * Le parcours d'accueil (1.51.0) : `welcomeSeen` -- une installation vide l'a affiche une fois --, `welcomeClosed` -- il est
+     * ferme pour de bon. Un utilisateur qui a deja des jeux est range dans « ferme » sans rien voir (data/Welcome.kt).
+     */
+    val welcomeSeen: Boolean = false,
+    val welcomeClosed: Boolean = false,
 )
 
 /** Les trois facons de poser les jeux sur l'accueil (1.25.0). */

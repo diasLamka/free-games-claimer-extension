@@ -265,6 +265,13 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
         io.github.diaslamka.freegames.notify.Watchdog.arm(context, Graph.store.value, System.currentTimeMillis())
         if (Build.VERSION.SDK_INT >= 33 && !state.settings.onboarded) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         if (!state.settings.onboarded) Graph.store.update { it.copy(settings = it.settings.copy(onboarded = true)) }
+        // Le parcours d'accueil (1.51.0) : qui a deja des jeux est range dans « ferme », une installation vide est marquee « vue ».
+        runCatchingSuspend {
+            Graph.store.update { st ->
+                val flagged = io.github.diaslamka.freegames.data.Welcome.flagged(st.settings, st.library)
+                if (flagged == st.settings) st else st.copy(settings = flagged)
+            }
+        }
         val stale = state.lastCheck == null || System.currentTimeMillis() - state.lastCheck!! > 20 * 60_000
         val autoClaim = {
             val s = Graph.store.value
@@ -432,6 +439,8 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                         )
                     },
                     onAccounts = { tab = 3 },
+                    onLogin = { login = it },
+                    onWelcomeClose = { updateSettings { it.copy(welcomeClosed = true) } },
                     onTiles = { v -> updateSettings { it.copy(tiles = v) } },
                     onHelpDismiss = { key ->
                         scope.launch { Graph.store.update { s -> s.copy(relay = s.relay?.let { r -> r.copy(help = r.help - key) }) } }

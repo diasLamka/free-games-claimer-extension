@@ -40,7 +40,8 @@ class FabSectionTest {
     ).offers
 
     private fun show(settings: Settings, opened: MutableList<String> = mutableListOf()) {
-        val state = AppState(offers = offers.associateBy { it.key }, settings = settings)
+        // Le parcours d'accueil (1.51.0) ne fait pas partie de ce qu'on verifie ici : il est ferme.
+        val state = AppState(offers = offers.associateBy { it.key }, settings = settings.copy(welcomeClosed = true))
         compose.setContent {
             FreeGamesTheme(dark = false) {
                 GamesScreen(

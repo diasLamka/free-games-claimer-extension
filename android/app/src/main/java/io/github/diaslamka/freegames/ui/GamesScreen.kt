@@ -130,6 +130,9 @@ fun GamesScreen(
     onHelpDismiss: (String) -> Unit = {},
     /** Choisir comment les jeux sont poses (1.25.0) : « cards », « list » ou « grid ». */
     onTiles: (String) -> Unit = {},
+    /** Le parcours d'accueil (1.51.0) : ouvrir la connexion d'un magasin, et fermer le parcours. */
+    onLogin: (String) -> Unit = {},
+    onWelcomeClose: () -> Unit = {},
 ) {
     val b = LocalBrut.current
     val context = LocalContext.current
@@ -185,6 +188,10 @@ fun GamesScreen(
                 val help = Relay.openHelp(state, now)
                 if (help.isNotEmpty()) item("help", span = full) {
                     HelpBanner(help, state, claiming, onFinish = { onClaim(setOf(it.key)) }, onDismiss = onHelpDismiss)
+                }
+                // Le parcours d'accueil (1.51.0) : une installation vide, trois gestes. Rien pour qui a deja des jeux.
+                if (io.github.diaslamka.freegames.data.Welcome.visible(state)) item("welcome", span = full) {
+                    WelcomeCard(state, now, claiming, onLogin = onLogin, onClaim = { onClaim(emptySet()) }, onClose = onWelcomeClose)
                 }
                 // Le grand chiffre n'a de sens qu'une fois un jeu recupere : un « 0,00 EUR, 0 jeu » ne dit rien (1.32.0).
                 if (state.library.isNotEmpty()) item("hero", span = full) {

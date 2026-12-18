@@ -4,6 +4,17 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.51.0 -- 2026-12-18 (extension inchangee, 2.129.0)
+
+**Le parcours d'accueil sur le telephone : trois gestes, et l'appli tourne toute seule**
+
+Le portage de l'extension 2.129.0 (f48), adapte a ce que le telephone doit avoir pour veiller : des comptes, des notifications, un fond qu'Android ne bride pas.
+
+- **Un encart en tete de l'accueil** (`data/Welcome.kt`, `ui/WelcomeCard.kt`) : 1. **se connecter** -- une ligne par magasin que l'appli recupere pour ces reglages, son etat (connecte / non connecte / pas encore verifie) et « Se connecter » (la page de connexion du magasin) ; fait quand un compte est connecte et qu'aucun n'est perdu ; 2. **la laisser veiller** -- notifications autorisees, et fond non bride (ni « batterie restreinte », ni classe de veille « rare » ou « restreinte », les memes lectures que la Sante), avec « Autoriser » et « Regler » vers les reglages d'Android ; 3. **prendre un premier jeu** -- « Recuperer maintenant », puis le titre du jeu qui est dans la bibliotheque. La premiere etape pas faite est en jaune, avec un seul bouton en avant.
+- **Qui le voit** : seule une installation vide. A la premiere ouverture apres la mise a jour, un utilisateur qui a deja des jeux (`Welcome.flagged`) est range dans « ferme » sans rien voir -- et `Welcome.visible` ne le montre meme pas avant que le marqueur soit ecrit, donc aucun clignotement. Une installation vide est marquee `welcomeSeen` : sans ce marqueur, un premier jeu pris PENDANT le parcours le ferait passer pour un ancien utilisateur, et il disparaitrait sur son premier succes au lieu de le feliciter. « Passer le guide » (ou « C'est bon ») le ferme pour de bon.
+- Les boutons sont les gestes qui existent (connexion d'un magasin, reglages de notification et de batterie d'Android, « Recuperer maintenant ») : aucun nouveau code de recuperation. `Group` accepte un `Modifier`.
+- Quatre langues (17 textes). Tests : `WelcomeTest` (9 : qui le voit, les trois etapes et leurs seuils, la sante, le premier jeu) ; `WelcomeScreenshotTest` (installation vide, tout fait).
+
 ## Extension 2.129.0 -- 2026-12-18 (appli inchangee, 1.50.0)
 
 **Le parcours d'accueil : trois gestes, et l'extension tourne toute seule**

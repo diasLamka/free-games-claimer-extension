@@ -99,7 +99,7 @@ class AccessibilityTest {
     fun theStoreFilterSaysWhichOneIsOn() {
         show {
             GamesScreen(
-                state = AppState(), now = now, refreshing = false, claiming = false,
+                state = AppState(settings = io.github.diaslamka.freegames.model.Settings(welcomeClosed = true)), now = now, refreshing = false, claiming = false,
                 onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {},
             )
         }
