@@ -268,6 +268,8 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                 session.start()
             }
         }
+        // Les passages dates deja poses (1.49.8) : remplaces une fois, pour ne plus attendre la charge.
+        runCatching { Scheduler.refreshDated(context, Graph.store.value.upcoming) }
         if (stale) refresh(autoClaim) else {
             autoClaim()
             // Les jaquettes qui manquent (1.49.8) : le passage les cherche, mais il n'a pas lieu si le dernier date de moins de vingt minutes ;

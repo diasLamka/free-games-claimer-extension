@@ -477,7 +477,7 @@
     <string name="set_wifi_only">Watch on Wi-Fi only</string>
     <string name="set_wifi_only_hint">Waits for an unmetered network. Opening the app still checks.</string>
     <string name="set_charging_only">Watch only while charging</string>
-    <string name="set_charging_only_hint">Saves battery, but a short offer can be missed.</string>
+    <string name="set_charging_only_hint">Saves battery. Checks set for a time (Epic opening, mystery game, daily summary) still run on time.</string>
     <string name="health_cost">Last 24 h: %1$d pass(es), %2$s of work</string>
     <string name="health_cost_least">Last 24 h: at least %1$d pass(es), %2$s of work</string>
     <string name="health_bucket_limited">Android ranks the app « %1$s »: it delays the watch passes.</string>

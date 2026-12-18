@@ -476,7 +476,7 @@
     <string name="set_wifi_only">Veiller seulement en Wi-Fi</string>
     <string name="set_wifi_only_hint">Attend un réseau sans limite de données. L’ouverture de l’appli vérifie quand même.</string>
     <string name="set_charging_only">Veiller seulement en charge</string>
-    <string name="set_charging_only_hint">Économise la batterie, mais une offre courte peut être ratée.</string>
+    <string name="set_charging_only_hint">Économise la batterie. Les passages à heure fixe (ouverture d\'Epic, jeu mystère, résumé du jour) ont quand même lieu.</string>
     <string name="health_cost">Dernières 24 h : %1$d passage(s), %2$s de travail</string>
     <string name="health_cost_least">Dernières 24 h : au moins %1$d passage(s), %2$s de travail</string>
     <string name="health_bucket_limited">Android classe l\'appli « %1$s » : il retarde les passages de la veille.</string>

@@ -476,7 +476,7 @@
     <string name="set_wifi_only">Vigilar solo con Wi-Fi</string>
     <string name="set_wifi_only_hint">Espera una red sin límite de datos. Al abrir la app se comprueba igual.</string>
     <string name="set_charging_only">Vigilar solo mientras carga</string>
-    <string name="set_charging_only_hint">Ahorra batería, pero una oferta corta puede perderse.</string>
+    <string name="set_charging_only_hint">Ahorra batería. Las revisiones a hora fija (apertura de Epic, juego misterioso, resumen del día) se hacen igualmente.</string>
     <string name="health_cost">Últimas 24 h: %1$d pasada(s), %2$s de trabajo</string>
     <string name="health_cost_least">Últimas 24 h: al menos %1$d pasada(s), %2$s de trabajo</string>
     <string name="health_bucket_limited">Android clasifica la app como «%1$s»: retrasa las pasadas de la vigilancia.</string>

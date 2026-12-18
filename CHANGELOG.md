@@ -4,6 +4,17 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.49.9 -- 2026-12-18 (extension inchangee, 2.127.0)
+
+**Les passages a heure fixe n'attendent plus la charge du telephone**
+
+Demande, apres le diagnostic d'un telephone dont le passage periodique attendait la charge depuis 29 heures : « ignore la charge pour les passages dates ».
+
+- **Passages dates = ouverture d'Epic, suites d'un jeu mystere, resume du jour** : leurs contraintes sont celles de `Scheduler.datedConstraintsFor` -- « Wi-Fi seulement » reste respecte, « en charge seulement » ne s'applique plus (ni la batterie non faible, qui ne les concernait deja pas). Le passage periodique de fond, qui n'a pas d'heure, garde la charge et la batterie non faible ; la reprise de 15 minutes (`soon`) aussi.
+- **Les passages deja poses sont remplaces une fois** (`Scheduler.refreshDated`, a l'ouverture de l'appli, un numero dans les preferences) : l'ouverture d'Epic et les suites des devoilements a venir, sinon ceux de la 1.49.8 gardaient la charge exigee jusqu'a leur prochaine repose. Un passage en cours n'est jamais touche (son heure est passee, et rien n'est pose dans le passe). Le resume du jour se repose avec les bonnes contraintes des qu'il a tourne.
+- Le texte du reglage « Veiller seulement en charge » le dit (quatre langues) : les passages a heure fixe ont quand meme lieu.
+- Tests : `SchedulerTest` (+4 : contraintes datees, passages poses sans charge, remplacement unique de ceux de la 1.49.8, passage en cours jamais annule).
+
 ## Appli 1.49.8 -- 2026-12-18 (extension inchangee, 2.127.0)
 
 **La jaquette de Warhammer restait absente apres la mise a jour : un echec note par l'ancienne recherche valait une semaine, meme apres l'amelioration de la recherche**

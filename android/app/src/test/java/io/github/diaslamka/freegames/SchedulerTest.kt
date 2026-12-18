@@ -157,6 +157,76 @@ class SchedulerTest {
     }
 
     @Test
+    fun theDatedPassesIgnoreChargingButKeepWifiOnly() {
+        // Le telephone du 2026-12-18 : « en charge seulement » avait laisse le passage periodique 29 heures en retard ; un rendez-vous
+        // (ouverture d'Epic, devoilement d'un jeu mystere, resume) ne doit pas attendre de la meme facon.
+        val strict = io.github.diaslamka.freegames.model.Settings(wifiOnly = true, chargingOnly = true)
+        val dated = Scheduler.datedConstraintsFor(strict)
+        assertFalse(dated.requiresCharging())
+        assertFalse(dated.requiresBatteryNotLow())
+        assertEquals(androidx.work.NetworkType.UNMETERED, dated.requiredNetworkType)
+        assertEquals(androidx.work.NetworkType.CONNECTED, Scheduler.datedConstraintsFor(io.github.diaslamka.freegames.model.Settings(chargingOnly = true)).requiredNetworkType)
+        // Le passage periodique, lui, garde la charge.
+        assertTrue(Scheduler.periodicConstraintsFor(strict).requiresCharging())
+        assertTrue(Scheduler.constraintsFor(strict).requiresCharging())
+    }
+
+    @Test
+    fun everyDatedPassIsPostedWithoutTheChargingConstraint() {
+        // Poses avec les contraintes des reglages (ici Wi-Fi + charge), l'ouverture, les suites d'un devoilement et le resume n'attendent pas la charge.
+        val strict = Scheduler.datedConstraintsFor(io.github.diaslamka.freegames.model.Settings(wifiOnly = true, chargingOnly = true))
+        val soon = System.currentTimeMillis() + 3 * 3_600_000L
+        Scheduler.checkAt(context, soon, constraints = strict)
+        Scheduler.afterOpening(context, soon, constraints = strict)
+        Scheduler.digestAt(context, soon, constraints = strict)
+        val names = listOf(Scheduler.OPENING, "resume-du-jour") + Scheduler.AFTER_REVEAL_MS.map { Scheduler.followUpName(soon, it) }
+        for (n in names) {
+            val info = waitingNamed(n).single()
+            assertFalse(n, info.constraints.requiresCharging())
+            assertEquals(n, androidx.work.NetworkType.UNMETERED, info.constraints.requiredNetworkType)
+        }
+    }
+
+    @Test
+    fun anInstallationThatWaitsForChargingReplacesItsDatedPassesOnce() {
+        context.getSharedPreferences("veille", Context.MODE_PRIVATE).edit().clear().commit()
+        val start = System.currentTimeMillis() + 3 * 3_600_000L
+        val upcoming = listOf(io.github.diaslamka.freegames.model.Upcoming(title = "Mystery Game 3 - Holiday Sale 2026", start = start))
+        // Ce que la 1.49.7 avait pose : l'ouverture et les deux suites, avec la charge exigee.
+        val charging = Scheduler.constraintsFor(io.github.diaslamka.freegames.model.Settings(chargingOnly = true))
+        Scheduler.checkAt(context, start + 90_000, constraints = charging)
+        Scheduler.afterOpening(context, start, constraints = charging)
+        val before = (listOf(opening().single()) + followUps(start).map { it.single() })
+        assertTrue(before.all { it.constraints.requiresCharging() })
+        assertTrue(Scheduler.datedNeedsRefresh(context))
+
+        Scheduler.refreshDated(context, upcoming)
+        val after = (listOf(opening().single()) + followUps(start).map { it.single() })
+        assertEquals(3, after.size)
+        assertTrue(after.none { it.constraints.requiresCharging() })
+        assertTrue("remplaces, pas doubles", after.map { it.id }.intersect(before.map { it.id }.toSet()).isEmpty())
+        assertFalse(Scheduler.datedNeedsRefresh(context))
+
+        // Les lancements suivants n'y touchent plus.
+        Scheduler.refreshDated(context, upcoming)
+        assertEquals(after.map { it.id }, (listOf(opening().single()) + followUps(start).map { it.single() }).map { it.id })
+    }
+
+    @Test
+    fun aDatedPassThatIsRunningIsNeverCancelledByTheReplacement() {
+        context.getSharedPreferences("veille", Context.MODE_PRIVATE).edit().clear().commit()
+        val pass = OneTimeWorkRequestBuilder<LongPass>().build()
+        manager.enqueueUniqueWork(Scheduler.OPENING, ExistingWorkPolicy.REPLACE, pass).result.get()
+        assertTrue(LongPass.started.await(10, TimeUnit.SECONDS))
+        // L'heure de l'ouverture est passee : rien n'est repose sous son nom, le passage en cours continue.
+        val upcoming = listOf(io.github.diaslamka.freegames.model.Upcoming(title = "Hades", start = System.currentTimeMillis() - 10 * 60_000L))
+        Scheduler.refreshDated(context, upcoming)
+        assertEquals(WorkInfo.State.RUNNING, state(pass.id))
+        LongPass.release.countDown()
+        awaitState(pass.id, WorkInfo.State.SUCCEEDED)
+    }
+
+    @Test
     fun aTestRunIgnoresTheConstraintsOfTheSettings() {
         // Un test lance a la main doit partir maintenant : seul le reseau compte.
         val c = Scheduler.testRequest().workSpec.constraints

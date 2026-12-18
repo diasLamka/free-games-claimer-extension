@@ -143,7 +143,7 @@ object Scheduler {
      * Celles du passage periodique de fond (1.49.5) : les memes, et pas sur batterie faible. Android appelle « faible » le niveau
      * critique (environ 15 %) : au-dessus, rien ne change ; en dessous, hors charge, la veille attend la prochaine charge plutot que
      * d'user ce qui reste. Seul le passage periodique est concerne : les passages datés (l'ouverture d'Epic, le devoilement d'un jeu
-     * mystere, le resume du jour) restent ceux d'un rendez-vous, et ne glissent pas.
+     * mystere, le resume du jour) restent ceux d'un rendez-vous, et ne glissent pas : voir `datedConstraintsFor`.
      */
     fun periodicConstraintsFor(s: Settings): Constraints = Constraints.Builder()
         .setRequiredNetworkType(if (s.wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED)
@@ -151,8 +151,19 @@ object Scheduler {
         .setRequiresBatteryNotLow(true)
         .build()
 
+    /**
+     * Celles des passages dates (1.49.8) : l'ouverture d'Epic, le devoilement d'un jeu mystere, le resume du jour. Un rendez-vous ne vaut
+     * rien s'il attend la prochaine charge (celle de l'utilisateur est venue avec vingt-neuf heures de retard) : « Wi-Fi seulement » reste
+     * respecte -- le reseau a donnees ne paie pas une fiche -- mais « en charge seulement » ne s'applique qu'au passage periodique, qui n'a pas d'heure.
+     */
+    fun datedConstraintsFor(s: Settings): Constraints = Constraints.Builder()
+        .setRequiredNetworkType(if (s.wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED)
+        .build()
+
     /** Celles des reglages courants ; sans etat charge (environnement de test), le simple reseau. */
     private fun current(): Constraints = runCatching { constraintsFor(Graph.store.value.settings) }.getOrDefault(network)
+
+    private fun dated(): Constraints = runCatching { datedConstraintsFor(Graph.store.value.settings) }.getOrDefault(network)
 
     private fun currentPeriodic(): Constraints =
         runCatching { periodicConstraintsFor(Graph.store.value.settings) }.getOrDefault(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).setRequiresBatteryNotLow(true).build())
@@ -222,12 +233,12 @@ object Scheduler {
      * cours, donc le passage qui vient justement d'envoyer le resume --, et
      * `REPLACE` quand c'est l'utilisateur qui change l'heure.
      */
-    fun digestAt(context: Context, whenMs: Long, replace: Boolean = false) {
+    fun digestAt(context: Context, whenMs: Long, replace: Boolean = false, constraints: Constraints = dated()) {
         val delay = whenMs - System.currentTimeMillis()
         if (delay <= 0 || delay > 36L * 3_600_000) return
         val req = OneTimeWorkRequestBuilder<WatchWorker>()
             .setInitialDelay(delay, TimeUnit.MILLISECONDS)
-            .setConstraints(current())
+            .setConstraints(constraints)
             .build()
         manager(context)?.enqueueUniqueWork(DIGEST, if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP, req)
     }
@@ -251,17 +262,35 @@ object Scheduler {
      * Un nom par devoilement et par delai : un passage qui tourne sous un de ces noms ne bloque pas la pose des suivants (`KEEP` ignore une
      * demande tant qu'un travail du meme nom court), et poser deux fois le meme devoilement ne double rien.
      */
-    fun afterOpening(context: Context, start: Long, now: Long = System.currentTimeMillis()) {
+    fun afterOpening(context: Context, start: Long, now: Long = System.currentTimeMillis(), replace: Boolean = false, constraints: Constraints = dated()) {
         val m = manager(context) ?: return
         for (after in AFTER_REVEAL_MS) {
             val delay = start + after - now
             if (delay <= 0 || delay > 8L * 24 * 3_600_000) continue
             val req = OneTimeWorkRequestBuilder<WatchWorker>()
                 .setInitialDelay(delay, TimeUnit.MILLISECONDS)
-                .setConstraints(current())
+                .setConstraints(constraints)
                 .build()
-            m.enqueueUniqueWork(followUpName(start, after), ExistingWorkPolicy.KEEP, req)
+            m.enqueueUniqueWork(followUpName(start, after), if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP, req)
         }
+    }
+
+    /**
+     * Les passages dates deja poses gardent leurs contraintes d'origine (`KEEP`) : une mise a jour qui en retire une ne vaut, sans cela, que
+     * pour ceux d'apres. Remplace UNE fois ceux qui attendent encore leur heure (1.49.8) : l'ouverture d'Epic et les devoilements a venir.
+     * Un passage deja en cours n'est jamais touche -- son heure est passee, et `checkAt` comme `afterOpening` ne posent rien dans le passe --,
+     * et le resume du jour, lui, se repose avec les bonnes contraintes des qu'il a tourne. Un numero dans les preferences : rien de plus ensuite.
+     */
+    private const val DATED_VERSION = 1
+
+    fun datedNeedsRefresh(context: Context): Boolean =
+        context.getSharedPreferences("veille", Context.MODE_PRIVATE).getInt("datees", 0) < DATED_VERSION
+
+    fun refreshDated(context: Context, upcoming: List<io.github.diaslamka.freegames.model.Upcoming>, now: Long = System.currentTimeMillis()) {
+        if (!datedNeedsRefresh(context)) return
+        upcoming.firstOrNull()?.let { checkAt(context, it.start + 90_000, replace = true) }
+        Watcher.mysteryReveals(upcoming, now).forEach { afterOpening(context, it, now, replace = true) }
+        context.getSharedPreferences("veille", Context.MODE_PRIVATE).edit().putInt("datees", DATED_VERSION).apply()
     }
 
     /** Resume coupe : plus rien a reveiller. */
@@ -277,12 +306,12 @@ object Scheduler {
      * `REPLACE` quand la demande vient de l'ecran, ou une date qui a change est reprise tout de suite.
      * Si l'ouverture suivante n'a pas pu etre posee, le prochain passage de la veille la posera.
      */
-    fun checkAt(context: Context, whenMs: Long, replace: Boolean = false) {
+    fun checkAt(context: Context, whenMs: Long, replace: Boolean = false, constraints: Constraints = dated()) {
         val delay = whenMs - System.currentTimeMillis()
         if (delay <= 0 || delay > 8L * 24 * 3_600_000) return
         val req = OneTimeWorkRequestBuilder<WatchWorker>()
             .setInitialDelay(delay, TimeUnit.MILLISECONDS)
-            .setConstraints(current())
+            .setConstraints(constraints)
             .build()
         manager(context)?.enqueueUniqueWork(OPENING, if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP, req)
     }

@@ -476,7 +476,7 @@
     <string name="set_wifi_only">Nur im WLAN überwachen</string>
     <string name="set_wifi_only_hint">Wartet auf ein unbegrenztes Netz. Beim Öffnen der App wird trotzdem geprüft.</string>
     <string name="set_charging_only">Nur beim Laden überwachen</string>
-    <string name="set_charging_only_hint">Spart Akku, aber ein kurzes Angebot kann verpasst werden.</string>
+    <string name="set_charging_only_hint">Spart Akku. Prüfungen zu festen Zeiten (Epic-Öffnung, Mystery-Spiel, Tagesübersicht) laufen trotzdem pünktlich.</string>
     <string name="health_cost">Letzte 24 h: %1$d Durchlauf/-läufe, %2$s Arbeit</string>
     <string name="health_cost_least">Letzte 24 h: mindestens %1$d Durchlauf/-läufe, %2$s Arbeit</string>
     <string name="health_bucket_limited">Android stuft die App als „%1$s“ ein: Die Durchläufe der Überwachung werden verzögert.</string>
