@@ -832,6 +832,19 @@
   .row:has(+ .session) { border-bottom: 0; }
   /* Ce qui a change depuis la derniere reussite, sous la ligne d'un echec (2.131.0). */
   .row:has(+ .lane-diff) { border-bottom: 0; }
+  /* « Ce qui vous attend » (2.133.0) : le nom du jeu d'abord, en entier. Trois boutons sur la meme ligne le reduisaient
+     a « Ha… » -- or c'est ce qu'on vient chercher quand un jeu bloque. Le titre passe sur deux lignes au plus (le titre
+     complet en infobulle), les boutons ont la leur. La vue Onglet, large, garde tout sur une ligne. */
+  #waiting .row { flex-wrap: wrap; row-gap: 5px; align-items: flex-start; padding: 6px 0; }
+  #waiting .row .label {
+    white-space: normal; overflow: hidden; text-overflow: clip; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+    flex: 1 1 0; min-width: 0;
+  }
+  #waiting .row .aside { padding-top: 1px; }
+  .lane-acts { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+  :root[data-vue="onglet"] #waiting .row { flex-wrap: nowrap; align-items: center; }
+  :root[data-vue="onglet"] .lane-acts { flex: none; }
   .lane-diff {
     display: flex; flex-direction: column; gap: 2px; padding: 0 0 6px 2px;
     border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);

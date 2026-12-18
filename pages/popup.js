@@ -1318,12 +1318,17 @@ function renderGames(all, behaviour) {
     const link = offer.url || offer.resolveUrl;
     const row = el(link ? 'button' : 'div', 'row');
     if (link) row.addEventListener('click', () => openTab(link));
-    row.append(el('span', 'label', offer.title));
+    /* Le nom du jeu d'abord, en entier (2.133.0) : les trois boutons l'ecrasaient (« Ha… »). Il passe sur deux lignes au
+       besoin, le titre complet en infobulle ; les boutons ont leur propre ligne (div.lane-acts), au-dessous. */
+    const nom = el('span', 'label', offer.title);
+    nom.title = offer.title;
+    row.append(nom);
 
     const [cle] = VERDICT_KEYS[offer.verdict] || [];
     const aside = el('span', 'aside hi', cle ? t(cle) : offer.verdict);
     aside.title = offer.details || '';
     row.append(aside);
+    const acts = el('div', 'lane-acts');
 
     /* Reessayer maintenant : efface le recul, sans toucher au compteur
        d'essais. Se reconnecter est exactement le genre de chose qu'on vient de
@@ -1337,7 +1342,7 @@ function renderGames(all, behaviour) {
       await withWorking(requestCycle, { immediate: true });
       await load();
     });
-    row.append(retry);
+    acts.append(retry);
 
     /* Ce qui a change depuis la derniere reussite du magasin (2.131.0) : une indication, pas un diagnostic. */
     const reference = references[offer.store] || null;
@@ -1354,7 +1359,7 @@ function renderGames(all, behaviour) {
         report.textContent = t('reportCopied');
         setTimeout(() => { report.textContent = t('copyReport'); }, 2000);
       });
-      row.append(report);
+      acts.append(report);
 
       /* Le signalement en un geste (2.118.0) : le meme rapport, dans un ticket GitHub deja rempli. Rien ne part
          d'ici : le formulaire s'ouvre dans un onglet, et c'est l'utilisateur qui l'envoie, apres relecture. */
@@ -1364,8 +1369,9 @@ function renderGames(all, behaviour) {
         e.stopPropagation();
         api.tabs.create({ url: issueUrl(offer, { version: api.runtime.getManifest().version, now: Date.now(), extra }), active: true });
       });
-      row.append(signaler);
+      acts.append(signaler);
     }
+    row.append(acts);
     lane.append(row);
     const lines = diff ? diffRows(diff, reference) : [];
     if (lines.length) {

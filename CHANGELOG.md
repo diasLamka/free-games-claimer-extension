@@ -4,6 +4,16 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.133.0 -- 2026-12-18 (appli inchangee, 1.52.0)
+
+**Le nom du jeu lisible dans « Ce qui vous attend »**
+
+Dans le popup etroit, la ligne d'un jeu qui bloque portait le titre, l'etat (« echec », « reconnexion ») et trois boutons (Reessayer, Rapport, Signaler) : le titre, seul element qui flexe, etait ecrase a deux lettres -- « Ha… » pour Hades. C'est pourtant le nom du jeu qu'on vient chercher quand quelque chose bloque.
+
+- **Le titre a sa ligne** : en entier, sur deux lignes au plus pour un titre long, le titre complet en infobulle ; l'etat reste a droite de la meme ligne. **Les trois boutons ont la leur**, dessous (`div.lane-acts`).
+- **La vue Onglet, large, ne change pas** : tout reste sur une ligne, le titre sur deux au besoin.
+- Verifie au rendu a 420 px, en anglais et en allemand (textes de boutons plus longs), avec un titre de 70 caracteres. Aucun texte nouveau, aucun changement du moteur ni de la veille. Test : `lane-layout.test.mjs` (4).
+
 ## Extension 2.132.0 -- 2026-12-18 (appli inchangee, 1.52.0)
 
 **La mesure du total de commande Epic -- elle lit, elle ne decide rien**
