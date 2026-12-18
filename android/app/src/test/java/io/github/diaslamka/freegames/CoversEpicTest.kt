@@ -82,8 +82,53 @@ class CoversEpicTest {
         val noUrl = AppState(library = mapOf("epic:sandrock" to entry(null)))
         val f2 = fetcher()
         Covers.refresh(f2, noUrl, now, "FR")
-        assertEquals(1, f2.calls.size)
         assertTrue(f2.calls[0].contains("storesearch"))
+        // Rien sur Steam non plus : le dernier recours est le nom de page que le titre donnerait chez Epic.
+        assertEquals(2, f2.calls.size)
+        assertTrue(f2.calls[1].contains("content/products/my-time-at-sandrock"))
+    }
+
+    // Mesure du 2026-12-18 : chez Epic « Master Crafted Edition », chez Steam « Anniversary Edition » ; la recherche Steam du titre d'Epic ne
+    // trouve rien, et la fiche existe au nom de page que le titre donne.
+    private val warhammer = "Warhammer 40,000: Space Marine - Master Crafted Edition"
+    private val warhammerPage = """{"pages":[{"productName":"$warhammer","data":{"hero":{"backgroundImageUrl":"https://cdn2.unrealengine.com/egs-warhammer-s1-2560x1440-bd3f.jpg"}}}]}"""
+    private fun warhammerState(store: String) = AppState(library = mapOf("$store:wh" to LibraryEntry(store = store, id = "wh", title = warhammer, url = null, ts = now - h)))
+
+    @Test
+    fun theSlugAnEpicTitleWouldGet() {
+        assertEquals("warhammer-40000-space-marine-master-crafted-edition", EpicSource.slugGuess(warhammer))
+        assertEquals("hades-ii", EpicSource.slugGuess("Hades II"))
+        assertEquals("assassins-creed-valhalla", EpicSource.slugGuess("Assassin\u2019s Creed\u00ae Valhalla".replace("\u00ae", "")))
+        assertEquals("pokemon-legends", EpicSource.slugGuess("Pok\u00e9mon Legends (Epic Games) Giveaway"))
+        assertEquals("a-b", EpicSource.slugGuess("A: B!"))
+        assertNull(EpicSource.slugGuess(""))
+        assertNull(EpicSource.slugGuess(null))
+        assertNull(EpicSource.slugGuess("!!!"))
+    }
+
+    @Test
+    fun anEpicGameThatSteamCannotFindTakesTheImageOfThePageItsTitleSuggests() = runBlocking {
+        val s = warhammerState(Stores.EPIC)
+        assertEquals(listOf(warhammer), Covers.missing(s, now))
+        val f = fetcher("content/products/warhammer-40000-space-marine-master-crafted-edition" to warhammerPage)
+        val next = Covers.refresh(f, s, now, "FR")
+        assertEquals("https://cdn2.unrealengine.com/egs-warhammer-s1-2560x1440-bd3f.jpg", next.getValue(io.github.diaslamka.freegames.model.Titles.normalise(warhammer)).url)
+        assertTrue(Covers.missing(s.copy(covers = next), now + 30 * 24 * h).isEmpty())
+    }
+
+    @Test
+    fun aGuessedPageOfAnotherGameIsNotTaken() = runBlocking {
+        val other = """{"pages":[{"productName":"Warhammer 40,000: Space Marine 2","data":{"hero":{"backgroundImageUrl":"https://cdn2.unrealengine.com/other-2560x1440.jpg"}}}]}"""
+        val next = Covers.refresh(fetcher("content/products/warhammer-40000-space-marine-master-crafted-edition" to other), warhammerState(Stores.EPIC), now, "FR")
+        assertNull(next.getValue(io.github.diaslamka.freegames.model.Titles.normalise(warhammer)).url)
+    }
+
+    @Test
+    fun aGameOfAnotherStoreDoesNotGuessAnEpicPage() = runBlocking {
+        val f = fetcher("content/products/warhammer-40000-space-marine-master-crafted-edition" to warhammerPage)
+        val next = Covers.refresh(f, warhammerState(Stores.GOG), now, "FR")
+        assertNull(next.getValue(io.github.diaslamka.freegames.model.Titles.normalise(warhammer)).url)
+        assertTrue(f.calls.none { it.contains("epicgames") })
     }
 
     @Test

@@ -2,6 +2,7 @@ package io.github.diaslamka.freegames.sources
 
 import io.github.diaslamka.freegames.model.Offer
 import io.github.diaslamka.freegames.model.Stores
+import io.github.diaslamka.freegames.model.Titles
 import io.github.diaslamka.freegames.model.Upcoming
 import kotlinx.serialization.json.JsonElement
 import java.net.URLEncoder
@@ -75,6 +76,30 @@ object EpicSource {
         val hero = page["data"]["hero"]["backgroundImageUrl"].str
         val first = page["_images_"].arr?.mapNotNull { it.str }?.firstOrNull { !it.endsWith(".png", ignoreCase = true) }
         return listOfNotNull(hero, first).firstOrNull { it.startsWith("https://") }
+    }
+
+    /** Le nom du produit que dit la fiche (`pages[0].productName`) : de quoi verifier qu'une adresse devinee est bien celle du jeu cherche. */
+    fun contentName(body: String?): String? = parseJson(body)["pages"][0]["productName"].str?.takeIf { it.isNotBlank() }
+
+    private val SLUG_DIACRITICS = Regex("[\\u0300-\\u036f]")
+    private val SLUG_DIGIT_GROUP = Regex("(?<=\\d)[,.](?=\\d)")
+    private val SLUG_QUOTES = Regex("['\u2019`]")
+    private val SLUG_OTHER = Regex("[^a-z0-9]+")
+
+    /**
+     * Le nom de page que le titre d'un jeu donnerait chez Epic (1.49.5) : « Warhammer 40,000: Space Marine - Master Crafted
+     * Edition » -> `warhammer-40000-space-marine-master-crafted-edition`. Une supposition, pour un jeu dont aucune adresse n'est
+     * connue ni retrouvable sur Steam : a verifier avec `contentName` avant d'en prendre l'image.
+     */
+    fun slugGuess(title: String?): String? {
+        val flat = java.text.Normalizer.normalize(Titles.display(title), java.text.Normalizer.Form.NFD)
+            .replace(SLUG_DIACRITICS, "")
+            .lowercase(java.util.Locale.ROOT)
+            .replace(SLUG_DIGIT_GROUP, "")
+            .replace(SLUG_QUOTES, "")
+            .replace(SLUG_OTHER, "-")
+            .trim('-')
+        return flat.takeIf { it.isNotEmpty() && it.length <= 120 }
     }
 
     fun pathBase(el: JsonElement?): String {

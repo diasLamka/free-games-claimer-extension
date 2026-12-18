@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.49.6 -- 2026-12-18 (extension inchangee, 2.127.0)
+
+**La veille de fond ne tourne plus sur batterie faible, et un jeu d'Epic sans jaquette en retrouve une**
+
+Demande : ajouter la contrainte « batterie non faible » a la veille de fond (proposee en 1.49.3, pour economiser la batterie), et la jaquette de « Warhammer 40,000: Space Marine » qui manquait seule dans l'appli.
+
+- **Batterie non faible** (`Scheduler.periodicConstraintsFor`) : le passage periodique attend la prochaine charge quand Android juge la batterie faible (son niveau critique, environ 15 %, hors charge). Au-dessus, rien ne change. Seul le passage periodique est concerne : les passages dates (ouverture d'Epic, devoilement d'un jeu mystere, resume du jour) sont des rendez-vous et gardent leurs contraintes d'avant. La sauvegarde automatique l'avait deja.
+- **Une installation qui a deja la veille la remplace une fois** : `KEEP` garde les contraintes d'origine d'un travail deja pose, donc la contrainte n'aurait valu que pour une installation neuve. Un numero (`veille/contraintes`, dans les preferences) declenche un `UPDATE` au premier lancement, qui garde l'heure du prochain passage ; rien a lire dans la base de WorkManager, rien de plus aux lancements suivants.
+- **La jaquette de Warhammer** : mesure du 2026-12-18, la recherche Steam du titre d'Epic (« Master Crafted Edition ») ne trouve rien -- Steam l'appelle « Anniversary Edition » --, et un jeu du registre sans adresse de page n'avait pas d'autre piste. Dernier recours ajoute dans `Covers.refresh` : le nom de page que le titre donnerait chez Epic (`EpicSource.slugGuess` : `warhammer-40000-space-marine-master-crafted-edition`), pris seulement si la fiche porte exactement ce titre (`contentName`) et si le jeu est d'Epic selon le registre ou les offres. Une requete de plus, une seule fois par jeu sans jaquette, jamais pour un jeu d'un autre magasin.
+- Non verifie sur le telephone : cette session ne peut pas atteindre l'adb sans fil d'un telephone (elle tourne dans le nuage, l'ordinateur de l'utilisateur n'est pas propose aux sessions du nuage). Verifie en direct : la fiche Epic au nom devine existe et donne une image 16:9.
+- Tests : `SchedulerTest` (+3 : contrainte du passage periodique et pas des passages dates, travail pose avec la contrainte, remplacement unique d'une veille de la 1.49.4), `CoversEpicTest` (+4 et 1 adapte : nom de page devine, jaquette trouvee, fiche d'un autre jeu refusee, jeu d'un autre magasin laisse tranquille).  Suite complete : 649 tests, 0 echec.
+
 ## Appli 1.49.5 -- 2026-12-17 (extension 2.127.0)
 
 **Le jeu mystere d'Epic se lit dans la langue de l'application, et tient sur la ligne**

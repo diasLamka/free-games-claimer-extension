@@ -117,6 +117,46 @@ class SchedulerTest {
     }
 
     @Test
+    fun thePeriodicWatchPausesOnALowBatteryButTheDatedPassesDoNot() {
+        val settings = io.github.diaslamka.freegames.model.Settings()
+        assertTrue(Scheduler.periodicConstraintsFor(settings).requiresBatteryNotLow())
+        // Les passages dates (ouverture d'Epic, devoilement d'un jeu mystere, resume) sont des rendez-vous : ils ne glissent pas.
+        assertFalse(Scheduler.constraintsFor(settings).requiresBatteryNotLow())
+        // Le reste des contraintes suit toujours les reglages.
+        val strict = Scheduler.periodicConstraintsFor(io.github.diaslamka.freegames.model.Settings(wifiOnly = true, chargingOnly = true))
+        assertEquals(androidx.work.NetworkType.UNMETERED, strict.requiredNetworkType)
+        assertTrue(strict.requiresCharging())
+        assertTrue(strict.requiresBatteryNotLow())
+    }
+
+    @Test
+    fun theEnqueuedPeriodicWatchWaitsForABatteryThatIsNotLow() {
+        Scheduler.periodic(context, 3, replace = true)
+        val periodic = manager.getWorkInfosForUniqueWork("veille").get().single()
+        assertTrue(periodic.constraints.requiresBatteryNotLow())
+        Scheduler.checkAt(context, System.currentTimeMillis() + 3_600_000)
+        val dated = manager.getWorkInfosForUniqueWork(Scheduler.OPENING).get().single()
+        assertFalse("l'ouverture d'Epic est un rendez-vous", dated.constraints.requiresBatteryNotLow())
+    }
+
+    @Test
+    fun anInstallationThatAlreadyHasTheWatchReplacesItOnceToGetTheNewConstraint() {
+        context.getSharedPreferences("veille", Context.MODE_PRIVATE).edit().clear().commit()
+        // Ce que la 1.49.4 avait pose : une veille sans la contrainte de batterie.
+        val old = androidx.work.PeriodicWorkRequestBuilder<io.github.diaslamka.freegames.work.WatchWorker>(3, TimeUnit.HOURS)
+            .setConstraints(androidx.work.Constraints.Builder().setRequiredNetworkType(androidx.work.NetworkType.CONNECTED).build())
+            .build()
+        manager.enqueueUniquePeriodicWork("veille", androidx.work.ExistingPeriodicWorkPolicy.KEEP, old).result.get()
+        assertFalse(manager.getWorkInfosForUniqueWork("veille").get().single().constraints.requiresBatteryNotLow())
+        assertTrue(Scheduler.periodicNeedsUpdate(context))
+
+        // Le lancement de l'appli, sans changement de reglage : la veille est remplacee, une fois.
+        Scheduler.periodic(context, 3)
+        assertTrue(manager.getWorkInfosForUniqueWork("veille").get().single().constraints.requiresBatteryNotLow())
+        assertFalse("les lancements suivants n'y touchent plus", Scheduler.periodicNeedsUpdate(context))
+    }
+
+    @Test
     fun aTestRunIgnoresTheConstraintsOfTheSettings() {
         // Un test lance a la main doit partir maintenant : seul le reseau compte.
         val c = Scheduler.testRequest().workSpec.constraints

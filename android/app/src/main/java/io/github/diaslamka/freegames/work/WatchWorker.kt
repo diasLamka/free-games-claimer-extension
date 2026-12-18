@@ -133,25 +133,58 @@ object Scheduler {
 
     private val network = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
 
-    /** Les contraintes de la veille de fond (1.28.0) : un reseau sans limite de donnees et/ou le telephone en charge, selon les reglages. */
+    /** Les contraintes des passages de la veille (1.28.0) : un reseau sans limite de donnees et/ou le telephone en charge, selon les reglages. */
     fun constraintsFor(s: Settings): Constraints = Constraints.Builder()
         .setRequiredNetworkType(if (s.wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED)
         .setRequiresCharging(s.chargingOnly)
         .build()
 
+    /**
+     * Celles du passage periodique de fond (1.49.5) : les memes, et pas sur batterie faible. Android appelle « faible » le niveau
+     * critique (environ 15 %) : au-dessus, rien ne change ; en dessous, hors charge, la veille attend la prochaine charge plutot que
+     * d'user ce qui reste. Seul le passage periodique est concerne : les passages datés (l'ouverture d'Epic, le devoilement d'un jeu
+     * mystere, le resume du jour) restent ceux d'un rendez-vous, et ne glissent pas.
+     */
+    fun periodicConstraintsFor(s: Settings): Constraints = Constraints.Builder()
+        .setRequiredNetworkType(if (s.wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED)
+        .setRequiresCharging(s.chargingOnly)
+        .setRequiresBatteryNotLow(true)
+        .build()
+
     /** Celles des reglages courants ; sans etat charge (environnement de test), le simple reseau. */
     private fun current(): Constraints = runCatching { constraintsFor(Graph.store.value.settings) }.getOrDefault(network)
 
-    /** Toutes les `hours` heures, quand les contraintes des reglages sont reunies. */
-    fun periodic(context: Context, hours: Int, replace: Boolean = false, constraints: Constraints = current()) {
+    private fun currentPeriodic(): Constraints =
+        runCatching { periodicConstraintsFor(Graph.store.value.settings) }.getOrDefault(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).setRequiresBatteryNotLow(true).build())
+
+    /**
+     * Le travail periodique deja pose garde ses contraintes d'origine (`KEEP`) : une mise a jour qui en ajoute une doit le remplacer UNE
+     * fois, sinon elle ne vaut que pour une installation neuve. `UPDATE` garde l'heure du prochain passage. Un numero, lu dans les
+     * preferences : rien a lire dans la base de WorkManager, et rien de plus a faire aux lancements suivants.
+     */
+    private const val CONSTRAINTS_VERSION = 1
+
+    fun periodicNeedsUpdate(context: Context): Boolean {
+        val prefs = context.getSharedPreferences("veille", Context.MODE_PRIVATE)
+        return prefs.getInt("contraintes", 0) < CONSTRAINTS_VERSION
+    }
+
+    private fun periodicUpdated(context: Context) {
+        context.getSharedPreferences("veille", Context.MODE_PRIVATE).edit().putInt("contraintes", CONSTRAINTS_VERSION).apply()
+    }
+
+    /** Toutes les `hours` heures, quand les contraintes des reglages sont reunies (et la batterie pas faible). */
+    fun periodic(context: Context, hours: Int, replace: Boolean = false, constraints: Constraints = currentPeriodic()) {
         val req = PeriodicWorkRequestBuilder<WatchWorker>(hours.coerceIn(1, 24).toLong(), TimeUnit.HOURS)
             .setConstraints(constraints)
             .build()
-        manager(context)?.enqueueUniquePeriodicWork(
+        val m = manager(context) ?: return
+        m.enqueueUniquePeriodicWork(
             PERIODIC,
-            if (replace) ExistingPeriodicWorkPolicy.UPDATE else ExistingPeriodicWorkPolicy.KEEP,
+            if (replace || periodicNeedsUpdate(context)) ExistingPeriodicWorkPolicy.UPDATE else ExistingPeriodicWorkPolicy.KEEP,
             req,
         )
+        periodicUpdated(context)
     }
 
     /**
