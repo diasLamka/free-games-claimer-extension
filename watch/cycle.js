@@ -21,6 +21,7 @@ import { NOTICE } from './notify-actions.js';
 import { markWished } from './wishlist.js';
 import { recurrenceIndex, markSecondChance } from './recurrence.js';
 import { STATES, STORES, STORE_LABELS, isExpired, byUrgency, normaliseTitle, displayTitle } from './offer.js';
+import { journalLines } from './checkout-reading.js';
 import { claimableStoresFor, activeSourcesFor } from './sources/index.js';
 import { steamGate } from './steam-claim.js';
 import {
@@ -1407,6 +1408,14 @@ export async function claimWhatCanBe({
     };
 
     record('info', `${offer.title} -> ${r.verdict}`, { details: r.details, attempts });
+
+    /* Le total de la commande, tel que les frames d'achat d'Epic l'ont lu (2.132.0) : une ligne de journal par lecture.
+       Une mesure -- elle ne change aucun verdict --, et une panne d'ecriture ne coute rien d'autre que ces lignes. */
+    if (Array.isArray(r.checkout) && r.checkout.length) {
+      try {
+        for (const line of journalLines(r.checkout, displayTitle(offer.title))) record('info', line.message, line.details);
+      } catch (e) { record('warn', 'mesure de la commande non journalisee', e); }
+    }
 
     /* La page de la reussite, gardee pour lire un echec a venir contre elle (2.131.0). Une panne d'ecriture ne coute rien
        d'autre que cette comparaison : elle ne fait jamais echouer la reclamation. */

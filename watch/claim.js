@@ -574,6 +574,8 @@ export async function claimOffer(offer, {
       details: response.reasonText || null,
       // Ce que la page montrait (2.111.0) : joint par le moteur aux seuls verdicts d'echec.
       page: response.page || null,
+      // Ce que les frames d'achat d'Epic ont lu de la commande (2.132.0) : une mesure, jamais une decision.
+      checkout: Array.isArray(response.checkout) ? response.checkout : null,
       key: response.key || null,
       resolvedUrl,
       store,

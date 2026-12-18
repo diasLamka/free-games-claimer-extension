@@ -84,6 +84,12 @@
           noticeSent: epicPaymentNoticeSent
         };
       },
+      epicAmountKind: epicAmountKind,
+      epicCleanReading: epicCleanReading,
+      epicCheckoutReading: epicCheckoutReading,
+      epicCheckoutMeasure: epicCheckoutMeasure,
+      epicCheckoutReadings: function () { return epicCheckoutReadings; },
+      epicCheckoutMeasureCount: function () { return epicCheckoutCount; },
       CONFIG: CONFIG,
       emergencyStopped: emergencyStopped,
       checkoutGuardApplies: checkoutGuardApplies,

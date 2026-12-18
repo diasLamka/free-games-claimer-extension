@@ -119,6 +119,13 @@ ecartes de la comparaison). C'est une indication, pas un diagnostic -- « aucune
 dire que le defaut est probablement ailleurs. Les memes lignes partent dans « Copier le rapport » et dans
 « Signaler » (`watch/failure-diff.js`).
 
+**La mesure du total de commande Epic** (2.132.0) : l'extension confirme une commande Epic qu'elle croit gratuite
+sans avoir lu son total. Avant d'ecrire un garde-fou, elle regarde ce qu'Epic montre vraiment : a chaque
+recuperation, les frames d'achat notent leurs boutons, leurs lignes « Total » (zero, non nul ou illisible) et leurs
+montants, et le journal en garde une ligne par lecture (« mesure commande Epic »). Rien ne change dans ce qui est
+clique ou refuse ; adresses electroniques et longs numeros sont masques, et rien ne sort de l'appareil
+(`watch/checkout-reading.js`, `docs/specs/2026-12-18-epic-total-mesure.md`).
+
 **Le passeport du jeu** (2.131.0) : dans Historique, la chevron au bout d'une ligne ouvre tout ce que l'extension
 sait de CE jeu -- la fenetre de l'offre, sa valeur (lue sur le magasin ou estimee), le jour ou il est entre
 dans le compte, le dernier etat, la ligne du carnet, la note Steam, le nombre de passages, le backlog et
@@ -344,6 +351,7 @@ est declare `"type": "module"`.
 | `failure-report.js` | le rapport d'echec (ce que la page montrait, nettoye) et le lien qui ouvre un ticket GitHub deja rempli |
 | `failure-diff.js` | la page de la derniere reussite de chaque magasin, et ce qui a change entre elle et un echec (endroit, titre, phrases) -- en local, jamais sauvegardee |
 | `passport.js` | le passeport d'un jeu : les faits de l'offre, de la prise, du carnet, de la note et du backlog, recoupes pour une ligne de l'Historique |
+| `checkout-reading.js` | la mesure du total de commande Epic : ce que les frames d'achat ont lu (boutons, lignes Total, montants), nettoye et mis en lignes de journal -- une mesure, jamais une decision |
 | `hotte.js` | la hotte : les codes en double rangees a part, a offrir par QR code -- jamais dans une sauvegarde ni une alerte |
 | `preflight.js` | le compte a rebours : deux heures avant l'ouverture d'Epic, ce qui cloche (session perdue, relais muet, alerte telephone en panne) -- silence quand tout va bien |
 | `breath.js` | le souffle : les heures ou chaque magasin pose des defis (statistiques locales), et le decalage des recuperations qui peuvent attendre -- jamais un captcha contourne |

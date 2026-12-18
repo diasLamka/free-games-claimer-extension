@@ -1,8 +1,8 @@
 Base de comparaison du moteur, pour build/verify-rename.mjs.
 
 modules : 37
-sha256  : 2B8F6717A4908998BFFF9FAD31CFD050F228D08062E6BD30BA80ABF15774E460
-motif   : 2.131.0 : l'echec se lit contre la derniere reussite du magasin -- le moteur joint l'extrait de page aux verdicts claimed et redeemed (PILOT_REFERENCE_VERDICTS)
+sha256  : 997CA6A5B934A8D2972E002125468AC546CD8507AC348F02E2E33F82AE9E2F28
+motif   : mesure passive du total de commande Epic
 
 La table de renommage ne s'applique plus a cette base : elle est deja en
 anglais. verify-rename compare desormais src/core a cette copie a

@@ -59,6 +59,12 @@
       var snap = pageSnapshot();
       if (snap) message.page = snap;
     }
+    /* Ce que les frames d'achat ont LU du total de commande (2.132.0) : une mesure, jamais une decision. Le verdict la
+       porte tel quel et la vide, pour que le suivant ne la reprenne pas. */
+    if (message && message.type === 'fgc-verdict' && !message.checkout && epicCheckoutReadings.length) {
+      message.checkout = epicCheckoutReadings.slice();
+      epicCheckoutReadings.length = 0;
+    }
     try {
       chrome.runtime.sendMessage(message, function () {
         try { void chrome.runtime.lastError; } catch (e) {}

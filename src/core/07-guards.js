@@ -32,6 +32,25 @@
     });
   }
 
+  /* La mesure du total de commande (2.132.0) : les frames d'achat disent ce qu'elles lisent, le cadre du dessus le garde
+     jusqu'au verdict, qui l'emporte (sendToPilot). Douze lectures au plus, chacune bornee et nettoyee ; seul un hote
+     epicgames.com est ecoute. Une lecture n'arrete rien, ne declenche rien : elle est gardee, c'est tout. */
+  var epicCheckoutReadings = [];
+  var EPIC_CHECKOUT_KEPT = 12;
+  if (!IS_EPIC_PAYMENT_FRAME && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('message', function (ev) {
+      var d = ev && ev.data;
+      if (!d || typeof d !== 'object' || !d.fgcCheckoutReading) return;
+      var host = '';
+      try { host = new URL(ev.origin).hostname; } catch (e) { return; }
+      if (!/(^|\.)epicgames\.com$/i.test(host)) return;
+      var reading = epicCleanReading(d.fgcCheckoutReading);
+      if (!reading) return;
+      epicCheckoutReadings.push(reading);
+      if (epicCheckoutReadings.length > EPIC_CHECKOUT_KEPT) epicCheckoutReadings.shift();
+    });
+  }
+
   function detectSecurityChallenge() {
     if (!IS_EPIC_PAYMENT_FRAME && epicPaymentChallengeAt && Date.now() - epicPaymentChallengeAt < 10 * 60000 && epicPurchaseOverlayOpen()) {
       return { type: 'captcha', detail: 'defi dans la fenetre d\'achat Epic' };

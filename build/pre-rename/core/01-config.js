@@ -38,6 +38,11 @@
     // c'est du martelage, et le 2026-09-17 a montre ce que ca coute.
     epicPaymentFrameRetrySameMs: 12000,
     epicPaymentFrameStuckNoticeMs: 30000,
+    // La mesure du total de commande (2.132.0) : une lecture au plus toutes les deux
+    // secondes, six par frame -- de quoi voir l'ecran avant et apres chaque clic, trop
+    // peu pour peser. Elle ne decide rien.
+    epicCheckoutMeasureEveryMs: 2000,
+    epicCheckoutMeasureMax: 6,
     // Le cadre du dessus attend tant que SA fenetre d'achat est a l'ecran,
     // jamais au-dela : un onglet pilote a cinq minutes en tout
     // (watch/claim.js), et la verification finale doit tenir dans ce budget.

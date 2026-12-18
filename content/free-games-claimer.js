@@ -1,6 +1,6 @@
 /*
  * =============================================================================
- * FREE GAMES AUTO-CLAIMER -- v2.131.0
+ * FREE GAMES AUTO-CLAIMER -- v2.132.0
  * =============================================================================
  * FICHIER GENERE -- ne pas editer a la main.
  *
@@ -67,6 +67,11 @@
     // c'est du martelage, et le 2026-09-17 a montre ce que ca coute.
     epicPaymentFrameRetrySameMs: 12000,
     epicPaymentFrameStuckNoticeMs: 30000,
+    // La mesure du total de commande (2.132.0) : une lecture au plus toutes les deux
+    // secondes, six par frame -- de quoi voir l'ecran avant et apres chaque clic, trop
+    // peu pour peser. Elle ne decide rien.
+    epicCheckoutMeasureEveryMs: 2000,
+    epicCheckoutMeasureMax: 6,
     // Le cadre du dessus attend tant que SA fenetre d'achat est a l'ecran,
     // jamais au-dela : un onglet pilote a cinq minutes en tout
     // (watch/claim.js), et la verification finale doit tenir dans ce budget.
@@ -957,6 +962,25 @@
     });
   }
 
+  /* La mesure du total de commande (2.132.0) : les frames d'achat disent ce qu'elles lisent, le cadre du dessus le garde
+     jusqu'au verdict, qui l'emporte (sendToPilot). Douze lectures au plus, chacune bornee et nettoyee ; seul un hote
+     epicgames.com est ecoute. Une lecture n'arrete rien, ne declenche rien : elle est gardee, c'est tout. */
+  var epicCheckoutReadings = [];
+  var EPIC_CHECKOUT_KEPT = 12;
+  if (!IS_EPIC_PAYMENT_FRAME && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('message', function (ev) {
+      var d = ev && ev.data;
+      if (!d || typeof d !== 'object' || !d.fgcCheckoutReading) return;
+      var host = '';
+      try { host = new URL(ev.origin).hostname; } catch (e) { return; }
+      if (!/(^|\.)epicgames\.com$/i.test(host)) return;
+      var reading = epicCleanReading(d.fgcCheckoutReading);
+      if (!reading) return;
+      epicCheckoutReadings.push(reading);
+      if (epicCheckoutReadings.length > EPIC_CHECKOUT_KEPT) epicCheckoutReadings.shift();
+    });
+  }
+
   function detectSecurityChallenge() {
     if (!IS_EPIC_PAYMENT_FRAME && epicPaymentChallengeAt && Date.now() - epicPaymentChallengeAt < 10 * 60000 && epicPurchaseOverlayOpen()) {
       return { type: 'captcha', detail: 'defi dans la fenetre d\'achat Epic' };
@@ -1796,6 +1820,198 @@
     notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicWaitingClick', text));
   }
 
+  /* LA MESURE DU TOTAL DE COMMANDE (2.132.0).
+   *
+   * Ce que le moteur ne sait pas : si la commande qu'il confirme vaut bien zero.
+   * Il se fie au flux d'Epic ou a la fiche du jeu pour dire "gratuit", puis il
+   * clique "Valider la commande" dans la frame du prestataire sans avoir regarde
+   * le total. Un panier qui garde un autre jeu, un prix regional, un changement
+   * de page d'Epic : rien de cela ne se verrait avant la facture.
+   *
+   * Rien ne se decide ici. Cette mesure LIT l'ecran -- libelles des boutons,
+   * lignes "Total", montants -- et le redit au cadre du dessus, qui le joint au
+   * verdict ; le worker l'ecrit au journal. Elle ne clique pas, ne refuse pas,
+   * ne change pas l'ordre des passes, et une lecture qui echoue est avalee.
+   * Regle du depot : une hypothese se mesure avant de s'ecrire. Le garde-fou
+   * viendra de ce que ces lignes montrent, pas d'une supposition.
+   *
+   * Prive : adresses electroniques et longues suites de chiffres sont masquees
+   * ICI, avant l'envoi, puis une seconde fois chez l'extension
+   * (watch/checkout-reading.js). */
+  var EPIC_TOTAL_LABEL = /^(?:order total|total|totale|totaal|gesamt|gesamtsumme|summe|suma|razem|toplam|\u0438\u0442\u043e\u0433\u043e|\u5408\u8a08|\u603b\u8ba1|\u7e3d\u8a08|\ud569\uacc4|\u0e23\u0e27\u0e21|\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a)\s*:?$/i;
+  var EPIC_PRICE_LOOK = /[\u20ac$\u00a3\u00a5]\s*\d|\d\s*[\u20ac$\u00a3\u00a5]|\d[.,]\d{2}(?:\D|$)|\d\s*(?:EUR|USD|GBP|CAD|AUD|CHF|PLN|BRL|MXN|TRY|RUB|JPY|CNY)\b/;
+  var EPIC_FREE_WORD = /^(?:free|gratuit|gratis|kostenlos|gratuito|gratuita|bezp\u0142atnie|\u00fccretsiz)$/i;
+  var epicCheckoutLastKey = '';
+  var epicCheckoutCount = 0;
+  var epicCheckoutLastAt = 0;
+
+  function epicMeasureScrub(text, max, digits) {
+    var s = String(text === null || text === undefined ? '' : text).replace(/\s+/g, ' ').trim();
+    s = s.replace(/[^\s@]+@[^\s@]+/g, '#@#');
+    s = s.replace(new RegExp('\\d{' + (digits || 4) + ',}', 'g'), '#');
+    return s.slice(0, max);
+  }
+
+  // "zero", "nonzero" ou "illisible" : un montant, ou plusieurs, ou aucun.
+  function epicAmountKind(text) {
+    var t = String(text === null || text === undefined ? '' : text).replace(/\s+/g, ' ').trim();
+    if (EPIC_FREE_WORD.test(t)) return 'zero';
+    var nums = t.match(/\d+(?:[.,'\u2019 \u00a0]\d+)*/g) || [];
+    if (nums.length !== 1) return 'illisible';
+    return /^0+$/.test(nums[0].replace(/\D/g, '')) ? 'zero' : 'nonzero';
+  }
+
+  function epicMeasureVisible(el) {
+    try { return !!(el.offsetWidth || el.offsetHeight || (el.getClientRects && el.getClientRects().length)); } catch (e) { return false; }
+  }
+
+  function epicMeasureCount(selector) {
+    try { return document.querySelectorAll(selector).length; } catch (e) { return 0; }
+  }
+
+  // Combien de cadres separent celui-ci du haut de la page : 0 en haut, 1 dans une iframe, 2 dans une iframe d'iframe.
+  function epicFrameDepth() {
+    var depth = 0;
+    try {
+      var w = window;
+      while (w !== w.top && depth < 8) { w = w.parent; depth++; }
+    } catch (e) { return -1; }
+    return depth;
+  }
+
+  function epicMeasureButtons() {
+    var out = [];
+    try {
+      var els = document.querySelectorAll('button, a[role="button"], div[role="button"], span[role="button"]');
+      for (var i = 0; i < els.length && out.length < 10; i++) {
+        var el = els[i];
+        if (!epicMeasureVisible(el)) continue;
+        var text = actionText(el);
+        if (!text || text.length > 45) continue;
+        var off = el.disabled || (el.getAttribute && el.getAttribute('aria-disabled') === 'true');
+        var label = epicMeasureScrub(text, 45) + (off ? ' (inactif)' : '');
+        if (out.indexOf(label) === -1) out.push(label);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function epicMeasureHeads() {
+    var out = [];
+    try {
+      var els = document.querySelectorAll('h1,h2,h3');
+      for (var i = 0; i < els.length && out.length < 3; i++) {
+        if (!epicMeasureVisible(els[i])) continue;
+        var text = actionText(els[i]);
+        if (text && text.length <= 40) out.push(epicMeasureScrub(text, 40));
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  /* La ligne d'un total : le plus proche conteneur du libelle qui porte autre chose que lui. Un conteneur plus haut
+     porte le recapitulatif entier -- tous les montants -- et ne vaut pas une lecture. */
+  function epicTotalRow(label, labelText) {
+    var row = label.parentElement;
+    for (var depth = 0; row && depth < 3; depth++, row = row.parentElement) {
+      var rest = actionText(row).replace(labelText, '').replace(/\s+/g, ' ').trim();
+      if (!rest) continue;
+      if (rest.length > 30) break;
+      return { l: epicMeasureScrub(labelText, 30), v: epicMeasureScrub(rest, 30, 5), k: epicAmountKind(rest) };
+    }
+    return { l: epicMeasureScrub(labelText, 30), v: '', k: 'illisible' };
+  }
+
+  /* Une lecture, telle qu'elle voyage : bornee, nettoyee, sans rien qui ne se serialise pas. Le cadre du dessus la repasse
+     par ici avant de la garder : un message de frame est un message, pas une preuve. */
+  function epicCleanReading(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    function str(v, n) { return epicMeasureScrub(v, n, 5); }
+    function isList(v) { return Object.prototype.toString.call(v) === '[object Array]'; }
+    function list(v, max, len) {
+      var out = [];
+      if (!isList(v)) return out;
+      for (var i = 0; i < v.length && out.length < max; i++) {
+        var s = str(v[i], len);
+        if (s) out.push(s);
+      }
+      return out;
+    }
+    function num(v) {
+      var n = Number(v);
+      return isFinite(n) ? Math.max(-1, Math.min(99, Math.round(n))) : 0;
+    }
+    var totals = [];
+    if (isList(raw.totals)) {
+      for (var i = 0; i < raw.totals.length && totals.length < 4; i++) {
+        var r = raw.totals[i];
+        if (!r || typeof r !== 'object') continue;
+        totals.push({ l: str(r.l, 30), v: str(r.v, 30), k: (r.k === 'zero' || r.k === 'nonzero') ? r.k : 'illisible' });
+      }
+    }
+    return {
+      host: str(raw.host, 60),
+      path: str(raw.path, 40),
+      depth: num(raw.depth),
+      role: raw.role === 'pci' ? 'pci' : 'sub',
+      buttons: list(raw.buttons, 10, 60),
+      heads: list(raw.heads, 3, 40),
+      totals: totals,
+      amounts: list(raw.amounts, 6, 30),
+      inputs: num(raw.inputs),
+      frames: num(raw.frames)
+    };
+  }
+
+  function epicCheckoutReading() {
+    var leaves = [];
+    try {
+      leaves = Array.prototype.slice.call(document.querySelectorAll('span, div, p, dt, dd, td, th, strong, b, label'), 0, 1500);
+    } catch (e) {}
+    var totals = [];
+    var amounts = [];
+    for (var i = 0; i < leaves.length; i++) {
+      var el = leaves[i];
+      if (!el || (el.children && el.children.length)) continue;
+      var text = actionText(el);
+      if (!text || text.length > 30 || !epicMeasureVisible(el)) continue;
+      if (EPIC_TOTAL_LABEL.test(text)) {
+        if (totals.length < 4) totals.push(epicTotalRow(el, text));
+      } else if (amounts.length < 6 && EPIC_PRICE_LOOK.test(text)) {
+        var seen = epicMeasureScrub(text, 30, 5);
+        if (amounts.indexOf(seen) === -1) amounts.push(seen);
+      }
+    }
+    return epicCleanReading({
+      host: location.hostname,
+      path: location.pathname,
+      depth: epicFrameDepth(),
+      role: IS_EPIC_PCI_FRAME ? 'pci' : 'sub',
+      buttons: epicMeasureButtons(),
+      heads: epicMeasureHeads(),
+      totals: totals,
+      amounts: amounts,
+      inputs: epicMeasureCount('input, select, textarea'),
+      frames: epicMeasureCount('iframe')
+    });
+  }
+
+  // Une lecture, redite seulement quand l'ecran a CHANGE : l'identique ne coute ni ligne de console ni message.
+  function epicCheckoutMeasure() {
+    var now = Date.now();
+    if (epicCheckoutCount >= CONFIG.epicCheckoutMeasureMax) return;
+    if (epicCheckoutLastAt && now - epicCheckoutLastAt < CONFIG.epicCheckoutMeasureEveryMs) return;
+    epicCheckoutLastAt = now;
+    var reading = epicCheckoutReading();
+    if (!reading) return;
+    var key = JSON.stringify(reading);
+    if (key === epicCheckoutLastKey) return;
+    epicCheckoutLastKey = key;
+    epicCheckoutCount++;
+    log(EPIC_PAYMENT_PLATFORM, 'info', 'Mesure commande ' + epicCheckoutCount + '/' + CONFIG.epicCheckoutMeasureMax + ' : ' + key);
+    try { window.top.postMessage({ fgcCheckoutReading: reading }, '*'); } catch (e) { /* cadre inaccessible */ }
+  }
+
   // Une passe. Rend true quand elle a REELLEMENT clique quelque chose.
   function epicPaymentFramePass() {
     if (epicPaymentStopped) return false;
@@ -1814,6 +2030,9 @@
       try { window.top.postMessage({ fgcPaymentChallenge: true }, '*'); } catch (e) { /* cadre inaccessible */ }
       return false;
     }
+
+    // Lire n'est jamais une raison de rater un clic : la mesure s'avale ses erreurs.
+    try { epicCheckoutMeasure(); } catch (e) {}
 
     var signature = epicPaymentScreenSignature();
     if (signature !== epicPaymentScreen) {
@@ -5513,6 +5732,12 @@
       var snap = pageSnapshot();
       if (snap) message.page = snap;
     }
+    /* Ce que les frames d'achat ont LU du total de commande (2.132.0) : une mesure, jamais une decision. Le verdict la
+       porte tel quel et la vide, pour que le suivant ne la reprenne pas. */
+    if (message && message.type === 'fgc-verdict' && !message.checkout && epicCheckoutReadings.length) {
+      message.checkout = epicCheckoutReadings.slice();
+      epicCheckoutReadings.length = 0;
+    }
     try {
       chrome.runtime.sendMessage(message, function () {
         try { void chrome.runtime.lastError; } catch (e) {}
@@ -6052,6 +6277,12 @@
           noticeSent: epicPaymentNoticeSent
         };
       },
+      epicAmountKind: epicAmountKind,
+      epicCleanReading: epicCleanReading,
+      epicCheckoutReading: epicCheckoutReading,
+      epicCheckoutMeasure: epicCheckoutMeasure,
+      epicCheckoutReadings: function () { return epicCheckoutReadings; },
+      epicCheckoutMeasureCount: function () { return epicCheckoutCount; },
       CONFIG: CONFIG,
       emergencyStopped: emergencyStopped,
       checkoutGuardApplies: checkoutGuardApplies,

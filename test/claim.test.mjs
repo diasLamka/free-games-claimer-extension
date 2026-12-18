@@ -60,7 +60,7 @@ function fauxAvecOnglets(scenario = {}) {
       ordres.push({ id, msg });
       if (scenario.ordreEchoue) throw new Error('Receiving end does not exist');
       if (scenario.verdict) {
-        setTimeout(() => reportVerdict(id, 'fgc-verdict', { verdict: scenario.verdict, reasonText: scenario.reasonText, page: scenario.page }), 5);
+        setTimeout(() => reportVerdict(id, 'fgc-verdict', { verdict: scenario.verdict, reasonText: scenario.reasonText, page: scenario.page, checkout: scenario.checkout }), 5);
       }
       return { recu: true };
     },
@@ -320,4 +320,23 @@ test('sans page jointe, le resultat n\'en invente pas', async () => {
   const ctx = fauxAvecOnglets({ verdict: VERDICTS.CLAIMED });
   const r = await claimOffer(offreEpic(), options(ctx.faux));
   assert.equal(r.page, null);
+});
+
+/* --------------------- la mesure du total de commande Epic (2.132.0) */
+
+test('les lectures du total jointes au verdict arrivent jusqu\'au resultat, telles quelles', async () => {
+  const lecture = { host: 'payment-website-pci.ol.epicgames.com', path: '/purchase', depth: 2, role: 'pci', buttons: ['Place order'], heads: [], totals: [{ l: 'Total', v: '0,00 EUR', k: 'zero' }], amounts: [], inputs: 0, frames: 0 };
+  const ctx = fauxAvecOnglets({ verdict: VERDICTS.CLAIMED, checkout: [lecture] });
+  const r = await claimOffer(offreEpic(), options(ctx.faux));
+  assert.equal(r.verdict, VERDICTS.CLAIMED, 'la mesure ne change pas le verdict');
+  assert.equal(r.checkout.length, 1);
+  assert.equal(r.checkout[0].totals[0].k, 'zero');
+});
+
+test('sans lecture jointe, ou avec autre chose qu\'une liste, le resultat n\'en invente pas', async () => {
+  for (const checkout of [undefined, 'oui', { a: 1 }]) {
+    const ctx = fauxAvecOnglets({ verdict: VERDICTS.CLAIMED, checkout });
+    const r = await claimOffer(offreEpic(), options(ctx.faux));
+    assert.equal(r.checkout, null, String(checkout));
+  }
 });

@@ -1,7 +1,7 @@
 {
-  "fichier": "reference-v2.131.0.js",
-  "sha256": "3840B159998ABCBFADEA9BE6247475878A03D9F576B42372A6F53D257E4DB53D",
-  "octets": 314337,
-  "version": "2.131.0",
-  "motif": "2.131.0 : l'echec se lit contre la derniere reussite du magasin -- le moteur joint l'extrait de page aux verdicts claimed et redeemed (PILOT_REFERENCE_VERDICTS)"
+  "fichier": "reference-v2.132.0.js",
+  "sha256": "B37838962942CBEF23F6518D06D598B4D7440416C198AE374B59BE0F439C7F00",
+  "octets": 325221,
+  "version": "2.132.0",
+  "motif": "mesure passive du total de commande Epic (lecture seule, aucun clic de plus)"
 }

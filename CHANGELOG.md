@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.132.0 -- 2026-12-18 (appli inchangee, 1.52.0)
+
+**La mesure du total de commande Epic -- elle lit, elle ne decide rien**
+
+Le moteur confirme une commande Epic qu'il croit gratuite, sur la foi du flux d'Epic ou de la fiche du jeu, et il clique « Valider la commande » dans la frame du prestataire de paiement SANS avoir lu le total. Un panier qui garde un autre jeu, un prix regional, une page qui change : rien de cela ne se verrait avant la facture. Avant d'ecrire un garde-fou, on regarde ce qu'Epic montre vraiment (regle du depot : une hypothese se mesure avant de s'ecrire). Rien ne change dans ce que le moteur clique ou refuse -- `test/epic-checkout-measure.test.mjs` le tient, y compris avec un total non nul a l'ecran.
+
+- **Ce que chaque frame d'achat lit** (`src/core/11-epic-payment.js`) : ses boutons (et s'ils sont inactifs), ses titres, les lignes « Total » avec leur nature (`zero`, `nonzero`, `illisible` : deux montants ou aucun, on ne devine pas), les montants vus ailleurs (c'est ainsi qu'un libelle inconnu se voit), le nombre de champs et d'iframes, la profondeur de la frame. Une lecture par ecran, six par frame au plus, une toutes les deux secondes au plus. Une lecture qui echoue est avalee : elle ne coute jamais un clic.
+- **Le chemin** : la frame le redit au cadre du dessus (`postMessage`, hotes `epicgames.com` seuls), qui garde douze lectures au plus et les joint au verdict, quel qu'il soit (`checkout`), puis les vide. Le worker les transmet (`watch/claim.js`) et le cycle ecrit UNE LIGNE DE JOURNAL par lecture (`mesure commande Epic (jeu) 1/3`), a lire dans la page Journal en cherchant « mesure ».
+- **Prive** : adresses electroniques et suites de cinq chiffres ou plus masquees dans le moteur, puis une seconde fois par l'extension (`watch/checkout-reading.js`) ; chaque liste et chaque texte est borne ; une nature de total inconnue devient `illisible`, jamais `zero`. La mesure vit au journal, local : ni sauvegarde, ni relais, ni alerte, ni rapport d'echec (un test le tient).
+- **Ce que cela ne fait pas** : aucun garde-fou. Il viendra de ce que ces lignes montrent a la prochaine recuperation Epic (voir `docs/specs/2026-12-18-epic-total-mesure.md`). Le moteur a change, donc nouveau temoin fige (`reference-v2.132.0.js`) et base de renommage rebasee. Non teste sur une vraie commande Epic : les tests jouent un DOM reconstitue.
+- Tests : `epic-checkout-measure.test.mjs` (32), `checkout-reading.test.mjs` (19), `claim.test.mjs` (+2).
+
 ## Extension 2.131.0 -- 2026-12-18 (appli inchangee, 1.52.0)
 
 **Ce qui a change depuis la derniere reussite, et le passeport du jeu**
