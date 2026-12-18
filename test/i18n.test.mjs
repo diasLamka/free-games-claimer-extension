@@ -60,17 +60,17 @@ test('la langue du navigateur gagne quand elle est livree', () => {
 });
 
 test('une interface dans une langue non livree consulte les langues du lecteur', () => {
-  // Navigateur installe en italien, lecteur francais : l'anglais par defaut
+  // Navigateur installe en neerlandais, lecteur francais : l'anglais par defaut
   // jetait la seule information honnete disponible. (L'exemple etait
-  // l'allemand jusqu'a la 2.50.0, qui le livre.)
-  uiLanguage = 'it-IT';
+  // l'allemand jusqu'a la 2.50.0, puis l'italien jusqu'a la 2.130.0.)
+  uiLanguage = 'nl-NL';
   setNavigator(['fr-FR', 'en-US']);
   assert.equal(currentLocale(), 'fr');
 });
 
 test('quand rien n\'est reconnu, l\'anglais reste le repli', () => {
-  uiLanguage = 'it-IT';
-  setNavigator(['nl-NL', 'pt-BR']);
+  uiLanguage = 'nl-NL';
+  setNavigator(['sv-SE', 'ja-JP']);
   assert.equal(currentLocale(), 'en');
   assert.ok(LOCALES.includes('en'));
 });
@@ -117,9 +117,9 @@ test('l\'allemand et l\'espagnol sont livres, et suivis', () => {
   setNavigator(['en-US']);
   assert.equal(currentLocale(), 'de');
   assert.equal(intlLocale(), 'de-DE');
-  uiLanguage = 'it-IT';
+  uiLanguage = 'nl-NL';
   setNavigator(['es-MX', 'en-US']);
-  assert.equal(currentLocale(), 'es', 'un lecteur hispanophone sur un navigateur italien');
+  assert.equal(currentLocale(), 'es', 'un lecteur hispanophone sur un navigateur neerlandais');
   assert.equal(intlLocale(), 'es-ES');
 });
 

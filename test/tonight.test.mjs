@@ -66,7 +66,9 @@ test('une fiche GetItems : note, Deck, vignette, format', () => {
   assert.equal(JSON.parse(new URL(tonightItemsUrl(['1'], 'FR', 'klingon')).searchParams.get('input_json')).context.language, 'english');
   assert.equal(steamLanguage('fr'), 'french');
   assert.equal(steamLanguage('de-DE'), 'german');
-  assert.equal(steamLanguage('pt'), 'english');
+  assert.equal(steamLanguage('pt'), 'brazilian');
+  assert.equal(steamLanguage('zh-CN'), 'schinese');
+  assert.equal(steamLanguage('nl'), 'english');
 });
 
 test('la description : du texte simple, coupe a un mot', () => {

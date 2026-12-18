@@ -1,0 +1,3398 @@
+{
+  "appName": {
+    "message": "Free Games Auto-Claimer"
+  },
+  "appDesc": {
+    "message": "Epic Games Store, GOG, Amazon Luna ve Steam'deki ücretsiz oyunları bulur ve sizin için alır."
+  },
+  "workingLabel": {
+    "message": "Kontrol ediliyor"
+  },
+  "tabsLabel": {
+    "message": "Görünümler"
+  },
+  "tabGames": {
+    "message": "Oyunlar"
+  },
+  "tabCodes": {
+    "message": "Kodlar"
+  },
+  "tabSettings": {
+    "message": "Ayarlar"
+  },
+  "searchPlaceholder": {
+    "message": "Başlık veya mağaza ara"
+  },
+  "sortLabel": {
+    "message": "Sırala"
+  },
+  "sortEnding": {
+    "message": "Önce bitecekler"
+  },
+  "sortAdded": {
+    "message": "Önce en yeniler"
+  },
+  "sortWorth": {
+    "message": "En yüksek değer"
+  },
+  "sortStore": {
+    "message": "Mağazaya göre"
+  },
+  "chipAll": {
+    "message": "Tümü"
+  },
+  "chipsLabel": {
+    "message": "Mağazaya göre filtrele"
+  },
+  "freeNow": {
+    "message": "Şimdi ücretsiz"
+  },
+  "claimAll": {
+    "message": "Hepsini al"
+  },
+  "comingUp": {
+    "message": "Yakında"
+  },
+  "alreadyClaimed": {
+    "message": "Zaten alınanlar"
+  },
+  "resetLog": {
+    "message": "Baştan başla"
+  },
+  "resetLogHint": {
+    "message": "Bu listeyi temizler. Her mağazaya bir sonraki ziyaretinizde yeniden oluşur: zaten sahip olduğunuz oyunlar hata olarak değil, zaten alınmış olarak geri gelir."
+  },
+  "undoResetLog": {
+    "message": "Liste temizlendi. Mağazaları bir sonraki ziyaretinizde yeniden oluşacak."
+  },
+  "codesToRedeem": {
+    "message": "Kullanılacak kodlar"
+  },
+  "statusNeverRan": {
+    "message": "İzleyici henüz çalışmadı."
+  },
+  "statusChecked": {
+    "message": "Kontrol: $1"
+  },
+  "statusNext": {
+    "message": "sonraki: $1"
+  },
+  "ago": {
+    "message": "$1 önce"
+  },
+  "inFuture": {
+    "message": "$1 sonra"
+  },
+  "durationDaysHours": {
+    "message": "$1 g $2 sa"
+  },
+  "durationHoursMinutes": {
+    "message": "$1 sa $2"
+  },
+  "durationMinutes": {
+    "message": "$1 dk"
+  },
+  "never": {
+    "message": "hiç"
+  },
+  "checkNow": {
+    "message": "Şimdi kontrol et"
+  },
+  "checking": {
+    "message": "Kontrol ediliyor..."
+  },
+  "emptyGames": {
+    "message": "Ücretsiz bir şey görülmedi. İzleyici kendi kendine bakar ve size haber verir."
+  },
+  "emptyGamesFiltered": {
+    "message": "Hiçbir fırsat bu aramayla eşleşmiyor."
+  },
+  "emptyCodes": {
+    "message": "Kullanılacak bir şey yok. Luna'da alınan GOG ve Microsoft kodları son kullanma tarihleriyle burada görünür."
+  },
+  "emptyLog": {
+    "message": "Henüz bir şey alınmadı."
+  },
+  "emptySources": {
+    "message": "Henüz hiçbir kaynağa sorulmadı."
+  },
+  "noEndDate": {
+    "message": "bitiş tarihi yok"
+  },
+  "alreadyOwned": {
+    "message": "sahipsiniz"
+  },
+  "openOfferTitle": {
+    "message": "Fırsat sayfasını aç"
+  },
+  "pinTitle": {
+    "message": "Üstte tut"
+  },
+  "unpinTitle": {
+    "message": "Üstte tutmayı bırak"
+  },
+  "wishTitle": {
+    "message": "Bu oyunu izle"
+  },
+  "unwishTitle": {
+    "message": "Bu oyunu izlemeyi bırak"
+  },
+  "wishSteamTitle": {
+    "message": "Steam istek listenizde: oradan kaldırın, yoksa bir sonraki içe aktarmada geri gelir"
+  },
+  "claimThisTitle": {
+    "message": "Bunu şimdi al"
+  },
+  "snoozeTitle": {
+    "message": "Bir süre kenara koy"
+  },
+  "snoozedFor": {
+    "message": "duraklatıldı $1"
+  },
+  "alsoFreeOn": {
+    "message": "ayrıca $1'de"
+  },
+  "approxFrom": {
+    "message": "$1 üzerinden dönüştürüldü, $2 tarihli ECB kuruyla"
+  },
+  "upcomingUnannounced": {
+    "message": "Başlık henüz duyurulmadı"
+  },
+  "mysteryGame": {
+    "message": "Gizemli oyun $1"
+  },
+  "upcomingOpen": {
+    "message": "$1 mağazada aç"
+  },
+  "summary": {
+    "message": "Özet"
+  },
+  "foldTallyCount": {
+    "message": "$1 alındı"
+  },
+  "tallyNone": {
+    "message": "Henüz bir şey alınmadı."
+  },
+  "tallyOne": {
+    "message": "$1 oyun alındı"
+  },
+  "tallyMany": {
+    "message": "$1 oyun alındı"
+  },
+  "tallyValued": {
+    "message": ", $1 bilinen fiyatlı: $2"
+  },
+  "foldTallyAlready": {
+    "message": "$1 zaten sizin"
+  },
+  "tallyNoneTaken": {
+    "message": "Eklenti henüz hiçbir şey almadı"
+  },
+  "tallyAlready": {
+    "message": " · $1 zaten sizin"
+  },
+  "claimForMe": {
+    "message": "Ben olmadan al"
+  },
+  "foldClaimOn": {
+    "message": "otonom"
+  },
+  "foldClaimOff": {
+    "message": "elle"
+  },
+  "autonomousLabel": {
+    "message": "Ben olmadan al"
+  },
+  "autonomousHint": {
+    "message": "Arka planda bir sekme açar ve fırsatı alır"
+  },
+  "minWorthLabel": {
+    "message": "Yalnızca şunun üzerindekileri al"
+  },
+  "noThreshold": {
+    "message": "eşik yok"
+  },
+  "includeDlcLabel": {
+    "message": "Oyun içi öğeleri dahil et"
+  },
+  "includeDlcHint": {
+    "message": "Toplayıcılardan gelen kostümler, öğeler ve oyun parası. Steam, Epic ve GOG'un sunduğu DLC'ler her zaman alınır."
+  },
+  "tagDlc": {
+    "message": "DLC"
+  },
+  "filtersPreview": {
+    "message": "$1 açık fırsattan: $2 tanesi sizsiz alınabilir, $3 tanesini kendiniz halletmelisiniz."
+  },
+  "filtersPreviewNone": {
+    "message": "Şu anda açık fırsat yok."
+  },
+  "stores": {
+    "message": "Mağazalar"
+  },
+  "foldStoresCount": {
+    "message": "$1 izleniyor"
+  },
+  "moreStores": {
+    "message": "Diğer mağazalar"
+  },
+  "moreStoresCount": {
+    "message": "$1 açık"
+  },
+  "moreStoresHint": {
+    "message": "İzlenir ve bildirilir, ama sizin için asla alınmaz: bunlar için alma modülü yok."
+  },
+  "storeReady": {
+    "message": "hazır"
+  },
+  "storeReadyCount": {
+    "message": "hazır, $1 alındı"
+  },
+  "storePaused": {
+    "message": "duraklatıldı $1"
+  },
+  "storeAutoOff": {
+    "message": "otomatik kapalı"
+  },
+  "storeDetectOnly": {
+    "message": "yalnızca algılanır"
+  },
+  "storeOff": {
+    "message": "kapalı"
+  },
+  "watch": {
+    "message": "Arka planda izleme"
+  },
+  "foldSourcesCount": {
+    "message": "$1 kaynak"
+  },
+  "floorLabel": {
+    "message": "Günlük en az kontrol sayısı"
+  },
+  "backgroundLabel": {
+    "message": "Tarayıcı kapandıktan sonra da izlemeye devam et"
+  },
+  "backgroundGranted": {
+    "message": "Son pencere kapandıktan sonra da, bilgisayar açık olduğu sürece izleme çalışmaya devam eder."
+  },
+  "backgroundOffered": {
+    "message": "İzleme yalnızca tarayıcı açıkken çalışır. Devam etmesi için yukarıdaki kutuyu işaretleyin."
+  },
+  "backgroundUnsupported": {
+    "message": "İzleme yalnızca tarayıcı açıkken çalışır. Bu tarayıcıda bunu değiştirmenin yolu yok."
+  },
+  "predictionTitle": {
+    "message": "Sonraki 24 saat"
+  },
+  "predictionLearning": {
+    "message": "Hâlâ öğreniyor: kaynak başına birkaç fırsat gerekir."
+  },
+  "predictionPeak": {
+    "message": "zirve yaklaşık $1"
+  },
+  "predictionNothing": {
+    "message": "yarından önce bir şey beklenmiyor"
+  },
+  "predictionBandTitle": {
+    "message": "Sonraki 24 saat. Çubuk ne kadar parlaksa, bu kaynak o saatte o kadar sık fırsat yayınlar."
+  },
+  "now": {
+    "message": "şimdi"
+  },
+  "plus24h": {
+    "message": "+24 sa"
+  },
+  "notifications": {
+    "message": "Bildirimler"
+  },
+  "notifyModeLabel": {
+    "message": "Bana bildir"
+  },
+  "notifyEvery": {
+    "message": "Her fırsatta"
+  },
+  "notifyDigest": {
+    "message": "Günde bir özet"
+  },
+  "notifyOff": {
+    "message": "Hiçbir zaman"
+  },
+  "quietLabel": {
+    "message": "Sessiz saatler"
+  },
+  "quietHint": {
+    "message": "Bekletilir, atılmaz: sonradan ulaşır"
+  },
+  "quietFrom": {
+    "message": "Başlangıç"
+  },
+  "quietTo": {
+    "message": "bitiş"
+  },
+  "reminderLabel": {
+    "message": "Fırsat bitmeden önce hatırlat, saat:"
+  },
+  "reminderOff": {
+    "message": "kapalı"
+  },
+  "onPagesIOpen": {
+    "message": "Açtığım sayfalarda"
+  },
+  "epicAutoLabel": {
+    "message": "Epic: haftalık rotasyon"
+  },
+  "lunaAutoLabel": {
+    "message": "Luna: sayfada al"
+  },
+  "lunaDlcLabel": {
+    "message": "Luna: oyun içi içerik"
+  },
+  "openEpic": {
+    "message": "Epic'i aç"
+  },
+  "openLuna": {
+    "message": "Luna'yı aç"
+  },
+  "appearance": {
+    "message": "Görünüm"
+  },
+  "themeLabel": {
+    "message": "Tema"
+  },
+  "themeSystem": {
+    "message": "Sistem"
+  },
+  "themeDark": {
+    "message": "Koyu"
+  },
+  "themeLight": {
+    "message": "Açık"
+  },
+  "languageLabel": {
+    "message": "Dil"
+  },
+  "languageAuto": {
+    "message": "Tarayıcı dili"
+  },
+  "countryLabel": {
+    "message": "Mağaza ülkesi"
+  },
+  "countryHint": {
+    "message": "Epic fiyatlarını ve tarihlerini bu ülke için sunar. GOG ve GamerPower ülke parametresi kabul etmez, bu yüzden bu ayar onları değiştirmez. Gösterilen para birimi bu seçimi izler."
+  },
+  "hideOwnedLabel": {
+    "message": "Zaten sahip olduğum oyunları gizle"
+  },
+  "backup": {
+    "message": "Yedek"
+  },
+  "exportJson": {
+    "message": "JSON olarak dışa aktar"
+  },
+  "exportCsv": {
+    "message": "CSV olarak dışa aktar"
+  },
+  "exportIcs": {
+    "message": "Takvim (.ics)"
+  },
+  "exportIcsHint": {
+    "message": "Telefonunuzun takvimi için fırsat bitişleri, yaklaşan fırsatlar ve kullanılacak kodlar. Sonraki fırsatları görmek için yeniden dışa aktarın: önceden içe aktarılan hatırlatmalar güncellenir, ikilenmez."
+  },
+  "phoneLabel": {
+    "message": "Telefonda uyarılar (ntfy, Discord, Telegram)"
+  },
+  "phoneHint": {
+    "message": "Arızalar, captcha'lar, beklenen oyunlar ve Perşembe özeti; ntfy ile, bir Discord kanalına veya Telegram'a gönderilir."
+  },
+  "phoneUrlLabel": {
+    "message": "Konu adresi"
+  },
+  "phoneNewTopic": {
+    "message": "Yeni konu"
+  },
+  "phoneCopy": {
+    "message": "Kopyala"
+  },
+  "phoneCopied": {
+    "message": "Adres kopyalandı: ntfy uygulamasına yapıştırın"
+  },
+  "phoneTest": {
+    "message": "Test gönder"
+  },
+  "phoneWishedLabel": {
+    "message": "İstek listemdeki oyunlar da"
+  },
+  "phoneTokenLabel": {
+    "message": "Erişim jetonu (özel sunucu)"
+  },
+  "phoneSecretHint": {
+    "message": "ntfy.sh'de konu adını bilen herkes uyarılarınızı okuyabilir: adı uzun ve gizli tutun. Hiçbir kullanım kodu asla gönderilmez."
+  },
+  "phoneInvalid": {
+    "message": "Geçersiz adres: https://sunucu/konu biçimini kullanın"
+  },
+  "phoneDenied": {
+    "message": "İzin reddedildi: uyarılar kapalı kalır"
+  },
+  "storeHostDenied": {
+    "message": "İzin reddedildi: bu mağaza kapalı kalır"
+  },
+  "phoneSent": {
+    "message": "Test gönderildi: telefonunuza bakın"
+  },
+  "phoneFailed": {
+    "message": "Test gönderilmedi: $1"
+  },
+  "phoneLastOk": {
+    "message": "Son gönderim: $1"
+  },
+  "phoneLastFailed": {
+    "message": "Son gönderim başarısız, $1: $2"
+  },
+  "phoneIncidentTitle": {
+    "message": "Free Games'in size ihtiyacı var"
+  },
+  "phoneKindSelector": {
+    "message": "$1 sayfasını değiştirdi: eklenti düğmeyi bulamıyor"
+  },
+  "phoneKindSource": {
+    "message": "$1 kaynağı bir süredir başarısız oluyor"
+  },
+  "phoneKindSession": {
+    "message": "$1: oturumunuz kapalı, tarayıcıda yeniden giriş yapın"
+  },
+  "phoneKindStalled": {
+    "message": "İzleme durdu: bilgisayarınızda tarayıcıyı açın"
+  },
+  "phoneKindMuted": {
+    "message": "Bilgisayarınız eklentinin bildirimlerini engelliyor"
+  },
+  "phoneWishedTitle": {
+    "message": "Beklediğiniz bir oyun ücretsiz: $1"
+  },
+  "phoneTestTitle": {
+    "message": "Free Games: test alındı"
+  },
+  "phoneTestBody": {
+    "message": "Eklentinin uyarıları buraya gelecek."
+  },
+  "deckVerified": {
+    "message": "Steam Deck'te doğrulandı"
+  },
+  "deckPlayable": {
+    "message": "Steam Deck'te oynanabilir"
+  },
+  "deckVerifiedShort": {
+    "message": "Deck ✓"
+  },
+  "deckPlayableShort": {
+    "message": "Deck ~"
+  },
+  "deckFilterLabel": {
+    "message": "Steam Deck"
+  },
+  "deckFilterAll": {
+    "message": "Steam Deck: tümü"
+  },
+  "deckFilterPlayable": {
+    "message": "Deck'te oynanabilir"
+  },
+  "deckFilterVerified": {
+    "message": "Deck'te doğrulanmış"
+  },
+  "updateTitle": {
+    "message": "Güncellemeler"
+  },
+  "updateVersion": {
+    "message": "Sürüm $1, klasörünüzden yüklendi."
+  },
+  "updateNow": {
+    "message": "Şimdi güncelle"
+  },
+  "updateHint": {
+    "message": "En son sürümü GitHub'dan klasörünüze indirir, ardından eklentiyi yeniden yükler; saatlik güncellemeyi beklemez. tools\\maj-auto.ps1 -Installer ile kurulan yardımcı gerekir."
+  },
+  "updateWorking": {
+    "message": "Güncelleniyor…"
+  },
+  "updateDenied": {
+    "message": "İzin reddedildi: düğmenin bu bilgisayara kurulu yardımcıyla konuşması gerekir."
+  },
+  "updateNoHost": {
+    "message": "Yardımcı kurulu değil. Eklenti klasöründe şunu çalıştırın: $1"
+  },
+  "updateWrongId": {
+    "message": "Yardımcı bu eklentiyi tanımıyor. Eklenti klasöründe şunu çalıştırın: $1"
+  },
+  "updateNoGit": {
+    "message": "Bu bilgisayarda Git kurulu değil."
+  },
+  "updateNotRepo": {
+    "message": "Eklenti klasörü bir Git klonu değil."
+  },
+  "updateModified": {
+    "message": "Hiçbir şey yapılmadı: klasördeki dosyalar elle düzenlenmiş. Olduğu gibi bırakıldı."
+  },
+  "updateBranch": {
+    "message": "Hiçbir şey yapılmadı: klasör main dalında değil."
+  },
+  "updateDiverged": {
+    "message": "Hiçbir şey yapılmadı: klasörün geçmişi GitHub'dakinden farklı. Güncelleme günlüğü neyin çalıştırılacağını söyler."
+  },
+  "updateNetwork": {
+    "message": "GitHub'a ulaşılamıyor. Daha sonra tekrar deneyin."
+  },
+  "updateBusyHost": {
+    "message": "Başka bir güncelleme zaten çalışıyor."
+  },
+  "updateFailed": {
+    "message": "Güncelleme başarısız: $1"
+  },
+  "updateReloading": {
+    "message": "$1 sürümü geldi: eklenti yeniden başlıyor."
+  },
+  "updateAfterClaim": {
+    "message": "$1 sürümü geldi. Eklenti, mevcut alma işlemi bitince yeniden başlayacak."
+  },
+  "updatePulled": {
+    "message": "Dosyalar güncellendi, sürüm aynı ($1): yeniden yüklenecek bir şey yok."
+  },
+  "updateUpToDate": {
+    "message": "Zaten güncel ($1)."
+  },
+  "updatedTitle": {
+    "message": "Free Games Auto-Claimer güncellendi"
+  },
+  "updatedBody": {
+    "message": "$1 sürümü çalışıyor."
+  },
+  "engReady": {
+    "message": "Hazır"
+  },
+  "engSearching": {
+    "message": "Aranıyor…"
+  },
+  "engAutoWeeklyRunning": {
+    "message": "Haftalık rotasyon: alınıyor…"
+  },
+  "engUrlNotFound": {
+    "message": "Adres bulunamadı: $1"
+  },
+  "engEpicClaiming": {
+    "message": "Epic: alınıyor…"
+  },
+  "engEpicPurchaseWaiting": {
+    "message": "Epic: ödeme penceresi açık, bekleniyor…"
+  },
+  "engEpicPurchaseStuck": {
+    "message": "Epic: ödeme penceresi açık kaldı"
+  },
+  "engEpicWrongPage": {
+    "message": "Sayfa bulunamadı: /free-games sayfasına dönün"
+  },
+  "engEpicNotLoggedIn": {
+    "message": "Epic'te oturum açılmamış"
+  },
+  "engCaptcha": {
+    "message": "Captcha veya iki adımlı doğrulama algılandı"
+  },
+  "engEpicPageNotLoaded": {
+    "message": "Epic sayfası yüklenmedi"
+  },
+  "engEpicAllClaimed": {
+    "message": "Bu haftanın tüm ücretsiz oyunları zaten alınmış"
+  },
+  "engEpicWorking": {
+    "message": "Epic: $1…"
+  },
+  "engEpicUnconfirmed": {
+    "message": "Epic: doğrulanmadı ($1)"
+  },
+  "engEpicClaimed": {
+    "message": "Epic: $1 alındı"
+  },
+  "engEpicFailed": {
+    "message": "Epic: başarısız ($1) — $2"
+  },
+  "engEpicTally": {
+    "message": "Epic: $2 oyundan $1 tanesi alındı"
+  },
+  "engEpicFindingCard": {
+    "message": "Epic: “$1” aranıyor…"
+  },
+  "engRepeatedFailure": {
+    "message": "Yine başarısız: $1"
+  },
+  "engNoFreeGameHere": {
+    "message": "Burada ücretsiz oyun yok"
+  },
+  "engGogChecking": {
+    "message": "GOG: kontrol ediliyor…"
+  },
+  "engGogNotLoggedIn": {
+    "message": "GOG'da oturum açılmamış"
+  },
+  "engGogNoGiveaway": {
+    "message": "Burada devam eden bir dağıtım yok"
+  },
+  "engAlreadyClaimed": {
+    "message": "Zaten alınmış"
+  },
+  "engGogClaimed": {
+    "message": "GOG: $1 alındı"
+  },
+  "engGogFailed": {
+    "message": "GOG: başarısız ($1)"
+  },
+  "engLunaSummary": {
+    "message": "Luna: $1 alındı, $2 kod, $3 atlandı, $4 başarısız"
+  },
+  "engLunaRemaining": {
+    "message": "Luna: $1 fırsat kaldı…"
+  },
+  "engLunaClaimed": {
+    "message": "Luna: $1 alındı"
+  },
+  "engLunaGogCode": {
+    "message": "Luna: $1 için GOG kodu alındı"
+  },
+  "engLunaCodeCopied": {
+    "message": "Luna: $1 kodu kopyalandı ($2)"
+  },
+  "engLunaLinkNeeded": {
+    "message": "Luna: $1 hesabınızı bağlayın ($2)"
+  },
+  "engLunaFailed": {
+    "message": "Luna: başarısız ($1)"
+  },
+  "engLunaEmergency": {
+    "message": "Luna: acil durdurma açık"
+  },
+  "engLunaPageDone": {
+    "message": "Luna: sayfa zaten işlendi, yapılacak bir şey yok"
+  },
+  "engLunaPlatformSkipped": {
+    "message": "Luna: $1 platformu atlandı"
+  },
+  "engLunaPageUnreadable": {
+    "message": "Luna: sayfa okunamadı ($1)"
+  },
+  "engLunaUnexpectedLabel": {
+    "message": "Luna: beklenmeyen düğme etiketi ($1)"
+  },
+  "engLunaCodeReceived": {
+    "message": "Luna: $1 için kod alındı"
+  },
+  "engLunaAlreadyClaimed": {
+    "message": "Luna: zaten alınmış ($1)"
+  },
+  "engLunaButtonMissing": {
+    "message": "Luna: düğme bulunamadı ($1)"
+  },
+  "engLunaClickRefused": {
+    "message": "Luna: tıklama reddedildi ($1)"
+  },
+  "engLunaWorkingOn": {
+    "message": "Luna: $1 ($2)…"
+  },
+  "engLunaNoOffer": {
+    "message": "Luna: fırsat bulunamadı"
+  },
+  "engLunaNothingNew": {
+    "message": "Luna: alınacak yeni bir şey yok"
+  },
+  "engLunaWorking": {
+    "message": "Luna: $1…"
+  },
+  "engLunaPagesToDo": {
+    "message": "Luna: $1 sayfa kaldı…"
+  },
+  "engLunaRelogin": {
+    "message": "Luna: Amazon'da yeniden oturum açın"
+  },
+  "engLunaChecking": {
+    "message": "Luna: kontrol ediliyor…"
+  },
+  "engLunaOldDomain": {
+    "message": "Eski alan adı: luna.amazon.* adresine gidin"
+  },
+  "engAmazonNotLoggedIn": {
+    "message": "Amazon'da oturum açılmamış"
+  },
+  "engGoTo": {
+    "message": "$1 adresine gidin"
+  },
+  "engLunaAutoChecking": {
+    "message": "Luna: otomatik kontrol…"
+  },
+  "engGogManualCodes": {
+    "message": "GOG: elle girilecek $1 kod (açılır pencerenin Kodlar sekmesi)"
+  },
+  "engGogNoPendingCode": {
+    "message": "GOG: bekleyen kod yok"
+  },
+  "engGogRedeeming": {
+    "message": "GOG: $1 için kod kullanılıyor…"
+  },
+  "engGogLoginNeeded": {
+    "message": "GOG: oturum açmak gerekli"
+  },
+  "engGogSubmitUnknown": {
+    "message": "GOG: gönder düğmesi tanınmadı"
+  },
+  "engGogClickRefused": {
+    "message": "GOG: tıklama reddedildi"
+  },
+  "engGogAdded": {
+    "message": "GOG: $1 eklendi"
+  },
+  "engGogCodeUsed": {
+    "message": "GOG: kod zaten kullanılmış ($1)"
+  },
+  "engGogCaptcha": {
+    "message": "GOG: captcha'yı elle çözün"
+  },
+  "engGogUnconfirmed": {
+    "message": "GOG: kullanım doğrulanmadı ($1)"
+  },
+  "engGogError": {
+    "message": "GOG: $1"
+  },
+  "engGogAutoRedeem": {
+    "message": "GOG: kodlar otomatik kullanılıyor…"
+  },
+  "engUnsupportedDomain": {
+    "message": "Site desteklenmiyor"
+  },
+  "engError": {
+    "message": "Hata: $1"
+  },
+  "engNotifyEpicWaitingClick": {
+    "message": "Bir Epic penceresi “$1” tıklamasını bekliyor. Sekmede tamamlayın."
+  },
+  "engNotifyPaymentCheck": {
+    "message": "Ödeme sırasında güvenlik kontrolü: lütfen kendiniz işlem yapın."
+  },
+  "engNotifyEpicFound": {
+    "message": "$1 ücretsiz oyun bulundu: $2."
+  },
+  "engNotifyEpicAutoOff": {
+    "message": "$1 yeni ücretsiz oyun. Otomatik alma kapalı: sayfadaki eklenti düğmesini açın ve “Hepsini al”a tıklayın."
+  },
+  "engNotifyEpicRelogin": {
+    "message": "Yeni ücretsiz oyunlar çıktı, ancak Epic'te yeniden oturum açmanız gerekiyor."
+  },
+  "engNotifyUrlNotFound": {
+    "message": "“$1” için adres bulunamadı. Bu oyunu ücretsiz oyunlar sayfasından elle alın."
+  },
+  "engNotifyPurchaseWaiting": {
+    "message": "Bir Epic ödeme penceresi $1 sn'dir onay bekliyor. Takılı kalırsa bir göz atın."
+  },
+  "engNotifyPurchaseStuck": {
+    "message": "Bir Epic ödeme penceresi açık kaldı: elle tamamlayın."
+  },
+  "engNotifyEpicLogin": {
+    "message": "Epic'te oturum açmak gerekli: oturum açın, sonra almayı yeniden başlatın."
+  },
+  "engNotifyCaptcha": {
+    "message": "Captcha veya iki adımlı doğrulama algılandı: sıra sizde."
+  },
+  "engNotifyEpicUnconfirmed": {
+    "message": "“$1” için alma doğrulanmadı: gerekirse elle tamamlayın."
+  },
+  "engNotifyEpicFailed": {
+    "message": "“$1” için başarısız: $2"
+  },
+  "engNotifyEpicCannotClaim": {
+    "message": "“$1” otomatik alınamadı: sayfasından elle alın."
+  },
+  "engNotifyGogLogin": {
+    "message": "GOG'da oturum açmak gerekli."
+  },
+  "engNotifySecurityCheck": {
+    "message": "Güvenlik kontrolü algılandı: lütfen kendiniz işlem yapın."
+  },
+  "engNotifyGogCodesOpen": {
+    "message": "Kullanılacak $1 GOG kodu: gog.com/redeem açılır ve GOG'da oturumunuz açıksa kullanım otomatik yapılır."
+  },
+  "engNotifyGogCodesOpenShort": {
+    "message": "Kullanılacak $1 GOG kodu: gog.com/redeem açılır."
+  },
+  "engNotifyLunaCode": {
+    "message": "“$2” için $1 kodu: $3."
+  },
+  "engNotifyCopied": {
+    "message": "Panoya kopyalandı."
+  },
+  "engNotifyDeadline": {
+    "message": "$1 tarihinden önce kullanın."
+  },
+  "engNotifyPasteAt": {
+    "message": "$1 üzerine yapıştırın."
+  },
+  "engNotifyPasteOnSite": {
+    "message": "$1 sitesine yapıştırın."
+  },
+  "engNotifyLunaLink": {
+    "message": "“$1”: önce Luna ayarlarında $2 hesabınızı bağlayın, sonra yeniden deneyin."
+  },
+  "engNotifyAmazonRelogin": {
+    "message": "Amazon yeniden oturum açmanızı istiyor: oturum açın, alma devam edecek."
+  },
+  "engNotifyLunaOldDomain": {
+    "message": "Eski alan adı. luna.amazon.com$1 adresine (veya ülkenizdeki sürüme, örn. luna.amazon.co.uk) gidin."
+  },
+  "engNotifyAmazonLogin": {
+    "message": "Amazon'da oturum açmak gerekli: Luna'da oturum açın, alma bir sonraki sayfa yüklemesinde başlayacak."
+  },
+  "engNotifyAmazonCaptcha": {
+    "message": "Amazon captcha veya iki adımlı doğrulaması algılandı: sıra sizde."
+  },
+  "engNotifyGogReopen": {
+    "message": "GOG'da oturum açın, sonra gog.com/redeem sayfasını yeniden açın: $1 kod bekliyor."
+  },
+  "engNotifyGogAdded": {
+    "message": "“$1” GOG kitaplığınıza eklendi."
+  },
+  "engNotifyGogCaptcha": {
+    "message": "GOG captcha'sı: çözün, sonra yeniden denemek için gog.com/redeem sayfasını yeniden açın."
+  },
+  "engNotifyGogManual": {
+    "message": "“$1” için kod otomatik kullanılamadı: $2 (panoya kopyalandı). gog.com/redeem adresine girin."
+  },
+  "phoneMobileLabel": {
+    "message": "Epic'in ücretsiz mobil oyunları da (Epic uygulamasında alınır)"
+  },
+  "phoneMobileTitle": {
+    "message": "Epic mobilde ücretsiz: $1"
+  },
+  "mobileInApp": {
+    "message": "Epic uygulamasında"
+  },
+  "launcherButton": {
+    "message": "Free Games Auto-Claimer: açmak için tıklayın, taşımak için sürükleyin"
+  },
+  "launcherThisPage": {
+    "message": "Bu sayfada"
+  },
+  "launcherFreeNow": {
+    "message": "Şu anda ücretsiz"
+  },
+  "launcherSeeAll": {
+    "message": "Tümünü gör"
+  },
+  "launcherFreeLeft": {
+    "message": "$1'de ücretsiz · $2 kaldı"
+  },
+  "launcherFreeNoEnd": {
+    "message": "$1'de ücretsiz · bitiş bilinmiyor"
+  },
+  "launcherCardLeft": {
+    "message": "Ücretsiz · $1 kaldı"
+  },
+  "launcherCardNoEnd": {
+    "message": "Ücretsiz · bitiş bilinmiyor"
+  },
+  "launcherNothing": {
+    "message": "Şu anda ücretsiz oyun yok."
+  },
+  "overlayOwned": {
+    "message": "Bunu zaten $1'de sahipsiniz."
+  },
+  "overlayFreeNow": {
+    "message": "Şu anda $1'de ücretsiz."
+  },
+  "overlayFreeNowUntil": {
+    "message": "Şu anda $1'de ücretsiz, $2 tarihine kadar."
+  },
+  "overlayClaimed": {
+    "message": "Eklenti tarafından alındı."
+  },
+  "overlayClaimedOn": {
+    "message": "Eklenti tarafından $1 tarihinde alındı."
+  },
+  "overlayRecurring": {
+    "message": "Takip etmeye başladığınızdan beri $1 kez dağıtıldı. Bunu bekleyebilirsiniz."
+  },
+  "overlayMissed": {
+    "message": "Daha önce bir kez dağıtıldı ve kaçırdınız. Geri gelebilir."
+  },
+  "overlayMissedOn": {
+    "message": "Daha önce bir kez dağıtıldı ($1) ve kaçırdınız. Geri gelebilir."
+  },
+  "icsCalendarName": {
+    "message": "Ücretsiz oyunlar"
+  },
+  "icsEnding": {
+    "message": "$1 için son bir saat"
+  },
+  "icsEndingSoon": {
+    "message": "$1 için 24 saat kaldı"
+  },
+  "icsStarting": {
+    "message": "Şu anda ücretsiz: $1"
+  },
+  "icsCode": {
+    "message": "$1 kodunu kullanmak için son gün"
+  },
+  "icsExported": {
+    "message": "Dosyada $1 hatırlatma var: takviminizle açın"
+  },
+  "icsNothing": {
+    "message": "Şu anda takvime eklenecek bir şey yok"
+  },
+  "import": {
+    "message": "İçe aktar"
+  },
+  "exported": {
+    "message": "$1 kod ve $2 alma dışa aktarıldı."
+  },
+  "exportedCsv": {
+    "message": "$1 satır dışa aktarıldı."
+  },
+  "importNotOurs": {
+    "message": "Bu dosya bu eklentinin bir dışa aktarımı değil."
+  },
+  "importNoNew": {
+    "message": "Yeni kod yok; ayarlar uygulandı."
+  },
+  "importFailed": {
+    "message": "İçe aktarma başarısız: $1"
+  },
+  "backupHint": {
+    "message": "Yedek, kendiliğinden yeniden oluşmayan her şeyi içerir: alınan oyunlar, geçmişleri, kodlar, istek listeleri, koleksiyon, öğretilen etiketler, ayarlar. Geri yükleme birleştirir: burada zaten olan hiçbir şey kaybolmaz. Telefon uyarısı kaydedilmez, çünkü adresi bir sırdır."
+  },
+  "shortcutsTitle": {
+    "message": "Klavye kısayolları"
+  },
+  "shortcutsBody": {
+    "message": "1 2 3 sekmeleri değiştirir. / arama kutusuna odaklanır. Enter ilk oyunu açar. Esc aramayı temizler."
+  },
+  "undo": {
+    "message": "Geri al"
+  },
+  "undoRemovedCode": {
+    "message": "$1 kodu kaldırıldı."
+  },
+  "copy": {
+    "message": "Kopyala"
+  },
+  "copied": {
+    "message": "Kopyalandı"
+  },
+  "redeemOnGog": {
+    "message": "GOG'da kullan"
+  },
+  "openRedeemPage": {
+    "message": "Kullanım sayfasını aç"
+  },
+  "redeemUnknownHint": {
+    "message": "Bu mağaza için henüz bir kullanım sayfası ölçülmedi. Kodu mağazanın sitesine yapıştırın."
+  },
+  "codesAddTitle": {
+    "message": "Anahtarları elle ekle"
+  },
+  "codesAddHint": {
+    "message": "Her şeyi yapıştırın: başlıklar, madde işaretleri ve boş satırlar yok sayılır."
+  },
+  "codesAddPlaceholder": {
+    "message": "ABCDE-12345-FGHIJ"
+  },
+  "codesAddStore": {
+    "message": "Bu anahtarların mağazası"
+  },
+  "codesAddButton": {
+    "message": "Ekle"
+  },
+  "codesNoneFound": {
+    "message": "Bu metinde anahtar bulunamadı."
+  },
+  "codesAdded": {
+    "message": "$1 anahtar eklendi."
+  },
+  "codesAllKnown": {
+    "message": "Oradaki her anahtar zaten listedeydi."
+  },
+  "remove": {
+    "message": "Kaldır"
+  },
+  "untitledGame": {
+    "message": "Adsız oyun"
+  },
+  "deadlineBefore": {
+    "message": "$1 tarihinden önce kullanın"
+  },
+  "deadlineExpired": {
+    "message": "$1 tarihinden beri süresi doldu"
+  },
+  "deadlineLastDay": {
+    "message": "Son gün: $1"
+  },
+  "deadlineDaysLeft": {
+    "message": "$1 gün kaldı, $2 tarihinden önce"
+  },
+  "claimAllDone": {
+    "message": "Bitti: $1 alındı, $2 sizin için kaldı."
+  },
+  "footPaused": {
+    "message": "Alma, geçişler arasında dinlenir; böylece her sayfada yeniden başlamaz."
+  },
+  "footIdle": {
+    "message": "Bir mağaza açın: alma kendiliğinden başlar."
+  },
+  "diagnostics": {
+    "message": "Tanılama"
+  },
+  "verdictClaimed": {
+    "message": "alındı"
+  },
+  "verdictRedeemed": {
+    "message": "GOG'a eklendi"
+  },
+  "verdictAlreadyRedeemed": {
+    "message": "kod zaten kullanılmış"
+  },
+  "verdictCodePending": {
+    "message": "kullanılacak kod"
+  },
+  "verdictCodeCopied": {
+    "message": "kod kopyalandı"
+  },
+  "verdictNeedsLink": {
+    "message": "bağlanacak hesap"
+  },
+  "verdictNeedsLogin": {
+    "message": "oturum açmak gerekli"
+  },
+  "verdictChallenge": {
+    "message": "kendiniz onaylayın"
+  },
+  "verdictSkipped": {
+    "message": "atlandı"
+  },
+  "verdictBadUrl": {
+    "message": "sayfa bulunamadı"
+  },
+  "verdictFailed": {
+    "message": "başarısız"
+  },
+  "verdictExpired": {
+    "message": "fırsat bitti"
+  },
+  "verdictUpcoming": {
+    "message": "henüz açılmadı"
+  },
+  "verdictUndetermined": {
+    "message": "belirsiz, dokunulmadı"
+  },
+  "verdictQuota": {
+    "message": "mağaza sınırına ulaşıldı"
+  },
+  "reasonAlreadyOwned": {
+    "message": "zaten sahipsiniz"
+  },
+  "reasonAlreadyClaimed": {
+    "message": "zaten alınmış"
+  },
+  "reasonStop": {
+    "message": "kesildi"
+  },
+  "notifyOneTitle": {
+    "message": "Ücretsiz: $1"
+  },
+  "notifyDigestTitle": {
+    "message": "$1 ücretsiz oyun bekliyor"
+  },
+  "notifyEndingTitle": {
+    "message": "Yakında bitiyor: $1"
+  },
+  "notifyEndingBody": {
+    "message": "Almak için $1 kaldı."
+  },
+  "notifyOneStore": {
+    "message": "$1'de ücretsiz"
+  },
+  "notifyOneStoreLeft": {
+    "message": "$1'de ücretsiz · $2 kaldı"
+  },
+  "notifyManyTitle": {
+    "message": "$1 ücretsiz oyun görüldü"
+  },
+  "incidentOneTitle": {
+    "message": "Bir şey bozuldu"
+  },
+  "incidentManyTitle": {
+    "message": "Bakılacak $1 sorun var"
+  },
+  "notifyActionClaim": {
+    "message": "Al"
+  },
+  "notifyActionSnooze": {
+    "message": "Sonra"
+  },
+  "notifyActionJournal": {
+    "message": "Günlüğü aç"
+  },
+  "healthStalled": {
+    "message": "Arka planda izleme $1 çalışmayı bıraktı."
+  },
+  "healthMuted": {
+    "message": "Sisteminiz bu eklentinin bildirimlerini engelliyor."
+  },
+  "notifyManyBody": {
+    "message": "$1 ve $2 tane daha"
+  },
+  "notifyClaimedOne": {
+    "message": "Oyun alındı"
+  },
+  "notifyClaimedMany": {
+    "message": "$1 oyun alındı"
+  },
+  "notifyChallengeTitle": {
+    "message": "Bir fırsat size ihtiyaç duyuyor"
+  },
+  "notifyChallengeBody": {
+    "message": "Bir güvenlik doğrulaması almayı engelliyor. Sekme açık bırakıldı."
+  },
+  "keepableOnlyLabel": {
+    "message": "Yalnızca saklanacak bir şeyi olan oyunlar"
+  },
+  "keepableOnlyHint": {
+    "message": "Ücretsiz oynanabilir (free-to-play) oyunları ve kalıcı bedava ürünleri atlar: alınacak bir şey yok"
+  },
+  "emergency": {
+    "message": "Acil durdurma"
+  },
+  "emergencyHint": {
+    "message": "Her tıklamayı ve her arka plan sekmesini hemen durdurur. Hiçbir şey kaybolmaz: katalog ve kodlarınız yerinde kalır."
+  },
+  "stopAll": {
+    "message": "Her şeyi durdur"
+  },
+  "stoppedBanner": {
+    "message": "Durduruldu. Eklenti hiçbir şeye tıklamıyor."
+  },
+  "resume": {
+    "message": "Sürdür"
+  },
+  "waitingOnYou": {
+    "message": "Sizi bekleyenler"
+  },
+  "horizonUnknown": {
+    "message": "Bitiş tarihi yok"
+  },
+  "horizonToday": {
+    "message": "Bugün bitiyor"
+  },
+  "horizonWeek": {
+    "message": "Bu hafta"
+  },
+  "horizonLater": {
+    "message": "Daha sonra"
+  },
+  "changedSome": {
+    "message": "En son baktığınızdan beri $1 yeni"
+  },
+  "changedNone": {
+    "message": "Yeni bir şey yok. Kontrol: $1."
+  },
+  "alreadyYours": {
+    "message": "$2 tarihinden beri $1'de sizin"
+  },
+  "dropUnsupported": {
+    "message": "kendiniz açın"
+  },
+  "dropUnknownStore": {
+    "message": "mağaza belirlenemedi"
+  },
+  "dropDisabled": {
+    "message": "mağaza kapalı"
+  },
+  "dropBelow": {
+    "message": "eşiğinizin altında"
+  },
+  "dropNoWorth": {
+    "message": "fiyat bilinmiyor"
+  },
+  "dropNothingToKeep": {
+    "message": "zaten ücretsiz, alınacak bir şey yok"
+  },
+  "dropAlreadyOwned": {
+    "message": "zaten sizin"
+  },
+  "dropExtra": {
+    "message": "DLC veya oyun içi öğe"
+  },
+  "dropExcluded": {
+    "message": "asla listenizdeki başlık"
+  },
+  "dropNoPage": {
+    "message": "açılacak sayfa yok"
+  },
+  "neverThis": {
+    "message": "İlgilenmiyorum — bu oyunu asla alma"
+  },
+  "undoNever": {
+    "message": "$1 asla alınmayacak."
+  },
+  "retryNow": {
+    "message": "Yeniden dene"
+  },
+  "copyReport": {
+    "message": "Rapor"
+  },
+  "reportCopied": {
+    "message": "Kopyalandı"
+  },
+  "copyReportHint": {
+    "message": "Bu hatanın bir raporunu kopyalayın: sayfanın gösterdiği şey, bir mesaja yapıştırmak için"
+  },
+  "autTitle": {
+    "message": "Özerklik"
+  },
+  "autOn": {
+    "message": "Kendi kendine alır"
+  },
+  "autPartial": {
+    "message": "Kendi kendine alır, frenlerle"
+  },
+  "autOff": {
+    "message": "Kendi kendine almaz"
+  },
+  "autWhyOff": {
+    "message": "Otomatik alma kapalı."
+  },
+  "autWhyStopped": {
+    "message": "Acil durdurma açık."
+  },
+  "autWhyClosed": {
+    "message": "Chrome açık kalmalı: arka plan izni kapalı."
+  },
+  "autWhySessions": {
+    "message": "Oturum kapalı: $1."
+  },
+  "autWhyChallenges": {
+    "message": "$1 bir insan doğrulaması istedi. Eklenti bunu asla çözmez."
+  },
+  "autCounts": {
+    "message": "Son $1 gün: $2 izleme ile, $3 sizin isteğinizle."
+  },
+  "skipNeedsBaseLabel": {
+    "message": "Temel oyuna sahip değilsem DLC'yi atla"
+  },
+  "skipNeedsBaseHint": {
+    "message": "Deneme yok, sorgu yok, uyarı yok, listeden gizli. Yalnızca Steam kitaplığınız içe aktarıldıktan sonra."
+  },
+  "dropNeedsBase": {
+    "message": "Temel oyun gerekli"
+  },
+  "minScoreLabel": {
+    "message": "En düşük Steam puanı"
+  },
+  "minScoreValue": {
+    "message": "%$1 olumlu"
+  },
+  "minScoreOff": {
+    "message": "yok"
+  },
+  "minScoreHint": {
+    "message": "Bu puanın altındaki oyun kendi kendine alınmaz, ama nedeniyle birlikte listede kalır ve tek dokunuşla alınabilir. 20'den az incelemede puan sayılmaz."
+  },
+  "skipAdultLabel": {
+    "message": "Yetişkin içeriğini atla"
+  },
+  "skipAdultHint": {
+    "message": "Steam sayfasında belirtildiği gibi yalnızca yetişkinlere yönelik cinsel içerik veya sık çıplaklık. Steam'in hakkında bir şey söylemediği oyun asla atlanmaz."
+  },
+  "skipTagsLabel": {
+    "message": "Kaçınılacak etiketler"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "Erken Erişim"
+  },
+  "tagPresetHorror": {
+    "message": "Korku"
+  },
+  "tagPresetGore": {
+    "message": "Gore"
+  },
+  "tagPresetAnime": {
+    "message": "Anime"
+  },
+  "tagPresetVisualNovel": {
+    "message": "Görsel roman"
+  },
+  "tagPresetIdle": {
+    "message": "Idle / tıklamalı"
+  },
+  "tagPresetGambling": {
+    "message": "Kumar"
+  },
+  "dropLowScore": {
+    "message": "Steam puanı en düşük değerinizin altında"
+  },
+  "dropAdult": {
+    "message": "Yetişkin içeriği"
+  },
+  "dropTag": {
+    "message": "Kaçındığınız etiket"
+  },
+  "claimAnywayTitle": {
+    "message": "Yine de al"
+  },
+  "welcomeTitle": {
+    "message": "Hoş geldiniz: üç adım ve kendi kendine çalışır"
+  },
+  "welcomeProgress": {
+    "message": "$1 / $2"
+  },
+  "welcomeStoresTitle": {
+    "message": "Mağazalarınızda oturum açın"
+  },
+  "welcomeStoresHint": {
+    "message": "Kendi oturumlarınızla alır: hiçbir şey tarayıcınızdan çıkmaz. Oturum açın, sonra kontrol edin."
+  },
+  "welcomeTestTitle": {
+    "message": "Hiçbir şey almadan dene"
+  },
+  "welcomeTestHint": {
+    "message": "Her mağaza için ücretsiz bir oyunun sayfasını açar ve tıklayacağı düğmeyi arar. Hiçbir şeye tıklanmaz."
+  },
+  "welcomeTestResult": {
+    "message": "$2 mağazadan $1 tanesi hazır"
+  },
+  "welcomeTestAttention": {
+    "message": "Bakılması gereken: $1. Ayarlar'a bakın."
+  },
+  "welcomeTestNone": {
+    "message": "Şu anda açılacak ücretsiz oyun yok. Bir mağaza sunduğunda yeniden deneyin."
+  },
+  "welcomeFirstTitle": {
+    "message": "İlk oyununuzu alın"
+  },
+  "welcomeFirstHint": {
+    "message": "Oturum açtığınız mağazalarda şu anda ücretsiz olanları alır."
+  },
+  "welcomeFirstDone": {
+    "message": "Kitaplığınızda: $1"
+  },
+  "welcomeAllDone": {
+    "message": "Her şey hazır: eklenti artık kendi kendine izliyor."
+  },
+  "welcomeClose": {
+    "message": "Rehberi atla"
+  },
+  "welcomeFinish": {
+    "message": "Hepsi tamam"
+  },
+  "tallyBestMonth": {
+    "message": "en iyi ay: $1, $2 ile"
+  },
+  "tallyMainStore": {
+    "message": "çoğunlukla $1"
+  },
+  "journalTitle": {
+    "message": "İzleme günlüğü"
+  },
+  "journalSub": {
+    "message": "İzleyicinin yaptığı son 500 şey, yeniden başlatmalar boyunca saklanır. Bir service worker durduğunda konsolunu da götürür; bu yüzden geceyi atlatan tek iz budur."
+  },
+  "journalInfo": {
+    "message": "bilgi"
+  },
+  "journalWarn": {
+    "message": "uyarılar"
+  },
+  "journalError": {
+    "message": "hatalar"
+  },
+  "journalLevelAll": {
+    "message": "Her şey"
+  },
+  "journalLevelWarn": {
+    "message": "Uyarılar ve hatalar"
+  },
+  "journalLevelError": {
+    "message": "Yalnızca hatalar"
+  },
+  "journalSearch": {
+    "message": "Ara"
+  },
+  "journalRefresh": {
+    "message": "Yenile"
+  },
+  "journalCopy": {
+    "message": "Kopyala"
+  },
+  "journalCopied": {
+    "message": "Kopyalandı"
+  },
+  "journalCopyFailed": {
+    "message": "Kopyalama reddedildi"
+  },
+  "journalDownload": {
+    "message": "İndir"
+  },
+  "journalClear": {
+    "message": "Temizle"
+  },
+  "journalWhen": {
+    "message": "Ne zaman"
+  },
+  "journalLevel": {
+    "message": "Düzey"
+  },
+  "journalWhat": {
+    "message": "Ne oldu"
+  },
+  "journalEmpty": {
+    "message": "Henüz bir şey kaydedilmedi. İzleyici her uyanışta buraya yazar."
+  },
+  "journalNoMatch": {
+    "message": "Hiçbir kayıt bu filtreyle eşleşmiyor."
+  },
+  "journalNote": {
+    "message": "İndirilen dosyayı hata raporuna ekleyin: olayların olduğu sırayla okunur."
+  },
+  "historyTitle": {
+    "message": "Geçmiş"
+  },
+  "historySub": {
+    "message": "Neler geçti, alındı veya kaçırıldı. Her fırsat bittiğinde dondurulur, bu yüzden katalog temizliğinden etkilenmez."
+  },
+  "historyTaken": {
+    "message": "alınan"
+  },
+  "historyMissed": {
+    "message": "kaçırılan"
+  },
+  "historyUnknown": {
+    "message": "belirsiz"
+  },
+  "historySearch": {
+    "message": "Başlık ara"
+  },
+  "historyRefresh": {
+    "message": "Yenile"
+  },
+  "historyDownload": {
+    "message": "CSV indir"
+  },
+  "historyGame": {
+    "message": "Oyun"
+  },
+  "historyStore": {
+    "message": "Mağaza"
+  },
+  "historyOutcome": {
+    "message": "Sonuç"
+  },
+  "historyRate": {
+    "message": "Değerlendirilen fırsatların %$1'i hesabınıza geçti. Kaçırılan: $2 değerinde."
+  },
+  "historyRateNone": {
+    "message": "Henüz bir şey bitmedi. Bir fırsat sona erdiğinde tekrar gelin."
+  },
+  "historyEmpty": {
+    "message": "Bu sürüm kurulduğundan beri hiçbir fırsat bitmedi."
+  },
+  "historyNoMatch": {
+    "message": "Hiçbir kayıt bu filtrelerle eşleşmiyor."
+  },
+  "historyNote": {
+    "message": "Salt okunur. Biten son 1000 fırsat için saklanır."
+  },
+  "historyRecurring": {
+    "message": "Geri gelenler"
+  },
+  "historyRecurringSub": {
+    "message": "Bu eklentinin birden fazla kez fırsat olarak gördüğü başlıklar. Bunları satın almak yerine bekleyebilirsiniz."
+  },
+  "historyTimes": {
+    "message": "Kez"
+  },
+  "historyLastSeen": {
+    "message": "Son görülme"
+  },
+  "openJournal": {
+    "message": "İzleme günlüğü"
+  },
+  "navJournal": {
+    "message": "Günlük"
+  },
+  "dashboardOpen": {
+    "message": "Tam boyutta, sekmede aç"
+  },
+  "dashboardTitle": {
+    "message": "Free Games — pano"
+  },
+  "openHistory": {
+    "message": "Geçmiş"
+  },
+  "canaryStreak": {
+    "message": "Arka arkaya $1 hata"
+  },
+  "canaryAck": {
+    "message": "Görüldü"
+  },
+  "canaryHint": {
+    "message": "Bu mağaza büyük olasılıkla sayfasını değiştirdi. Alma, artan aralıklarla yeniden denenir; yukarıdaki mesaj motorun neyi bulamadığını söyler."
+  },
+  "teachAsk": {
+    "message": "Hangi düğmeye tıklanmalıydı?"
+  },
+  "teachRefused": {
+    "message": "Bu etiket paradan söz ediyor. Öğrenilemez."
+  },
+  "teachLearned": {
+    "message": "Öğrenildi: $1."
+  },
+  "teachForget": {
+    "message": "unut"
+  },
+  "syncCodesLabel": {
+    "message": "Bekleyen kodlarımı yedekle"
+  },
+  "syncCodesHint": {
+    "message": "Bunları tarayıcı hesabınıza kopyalar, böylece yeniden kurulumda geri gelir. Başka hiçbir şey kopyalanmaz."
+  },
+  "syncCodesState": {
+    "message": "$1 kod yedeklendi"
+  },
+  "syncCodesEmpty": {
+    "message": "Henüz yedeklenen bir şey yok."
+  },
+  "syncLibraryLabel": {
+    "message": "Diğer bilgisayarlarımda aldığım oyunları tanı"
+  },
+  "syncLibraryHint": {
+    "message": "Alınan her oyunun adını ve mağazasını tarayıcı hesabınıza kopyalar, böylece başka bir bilgisayar zaten alınmış olanı yeniden açmaz. Her bilgisayarda açın; kapatmak kopyayı siler."
+  },
+  "syncLibraryState": {
+    "message": "Diğer bilgisayarlarınızla paylaşılan $1 oyun"
+  },
+  "syncLibraryEmpty": {
+    "message": "Henüz paylaşılan bir şey yok."
+  },
+  "syncUnavailable": {
+    "message": "Bu tarayıcıda kullanılabilir bir eşitleme depolaması yok."
+  },
+  "durationSeconds": {
+    "message": "$1 sn"
+  },
+  "sentinelTitle": {
+    "message": "Yedek izleme"
+  },
+  "sentinelSub": {
+    "message": "Bir veya daha fazla keşif kaynağı arka arkaya üç kez başarısız oldu. Bu sekme açık kaldığı sürece onları güvenilir bir saatle yeniden dener; arka plan izleyicisi bunu yapamaz, çünkü üç hata bir kaynağı saatlerce uyutur. Sekmeyi kapatın, her şey normale döner."
+  },
+  "sentinelWhy": {
+    "message": "Bu sekme neden açık"
+  },
+  "sentinelJournal": {
+    "message": "İzleyici ne yapıyor"
+  },
+  "sentinelNote": {
+    "message": "Bu asla varsayılan mod olmaz. Burada hiçbir şey olağan izlemeyi askıya almaz ve sekmeyi — ya da tüm tarayıcıyı — kapatmak temizlenecek hiçbir şey bırakmaz."
+  },
+  "sentinelTryNow": {
+    "message": "Şimdi yeniden dene"
+  },
+  "sentinelClose": {
+    "message": "Kapat"
+  },
+  "sentinelTrying": {
+    "message": "Yeniden deneniyor…"
+  },
+  "sentinelNextTry": {
+    "message": "Sonraki deneme: $1 sonra"
+  },
+  "sentinelAttempts": {
+    "message": "Açıldığından beri $1 deneme"
+  },
+  "sentinelRecovered": {
+    "message": "$1 geri geldi. Olağan izleme yine yeterli — bu sekmeyi kapatabilirsiniz."
+  },
+  "sentinelNothingFailing": {
+    "message": "Hiçbir kaynak başarısız olmuyor. Zorlanacak bir şey yok ve hiçbir şey istenmiyor."
+  },
+  "sentinelStillFailing": {
+    "message": "Arka arkaya $1 hata"
+  },
+  "sentinelBack": {
+    "message": "geri geldi"
+  },
+  "sentinelLastSuccess": {
+    "message": "Son başarı: $1"
+  },
+  "sentinelNeverSucceeded": {
+    "message": "Henüz hiç başarılı olmadı."
+  },
+  "openSentinel": {
+    "message": "Yedek izleme"
+  },
+  "sentinelBanner": {
+    "message": "$1 başarısız olmaya devam ediyor"
+  },
+  "sentinelBannerHint": {
+    "message": "Üç hatadan sonra bir kaynak saatlerce uyur. Yedek sekme siz izlerken yeniden dener."
+  },
+  "openCollection": {
+    "message": "Koleksiyonum"
+  },
+  "collectionTitle": {
+    "message": "Koleksiyonum"
+  },
+  "collectionSub": {
+    "message": "Steam, GOG ve Epic'te sahip olduğunuz her şey, kendi oturumunuzla ve salt okunur olarak okunur; ayrıca eklentinin aldıkları. Hiçbir şey tarayıcınızdan çıkmaz ve siz istemedikçe hiçbir şey okunmaz."
+  },
+  "collectionTitles": {
+    "message": "Başlıklar"
+  },
+  "collectionDuplicates": {
+    "message": "Birden çok mağazada"
+  },
+  "collectionClaimed": {
+    "message": "Eklentinin aldıkları"
+  },
+  "collectionSearch": {
+    "message": "Oyun ara"
+  },
+  "collectionAllStores": {
+    "message": "Tüm mağazalar"
+  },
+  "collectionKindLabel": {
+    "message": "Tür"
+  },
+  "collectionKindGames": {
+    "message": "Oyunlar"
+  },
+  "collectionKindDlc": {
+    "message": "DLC"
+  },
+  "collectionKindAll": {
+    "message": "Hepsi"
+  },
+  "collectionSortLabel": {
+    "message": "Sıralama"
+  },
+  "collectionSortTitle": {
+    "message": "Başlığa göre"
+  },
+  "collectionSortSince": {
+    "message": "Önce en yeniler"
+  },
+  "collectionSortStores": {
+    "message": "En çok mağazada olanlar"
+  },
+  "collectionDuplicatesOnly": {
+    "message": "Yalnızca yinelenenler"
+  },
+  "collectionImportAll": {
+    "message": "Hepsini içe aktar"
+  },
+  "collectionImport": {
+    "message": "İçe aktar"
+  },
+  "collectionReimport": {
+    "message": "Yeniden içe aktar"
+  },
+  "collectionImporting": {
+    "message": "İçe aktarılıyor…"
+  },
+  "collectionBusy": {
+    "message": "Bir içe aktarma zaten çalışıyor."
+  },
+  "collectionCopyReport": {
+    "message": "Raporu kopyala"
+  },
+  "collectionReportCopied": {
+    "message": "Kopyalandı"
+  },
+  "collectionCopyFailed": {
+    "message": "Kopyalama reddedildi"
+  },
+  "collectionSignIn": {
+    "message": "Oturum aç"
+  },
+  "collectionNever": {
+    "message": "Hiç içe aktarılmadı"
+  },
+  "collectionStateOk": {
+    "message": "İçe aktarıldı: $1"
+  },
+  "collectionStateLoggedOut": {
+    "message": "Oturum açık değil: oturum açın, sonra yeniden içe aktarın."
+  },
+  "collectionStateShape": {
+    "message": "Beklenmeyen yanıt: raporu kopyalayıp gönderin, neyin değiştiğini söyler."
+  },
+  "collectionStateError": {
+    "message": "Başarısız: $1"
+  },
+  "collectionStateStale": {
+    "message": "İçe aktarma yarıda kesildi: yeniden içe aktarın."
+  },
+  "collectionKept": {
+    "message": "$1 tarihli liste hâlâ gösteriliyor."
+  },
+  "collectionAmazonState": {
+    "message": "Yalnızca eklentinin aldıkları: Amazon'un kendi kitaplığı henüz okunmuyor."
+  },
+  "collectionColTitle": {
+    "message": "Oyun"
+  },
+  "collectionColStores": {
+    "message": "Mağazalar"
+  },
+  "collectionColSince": {
+    "message": "Tarihten beri"
+  },
+  "collectionEmpty": {
+    "message": "Henüz bir şey yok: yukarıdan bir mağazayı içe aktarın."
+  },
+  "collectionNoMatch": {
+    "message": "Hiçbir oyun eşleşmiyor."
+  },
+  "collectionNote": {
+    "message": "Steam: sahip olunan oyunlar ve herkese açık adları. GOG: hesabınızın oyun listesi. Epic: ücretsiz oyunlar dahil sipariş geçmişiniz (orada bir DLC oyun gibi görünür). İki mağazada bulunan bir başlık adıyla eşleştirilir: bu bir ipucudur, kanıt değil ve hiçbir şey bunu bir alma kararı için kullanmaz. Buna karşılık bir mağazanın sahip olduğunuzu söylediği şey, fırsatının yeniden açılmasını engeller: tam kimlik numarasıyla, asla adla değil."
+  },
+  "mirrorRead": {
+    "message": "Steam oynama süresini oku"
+  },
+  "mirrorReading": {
+    "message": "Steam oynama süreniz okunuyor..."
+  },
+  "mirrorDenied": {
+    "message": "İzin reddedildi. Hiçbir şey okunmadı."
+  },
+  "mirrorDone": {
+    "message": "$1 oyun okundu."
+  },
+  "mirrorFailed": {
+    "message": "Okunamadı: $1"
+  },
+  "bridgeSend": {
+    "message": "Yerel köprüye gönder"
+  },
+  "bridgeSending": {
+    "message": "Yerel köprüye gönderiliyor..."
+  },
+  "bridgeDenied": {
+    "message": "İzin reddedildi. Hiçbir şey gönderilmedi."
+  },
+  "bridgeDone": {
+    "message": "$1 konumuna yazıldı"
+  },
+  "bridgeFailed": {
+    "message": "Köprüye ulaşılamıyor: $1"
+  },
+  "backlogColStatus": {
+    "message": "Birikmiş oyunlar"
+  },
+  "backlogFilterLabel": {
+    "message": "Birikmiş durumuna göre filtrele"
+  },
+  "backlogAll": {
+    "message": "Her durum"
+  },
+  "backlogUntouched": {
+    "message": "Ayarlanmadı"
+  },
+  "backlogToTry": {
+    "message": "Denenecek"
+  },
+  "backlogPlaying": {
+    "message": "Oynanıyor"
+  },
+  "backlogDone": {
+    "message": "Bitirildi"
+  },
+  "backlogDropped": {
+    "message": "Bırakıldı"
+  },
+  "backlogSurprise": {
+    "message": "Benim için birini seç"
+  },
+  "backlogNothingToTry": {
+    "message": "Henüz denenecek olarak işaretlenen bir şey yok."
+  },
+  "backlogPicked": {
+    "message": "Bu akşam: $1"
+  },
+  "collectionUntitled": {
+    "message": "Adsız (#$1)"
+  },
+  "collectionClaimedTag": {
+    "message": "eklenti tarafından alındı"
+  },
+  "collectionLaunch": {
+    "message": "Steam'de başlat"
+  },
+  "steamAutoLabel": {
+    "message": "Steam de"
+  },
+  "steamAutoHint": {
+    "message": "Varsayılan olarak kapalı: Steam'in sözleşmesi bunu yasaklıyor"
+  },
+  "steamAutoWarn": {
+    "message": "Steam Abone Sözleşmesi (bölüm 4.C), Steam ile etkileşen betikleri yasaklar ve Valve bunun için bir hesabı önceden haber vermeden kapatabilir (4.D). Eklenti yalnızca Steam'in kendisinin saklanabilir ücretsiz olarak işaretlediği fırsatları, döngü başına bir tane ve yavaşça ekler; ama risk tamamen sürer ve tüm Steam hesabınızı kapsar."
+  },
+  "steamAutoAccept": {
+    "message": "Yine de aç"
+  },
+  "steamAutoCancel": {
+    "message": "İptal"
+  },
+  "storeSteamAuto": {
+    "message": "otomatik, riski size ait"
+  },
+  "sessionsCheck": {
+    "message": "Oturumları kontrol et"
+  },
+  "sessionsChecking": {
+    "message": "Kontrol ediliyor..."
+  },
+  "sessionsChecked": {
+    "message": "kontrol edildi $1"
+  },
+  "sessionsNever": {
+    "message": "hiç kontrol edilmedi"
+  },
+  "sessionIn": {
+    "message": "oturum açık"
+  },
+  "sessionOut": {
+    "message": "oturum kapalı"
+  },
+  "sessionUnknown": {
+    "message": "bilinmiyor"
+  },
+  "sessionNever": {
+    "message": "henüz kontrol edilmedi"
+  },
+  "sessionSignIn": {
+    "message": "Oturum aç"
+  },
+  "densityLabel": {
+    "message": "Yoğunluk"
+  },
+  "densityCosy": {
+    "message": "Rahat"
+  },
+  "densityCompact": {
+    "message": "Sıkı"
+  },
+  "dryRunButton": {
+    "message": "Almayı test et"
+  },
+  "dryRunRunning": {
+    "message": "Test ediliyor..."
+  },
+  "dryRunHint": {
+    "message": "Her mağazadan ücretsiz bir oyunun sayfasını arka planda açar ve eklentinin orada doğru düğmeyi bulup bulmadığını kontrol eder. Hiçbir şeye tıklanmaz."
+  },
+  "dryRunWhen": {
+    "message": "test edildi $1"
+  },
+  "dryRunNever": {
+    "message": "hiç test edilmedi"
+  },
+  "dryRunStopped": {
+    "message": "Acil durdurma açık: hiçbir şey açılmadı."
+  },
+  "dryRunNoStore": {
+    "message": "Test edilecek mağaza yok: takip ettiğiniz mağazaların hiçbiri otomatik alınmıyor."
+  },
+  "dryStateReady": {
+    "message": "düğme bulundu"
+  },
+  "dryStateOwned": {
+    "message": "sayfa tanındı"
+  },
+  "dryStateLogin": {
+    "message": "oturum açmak gerekli"
+  },
+  "dryStateChallenge": {
+    "message": "robot kontrolü"
+  },
+  "dryStateNoButton": {
+    "message": "düğme yok"
+  },
+  "dryStateRefused": {
+    "message": "reddedildi"
+  },
+  "dryStateWrongPage": {
+    "message": "yanlış sayfa"
+  },
+  "dryStateNothing": {
+    "message": "test edilecek bir şey yok"
+  },
+  "dryStateError": {
+    "message": "test başarısız"
+  },
+  "dryStateRunning": {
+    "message": "test ediliyor..."
+  },
+  "dryTextReady": {
+    "message": "“$1”, $2 üzerinde tıklanırdı."
+  },
+  "dryTextOwned": {
+    "message": "$1 zaten kitaplığınızda ve sayfa beklendiği gibi bunu söylüyor."
+  },
+  "dryTextLogin": {
+    "message": "Bu mağazada oturum açın, sonra testi yeniden çalıştırın."
+  },
+  "dryTextChallenge": {
+    "message": "Mağaza bir güvenlik kontrolü gösteriyor: bir kez kendiniz açın."
+  },
+  "dryTextNoButton": {
+    "message": "$1 sayfasında bilinen bir düğme yok. Mağaza büyük olasılıkla sayfasını değiştirdi."
+  },
+  "dryTextRefused": {
+    "message": "“$1” düğmesi güvenlik kontrollerince reddedilirdi."
+  },
+  "dryTextWrongPage": {
+    "message": "$1 bağlantısı mağaza sayfasına gitmiyor."
+  },
+  "dryTextNothing": {
+    "message": "Bu mağazada şu anda ücretsiz oyun yok."
+  },
+  "dryTextError": {
+    "message": "Test tamamlanmadı: $1"
+  },
+  "dryErrorNoAnswer": {
+    "message": "sayfa yanıt vermedi."
+  },
+  "dryErrorLoad": {
+    "message": "sayfa yüklenmeyi bitirmedi."
+  },
+  "dryErrorSteamAge": {
+    "message": "Steam yaşınızı soruyor. Sayfayı bir kez kendiniz açın."
+  },
+  "dryErrorEngineAbsent": {
+    "message": "eklenti sayfada başlamadı."
+  },
+  "dryErrorEngineSilent": {
+    "message": "eklenti sayfada yanıt vermedi."
+  },
+  "drySeen": {
+    "message": "Görülen düğmeler: $1"
+  },
+  "justNow": {
+    "message": "az önce"
+  },
+  "recapLabel": {
+    "message": "Perşembe akşamı özeti"
+  },
+  "recapHint": {
+    "message": "Haftada bir, Epic'in yeni oyunlarından sonra: neler alındı, size ne kaldı, neler kaçırıldı"
+  },
+  "phoneRecapLabel": {
+    "message": "Perşembe akşamı özeti de"
+  },
+  "recapTitle": {
+    "message": "Ücretsiz oyunlar haftanız"
+  },
+  "recapTitleOne": {
+    "message": "Haftanız: 1 oyun alındı"
+  },
+  "recapTitleMany": {
+    "message": "Haftanız: $1 oyun alındı"
+  },
+  "recapClaimed": {
+    "message": "Alınan: $1"
+  },
+  "recapClaimedWorth": {
+    "message": "Alınan: $1 ($2 değerinde)"
+  },
+  "recapManual": {
+    "message": "Sizin almanız gereken: $1"
+  },
+  "recapMissed": {
+    "message": "Kaçırılan: $1"
+  },
+  "recapNext": {
+    "message": "Yakında: $1"
+  },
+  "wishGogTitle": {
+    "message": "GOG istek listenizde: oradan kaldırın, yoksa bir sonraki içe aktarmada geri gelir"
+  },
+  "cmdOpenPopup": {
+    "message": "Eklentiyi aç"
+  },
+  "cmdOpenDashboard": {
+    "message": "Panoyu aç"
+  },
+  "cmdCheckNow": {
+    "message": "Ücretsiz oyunları kontrol et"
+  },
+  "shortcutsHint": {
+    "message": "Tarayıcının herhangi bir sayfasından çalışırlar. Arka planda bir kontrol çalışır: yeni oyunlar bildirim olarak gelir."
+  },
+  "shortcutsEdit": {
+    "message": "Kısayolları değiştir"
+  },
+  "shortcutNone": {
+    "message": "ayarlanmadı"
+  },
+  "shortcutsCount": {
+    "message": "$1 etkin"
+  },
+  "phoneServiceLabel": {
+    "message": "Hizmet"
+  },
+  "phoneUrlLabelDiscord": {
+    "message": "Discord webhook adresi"
+  },
+  "phoneTokenLabelTelegram": {
+    "message": "Bot jetonu (@BotFather'dan)"
+  },
+  "phoneChatLabel": {
+    "message": "Sohbet: sayısal kimliğiniz veya @kanal"
+  },
+  "phoneSecretHintDiscord": {
+    "message": "Kanal ayarları, Entegrasyonlar, Webhook'lar, Yeni webhook, URL'yi kopyala. Adresi bilen herkes kanala yazabilir: gizli tutun. Hiçbir kullanım kodu asla gönderilmez."
+  },
+  "phoneSecretHintTelegram": {
+    "message": "@BotFather ile bir bot oluşturun, ona bir mesaj gönderin, sonra kimliğinizi girin (@userinfobot verir). Jeton bu tarayıcıda kalır. Hiçbir kullanım kodu asla gönderilmez."
+  },
+  "phoneInvalidDiscord": {
+    "message": "Geçersiz adres: https://discord.com/api/webhooks/… olmalı"
+  },
+  "phoneInvalidTelegram": {
+    "message": "Hem bot jetonu hem sohbet gerekli"
+  },
+  "phoneSentTo": {
+    "message": "Test gönderildi: $1'e bakın"
+  },
+  "chartTitle": {
+    "message": "Alınan oyunlar, ay ay"
+  },
+  "chartTable": {
+    "message": "Tablo olarak göster"
+  },
+  "chartOne": {
+    "message": "1 oyun"
+  },
+  "chartMany": {
+    "message": "$1 oyun"
+  },
+  "chartWorth": {
+    "message": "değeri $1"
+  },
+  "chartMonth": {
+    "message": "Ay"
+  },
+  "chartGames": {
+    "message": "Oyunlar"
+  },
+  "chartValue": {
+    "message": "Değer"
+  },
+  "codeRemindTitleOne": {
+    "message": "$2 kullanılacak bir $1 kodu"
+  },
+  "codeRemindTitleMany": {
+    "message": "Yakında kullanılacak $1 kod"
+  },
+  "codeRemindToday": {
+    "message": "bugün"
+  },
+  "codeRemindTomorrow": {
+    "message": "yarına kadar"
+  },
+  "codeRemindDays": {
+    "message": "$1 gün içinde"
+  },
+  "codeRemindLine": {
+    "message": "$1: $3 tarihinden önce $2'de kullanın"
+  },
+  "codeRemindWhere": {
+    "message": "Kod, Kodlar sekmesinde."
+  },
+  "codeRemindWhereMany": {
+    "message": "Kodlar, Kodlar sekmesinde."
+  },
+  "shortcutsInPopup": {
+    "message": "Açılır pencerede:"
+  },
+  "importRestoredAll": {
+    "message": "Geri yüklendi: $1 alınan oyun, $2 kod, $3 istek eklendi. Gerisi zaten buradaydı."
+  },
+  "weekendsTitle": {
+    "message": "Bu hafta sonu ücretsiz deneyin"
+  },
+  "weekendsOpen": {
+    "message": "$1'i Steam'de aç"
+  },
+  "weekendsPrice": {
+    "message": "sonra $1"
+  },
+  "weekendsPriceDiscount": {
+    "message": "-%$1 · $2"
+  },
+  "weekendsUntil": {
+    "message": "$1 tarihine kadar"
+  },
+  "weekendsLabel": {
+    "message": "Steam ücretsiz hafta sonları"
+  },
+  "weekendsToggleHint": {
+    "message": "Birkaç gün ücretsiz oynanacak oyunlar. Saklanacak bir şey yok: eklenti bunları gösterir, almaz."
+  },
+  "heroLabel": {
+    "message": "Başlangıçtan beri tasarruf"
+  },
+  "heroGamesOne": {
+    "message": "1 oyun alındı"
+  },
+  "heroGamesMany": {
+    "message": "$1 oyun alındı"
+  },
+  "heroGamesPriced": {
+    "message": "$1 oyun alındı, $2 tanesinin fiyatı biliniyor"
+  },
+  "heroThisMonth": {
+    "message": "bu ay +$1"
+  },
+  "autoBackupLabel": {
+    "message": "Otomatik haftalık yedek"
+  },
+  "autoBackupHint": {
+    "message": "İndirilenler/free-games-claimer klasörüne kaydedilir, son 4 tanesi saklanır. Chrome'dan indirmelere erişim ister."
+  },
+  "autoBackupState": {
+    "message": "Son yedek: $1 · saklanan dosya: $2"
+  },
+  "autoBackupNone": {
+    "message": "Henüz yedek yok."
+  },
+  "autoBackupFailed": {
+    "message": "Son deneme başarısız: $1. Birkaç saat sonra yeniden denenecek."
+  },
+  "autoBackupDone": {
+    "message": "Yedek kaydedildi: $1"
+  },
+  "autoBackupRunning": {
+    "message": "İlk yedek…"
+  },
+  "autoBackupShow": {
+    "message": "Dosyayı göster"
+  },
+  "steamScore1": {
+    "message": "Aşırı Olumsuz"
+  },
+  "steamScore2": {
+    "message": "Çok Olumsuz"
+  },
+  "steamScore3": {
+    "message": "Olumsuz"
+  },
+  "steamScore4": {
+    "message": "Genel Olarak Olumsuz"
+  },
+  "steamScore5": {
+    "message": "Karışık"
+  },
+  "steamScore6": {
+    "message": "Genel Olarak Olumlu"
+  },
+  "steamScore7": {
+    "message": "Olumlu"
+  },
+  "steamScore8": {
+    "message": "Çok Olumlu"
+  },
+  "steamScore9": {
+    "message": "Aşırı Olumlu"
+  },
+  "ratingShort": {
+    "message": "%$1 olumlu"
+  },
+  "ratingLong": {
+    "message": "$1 · %$2"
+  },
+  "ratingTitle": {
+    "message": "Steam incelemeleri, tüm diller: $1 — $3 incelemenin %$2'i olumlu"
+  },
+  "ratingLine": {
+    "message": "Steam: $1 (%$2)"
+  },
+  "ratingsLabel": {
+    "message": "Steam puanları"
+  },
+  "ratingsHint": {
+    "message": "Steam oyuncularının ne düşündüğü, her ücretsiz oyunun yanında ve bildiriminde; “tuzak mı iyi fırsat mı?” notu (A'dan D'ye) ve gerekçeleriyle. store.steampowered.com adresinden, çerezsiz okunur."
+  },
+  "ctxWishMenu": {
+    "message": "Bu oyun ücretsiz olduğunda beni bilgilendir"
+  },
+  "ctxWishAdded": {
+    "message": "İstek listenize eklendi: $1"
+  },
+  "ctxWishAlready": {
+    "message": "Zaten istek listenizde: $1"
+  },
+  "ctxWishBody": {
+    "message": "Takip ettiğiniz herhangi bir mağazada ücretsiz olur olmaz bilgilendirileceksiniz."
+  },
+  "ctxWishFreeNow": {
+    "message": "Şu anda $1'de ücretsiz!"
+  },
+  "ctxWishFailTitle": {
+    "message": "Oyun adı bulunamadı"
+  },
+  "ctxWishFail": {
+    "message": "Oyunun adı bu sayfada okunamadı. Açılır pencereden ekleyin."
+  },
+  "shareButton": {
+    "message": "Listeyi kopyala"
+  },
+  "shareButtonTitle": {
+    "message": "Gösterilen oyunları bağlantılarıyla kopyalar; Discord'a, WhatsApp'a veya istediğiniz yere yapıştırmak için"
+  },
+  "shareHeader": {
+    "message": "Alınacak ücretsiz oyunlar — $1"
+  },
+  "shareUntil": {
+    "message": "$1 tarihine kadar"
+  },
+  "shareNoEnd": {
+    "message": "bitiş tarihi yok"
+  },
+  "shareUpcoming": {
+    "message": "Yakında:"
+  },
+  "shareFrom": {
+    "message": "$1 tarihinden itibaren"
+  },
+  "shareWeekends": {
+    "message": "Steam'de bu hafta sonu ücretsiz deneyin:"
+  },
+  "verdictNeedsBase": {
+    "message": "temel oyun gerekli"
+  },
+  "historyChipAll": {
+    "message": "Tümü"
+  },
+  "historyRecurringNone": {
+    "message": "Henüz geri gelen bir başlık yok."
+  },
+  "vacationLabel": {
+    "message": "Tatil modu"
+  },
+  "vacationHint": {
+    "message": "Bildirimleri, uyarıları ve telefonu susturur; alma devam eder. Döndüğünüzde tek bir mesaj ne olduğunu söyler."
+  },
+  "vacationDays": {
+    "message": "$1 gün"
+  },
+  "vacationGo": {
+    "message": "Başlat"
+  },
+  "vacationExtend": {
+    "message": "Uzat"
+  },
+  "vacationOn": {
+    "message": "$1 tarihine kadar tatilde: alma sessizce devam ediyor."
+  },
+  "vacationBack": {
+    "message": "Döndüm"
+  },
+  "vacationBackTitle": {
+    "message": "Tekrar hoş geldiniz!"
+  },
+  "vacationBackTitleOne": {
+    "message": "Tekrar hoş geldiniz: siz yokken 1 oyun alındı"
+  },
+  "vacationBackTitleMany": {
+    "message": "Tekrar hoş geldiniz: siz yokken $1 oyun alındı"
+  },
+  "vacationBackNothing": {
+    "message": "Kaçırılan bir şey yok: siz yokken hiçbir fırsat gelip geçmedi."
+  },
+  "omniDefault": {
+    "message": "Free Games'te “%s” ara"
+  },
+  "omniFree": {
+    "message": "$1 — $2'de $3 tarihine kadar ücretsiz"
+  },
+  "omniFreeNoEnd": {
+    "message": "$1 — şu anda $2'de ücretsiz"
+  },
+  "omniSoon": {
+    "message": "$1 — $3 tarihinden itibaren $2'de ücretsiz"
+  },
+  "omniClaimed": {
+    "message": "$1 — $3 tarihinde $2'de alındı"
+  },
+  "omniClaimedNoDate": {
+    "message": "$1 — $2'de alındı"
+  },
+  "omniOwned": {
+    "message": "$1 — zaten $2 kitaplığınızda"
+  },
+  "omniWished": {
+    "message": "$1 — istek listenizde: bilgilendirileceksiniz"
+  },
+  "omniAlsoYours": {
+    "message": "zaten sizin"
+  },
+  "relayTitle": {
+    "message": "Telefon aktarımı"
+  },
+  "relayIntro": {
+    "message": "Android uygulaması ve eklenti birbirine ne aldıklarını söyler: hangisi açıksa oyunu o alır, diğeri asla yeniden denemez. Uçtan uca şifreli, ntfy üzerinden — bizim sunucumuz yok."
+  },
+  "relayPair": {
+    "message": "Telefonumu eşleştir"
+  },
+  "relayScanHint": {
+    "message": "Uygulamada: Ayarlar → PC aktarımı → Tara. Kullanılabilir kamera yok mu? Kodu kopyalayıp uygulamaya yapıştırın."
+  },
+  "relayQrLabel": {
+    "message": "Eşleştirme QR kodu"
+  },
+  "relayCopy": {
+    "message": "Kodu kopyala"
+  },
+  "relayCopied": {
+    "message": "Kod kopyalandı. Uygulamaya yapıştırın, sonra kendinize saklayın."
+  },
+  "relayDone": {
+    "message": "Bitti"
+  },
+  "relayShowAgain": {
+    "message": "QR kodunu yeniden göster"
+  },
+  "relayUnpair": {
+    "message": "Eşleşmeyi kaldır"
+  },
+  "relayUnpairConfirm": {
+    "message": "Eşleşmeyi kaldırmak için yeniden tıklayın"
+  },
+  "relayUnpaired": {
+    "message": "Eşleşme kaldırıldı. Uygulamada da kaldırın: artık bu bilgisayardan haber almıyor."
+  },
+  "relaySecretHint": {
+    "message": "Kod, aktarımın anahtarıdır: paylaşmayın. Asla eşitlenmez ve yedeğe dahil edilmez."
+  },
+  "relayPairedOn": {
+    "message": "$1 tarihinde eşleştirildi."
+  },
+  "relaySeen": {
+    "message": "Telefondan son haber: $1."
+  },
+  "relayNeverSeen": {
+    "message": "Telefon henüz konuşmadı: kodu uygulamada tarayın."
+  },
+  "relayLastError": {
+    "message": "Son sorun: $1."
+  },
+  "relayDenied": {
+    "message": "ntfy.sh'e erişim olmadan aktarım çalışamaz."
+  },
+  "relayOnSay": {
+    "message": "eşleşti"
+  },
+  "relayOffSay": {
+    "message": "kapalı"
+  },
+  "relayConfirmed": {
+    "message": "Telefon eşleştirildi: artık birbirleriyle konuşuyorlar."
+  },
+  "guardHeading": {
+    "message": "Zaten sizin"
+  },
+  "guardIntro": {
+    "message": "Burada satın almak bir kopya oluşturur. Eklenti yalnızca kendisinin neyi aldığını, telefonun neyi aldığını ve Koleksiyonum'un neyi içe aktardığını bilir."
+  },
+  "guardClaimedOn": {
+    "message": "$1'de — $2 tarihinde alındı"
+  },
+  "guardClaimedByPhone": {
+    "message": "$1'de — telefon tarafından $2 tarihinde alındı"
+  },
+  "guardOwnedSince": {
+    "message": "$1'de — $2 tarihinden beri kitaplığınızda"
+  },
+  "guardOwned": {
+    "message": "$1'de — kitaplığınızda"
+  },
+  "guardSitesTitle": {
+    "message": "Kopya kontrolü."
+  },
+  "guardSitesHint": {
+    "message": "Epic, GOG ve Steam oyun sayfalarında, ücretli bir oyun başka bir yerde zaten sizinse bir afiş bunu bildirir. Şu mağazalarda da:"
+  },
+  "guardDenied": {
+    "message": "Bu mağazaya erişim olmadan kontrol, sayfalarını okuyamaz."
+  },
+  "guardOn": {
+    "message": "$1: oyun sayfaları artık kopyalar konusunda uyarıyor."
+  },
+  "timecodeLabel": {
+    "message": "Sonraki bitiş"
+  },
+  "timecodeDays": {
+    "message": "$1G"
+  },
+  "stampClaimed": {
+    "message": "Alındı"
+  },
+  "phoneChallengeHere": {
+    "message": "Telefonda bitirmek için dokunun."
+  },
+  "phoneLastChanceTitle": {
+    "message": "Son şans: $1"
+  },
+  "scanButton": {
+    "message": "Bu sayfa"
+  },
+  "scanButtonTitle": {
+    "message": "Açık sayfada adı geçen oyunlar ve bunlardan sahip olduklarınız"
+  },
+  "scanTitle": {
+    "message": "Bu sayfada"
+  },
+  "scanNone": {
+    "message": "Bu sayfada tanınan oyun yok."
+  },
+  "scanBlocked": {
+    "message": "Bu sayfa okunamıyor: bir tarayıcı sayfası ya da eklenti mağazası."
+  },
+  "scanFree": {
+    "message": "Şimdi ücretsiz"
+  },
+  "scanWished": {
+    "message": "İstenen"
+  },
+  "scanUnknown": {
+    "message": "Sizin değil"
+  },
+  "scanOwned": {
+    "message": "Zaten sizin"
+  },
+  "scanWish": {
+    "message": "İste"
+  },
+  "scanOpen": {
+    "message": "Sayfa"
+  },
+  "scanClaim": {
+    "message": "Al"
+  },
+  "scanFromText": {
+    "message": "metinde adı geçiyor"
+  },
+  "dlcTitle": {
+    "message": "Steam oyunlarınız için ücretsiz DLC'ler"
+  },
+  "dlcHint": {
+    "message": "Koleksiyonum'da bulundu. Steam bunları yalnızca kendi uygulamasından ekler: sayfada “İndir”."
+  },
+  "dlcFor": {
+    "message": "$1 için"
+  },
+  "dlcOpen": {
+    "message": "Aç"
+  },
+  "dlcOpenTitle": {
+    "message": "Steam sayfası: “İndir”, Steam uygulaması üzerinden ekler"
+  },
+  "dlcHide": {
+    "message": "Gizle"
+  },
+  "dlcFoundOne": {
+    "message": "$1 için ücretsiz bir DLC"
+  },
+  "dlcFoundMany": {
+    "message": "Steam oyunlarınız için $1 ücretsiz DLC"
+  },
+  "dlcFoundBody": {
+    "message": "$1 -- açılır pencerede, “Steam oyunlarınız için ücretsiz DLC'ler”."
+  },
+  "dlcLabel": {
+    "message": "Steam oyunlarım için ücretsiz DLC'ler"
+  },
+  "dlcToggleHint": {
+    "message": "Koleksiyonum'daki Steam oyunları arasında nazikçe aranır; Steam bunları kendi uygulamasından ekler."
+  },
+  "yearButton": {
+    "message": "Yılım görsel olarak"
+  },
+  "yearPick": {
+    "message": "Yıl"
+  },
+  "yearTitle": {
+    "message": "Benim $1"
+  },
+  "yearSubtitle": {
+    "message": "ücretsiz oyunlarda"
+  },
+  "yearValueLabel": {
+    "message": "Alınan değer"
+  },
+  "yearGamesOne": {
+    "message": "1 oyun"
+  },
+  "yearGamesMany": {
+    "message": "$1 oyun"
+  },
+  "yearTop": {
+    "message": "En pahalısı"
+  },
+  "yearBestMonth": {
+    "message": "En iyi ay: $1, $2 oyun"
+  },
+  "yearBestRated": {
+    "message": "En yüksek puanlı: $1, Steam'de %$2"
+  },
+  "yearPhone": {
+    "message": "Telefonun aldığı: $1"
+  },
+  "yearFooter": {
+    "message": "Free Games Auto-Claimer ile alındı"
+  },
+  "yearDownload": {
+    "message": "İndir"
+  },
+  "yearCopy": {
+    "message": "Görseli kopyala"
+  },
+  "yearCopied": {
+    "message": "Görsel kopyalandı"
+  },
+  "yearCopyFailed": {
+    "message": "Kopyalanamıyor: bunun yerine indirin"
+  },
+  "yearEmpty": {
+    "message": "O yıl alınan oyun yok."
+  },
+  "wishesTitle": {
+    "message": "İstekleriniz"
+  },
+  "oddsHint": {
+    "message": "Ücretsiz olma olasılığı: eklentinin gördüklerine, yayıncıya ve Steam sayfasına dayalı bir tahmin. Söz değil."
+  },
+  "oddsHigh": {
+    "message": "İyi ihtimal"
+  },
+  "oddsMedium": {
+    "message": "Biraz ihtimal"
+  },
+  "oddsLow": {
+    "message": "Düşük ihtimal"
+  },
+  "oddsUnknown": {
+    "message": "Bilinmiyor"
+  },
+  "oddsF2p": {
+    "message": "Zaten ücretsiz"
+  },
+  "oddsGivenBefore": {
+    "message": "$1 kez dağıtıldı"
+  },
+  "oddsGivenBeforeOn": {
+    "message": "$1 kez dağıtıldı, sonuncusu $3'te $2'de"
+  },
+  "oddsPublisherGave": {
+    "message": "$1 daha önce $2 oyun dağıttı"
+  },
+  "oddsUnreleased": {
+    "message": "henüz çıkmadı"
+  },
+  "oddsRecent": {
+    "message": "bir yıldan kısa süre önce çıktı"
+  },
+  "oddsOld": {
+    "message": "$1 yıl önce çıktı"
+  },
+  "oddsExpensive": {
+    "message": "yüksek liste fiyatı ($1)"
+  },
+  "oddsCheap": {
+    "message": "makul liste fiyatı ($1)"
+  },
+  "oddsFreeToPlay": {
+    "message": "zaten ücretsiz oynanabilir"
+  },
+  "wishRemove": {
+    "message": "İsteklerden kaldır"
+  },
+  "wishesMore": {
+    "message": "+ $1 daha, panoda"
+  },
+  "oddsPending": {
+    "message": "Steam sayfası henüz okunmadı"
+  },
+  "oddsNotOnSteam": {
+    "message": "Steam'de bu adla bulunamadı"
+  },
+  "backlogNotForMe": {
+    "message": "Bana göre değil"
+  },
+  "tonightTitle": {
+    "message": "Bu akşam şunu oynuyorum…"
+  },
+  "tonightHint": {
+    "message": "Hiç başlatmadığınız oyunlar yığınından, sahip olduğunuz süreye göre bir oyun: Steam puanına, Steam oyuncularının ona verdiği türe ve isterseniz Steam Deck'e göre seçilir."
+  },
+  "tonightTimeLabel": {
+    "message": "Bu akşam vaktim"
+  },
+  "tonightHour": {
+    "message": "1 saat"
+  },
+  "tonightEvening": {
+    "message": "Bir akşam"
+  },
+  "tonightWeekend": {
+    "message": "Bir hafta sonu"
+  },
+  "tonightAny": {
+    "message": "Fark etmez"
+  },
+  "tonightDeckOnly": {
+    "message": "Steam Deck'te"
+  },
+  "tonightKicker": {
+    "message": "Bu akşam"
+  },
+  "tonightLaunch": {
+    "message": "Steam'de başlat"
+  },
+  "tonightOpen": {
+    "message": "Sayfayı gör"
+  },
+  "tonightPlaying": {
+    "message": "Oynuyorum"
+  },
+  "tonightPlayingTitle": {
+    "message": "Koleksiyonum'da “Oynanıyor” olarak işaretler."
+  },
+  "tonightAnother": {
+    "message": "Başka biri"
+  },
+  "tonightOther": {
+    "message": "Başka bir oyun seç"
+  },
+  "tonightNotForMe": {
+    "message": "Bana göre değil"
+  },
+  "tonightNotForMeTitle": {
+    "message": "Bir daha önerilmeyecek. Koleksiyonum'da geri alınabilir."
+  },
+  "tonightStarted": {
+    "message": "İyi eğlenceler! Koleksiyonum'da “Oynanıyor” olarak işaretlendi."
+  },
+  "tonightDropped": {
+    "message": "“$1” bir daha önerilmeyecek."
+  },
+  "tonightWrapped": {
+    "message": "Hepsini gördünüz: baştan başlıyoruz."
+  },
+  "tonightEmptyFilter": {
+    "message": "Yığınınızda uyan bir şey yok: başka bir zaman deneyin ya da Steam Deck veya çok oyunculu seçeneği olmadan deneyin."
+  },
+  "tonightReading": {
+    "message": "Steam sayfası bir sonraki geçişte okunur: puan, tür, Steam Deck."
+  },
+  "tonightToTry": {
+    "message": "“Denenecek” olarak işaretlediniz"
+  },
+  "tonightNever": {
+    "message": "Hiç başlatılmadı, diyor Steam"
+  },
+  "tonightShort": {
+    "message": "Kısa, diyor Steam oyuncuları"
+  },
+  "tonightSessions": {
+    "message": "Kısa oturumlar"
+  },
+  "tonightLong": {
+    "message": "Uzun bir yolculuk"
+  },
+  "tonightRating": {
+    "message": "Steam'de %$1 olumlu"
+  },
+  "tonightDeckVerified": {
+    "message": "Steam Deck Doğrulanmış"
+  },
+  "tonightDeckPlayable": {
+    "message": "Steam Deck'te oynanabilir"
+  },
+  "tonightLabel": {
+    "message": "Bu akşam şunu oynuyorum…"
+  },
+  "tonightToggleHint": {
+    "message": "Yığınınızdaki oyunların puanını, türünü ve Steam Deck durumunu çerezsiz okur."
+  },
+  "stampOwned": {
+    "message": "Zaten sizin"
+  },
+  "stampSkipped": {
+    "message": "Atlandı"
+  },
+  "stampFailed": {
+    "message": "Başarısız"
+  },
+  "stampWaiting": {
+    "message": "Bekliyor"
+  },
+  "stampMissed": {
+    "message": "Kaçırıldı"
+  },
+  "stampUnknown": {
+    "message": "Emin değil"
+  },
+  "tonightCoopOnly": {
+    "message": "Başkalarıyla"
+  },
+  "tonightCoop": {
+    "message": "Başkalarıyla oynanabilir"
+  },
+  "notifySecondChanceTitle": {
+    "message": "İkinci şans: $1"
+  },
+  "notifySecondChanceLine": {
+    "message": "$1 döneminde ($2) almadınız."
+  },
+  "tagSecondChance": {
+    "message": "2. şans"
+  },
+  "tagForYou": {
+    "message": "Sizin için"
+  },
+  "tasteLine": {
+    "message": "Zevkinize yakın: $1."
+  },
+  "tasteLineBare": {
+    "message": "Zevkinize yakın."
+  },
+  "tonightTaste": {
+    "message": "Sizin tarzınız: $1"
+  },
+  "tonightTasteBare": {
+    "message": "Sizin tarzınız"
+  },
+  "tasteLabel": {
+    "message": "Zevkiniz"
+  },
+  "tasteHint": {
+    "message": "Sevdiğiniz oyunlara (en çok oynanan, bitirilen, kenara konan) benzeyen fırsatları Steam oyuncularının etiketlerinden bulur. Çerezsiz okunur: yalnızca oyun numaraları."
+  },
+  "tgBtnGame": {
+    "message": "Oyunu gör"
+  },
+  "tgBtnRedeem": {
+    "message": "Kodu kullan"
+  },
+  "tgBtnOpen": {
+    "message": "Sayfayı aç"
+  },
+  "tasteQuietLabel": {
+    "message": "Akıllı sessizlik"
+  },
+  "tasteQuietHint": {
+    "message": "Zevkinize uymayan yeni bir oyun, çalmak yerine günlük özeti bekler. İstekleriniz, ikinci şanslar ve zevkinize uyanlar hemen çalar; şüphede çalar. “Zevkiniz” gerekir."
+  },
+  "sessionAutoLabel": {
+    "message": "Oturumları otomatik kontrol et"
+  },
+  "sessionAutoHint": {
+    "message": "4 saatte bir, arka planda. Steam ve Epic için hesap sayfası küçültülmüş bir pencerede kısa süre açılır: hiçbir şeye tıklanmaz."
+  },
+  "engNotifyLearned": {
+    "message": "“$1”, $2 üzerinde öğrenildi: alma yeniden denenecek."
+  },
+  "notifyTeachTitle": {
+    "message": "Düğmeyi bana göster"
+  },
+  "notifyTeachBody": {
+    "message": "Düğmeyi tanıyamadım: sayfa açık. Bir kez tıklayın ya da oyuna zaten sahip olduğunuzu söyleyin. Bir daha sormayacağım."
+  },
+  "teachBanner": {
+    "message": "Free Games Claimer: Oyunu alan düğmeyi tanıyamadım. Bir kez tıklayın, hatırlarım — ya da zaten sahip olduğunuzu veya artık ücretsiz olmadığını söyleyin."
+  },
+  "verdictTeach": {
+    "message": "bana gösterilecek düğme"
+  },
+  "teachAnswerOwned": {
+    "message": "Zaten sahibim"
+  },
+  "teachAnswerGone": {
+    "message": "Artık ücretsiz değil"
+  },
+  "verdictOwned": {
+    "message": "zaten sizin"
+  },
+  "verdictGone": {
+    "message": "alınacak bir şey kalmadı"
+  },
+  "bargainGradeA": {
+    "message": "Gerçek bir kelepir"
+  },
+  "bargainGradeB": {
+    "message": "İyi fırsat"
+  },
+  "bargainGradeC": {
+    "message": "Yakından bakın"
+  },
+  "bargainGradeD": {
+    "message": "Gerçek bir fırsat değil"
+  },
+  "bargainGradeNone": {
+    "message": "Değerlendirilmedi"
+  },
+  "bargainTitle": {
+    "message": "Tuzak mı iyi fırsat mı? $1: $2"
+  },
+  "bargainLine": {
+    "message": "Karar $1: $2. $3"
+  },
+  "bargainFreeForever": {
+    "message": "Zaten sonsuza dek ücretsiz: bir şey kazanılmaz."
+  },
+  "bargainDemo": {
+    "message": "Bir demo veya deneme, tam oyun değil."
+  },
+  "bargainNotAGame": {
+    "message": "Oyun değil (müzik, video veya reklam)."
+  },
+  "bargainRatedHigh": {
+    "message": "Steam'de çok iyi puanlı ($2 incelemenin %$1'i)."
+  },
+  "bargainRatedGood": {
+    "message": "Steam'de iyi puanlı ($2 incelemenin %$1'i)."
+  },
+  "bargainRatedMixed": {
+    "message": "Steam'de karışık incelemeler ($2 incelemenin %$1'i)."
+  },
+  "bargainRatedLow": {
+    "message": "Steam'de kötü puanlı ($2 incelemenin %$1'i)."
+  },
+  "bargainFewReviews": {
+    "message": "Steam'de yalnızca $1 inceleme: puan güvenilir değil."
+  },
+  "bargainValueConfirmed": {
+    "message": "Değer doğrulandı: $1."
+  },
+  "bargainValueSmall": {
+    "message": "Küçük değer: $1."
+  },
+  "bargainValueUnconfirmed": {
+    "message": "Değer üçüncü taraf bir site tarafından bildirildi ($1), doğrulanmadı."
+  },
+  "bargainInflated": {
+    "message": "Şişirilmiş değer: $1 olarak duyurulmuş, ama Steam'de $2."
+  },
+  "bargainNeedsBase": {
+    "message": "Sahip olmadığınız “$1” gerekli."
+  },
+  "bargainNeedsBaseBare": {
+    "message": "Sahip olmadığınız temel oyun gerekli."
+  },
+  "bargainNeedsBaseUnknown": {
+    "message": "Temel oyun gerekli; Steam kitaplığınız içe aktarılmadığı için kontrol edilemiyor."
+  },
+  "bargainBaseOwned": {
+    "message": "Temel oyuna sahipsiniz."
+  },
+  "bargainExtra": {
+    "message": "Bir oyuna bağlı içerik, oyun değil."
+  },
+  "bargainNoData": {
+    "message": "Karar vermek için yeterli bilgi yok."
+  },
+  "heroVerified": {
+    "message": "Doğrulandı: $1"
+  },
+  "heroUnverified": {
+    "message": "doğrulanacak: $1"
+  },
+  "heroTrimmed": {
+    "message": "kenara konan (şişirilmiş): $1"
+  },
+  "heroExcluded": {
+    "message": "$1 zaten ücretsiz, sayılmadı"
+  },
+  "heroVerifiedTitle": {
+    "message": "Doğrulandı: fiyat mağazanın kendisinden geliyor ya da Steam fiyatıyla karşılaştırıldı. Doğrulanacak: üçüncü taraf bir site bildirdi, kanıt yok. Kenara konan: şişirilmiş bir değerin Steam fiyatını ne kadar aştığı."
+  },
+  "botHelp": {
+    "message": "Şunlara yanıt veririm: status · games · claim all · pause 3 (tatil modu, gün olarak) · resume · why <oyun> · tonight · stop. Kullanım kodlarını, jetonları veya parolaları asla vermem."
+  },
+  "botUnknown": {
+    "message": "Anlamadım. Listeyi görmek için “help” yazın."
+  },
+  "botStale": {
+    "message": "Yazdığınızda kapalıydım ($1 önceydi). O kadar eski bir şeyi çalıştırmam: hâlâ önemliyse yeniden gönderin."
+  },
+  "botSlowDown": {
+    "message": "Bir saatte çok fazla komut: ara veriyorum."
+  },
+  "botError": {
+    "message": "Bunu yapamadım. Ayrıntılar eklentinin günlüğünde."
+  },
+  "botStatusGames": {
+    "message": "Şu anda $1 ücretsiz oyun var, bunların $2 tanesini kendim alabilirim."
+  },
+  "botStatusNone": {
+    "message": "Takip ettiğim mağazalarda şu anda ücretsiz bir şey yok."
+  },
+  "botStatusLast": {
+    "message": "Son kontrol: $1 önce."
+  },
+  "botStatusNever": {
+    "message": "İzleme henüz çalışmadı."
+  },
+  "botStatusStopped": {
+    "message": "Acil durdurma açık: hiçbir şey almıyorum. Devam etmek için “resume” yazın."
+  },
+  "botStatusAuto": {
+    "message": "Otomatik alma ayarlarda kapalı."
+  },
+  "botStatusVacation": {
+    "message": "$1 tarihine kadar tatil modu: sessizim ve almaya devam ediyorum."
+  },
+  "botStatusIncidents": {
+    "message": "$1 açık olay: görmek için panoyu açın."
+  },
+  "botGamesHeader": {
+    "message": "Şu anda ücretsiz:"
+  },
+  "botGameLine": {
+    "message": "• $1 — $2 — $3 kaldı"
+  },
+  "botGamesMore": {
+    "message": "… ve $1 tane daha."
+  },
+  "botClaimStart": {
+    "message": "$1 oyun almaya başlıyorum…"
+  },
+  "botClaimNothing": {
+    "message": "Şu anda kendi başıma alabileceğim bir şey yok."
+  },
+  "botClaimStopped": {
+    "message": "Acil durdurma açık: hiçbir şey alınmadı. Devam etmek için “resume” yazın."
+  },
+  "botClaimDone": {
+    "message": "Bitti: $1 alındı, yeniden denenecek $2."
+  },
+  "botPauseBad": {
+    "message": "Kaç gün? Örneğin “pause 3” (1 ile 60 arası)."
+  },
+  "botPauseDone": {
+    "message": "$1 günlük tatil modu, $2 tarihine kadar. Sessizim ama almaya devam ediyorum. Daha erken dönmek için “resume” yazın."
+  },
+  "botResumeDone": {
+    "message": "Normale döndü: tatil modu bitti."
+  },
+  "botResumeStop": {
+    "message": "Sürdürüldü: acil durdurma kaldırıldı."
+  },
+  "botResumeNothing": {
+    "message": "Sürdürülecek bir şey yok: ne tatil ne de acil durdurma var."
+  },
+  "botStopDone": {
+    "message": "Acil durdurma: alma yok, sürülen sekmeler kapatıldı. Devam etmek için “resume” yazın."
+  },
+  "botWhyAsk": {
+    "message": "Hangi oyun? Örneğin “why Hades”."
+  },
+  "botWhyNone": {
+    "message": "“$1” gibi görünen güncel bir fırsat görmüyorum."
+  },
+  "botWhyOwned": {
+    "message": "“$1” zaten kitaplığınızda ($2, $3'te)."
+  },
+  "botWhyHeader": {
+    "message": "“$1” ($2):"
+  },
+  "botWhyEnds": {
+    "message": "$1 sonra bitiyor."
+  },
+  "botWhyDrop": {
+    "message": "Kendi başıma almıyorum: $1."
+  },
+  "botWhyVerdict": {
+    "message": "Son deneme: $1."
+  },
+  "botWhyBackoff": {
+    "message": "$1 sonra yeniden deneyeceğim."
+  },
+  "botWhyWaiting": {
+    "message": "Sırada: bir sonraki geçişte alacağım."
+  },
+  "botTonight": {
+    "message": "Bu akşam: $1"
+  },
+  "botTonightNone": {
+    "message": "Yığınınızda uyan bir şey yok (bilmem için Koleksiyonum'u içe aktarın)."
+  },
+  "phoneBotLabel": {
+    "message": "Bot mesajlarıma yanıt veriyor"
+  },
+  "phoneBotHint": {
+    "message": "Bota “help” yazın. Bilgisayar açıkken ve tarayıcı açıkken mesajlarınızı dakikada bir okur ve yalnızca SİZE, özel bir sohbette yanıt verir. Bir grupta kullanmayın."
+  },
+  "phoneBotListening": {
+    "message": "Bot dinliyor · son okuma $1"
+  },
+  "phoneBotWaiting": {
+    "message": "Bot bir dakika içinde dinlemeye başlayacak."
+  },
+  "phoneBotFailed": {
+    "message": "Bot okuyamıyor ($1) · $2"
+  },
+  "phoneBotGroup": {
+    "message": "Bot yalnızca özel sohbette yanıt verir: bir grubun veya kanalın değil, kendi numaranızı kullanın."
+  },
+  "ledgerTitle": {
+    "message": "Defter"
+  },
+  "ledgerHint": {
+    "message": "Eklentinin aldıklarının günlüğü: her satır bir öncekinin parmak izini (SHA-256) taşır, bu yüzden bir satırın değiştirilmesi veya silinmesi görünür. Bu BENİM günlüğüm, bir mağazanın imzaladığı bir makbuz değil: üçüncü bir tarafa hiçbir şey kanıtlamaz. Son satırların silinmesini de yakalamak için baş parmak izini başka bir yere not edin."
+  },
+  "ledgerCount": {
+    "message": "$1 satır · baş parmak izi $2"
+  },
+  "ledgerEmpty": {
+    "message": "Defter boş: alınan her oyunla dolar."
+  },
+  "ledgerVerify": {
+    "message": "Zinciri doğrula"
+  },
+  "ledgerOk": {
+    "message": "Zincir sağlam: $1 satır, baş parmak izi $2."
+  },
+  "ledgerBad": {
+    "message": "Zincir $1. satırda kırıldı: $2."
+  },
+  "ledgerReasonHash": {
+    "message": "bu satır değiştirilmiş"
+  },
+  "ledgerReasonPrev": {
+    "message": "ondan önce bir satır silinmiş, eklenmiş veya taşınmış"
+  },
+  "ledgerReasonN": {
+    "message": "numaralandırma bozuk"
+  },
+  "ledgerReasonHead": {
+    "message": "baş parmak izi artık duyurulan değil"
+  },
+  "ledgerExport": {
+    "message": "Defteri dışa aktar"
+  },
+  "ledgerCheckFile": {
+    "message": "Dosyayı doğrula"
+  },
+  "ledgerFileOk": {
+    "message": "Dosya sağlam: $1 satır, baş parmak izi $2."
+  },
+  "ledgerFileInLive": {
+    "message": "Bu parmak izi güncel defterde: o zamandan beri hiçbir şey yeniden yazılmadı."
+  },
+  "ledgerFileNotInLive": {
+    "message": "Bu parmak izi güncel defterde YOK: yeniden yazılmış ya da bu dosya başka bir defterden."
+  },
+  "ledgerFileBad": {
+    "message": "Dosya okunamıyor veya zincir kırık ($1)."
+  },
+  "libWatchLabel": {
+    "message": "Kitaplığımı izle (ayda bir)"
+  },
+  "libWatchHint": {
+    "message": "Daha önce içe aktardığınız Steam, GOG ve Epic koleksiyonunu (oturumunuzla) yeniden okur ve alınan bir oyun artık içinde değilse size söyler: mağazanın kaldırması, iade veya farklı bir başlık; hangisi olduğunu söyleyemem. Her uyarıdan önce bir gün arayla iki okuma."
+  },
+  "libWatchState": {
+    "message": "Son okuma: $1 · sonraki: $2"
+  },
+  "libWatchNever": {
+    "message": "Henüz okunmadı."
+  },
+  "libWatchNeedsImport": {
+    "message": "Önce koleksiyonunuzu içe aktarın (Koleksiyonum): izleyici, içe aktardığınızı yeniden okur."
+  },
+  "libWatchPending": {
+    "message": "Sonraki okumada doğrulanacak: $1"
+  },
+  "libWatchLost": {
+    "message": "Kitaplığınızdan kayboldu: $1"
+  },
+  "libWatchTitleOne": {
+    "message": "Aldığınız bir oyun kitaplığınızdan kayboldu"
+  },
+  "libWatchTitleMany": {
+    "message": "Aldığınız $1 oyun kitaplığınızdan kayboldu"
+  },
+  "libWatchLine": {
+    "message": "“$1” ($2), $3 tarihinde alındı"
+  },
+  "libWatchMore": {
+    "message": "… ve $1 tane daha."
+  },
+  "libWatchWhy": {
+    "message": "Mağazanın kaldırması, iade veya farklı bir başlık: kontrol etmek için kitaplığınızı açın."
+  },
+  "homeLabel": {
+    "message": "Ev: Home Assistant"
+  },
+  "homeHint": {
+    "message": "Her yeni oyun, alınan her oyun ve “alınacak oyunlar” durumu, bir ışık, bir sensör, sesli bir anons için Home Assistant'ınıza gider."
+  },
+  "homeUrlLabel": {
+    "message": "Webhook adresi"
+  },
+  "homeTest": {
+    "message": "Test gönder"
+  },
+  "homeSent": {
+    "message": "Test gönderildi: Home Assistant'ta otomasyon izini kontrol edin"
+  },
+  "homeFailed": {
+    "message": "Test gönderilmedi: $1"
+  },
+  "homeDenied": {
+    "message": "İzin reddedildi: ev kapalı kalır"
+  },
+  "homeInvalid": {
+    "message": "Geçersiz adres: http(s)://sunucu:8123/api/webhook/kimlik biçiminde olmalı (http yalnızca yerel ağda)"
+  },
+  "homeLastOk": {
+    "message": "Son gönderim başarılı: $1"
+  },
+  "homeLastFailed": {
+    "message": "Son gönderim başarısız, $1: $2"
+  },
+  "homeSecretHint": {
+    "message": "Webhook adresi sırdır: uzun bir kimlik seçin. Hiçbir kullanım kodu veya hesap bilgisi asla gönderilmez. Otomasyon örnekleri: depodaki docs/home-assistant.md."
+  },
+  "seasonsLabel": {
+    "message": "Büyük sezonlar: her gün bir oyun"
+  },
+  "seasonsHint": {
+    "message": "Yıl sonu hediye iki haftası boyunca Epic her gün aynı saatte bir oyun verir. Bu haftalarda izleyici yalnızca Perşembe günleri değil, her açılışta kontrol eder. Tarihler değiştirilebilir; yıl yok sayılır."
+  },
+  "seasonsFrom": {
+    "message": "Başlangıç"
+  },
+  "seasonsUntil": {
+    "message": "Bitiş"
+  },
+  "seasonsOn": {
+    "message": "Sezon sürüyor: Epic, $1 tarihine kadar her gün New York saatiyle 11:00'de kontrol edilir."
+  },
+  "seasonsSoon": {
+    "message": "Sonraki sezon: $1 tarihinden itibaren. O zamana kadar hiçbir şey değişmez."
+  },
+  "reportIssue": {
+    "message": "Bildir"
+  },
+  "reportIssueHint": {
+    "message": "Bu raporla önceden doldurulmuş bir GitHub issue'su açar. Siz okursunuz: “Submit new issue”ya tıklayana kadar hiçbir şey gönderilmez ve issue herkese açıktır."
+  },
+  "hotteTitle": {
+    "message": "Hediye çuvalı"
+  },
+  "hotteHint": {
+    "message": "Yinelenen kodlar hediye edilecek stok olur. “Hediye et”, bir kodu kullanım listesinden çıkarır (böylece eklenti kendisi kullanmaz) ve bir arkadaşın tarayabileceği QR koduyla burada saklar. Kod hamiline yazılı bir senet gibidir: çuval bu bilgisayarda kalır, asla bir yedekte, uyarıda veya aktarımda olmaz."
+  },
+  "hotteEmpty": {
+    "message": "Çuval boş. Kullanmayı düşünmediğiniz bir kod “Hediye et” ile buraya gelir."
+  },
+  "hotteGive": {
+    "message": "Hediye et"
+  },
+  "hotteGiveHint": {
+    "message": "Bu kodu kullanım listesinden çıkarıp hediye etmek için çuvala koyun"
+  },
+  "hotteDuplicate": {
+    "message": "Muhtemelen zaten sizin: oyun bu mağazadaki kaydınızda veya koleksiyonunuzda."
+  },
+  "hotteShelved": {
+    "message": "“$1” çuvalda"
+  },
+  "hotteQrShow": {
+    "message": "QR kodu"
+  },
+  "hotteQrHide": {
+    "message": "QR'yi gizle"
+  },
+  "hotteGiven": {
+    "message": "Hediye edildi"
+  },
+  "hotteNotGiven": {
+    "message": "Hediye edilecek"
+  },
+  "hotteGivenOn": {
+    "message": "$1 tarihinde hediye edildi"
+  },
+  "hotteTakeBack": {
+    "message": "Geri al"
+  },
+  "hotteTakeBackHint": {
+    "message": "Bu kodu kullanım listesine geri koy"
+  },
+  "preflightOneTitle": {
+    "message": "Epic'in dağıtımından önce: kontrol edilecek 1 şey"
+  },
+  "preflightManyTitle": {
+    "message": "Epic'in dağıtımından önce: kontrol edilecek $1 şey"
+  },
+  "preflightSession": {
+    "message": "$1: artık oturumunuz açık değil. Dağıtımdan önce yeniden oturum açın."
+  },
+  "preflightRelay": {
+    "message": "Telefonunuzdan aktarımda 12 saatten fazladır ses çıkmadı."
+  },
+  "preflightPhone": {
+    "message": "Telefon uyarısı son gönderimde başarısız oldu: sizi uyarmayacak."
+  },
+  "preflightSetting": {
+    "message": "Epic'in dağıtımından önce kontrol et"
+  },
+  "preflightSettingHint": {
+    "message": "Açılışından iki saat önce oturumlara, aktarıma ve telefon uyarısına bakar; her şey yolundaysa hiçbir şey söylemez."
+  },
+  "breatheLabel": {
+    "message": "Nefes: doğrulama saatlerinden kaçın"
+  },
+  "breatheHint": {
+    "message": "Bir alma beklenebiliyorsa (fırsat bir günden fazla sonra bitiyorsa), eklenti bunu en fazla on iki saat kaydırarak, mağazanın size daha az doğrulama verdiği bir saate taşır; bunu kendi gözlemlerine dayandırır. Yeterli veri yoksa sonuç yok; asla sizin istediğiniz bir şey için değil; asla fırsatın bitişinden sonrasına değil. Bir doğrulama asla atlatılmaz."
+  },
+  "shieldHeadingWarn": {
+    "message": "Dikkat: bu sayfa göründüğü gibi olmayabilir"
+  },
+  "shieldHeadingDanger": {
+    "message": "Şüpheli sayfa: hiçbir parola girmeyin"
+  },
+  "shieldReasonTypo": {
+    "message": "$1 adresi, $2 adresini taklit ediyor ama o değil."
+  },
+  "shieldReasonBrandInName": {
+    "message": "$1 adresi $2 adını yeniden kullanıyor: onun sitesi değil."
+  },
+  "shieldReasonSameName": {
+    "message": "$1 adresi, başka bir eklenti altında $2 ile aynı ada sahip."
+  },
+  "shieldReasonFakeLogin": {
+    "message": "$1 gibi görünerek parola istiyor."
+  },
+  "shieldReasonLure": {
+    "message": "Bedava hediyeler (kartlar, V-Bucks, anahtar üreticiler) vaat ediyor: dolandırıcılığın işareti."
+  },
+  "shieldOfficial": {
+    "message": "Resmî siteler: $1."
+  },
+  "shieldLabel": {
+    "message": "Dolandırıcılık kalkanı"
+  },
+  "shieldHint": {
+    "message": "Bir sayfa Epic, Steam veya GOG gibi davrandığında uyarır: gerçek adresi taklit eden bir adres, sahte bir giriş sayfası, hediye vaatleri. Bilgisayarınızda hesaplanır, hiçbir şey gönderilmez. Tüm sitelere erişim ister; işareti kaldırdığınızda geri alınır."
+  },
+  "shieldOn": {
+    "message": "Kalkan artık açtığınız sayfaları izliyor."
+  },
+  "shieldDenied": {
+    "message": "Sitelere erişim olmadan kalkan sayfaları okuyamaz. “Bu sayfa” düğmesi kullanılabilir kalır."
+  },
+  "wishPricesLabel": {
+    "message": "İstek fiyatları"
+  },
+  "wishPricesHint": {
+    "message": "Her istek için en iyi güncel fiyat ve görülen en düşük fiyat, mağazayla birlikte. Her isteğin başlığı (veya Steam kimliği) IsThereAnyDeal'e veya CheapShark'a gönderilir. Varsayılan olarak kapalı."
+  },
+  "itadKeyLabel": {
+    "message": "IsThereAnyDeal anahtarı (isteğe bağlı, kişisel)"
+  },
+  "itadKeyPlaceholder": {
+    "message": "Anahtarınızı yapıştırın"
+  },
+  "itadKeyStored": {
+    "message": "Anahtar kaydedildi (gizli): değiştirmek için başka birini yapıştırın"
+  },
+  "itadSave": {
+    "message": "Kaydet"
+  },
+  "itadTest": {
+    "message": "Anahtarı dene"
+  },
+  "itadClear": {
+    "message": "Anahtarı sil"
+  },
+  "itadCreate": {
+    "message": "Anahtar oluştur"
+  },
+  "pricesRefresh": {
+    "message": "Fiyatları yenile"
+  },
+  "itadHelp": {
+    "message": "Anahtarla fiyatlar IsThereAnyDeal'in fiyatlarıdır, euro cinsinden (seçilen ülke), uygulamadaki gibi. Anahtarsız: CheapShark, dolarlar bugünkü kurla euro olarak okunur (≈). Anahtar ücretsizdir (isthereanydeal.com/apps/my/, kişisel kullanım). Bu bilgisayarda kalır: asla yedekte değil, IsThereAnyDeal dışında hiçbir yere gönderilmez."
+  },
+  "itadSaved": {
+    "message": "Anahtar kaydedildi."
+  },
+  "itadCleared": {
+    "message": "Anahtar silindi."
+  },
+  "itadBadKey": {
+    "message": "Bu anahtarın biçimi yanlış (harfler, rakamlar, tireler)."
+  },
+  "itadNoKey": {
+    "message": "Kayıtlı anahtar yok."
+  },
+  "itadOk": {
+    "message": "Anahtar çalışıyor."
+  },
+  "itadRefused": {
+    "message": "IsThereAnyDeal bu anahtarı reddediyor."
+  },
+  "itadBusy": {
+    "message": "IsThereAnyDeal yavaşlamanızı istiyor: birkaç dakika sonra yeniden deneyin."
+  },
+  "itadNet": {
+    "message": "IsThereAnyDeal'e ulaşılamıyor."
+  },
+  "itadUnexpected": {
+    "message": "IsThereAnyDeal'den beklenmeyen yanıt."
+  },
+  "priceSourceItad": {
+    "message": "Fiyat kaynağı: IsThereAnyDeal (euro)."
+  },
+  "priceSourceShark": {
+    "message": "Fiyat kaynağı: CheapShark (dolarlar bugünkü kurla euro olarak okunur)."
+  },
+  "priceKeyRefused": {
+    "message": "IsThereAnyDeal kayıtlı anahtarı reddediyor: CheapShark devralıyor."
+  },
+  "priceBest": {
+    "message": "En iyi fiyat: $2'de $1"
+  },
+  "priceLow": {
+    "message": "en düşük: $1"
+  },
+  "priceVia": {
+    "message": "Fiyat: $1"
+  },
+  "priceOpenDeal": {
+    "message": "Fırsatı gör"
+  },
+  "priceCredit": {
+    "message": "Fiyatlar $1 tarafından sağlanıyor."
+  },
+  "foldsCollapseAll": {
+    "message": "Tümünü daralt"
+  },
+  "foldsExpandAll": {
+    "message": "Tümünü genişlet"
+  },
+  "horizonFold": {
+    "message": "“$1” grubunu daralt"
+  },
+  "horizonUnfold": {
+    "message": "“$1” grubunu genişlet"
+  }
+}

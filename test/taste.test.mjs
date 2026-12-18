@@ -149,7 +149,9 @@ test('les requetes ne portent que des numeros de jeux, sans cookie, et rien que 
   assert.match(tagListUrl('french'), /IStoreService\/GetTagList\/v1\/\?language=french$/);
   assert.equal(tagLanguage('fr-FR'), 'french');
   assert.equal(tagLanguage('de'), 'german');
-  assert.equal(tagLanguage('it'), 'english');
+  assert.equal(tagLanguage('it'), 'italian');
+  assert.equal(tagLanguage('zh-CN'), 'schinese');
+  assert.equal(tagLanguage('nl'), 'english');
 });
 
 /** Un faux Steam : rend les fiches du fixture, et note ce qu'on lui demande. */

@@ -134,7 +134,10 @@ export const INFO_VERSION = 4;
 export const MAX_DESCRIPTION = 300;
 
 /** La langue des descriptions Steam, d'apres celle de l'extension. */
-const STEAM_LANGS = Object.freeze({ fr: 'french', en: 'english', de: 'german', es: 'spanish' });
+const STEAM_LANGS = Object.freeze({
+  fr: 'french', en: 'english', de: 'german', es: 'spanish',
+  it: 'italian', pt: 'brazilian', pl: 'polish', ru: 'russian', tr: 'turkish', zh: 'schinese',
+});
 export function steamLanguage(locale) {
   return STEAM_LANGS[String(locale || '').toLowerCase().split('-')[0]] || 'english';
 }

@@ -1,0 +1,3398 @@
+{
+  "appName": {
+    "message": "Free Games Auto-Claimer"
+  },
+  "appDesc": {
+    "message": "在 Epic Games Store、GOG、Amazon Luna 和 Steam 上发现免费游戏，并替你领取。"
+  },
+  "workingLabel": {
+    "message": "检查中"
+  },
+  "tabsLabel": {
+    "message": "视图"
+  },
+  "tabGames": {
+    "message": "游戏"
+  },
+  "tabCodes": {
+    "message": "兑换码"
+  },
+  "tabSettings": {
+    "message": "设置"
+  },
+  "searchPlaceholder": {
+    "message": "搜索标题或商店"
+  },
+  "sortLabel": {
+    "message": "排序方式"
+  },
+  "sortEnding": {
+    "message": "即将结束优先"
+  },
+  "sortAdded": {
+    "message": "最新优先"
+  },
+  "sortWorth": {
+    "message": "价值最高优先"
+  },
+  "sortStore": {
+    "message": "按商店"
+  },
+  "chipAll": {
+    "message": "全部"
+  },
+  "chipsLabel": {
+    "message": "按商店筛选"
+  },
+  "freeNow": {
+    "message": "现在免费"
+  },
+  "claimAll": {
+    "message": "全部领取"
+  },
+  "comingUp": {
+    "message": "即将推出"
+  },
+  "alreadyClaimed": {
+    "message": "已领取"
+  },
+  "resetLog": {
+    "message": "重新开始"
+  },
+  "resetLogHint": {
+    "message": "清空此列表。下次访问各商店时会重新生成：你已拥有的游戏会显示为“已领取”，而不是失败。"
+  },
+  "undoResetLog": {
+    "message": "列表已清空。下次访问商店时会重新生成。"
+  },
+  "codesToRedeem": {
+    "message": "待兑换的兑换码"
+  },
+  "statusNeverRan": {
+    "message": "监控尚未运行。"
+  },
+  "statusChecked": {
+    "message": "检查于 $1"
+  },
+  "statusNext": {
+    "message": "下次 $1"
+  },
+  "ago": {
+    "message": "$1前"
+  },
+  "inFuture": {
+    "message": "$1后"
+  },
+  "durationDaysHours": {
+    "message": "$1天 $2小时"
+  },
+  "durationHoursMinutes": {
+    "message": "$1小时 $2"
+  },
+  "durationMinutes": {
+    "message": "$1分钟"
+  },
+  "never": {
+    "message": "从未"
+  },
+  "checkNow": {
+    "message": "立即检查"
+  },
+  "checking": {
+    "message": "检查中..."
+  },
+  "emptyGames": {
+    "message": "暂时没有发现免费游戏。监控会自动查看，有了会通知你。"
+  },
+  "emptyGamesFiltered": {
+    "message": "没有符合此搜索的优惠。"
+  },
+  "emptyCodes": {
+    "message": "没有需要兑换的内容。在 Luna 上获得的 GOG 和 Microsoft 兑换码会连同截止时间显示在这里。"
+  },
+  "emptyLog": {
+    "message": "尚未领取任何游戏。"
+  },
+  "emptySources": {
+    "message": "尚未查询任何来源。"
+  },
+  "noEndDate": {
+    "message": "无截止日期"
+  },
+  "alreadyOwned": {
+    "message": "已拥有"
+  },
+  "openOfferTitle": {
+    "message": "打开优惠页面"
+  },
+  "pinTitle": {
+    "message": "置顶"
+  },
+  "unpinTitle": {
+    "message": "取消置顶"
+  },
+  "wishTitle": {
+    "message": "关注此游戏"
+  },
+  "unwishTitle": {
+    "message": "取消关注此游戏"
+  },
+  "wishSteamTitle": {
+    "message": "在你的 Steam 愿望单中：请在那里移除，否则下次导入时它会重新出现"
+  },
+  "claimThisTitle": {
+    "message": "立即领取这个"
+  },
+  "snoozeTitle": {
+    "message": "先搁置一段时间"
+  },
+  "snoozedFor": {
+    "message": "已暂停 $1"
+  },
+  "alsoFreeOn": {
+    "message": "也在 $1"
+  },
+  "approxFrom": {
+    "message": "由 $1 换算，采用 $2 的欧洲央行汇率"
+  },
+  "upcomingUnannounced": {
+    "message": "标题尚未公布"
+  },
+  "mysteryGame": {
+    "message": "神秘游戏 $1"
+  },
+  "upcomingOpen": {
+    "message": "在商店中打开 $1"
+  },
+  "summary": {
+    "message": "摘要"
+  },
+  "foldTallyCount": {
+    "message": "已领取 $1"
+  },
+  "tallyNone": {
+    "message": "尚未领取任何游戏。"
+  },
+  "tallyOne": {
+    "message": "已领取 $1 款游戏"
+  },
+  "tallyMany": {
+    "message": "已领取 $1 款游戏"
+  },
+  "tallyValued": {
+    "message": "，其中 $1 款已知价格：$2"
+  },
+  "foldTallyAlready": {
+    "message": "$1 款已归你所有"
+  },
+  "tallyNoneTaken": {
+    "message": "扩展尚未领取任何游戏"
+  },
+  "tallyAlready": {
+    "message": " · $1 款已归你所有"
+  },
+  "claimForMe": {
+    "message": "无需我操作，自动领取"
+  },
+  "foldClaimOn": {
+    "message": "自动"
+  },
+  "foldClaimOff": {
+    "message": "手动"
+  },
+  "autonomousLabel": {
+    "message": "无需我操作，自动领取"
+  },
+  "autonomousHint": {
+    "message": "在后台打开一个标签页并领取优惠"
+  },
+  "minWorthLabel": {
+    "message": "仅领取价值高于"
+  },
+  "noThreshold": {
+    "message": "无门槛"
+  },
+  "includeDlcLabel": {
+    "message": "包含游戏内物品"
+  },
+  "includeDlcHint": {
+    "message": "来自聚合站的皮肤、道具和游戏货币。Steam、Epic 和 GOG 提供的 DLC 始终会领取。"
+  },
+  "tagDlc": {
+    "message": "DLC"
+  },
+  "filtersPreview": {
+    "message": "在 $1 个开放优惠中：$2 个无需你操作即可领取，$3 个需要你自己处理。"
+  },
+  "filtersPreviewNone": {
+    "message": "目前没有开放的优惠。"
+  },
+  "stores": {
+    "message": "商店"
+  },
+  "foldStoresCount": {
+    "message": "已监控 $1 个"
+  },
+  "moreStores": {
+    "message": "其他商店"
+  },
+  "moreStoresCount": {
+    "message": "已开启 $1 个"
+  },
+  "moreStoresHint": {
+    "message": "仅监控和通知，不会替你领取：这些商店没有领取模块。"
+  },
+  "storeReady": {
+    "message": "就绪"
+  },
+  "storeReadyCount": {
+    "message": "就绪，已领取 $1 款"
+  },
+  "storePaused": {
+    "message": "已暂停 $1"
+  },
+  "storeAutoOff": {
+    "message": "自动已关闭"
+  },
+  "storeDetectOnly": {
+    "message": "仅检测"
+  },
+  "storeOff": {
+    "message": "已关闭"
+  },
+  "watch": {
+    "message": "后台监控"
+  },
+  "foldSourcesCount": {
+    "message": "$1 个来源"
+  },
+  "floorLabel": {
+    "message": "每天最少检查次数"
+  },
+  "backgroundLabel": {
+    "message": "浏览器关闭后继续监控"
+  },
+  "backgroundGranted": {
+    "message": "最后一个窗口关闭后，只要电脑开着，监控就会继续运行。"
+  },
+  "backgroundOffered": {
+    "message": "监控仅在浏览器打开时运行。勾选上方的复选框可让它继续运行。"
+  },
+  "backgroundUnsupported": {
+    "message": "监控仅在浏览器打开时运行。此浏览器无法更改这一点。"
+  },
+  "predictionTitle": {
+    "message": "未来 24 小时"
+  },
+  "predictionLearning": {
+    "message": "仍在学习：每个来源需要几次优惠记录。"
+  },
+  "predictionPeak": {
+    "message": "高峰在 $1 前后"
+  },
+  "predictionNothing": {
+    "message": "明天之前预计没有"
+  },
+  "predictionBandTitle": {
+    "message": "未来 24 小时。柱条越亮，此来源在该小时发布优惠越频繁。"
+  },
+  "now": {
+    "message": "现在"
+  },
+  "plus24h": {
+    "message": "+24 小时"
+  },
+  "notifications": {
+    "message": "通知"
+  },
+  "notifyModeLabel": {
+    "message": "通知我"
+  },
+  "notifyEvery": {
+    "message": "每个优惠"
+  },
+  "notifyDigest": {
+    "message": "每日摘要"
+  },
+  "notifyOff": {
+    "message": "从不"
+  },
+  "quietLabel": {
+    "message": "免打扰时段"
+  },
+  "quietHint": {
+    "message": "暂缓而非丢弃：稍后送达"
+  },
+  "quietFrom": {
+    "message": "从"
+  },
+  "quietTo": {
+    "message": "到"
+  },
+  "reminderLabel": {
+    "message": "优惠结束前提醒我，小时数："
+  },
+  "reminderOff": {
+    "message": "关闭"
+  },
+  "onPagesIOpen": {
+    "message": "在我打开的页面上"
+  },
+  "epicAutoLabel": {
+    "message": "Epic：每周轮换"
+  },
+  "lunaAutoLabel": {
+    "message": "Luna：在页面上领取"
+  },
+  "lunaDlcLabel": {
+    "message": "Luna：游戏内内容"
+  },
+  "openEpic": {
+    "message": "打开 Epic"
+  },
+  "openLuna": {
+    "message": "打开 Luna"
+  },
+  "appearance": {
+    "message": "外观"
+  },
+  "themeLabel": {
+    "message": "主题"
+  },
+  "themeSystem": {
+    "message": "跟随系统"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "themeLight": {
+    "message": "浅色"
+  },
+  "languageLabel": {
+    "message": "语言"
+  },
+  "languageAuto": {
+    "message": "浏览器语言"
+  },
+  "countryLabel": {
+    "message": "商店所在国家/地区"
+  },
+  "countryHint": {
+    "message": "Epic 会按此国家/地区提供价格和日期。GOG 和 GamerPower 不接受国家/地区参数，因此此设置不会影响它们。显示的货币遵循此选择。"
+  },
+  "hideOwnedLabel": {
+    "message": "隐藏我已拥有的游戏"
+  },
+  "backup": {
+    "message": "备份"
+  },
+  "exportJson": {
+    "message": "导出 JSON"
+  },
+  "exportCsv": {
+    "message": "导出 CSV"
+  },
+  "exportIcs": {
+    "message": "日历 (.ics)"
+  },
+  "exportIcsHint": {
+    "message": "优惠结束时间、即将推出的优惠和待兑换的兑换码，可导入手机日历。再次导出即可看到之后的优惠：已导入的提醒会被更新，不会重复。"
+  },
+  "phoneLabel": {
+    "message": "手机提醒（ntfy、Discord、Telegram）"
+  },
+  "phoneHint": {
+    "message": "故障、验证码、等待中的游戏和周四汇总，通过 ntfy、Discord 频道或 Telegram 发送。"
+  },
+  "phoneUrlLabel": {
+    "message": "主题地址"
+  },
+  "phoneNewTopic": {
+    "message": "新主题"
+  },
+  "phoneCopy": {
+    "message": "复制"
+  },
+  "phoneCopied": {
+    "message": "地址已复制：请粘贴到 ntfy 应用中"
+  },
+  "phoneTest": {
+    "message": "发送测试"
+  },
+  "phoneWishedLabel": {
+    "message": "同时包含我愿望单中的游戏"
+  },
+  "phoneTokenLabel": {
+    "message": "访问令牌（私有服务器）"
+  },
+  "phoneSecretHint": {
+    "message": "在 ntfy.sh 上，任何知道主题名称的人都能读到你的提醒：请把名称设得又长又保密。绝不会发送任何兑换码。"
+  },
+  "phoneInvalid": {
+    "message": "地址无效：请使用 https://服务器/主题"
+  },
+  "phoneDenied": {
+    "message": "权限被拒绝：提醒保持关闭"
+  },
+  "storeHostDenied": {
+    "message": "权限被拒绝：此商店保持关闭"
+  },
+  "phoneSent": {
+    "message": "测试已发送：请查看手机"
+  },
+  "phoneFailed": {
+    "message": "测试未发送：$1"
+  },
+  "phoneLastOk": {
+    "message": "上次发送：$1"
+  },
+  "phoneLastFailed": {
+    "message": "上次发送失败，$1：$2"
+  },
+  "phoneIncidentTitle": {
+    "message": "Free Games 需要你"
+  },
+  "phoneKindSelector": {
+    "message": "$1 更改了页面：扩展找不到按钮"
+  },
+  "phoneKindSource": {
+    "message": "来源 $1 已经失败一段时间了"
+  },
+  "phoneKindSession": {
+    "message": "$1：你已退出登录，请在浏览器中重新登录"
+  },
+  "phoneKindStalled": {
+    "message": "监控已停止：请在电脑上打开浏览器"
+  },
+  "phoneKindMuted": {
+    "message": "你的电脑正在屏蔽扩展的通知"
+  },
+  "phoneWishedTitle": {
+    "message": "你在等的游戏免费了：$1"
+  },
+  "phoneTestTitle": {
+    "message": "Free Games：已收到测试"
+  },
+  "phoneTestBody": {
+    "message": "扩展的提醒将送达这里。"
+  },
+  "deckVerified": {
+    "message": "已通过 Steam Deck 验证"
+  },
+  "deckPlayable": {
+    "message": "可在 Steam Deck 上游玩"
+  },
+  "deckVerifiedShort": {
+    "message": "Deck ✓"
+  },
+  "deckPlayableShort": {
+    "message": "Deck ~"
+  },
+  "deckFilterLabel": {
+    "message": "Steam Deck"
+  },
+  "deckFilterAll": {
+    "message": "Steam Deck：全部"
+  },
+  "deckFilterPlayable": {
+    "message": "Deck 可玩"
+  },
+  "deckFilterVerified": {
+    "message": "Deck 已验证"
+  },
+  "updateTitle": {
+    "message": "更新"
+  },
+  "updateVersion": {
+    "message": "版本 $1，从你的文件夹加载。"
+  },
+  "updateNow": {
+    "message": "立即更新"
+  },
+  "updateHint": {
+    "message": "从 GitHub 获取最新版本到你的文件夹，然后重新加载扩展，无需等待每小时一次的更新。需要由 tools\\maj-auto.ps1 -Installer 安装的辅助程序。"
+  },
+  "updateWorking": {
+    "message": "正在更新…"
+  },
+  "updateDenied": {
+    "message": "权限被拒绝：该按钮需要与安装在这台电脑上的辅助程序通信。"
+  },
+  "updateNoHost": {
+    "message": "辅助程序未安装。请在扩展文件夹中运行：$1"
+  },
+  "updateWrongId": {
+    "message": "辅助程序不认识此扩展。请在扩展文件夹中运行：$1"
+  },
+  "updateNoGit": {
+    "message": "这台电脑上未安装 Git。"
+  },
+  "updateNotRepo": {
+    "message": "扩展文件夹不是 Git 克隆。"
+  },
+  "updateModified": {
+    "message": "未执行任何操作：文件夹中的文件被手动修改过。它们保持原样。"
+  },
+  "updateBranch": {
+    "message": "未执行任何操作：文件夹不在 main 分支上。"
+  },
+  "updateDiverged": {
+    "message": "未执行任何操作：文件夹的历史与 GitHub 不同。更新日志会说明该运行什么。"
+  },
+  "updateNetwork": {
+    "message": "无法连接 GitHub。请稍后再试。"
+  },
+  "updateBusyHost": {
+    "message": "另一个更新已在运行。"
+  },
+  "updateFailed": {
+    "message": "更新失败：$1"
+  },
+  "updateReloading": {
+    "message": "版本 $1 已到：扩展正在重启。"
+  },
+  "updateAfterClaim": {
+    "message": "版本 $1 已到。当前领取结束后，扩展将重启。"
+  },
+  "updatePulled": {
+    "message": "文件已更新，版本相同（$1）：无需重新加载。"
+  },
+  "updateUpToDate": {
+    "message": "已是最新（$1）。"
+  },
+  "updatedTitle": {
+    "message": "Free Games Auto-Claimer 已更新"
+  },
+  "updatedBody": {
+    "message": "版本 $1 正在运行。"
+  },
+  "engReady": {
+    "message": "就绪"
+  },
+  "engSearching": {
+    "message": "搜索中…"
+  },
+  "engAutoWeeklyRunning": {
+    "message": "每周轮换：领取中…"
+  },
+  "engUrlNotFound": {
+    "message": "找不到地址：$1"
+  },
+  "engEpicClaiming": {
+    "message": "Epic：领取中…"
+  },
+  "engEpicPurchaseWaiting": {
+    "message": "Epic：结账窗口已打开，等待中…"
+  },
+  "engEpicPurchaseStuck": {
+    "message": "Epic：结账窗口一直开着"
+  },
+  "engEpicWrongPage": {
+    "message": "找不到页面：请返回 /free-games"
+  },
+  "engEpicNotLoggedIn": {
+    "message": "未登录 Epic"
+  },
+  "engCaptcha": {
+    "message": "检测到验证码或两步验证"
+  },
+  "engEpicPageNotLoaded": {
+    "message": "Epic 页面未加载"
+  },
+  "engEpicAllClaimed": {
+    "message": "本周所有免费游戏均已领取"
+  },
+  "engEpicWorking": {
+    "message": "Epic：$1…"
+  },
+  "engEpicUnconfirmed": {
+    "message": "Epic：未确认（$1）"
+  },
+  "engEpicClaimed": {
+    "message": "Epic：已领取 $1"
+  },
+  "engEpicFailed": {
+    "message": "Epic：失败（$1）— $2"
+  },
+  "engEpicTally": {
+    "message": "Epic：已领取 $1/$2"
+  },
+  "engEpicFindingCard": {
+    "message": "Epic：正在查找“$1”…"
+  },
+  "engRepeatedFailure": {
+    "message": "再次失败：$1"
+  },
+  "engNoFreeGameHere": {
+    "message": "这里没有免费游戏"
+  },
+  "engGogChecking": {
+    "message": "GOG：检查中…"
+  },
+  "engGogNotLoggedIn": {
+    "message": "未登录 GOG"
+  },
+  "engGogNoGiveaway": {
+    "message": "这里没有正在进行的赠送活动"
+  },
+  "engAlreadyClaimed": {
+    "message": "已领取"
+  },
+  "engGogClaimed": {
+    "message": "GOG：已领取 $1"
+  },
+  "engGogFailed": {
+    "message": "GOG：失败（$1）"
+  },
+  "engLunaSummary": {
+    "message": "Luna：已领取 $1，$2 个兑换码，跳过 $3，失败 $4"
+  },
+  "engLunaRemaining": {
+    "message": "Luna：还剩 $1 个优惠…"
+  },
+  "engLunaClaimed": {
+    "message": "Luna：已领取 $1"
+  },
+  "engLunaGogCode": {
+    "message": "Luna：已收到 $1 的 GOG 兑换码"
+  },
+  "engLunaCodeCopied": {
+    "message": "Luna：已复制 $1 兑换码（$2）"
+  },
+  "engLunaLinkNeeded": {
+    "message": "Luna：请关联你的 $1 账号（$2）"
+  },
+  "engLunaFailed": {
+    "message": "Luna：失败（$1）"
+  },
+  "engLunaEmergency": {
+    "message": "Luna：紧急停止已开启"
+  },
+  "engLunaPageDone": {
+    "message": "Luna：页面已处理，无需操作"
+  },
+  "engLunaPlatformSkipped": {
+    "message": "Luna：已跳过 $1 平台"
+  },
+  "engLunaPageUnreadable": {
+    "message": "Luna：页面无法读取（$1）"
+  },
+  "engLunaUnexpectedLabel": {
+    "message": "Luna：按钮文字异常（$1）"
+  },
+  "engLunaCodeReceived": {
+    "message": "Luna：已收到 $1 的兑换码"
+  },
+  "engLunaAlreadyClaimed": {
+    "message": "Luna：已领取（$1）"
+  },
+  "engLunaButtonMissing": {
+    "message": "Luna：未找到按钮（$1）"
+  },
+  "engLunaClickRefused": {
+    "message": "Luna：点击被拒绝（$1）"
+  },
+  "engLunaWorkingOn": {
+    "message": "Luna：$1（$2）…"
+  },
+  "engLunaNoOffer": {
+    "message": "Luna：未找到优惠"
+  },
+  "engLunaNothingNew": {
+    "message": "Luna：没有新的可领取内容"
+  },
+  "engLunaWorking": {
+    "message": "Luna：$1…"
+  },
+  "engLunaPagesToDo": {
+    "message": "Luna：还有 $1 个页面…"
+  },
+  "engLunaRelogin": {
+    "message": "Luna：请重新登录 Amazon"
+  },
+  "engLunaChecking": {
+    "message": "Luna：检查中…"
+  },
+  "engLunaOldDomain": {
+    "message": "旧域名：请前往 luna.amazon.*"
+  },
+  "engAmazonNotLoggedIn": {
+    "message": "未登录 Amazon"
+  },
+  "engGoTo": {
+    "message": "请前往 $1"
+  },
+  "engLunaAutoChecking": {
+    "message": "Luna：自动检查中…"
+  },
+  "engGogManualCodes": {
+    "message": "GOG：有 $1 个兑换码需手动输入（弹窗的“兑换码”标签页）"
+  },
+  "engGogNoPendingCode": {
+    "message": "GOG：没有待处理的兑换码"
+  },
+  "engGogRedeeming": {
+    "message": "GOG：正在兑换 $1 的兑换码…"
+  },
+  "engGogLoginNeeded": {
+    "message": "GOG：需要登录"
+  },
+  "engGogSubmitUnknown": {
+    "message": "GOG：无法识别提交按钮"
+  },
+  "engGogClickRefused": {
+    "message": "GOG：点击被拒绝"
+  },
+  "engGogAdded": {
+    "message": "GOG：已添加 $1"
+  },
+  "engGogCodeUsed": {
+    "message": "GOG：兑换码已被使用（$1）"
+  },
+  "engGogCaptcha": {
+    "message": "GOG：请手动完成验证码"
+  },
+  "engGogUnconfirmed": {
+    "message": "GOG：兑换未确认（$1）"
+  },
+  "engGogError": {
+    "message": "GOG：$1"
+  },
+  "engGogAutoRedeem": {
+    "message": "GOG：正在自动兑换兑换码…"
+  },
+  "engUnsupportedDomain": {
+    "message": "不支持此网站"
+  },
+  "engError": {
+    "message": "错误：$1"
+  },
+  "engNotifyEpicWaitingClick": {
+    "message": "有一个 Epic 窗口正等待你点击“$1”。请在该标签页中完成。"
+  },
+  "engNotifyPaymentCheck": {
+    "message": "结账时出现安全检查：请你亲自操作。"
+  },
+  "engNotifyEpicFound": {
+    "message": "发现 $1 款免费游戏：$2。"
+  },
+  "engNotifyEpicAutoOff": {
+    "message": "有 $1 款新的免费游戏。自动领取已关闭：请在页面上打开扩展按钮，然后点击“全部领取”。"
+  },
+  "engNotifyEpicRelogin": {
+    "message": "新的免费游戏已上线，但你需要重新登录 Epic。"
+  },
+  "engNotifyUrlNotFound": {
+    "message": "找不到“$1”的地址。请在免费游戏页面手动领取这款游戏。"
+  },
+  "engNotifyPurchaseWaiting": {
+    "message": "有一个 Epic 结账窗口已等待确认 $1 秒。如果一直卡住，请看一下。"
+  },
+  "engNotifyPurchaseStuck": {
+    "message": "有一个 Epic 结账窗口一直开着：请手动完成。"
+  },
+  "engNotifyEpicLogin": {
+    "message": "需要登录 Epic：请登录，然后重新开始领取。"
+  },
+  "engNotifyCaptcha": {
+    "message": "检测到验证码或两步验证：轮到你了。"
+  },
+  "engNotifyEpicUnconfirmed": {
+    "message": "“$1”的领取未确认：如有需要请手动完成。"
+  },
+  "engNotifyEpicFailed": {
+    "message": "“$1”失败：$2"
+  },
+  "engNotifyEpicCannotClaim": {
+    "message": "无法自动领取“$1”：请在它的页面上手动领取。"
+  },
+  "engNotifyGogLogin": {
+    "message": "需要登录 GOG。"
+  },
+  "engNotifySecurityCheck": {
+    "message": "检测到安全检查：请你亲自操作。"
+  },
+  "engNotifyGogCodesOpen": {
+    "message": "有 $1 个 GOG 兑换码待兑换：将打开 gog.com/redeem，若你已登录 GOG，则会自动兑换。"
+  },
+  "engNotifyGogCodesOpenShort": {
+    "message": "有 $1 个 GOG 兑换码待兑换：将打开 gog.com/redeem。"
+  },
+  "engNotifyLunaCode": {
+    "message": "“$2”的 $1 兑换码：$3。"
+  },
+  "engNotifyCopied": {
+    "message": "已复制到剪贴板。"
+  },
+  "engNotifyDeadline": {
+    "message": "请在 $1 之前使用。"
+  },
+  "engNotifyPasteAt": {
+    "message": "请粘贴到 $1。"
+  },
+  "engNotifyPasteOnSite": {
+    "message": "请粘贴到 $1 网站上。"
+  },
+  "engNotifyLunaLink": {
+    "message": "“$1”：请先在 Luna 设置中关联你的 $2 账号，然后重试。"
+  },
+  "engNotifyAmazonRelogin": {
+    "message": "Amazon 要求你重新登录：登录后领取将继续。"
+  },
+  "engNotifyLunaOldDomain": {
+    "message": "旧域名。请前往 luna.amazon.com$1（或你所在地区的版本，例如 luna.amazon.co.uk）。"
+  },
+  "engNotifyAmazonLogin": {
+    "message": "需要登录 Amazon：请在 Luna 上登录，领取将在下次页面加载时开始。"
+  },
+  "engNotifyAmazonCaptcha": {
+    "message": "检测到 Amazon 验证码或两步验证：轮到你了。"
+  },
+  "engNotifyGogReopen": {
+    "message": "请登录 GOG，然后重新打开 gog.com/redeem：有 $1 个兑换码在等待。"
+  },
+  "engNotifyGogAdded": {
+    "message": "“$1”已添加到你的 GOG 游戏库。"
+  },
+  "engNotifyGogCaptcha": {
+    "message": "GOG 验证码：请完成验证，然后重新打开 gog.com/redeem 再试一次。"
+  },
+  "engNotifyGogManual": {
+    "message": "无法自动兑换“$1”的兑换码：$2（已复制到剪贴板）。请在 gog.com/redeem 输入。"
+  },
+  "phoneMobileLabel": {
+    "message": "同时包含 Epic 的免费手游（在 Epic 应用中领取）"
+  },
+  "phoneMobileTitle": {
+    "message": "Epic 手游免费：$1"
+  },
+  "mobileInApp": {
+    "message": "在 Epic 应用中"
+  },
+  "launcherButton": {
+    "message": "Free Games Auto-Claimer：点击打开，拖动移动"
+  },
+  "launcherThisPage": {
+    "message": "在此页面"
+  },
+  "launcherFreeNow": {
+    "message": "当前免费"
+  },
+  "launcherSeeAll": {
+    "message": "查看全部"
+  },
+  "launcherFreeLeft": {
+    "message": "在 $1 免费 · 剩余 $2"
+  },
+  "launcherFreeNoEnd": {
+    "message": "在 $1 免费 · 结束时间未知"
+  },
+  "launcherCardLeft": {
+    "message": "免费 · 剩余 $1"
+  },
+  "launcherCardNoEnd": {
+    "message": "免费 · 结束时间未知"
+  },
+  "launcherNothing": {
+    "message": "目前没有免费游戏。"
+  },
+  "overlayOwned": {
+    "message": "你已在 $1 拥有它。"
+  },
+  "overlayFreeNow": {
+    "message": "当前在 $1 免费。"
+  },
+  "overlayFreeNowUntil": {
+    "message": "当前在 $1 免费，截止 $2。"
+  },
+  "overlayClaimed": {
+    "message": "已由扩展领取。"
+  },
+  "overlayClaimedOn": {
+    "message": "已由扩展于 $1 领取。"
+  },
+  "overlayRecurring": {
+    "message": "自你开始关注以来已送出 $1 次。这款可以等。"
+  },
+  "overlayMissed": {
+    "message": "以前送过一次，你错过了。可能会再来。"
+  },
+  "overlayMissedOn": {
+    "message": "以前送过一次（$1），你错过了。可能会再来。"
+  },
+  "icsCalendarName": {
+    "message": "免费游戏"
+  },
+  "icsEnding": {
+    "message": "领取 $1 的最后一小时"
+  },
+  "icsEndingSoon": {
+    "message": "领取 $1 还剩 24 小时"
+  },
+  "icsStarting": {
+    "message": "当前免费：$1"
+  },
+  "icsCode": {
+    "message": "兑换 $1 兑换码的最后一天"
+  },
+  "icsExported": {
+    "message": "文件中有 $1 条提醒：请用日历打开"
+  },
+  "icsNothing": {
+    "message": "目前没有可放入日历的内容"
+  },
+  "import": {
+    "message": "导入"
+  },
+  "exported": {
+    "message": "已导出 $1 个兑换码和 $2 条领取记录。"
+  },
+  "exportedCsv": {
+    "message": "已导出 $1 行。"
+  },
+  "importNotOurs": {
+    "message": "该文件不是此扩展的导出文件。"
+  },
+  "importNoNew": {
+    "message": "没有新的兑换码；设置已应用。"
+  },
+  "importFailed": {
+    "message": "导入失败：$1"
+  },
+  "backupHint": {
+    "message": "备份包含所有无法自行重建的内容：已领取的游戏及其历史、兑换码、愿望单、收藏、已教的标签、设置。恢复时是合并：已有的内容不会丢失。手机提醒不会保存，因为它的地址是机密。"
+  },
+  "shortcutsTitle": {
+    "message": "键盘快捷键"
+  },
+  "shortcutsBody": {
+    "message": "1 2 3 切换标签页。/ 聚焦搜索框。Enter 打开第一个游戏。Esc 清除搜索。"
+  },
+  "undo": {
+    "message": "撤销"
+  },
+  "undoRemovedCode": {
+    "message": "已移除 $1 的兑换码。"
+  },
+  "copy": {
+    "message": "复制"
+  },
+  "copied": {
+    "message": "已复制"
+  },
+  "redeemOnGog": {
+    "message": "在 GOG 兑换"
+  },
+  "openRedeemPage": {
+    "message": "打开兑换页面"
+  },
+  "redeemUnknownHint": {
+    "message": "尚未测得该商店的兑换页面。请把兑换码粘贴到商店网站上。"
+  },
+  "codesAddTitle": {
+    "message": "手动添加密钥"
+  },
+  "codesAddHint": {
+    "message": "可粘贴任何内容：标题、项目符号和空行都会被忽略。"
+  },
+  "codesAddPlaceholder": {
+    "message": "ABCDE-12345-FGHIJ"
+  },
+  "codesAddStore": {
+    "message": "这些密钥所属的商店"
+  },
+  "codesAddButton": {
+    "message": "添加"
+  },
+  "codesNoneFound": {
+    "message": "在该文本中未找到密钥。"
+  },
+  "codesAdded": {
+    "message": "已添加 $1 个密钥。"
+  },
+  "codesAllKnown": {
+    "message": "这些密钥都已在列表中。"
+  },
+  "remove": {
+    "message": "移除"
+  },
+  "untitledGame": {
+    "message": "无标题游戏"
+  },
+  "deadlineBefore": {
+    "message": "请在 $1 之前使用"
+  },
+  "deadlineExpired": {
+    "message": "已于 $1 过期"
+  },
+  "deadlineLastDay": {
+    "message": "最后一天：$1"
+  },
+  "deadlineDaysLeft": {
+    "message": "还剩 $1 天，截止 $2"
+  },
+  "claimAllDone": {
+    "message": "完成：已领取 $1 款，还有 $2 款留给你。"
+  },
+  "footPaused": {
+    "message": "领取在两轮之间会休息，因此不会在每个页面都重新开始。"
+  },
+  "footIdle": {
+    "message": "打开一个商店：领取会自动开始。"
+  },
+  "diagnostics": {
+    "message": "诊断"
+  },
+  "verdictClaimed": {
+    "message": "已领取"
+  },
+  "verdictRedeemed": {
+    "message": "已添加到 GOG"
+  },
+  "verdictAlreadyRedeemed": {
+    "message": "兑换码已被使用"
+  },
+  "verdictCodePending": {
+    "message": "待兑换的兑换码"
+  },
+  "verdictCodeCopied": {
+    "message": "兑换码已复制"
+  },
+  "verdictNeedsLink": {
+    "message": "需关联账号"
+  },
+  "verdictNeedsLogin": {
+    "message": "需要登录"
+  },
+  "verdictChallenge": {
+    "message": "请你自己确认"
+  },
+  "verdictSkipped": {
+    "message": "已跳过"
+  },
+  "verdictBadUrl": {
+    "message": "找不到页面"
+  },
+  "verdictFailed": {
+    "message": "失败"
+  },
+  "verdictExpired": {
+    "message": "优惠已结束"
+  },
+  "verdictUpcoming": {
+    "message": "尚未开放"
+  },
+  "verdictUndetermined": {
+    "message": "不明确，未处理"
+  },
+  "verdictQuota": {
+    "message": "已达商店限额"
+  },
+  "reasonAlreadyOwned": {
+    "message": "已拥有"
+  },
+  "reasonAlreadyClaimed": {
+    "message": "已领取"
+  },
+  "reasonStop": {
+    "message": "已中断"
+  },
+  "notifyOneTitle": {
+    "message": "免费：$1"
+  },
+  "notifyDigestTitle": {
+    "message": "有 $1 款免费游戏等你"
+  },
+  "notifyEndingTitle": {
+    "message": "即将结束：$1"
+  },
+  "notifyEndingBody": {
+    "message": "还剩 $1 可领取。"
+  },
+  "notifyOneStore": {
+    "message": "在 $1 免费"
+  },
+  "notifyOneStoreLeft": {
+    "message": "在 $1 免费 · 剩余 $2"
+  },
+  "notifyManyTitle": {
+    "message": "发现 $1 款免费游戏"
+  },
+  "incidentOneTitle": {
+    "message": "出了点问题"
+  },
+  "incidentManyTitle": {
+    "message": "有 $1 个问题需要查看"
+  },
+  "notifyActionClaim": {
+    "message": "领取"
+  },
+  "notifyActionSnooze": {
+    "message": "稍后"
+  },
+  "notifyActionJournal": {
+    "message": "打开日志"
+  },
+  "healthStalled": {
+    "message": "后台监控已停止运行 $1。"
+  },
+  "healthMuted": {
+    "message": "你的系统正在屏蔽此扩展的通知。"
+  },
+  "notifyManyBody": {
+    "message": "$1，另有 $2 款"
+  },
+  "notifyClaimedOne": {
+    "message": "游戏已领取"
+  },
+  "notifyClaimedMany": {
+    "message": "已领取 $1 款游戏"
+  },
+  "notifyChallengeTitle": {
+    "message": "有一个优惠需要你"
+  },
+  "notifyChallengeBody": {
+    "message": "安全验证阻止了领取。标签页已保持打开。"
+  },
+  "keepableOnlyLabel": {
+    "message": "仅含可留存内容的游戏"
+  },
+  "keepableOnlyHint": {
+    "message": "跳过免费开玩游戏和永久免费的内容：没有可领取的东西"
+  },
+  "emergency": {
+    "message": "紧急停止"
+  },
+  "emergencyHint": {
+    "message": "立即停止所有点击和所有后台标签页。不会丢失任何内容：目录和你的兑换码都保留原样。"
+  },
+  "stopAll": {
+    "message": "全部停止"
+  },
+  "stoppedBanner": {
+    "message": "已停止。扩展不会点击任何内容。"
+  },
+  "resume": {
+    "message": "恢复"
+  },
+  "waitingOnYou": {
+    "message": "等你处理"
+  },
+  "horizonUnknown": {
+    "message": "无截止日期"
+  },
+  "horizonToday": {
+    "message": "今天结束"
+  },
+  "horizonWeek": {
+    "message": "本周"
+  },
+  "horizonLater": {
+    "message": "稍后"
+  },
+  "changedSome": {
+    "message": "自上次查看以来有 $1 个新内容"
+  },
+  "changedNone": {
+    "message": "没有新内容。检查于 $1。"
+  },
+  "alreadyYours": {
+    "message": "自 $2 起已在 $1 拥有"
+  },
+  "dropUnsupported": {
+    "message": "请自行打开"
+  },
+  "dropUnknownStore": {
+    "message": "无法识别商店"
+  },
+  "dropDisabled": {
+    "message": "商店已关闭"
+  },
+  "dropBelow": {
+    "message": "低于你的门槛"
+  },
+  "dropNoWorth": {
+    "message": "价格未知"
+  },
+  "dropNothingToKeep": {
+    "message": "本来就免费，无需领取"
+  },
+  "dropAlreadyOwned": {
+    "message": "已归你所有"
+  },
+  "dropExtra": {
+    "message": "DLC 或游戏内物品"
+  },
+  "dropExcluded": {
+    "message": "标题在你的“永不领取”名单中"
+  },
+  "dropNoPage": {
+    "message": "没有可打开的页面"
+  },
+  "neverThis": {
+    "message": "不感兴趣 — 永不领取此游戏"
+  },
+  "undoNever": {
+    "message": "不再领取 $1。"
+  },
+  "retryNow": {
+    "message": "重试"
+  },
+  "copyReport": {
+    "message": "报告"
+  },
+  "reportCopied": {
+    "message": "已复制"
+  },
+  "copyReportHint": {
+    "message": "复制此次失败的报告：页面显示的内容，可粘贴到消息中"
+  },
+  "autTitle": {
+    "message": "自主性"
+  },
+  "autOn": {
+    "message": "自动领取"
+  },
+  "autPartial": {
+    "message": "自动领取，但有限制"
+  },
+  "autOff": {
+    "message": "不会自动领取"
+  },
+  "autWhyOff": {
+    "message": "自动领取已关闭。"
+  },
+  "autWhyStopped": {
+    "message": "紧急停止已开启。"
+  },
+  "autWhyClosed": {
+    "message": "必须保持 Chrome 打开：后台权限已关闭。"
+  },
+  "autWhySessions": {
+    "message": "已退出登录：$1。"
+  },
+  "autWhyChallenges": {
+    "message": "$1 要求进行真人验证。扩展绝不会代为通过。"
+  },
+  "autCounts": {
+    "message": "最近 $1 天：监控领取 $2，应你的要求领取 $3。"
+  },
+  "skipNeedsBaseLabel": {
+    "message": "没有基础游戏时跳过 DLC"
+  },
+  "skipNeedsBaseHint": {
+    "message": "不尝试、不查询、不提醒，并从列表中隐藏。仅在导入你的 Steam 游戏库后生效。"
+  },
+  "dropNeedsBase": {
+    "message": "需要基础游戏"
+  },
+  "minScoreLabel": {
+    "message": "Steam 最低评分"
+  },
+  "minScoreValue": {
+    "message": "$1 % 好评"
+  },
+  "minScoreOff": {
+    "message": "无"
+  },
+  "minScoreHint": {
+    "message": "评分低于此值的游戏不会自动领取，但会连同原因保留在列表中，点一下即可领取。评价少于 20 条时，评分不计入。"
+  },
+  "skipAdultLabel": {
+    "message": "跳过成人内容"
+  },
+  "skipAdultHint": {
+    "message": "仅限成人的性内容或频繁裸露，以 Steam 页面标注为准。Steam 未作说明的游戏绝不会被跳过。"
+  },
+  "skipTagsLabel": {
+    "message": "要避开的标签"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "抢先体验"
+  },
+  "tagPresetHorror": {
+    "message": "恐怖"
+  },
+  "tagPresetGore": {
+    "message": "血腥"
+  },
+  "tagPresetAnime": {
+    "message": "动漫"
+  },
+  "tagPresetVisualNovel": {
+    "message": "视觉小说"
+  },
+  "tagPresetIdle": {
+    "message": "放置/点击"
+  },
+  "tagPresetGambling": {
+    "message": "赌博"
+  },
+  "dropLowScore": {
+    "message": "Steam 评分低于你的最低值"
+  },
+  "dropAdult": {
+    "message": "成人内容"
+  },
+  "dropTag": {
+    "message": "你要避开的标签"
+  },
+  "claimAnywayTitle": {
+    "message": "仍然领取"
+  },
+  "welcomeTitle": {
+    "message": "欢迎：三步，之后它会自行运行"
+  },
+  "welcomeProgress": {
+    "message": "$1/$2"
+  },
+  "welcomeStoresTitle": {
+    "message": "登录你的商店"
+  },
+  "welcomeStoresHint": {
+    "message": "它使用你自己的会话领取：任何内容都不会离开你的浏览器。先登录，再检查。"
+  },
+  "welcomeTestTitle": {
+    "message": "测试而不领取任何东西"
+  },
+  "welcomeTestHint": {
+    "message": "为每个商店打开一款免费游戏的页面，查找它会点击的按钮。不会点击任何东西。"
+  },
+  "welcomeTestResult": {
+    "message": "$2 个商店中有 $1 个就绪"
+  },
+  "welcomeTestAttention": {
+    "message": "需要查看：$1。请见“设置”。"
+  },
+  "welcomeTestNone": {
+    "message": "目前没有可打开的免费游戏。等商店推出后再试。"
+  },
+  "welcomeFirstTitle": {
+    "message": "领取你的第一款游戏"
+  },
+  "welcomeFirstHint": {
+    "message": "领取你已登录的商店中当前免费的内容。"
+  },
+  "welcomeFirstDone": {
+    "message": "已在你的游戏库中：$1"
+  },
+  "welcomeAllDone": {
+    "message": "一切就绪：扩展现在会自行监控。"
+  },
+  "welcomeClose": {
+    "message": "跳过引导"
+  },
+  "welcomeFinish": {
+    "message": "全部完成"
+  },
+  "tallyBestMonth": {
+    "message": "最佳月份：$1，共 $2"
+  },
+  "tallyMainStore": {
+    "message": "主要是 $1"
+  },
+  "journalTitle": {
+    "message": "监控日志"
+  },
+  "journalSub": {
+    "message": "监控器所做的最近 500 件事，重启后仍会保留。service worker 停止时会带走它的控制台，所以这是唯一能熬过一夜的记录。"
+  },
+  "journalInfo": {
+    "message": "信息"
+  },
+  "journalWarn": {
+    "message": "警告"
+  },
+  "journalError": {
+    "message": "错误"
+  },
+  "journalLevelAll": {
+    "message": "全部"
+  },
+  "journalLevelWarn": {
+    "message": "警告和错误"
+  },
+  "journalLevelError": {
+    "message": "仅错误"
+  },
+  "journalSearch": {
+    "message": "搜索"
+  },
+  "journalRefresh": {
+    "message": "刷新"
+  },
+  "journalCopy": {
+    "message": "复制"
+  },
+  "journalCopied": {
+    "message": "已复制"
+  },
+  "journalCopyFailed": {
+    "message": "复制被拒绝"
+  },
+  "journalDownload": {
+    "message": "下载"
+  },
+  "journalClear": {
+    "message": "清空"
+  },
+  "journalWhen": {
+    "message": "时间"
+  },
+  "journalLevel": {
+    "message": "级别"
+  },
+  "journalWhat": {
+    "message": "发生了什么"
+  },
+  "journalEmpty": {
+    "message": "尚无记录。监控器每次唤醒都会在这里写入。"
+  },
+  "journalNoMatch": {
+    "message": "没有符合此筛选的条目。"
+  },
+  "journalNote": {
+    "message": "请把下载的文件附在错误报告中：它按事件发生的顺序阅读。"
+  },
+  "historyTitle": {
+    "message": "历史记录"
+  },
+  "historySub": {
+    "message": "过去的优惠，已领取或错过。每个优惠结束时即被固定，因此不会随目录清理而消失。"
+  },
+  "historyTaken": {
+    "message": "已领取"
+  },
+  "historyMissed": {
+    "message": "已错过"
+  },
+  "historyUnknown": {
+    "message": "不明确"
+  },
+  "historySearch": {
+    "message": "搜索标题"
+  },
+  "historyRefresh": {
+    "message": "刷新"
+  },
+  "historyDownload": {
+    "message": "下载 CSV"
+  },
+  "historyGame": {
+    "message": "游戏"
+  },
+  "historyStore": {
+    "message": "商店"
+  },
+  "historyOutcome": {
+    "message": "结果"
+  },
+  "historyRate": {
+    "message": "在已评估的优惠中，$1% 进入了你的账号。错过：价值 $2。"
+  },
+  "historyRateNone": {
+    "message": "尚无优惠结束。等优惠结束后再来看。"
+  },
+  "historyEmpty": {
+    "message": "自安装此版本以来，没有优惠结束。"
+  },
+  "historyNoMatch": {
+    "message": "没有符合这些筛选的条目。"
+  },
+  "historyNote": {
+    "message": "只读。保留最近结束的 1000 个优惠。"
+  },
+  "historyRecurring": {
+    "message": "会回归的游戏"
+  },
+  "historyRecurringSub": {
+    "message": "此扩展见过不止一次被送出的游戏。这些可以等，不必购买。"
+  },
+  "historyTimes": {
+    "message": "次数"
+  },
+  "historyLastSeen": {
+    "message": "最后一次见到"
+  },
+  "openJournal": {
+    "message": "监控日志"
+  },
+  "navJournal": {
+    "message": "日志"
+  },
+  "dashboardOpen": {
+    "message": "在标签页中全尺寸打开"
+  },
+  "dashboardTitle": {
+    "message": "Free Games — 仪表盘"
+  },
+  "openHistory": {
+    "message": "历史记录"
+  },
+  "canaryStreak": {
+    "message": "连续失败 $1 次"
+  },
+  "canaryAck": {
+    "message": "已看到"
+  },
+  "canaryHint": {
+    "message": "该商店很可能更改了页面。领取会以递增的间隔重试；上面的消息指出了引擎没有找到什么。"
+  },
+  "teachAsk": {
+    "message": "本应点击哪个按钮？"
+  },
+  "teachRefused": {
+    "message": "此标签提到了金钱，无法学习。"
+  },
+  "teachLearned": {
+    "message": "已学习：$1。"
+  },
+  "teachForget": {
+    "message": "忘记"
+  },
+  "syncCodesLabel": {
+    "message": "备份我待兑换的兑换码"
+  },
+  "syncCodesHint": {
+    "message": "将它们复制到你的浏览器账号中，重装后即可找回。除此之外不会复制其他内容。"
+  },
+  "syncCodesState": {
+    "message": "已备份 $1 个兑换码"
+  },
+  "syncCodesEmpty": {
+    "message": "尚未备份任何内容。"
+  },
+  "syncLibraryLabel": {
+    "message": "在我的其他电脑上识别我已领取的游戏"
+  },
+  "syncLibraryHint": {
+    "message": "将每款已领取游戏的名称和商店复制到你的浏览器账号中，这样另一台电脑就不会重复打开已领取的优惠。请在每台电脑上开启；关闭会删除该副本。"
+  },
+  "syncLibraryState": {
+    "message": "已与你的其他电脑共享 $1 款游戏"
+  },
+  "syncLibraryEmpty": {
+    "message": "尚未共享任何内容。"
+  },
+  "syncUnavailable": {
+    "message": "此浏览器没有可用的同步存储。"
+  },
+  "durationSeconds": {
+    "message": "$1 秒"
+  },
+  "sentinelTitle": {
+    "message": "备用监控"
+  },
+  "sentinelSub": {
+    "message": "一个或多个发现来源已连续失败三次。此标签页打开期间，它会按可靠的时钟重试——后台监控做不到这一点，因为三次失败会让来源休眠数小时。关闭标签页后一切恢复正常。"
+  },
+  "sentinelWhy": {
+    "message": "为什么打开此标签页"
+  },
+  "sentinelJournal": {
+    "message": "监控器正在做什么"
+  },
+  "sentinelNote": {
+    "message": "这绝不会成为默认模式。这里的任何内容都不会暂停常规监控，关闭标签页（或整个浏览器）也不会留下任何需要清理的东西。"
+  },
+  "sentinelTryNow": {
+    "message": "立即重试"
+  },
+  "sentinelClose": {
+    "message": "关闭"
+  },
+  "sentinelTrying": {
+    "message": "重试中…"
+  },
+  "sentinelNextTry": {
+    "message": "$1后再次尝试"
+  },
+  "sentinelAttempts": {
+    "message": "打开后已尝试 $1 次"
+  },
+  "sentinelRecovered": {
+    "message": "$1 已恢复。常规监控再次够用——你可以关闭此标签页。"
+  },
+  "sentinelNothingFailing": {
+    "message": "没有来源在失败。无需强制，也没有发出任何请求。"
+  },
+  "sentinelStillFailing": {
+    "message": "连续失败 $1 次"
+  },
+  "sentinelBack": {
+    "message": "已恢复"
+  },
+  "sentinelLastSuccess": {
+    "message": "上次成功：$1"
+  },
+  "sentinelNeverSucceeded": {
+    "message": "尚未成功过。"
+  },
+  "openSentinel": {
+    "message": "备用监控"
+  },
+  "sentinelBanner": {
+    "message": "$1 持续失败"
+  },
+  "sentinelBannerHint": {
+    "message": "连续失败三次后，来源会休眠数小时。备用标签页会在你观看时重试。"
+  },
+  "openCollection": {
+    "message": "我的收藏"
+  },
+  "collectionTitle": {
+    "message": "我的收藏"
+  },
+  "collectionSub": {
+    "message": "你在 Steam、GOG 和 Epic 上拥有的一切，使用你自己的会话以只读方式读取，再加上扩展领取的内容。任何内容都不会离开你的浏览器，在你要求之前也不会读取任何内容。"
+  },
+  "collectionTitles": {
+    "message": "标题"
+  },
+  "collectionDuplicates": {
+    "message": "在多个商店"
+  },
+  "collectionClaimed": {
+    "message": "扩展已领取"
+  },
+  "collectionSearch": {
+    "message": "搜索游戏"
+  },
+  "collectionAllStores": {
+    "message": "所有商店"
+  },
+  "collectionKindLabel": {
+    "message": "类型"
+  },
+  "collectionKindGames": {
+    "message": "游戏"
+  },
+  "collectionKindDlc": {
+    "message": "DLC"
+  },
+  "collectionKindAll": {
+    "message": "全部"
+  },
+  "collectionSortLabel": {
+    "message": "顺序"
+  },
+  "collectionSortTitle": {
+    "message": "按标题"
+  },
+  "collectionSortSince": {
+    "message": "最新优先"
+  },
+  "collectionSortStores": {
+    "message": "商店最多优先"
+  },
+  "collectionDuplicatesOnly": {
+    "message": "仅重复项"
+  },
+  "collectionImportAll": {
+    "message": "全部导入"
+  },
+  "collectionImport": {
+    "message": "导入"
+  },
+  "collectionReimport": {
+    "message": "重新导入"
+  },
+  "collectionImporting": {
+    "message": "导入中…"
+  },
+  "collectionBusy": {
+    "message": "已有导入正在进行。"
+  },
+  "collectionCopyReport": {
+    "message": "复制报告"
+  },
+  "collectionReportCopied": {
+    "message": "已复制"
+  },
+  "collectionCopyFailed": {
+    "message": "复制被拒绝"
+  },
+  "collectionSignIn": {
+    "message": "登录"
+  },
+  "collectionNever": {
+    "message": "从未导入"
+  },
+  "collectionStateOk": {
+    "message": "已导入 $1"
+  },
+  "collectionStateLoggedOut": {
+    "message": "未登录：请登录后重新导入。"
+  },
+  "collectionStateShape": {
+    "message": "意外的响应：请复制报告并发送，它会说明发生了什么变化。"
+  },
+  "collectionStateError": {
+    "message": "失败：$1"
+  },
+  "collectionStateStale": {
+    "message": "导入已中断：请重新导入。"
+  },
+  "collectionKept": {
+    "message": "仍显示 $1 的列表。"
+  },
+  "collectionAmazonState": {
+    "message": "仅限扩展领取的内容：尚未读取亚马逊自己的游戏库。"
+  },
+  "collectionColTitle": {
+    "message": "游戏"
+  },
+  "collectionColStores": {
+    "message": "商店"
+  },
+  "collectionColSince": {
+    "message": "自"
+  },
+  "collectionEmpty": {
+    "message": "暂无内容：请在上方导入一个商店。"
+  },
+  "collectionNoMatch": {
+    "message": "没有匹配的游戏。"
+  },
+  "collectionNote": {
+    "message": "Steam：已拥有的游戏及其公开名称。GOG：你账号的游戏列表。Epic：你的订单历史，包含免费游戏（DLC 在那里看起来像游戏）。在两个商店中找到的同名标题按名称匹配：这只是提示，不是证据，也不会被用来决定领取。不过，商店声明你拥有的内容会避免其优惠被再次打开：按精确标识符，绝不按名称。"
+  },
+  "mirrorRead": {
+    "message": "读取 Steam 游玩时长"
+  },
+  "mirrorReading": {
+    "message": "正在读取你的 Steam 游玩时长..."
+  },
+  "mirrorDenied": {
+    "message": "权限被拒绝。未读取任何内容。"
+  },
+  "mirrorDone": {
+    "message": "已读取 $1 款游戏。"
+  },
+  "mirrorFailed": {
+    "message": "无法读取：$1"
+  },
+  "bridgeSend": {
+    "message": "发送到本地桥接"
+  },
+  "bridgeSending": {
+    "message": "正在发送到本地桥接..."
+  },
+  "bridgeDenied": {
+    "message": "权限被拒绝。未发送任何内容。"
+  },
+  "bridgeDone": {
+    "message": "已写入 $1"
+  },
+  "bridgeFailed": {
+    "message": "无法连接桥接：$1"
+  },
+  "backlogColStatus": {
+    "message": "待玩库"
+  },
+  "backlogFilterLabel": {
+    "message": "按待玩状态筛选"
+  },
+  "backlogAll": {
+    "message": "任意状态"
+  },
+  "backlogUntouched": {
+    "message": "未设置"
+  },
+  "backlogToTry": {
+    "message": "想试玩"
+  },
+  "backlogPlaying": {
+    "message": "正在玩"
+  },
+  "backlogDone": {
+    "message": "已通关"
+  },
+  "backlogDropped": {
+    "message": "已放弃"
+  },
+  "backlogSurprise": {
+    "message": "帮我挑一款"
+  },
+  "backlogNothingToTry": {
+    "message": "尚未标记任何想试玩的游戏。"
+  },
+  "backlogPicked": {
+    "message": "今晚：$1"
+  },
+  "collectionUntitled": {
+    "message": "无标题（#$1）"
+  },
+  "collectionClaimedTag": {
+    "message": "已由扩展领取"
+  },
+  "collectionLaunch": {
+    "message": "在 Steam 中启动"
+  },
+  "steamAutoLabel": {
+    "message": "也包含 Steam"
+  },
+  "steamAutoHint": {
+    "message": "默认关闭：Steam 的协议禁止此行为"
+  },
+  "steamAutoWarn": {
+    "message": "Steam 订户协议（第 4.C 条）禁止与 Steam 交互的脚本，Valve 可因此不经通知关闭账号（4.D）。扩展只添加 Steam 自己标记为可永久保留的免费优惠，每个周期一个且速度很慢，但风险依然完整存在，并涉及你的整个 Steam 账号。"
+  },
+  "steamAutoAccept": {
+    "message": "仍然开启"
+  },
+  "steamAutoCancel": {
+    "message": "取消"
+  },
+  "storeSteamAuto": {
+    "message": "自动，风险自负"
+  },
+  "sessionsCheck": {
+    "message": "检查登录状态"
+  },
+  "sessionsChecking": {
+    "message": "检查中..."
+  },
+  "sessionsChecked": {
+    "message": "已检查 $1"
+  },
+  "sessionsNever": {
+    "message": "从未检查"
+  },
+  "sessionIn": {
+    "message": "已登录"
+  },
+  "sessionOut": {
+    "message": "已退出"
+  },
+  "sessionUnknown": {
+    "message": "未知"
+  },
+  "sessionNever": {
+    "message": "尚未检查"
+  },
+  "sessionSignIn": {
+    "message": "登录"
+  },
+  "densityLabel": {
+    "message": "密度"
+  },
+  "densityCosy": {
+    "message": "舒适"
+  },
+  "densityCompact": {
+    "message": "紧凑"
+  },
+  "dryRunButton": {
+    "message": "测试领取"
+  },
+  "dryRunRunning": {
+    "message": "测试中..."
+  },
+  "dryRunHint": {
+    "message": "在后台打开每个商店中一款免费游戏的页面，检查扩展能否在那里找到正确的按钮。不会点击任何东西。"
+  },
+  "dryRunWhen": {
+    "message": "测试于 $1"
+  },
+  "dryRunNever": {
+    "message": "从未测试"
+  },
+  "dryRunStopped": {
+    "message": "紧急停止已开启：未打开任何内容。"
+  },
+  "dryRunNoStore": {
+    "message": "没有可测试的商店：你关注的商店都不会自动领取。"
+  },
+  "dryStateReady": {
+    "message": "已找到按钮"
+  },
+  "dryStateOwned": {
+    "message": "已识别页面"
+  },
+  "dryStateLogin": {
+    "message": "需要登录"
+  },
+  "dryStateChallenge": {
+    "message": "机器人验证"
+  },
+  "dryStateNoButton": {
+    "message": "没有按钮"
+  },
+  "dryStateRefused": {
+    "message": "被拒绝"
+  },
+  "dryStateWrongPage": {
+    "message": "页面错误"
+  },
+  "dryStateNothing": {
+    "message": "没有可测试的内容"
+  },
+  "dryStateError": {
+    "message": "测试失败"
+  },
+  "dryStateRunning": {
+    "message": "测试中..."
+  },
+  "dryTextReady": {
+    "message": "将在 $2 上点击“$1”。"
+  },
+  "dryTextOwned": {
+    "message": "$1 已在你的游戏库中，页面也如预期那样说明了这一点。"
+  },
+  "dryTextLogin": {
+    "message": "请登录此商店，然后再次运行测试。"
+  },
+  "dryTextChallenge": {
+    "message": "商店正在显示安全检查：请自己打开一次。"
+  },
+  "dryTextNoButton": {
+    "message": "$1 的页面上没有已知按钮。该商店可能已更改页面。"
+  },
+  "dryTextRefused": {
+    "message": "按钮“$1”会被安全检查拒绝。"
+  },
+  "dryTextWrongPage": {
+    "message": "$1 的链接没有指向商店页面。"
+  },
+  "dryTextNothing": {
+    "message": "此商店目前没有免费游戏。"
+  },
+  "dryTextError": {
+    "message": "测试未完成：$1"
+  },
+  "dryErrorNoAnswer": {
+    "message": "页面没有响应。"
+  },
+  "dryErrorLoad": {
+    "message": "页面未加载完成。"
+  },
+  "dryErrorSteamAge": {
+    "message": "Steam 正在询问你的年龄。请自己打开一次页面。"
+  },
+  "dryErrorEngineAbsent": {
+    "message": "扩展未在该页面上启动。"
+  },
+  "dryErrorEngineSilent": {
+    "message": "扩展在该页面上没有响应。"
+  },
+  "drySeen": {
+    "message": "看到的按钮：$1"
+  },
+  "justNow": {
+    "message": "刚刚"
+  },
+  "recapLabel": {
+    "message": "周四晚间汇总"
+  },
+  "recapHint": {
+    "message": "每周一次，在 Epic 新游戏上线之后：领取了什么、还剩什么留给你、错过了什么"
+  },
+  "phoneRecapLabel": {
+    "message": "同时发送周四晚间汇总"
+  },
+  "recapTitle": {
+    "message": "你这周的免费游戏"
+  },
+  "recapTitleOne": {
+    "message": "你这周：已领取 1 款游戏"
+  },
+  "recapTitleMany": {
+    "message": "你这周：已领取 $1 款游戏"
+  },
+  "recapClaimed": {
+    "message": "已领取：$1"
+  },
+  "recapClaimedWorth": {
+    "message": "已领取：$1（价值 $2）"
+  },
+  "recapManual": {
+    "message": "待你领取：$1"
+  },
+  "recapMissed": {
+    "message": "已错过：$1"
+  },
+  "recapNext": {
+    "message": "即将推出：$1"
+  },
+  "wishGogTitle": {
+    "message": "在你的 GOG 愿望单中：请在那里移除，否则下次导入时它会重新出现"
+  },
+  "cmdOpenPopup": {
+    "message": "打开扩展"
+  },
+  "cmdOpenDashboard": {
+    "message": "打开仪表盘"
+  },
+  "cmdCheckNow": {
+    "message": "检查免费游戏"
+  },
+  "shortcutsHint": {
+    "message": "它们在浏览器的任何页面上都有效。检查在后台运行：新游戏会以通知形式送达。"
+  },
+  "shortcutsEdit": {
+    "message": "更改快捷键"
+  },
+  "shortcutNone": {
+    "message": "未设置"
+  },
+  "shortcutsCount": {
+    "message": "已启用 $1 个"
+  },
+  "phoneServiceLabel": {
+    "message": "服务"
+  },
+  "phoneUrlLabelDiscord": {
+    "message": "Discord Webhook 地址"
+  },
+  "phoneTokenLabelTelegram": {
+    "message": "机器人令牌（来自 @BotFather）"
+  },
+  "phoneChatLabel": {
+    "message": "聊天：你的数字 ID，或 @频道"
+  },
+  "phoneSecretHintDiscord": {
+    "message": "频道设置，集成，Webhooks，新建 Webhook，复制 URL。任何知道该地址的人都能在频道中发消息：请保密。绝不会发送任何兑换码。"
+  },
+  "phoneSecretHintTelegram": {
+    "message": "用 @BotFather 创建机器人，给它发一条消息，然后输入你的 ID（@userinfobot 可以告诉你）。令牌保留在此浏览器中。绝不会发送任何兑换码。"
+  },
+  "phoneInvalidDiscord": {
+    "message": "地址无效：必须是 https://discord.com/api/webhooks/…"
+  },
+  "phoneInvalidTelegram": {
+    "message": "机器人令牌和聊天都需要填写"
+  },
+  "phoneSentTo": {
+    "message": "测试已发送：请查看 $1"
+  },
+  "chartTitle": {
+    "message": "已领取的游戏，按月统计"
+  },
+  "chartTable": {
+    "message": "以表格显示"
+  },
+  "chartOne": {
+    "message": "1 款游戏"
+  },
+  "chartMany": {
+    "message": "$1 款游戏"
+  },
+  "chartWorth": {
+    "message": "价值 $1"
+  },
+  "chartMonth": {
+    "message": "月份"
+  },
+  "chartGames": {
+    "message": "游戏"
+  },
+  "chartValue": {
+    "message": "价值"
+  },
+  "codeRemindTitleOne": {
+    "message": "一个 $1 兑换码需在 $2 使用"
+  },
+  "codeRemindTitleMany": {
+    "message": "有 $1 个兑换码即将到期"
+  },
+  "codeRemindToday": {
+    "message": "今天"
+  },
+  "codeRemindTomorrow": {
+    "message": "明天之前"
+  },
+  "codeRemindDays": {
+    "message": "$1 天内"
+  },
+  "codeRemindLine": {
+    "message": "$1：请在 $3 之前于 $2 兑换"
+  },
+  "codeRemindWhere": {
+    "message": "兑换码在“兑换码”标签页中。"
+  },
+  "codeRemindWhereMany": {
+    "message": "这些兑换码在“兑换码”标签页中。"
+  },
+  "shortcutsInPopup": {
+    "message": "在弹窗中："
+  },
+  "importRestoredAll": {
+    "message": "已恢复：已领取游戏 $1 款，兑换码 $2 个，新增愿望 $3 个。其余内容本来就在这里。"
+  },
+  "weekendsTitle": {
+    "message": "本周末免费试玩"
+  },
+  "weekendsOpen": {
+    "message": "在 Steam 上打开 $1"
+  },
+  "weekendsPrice": {
+    "message": "之后 $1"
+  },
+  "weekendsPriceDiscount": {
+    "message": "-$1% · $2"
+  },
+  "weekendsUntil": {
+    "message": "至 $1"
+  },
+  "weekendsLabel": {
+    "message": "Steam 免费周末"
+  },
+  "weekendsToggleHint": {
+    "message": "可免费游玩几天的游戏。没有可留存的内容：扩展只显示它们，不会领取。"
+  },
+  "heroLabel": {
+    "message": "自开始以来节省"
+  },
+  "heroGamesOne": {
+    "message": "已领取 1 款游戏"
+  },
+  "heroGamesMany": {
+    "message": "已领取 $1 款游戏"
+  },
+  "heroGamesPriced": {
+    "message": "已领取 $1 款游戏，其中 $2 款已知价格"
+  },
+  "heroThisMonth": {
+    "message": "本月 +$1"
+  },
+  "autoBackupLabel": {
+    "message": "每周自动备份"
+  },
+  "autoBackupHint": {
+    "message": "保存到“下载/free-games-claimer”，保留最近 4 份。会向 Chrome 请求下载权限。"
+  },
+  "autoBackupState": {
+    "message": "上次备份：$1 · 保留文件：$2"
+  },
+  "autoBackupNone": {
+    "message": "尚无备份。"
+  },
+  "autoBackupFailed": {
+    "message": "上次尝试失败：$1。几小时后重试。"
+  },
+  "autoBackupDone": {
+    "message": "备份已保存：$1"
+  },
+  "autoBackupRunning": {
+    "message": "首次备份…"
+  },
+  "autoBackupShow": {
+    "message": "显示文件"
+  },
+  "steamScore1": {
+    "message": "差评如潮"
+  },
+  "steamScore2": {
+    "message": "特别差评"
+  },
+  "steamScore3": {
+    "message": "差评"
+  },
+  "steamScore4": {
+    "message": "多半差评"
+  },
+  "steamScore5": {
+    "message": "褒贬不一"
+  },
+  "steamScore6": {
+    "message": "多半好评"
+  },
+  "steamScore7": {
+    "message": "好评"
+  },
+  "steamScore8": {
+    "message": "特别好评"
+  },
+  "steamScore9": {
+    "message": "好评如潮"
+  },
+  "ratingShort": {
+    "message": "$1% 好评"
+  },
+  "ratingLong": {
+    "message": "$1 · $2%"
+  },
+  "ratingTitle": {
+    "message": "Steam 评测，所有语言：$1 — $3 条评测中 $2% 为好评"
+  },
+  "ratingLine": {
+    "message": "Steam：$1（$2%）"
+  },
+  "ratingsLabel": {
+    "message": "Steam 评分"
+  },
+  "ratingsHint": {
+    "message": "Steam 玩家的看法，显示在每款免费游戏旁及其通知中，附带“陷阱还是好价？”评级（A 到 D）及其理由。从 store.steampowered.com 读取，不使用 Cookie。"
+  },
+  "ctxWishMenu": {
+    "message": "此游戏免费时通知我"
+  },
+  "ctxWishAdded": {
+    "message": "已添加到你的愿望单：$1"
+  },
+  "ctxWishAlready": {
+    "message": "已在你的愿望单中：$1"
+  },
+  "ctxWishBody": {
+    "message": "它一旦在你关注的任何商店免费，你就会收到通知。"
+  },
+  "ctxWishFreeNow": {
+    "message": "它现在在 $1 免费！"
+  },
+  "ctxWishFailTitle": {
+    "message": "未找到游戏名称"
+  },
+  "ctxWishFail": {
+    "message": "无法在此页面读取游戏名称。请从弹窗中添加。"
+  },
+  "shareButton": {
+    "message": "复制列表"
+  },
+  "shareButtonTitle": {
+    "message": "复制显示的游戏及其链接，可粘贴到 Discord、WhatsApp 或任何地方"
+  },
+  "shareHeader": {
+    "message": "可领取的免费游戏 — $1"
+  },
+  "shareUntil": {
+    "message": "至 $1"
+  },
+  "shareNoEnd": {
+    "message": "无截止日期"
+  },
+  "shareUpcoming": {
+    "message": "即将推出："
+  },
+  "shareFrom": {
+    "message": "自 $1 起"
+  },
+  "shareWeekends": {
+    "message": "本周末在 Steam 免费试玩："
+  },
+  "verdictNeedsBase": {
+    "message": "需要基础游戏"
+  },
+  "historyChipAll": {
+    "message": "全部"
+  },
+  "historyRecurringNone": {
+    "message": "还没有标题回归。"
+  },
+  "vacationLabel": {
+    "message": "度假模式"
+  },
+  "vacationHint": {
+    "message": "静音通知、提醒和手机推送；领取照常进行。你回来后，会有一条消息告诉你发生了什么。"
+  },
+  "vacationDays": {
+    "message": "$1 天"
+  },
+  "vacationGo": {
+    "message": "开始"
+  },
+  "vacationExtend": {
+    "message": "延长"
+  },
+  "vacationOn": {
+    "message": "度假至 $1：领取照常进行，静默无声。"
+  },
+  "vacationBack": {
+    "message": "我回来了"
+  },
+  "vacationBackTitle": {
+    "message": "欢迎回来！"
+  },
+  "vacationBackTitleOne": {
+    "message": "欢迎回来：你不在时已领取 1 款游戏"
+  },
+  "vacationBackTitleMany": {
+    "message": "欢迎回来：你不在时已领取 $1 款游戏"
+  },
+  "vacationBackNothing": {
+    "message": "没有错过：你不在时没有任何优惠来了又走。"
+  },
+  "omniDefault": {
+    "message": "在 Free Games 中搜索“%s”"
+  },
+  "omniFree": {
+    "message": "$1 — 在 $2 免费至 $3"
+  },
+  "omniFreeNoEnd": {
+    "message": "$1 — 现在在 $2 免费"
+  },
+  "omniSoon": {
+    "message": "$1 — 自 $3 起在 $2 免费"
+  },
+  "omniClaimed": {
+    "message": "$1 — 于 $3 在 $2 领取"
+  },
+  "omniClaimedNoDate": {
+    "message": "$1 — 已在 $2 领取"
+  },
+  "omniOwned": {
+    "message": "$1 — 已在你的 $2 游戏库中"
+  },
+  "omniWished": {
+    "message": "$1 — 在你的愿望单中：你会收到通知"
+  },
+  "omniAlsoYours": {
+    "message": "已归你所有"
+  },
+  "relayTitle": {
+    "message": "手机中继"
+  },
+  "relayIntro": {
+    "message": "Android 应用和扩展会互相告知各自领取了什么：谁开着谁就领取游戏，另一方不会再重试。端到端加密，经由 ntfy——没有我们自己的服务器。"
+  },
+  "relayPair": {
+    "message": "配对我的手机"
+  },
+  "relayScanHint": {
+    "message": "在应用中：设置 → 电脑中继 → 扫描。没有可用的摄像头？复制代码并粘贴到应用中。"
+  },
+  "relayQrLabel": {
+    "message": "配对二维码"
+  },
+  "relayCopy": {
+    "message": "复制代码"
+  },
+  "relayCopied": {
+    "message": "代码已复制。请粘贴到应用中，然后妥善保管。"
+  },
+  "relayDone": {
+    "message": "完成"
+  },
+  "relayShowAgain": {
+    "message": "再次显示二维码"
+  },
+  "relayUnpair": {
+    "message": "取消配对"
+  },
+  "relayUnpairConfirm": {
+    "message": "再次点击以取消配对"
+  },
+  "relayUnpaired": {
+    "message": "已取消配对。请同样在应用中取消配对：它不会再收到这台电脑的消息。"
+  },
+  "relaySecretHint": {
+    "message": "该代码是中继的密钥：请勿分享。它绝不会同步，也不会包含在备份中。"
+  },
+  "relayPairedOn": {
+    "message": "配对于 $1。"
+  },
+  "relaySeen": {
+    "message": "手机上次有响应：$1。"
+  },
+  "relayNeverSeen": {
+    "message": "手机尚未响应：请在应用中扫描代码。"
+  },
+  "relayLastError": {
+    "message": "最近的问题：$1。"
+  },
+  "relayDenied": {
+    "message": "没有 ntfy.sh 的访问权限，中继无法工作。"
+  },
+  "relayOnSay": {
+    "message": "已配对"
+  },
+  "relayOffSay": {
+    "message": "已关闭"
+  },
+  "relayConfirmed": {
+    "message": "手机已配对：它们现在可以互相通信。"
+  },
+  "guardHeading": {
+    "message": "已归你所有"
+  },
+  "guardIntro": {
+    "message": "在这里购买会造成重复。扩展只知道它自己领取了什么、手机领取了什么，以及“我的收藏”导入了什么。"
+  },
+  "guardClaimedOn": {
+    "message": "在 $1 — 于 $2 领取"
+  },
+  "guardClaimedByPhone": {
+    "message": "在 $1 — 手机于 $2 领取"
+  },
+  "guardOwnedSince": {
+    "message": "在 $1 — 自 $2 起在你的游戏库中"
+  },
+  "guardOwned": {
+    "message": "在 $1 — 在你的游戏库中"
+  },
+  "guardSitesTitle": {
+    "message": "重复检查。"
+  },
+  "guardSitesHint": {
+    "message": "在 Epic、GOG 和 Steam 的游戏页面上，如果某款付费游戏你已在别处拥有，会有横幅提示。以下商店也适用："
+  },
+  "guardDenied": {
+    "message": "没有此商店的访问权限，检查无法读取其页面。"
+  },
+  "guardOn": {
+    "message": "$1：游戏页面现在会提示重复。"
+  },
+  "timecodeLabel": {
+    "message": "下次结束"
+  },
+  "timecodeDays": {
+    "message": "$1天"
+  },
+  "stampClaimed": {
+    "message": "已领取"
+  },
+  "phoneChallengeHere": {
+    "message": "点击以在手机上完成。"
+  },
+  "phoneLastChanceTitle": {
+    "message": "最后机会：$1"
+  },
+  "scanButton": {
+    "message": "此页面"
+  },
+  "scanButtonTitle": {
+    "message": "打开的页面上提到的游戏，以及你拥有的情况"
+  },
+  "scanTitle": {
+    "message": "在此页面"
+  },
+  "scanNone": {
+    "message": "此页面上没有识别到游戏。"
+  },
+  "scanBlocked": {
+    "message": "无法读取此页面：它是浏览器页面或扩展商店。"
+  },
+  "scanFree": {
+    "message": "现在免费"
+  },
+  "scanWished": {
+    "message": "已加愿望单"
+  },
+  "scanUnknown": {
+    "message": "未拥有"
+  },
+  "scanOwned": {
+    "message": "已拥有"
+  },
+  "scanWish": {
+    "message": "加愿望单"
+  },
+  "scanOpen": {
+    "message": "页面"
+  },
+  "scanClaim": {
+    "message": "领取"
+  },
+  "scanFromText": {
+    "message": "文中提到"
+  },
+  "dlcTitle": {
+    "message": "你的 Steam 游戏的免费 DLC"
+  },
+  "dlcHint": {
+    "message": "在“我的收藏”中发现。Steam 只能通过其应用添加它们：在页面上点“下载”。"
+  },
+  "dlcFor": {
+    "message": "适用于 $1"
+  },
+  "dlcOpen": {
+    "message": "打开"
+  },
+  "dlcOpenTitle": {
+    "message": "Steam 页面：“下载”会通过 Steam 应用添加"
+  },
+  "dlcHide": {
+    "message": "隐藏"
+  },
+  "dlcFoundOne": {
+    "message": "$1 的免费 DLC"
+  },
+  "dlcFoundMany": {
+    "message": "你的 Steam 游戏有 $1 个免费 DLC"
+  },
+  "dlcFoundBody": {
+    "message": "$1 -- 在弹窗中，“你的 Steam 游戏的免费 DLC”。"
+  },
+  "dlcLabel": {
+    "message": "我的 Steam 游戏的免费 DLC"
+  },
+  "dlcToggleHint": {
+    "message": "在“我的收藏”的 Steam 游戏中轻柔地搜索；Steam 通过其应用添加它们。"
+  },
+  "yearButton": {
+    "message": "我的年度图片"
+  },
+  "yearPick": {
+    "message": "年份"
+  },
+  "yearTitle": {
+    "message": "我的 $1"
+  },
+  "yearSubtitle": {
+    "message": "免费游戏"
+  },
+  "yearValueLabel": {
+    "message": "已领取价值"
+  },
+  "yearGamesOne": {
+    "message": "1 款游戏"
+  },
+  "yearGamesMany": {
+    "message": "$1 款游戏"
+  },
+  "yearTop": {
+    "message": "最贵的"
+  },
+  "yearBestMonth": {
+    "message": "最佳月份：$1，$2 款游戏"
+  },
+  "yearBestRated": {
+    "message": "评分最高：$1，Steam $2 %"
+  },
+  "yearPhone": {
+    "message": "手机领取了 $1 款"
+  },
+  "yearFooter": {
+    "message": "通过 Free Games Auto-Claimer 领取"
+  },
+  "yearDownload": {
+    "message": "下载"
+  },
+  "yearCopy": {
+    "message": "复制图片"
+  },
+  "yearCopied": {
+    "message": "图片已复制"
+  },
+  "yearCopyFailed": {
+    "message": "无法复制：请改为下载"
+  },
+  "yearEmpty": {
+    "message": "那一年没有领取任何游戏。"
+  },
+  "wishesTitle": {
+    "message": "你的愿望单"
+  },
+  "oddsHint": {
+    "message": "它变成免费的几率：根据扩展所见、发行商和 Steam 页面作出的估计。不是承诺。"
+  },
+  "oddsHigh": {
+    "message": "几率较高"
+  },
+  "oddsMedium": {
+    "message": "有一些几率"
+  },
+  "oddsLow": {
+    "message": "几率渺茫"
+  },
+  "oddsUnknown": {
+    "message": "未知"
+  },
+  "oddsF2p": {
+    "message": "已经免费"
+  },
+  "oddsGivenBefore": {
+    "message": "已送出 $1 次"
+  },
+  "oddsGivenBeforeOn": {
+    "message": "已送出 $1 次，最近一次在 $3 的 $2"
+  },
+  "oddsPublisherGave": {
+    "message": "$1 已送出 $2 款游戏"
+  },
+  "oddsUnreleased": {
+    "message": "尚未发售"
+  },
+  "oddsRecent": {
+    "message": "发售不到一年"
+  },
+  "oddsOld": {
+    "message": "发售于 $1 年前"
+  },
+  "oddsExpensive": {
+    "message": "标价较高（$1）"
+  },
+  "oddsCheap": {
+    "message": "标价适中（$1）"
+  },
+  "oddsFreeToPlay": {
+    "message": "已经是免费开玩"
+  },
+  "wishRemove": {
+    "message": "从愿望单移除"
+  },
+  "wishesMore": {
+    "message": "另有 $1 款，请在仪表盘查看"
+  },
+  "oddsPending": {
+    "message": "尚未读取 Steam 页面"
+  },
+  "oddsNotOnSteam": {
+    "message": "在 Steam 上找不到此名称"
+  },
+  "backlogNotForMe": {
+    "message": "不适合我"
+  },
+  "tonightTitle": {
+    "message": "今晚我玩……"
+  },
+  "tonightHint": {
+    "message": "从你从未启动的游戏堆里挑一款，适合你有的时间：依据 Steam 评分、Steam 玩家给它的形式，以及（如果你要求）Steam Deck。"
+  },
+  "tonightTimeLabel": {
+    "message": "今晚我有"
+  },
+  "tonightHour": {
+    "message": "1 小时"
+  },
+  "tonightEvening": {
+    "message": "一个晚上"
+  },
+  "tonightWeekend": {
+    "message": "一个周末"
+  },
+  "tonightAny": {
+    "message": "不限"
+  },
+  "tonightDeckOnly": {
+    "message": "在 Steam Deck 上"
+  },
+  "tonightKicker": {
+    "message": "今晚"
+  },
+  "tonightLaunch": {
+    "message": "在 Steam 中启动"
+  },
+  "tonightOpen": {
+    "message": "查看页面"
+  },
+  "tonightPlaying": {
+    "message": "我正在玩"
+  },
+  "tonightPlayingTitle": {
+    "message": "在“我的收藏”中将其标记为“正在玩”。"
+  },
+  "tonightAnother": {
+    "message": "换一款"
+  },
+  "tonightOther": {
+    "message": "挑另一款游戏"
+  },
+  "tonightNotForMe": {
+    "message": "不适合我"
+  },
+  "tonightNotForMeTitle": {
+    "message": "不会再推荐。可在“我的收藏”中撤销。"
+  },
+  "tonightStarted": {
+    "message": "玩得开心！它在“我的收藏”中已是“正在玩”。"
+  },
+  "tonightDropped": {
+    "message": "不会再推荐“$1”。"
+  },
+  "tonightWrapped": {
+    "message": "你已经全部看过了：重新开始。"
+  },
+  "tonightEmptyFilter": {
+    "message": "你的游戏堆里没有合适的：换个时间试试，或不要求 Steam Deck 或多人游戏。"
+  },
+  "tonightReading": {
+    "message": "它的 Steam 页面会在下一轮读取：评分、形式、Steam Deck。"
+  },
+  "tonightToTry": {
+    "message": "你标记为“想试玩”"
+  },
+  "tonightNever": {
+    "message": "从未启动过，Steam 显示"
+  },
+  "tonightShort": {
+    "message": "很短，Steam 玩家说"
+  },
+  "tonightSessions": {
+    "message": "短时游玩"
+  },
+  "tonightLong": {
+    "message": "漫长的旅程"
+  },
+  "tonightRating": {
+    "message": "Steam 上 $1% 好评"
+  },
+  "tonightDeckVerified": {
+    "message": "Steam Deck 已验证"
+  },
+  "tonightDeckPlayable": {
+    "message": "可在 Steam Deck 上游玩"
+  },
+  "tonightLabel": {
+    "message": "今晚我玩……"
+  },
+  "tonightToggleHint": {
+    "message": "不使用 Cookie，读取你游戏堆中游戏的评分、形式和 Steam Deck 状态。"
+  },
+  "stampOwned": {
+    "message": "已归你所有"
+  },
+  "stampSkipped": {
+    "message": "已跳过"
+  },
+  "stampFailed": {
+    "message": "失败"
+  },
+  "stampWaiting": {
+    "message": "等待中"
+  },
+  "stampMissed": {
+    "message": "已错过"
+  },
+  "stampUnknown": {
+    "message": "不确定"
+  },
+  "tonightCoopOnly": {
+    "message": "与他人同玩"
+  },
+  "tonightCoop": {
+    "message": "可与他人同玩"
+  },
+  "notifySecondChanceTitle": {
+    "message": "第二次机会：$1"
+  },
+  "notifySecondChanceLine": {
+    "message": "你在 $1（$2）没有领到。"
+  },
+  "tagSecondChance": {
+    "message": "二次机会"
+  },
+  "tagForYou": {
+    "message": "为你推荐"
+  },
+  "tasteLine": {
+    "message": "接近你的口味：$1。"
+  },
+  "tasteLineBare": {
+    "message": "接近你的口味。"
+  },
+  "tonightTaste": {
+    "message": "你喜欢的类型：$1"
+  },
+  "tonightTasteBare": {
+    "message": "你喜欢的类型"
+  },
+  "tasteLabel": {
+    "message": "你的口味"
+  },
+  "tasteHint": {
+    "message": "根据 Steam 玩家的标签，找出与你喜欢的游戏（玩得最多、已通关、已搁置）相似的优惠。读取时不使用 Cookie：只用游戏编号。"
+  },
+  "tgBtnGame": {
+    "message": "查看游戏"
+  },
+  "tgBtnRedeem": {
+    "message": "兑换代码"
+  },
+  "tgBtnOpen": {
+    "message": "打开页面"
+  },
+  "tasteQuietLabel": {
+    "message": "智能静音"
+  },
+  "tasteQuietHint": {
+    "message": "与你口味不符的新游戏会等待每日摘要，而不是立刻提醒。你的愿望单、二次机会以及符合你口味的内容会立即提醒；拿不准时，也会提醒。需要启用“你的口味”。"
+  },
+  "sessionAutoLabel": {
+    "message": "自动检查登录状态"
+  },
+  "sessionAutoHint": {
+    "message": "每 4 小时一次，在后台进行。对于 Steam 和 Epic，账号页面会在最小化的窗口中短暂打开：不会点击任何东西。"
+  },
+  "engNotifyLearned": {
+    "message": "已在 $2 学会“$1”：将重试领取。"
+  },
+  "notifyTeachTitle": {
+    "message": "请给我指出按钮"
+  },
+  "notifyTeachBody": {
+    "message": "我没认出这个按钮：页面已打开。请点一次，或告诉我你已拥有这款游戏。我不会再问。"
+  },
+  "teachBanner": {
+    "message": "Free Games Claimer：我没认出领取游戏的按钮。请点一次，我会记住——或者告诉我你已拥有它，或者它已不再免费。"
+  },
+  "verdictTeach": {
+    "message": "需要给我指出按钮"
+  },
+  "teachAnswerOwned": {
+    "message": "我已经拥有"
+  },
+  "teachAnswerGone": {
+    "message": "不再免费"
+  },
+  "verdictOwned": {
+    "message": "已归你所有"
+  },
+  "verdictGone": {
+    "message": "没有可领取的了"
+  },
+  "bargainGradeA": {
+    "message": "真正的超值"
+  },
+  "bargainGradeB": {
+    "message": "不错的优惠"
+  },
+  "bargainGradeC": {
+    "message": "请仔细看看"
+  },
+  "bargainGradeD": {
+    "message": "不是真正的优惠"
+  },
+  "bargainGradeNone": {
+    "message": "未评级"
+  },
+  "bargainTitle": {
+    "message": "陷阱还是好价？$1：$2"
+  },
+  "bargainLine": {
+    "message": "评级 $1：$2。$3"
+  },
+  "bargainFreeForever": {
+    "message": "反正永久免费：没有任何收益。"
+  },
+  "bargainDemo": {
+    "message": "试玩版或测试版，不是完整游戏。"
+  },
+  "bargainNotAGame": {
+    "message": "不是游戏（音乐、视频或广告）。"
+  },
+  "bargainRatedHigh": {
+    "message": "Steam 上评价很高（$2 条评测中 $1% 好评）。"
+  },
+  "bargainRatedGood": {
+    "message": "Steam 上评价不错（$2 条评测中 $1% 好评）。"
+  },
+  "bargainRatedMixed": {
+    "message": "Steam 上评价褒贬不一（$2 条评测中 $1% 好评）。"
+  },
+  "bargainRatedLow": {
+    "message": "Steam 上评价较差（$2 条评测中 $1% 好评）。"
+  },
+  "bargainFewReviews": {
+    "message": "Steam 上只有 $1 条评测：评分不可靠。"
+  },
+  "bargainValueConfirmed": {
+    "message": "价值已确认：$1。"
+  },
+  "bargainValueSmall": {
+    "message": "价值很小：$1。"
+  },
+  "bargainValueUnconfirmed": {
+    "message": "价值由第三方网站声称（$1），未经确认。"
+  },
+  "bargainInflated": {
+    "message": "价值虚高：宣称 $1，但 Steam 上为 $2。"
+  },
+  "bargainNeedsBase": {
+    "message": "需要你没有的“$1”。"
+  },
+  "bargainNeedsBaseBare": {
+    "message": "需要基础游戏，而你没有。"
+  },
+  "bargainNeedsBaseUnknown": {
+    "message": "需要基础游戏；你的 Steam 游戏库尚未导入，因此无法检查。"
+  },
+  "bargainBaseOwned": {
+    "message": "你拥有基础游戏。"
+  },
+  "bargainExtra": {
+    "message": "与某款游戏绑定的内容，不是游戏。"
+  },
+  "bargainNoData": {
+    "message": "信息不足，无法判断。"
+  },
+  "heroVerified": {
+    "message": "已验证：$1"
+  },
+  "heroUnverified": {
+    "message": "待确认：$1"
+  },
+  "heroTrimmed": {
+    "message": "已搁置（虚高）：$1"
+  },
+  "heroExcluded": {
+    "message": "$1 款本来就免费，不计入"
+  },
+  "heroVerifiedTitle": {
+    "message": "已验证：价格来自商店本身，或已与 Steam 价格交叉核对。待确认：由第三方网站声称，没有证据。已搁置：虚高的价值超出 Steam 价格的部分。"
+  },
+  "botHelp": {
+    "message": "我能回应：status · games · claim all · pause 3（度假模式，单位为天）· resume · why <游戏> · tonight · stop。我绝不会提供兑换码、令牌或密码。"
+  },
+  "botUnknown": {
+    "message": "我没听懂。输入“help”查看列表。"
+  },
+  "botStale": {
+    "message": "你发送消息时我处于关闭状态（那是 $1 前）。我不会执行这么久以前的指令：如果仍然需要，请重新发送。"
+  },
+  "botSlowDown": {
+    "message": "一小时内命令太多：我先休息一下。"
+  },
+  "botError": {
+    "message": "我没能完成。详情见扩展的日志。"
+  },
+  "botStatusGames": {
+    "message": "目前有 $1 款免费游戏，其中 $2 款我可以自己领取。"
+  },
+  "botStatusNone": {
+    "message": "我关注的商店目前没有免费内容。"
+  },
+  "botStatusLast": {
+    "message": "上次检查：$1前。"
+  },
+  "botStatusNever": {
+    "message": "监控尚未运行。"
+  },
+  "botStatusStopped": {
+    "message": "紧急停止已开启：我不领取任何内容。输入“resume”继续。"
+  },
+  "botStatusAuto": {
+    "message": "设置中已关闭自动领取。"
+  },
+  "botStatusVacation": {
+    "message": "度假模式至 $1：我保持安静并继续领取。"
+  },
+  "botStatusIncidents": {
+    "message": "有 $1 个未解决的事件：请打开仪表盘查看。"
+  },
+  "botGamesHeader": {
+    "message": "现在免费："
+  },
+  "botGameLine": {
+    "message": "• $1 — $2 — 剩余 $3"
+  },
+  "botGamesMore": {
+    "message": "……另有 $1 款。"
+  },
+  "botClaimStart": {
+    "message": "开始领取 $1 款游戏……"
+  },
+  "botClaimNothing": {
+    "message": "目前没有我能自己领取的内容。"
+  },
+  "botClaimStopped": {
+    "message": "紧急停止已开启：未领取任何内容。输入“resume”继续。"
+  },
+  "botClaimDone": {
+    "message": "完成：已领取 $1 款，还有 $2 款待重试。"
+  },
+  "botPauseBad": {
+    "message": "多少天？例如“pause 3”（1 到 60）。"
+  },
+  "botPauseDone": {
+    "message": "度假模式 $1 天，至 $2。我保持安静但继续领取。输入“resume”可提前恢复。"
+  },
+  "botResumeDone": {
+    "message": "恢复正常：度假模式已结束。"
+  },
+  "botResumeStop": {
+    "message": "已恢复：紧急停止已解除。"
+  },
+  "botResumeNothing": {
+    "message": "没有可恢复的：既没有度假，也没有紧急停止。"
+  },
+  "botStopDone": {
+    "message": "紧急停止：不再领取，受控标签页已关闭。输入“resume”继续。"
+  },
+  "botWhyAsk": {
+    "message": "哪款游戏？例如“why Hades”。"
+  },
+  "botWhyNone": {
+    "message": "我没看到与“$1”相似的当前优惠。"
+  },
+  "botWhyOwned": {
+    "message": "“$1”已在你的游戏库中（$2，在 $3）。"
+  },
+  "botWhyHeader": {
+    "message": "“$1”（$2）："
+  },
+  "botWhyEnds": {
+    "message": "还有 $1 结束。"
+  },
+  "botWhyDrop": {
+    "message": "我不会自己领取：$1。"
+  },
+  "botWhyVerdict": {
+    "message": "上次尝试：$1。"
+  },
+  "botWhyBackoff": {
+    "message": "我会在 $1 后重试。"
+  },
+  "botWhyWaiting": {
+    "message": "它在队列中：我会在下一轮领取。"
+  },
+  "botTonight": {
+    "message": "今晚：$1"
+  },
+  "botTonightNone": {
+    "message": "你的游戏堆里没有合适的（请导入“我的收藏”，我才能知道）。"
+  },
+  "phoneBotLabel": {
+    "message": "机器人回复我的消息"
+  },
+  "phoneBotHint": {
+    "message": "给机器人发送“help”。电脑开着、浏览器打开时，它每分钟读取一次你的消息，并且只在私聊中回复你本人。不要在群组中使用。"
+  },
+  "phoneBotListening": {
+    "message": "机器人正在监听 · 上次读取 $1"
+  },
+  "phoneBotWaiting": {
+    "message": "机器人将在一分钟内开始监听。"
+  },
+  "phoneBotFailed": {
+    "message": "机器人无法读取（$1）· $2"
+  },
+  "phoneBotGroup": {
+    "message": "机器人只在私聊中回复：请使用你自己的号码，而不是群组或频道的。"
+  },
+  "ledgerTitle": {
+    "message": "账本"
+  },
+  "ledgerHint": {
+    "message": "扩展领取内容的记录：每一行都带有前一行的指纹（SHA-256），因此行被编辑或删除会被发现。这是我自己的记录，不是商店签发的收据：它无法向第三方证明任何事。请把头部指纹记在别处，这样最后几行被删除也能发现。"
+  },
+  "ledgerCount": {
+    "message": "$1 行 · 头部指纹 $2"
+  },
+  "ledgerEmpty": {
+    "message": "账本是空的：每领取一款游戏就会增加。"
+  },
+  "ledgerVerify": {
+    "message": "验证链"
+  },
+  "ledgerOk": {
+    "message": "链完好：$1 行，头部指纹 $2。"
+  },
+  "ledgerBad": {
+    "message": "链在第 $1 行断裂：$2。"
+  },
+  "ledgerReasonHash": {
+    "message": "这一行被编辑过"
+  },
+  "ledgerReasonPrev": {
+    "message": "它之前有行被删除、添加或移动"
+  },
+  "ledgerReasonN": {
+    "message": "编号已损坏"
+  },
+  "ledgerReasonHead": {
+    "message": "头部指纹不再是公布的那个"
+  },
+  "ledgerExport": {
+    "message": "导出账本"
+  },
+  "ledgerCheckFile": {
+    "message": "检查文件"
+  },
+  "ledgerFileOk": {
+    "message": "文件完好：$1 行，头部指纹 $2。"
+  },
+  "ledgerFileInLive": {
+    "message": "此指纹在当前账本中：此后没有任何改写。"
+  },
+  "ledgerFileNotInLive": {
+    "message": "此指纹不在当前账本中：它被改写过，或者此文件来自另一个账本。"
+  },
+  "ledgerFileBad": {
+    "message": "文件无法读取或链已断裂（$1）。"
+  },
+  "libWatchLabel": {
+    "message": "监控我的游戏库（每月一次）"
+  },
+  "libWatchHint": {
+    "message": "重新读取你已导入的 Steam、GOG 和 Epic 收藏（使用你的会话），并在已领取的游戏不再位于其中时告诉你：商店下架、退款或标题不同，我无法分辨是哪种。每次提醒前会间隔一天读取两次。"
+  },
+  "libWatchState": {
+    "message": "上次读取：$1 · 下次：$2"
+  },
+  "libWatchNever": {
+    "message": "尚未读取。"
+  },
+  "libWatchNeedsImport": {
+    "message": "请先导入你的收藏（我的收藏）：监控会重新读取你已导入的内容。"
+  },
+  "libWatchPending": {
+    "message": "下次读取时确认：$1"
+  },
+  "libWatchLost": {
+    "message": "已从你的游戏库中消失：$1"
+  },
+  "libWatchTitleOne": {
+    "message": "你领取的一款游戏已从游戏库中消失"
+  },
+  "libWatchTitleMany": {
+    "message": "你领取的 $1 款游戏已从游戏库中消失"
+  },
+  "libWatchLine": {
+    "message": "“$1”（$2），于 $3 领取"
+  },
+  "libWatchMore": {
+    "message": "……另有 $1 款。"
+  },
+  "libWatchWhy": {
+    "message": "商店下架、退款或标题不同：请打开你的游戏库核实。"
+  },
+  "homeLabel": {
+    "message": "家居：Home Assistant"
+  },
+  "homeHint": {
+    "message": "每个新游戏、每次领取的游戏以及“待领取游戏”状态都会发送到你的 Home Assistant，用于灯光、传感器或语音播报。"
+  },
+  "homeUrlLabel": {
+    "message": "Webhook 地址"
+  },
+  "homeTest": {
+    "message": "发送测试"
+  },
+  "homeSent": {
+    "message": "测试已发送：请在 Home Assistant 中检查自动化追踪"
+  },
+  "homeFailed": {
+    "message": "测试未发送：$1"
+  },
+  "homeDenied": {
+    "message": "权限被拒绝：家居保持关闭"
+  },
+  "homeInvalid": {
+    "message": "地址无效：必须是 http(s)://主机:8123/api/webhook/标识（http 仅限本地网络）"
+  },
+  "homeLastOk": {
+    "message": "上次发送成功：$1"
+  },
+  "homeLastFailed": {
+    "message": "上次发送失败，$1：$2"
+  },
+  "homeSecretHint": {
+    "message": "Webhook 地址就是机密：请选择较长的标识。不会发送任何兑换码或账号信息。自动化示例：仓库中的 docs/home-assistant.md。"
+  },
+  "seasonsLabel": {
+    "message": "大型活动季：每天一款游戏"
+  },
+  "seasonsHint": {
+    "message": "在年末的两周赠送期间，Epic 每天在同一时间送出一款游戏。在这些周里，监控会在每次开放时检查，而不仅仅是周四。日期可以修改；年份会被忽略。"
+  },
+  "seasonsFrom": {
+    "message": "从"
+  },
+  "seasonsUntil": {
+    "message": "到"
+  },
+  "seasonsOn": {
+    "message": "活动季进行中：Epic 每天按纽约时间 11:00 检查，直到 $1。"
+  },
+  "seasonsSoon": {
+    "message": "下一个活动季：从 $1 起。在此之前一切照旧。"
+  },
+  "reportIssue": {
+    "message": "标记问题"
+  },
+  "reportIssueHint": {
+    "message": "打开一个已用此报告填好的 GitHub issue。你可以先检查：在你点击“Submit new issue”之前不会发送任何内容，而且 issue 是公开的。"
+  },
+  "hotteTitle": {
+    "message": "礼物袋"
+  },
+  "hotteHint": {
+    "message": "重复的兑换码会成为可赠送的库存。“赠送”会把兑换码从待兑换列表中取出（这样扩展不会自己兑换），并存放在这里，附带朋友可扫描的二维码。兑换码相当于无记名凭证：礼物袋留在这台电脑上，绝不会进入备份、提醒或中继。"
+  },
+  "hotteEmpty": {
+    "message": "礼物袋是空的。你不打算兑换的兑换码会通过“赠送”放到这里。"
+  },
+  "hotteGive": {
+    "message": "赠送"
+  },
+  "hotteGiveHint": {
+    "message": "把此兑换码从待兑换列表中取出，放进礼物袋，用于赠送"
+  },
+  "hotteDuplicate": {
+    "message": "很可能已归你所有：这款游戏在你于该商店的记录或收藏中。"
+  },
+  "hotteShelved": {
+    "message": "“$1”在礼物袋中"
+  },
+  "hotteQrShow": {
+    "message": "二维码"
+  },
+  "hotteQrHide": {
+    "message": "隐藏二维码"
+  },
+  "hotteGiven": {
+    "message": "已赠送"
+  },
+  "hotteNotGiven": {
+    "message": "待赠送"
+  },
+  "hotteGivenOn": {
+    "message": "赠送于 $1"
+  },
+  "hotteTakeBack": {
+    "message": "取回"
+  },
+  "hotteTakeBackHint": {
+    "message": "把此兑换码放回待兑换列表"
+  },
+  "preflightOneTitle": {
+    "message": "Epic 放出前：有 1 件事要检查"
+  },
+  "preflightManyTitle": {
+    "message": "Epic 放出前：有 $1 件事要检查"
+  },
+  "preflightSession": {
+    "message": "$1：你已退出登录。放出前请重新登录。"
+  },
+  "preflightRelay": {
+    "message": "你的手机已超过 12 小时没有在中继上响应。"
+  },
+  "preflightPhone": {
+    "message": "手机提醒上次发送失败：它不会警告你。"
+  },
+  "preflightSetting": {
+    "message": "Epic 放出前检查"
+  },
+  "preflightSettingHint": {
+    "message": "在开放前两小时，查看登录状态、中继和手机提醒，一切正常时不会提示任何内容。"
+  },
+  "breatheLabel": {
+    "message": "喘息：避开验证高发时段"
+  },
+  "breatheHint": {
+    "message": "当领取可以等待（优惠还有一天以上才结束）时，扩展会把它最多推迟十二个小时，挪到商店给你的验证较少的时段，依据是它自己观察到的情况。数据不足时不下结论；绝不用于你主动要求的领取；绝不超过优惠结束时间。验证绝不会被绕过。"
+  },
+  "shieldHeadingWarn": {
+    "message": "警告：此页面可能并非它声称的那样"
+  },
+  "shieldHeadingDanger": {
+    "message": "可疑页面：请勿输入任何密码"
+  },
+  "shieldReasonTypo": {
+    "message": "地址 $1 模仿 $2 的地址，但并不是它。"
+  },
+  "shieldReasonBrandInName": {
+    "message": "地址 $1 重用了 $2 的名称：它不是后者的网站。"
+  },
+  "shieldReasonSameName": {
+    "message": "地址 $1 与另一个扩展下的 $2 同名。"
+  },
+  "shieldReasonFakeLogin": {
+    "message": "它冒充 $1 并索要密码。"
+  },
+  "shieldReasonLure": {
+    "message": "它承诺免费礼物（卡片、V-Bucks、密钥生成器）：这是骗局的标志。"
+  },
+  "shieldOfficial": {
+    "message": "官方网站：$1。"
+  },
+  "shieldLabel": {
+    "message": "防诈骗盾"
+  },
+  "shieldHint": {
+    "message": "当页面冒充 Epic、Steam 或 GOG 时发出警告：模仿真实地址的网址、虚假登录页面、礼物承诺。在你的电脑上计算，不发送任何内容。会请求访问所有网站；取消勾选后会撤销。"
+  },
+  "shieldOn": {
+    "message": "防护盾现在会监视你打开的页面。"
+  },
+  "shieldDenied": {
+    "message": "没有网站访问权限，防护盾无法读取页面。“此页面”按钮仍可使用。"
+  },
+  "wishPricesLabel": {
+    "message": "愿望价格"
+  },
+  "wishPricesHint": {
+    "message": "每个愿望的当前最低价和历史最低价，并附上商店。每个愿望的标题（或 Steam 编号）会发送到 IsThereAnyDeal 或 CheapShark。默认关闭。"
+  },
+  "itadKeyLabel": {
+    "message": "IsThereAnyDeal 密钥（可选，个人）"
+  },
+  "itadKeyPlaceholder": {
+    "message": "粘贴你的密钥"
+  },
+  "itadKeyStored": {
+    "message": "密钥已保存（隐藏）：粘贴另一个可替换"
+  },
+  "itadSave": {
+    "message": "保存"
+  },
+  "itadTest": {
+    "message": "测试密钥"
+  },
+  "itadClear": {
+    "message": "清除密钥"
+  },
+  "itadCreate": {
+    "message": "创建密钥"
+  },
+  "pricesRefresh": {
+    "message": "刷新价格"
+  },
+  "itadHelp": {
+    "message": "使用密钥时，价格来自 IsThereAnyDeal，以欧元计（所选国家/地区），与应用一致。没有密钥时：CheapShark，美元按今日汇率当作欧元读取（≈）。密钥免费（isthereanydeal.com/apps/my/，个人使用）。它保留在这台电脑上：绝不进入备份，也只会发送给 IsThereAnyDeal。"
+  },
+  "itadSaved": {
+    "message": "密钥已保存。"
+  },
+  "itadCleared": {
+    "message": "密钥已清除。"
+  },
+  "itadBadKey": {
+    "message": "此密钥的格式不对（字母、数字、连字符）。"
+  },
+  "itadNoKey": {
+    "message": "没有已保存的密钥。"
+  },
+  "itadOk": {
+    "message": "密钥有效。"
+  },
+  "itadRefused": {
+    "message": "IsThereAnyDeal 拒绝此密钥。"
+  },
+  "itadBusy": {
+    "message": "IsThereAnyDeal 要求放慢速度：请几分钟后再试。"
+  },
+  "itadNet": {
+    "message": "无法连接 IsThereAnyDeal。"
+  },
+  "itadUnexpected": {
+    "message": "IsThereAnyDeal 返回了意外的响应。"
+  },
+  "priceSourceItad": {
+    "message": "价格来源：IsThereAnyDeal（欧元）。"
+  },
+  "priceSourceShark": {
+    "message": "价格来源：CheapShark（美元按今日汇率当作欧元读取）。"
+  },
+  "priceKeyRefused": {
+    "message": "IsThereAnyDeal 拒绝已保存的密钥：由 CheapShark 接替。"
+  },
+  "priceBest": {
+    "message": "最低价：$1，在 $2"
+  },
+  "priceLow": {
+    "message": "最低：$1"
+  },
+  "priceVia": {
+    "message": "价格：$1"
+  },
+  "priceOpenDeal": {
+    "message": "查看优惠"
+  },
+  "priceCredit": {
+    "message": "价格由 $1 提供。"
+  },
+  "foldsCollapseAll": {
+    "message": "全部折叠"
+  },
+  "foldsExpandAll": {
+    "message": "全部展开"
+  },
+  "horizonFold": {
+    "message": "折叠“$1”分组"
+  },
+  "horizonUnfold": {
+    "message": "展开“$1”分组"
+  }
+}

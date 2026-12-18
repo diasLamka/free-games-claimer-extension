@@ -45,7 +45,7 @@ test('displayTitle ne change rien sans traducteur, et traduit avec', () => {
   assert.equal(displayTitle(MYSTERE, () => ''), MYSTERE, 'un traducteur muet ne vide pas la ligne');
 });
 
-test('le message existe dans les quatre langues, avec son numero', () => {
+test('le message existe dans toutes les langues, avec son numero', () => {
   const dits = {};
   try {
     for (const l of LOCALES) {
@@ -57,6 +57,8 @@ test('le message existe dans les quatre langues, avec son numero', () => {
   } finally { setLocale(null); }
   assert.deepEqual(dits, {
     en: 'Mystery game 3', fr: 'Jeu mystère 3', de: 'Mystery-Spiel 3', es: 'Juego misterioso 3',
+    it: 'Gioco misterioso 3', pt: 'Jogo misterioso 3', pl: 'Tajemnicza gra 3',
+    ru: 'Загадочная игра 3', tr: 'Gizemli oyun 3', zh: '神秘游戏 3',
   });
   setLocale('fr');
   try { assert.equal(t('mysteryGame', ''), 'Jeu mystère '); } finally { setLocale(null); }

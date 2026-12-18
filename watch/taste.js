@@ -73,7 +73,10 @@ const AFFECTION = Object.freeze({
   [STATUS.NOT_FOR_ME]: -1,
 });
 
-const STEAM_LANGS = Object.freeze({ fr: 'french', en: 'english', de: 'german', es: 'spanish' });
+const STEAM_LANGS = Object.freeze({
+  fr: 'french', en: 'english', de: 'german', es: 'spanish',
+  it: 'italian', pt: 'brazilian', pl: 'polish', ru: 'russian', tr: 'turkish', zh: 'schinese',
+});
 
 /** La langue des noms d'etiquettes, dans le vocabulaire de Steam. */
 export function tagLanguage(locale) {

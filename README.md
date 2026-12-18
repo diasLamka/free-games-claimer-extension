@@ -2,7 +2,8 @@
 
 Recuperation automatique des jeux gratuits sur Epic Games Store, GOG et Amazon
 Luna, et reperage sur Steam. Extension Chrome / Edge / Firefox (Manifest V3),
-en francais, anglais, allemand et espagnol.
+en francais, anglais, allemand, espagnol, italien, portugais (Bresil), polonais,
+russe, turc et chinois simplifie.
 Le userscript Tampermonkey d'origine n'est plus produit depuis la 2.48.1 : son
 moteur tourne desormais dans l'extension, par `content/gm-shim.js`.
 
@@ -109,6 +110,13 @@ avec « Se connecter » et « Verifier »), essayer sans rien prendre (l'essai a
 jeu (« Tout recuperer »). Chaque etape dit ou on en est, la premiere pas faite est en jaune, et l'encart se
 ferme quand on veut (« Passer le guide ») ou quand tout est fait (« C'est bon »). Un utilisateur qui a deja
 des jeux dans son registre ne le voit jamais.
+
+**Dix langues** (2.130.0) : en plus du francais, de l'anglais, de l'allemand et de l'espagnol, l'interface
+parle italien, portugais (Bresil), polonais, russe, turc et chinois simplifie. Le choix est dans
+Reglages > Apparence > Langue ; « Langue du navigateur » suit le navigateur. Ces six traductions sont faites
+a la machine, sans relecture par des natifs : une phrase qui sonne faux se corrige dans
+`_locales/<langue>/messages.json` (une langue = un fichier, memes cles que l'anglais ; `npm run check`
+refuse une cle manquante ou une variable $1 perdue).
 
 **Les regles d'ecart** (2.128.0) : une note Steam minimale, le contenu adulte, des etiquettes a
 eviter -- coupees au depart, lues dans la fiche Steam du jeu (une requete, cinquante jeux). Un jeu ecarte

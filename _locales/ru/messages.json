@@ -1,0 +1,3398 @@
+{
+  "appName": {
+    "message": "Free Games Auto-Claimer"
+  },
+  "appDesc": {
+    "message": "Находит бесплатные игры в Epic Games Store, GOG, Amazon Luna и Steam и забирает их за вас."
+  },
+  "workingLabel": {
+    "message": "Проверка"
+  },
+  "tabsLabel": {
+    "message": "Разделы"
+  },
+  "tabGames": {
+    "message": "Игры"
+  },
+  "tabCodes": {
+    "message": "Коды"
+  },
+  "tabSettings": {
+    "message": "Настройки"
+  },
+  "searchPlaceholder": {
+    "message": "Поиск по названию или магазину"
+  },
+  "sortLabel": {
+    "message": "Сортировка"
+  },
+  "sortEnding": {
+    "message": "Скоро закончатся"
+  },
+  "sortAdded": {
+    "message": "Сначала новые"
+  },
+  "sortWorth": {
+    "message": "Самые ценные"
+  },
+  "sortStore": {
+    "message": "По магазину"
+  },
+  "chipAll": {
+    "message": "Все"
+  },
+  "chipsLabel": {
+    "message": "Фильтр по магазину"
+  },
+  "freeNow": {
+    "message": "Бесплатно сейчас"
+  },
+  "claimAll": {
+    "message": "Забрать всё"
+  },
+  "comingUp": {
+    "message": "Скоро"
+  },
+  "alreadyClaimed": {
+    "message": "Уже забрано"
+  },
+  "resetLog": {
+    "message": "Начать заново"
+  },
+  "resetLogHint": {
+    "message": "Очищает этот список. Он пересоберётся при следующем заходе в каждый магазин: игры, которые у вас уже есть, вернутся как уже забранные, а не как ошибки."
+  },
+  "undoResetLog": {
+    "message": "Список очищен. Он пересоберётся при следующем заходе в магазины."
+  },
+  "codesToRedeem": {
+    "message": "Коды для активации"
+  },
+  "statusNeverRan": {
+    "message": "Наблюдение ещё не запускалось."
+  },
+  "statusChecked": {
+    "message": "Проверено $1"
+  },
+  "statusNext": {
+    "message": "следующая $1"
+  },
+  "ago": {
+    "message": "$1 назад"
+  },
+  "inFuture": {
+    "message": "через $1"
+  },
+  "durationDaysHours": {
+    "message": "$1 д $2 ч"
+  },
+  "durationHoursMinutes": {
+    "message": "$1 ч $2"
+  },
+  "durationMinutes": {
+    "message": "$1 мин"
+  },
+  "never": {
+    "message": "никогда"
+  },
+  "checkNow": {
+    "message": "Проверить сейчас"
+  },
+  "checking": {
+    "message": "Проверка..."
+  },
+  "emptyGames": {
+    "message": "Ничего бесплатного не найдено. Наблюдение работает само и сообщит вам."
+  },
+  "emptyGamesFiltered": {
+    "message": "Ни одна раздача не подходит под этот поиск."
+  },
+  "emptyCodes": {
+    "message": "Нечего активировать. Коды GOG и Microsoft, полученные в Luna, появляются здесь вместе со сроком действия."
+  },
+  "emptyLog": {
+    "message": "Пока ничего не забрано."
+  },
+  "emptySources": {
+    "message": "Ни один источник ещё не опрошен."
+  },
+  "noEndDate": {
+    "message": "без срока окончания"
+  },
+  "alreadyOwned": {
+    "message": "есть"
+  },
+  "openOfferTitle": {
+    "message": "Открыть страницу раздачи"
+  },
+  "pinTitle": {
+    "message": "Держать вверху"
+  },
+  "unpinTitle": {
+    "message": "Больше не держать вверху"
+  },
+  "wishTitle": {
+    "message": "Следить за этой игрой"
+  },
+  "unwishTitle": {
+    "message": "Перестать следить за этой игрой"
+  },
+  "wishSteamTitle": {
+    "message": "В вашем списке желаемого Steam: удалите её оттуда, иначе она вернётся при следующем импорте"
+  },
+  "claimThisTitle": {
+    "message": "Забрать эту сейчас"
+  },
+  "snoozeTitle": {
+    "message": "Отложить на время"
+  },
+  "snoozedFor": {
+    "message": "на паузе $1"
+  },
+  "alsoFreeOn": {
+    "message": "также в $1"
+  },
+  "approxFrom": {
+    "message": "Пересчитано из $1 по курсу ЕЦБ от $2"
+  },
+  "upcomingUnannounced": {
+    "message": "Название ещё не объявлено"
+  },
+  "mysteryGame": {
+    "message": "Загадочная игра $1"
+  },
+  "upcomingOpen": {
+    "message": "Открыть $1 в магазине"
+  },
+  "summary": {
+    "message": "Итоги"
+  },
+  "foldTallyCount": {
+    "message": "Забрано: $1"
+  },
+  "tallyNone": {
+    "message": "Пока ничего не забрано."
+  },
+  "tallyOne": {
+    "message": "Забрана $1 игра"
+  },
+  "tallyMany": {
+    "message": "Забрано игр: $1"
+  },
+  "tallyValued": {
+    "message": ", $1 с известной ценой: $2"
+  },
+  "foldTallyAlready": {
+    "message": "$1 уже у вас"
+  },
+  "tallyNoneTaken": {
+    "message": "Расширение пока ничего не забрало"
+  },
+  "tallyAlready": {
+    "message": " · $1 уже у вас"
+  },
+  "claimForMe": {
+    "message": "Забирать без меня"
+  },
+  "foldClaimOn": {
+    "message": "автоматически"
+  },
+  "foldClaimOff": {
+    "message": "вручную"
+  },
+  "autonomousLabel": {
+    "message": "Забирать без меня"
+  },
+  "autonomousHint": {
+    "message": "Открывает фоновую вкладку и забирает раздачу"
+  },
+  "minWorthLabel": {
+    "message": "Забирать только дороже"
+  },
+  "noThreshold": {
+    "message": "без порога"
+  },
+  "includeDlcLabel": {
+    "message": "Включать внутриигровые предметы"
+  },
+  "includeDlcHint": {
+    "message": "Скины, предметы и валюта из агрегаторов. DLC, которые раздают Steam, Epic и GOG, забираются всегда."
+  },
+  "tagDlc": {
+    "message": "DLC"
+  },
+  "filtersPreview": {
+    "message": "Из открытых раздач ($1): $2 можно забрать без вас, $3 нужно оформить самому."
+  },
+  "filtersPreviewNone": {
+    "message": "Сейчас нет открытых раздач."
+  },
+  "stores": {
+    "message": "Магазины"
+  },
+  "foldStoresCount": {
+    "message": "Отслеживается: $1"
+  },
+  "moreStores": {
+    "message": "Другие магазины"
+  },
+  "moreStoresCount": {
+    "message": "Включено: $1"
+  },
+  "moreStoresHint": {
+    "message": "Отслеживаются и присылают уведомления, но за вас не забираются: для них нет модуля получения."
+  },
+  "storeReady": {
+    "message": "готов"
+  },
+  "storeReadyCount": {
+    "message": "готов, забрано: $1"
+  },
+  "storePaused": {
+    "message": "на паузе $1"
+  },
+  "storeAutoOff": {
+    "message": "авто выкл."
+  },
+  "storeDetectOnly": {
+    "message": "только обнаружение"
+  },
+  "storeOff": {
+    "message": "выкл."
+  },
+  "watch": {
+    "message": "Фоновое наблюдение"
+  },
+  "foldSourcesCount": {
+    "message": "Источников: $1"
+  },
+  "floorLabel": {
+    "message": "Минимум проверок в день"
+  },
+  "backgroundLabel": {
+    "message": "Следить и после закрытия браузера"
+  },
+  "backgroundGranted": {
+    "message": "Наблюдение продолжается после закрытия последнего окна, пока компьютер включён."
+  },
+  "backgroundOffered": {
+    "message": "Наблюдение работает, только пока браузер открыт. Отметьте флажок выше, чтобы оно продолжалось."
+  },
+  "backgroundUnsupported": {
+    "message": "Наблюдение работает, только пока браузер открыт. В этом браузере это изменить нельзя."
+  },
+  "predictionTitle": {
+    "message": "Ближайшие 24 часа"
+  },
+  "predictionLearning": {
+    "message": "Ещё учится: нужно несколько раздач на источник."
+  },
+  "predictionPeak": {
+    "message": "пик около $1"
+  },
+  "predictionNothing": {
+    "message": "до завтра ничего не ожидается"
+  },
+  "predictionBandTitle": {
+    "message": "Ближайшие 24 часа. Чем ярче столбик, тем чаще этот источник выдаёт раздачи в этот час."
+  },
+  "now": {
+    "message": "сейчас"
+  },
+  "plus24h": {
+    "message": "+24 ч"
+  },
+  "notifications": {
+    "message": "Уведомления"
+  },
+  "notifyModeLabel": {
+    "message": "Сообщать"
+  },
+  "notifyEvery": {
+    "message": "О каждой раздаче"
+  },
+  "notifyDigest": {
+    "message": "Одна сводка в день"
+  },
+  "notifyOff": {
+    "message": "Никогда"
+  },
+  "quietLabel": {
+    "message": "Тихие часы"
+  },
+  "quietHint": {
+    "message": "Отложены, а не потеряны: придут позже"
+  },
+  "quietFrom": {
+    "message": "С"
+  },
+  "quietTo": {
+    "message": "до"
+  },
+  "reminderLabel": {
+    "message": "Напомнить до конца раздачи, часов:"
+  },
+  "reminderOff": {
+    "message": "выкл."
+  },
+  "onPagesIOpen": {
+    "message": "На страницах, которые я открываю"
+  },
+  "epicAutoLabel": {
+    "message": "Epic: еженедельная ротация"
+  },
+  "lunaAutoLabel": {
+    "message": "Luna: забирать на странице"
+  },
+  "lunaDlcLabel": {
+    "message": "Luna: внутриигровой контент"
+  },
+  "openEpic": {
+    "message": "Открыть Epic"
+  },
+  "openLuna": {
+    "message": "Открыть Luna"
+  },
+  "appearance": {
+    "message": "Оформление"
+  },
+  "themeLabel": {
+    "message": "Тема"
+  },
+  "themeSystem": {
+    "message": "Системная"
+  },
+  "themeDark": {
+    "message": "Тёмная"
+  },
+  "themeLight": {
+    "message": "Светлая"
+  },
+  "languageLabel": {
+    "message": "Язык"
+  },
+  "languageAuto": {
+    "message": "Язык браузера"
+  },
+  "countryLabel": {
+    "message": "Страна магазина"
+  },
+  "countryHint": {
+    "message": "Epic показывает цены и даты для этой страны. GOG и GamerPower не принимают параметр страны, поэтому эта настройка на них не влияет. Отображаемая валюта зависит от этого выбора."
+  },
+  "hideOwnedLabel": {
+    "message": "Скрывать игры, которые у меня уже есть"
+  },
+  "backup": {
+    "message": "Резервная копия"
+  },
+  "exportJson": {
+    "message": "Экспорт JSON"
+  },
+  "exportCsv": {
+    "message": "Экспорт CSV"
+  },
+  "exportIcs": {
+    "message": "Календарь (.ics)"
+  },
+  "exportIcsHint": {
+    "message": "Окончания раздач, будущие раздачи и коды для активации — для календаря на телефоне. Экспортируйте снова, чтобы увидеть более поздние раздачи: уже импортированные напоминания обновляются, а не дублируются."
+  },
+  "phoneLabel": {
+    "message": "Оповещения на телефон (ntfy, Discord, Telegram)"
+  },
+  "phoneHint": {
+    "message": "Сбои, капчи, ожидаемые игры и сводка по четвергам — через ntfy, в канал Discord или в Telegram."
+  },
+  "phoneUrlLabel": {
+    "message": "Адрес темы"
+  },
+  "phoneNewTopic": {
+    "message": "Новая тема"
+  },
+  "phoneCopy": {
+    "message": "Копировать"
+  },
+  "phoneCopied": {
+    "message": "Адрес скопирован: вставьте его в приложение ntfy"
+  },
+  "phoneTest": {
+    "message": "Отправить тест"
+  },
+  "phoneWishedLabel": {
+    "message": "Также игры из моего списка желаемого"
+  },
+  "phoneTokenLabel": {
+    "message": "Токен доступа (частный сервер)"
+  },
+  "phoneSecretHint": {
+    "message": "На ntfy.sh любой, кто знает название темы, может читать ваши оповещения: пусть оно будет длинным и секретным. Коды активации никогда не отправляются."
+  },
+  "phoneInvalid": {
+    "message": "Неверный адрес: используйте https://сервер/тема"
+  },
+  "phoneDenied": {
+    "message": "В доступе отказано: оповещения остаются выключенными"
+  },
+  "storeHostDenied": {
+    "message": "В доступе отказано: этот магазин остаётся выключенным"
+  },
+  "phoneSent": {
+    "message": "Тест отправлен: проверьте телефон"
+  },
+  "phoneFailed": {
+    "message": "Тест не отправлен: $1"
+  },
+  "phoneLastOk": {
+    "message": "Последняя отправка: $1"
+  },
+  "phoneLastFailed": {
+    "message": "Последняя отправка не удалась, $1: $2"
+  },
+  "phoneIncidentTitle": {
+    "message": "Free Games нужна ваша помощь"
+  },
+  "phoneKindSelector": {
+    "message": "$1 изменил свою страницу: расширение не находит кнопку"
+  },
+  "phoneKindSource": {
+    "message": "Источник $1 давно даёт сбои"
+  },
+  "phoneKindSession": {
+    "message": "$1: вы вышли из аккаунта, войдите снова в браузере"
+  },
+  "phoneKindStalled": {
+    "message": "Наблюдение остановлено: откройте браузер на компьютере"
+  },
+  "phoneKindMuted": {
+    "message": "Ваш компьютер блокирует уведомления расширения"
+  },
+  "phoneWishedTitle": {
+    "message": "Игра, которую вы ждёте, бесплатна: $1"
+  },
+  "phoneTestTitle": {
+    "message": "Free Games: тест получен"
+  },
+  "phoneTestBody": {
+    "message": "Оповещения расширения будут приходить сюда."
+  },
+  "deckVerified": {
+    "message": "Проверено для Steam Deck"
+  },
+  "deckPlayable": {
+    "message": "Играбельно на Steam Deck"
+  },
+  "deckVerifiedShort": {
+    "message": "Deck ✓"
+  },
+  "deckPlayableShort": {
+    "message": "Deck ~"
+  },
+  "deckFilterLabel": {
+    "message": "Steam Deck"
+  },
+  "deckFilterAll": {
+    "message": "Steam Deck: все"
+  },
+  "deckFilterPlayable": {
+    "message": "Играбельно на Deck"
+  },
+  "deckFilterVerified": {
+    "message": "Проверено для Deck"
+  },
+  "updateTitle": {
+    "message": "Обновления"
+  },
+  "updateVersion": {
+    "message": "Версия $1, загружена из вашей папки."
+  },
+  "updateNow": {
+    "message": "Обновить сейчас"
+  },
+  "updateHint": {
+    "message": "Загружает последнюю версию с GitHub в вашу папку и перезагружает расширение — не дожидаясь почасового обновления. Требуется помощник, установленный через tools\\maj-auto.ps1 -Installer."
+  },
+  "updateWorking": {
+    "message": "Обновление…"
+  },
+  "updateDenied": {
+    "message": "В доступе отказано: кнопка должна обращаться к помощнику, установленному на этом компьютере."
+  },
+  "updateNoHost": {
+    "message": "Помощник не установлен. В папке расширения выполните: $1"
+  },
+  "updateWrongId": {
+    "message": "Помощник не знает это расширение. В папке расширения выполните: $1"
+  },
+  "updateNoGit": {
+    "message": "Git не установлен на этом компьютере."
+  },
+  "updateNotRepo": {
+    "message": "Папка расширения не является клоном Git."
+  },
+  "updateModified": {
+    "message": "Ничего не сделано: файлы в папке были изменены вручную. Они оставлены как есть."
+  },
+  "updateBranch": {
+    "message": "Ничего не сделано: папка не на ветке main."
+  },
+  "updateDiverged": {
+    "message": "Ничего не сделано: история папки отличается от GitHub. Журнал обновления подскажет, что запустить."
+  },
+  "updateNetwork": {
+    "message": "GitHub недоступен. Повторите позже."
+  },
+  "updateBusyHost": {
+    "message": "Другое обновление уже выполняется."
+  },
+  "updateFailed": {
+    "message": "Не удалось обновить: $1"
+  },
+  "updateReloading": {
+    "message": "Версия $1 получена: расширение перезапускается."
+  },
+  "updateAfterClaim": {
+    "message": "Версия $1 получена. Расширение перезапустится, когда закончится текущее получение."
+  },
+  "updatePulled": {
+    "message": "Файлы обновлены, версия та же ($1): перезагружать нечего."
+  },
+  "updateUpToDate": {
+    "message": "Уже актуально ($1)."
+  },
+  "updatedTitle": {
+    "message": "Free Games Auto-Claimer обновлён"
+  },
+  "updatedBody": {
+    "message": "Теперь работает версия $1."
+  },
+  "engReady": {
+    "message": "Готово"
+  },
+  "engSearching": {
+    "message": "Поиск…"
+  },
+  "engAutoWeeklyRunning": {
+    "message": "Еженедельная ротация: забираю…"
+  },
+  "engUrlNotFound": {
+    "message": "Адрес не найден: $1"
+  },
+  "engEpicClaiming": {
+    "message": "Epic: забираю…"
+  },
+  "engEpicPurchaseWaiting": {
+    "message": "Epic: окно оформления открыто, жду…"
+  },
+  "engEpicPurchaseStuck": {
+    "message": "Epic: окно оформления осталось открытым"
+  },
+  "engEpicWrongPage": {
+    "message": "Страница не найдена: вернитесь на /free-games"
+  },
+  "engEpicNotLoggedIn": {
+    "message": "Вход в Epic не выполнен"
+  },
+  "engCaptcha": {
+    "message": "Обнаружена капча или двухэтапная проверка"
+  },
+  "engEpicPageNotLoaded": {
+    "message": "Страница Epic не загрузилась"
+  },
+  "engEpicAllClaimed": {
+    "message": "Все бесплатные игры этой недели уже забраны"
+  },
+  "engEpicWorking": {
+    "message": "Epic: $1…"
+  },
+  "engEpicUnconfirmed": {
+    "message": "Epic: не подтверждено ($1)"
+  },
+  "engEpicClaimed": {
+    "message": "Epic: забрано $1"
+  },
+  "engEpicFailed": {
+    "message": "Epic: сбой ($1) — $2"
+  },
+  "engEpicTally": {
+    "message": "Epic: забрано $1 из $2"
+  },
+  "engEpicFindingCard": {
+    "message": "Epic: ищу «$1»…"
+  },
+  "engRepeatedFailure": {
+    "message": "Снова сбой: $1"
+  },
+  "engNoFreeGameHere": {
+    "message": "Здесь нет бесплатной игры"
+  },
+  "engGogChecking": {
+    "message": "GOG: проверка…"
+  },
+  "engGogNotLoggedIn": {
+    "message": "Вход в GOG не выполнен"
+  },
+  "engGogNoGiveaway": {
+    "message": "Здесь нет текущей раздачи"
+  },
+  "engAlreadyClaimed": {
+    "message": "Уже забрано"
+  },
+  "engGogClaimed": {
+    "message": "GOG: забрано $1"
+  },
+  "engGogFailed": {
+    "message": "GOG: сбой ($1)"
+  },
+  "engLunaSummary": {
+    "message": "Luna: забрано $1, кодов: $2, пропущено: $3, сбоев: $4"
+  },
+  "engLunaRemaining": {
+    "message": "Luna: осталось раздач: $1…"
+  },
+  "engLunaClaimed": {
+    "message": "Luna: забрано $1"
+  },
+  "engLunaGogCode": {
+    "message": "Luna: получен код GOG для $1"
+  },
+  "engLunaCodeCopied": {
+    "message": "Luna: код $1 скопирован ($2)"
+  },
+  "engLunaLinkNeeded": {
+    "message": "Luna: привяжите аккаунт $1 ($2)"
+  },
+  "engLunaFailed": {
+    "message": "Luna: сбой ($1)"
+  },
+  "engLunaEmergency": {
+    "message": "Luna: аварийная остановка включена"
+  },
+  "engLunaPageDone": {
+    "message": "Luna: страница уже обработана, делать нечего"
+  },
+  "engLunaPlatformSkipped": {
+    "message": "Luna: платформа $1 пропущена"
+  },
+  "engLunaPageUnreadable": {
+    "message": "Luna: страницу не удалось прочитать ($1)"
+  },
+  "engLunaUnexpectedLabel": {
+    "message": "Luna: неожиданная подпись кнопки ($1)"
+  },
+  "engLunaCodeReceived": {
+    "message": "Luna: получен код для $1"
+  },
+  "engLunaAlreadyClaimed": {
+    "message": "Luna: уже забрано ($1)"
+  },
+  "engLunaButtonMissing": {
+    "message": "Luna: кнопка не найдена ($1)"
+  },
+  "engLunaClickRefused": {
+    "message": "Luna: клик отклонён ($1)"
+  },
+  "engLunaWorkingOn": {
+    "message": "Luna: $1 ($2)…"
+  },
+  "engLunaNoOffer": {
+    "message": "Luna: раздач не найдено"
+  },
+  "engLunaNothingNew": {
+    "message": "Luna: нового для получения нет"
+  },
+  "engLunaWorking": {
+    "message": "Luna: $1…"
+  },
+  "engLunaPagesToDo": {
+    "message": "Luna: осталось страниц: $1…"
+  },
+  "engLunaRelogin": {
+    "message": "Luna: войдите в Amazon снова"
+  },
+  "engLunaChecking": {
+    "message": "Luna: проверка…"
+  },
+  "engLunaOldDomain": {
+    "message": "Старый домен: перейдите на luna.amazon.*"
+  },
+  "engAmazonNotLoggedIn": {
+    "message": "Вход в Amazon не выполнен"
+  },
+  "engGoTo": {
+    "message": "Перейдите на $1"
+  },
+  "engLunaAutoChecking": {
+    "message": "Luna: автоматическая проверка…"
+  },
+  "engGogManualCodes": {
+    "message": "GOG: кодов для ручного ввода: $1 (вкладка «Коды» во всплывающем окне)"
+  },
+  "engGogNoPendingCode": {
+    "message": "GOG: нет ожидающих кодов"
+  },
+  "engGogRedeeming": {
+    "message": "GOG: активирую код для $1…"
+  },
+  "engGogLoginNeeded": {
+    "message": "GOG: требуется вход"
+  },
+  "engGogSubmitUnknown": {
+    "message": "GOG: кнопка отправки не распознана"
+  },
+  "engGogClickRefused": {
+    "message": "GOG: клик отклонён"
+  },
+  "engGogAdded": {
+    "message": "GOG: добавлено $1"
+  },
+  "engGogCodeUsed": {
+    "message": "GOG: код уже использован ($1)"
+  },
+  "engGogCaptcha": {
+    "message": "GOG: решите капчу вручную"
+  },
+  "engGogUnconfirmed": {
+    "message": "GOG: активация не подтверждена ($1)"
+  },
+  "engGogError": {
+    "message": "GOG: $1"
+  },
+  "engGogAutoRedeem": {
+    "message": "GOG: автоматическая активация кодов…"
+  },
+  "engUnsupportedDomain": {
+    "message": "Сайт не поддерживается"
+  },
+  "engError": {
+    "message": "Ошибка: $1"
+  },
+  "engNotifyEpicWaitingClick": {
+    "message": "Окно Epic ждёт нажатия «$1». Завершите это во вкладке."
+  },
+  "engNotifyPaymentCheck": {
+    "message": "Проверка безопасности при оформлении: действуйте сами."
+  },
+  "engNotifyEpicFound": {
+    "message": "Найдено бесплатных игр: $1 — $2."
+  },
+  "engNotifyEpicAutoOff": {
+    "message": "Новых бесплатных игр: $1. Автоматическое получение выключено: откройте кнопку расширения на странице и нажмите «Забрать всё»."
+  },
+  "engNotifyEpicRelogin": {
+    "message": "Вышли новые бесплатные игры, но нужно снова войти в Epic."
+  },
+  "engNotifyUrlNotFound": {
+    "message": "Адрес для «$1» не найден. Заберите эту игру вручную на странице бесплатных игр."
+  },
+  "engNotifyPurchaseWaiting": {
+    "message": "Окно оформления Epic ждёт подтверждения уже $1 с. Взгляните, если оно зависнет."
+  },
+  "engNotifyPurchaseStuck": {
+    "message": "Окно оформления Epic осталось открытым: завершите вручную."
+  },
+  "engNotifyEpicLogin": {
+    "message": "Требуется вход в Epic: войдите и снова запустите получение."
+  },
+  "engNotifyCaptcha": {
+    "message": "Обнаружена капча или двухэтапная проверка: дальше вы сами."
+  },
+  "engNotifyEpicUnconfirmed": {
+    "message": "Получение «$1» не подтверждено: при необходимости завершите вручную."
+  },
+  "engNotifyEpicFailed": {
+    "message": "Сбой для «$1»: $2"
+  },
+  "engNotifyEpicCannotClaim": {
+    "message": "Не удалось забрать «$1» автоматически: заберите её вручную на её странице."
+  },
+  "engNotifyGogLogin": {
+    "message": "Требуется вход в GOG."
+  },
+  "engNotifySecurityCheck": {
+    "message": "Обнаружена проверка безопасности: действуйте сами."
+  },
+  "engNotifyGogCodesOpen": {
+    "message": "Кодов GOG для активации: $1 — откроется gog.com/redeem, а активация автоматическая, если вы вошли в GOG."
+  },
+  "engNotifyGogCodesOpenShort": {
+    "message": "Кодов GOG для активации: $1 — откроется gog.com/redeem."
+  },
+  "engNotifyLunaCode": {
+    "message": "Код $1 для «$2»: $3."
+  },
+  "engNotifyCopied": {
+    "message": "Скопировано в буфер обмена."
+  },
+  "engNotifyDeadline": {
+    "message": "Используйте до $1."
+  },
+  "engNotifyPasteAt": {
+    "message": "Вставьте на $1."
+  },
+  "engNotifyPasteOnSite": {
+    "message": "Вставьте на сайте $1."
+  },
+  "engNotifyLunaLink": {
+    "message": "«$1»: сначала привяжите аккаунт $2 в настройках Luna, затем повторите."
+  },
+  "engNotifyAmazonRelogin": {
+    "message": "Amazon просит войти снова: войдите, и получение продолжится."
+  },
+  "engNotifyLunaOldDomain": {
+    "message": "Старый домен. Перейдите на luna.amazon.com$1 (или на версию вашей страны, например luna.amazon.co.uk)."
+  },
+  "engNotifyAmazonLogin": {
+    "message": "Требуется вход в Amazon: войдите в Luna, и получение начнётся при следующей загрузке страницы."
+  },
+  "engNotifyAmazonCaptcha": {
+    "message": "Обнаружена капча или двухэтапная проверка Amazon: дальше вы сами."
+  },
+  "engNotifyGogReopen": {
+    "message": "Войдите в GOG и снова откройте gog.com/redeem: ожидает кодов: $1."
+  },
+  "engNotifyGogAdded": {
+    "message": "«$1» добавлена в вашу библиотеку GOG."
+  },
+  "engNotifyGogCaptcha": {
+    "message": "Капча GOG: решите её и снова откройте gog.com/redeem, чтобы повторить."
+  },
+  "engNotifyGogManual": {
+    "message": "Не удалось автоматически активировать код для «$1»: $2 (скопирован в буфер обмена). Введите его на gog.com/redeem."
+  },
+  "phoneMobileLabel": {
+    "message": "Также бесплатные мобильные игры Epic (забираются в приложении Epic)"
+  },
+  "phoneMobileTitle": {
+    "message": "Бесплатно в Epic mobile: $1"
+  },
+  "mobileInApp": {
+    "message": "в приложении Epic"
+  },
+  "launcherButton": {
+    "message": "Free Games Auto-Claimer: нажмите, чтобы открыть, перетащите, чтобы переместить"
+  },
+  "launcherThisPage": {
+    "message": "На этой странице"
+  },
+  "launcherFreeNow": {
+    "message": "Бесплатно сейчас"
+  },
+  "launcherSeeAll": {
+    "message": "Показать все"
+  },
+  "launcherFreeLeft": {
+    "message": "Бесплатно в $1 · осталось $2"
+  },
+  "launcherFreeNoEnd": {
+    "message": "Бесплатно в $1 · конец неизвестен"
+  },
+  "launcherCardLeft": {
+    "message": "Бесплатно · осталось $1"
+  },
+  "launcherCardNoEnd": {
+    "message": "Бесплатно · конец неизвестен"
+  },
+  "launcherNothing": {
+    "message": "Сейчас нет бесплатных игр."
+  },
+  "overlayOwned": {
+    "message": "Она уже у вас в $1."
+  },
+  "overlayFreeNow": {
+    "message": "Бесплатно сейчас в $1."
+  },
+  "overlayFreeNowUntil": {
+    "message": "Бесплатно сейчас в $1, до $2."
+  },
+  "overlayClaimed": {
+    "message": "Забрано расширением."
+  },
+  "overlayClaimedOn": {
+    "message": "Забрано расширением $1."
+  },
+  "overlayRecurring": {
+    "message": "Раздавалась $1 раз с тех пор, как вы за ней следите. Эту можно подождать."
+  },
+  "overlayMissed": {
+    "message": "Раньше раздавалась один раз, и вы её пропустили. Может вернуться."
+  },
+  "overlayMissedOn": {
+    "message": "Раньше раздавалась один раз ($1), и вы её пропустили. Может вернуться."
+  },
+  "icsCalendarName": {
+    "message": "Бесплатные игры"
+  },
+  "icsEnding": {
+    "message": "Последний час, чтобы забрать $1"
+  },
+  "icsEndingSoon": {
+    "message": "Осталось 24 часа, чтобы забрать $1"
+  },
+  "icsStarting": {
+    "message": "Бесплатно сейчас: $1"
+  },
+  "icsCode": {
+    "message": "Последний день, чтобы активировать код для $1"
+  },
+  "icsExported": {
+    "message": "Напоминаний в файле: $1 — откройте его в календаре"
+  },
+  "icsNothing": {
+    "message": "Сейчас нечего добавить в календарь"
+  },
+  "import": {
+    "message": "Импорт"
+  },
+  "exported": {
+    "message": "Экспортировано кодов: $1, получений: $2."
+  },
+  "exportedCsv": {
+    "message": "Экспортировано строк: $1."
+  },
+  "importNotOurs": {
+    "message": "Этот файл не является экспортом этого расширения."
+  },
+  "importNoNew": {
+    "message": "Новых кодов нет; настройки применены."
+  },
+  "importFailed": {
+    "message": "Не удалось импортировать: $1"
+  },
+  "backupHint": {
+    "message": "Резервная копия хранит всё, что не восстанавливается само: забранные игры, их историю, коды, списки желаемого, коллекцию, заданные метки, настройки. Восстановление объединяет данные: ничто из того, что уже здесь, не пропадёт. Оповещение на телефон не сохраняется, так как его адрес — секрет."
+  },
+  "shortcutsTitle": {
+    "message": "Горячие клавиши"
+  },
+  "shortcutsBody": {
+    "message": "1 2 3 переключают вкладки. / переводит фокус на поиск. Enter открывает первую игру. Escape очищает поиск."
+  },
+  "undo": {
+    "message": "Отменить"
+  },
+  "undoRemovedCode": {
+    "message": "Код для $1 удалён."
+  },
+  "copy": {
+    "message": "Копировать"
+  },
+  "copied": {
+    "message": "Скопировано"
+  },
+  "redeemOnGog": {
+    "message": "Активировать в GOG"
+  },
+  "openRedeemPage": {
+    "message": "Открыть страницу активации"
+  },
+  "redeemUnknownHint": {
+    "message": "Для этого магазина страница активации ещё не изучена. Вставьте код на сайте магазина."
+  },
+  "codesAddTitle": {
+    "message": "Добавить ключи вручную"
+  },
+  "codesAddHint": {
+    "message": "Вставьте что угодно: заголовки, маркеры и пустые строки игнорируются."
+  },
+  "codesAddPlaceholder": {
+    "message": "ABCDE-12345-FGHIJ"
+  },
+  "codesAddStore": {
+    "message": "Магазин для этих ключей"
+  },
+  "codesAddButton": {
+    "message": "Добавить"
+  },
+  "codesNoneFound": {
+    "message": "В этом тексте ключей не найдено."
+  },
+  "codesAdded": {
+    "message": "Добавлено ключей: $1."
+  },
+  "codesAllKnown": {
+    "message": "Все эти ключи уже были в списке."
+  },
+  "remove": {
+    "message": "Удалить"
+  },
+  "untitledGame": {
+    "message": "Игра без названия"
+  },
+  "deadlineBefore": {
+    "message": "Использовать до $1"
+  },
+  "deadlineExpired": {
+    "message": "Истекло $1"
+  },
+  "deadlineLastDay": {
+    "message": "Последний день: $1"
+  },
+  "deadlineDaysLeft": {
+    "message": "Осталось $1 дн., до $2"
+  },
+  "claimAllDone": {
+    "message": "Готово: забрано $1, вам осталось $2."
+  },
+  "footPaused": {
+    "message": "Получение отдыхает между проходами, чтобы не запускаться заново на каждой странице."
+  },
+  "footIdle": {
+    "message": "Откройте магазин: получение начнётся само."
+  },
+  "diagnostics": {
+    "message": "Диагностика"
+  },
+  "verdictClaimed": {
+    "message": "забрано"
+  },
+  "verdictRedeemed": {
+    "message": "добавлено в GOG"
+  },
+  "verdictAlreadyRedeemed": {
+    "message": "код уже использован"
+  },
+  "verdictCodePending": {
+    "message": "код для активации"
+  },
+  "verdictCodeCopied": {
+    "message": "код скопирован"
+  },
+  "verdictNeedsLink": {
+    "message": "нужно привязать аккаунт"
+  },
+  "verdictNeedsLogin": {
+    "message": "нужен вход"
+  },
+  "verdictChallenge": {
+    "message": "подтвердите сами"
+  },
+  "verdictSkipped": {
+    "message": "пропущено"
+  },
+  "verdictBadUrl": {
+    "message": "страница не найдена"
+  },
+  "verdictFailed": {
+    "message": "сбой"
+  },
+  "verdictExpired": {
+    "message": "раздача окончена"
+  },
+  "verdictUpcoming": {
+    "message": "ещё не открыта"
+  },
+  "verdictUndetermined": {
+    "message": "неясно, оставлено"
+  },
+  "verdictQuota": {
+    "message": "достигнут лимит магазина"
+  },
+  "reasonAlreadyOwned": {
+    "message": "уже есть"
+  },
+  "reasonAlreadyClaimed": {
+    "message": "уже забрано"
+  },
+  "reasonStop": {
+    "message": "прервано"
+  },
+  "notifyOneTitle": {
+    "message": "Бесплатно: $1"
+  },
+  "notifyDigestTitle": {
+    "message": "Бесплатных игр ждёт: $1"
+  },
+  "notifyEndingTitle": {
+    "message": "Скоро конец: $1"
+  },
+  "notifyEndingBody": {
+    "message": "Осталось $1, чтобы забрать."
+  },
+  "notifyOneStore": {
+    "message": "Бесплатно в $1"
+  },
+  "notifyOneStoreLeft": {
+    "message": "Бесплатно в $1 · осталось $2"
+  },
+  "notifyManyTitle": {
+    "message": "Найдено бесплатных игр: $1"
+  },
+  "incidentOneTitle": {
+    "message": "Что-то сломалось"
+  },
+  "incidentManyTitle": {
+    "message": "Проблем для проверки: $1"
+  },
+  "notifyActionClaim": {
+    "message": "Забрать"
+  },
+  "notifyActionSnooze": {
+    "message": "Позже"
+  },
+  "notifyActionJournal": {
+    "message": "Открыть журнал"
+  },
+  "healthStalled": {
+    "message": "Фоновое наблюдение перестало работать $1."
+  },
+  "healthMuted": {
+    "message": "Ваша система блокирует уведомления этого расширения."
+  },
+  "notifyManyBody": {
+    "message": "$1 и ещё $2"
+  },
+  "notifyClaimedOne": {
+    "message": "Игра забрана"
+  },
+  "notifyClaimedMany": {
+    "message": "Забрано игр: $1"
+  },
+  "notifyChallengeTitle": {
+    "message": "Одной раздаче нужна ваша помощь"
+  },
+  "notifyChallengeBody": {
+    "message": "Проверка безопасности блокирует получение. Вкладка оставлена открытой."
+  },
+  "keepableOnlyLabel": {
+    "message": "Только игры, которые стоит оставить"
+  },
+  "keepableOnlyHint": {
+    "message": "Пропускает free-to-play и вечно бесплатное: забирать там нечего"
+  },
+  "emergency": {
+    "message": "Аварийная остановка"
+  },
+  "emergencyHint": {
+    "message": "Мгновенно останавливает все клики и все фоновые вкладки. Ничего не теряется: каталог и ваши коды остаются на месте."
+  },
+  "stopAll": {
+    "message": "Остановить всё"
+  },
+  "stoppedBanner": {
+    "message": "Остановлено. Расширение ничего не нажимает."
+  },
+  "resume": {
+    "message": "Продолжить"
+  },
+  "waitingOnYou": {
+    "message": "Ждут вас"
+  },
+  "horizonUnknown": {
+    "message": "Без срока окончания"
+  },
+  "horizonToday": {
+    "message": "Заканчивается сегодня"
+  },
+  "horizonWeek": {
+    "message": "На этой неделе"
+  },
+  "horizonLater": {
+    "message": "Позже"
+  },
+  "changedSome": {
+    "message": "Новых с прошлого раза: $1"
+  },
+  "changedNone": {
+    "message": "Ничего нового. Проверено $1."
+  },
+  "alreadyYours": {
+    "message": "ваша в $1 с $2"
+  },
+  "dropUnsupported": {
+    "message": "откройте сами"
+  },
+  "dropUnknownStore": {
+    "message": "магазин не определён"
+  },
+  "dropDisabled": {
+    "message": "магазин выключен"
+  },
+  "dropBelow": {
+    "message": "ниже вашего порога"
+  },
+  "dropNoWorth": {
+    "message": "цена неизвестна"
+  },
+  "dropNothingToKeep": {
+    "message": "и так бесплатно, забирать нечего"
+  },
+  "dropAlreadyOwned": {
+    "message": "уже ваше"
+  },
+  "dropExtra": {
+    "message": "DLC или предметы"
+  },
+  "dropExcluded": {
+    "message": "название в вашем списке «никогда»"
+  },
+  "dropNoPage": {
+    "message": "нет страницы для открытия"
+  },
+  "neverThis": {
+    "message": "Не интересует — никогда не забирать эту игру"
+  },
+  "undoNever": {
+    "message": "Больше не забираю: $1."
+  },
+  "retryNow": {
+    "message": "Повторить"
+  },
+  "copyReport": {
+    "message": "Отчёт"
+  },
+  "reportCopied": {
+    "message": "Скопировано"
+  },
+  "copyReportHint": {
+    "message": "Скопировать отчёт об этом сбое: что показывала страница, чтобы вставить в сообщение"
+  },
+  "autTitle": {
+    "message": "Автономность"
+  },
+  "autOn": {
+    "message": "Забирает само"
+  },
+  "autPartial": {
+    "message": "Забирает само, с ограничениями"
+  },
+  "autOff": {
+    "message": "Само не забирает"
+  },
+  "autWhyOff": {
+    "message": "Автоматическое получение выключено."
+  },
+  "autWhyStopped": {
+    "message": "Аварийная остановка включена."
+  },
+  "autWhyClosed": {
+    "message": "Chrome должен оставаться открытым: разрешение на работу в фоне выключено."
+  },
+  "autWhySessions": {
+    "message": "Вы вышли из аккаунта: $1."
+  },
+  "autWhyChallenges": {
+    "message": "$1 потребовал проверку человеком. Расширение никогда её не проходит."
+  },
+  "autCounts": {
+    "message": "Последние $1 дн.: $2 по наблюдению, $3 по вашей просьбе."
+  },
+  "skipNeedsBaseLabel": {
+    "message": "Пропускать DLC, если у меня нет базовой игры"
+  },
+  "skipNeedsBaseHint": {
+    "message": "Без попыток, без запросов, без оповещений, скрыто из списка. Только после импорта вашей библиотеки Steam."
+  },
+  "dropNeedsBase": {
+    "message": "Нужна базовая игра"
+  },
+  "minScoreLabel": {
+    "message": "Минимальная оценка Steam"
+  },
+  "minScoreValue": {
+    "message": "$1 % положительных"
+  },
+  "minScoreOff": {
+    "message": "нет"
+  },
+  "minScoreHint": {
+    "message": "Игра с оценкой ниже этой не забирается сама, но остаётся в списке с указанием причины, и её можно забрать одним нажатием. При менее чем 20 отзывах оценка не учитывается."
+  },
+  "skipAdultLabel": {
+    "message": "Пропускать контент для взрослых"
+  },
+  "skipAdultHint": {
+    "message": "Сексуальный контент только для взрослых или частая обнажённость — по данным страницы Steam. Игра, о которой Steam ничего не сообщает, никогда не пропускается."
+  },
+  "skipTagsLabel": {
+    "message": "Теги, которых стоит избегать"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "Ранний доступ"
+  },
+  "tagPresetHorror": {
+    "message": "Ужасы"
+  },
+  "tagPresetGore": {
+    "message": "Жестокость"
+  },
+  "tagPresetAnime": {
+    "message": "Аниме"
+  },
+  "tagPresetVisualNovel": {
+    "message": "Визуальная новелла"
+  },
+  "tagPresetIdle": {
+    "message": "Idle / кликер"
+  },
+  "tagPresetGambling": {
+    "message": "Азартные игры"
+  },
+  "dropLowScore": {
+    "message": "Оценка Steam ниже вашего минимума"
+  },
+  "dropAdult": {
+    "message": "Контент для взрослых"
+  },
+  "dropTag": {
+    "message": "Тег, которого вы избегаете"
+  },
+  "claimAnywayTitle": {
+    "message": "Всё равно забрать"
+  },
+  "welcomeTitle": {
+    "message": "Добро пожаловать: три шага, и всё работает само"
+  },
+  "welcomeProgress": {
+    "message": "$1 из $2"
+  },
+  "welcomeStoresTitle": {
+    "message": "Войдите в свои магазины"
+  },
+  "welcomeStoresHint": {
+    "message": "Расширение забирает через ваши собственные сессии: ничто не покидает ваш браузер. Войдите, затем проверьте."
+  },
+  "welcomeTestTitle": {
+    "message": "Проверка без получения"
+  },
+  "welcomeTestHint": {
+    "message": "Открывает страницу бесплатной игры в каждом магазине и ищет кнопку, на которую нажало бы. Ничего не нажимается."
+  },
+  "welcomeTestResult": {
+    "message": "Готово магазинов: $1 из $2"
+  },
+  "welcomeTestAttention": {
+    "message": "Нужно проверить: $1. См. «Настройки»."
+  },
+  "welcomeTestNone": {
+    "message": "Сейчас нет бесплатной игры для открытия. Повторите, когда магазин предложит такую."
+  },
+  "welcomeFirstTitle": {
+    "message": "Заберите первую игру"
+  },
+  "welcomeFirstHint": {
+    "message": "Забирает то, что сейчас бесплатно, в магазинах, где вы вошли в аккаунт."
+  },
+  "welcomeFirstDone": {
+    "message": "В вашей библиотеке: $1"
+  },
+  "welcomeAllDone": {
+    "message": "Всё готово: теперь расширение наблюдает само."
+  },
+  "welcomeClose": {
+    "message": "Пропустить руководство"
+  },
+  "welcomeFinish": {
+    "message": "Всё готово"
+  },
+  "tallyBestMonth": {
+    "message": "лучший месяц: $1 — $2"
+  },
+  "tallyMainStore": {
+    "message": "в основном $1"
+  },
+  "journalTitle": {
+    "message": "Журнал наблюдения"
+  },
+  "journalSub": {
+    "message": "Последние 500 действий наблюдателя, сохраняются между перезапусками. Service worker уносит свою консоль с собой при остановке, так что это единственный след, переживающий ночь."
+  },
+  "journalInfo": {
+    "message": "инфо"
+  },
+  "journalWarn": {
+    "message": "предупреждения"
+  },
+  "journalError": {
+    "message": "ошибки"
+  },
+  "journalLevelAll": {
+    "message": "Всё"
+  },
+  "journalLevelWarn": {
+    "message": "Предупреждения и ошибки"
+  },
+  "journalLevelError": {
+    "message": "Только ошибки"
+  },
+  "journalSearch": {
+    "message": "Поиск"
+  },
+  "journalRefresh": {
+    "message": "Обновить"
+  },
+  "journalCopy": {
+    "message": "Копировать"
+  },
+  "journalCopied": {
+    "message": "Скопировано"
+  },
+  "journalCopyFailed": {
+    "message": "Копирование отклонено"
+  },
+  "journalDownload": {
+    "message": "Скачать"
+  },
+  "journalClear": {
+    "message": "Очистить"
+  },
+  "journalWhen": {
+    "message": "Когда"
+  },
+  "journalLevel": {
+    "message": "Уровень"
+  },
+  "journalWhat": {
+    "message": "Что произошло"
+  },
+  "journalEmpty": {
+    "message": "Пока ничего не записано. Наблюдатель пишет сюда при каждом пробуждении."
+  },
+  "journalNoMatch": {
+    "message": "Ни одна запись не соответствует этому фильтру."
+  },
+  "journalNote": {
+    "message": "Приложите скачанный файл к отчёту об ошибке: он читается в порядке событий."
+  },
+  "historyTitle": {
+    "message": "История"
+  },
+  "historySub": {
+    "message": "Что прошло, забрано или упущено. Фиксируется при окончании каждой раздачи, поэтому переживает очистку каталога."
+  },
+  "historyTaken": {
+    "message": "забрано"
+  },
+  "historyMissed": {
+    "message": "упущено"
+  },
+  "historyUnknown": {
+    "message": "неясно"
+  },
+  "historySearch": {
+    "message": "Поиск по названию"
+  },
+  "historyRefresh": {
+    "message": "Обновить"
+  },
+  "historyDownload": {
+    "message": "Скачать CSV"
+  },
+  "historyGame": {
+    "message": "Игра"
+  },
+  "historyStore": {
+    "message": "Магазин"
+  },
+  "historyOutcome": {
+    "message": "Итог"
+  },
+  "historyRate": {
+    "message": "$1% оценённых раздач оказалось на вашем аккаунте. Упущено: на $2."
+  },
+  "historyRateNone": {
+    "message": "Пока ничего не закончилось. Вернитесь, когда какая-нибудь раздача завершится."
+  },
+  "historyEmpty": {
+    "message": "С момента установки этой версии не закончилась ни одна раздача."
+  },
+  "historyNoMatch": {
+    "message": "Ни одна запись не соответствует этим фильтрам."
+  },
+  "historyNote": {
+    "message": "Только для чтения. Хранится для последних 1000 завершившихся раздач."
+  },
+  "historyRecurring": {
+    "message": "Что возвращается"
+  },
+  "historyRecurringSub": {
+    "message": "Игры, которые это расширение видело в раздаче более одного раза. Эти можно подождать, а не покупать."
+  },
+  "historyTimes": {
+    "message": "Раз"
+  },
+  "historyLastSeen": {
+    "message": "Последний раз видели"
+  },
+  "openJournal": {
+    "message": "Журнал наблюдения"
+  },
+  "navJournal": {
+    "message": "Журнал"
+  },
+  "dashboardOpen": {
+    "message": "Открыть в полном размере, во вкладке"
+  },
+  "dashboardTitle": {
+    "message": "Free Games — панель"
+  },
+  "openHistory": {
+    "message": "История"
+  },
+  "canaryStreak": {
+    "message": "Сбоев подряд: $1"
+  },
+  "canaryAck": {
+    "message": "Увидел"
+  },
+  "canaryHint": {
+    "message": "Скорее всего, этот магазин изменил свою страницу. Получение повторяется с растущими паузами; сообщение выше называет то, что движок не нашёл."
+  },
+  "teachAsk": {
+    "message": "Какую кнопку нужно было нажать?"
+  },
+  "teachRefused": {
+    "message": "Эта подпись упоминает деньги. Её нельзя запомнить."
+  },
+  "teachLearned": {
+    "message": "Запомнено: $1."
+  },
+  "teachForget": {
+    "message": "забыть"
+  },
+  "syncCodesLabel": {
+    "message": "Резервировать мои ожидающие коды"
+  },
+  "syncCodesHint": {
+    "message": "Копирует их в аккаунт браузера, чтобы после переустановки они вернулись. Больше ничего не копируется."
+  },
+  "syncCodesState": {
+    "message": "Коды в резерве: $1"
+  },
+  "syncCodesEmpty": {
+    "message": "В резерве пока ничего нет."
+  },
+  "syncLibraryLabel": {
+    "message": "Узнавать мои забранные игры на других компьютерах"
+  },
+  "syncLibraryHint": {
+    "message": "Копирует название и магазин каждой забранной игры в аккаунт браузера, чтобы другой компьютер не открывал заново то, что уже забрано. Включите на каждом компьютере; выключение удаляет копию."
+  },
+  "syncLibraryState": {
+    "message": "Игр, доступных другим вашим компьютерам: $1"
+  },
+  "syncLibraryEmpty": {
+    "message": "Пока ничего не передано."
+  },
+  "syncUnavailable": {
+    "message": "В этом браузере нет доступного хранилища синхронизации."
+  },
+  "durationSeconds": {
+    "message": "$1 с"
+  },
+  "sentinelTitle": {
+    "message": "Резервное наблюдение"
+  },
+  "sentinelSub": {
+    "message": "Один или несколько источников обнаружения трижды подряд дали сбой. Пока эта вкладка открыта, она повторяет попытки по надёжным часам — этого фоновое наблюдение сделать не может, потому что три сбоя усыпляют источник на часы. Закройте вкладку, и всё вернётся в норму."
+  },
+  "sentinelWhy": {
+    "message": "Почему открыта эта вкладка"
+  },
+  "sentinelJournal": {
+    "message": "Что делает наблюдатель"
+  },
+  "sentinelNote": {
+    "message": "Это никогда не становится режимом по умолчанию. Ничто здесь не приостанавливает обычное наблюдение, а закрытие вкладки — или всего браузера — не оставляет ничего, что нужно убирать."
+  },
+  "sentinelTryNow": {
+    "message": "Повторить сейчас"
+  },
+  "sentinelClose": {
+    "message": "Закрыть"
+  },
+  "sentinelTrying": {
+    "message": "Повтор…"
+  },
+  "sentinelNextTry": {
+    "message": "Следующая попытка через $1"
+  },
+  "sentinelAttempts": {
+    "message": "Попыток с момента открытия: $1"
+  },
+  "sentinelRecovered": {
+    "message": "$1 снова работает. Обычного наблюдения опять достаточно — можно закрыть эту вкладку."
+  },
+  "sentinelNothingFailing": {
+    "message": "Ни один источник не даёт сбоев. Нечего форсировать, и ничего не запрашивается."
+  },
+  "sentinelStillFailing": {
+    "message": "Сбоев подряд: $1"
+  },
+  "sentinelBack": {
+    "message": "снова работает"
+  },
+  "sentinelLastSuccess": {
+    "message": "Последний успех: $1"
+  },
+  "sentinelNeverSucceeded": {
+    "message": "Ещё ни разу не удавалось."
+  },
+  "openSentinel": {
+    "message": "Резервное наблюдение"
+  },
+  "sentinelBanner": {
+    "message": "$1 продолжает давать сбои"
+  },
+  "sentinelBannerHint": {
+    "message": "После трёх сбоев источник засыпает на часы. Резервная вкладка повторяет попытки, пока вы смотрите."
+  },
+  "openCollection": {
+    "message": "Моя коллекция"
+  },
+  "collectionTitle": {
+    "message": "Моя коллекция"
+  },
+  "collectionSub": {
+    "message": "Всё, что у вас есть в Steam, GOG и Epic, прочитанное вашей собственной сессией и только для чтения, плюс то, что забрало расширение. Ничто не покидает ваш браузер, и ничего не читается, пока вы не попросите."
+  },
+  "collectionTitles": {
+    "message": "Названия"
+  },
+  "collectionDuplicates": {
+    "message": "В нескольких магазинах"
+  },
+  "collectionClaimed": {
+    "message": "Забрано расширением"
+  },
+  "collectionSearch": {
+    "message": "Поиск игры"
+  },
+  "collectionAllStores": {
+    "message": "Все магазины"
+  },
+  "collectionKindLabel": {
+    "message": "Тип"
+  },
+  "collectionKindGames": {
+    "message": "Игры"
+  },
+  "collectionKindDlc": {
+    "message": "DLC"
+  },
+  "collectionKindAll": {
+    "message": "Всё"
+  },
+  "collectionSortLabel": {
+    "message": "Порядок"
+  },
+  "collectionSortTitle": {
+    "message": "По названию"
+  },
+  "collectionSortSince": {
+    "message": "Сначала новые"
+  },
+  "collectionSortStores": {
+    "message": "В большем числе магазинов"
+  },
+  "collectionDuplicatesOnly": {
+    "message": "Только дубликаты"
+  },
+  "collectionImportAll": {
+    "message": "Импортировать всё"
+  },
+  "collectionImport": {
+    "message": "Импорт"
+  },
+  "collectionReimport": {
+    "message": "Импортировать снова"
+  },
+  "collectionImporting": {
+    "message": "Импорт…"
+  },
+  "collectionBusy": {
+    "message": "Импорт уже выполняется."
+  },
+  "collectionCopyReport": {
+    "message": "Скопировать отчёт"
+  },
+  "collectionReportCopied": {
+    "message": "Скопировано"
+  },
+  "collectionCopyFailed": {
+    "message": "Копирование отклонено"
+  },
+  "collectionSignIn": {
+    "message": "Войти"
+  },
+  "collectionNever": {
+    "message": "Ещё не импортировалось"
+  },
+  "collectionStateOk": {
+    "message": "Импортировано $1"
+  },
+  "collectionStateLoggedOut": {
+    "message": "Вход не выполнен: войдите и импортируйте снова."
+  },
+  "collectionStateShape": {
+    "message": "Неожиданный ответ: скопируйте отчёт и отправьте его — в нём будет сказано, что изменилось."
+  },
+  "collectionStateError": {
+    "message": "Сбой: $1"
+  },
+  "collectionStateStale": {
+    "message": "Импорт прерван: импортируйте снова."
+  },
+  "collectionKept": {
+    "message": "По-прежнему показан список от $1."
+  },
+  "collectionAmazonState": {
+    "message": "Только то, что забрало расширение: собственная библиотека Amazon пока не читается."
+  },
+  "collectionColTitle": {
+    "message": "Игра"
+  },
+  "collectionColStores": {
+    "message": "Магазины"
+  },
+  "collectionColSince": {
+    "message": "С"
+  },
+  "collectionEmpty": {
+    "message": "Пока ничего: импортируйте магазин выше."
+  },
+  "collectionNoMatch": {
+    "message": "Ни одна игра не подходит."
+  },
+  "collectionNote": {
+    "message": "Steam: имеющиеся игры и их публичные названия. GOG: список игр вашего аккаунта. Epic: история ваших заказов, включая бесплатные игры (DLC там выглядит как игра). Название, найденное в двух магазинах, сопоставляется по имени: это подсказка, а не доказательство, и ничто не использует её для решения о получении. Зато то, что магазин считает вашим, не даёт снова открыть его раздачу: по точному идентификатору, а не по названию."
+  },
+  "mirrorRead": {
+    "message": "Прочитать время в играх Steam"
+  },
+  "mirrorReading": {
+    "message": "Читаю время в ваших играх Steam..."
+  },
+  "mirrorDenied": {
+    "message": "В разрешении отказано. Ничего не прочитано."
+  },
+  "mirrorDone": {
+    "message": "Прочитано игр: $1."
+  },
+  "mirrorFailed": {
+    "message": "Не удалось прочитать: $1"
+  },
+  "bridgeSend": {
+    "message": "Отправить на локальный мост"
+  },
+  "bridgeSending": {
+    "message": "Отправка на локальный мост..."
+  },
+  "bridgeDenied": {
+    "message": "В разрешении отказано. Ничего не отправлено."
+  },
+  "bridgeDone": {
+    "message": "Записано в $1"
+  },
+  "bridgeFailed": {
+    "message": "Мост недоступен: $1"
+  },
+  "backlogColStatus": {
+    "message": "Бэклог"
+  },
+  "backlogFilterLabel": {
+    "message": "Фильтр по статусу бэклога"
+  },
+  "backlogAll": {
+    "message": "Любой статус"
+  },
+  "backlogUntouched": {
+    "message": "Не задан"
+  },
+  "backlogToTry": {
+    "message": "Попробовать"
+  },
+  "backlogPlaying": {
+    "message": "Играю"
+  },
+  "backlogDone": {
+    "message": "Пройдено"
+  },
+  "backlogDropped": {
+    "message": "Брошено"
+  },
+  "backlogSurprise": {
+    "message": "Выбрать за меня"
+  },
+  "backlogNothingToTry": {
+    "message": "Пока ничего не отмечено «Попробовать»."
+  },
+  "backlogPicked": {
+    "message": "Сегодня вечером: $1"
+  },
+  "collectionUntitled": {
+    "message": "Без названия (#$1)"
+  },
+  "collectionClaimedTag": {
+    "message": "забрано расширением"
+  },
+  "collectionLaunch": {
+    "message": "Запустить в Steam"
+  },
+  "steamAutoLabel": {
+    "message": "Steam тоже"
+  },
+  "steamAutoHint": {
+    "message": "Выключено по умолчанию: соглашение Steam это запрещает"
+  },
+  "steamAutoWarn": {
+    "message": "Соглашение подписчика Steam (раздел 4.C) запрещает скрипты, взаимодействующие со Steam, и Valve может закрыть за это аккаунт без предупреждения (4.D). Расширение добавляет только раздачи, которые сам Steam помечает как бесплатные навсегда, по одной за цикл и медленно, но риск остаётся полным и касается всего вашего аккаунта Steam."
+  },
+  "steamAutoAccept": {
+    "message": "Всё равно включить"
+  },
+  "steamAutoCancel": {
+    "message": "Отмена"
+  },
+  "storeSteamAuto": {
+    "message": "автоматически, на ваш риск"
+  },
+  "sessionsCheck": {
+    "message": "Проверить входы"
+  },
+  "sessionsChecking": {
+    "message": "Проверка..."
+  },
+  "sessionsChecked": {
+    "message": "проверено $1"
+  },
+  "sessionsNever": {
+    "message": "ни разу не проверялось"
+  },
+  "sessionIn": {
+    "message": "вход выполнен"
+  },
+  "sessionOut": {
+    "message": "вход не выполнен"
+  },
+  "sessionUnknown": {
+    "message": "неизвестно"
+  },
+  "sessionNever": {
+    "message": "ещё не проверено"
+  },
+  "sessionSignIn": {
+    "message": "Войти"
+  },
+  "densityLabel": {
+    "message": "Плотность"
+  },
+  "densityCosy": {
+    "message": "Свободная"
+  },
+  "densityCompact": {
+    "message": "Компактная"
+  },
+  "dryRunButton": {
+    "message": "Проверить получение"
+  },
+  "dryRunRunning": {
+    "message": "Проверка..."
+  },
+  "dryRunHint": {
+    "message": "Открывает в фоне страницу бесплатной игры из каждого магазина и проверяет, находит ли расширение там нужную кнопку. Ничего не нажимается."
+  },
+  "dryRunWhen": {
+    "message": "проверено $1"
+  },
+  "dryRunNever": {
+    "message": "ни разу не проверялось"
+  },
+  "dryRunStopped": {
+    "message": "Аварийная остановка включена: ничего не открыто."
+  },
+  "dryRunNoStore": {
+    "message": "Нет магазинов для проверки: ни один из отслеживаемых вами магазинов не забирается автоматически."
+  },
+  "dryStateReady": {
+    "message": "кнопка найдена"
+  },
+  "dryStateOwned": {
+    "message": "страница распознана"
+  },
+  "dryStateLogin": {
+    "message": "нужен вход"
+  },
+  "dryStateChallenge": {
+    "message": "проверка на робота"
+  },
+  "dryStateNoButton": {
+    "message": "нет кнопки"
+  },
+  "dryStateRefused": {
+    "message": "отклонено"
+  },
+  "dryStateWrongPage": {
+    "message": "не та страница"
+  },
+  "dryStateNothing": {
+    "message": "нечего проверять"
+  },
+  "dryStateError": {
+    "message": "проверка не удалась"
+  },
+  "dryStateRunning": {
+    "message": "проверка..."
+  },
+  "dryTextReady": {
+    "message": "«$1» было бы нажато в $2."
+  },
+  "dryTextOwned": {
+    "message": "$1 уже в вашей библиотеке, и страница сообщает об этом, как и ожидалось."
+  },
+  "dryTextLogin": {
+    "message": "Войдите в этот магазин и запустите проверку снова."
+  },
+  "dryTextChallenge": {
+    "message": "Магазин показывает проверку безопасности: откройте его один раз сами."
+  },
+  "dryTextNoButton": {
+    "message": "На странице $1 нет известной кнопки. Магазин, вероятно, изменил свою страницу."
+  },
+  "dryTextRefused": {
+    "message": "Кнопка «$1» была бы отклонена проверками безопасности."
+  },
+  "dryTextWrongPage": {
+    "message": "Ссылка $1 не ведёт на страницу магазина."
+  },
+  "dryTextNothing": {
+    "message": "Сейчас в этом магазине нет бесплатной игры."
+  },
+  "dryTextError": {
+    "message": "Проверка не завершилась: $1"
+  },
+  "dryErrorNoAnswer": {
+    "message": "страница не ответила."
+  },
+  "dryErrorLoad": {
+    "message": "страница не загрузилась до конца."
+  },
+  "dryErrorSteamAge": {
+    "message": "Steam спрашивает ваш возраст. Откройте страницу один раз сами."
+  },
+  "dryErrorEngineAbsent": {
+    "message": "расширение не запустилось на странице."
+  },
+  "dryErrorEngineSilent": {
+    "message": "расширение не ответило на странице."
+  },
+  "drySeen": {
+    "message": "Найдено кнопок: $1"
+  },
+  "justNow": {
+    "message": "только что"
+  },
+  "recapLabel": {
+    "message": "Итоги четверга"
+  },
+  "recapHint": {
+    "message": "Раз в неделю, после новых игр Epic: что забрано, что осталось вам, что упущено"
+  },
+  "phoneRecapLabel": {
+    "message": "Также итоги четверга"
+  },
+  "recapTitle": {
+    "message": "Ваша неделя бесплатных игр"
+  },
+  "recapTitleOne": {
+    "message": "Ваша неделя: забрана 1 игра"
+  },
+  "recapTitleMany": {
+    "message": "Ваша неделя: забрано игр — $1"
+  },
+  "recapClaimed": {
+    "message": "Забрано: $1"
+  },
+  "recapClaimedWorth": {
+    "message": "Забрано: $1 (на сумму $2)"
+  },
+  "recapManual": {
+    "message": "Вам забрать: $1"
+  },
+  "recapMissed": {
+    "message": "Упущено: $1"
+  },
+  "recapNext": {
+    "message": "Скоро: $1"
+  },
+  "wishGogTitle": {
+    "message": "В вашем списке желаемого GOG: удалите её оттуда, иначе она вернётся при следующем импорте"
+  },
+  "cmdOpenPopup": {
+    "message": "Открыть расширение"
+  },
+  "cmdOpenDashboard": {
+    "message": "Открыть панель"
+  },
+  "cmdCheckNow": {
+    "message": "Проверить бесплатные игры"
+  },
+  "shortcutsHint": {
+    "message": "Работают на любой странице браузера. Проверка идёт в фоне: новые игры приходят уведомлениями."
+  },
+  "shortcutsEdit": {
+    "message": "Изменить сочетания"
+  },
+  "shortcutNone": {
+    "message": "не задано"
+  },
+  "shortcutsCount": {
+    "message": "Активно: $1"
+  },
+  "phoneServiceLabel": {
+    "message": "Сервис"
+  },
+  "phoneUrlLabelDiscord": {
+    "message": "Адрес вебхука Discord"
+  },
+  "phoneTokenLabelTelegram": {
+    "message": "Токен бота (от @BotFather)"
+  },
+  "phoneChatLabel": {
+    "message": "Чат: ваш числовой ID или @канал"
+  },
+  "phoneSecretHintDiscord": {
+    "message": "Настройки канала, Интеграции, Вебхуки, Новый вебхук, Копировать URL. Любой, кто знает адрес, может писать в канал: храните его в секрете. Коды активации никогда не отправляются."
+  },
+  "phoneSecretHintTelegram": {
+    "message": "Создайте бота через @BotFather, отправьте ему одно сообщение, затем введите свой ID (его покажет @userinfobot). Токен остаётся в этом браузере. Коды активации никогда не отправляются."
+  },
+  "phoneInvalidDiscord": {
+    "message": "Неверный адрес: должен быть https://discord.com/api/webhooks/…"
+  },
+  "phoneInvalidTelegram": {
+    "message": "Нужны и токен бота, и чат"
+  },
+  "phoneSentTo": {
+    "message": "Тест отправлен: посмотрите в $1"
+  },
+  "chartTitle": {
+    "message": "Забранные игры по месяцам"
+  },
+  "chartTable": {
+    "message": "Показать таблицей"
+  },
+  "chartOne": {
+    "message": "1 игра"
+  },
+  "chartMany": {
+    "message": "Игр: $1"
+  },
+  "chartWorth": {
+    "message": "на сумму $1"
+  },
+  "chartMonth": {
+    "message": "Месяц"
+  },
+  "chartGames": {
+    "message": "Игры"
+  },
+  "chartValue": {
+    "message": "Стоимость"
+  },
+  "codeRemindTitleOne": {
+    "message": "Код $1 — использовать $2"
+  },
+  "codeRemindTitleMany": {
+    "message": "Кодов, которые скоро нужно использовать: $1"
+  },
+  "codeRemindToday": {
+    "message": "сегодня"
+  },
+  "codeRemindTomorrow": {
+    "message": "до завтра"
+  },
+  "codeRemindDays": {
+    "message": "в течение $1 дн."
+  },
+  "codeRemindLine": {
+    "message": "$1: активируйте в $2 до $3"
+  },
+  "codeRemindWhere": {
+    "message": "Код находится на вкладке «Коды»."
+  },
+  "codeRemindWhereMany": {
+    "message": "Коды находятся на вкладке «Коды»."
+  },
+  "shortcutsInPopup": {
+    "message": "Во всплывающем окне:"
+  },
+  "importRestoredAll": {
+    "message": "Восстановлено: забранных игр — $1, кодов — $2, добавлено желаемого — $3. Остальное уже было здесь."
+  },
+  "weekendsTitle": {
+    "message": "Бесплатно попробовать в эти выходные"
+  },
+  "weekendsOpen": {
+    "message": "Открыть $1 в Steam"
+  },
+  "weekendsPrice": {
+    "message": "затем $1"
+  },
+  "weekendsPriceDiscount": {
+    "message": "-$1% · $2"
+  },
+  "weekendsUntil": {
+    "message": "до $1"
+  },
+  "weekendsLabel": {
+    "message": "Бесплатные выходные Steam"
+  },
+  "weekendsToggleHint": {
+    "message": "Игры, в которые можно играть бесплатно несколько дней. Оставлять нечего: расширение их показывает, но не забирает."
+  },
+  "heroLabel": {
+    "message": "Сэкономлено с начала"
+  },
+  "heroGamesOne": {
+    "message": "Забрана 1 игра"
+  },
+  "heroGamesMany": {
+    "message": "Забрано игр: $1"
+  },
+  "heroGamesPriced": {
+    "message": "Забрано игр: $1, с известной ценой: $2"
+  },
+  "heroThisMonth": {
+    "message": "+$1 в этом месяце"
+  },
+  "autoBackupLabel": {
+    "message": "Автоматическая еженедельная резервная копия"
+  },
+  "autoBackupHint": {
+    "message": "Сохраняется в Загрузки/free-games-claimer, хранятся последние 4. Запрашивает у Chrome доступ к загрузкам."
+  },
+  "autoBackupState": {
+    "message": "Последняя копия: $1 · сохранено файлов: $2"
+  },
+  "autoBackupNone": {
+    "message": "Резервной копии пока нет."
+  },
+  "autoBackupFailed": {
+    "message": "Последняя попытка не удалась: $1. Повтор через несколько часов."
+  },
+  "autoBackupDone": {
+    "message": "Копия сохранена: $1"
+  },
+  "autoBackupRunning": {
+    "message": "Первая копия…"
+  },
+  "autoBackupShow": {
+    "message": "Показать файл"
+  },
+  "steamScore1": {
+    "message": "Крайне отрицательные"
+  },
+  "steamScore2": {
+    "message": "Очень отрицательные"
+  },
+  "steamScore3": {
+    "message": "Отрицательные"
+  },
+  "steamScore4": {
+    "message": "В основном отрицательные"
+  },
+  "steamScore5": {
+    "message": "Неоднозначные"
+  },
+  "steamScore6": {
+    "message": "В основном положительные"
+  },
+  "steamScore7": {
+    "message": "Положительные"
+  },
+  "steamScore8": {
+    "message": "Очень положительные"
+  },
+  "steamScore9": {
+    "message": "Крайне положительные"
+  },
+  "ratingShort": {
+    "message": "$1% положительных"
+  },
+  "ratingLong": {
+    "message": "$1 · $2%"
+  },
+  "ratingTitle": {
+    "message": "Обзоры Steam, все языки: $1 — $2% из $3 обзоров положительные"
+  },
+  "ratingLine": {
+    "message": "Steam: $1 ($2%)"
+  },
+  "ratingsLabel": {
+    "message": "Оценки Steam"
+  },
+  "ratingsHint": {
+    "message": "Что думают игроки Steam — рядом с каждой бесплатной игрой и в уведомлении, с оценкой «ловушка или выгодно?» (от A до D) и её причинами. Читается с store.steampowered.com, без cookie."
+  },
+  "ctxWishMenu": {
+    "message": "Уведомить, когда эта игра станет бесплатной"
+  },
+  "ctxWishAdded": {
+    "message": "Добавлено в ваш список желаемого: $1"
+  },
+  "ctxWishAlready": {
+    "message": "Уже в вашем списке желаемого: $1"
+  },
+  "ctxWishBody": {
+    "message": "Вы получите уведомление, как только она станет бесплатной, в любом отслеживаемом магазине."
+  },
+  "ctxWishFreeNow": {
+    "message": "Она бесплатна прямо сейчас в $1!"
+  },
+  "ctxWishFailTitle": {
+    "message": "Название игры не найдено"
+  },
+  "ctxWishFail": {
+    "message": "Не удалось прочитать название игры на этой странице. Добавьте её из всплывающего окна."
+  },
+  "shareButton": {
+    "message": "Копировать список"
+  },
+  "shareButtonTitle": {
+    "message": "Копирует показанные игры со ссылками — чтобы вставить в Discord, WhatsApp или куда угодно"
+  },
+  "shareHeader": {
+    "message": "Бесплатные игры, которые можно забрать — $1"
+  },
+  "shareUntil": {
+    "message": "до $1"
+  },
+  "shareNoEnd": {
+    "message": "без срока окончания"
+  },
+  "shareUpcoming": {
+    "message": "Скоро:"
+  },
+  "shareFrom": {
+    "message": "с $1"
+  },
+  "shareWeekends": {
+    "message": "Бесплатно попробовать в эти выходные в Steam:"
+  },
+  "verdictNeedsBase": {
+    "message": "нужна базовая игра"
+  },
+  "historyChipAll": {
+    "message": "Все"
+  },
+  "historyRecurringNone": {
+    "message": "Ни одна игра пока не возвращалась."
+  },
+  "vacationLabel": {
+    "message": "Режим отпуска"
+  },
+  "vacationHint": {
+    "message": "Отключает уведомления, оповещения и телефон; получение продолжается. Когда вы вернётесь, одно сообщение расскажет, что произошло."
+  },
+  "vacationDays": {
+    "message": "$1 дн."
+  },
+  "vacationGo": {
+    "message": "Вперёд"
+  },
+  "vacationExtend": {
+    "message": "Продлить"
+  },
+  "vacationOn": {
+    "message": "В отпуске до $1: получение продолжается, без уведомлений."
+  },
+  "vacationBack": {
+    "message": "Я вернулся"
+  },
+  "vacationBackTitle": {
+    "message": "С возвращением!"
+  },
+  "vacationBackTitleOne": {
+    "message": "С возвращением: пока вас не было, забрана 1 игра"
+  },
+  "vacationBackTitleMany": {
+    "message": "С возвращением: пока вас не было, забрано игр — $1"
+  },
+  "vacationBackNothing": {
+    "message": "Ничего не упущено: пока вас не было, ни одна раздача не появилась и не закончилась."
+  },
+  "omniDefault": {
+    "message": "Искать «%s» в Free Games"
+  },
+  "omniFree": {
+    "message": "$1 — бесплатно в $2 до $3"
+  },
+  "omniFreeNoEnd": {
+    "message": "$1 — бесплатно в $2 сейчас"
+  },
+  "omniSoon": {
+    "message": "$1 — бесплатно в $2 с $3"
+  },
+  "omniClaimed": {
+    "message": "$1 — забрано в $2 $3"
+  },
+  "omniClaimedNoDate": {
+    "message": "$1 — забрано в $2"
+  },
+  "omniOwned": {
+    "message": "$1 — уже в вашей библиотеке $2"
+  },
+  "omniWished": {
+    "message": "$1 — в вашем списке желаемого: вы получите уведомление"
+  },
+  "omniAlsoYours": {
+    "message": "уже ваше"
+  },
+  "relayTitle": {
+    "message": "Ретрансляция на телефон"
+  },
+  "relayIntro": {
+    "message": "Приложение для Android и расширение сообщают друг другу, что забрали: включённое берёт игру, другое больше не пытается. Сквозное шифрование через ntfy — без нашего сервера."
+  },
+  "relayPair": {
+    "message": "Связать телефон"
+  },
+  "relayScanHint": {
+    "message": "В приложении: Настройки → Ретрансляция с ПК → Сканировать. Нет подходящей камеры? Скопируйте код и вставьте его в приложение."
+  },
+  "relayQrLabel": {
+    "message": "QR-код для связывания"
+  },
+  "relayCopy": {
+    "message": "Копировать код"
+  },
+  "relayCopied": {
+    "message": "Код скопирован. Вставьте его в приложение, затем никому не показывайте."
+  },
+  "relayDone": {
+    "message": "Готово"
+  },
+  "relayShowAgain": {
+    "message": "Показать QR-код снова"
+  },
+  "relayUnpair": {
+    "message": "Отвязать"
+  },
+  "relayUnpairConfirm": {
+    "message": "Нажмите ещё раз, чтобы отвязать"
+  },
+  "relayUnpaired": {
+    "message": "Отвязано. Отвяжите и в приложении: оно больше ничего не получает от этого компьютера."
+  },
+  "relaySecretHint": {
+    "message": "Код — это ключ к ретрансляции: не делитесь им. Он никогда не синхронизируется и не входит в резервную копию."
+  },
+  "relayPairedOn": {
+    "message": "Связано $1."
+  },
+  "relaySeen": {
+    "message": "Телефон последний раз отвечал $1."
+  },
+  "relayNeverSeen": {
+    "message": "Телефон ещё не выходил на связь: отсканируйте код в приложении."
+  },
+  "relayLastError": {
+    "message": "Последняя проблема: $1."
+  },
+  "relayDenied": {
+    "message": "Без доступа к ntfy.sh ретрансляция не может работать."
+  },
+  "relayOnSay": {
+    "message": "связано"
+  },
+  "relayOffSay": {
+    "message": "выкл."
+  },
+  "relayConfirmed": {
+    "message": "Телефон связан: теперь они общаются друг с другом."
+  },
+  "guardHeading": {
+    "message": "Уже ваше"
+  },
+  "guardIntro": {
+    "message": "Покупка здесь создала бы дубликат. Расширение знает лишь то, что забрало само, что забрал телефон и что импортировала «Моя коллекция»."
+  },
+  "guardClaimedOn": {
+    "message": "в $1 — забрано $2"
+  },
+  "guardClaimedByPhone": {
+    "message": "в $1 — забрано телефоном $2"
+  },
+  "guardOwnedSince": {
+    "message": "в $1 — в вашей библиотеке с $2"
+  },
+  "guardOwned": {
+    "message": "в $1 — в вашей библиотеке"
+  },
+  "guardSitesTitle": {
+    "message": "Проверка дубликатов."
+  },
+  "guardSitesHint": {
+    "message": "На страницах игр Epic, GOG и Steam баннер сообщает, когда платная игра уже есть у вас в другом месте. Также в этих магазинах:"
+  },
+  "guardDenied": {
+    "message": "Без доступа к этому магазину проверка не может читать его страницы."
+  },
+  "guardOn": {
+    "message": "$1: страницы игр теперь предупреждают о дубликатах."
+  },
+  "timecodeLabel": {
+    "message": "Ближайшее окончание"
+  },
+  "timecodeDays": {
+    "message": "$1 д"
+  },
+  "stampClaimed": {
+    "message": "Забрано"
+  },
+  "phoneChallengeHere": {
+    "message": "Нажмите, чтобы завершить на телефоне."
+  },
+  "phoneLastChanceTitle": {
+    "message": "Последний шанс: $1"
+  },
+  "scanButton": {
+    "message": "Эта страница"
+  },
+  "scanButtonTitle": {
+    "message": "Игры, упомянутые на открытой странице, и что у вас из них есть"
+  },
+  "scanTitle": {
+    "message": "На этой странице"
+  },
+  "scanNone": {
+    "message": "На этой странице не распознано ни одной игры."
+  },
+  "scanBlocked": {
+    "message": "Эту страницу нельзя прочитать: это страница браузера или магазин расширений."
+  },
+  "scanFree": {
+    "message": "Бесплатно сейчас"
+  },
+  "scanWished": {
+    "message": "В желаемом"
+  },
+  "scanUnknown": {
+    "message": "Не ваша"
+  },
+  "scanOwned": {
+    "message": "Уже ваша"
+  },
+  "scanWish": {
+    "message": "В желаемое"
+  },
+  "scanOpen": {
+    "message": "Страница"
+  },
+  "scanClaim": {
+    "message": "Забрать"
+  },
+  "scanFromText": {
+    "message": "названа в тексте"
+  },
+  "dlcTitle": {
+    "message": "Бесплатные DLC для ваших игр Steam"
+  },
+  "dlcHint": {
+    "message": "Найдены в «Моей коллекции». Steam добавляет их только из своего приложения: на странице — «Скачать»."
+  },
+  "dlcFor": {
+    "message": "для $1"
+  },
+  "dlcOpen": {
+    "message": "Открыть"
+  },
+  "dlcOpenTitle": {
+    "message": "Страница Steam: «Скачать» добавляет через приложение Steam"
+  },
+  "dlcHide": {
+    "message": "Скрыть"
+  },
+  "dlcFoundOne": {
+    "message": "Бесплатное DLC для $1"
+  },
+  "dlcFoundMany": {
+    "message": "Бесплатных DLC для ваших игр Steam: $1"
+  },
+  "dlcFoundBody": {
+    "message": "$1 -- во всплывающем окне, «Бесплатные DLC для ваших игр Steam»."
+  },
+  "dlcLabel": {
+    "message": "Бесплатные DLC для моих игр Steam"
+  },
+  "dlcToggleHint": {
+    "message": "Аккуратный поиск среди игр Steam в «Моей коллекции»; Steam добавляет их из своего приложения."
+  },
+  "yearButton": {
+    "message": "Мой год в виде картинки"
+  },
+  "yearPick": {
+    "message": "Год"
+  },
+  "yearTitle": {
+    "message": "Мой $1"
+  },
+  "yearSubtitle": {
+    "message": "в бесплатных играх"
+  },
+  "yearValueLabel": {
+    "message": "Забрано на сумму"
+  },
+  "yearGamesOne": {
+    "message": "1 игра"
+  },
+  "yearGamesMany": {
+    "message": "Игр: $1"
+  },
+  "yearTop": {
+    "message": "Самая дорогая"
+  },
+  "yearBestMonth": {
+    "message": "Лучший месяц: $1, игр: $2"
+  },
+  "yearBestRated": {
+    "message": "Лучшая по оценкам: $1, $2 % в Steam"
+  },
+  "yearPhone": {
+    "message": "Забрано телефоном: $1"
+  },
+  "yearFooter": {
+    "message": "Забрано с помощью Free Games Auto-Claimer"
+  },
+  "yearDownload": {
+    "message": "Скачать"
+  },
+  "yearCopy": {
+    "message": "Копировать изображение"
+  },
+  "yearCopied": {
+    "message": "Изображение скопировано"
+  },
+  "yearCopyFailed": {
+    "message": "Не удалось скопировать: скачайте вместо этого"
+  },
+  "yearEmpty": {
+    "message": "В этом году ни одной игры не забрано."
+  },
+  "wishesTitle": {
+    "message": "Ваше желаемое"
+  },
+  "oddsHint": {
+    "message": "Шансы, что она станет бесплатной: оценка по тому, что видело расширение, по издателю и странице Steam. Не обещание."
+  },
+  "oddsHigh": {
+    "message": "Хорошие шансы"
+  },
+  "oddsMedium": {
+    "message": "Некоторые шансы"
+  },
+  "oddsLow": {
+    "message": "Малые шансы"
+  },
+  "oddsUnknown": {
+    "message": "Неизвестно"
+  },
+  "oddsF2p": {
+    "message": "Уже бесплатна"
+  },
+  "oddsGivenBefore": {
+    "message": "уже раздавалась раз: $1"
+  },
+  "oddsGivenBeforeOn": {
+    "message": "уже раздавалась раз: $1, последний — в $2, $3"
+  },
+  "oddsPublisherGave": {
+    "message": "$1 уже раздавал игр: $2"
+  },
+  "oddsUnreleased": {
+    "message": "ещё не вышла"
+  },
+  "oddsRecent": {
+    "message": "вышла меньше года назад"
+  },
+  "oddsOld": {
+    "message": "вышла $1 лет назад"
+  },
+  "oddsExpensive": {
+    "message": "высокая обычная цена ($1)"
+  },
+  "oddsCheap": {
+    "message": "умеренная обычная цена ($1)"
+  },
+  "oddsFreeToPlay": {
+    "message": "уже бесплатна для игры"
+  },
+  "wishRemove": {
+    "message": "Убрать из желаемого"
+  },
+  "wishesMore": {
+    "message": "+ ещё $1, на панели"
+  },
+  "oddsPending": {
+    "message": "Страница Steam ещё не прочитана"
+  },
+  "oddsNotOnSteam": {
+    "message": "не найдена в Steam под этим названием"
+  },
+  "backlogNotForMe": {
+    "message": "Не для меня"
+  },
+  "tonightTitle": {
+    "message": "Сегодня вечером играю в…"
+  },
+  "tonightHint": {
+    "message": "Одна игра из вашей стопки неигранных — на то время, что у вас есть: выбирается по оценке Steam, по формату, который ей дают игроки Steam, и, если попросите, по Steam Deck."
+  },
+  "tonightTimeLabel": {
+    "message": "Сегодня вечером у меня"
+  },
+  "tonightHour": {
+    "message": "1 час"
+  },
+  "tonightEvening": {
+    "message": "Вечер"
+  },
+  "tonightWeekend": {
+    "message": "Выходные"
+  },
+  "tonightAny": {
+    "message": "Любое"
+  },
+  "tonightDeckOnly": {
+    "message": "На Steam Deck"
+  },
+  "tonightKicker": {
+    "message": "Сегодня вечером"
+  },
+  "tonightLaunch": {
+    "message": "Запустить в Steam"
+  },
+  "tonightOpen": {
+    "message": "Открыть страницу"
+  },
+  "tonightPlaying": {
+    "message": "Я в неё играю"
+  },
+  "tonightPlayingTitle": {
+    "message": "Помечает её как «Играю» в «Моей коллекции»."
+  },
+  "tonightAnother": {
+    "message": "Другая"
+  },
+  "tonightOther": {
+    "message": "Выбрать другую игру"
+  },
+  "tonightNotForMe": {
+    "message": "Не для меня"
+  },
+  "tonightNotForMeTitle": {
+    "message": "Больше не будет предлагаться. Можно отменить в «Моей коллекции»."
+  },
+  "tonightStarted": {
+    "message": "Приятной игры! Она отмечена как «Играю» в «Моей коллекции»."
+  },
+  "tonightDropped": {
+    "message": "«$1» больше не будет предлагаться."
+  },
+  "tonightWrapped": {
+    "message": "Вы посмотрели все: начинаю заново."
+  },
+  "tonightEmptyFilter": {
+    "message": "Ничто в вашей стопке не подходит: попробуйте в другое время или без Steam Deck и мультиплеера."
+  },
+  "tonightReading": {
+    "message": "Её страница Steam будет прочитана при следующем проходе: оценка, формат, Steam Deck."
+  },
+  "tonightToTry": {
+    "message": "Вы отметили «попробовать»"
+  },
+  "tonightNever": {
+    "message": "Ни разу не запускалась, по данным Steam"
+  },
+  "tonightShort": {
+    "message": "Короткая, говорят игроки Steam"
+  },
+  "tonightSessions": {
+    "message": "Короткие сессии"
+  },
+  "tonightLong": {
+    "message": "Долгий путь"
+  },
+  "tonightRating": {
+    "message": "$1% положительных в Steam"
+  },
+  "tonightDeckVerified": {
+    "message": "Проверено для Steam Deck"
+  },
+  "tonightDeckPlayable": {
+    "message": "Играбельно на Steam Deck"
+  },
+  "tonightLabel": {
+    "message": "Сегодня вечером играю в…"
+  },
+  "tonightToggleHint": {
+    "message": "Читает без cookie оценку, формат и статус Steam Deck игр из вашей стопки."
+  },
+  "stampOwned": {
+    "message": "Уже ваше"
+  },
+  "stampSkipped": {
+    "message": "Пропущено"
+  },
+  "stampFailed": {
+    "message": "Не удалось"
+  },
+  "stampWaiting": {
+    "message": "Ожидает"
+  },
+  "stampMissed": {
+    "message": "Упущено"
+  },
+  "stampUnknown": {
+    "message": "Не уверен"
+  },
+  "tonightCoopOnly": {
+    "message": "С другими"
+  },
+  "tonightCoop": {
+    "message": "Играбельно с другими"
+  },
+  "notifySecondChanceTitle": {
+    "message": "Второй шанс: $1"
+  },
+  "notifySecondChanceLine": {
+    "message": "Вы не забрали её в $1 ($2)."
+  },
+  "tagSecondChance": {
+    "message": "2-й шанс"
+  },
+  "tagForYou": {
+    "message": "Для вас"
+  },
+  "tasteLine": {
+    "message": "Близко к вашему вкусу: $1."
+  },
+  "tasteLineBare": {
+    "message": "Близко к вашему вкусу."
+  },
+  "tonightTaste": {
+    "message": "Игра в вашем духе: $1"
+  },
+  "tonightTasteBare": {
+    "message": "Игра в вашем духе"
+  },
+  "tasteLabel": {
+    "message": "Ваш вкус"
+  },
+  "tasteHint": {
+    "message": "Находит раздачи, похожие на игры, которые вам нравятся (самые играемые, пройденные, отложенные), по тегам игроков Steam. Читается без cookie: только номера игр."
+  },
+  "tgBtnGame": {
+    "message": "Открыть игру"
+  },
+  "tgBtnRedeem": {
+    "message": "Активировать код"
+  },
+  "tgBtnOpen": {
+    "message": "Открыть страницу"
+  },
+  "tasteQuietLabel": {
+    "message": "Умная тишина"
+  },
+  "tasteQuietHint": {
+    "message": "Новая игра, не совпадающая с вашим вкусом, ждёт ежедневной сводки, а не звонит сразу. Ваше желаемое, вторые шансы и то, что соответствует вашему вкусу, звонят сразу; при сомнении — звонит. Требуется «Ваш вкус»."
+  },
+  "sessionAutoLabel": {
+    "message": "Автоматически проверять входы"
+  },
+  "sessionAutoHint": {
+    "message": "Каждые 4 ч, в фоне. Для Steam и Epic страница аккаунта ненадолго открывается в свёрнутом окне: ничего не нажимается."
+  },
+  "engNotifyLearned": {
+    "message": "«$1» запомнено в $2: получение будет повторено."
+  },
+  "notifyTeachTitle": {
+    "message": "Покажите мне кнопку"
+  },
+  "notifyTeachBody": {
+    "message": "Я не узнал кнопку: страница открыта. Нажмите её один раз или скажите, что игра у вас уже есть. Я больше не спрошу."
+  },
+  "teachBanner": {
+    "message": "Free Games Claimer: я не узнал кнопку, которая забирает игру. Нажмите её один раз, и я запомню — или скажите, что игра у вас уже есть или что она больше не бесплатна."
+  },
+  "verdictTeach": {
+    "message": "нужно показать кнопку"
+  },
+  "teachAnswerOwned": {
+    "message": "Она у меня уже есть"
+  },
+  "teachAnswerGone": {
+    "message": "Больше не бесплатна"
+  },
+  "verdictOwned": {
+    "message": "уже ваше"
+  },
+  "verdictGone": {
+    "message": "больше нечего забирать"
+  },
+  "bargainGradeA": {
+    "message": "Настоящая выгода"
+  },
+  "bargainGradeB": {
+    "message": "Хорошее предложение"
+  },
+  "bargainGradeC": {
+    "message": "Присмотритесь"
+  },
+  "bargainGradeD": {
+    "message": "Не настоящая выгода"
+  },
+  "bargainGradeNone": {
+    "message": "Не оценено"
+  },
+  "bargainTitle": {
+    "message": "Ловушка или выгодно? $1: $2"
+  },
+  "bargainLine": {
+    "message": "Вердикт $1: $2. $3"
+  },
+  "bargainFreeForever": {
+    "message": "И так бесплатно навсегда: ничего не выигрываете."
+  },
+  "bargainDemo": {
+    "message": "Демо или тест, не полная игра."
+  },
+  "bargainNotAGame": {
+    "message": "Это не игра (музыка, видео или реклама)."
+  },
+  "bargainRatedHigh": {
+    "message": "Очень высокие оценки в Steam ($1% из $2 обзоров)."
+  },
+  "bargainRatedGood": {
+    "message": "Высокие оценки в Steam ($1% из $2 обзоров)."
+  },
+  "bargainRatedMixed": {
+    "message": "Смешанные обзоры в Steam ($1% из $2 обзоров)."
+  },
+  "bargainRatedLow": {
+    "message": "Низкие оценки в Steam ($1% из $2 обзоров)."
+  },
+  "bargainFewReviews": {
+    "message": "Всего $1 обзоров в Steam: оценка ненадёжна."
+  },
+  "bargainValueConfirmed": {
+    "message": "Стоимость подтверждена: $1."
+  },
+  "bargainValueSmall": {
+    "message": "Небольшая стоимость: $1."
+  },
+  "bargainValueUnconfirmed": {
+    "message": "Стоимость заявлена сторонним сайтом ($1), не подтверждена."
+  },
+  "bargainInflated": {
+    "message": "Завышенная стоимость: заявлено $1, а в Steam — $2."
+  },
+  "bargainNeedsBase": {
+    "message": "Нужна «$1», которой у вас нет."
+  },
+  "bargainNeedsBaseBare": {
+    "message": "Нужна базовая игра, которой у вас нет."
+  },
+  "bargainNeedsBaseUnknown": {
+    "message": "Нужна базовая игра; ваша библиотека Steam не импортирована, поэтому проверить нельзя."
+  },
+  "bargainBaseOwned": {
+    "message": "У вас есть базовая игра."
+  },
+  "bargainExtra": {
+    "message": "Контент, привязанный к игре, а не игра."
+  },
+  "bargainNoData": {
+    "message": "Недостаточно информации для оценки."
+  },
+  "heroVerified": {
+    "message": "Проверено: $1"
+  },
+  "heroUnverified": {
+    "message": "требует подтверждения: $1"
+  },
+  "heroTrimmed": {
+    "message": "отложено (завышено): $1"
+  },
+  "heroExcluded": {
+    "message": "$1 и так бесплатны, не учтены"
+  },
+  "heroVerifiedTitle": {
+    "message": "Проверено: цена взята из самого магазина или сверена с ценой Steam. Требует подтверждения: заявлено сторонним сайтом, без доказательств. Отложено: насколько завышенная стоимость превышает цену Steam."
+  },
+  "botHelp": {
+    "message": "Отвечаю на: status · games · claim all · pause 3 (режим отпуска, в днях) · resume · why <игра> · tonight · stop. Я никогда не сообщаю коды активации, токены и пароли."
+  },
+  "botUnknown": {
+    "message": "Я не понял. Напишите «help», чтобы увидеть список."
+  },
+  "botStale": {
+    "message": "Я был выключен, когда вы написали (это было $1 назад). Я не выполняю ничего настолько старого: отправьте снова, если ещё актуально."
+  },
+  "botSlowDown": {
+    "message": "Слишком много команд за час: делаю перерыв."
+  },
+  "botError": {
+    "message": "Не удалось это сделать. Подробности — в журнале расширения."
+  },
+  "botStatusGames": {
+    "message": "Бесплатных игр сейчас: $1, из них $2 я могу забрать сам."
+  },
+  "botStatusNone": {
+    "message": "Сейчас ничего бесплатного в магазинах, за которыми я слежу."
+  },
+  "botStatusLast": {
+    "message": "Последняя проверка: $1 назад."
+  },
+  "botStatusNever": {
+    "message": "Наблюдение ещё не запускалось."
+  },
+  "botStatusStopped": {
+    "message": "Аварийная остановка включена: я ничего не забираю. Напишите «resume», чтобы продолжить."
+  },
+  "botStatusAuto": {
+    "message": "Автоматическое получение выключено в настройках."
+  },
+  "botStatusVacation": {
+    "message": "Режим отпуска до $1: молчу и продолжаю забирать."
+  },
+  "botStatusIncidents": {
+    "message": "Открытых инцидентов: $1 — откройте панель, чтобы их увидеть."
+  },
+  "botGamesHeader": {
+    "message": "Бесплатно сейчас:"
+  },
+  "botGameLine": {
+    "message": "• $1 — $2 — осталось $3"
+  },
+  "botGamesMore": {
+    "message": "… и ещё $1."
+  },
+  "botClaimStart": {
+    "message": "Начинаю забирать игры: $1…"
+  },
+  "botClaimNothing": {
+    "message": "Сейчас нет ничего, что я могу забрать сам."
+  },
+  "botClaimStopped": {
+    "message": "Аварийная остановка включена: ничего не забрано. Напишите «resume», чтобы продолжить."
+  },
+  "botClaimDone": {
+    "message": "Готово: забрано $1, осталось повторить $2."
+  },
+  "botPauseBad": {
+    "message": "Сколько дней? Например, «pause 3» (от 1 до 60)."
+  },
+  "botPauseDone": {
+    "message": "Режим отпуска на $1 дн., до $2. Молчу, но продолжаю забирать. Напишите «resume», чтобы вернуться раньше."
+  },
+  "botResumeDone": {
+    "message": "Всё как обычно: режим отпуска закончился."
+  },
+  "botResumeStop": {
+    "message": "Возобновлено: аварийная остановка снята."
+  },
+  "botResumeNothing": {
+    "message": "Нечего возобновлять: ни отпуска, ни аварийной остановки."
+  },
+  "botStopDone": {
+    "message": "Аварийная остановка: больше ничего не забираю, управляемые вкладки закрыты. Напишите «resume», чтобы продолжить."
+  },
+  "botWhyAsk": {
+    "message": "Какая игра? Например, «why Hades»."
+  },
+  "botWhyNone": {
+    "message": "Не вижу текущей раздачи, похожей на «$1»."
+  },
+  "botWhyOwned": {
+    "message": "«$1» уже в вашей библиотеке ($2, в $3)."
+  },
+  "botWhyHeader": {
+    "message": "«$1» ($2):"
+  },
+  "botWhyEnds": {
+    "message": "Заканчивается через $1."
+  },
+  "botWhyDrop": {
+    "message": "Сам не беру: $1."
+  },
+  "botWhyVerdict": {
+    "message": "Последняя попытка: $1."
+  },
+  "botWhyBackoff": {
+    "message": "Попробую снова через $1."
+  },
+  "botWhyWaiting": {
+    "message": "Она в очереди: возьму при следующем проходе."
+  },
+  "botTonight": {
+    "message": "Сегодня вечером: $1"
+  },
+  "botTonightNone": {
+    "message": "Ничто в вашей стопке не подходит (импортируйте «Мою коллекцию», чтобы я знал)."
+  },
+  "phoneBotLabel": {
+    "message": "Бот отвечает на мои сообщения"
+  },
+  "phoneBotHint": {
+    "message": "Напишите боту «help». Он читает ваши сообщения раз в минуту, пока компьютер включён, а браузер открыт, и отвечает только ВАМ, в личном чате. Не используйте его в группе."
+  },
+  "phoneBotListening": {
+    "message": "Бот слушает · последнее чтение $1"
+  },
+  "phoneBotWaiting": {
+    "message": "Бот начнёт слушать в течение минуты."
+  },
+  "phoneBotFailed": {
+    "message": "Бот не может читать ($1) · $2"
+  },
+  "phoneBotGroup": {
+    "message": "Бот отвечает только в личном чате: используйте свой собственный номер, а не группы или канала."
+  },
+  "ledgerTitle": {
+    "message": "Реестр"
+  },
+  "ledgerHint": {
+    "message": "Журнал того, что забрало расширение: каждая строка несёт отпечаток (SHA-256) предыдущей, поэтому правка или удаление строки видны. Это МОЙ журнал, а не квитанция, подписанная магазином: третьей стороне он ничего не доказывает. Запишите отпечаток головы в другом месте, чтобы заметить и удаление последних строк."
+  },
+  "ledgerCount": {
+    "message": "Строк: $1 · отпечаток головы $2"
+  },
+  "ledgerEmpty": {
+    "message": "Реестр пуст: он заполняется с каждой забранной игрой."
+  },
+  "ledgerVerify": {
+    "message": "Проверить цепочку"
+  },
+  "ledgerOk": {
+    "message": "Цепочка цела: строк — $1, отпечаток головы $2."
+  },
+  "ledgerBad": {
+    "message": "Цепочка нарушена на строке $1: $2."
+  },
+  "ledgerReasonHash": {
+    "message": "эта строка была изменена"
+  },
+  "ledgerReasonPrev": {
+    "message": "перед ней строка была удалена, добавлена или перемещена"
+  },
+  "ledgerReasonN": {
+    "message": "нумерация нарушена"
+  },
+  "ledgerReasonHead": {
+    "message": "отпечаток головы больше не совпадает с объявленным"
+  },
+  "ledgerExport": {
+    "message": "Экспортировать реестр"
+  },
+  "ledgerCheckFile": {
+    "message": "Проверить файл"
+  },
+  "ledgerFileOk": {
+    "message": "Файл цел: строк — $1, отпечаток головы $2."
+  },
+  "ledgerFileInLive": {
+    "message": "Этот отпечаток есть в текущем реестре: с тех пор ничего не переписывалось."
+  },
+  "ledgerFileNotInLive": {
+    "message": "Этого отпечатка НЕТ в текущем реестре: его переписали, либо этот файл из другого реестра."
+  },
+  "ledgerFileBad": {
+    "message": "Файл нечитаем или цепочка нарушена ($1)."
+  },
+  "libWatchLabel": {
+    "message": "Следить за моей библиотекой (раз в месяц)"
+  },
+  "libWatchHint": {
+    "message": "Заново читает коллекцию Steam, GOG и Epic, которую вы уже импортировали (вашей сессией), и сообщает, если забранной игры в ней больше нет: удаление магазином, возврат или другое название — не могу сказать, что именно. Два чтения с разницей в день перед любым оповещением."
+  },
+  "libWatchState": {
+    "message": "Последнее чтение: $1 · следующее: $2"
+  },
+  "libWatchNever": {
+    "message": "Ещё не читалась."
+  },
+  "libWatchNeedsImport": {
+    "message": "Сначала импортируйте коллекцию («Моя коллекция»): наблюдатель перечитывает то, что вы уже импортировали."
+  },
+  "libWatchPending": {
+    "message": "Подтвердить при следующем чтении: $1"
+  },
+  "libWatchLost": {
+    "message": "Пропало из вашей библиотеки: $1"
+  },
+  "libWatchTitleOne": {
+    "message": "Забранная вами игра пропала из вашей библиотеки"
+  },
+  "libWatchTitleMany": {
+    "message": "Забранных игр, пропавших из вашей библиотеки: $1"
+  },
+  "libWatchLine": {
+    "message": "«$1» ($2), забрана $3"
+  },
+  "libWatchMore": {
+    "message": "… и ещё $1."
+  },
+  "libWatchWhy": {
+    "message": "Удаление магазином, возврат или другое название: откройте библиотеку, чтобы проверить."
+  },
+  "homeLabel": {
+    "message": "Дом: Home Assistant"
+  },
+  "homeHint": {
+    "message": "Каждая новая игра, каждая забранная игра и состояние «игры, которые можно забрать» отправляются в ваш Home Assistant — для лампы, датчика, голосового объявления."
+  },
+  "homeUrlLabel": {
+    "message": "Адрес вебхука"
+  },
+  "homeTest": {
+    "message": "Отправить тест"
+  },
+  "homeSent": {
+    "message": "Тест отправлен: проверьте трассировку автоматизации в Home Assistant"
+  },
+  "homeFailed": {
+    "message": "Тест не отправлен: $1"
+  },
+  "homeDenied": {
+    "message": "В разрешении отказано: дом остаётся выключенным"
+  },
+  "homeInvalid": {
+    "message": "Неверный адрес: должен быть http(s)://хост:8123/api/webhook/id (http только в локальной сети)"
+  },
+  "homeLastOk": {
+    "message": "Последняя отправка прошла успешно: $1"
+  },
+  "homeLastFailed": {
+    "message": "Последняя отправка не удалась, $1: $2"
+  },
+  "homeSecretHint": {
+    "message": "Адрес вебхука — это секрет: выберите длинный идентификатор. Код активации и данные аккаунта никогда не отправляются. Примеры автоматизаций: docs/home-assistant.md в репозитории."
+  },
+  "seasonsLabel": {
+    "message": "Большие сезоны: игра каждый день"
+  },
+  "seasonsHint": {
+    "message": "В течение двух новогодних недель раздач Epic отдаёт по игре в день в одно и то же время. В эти недели наблюдатель проверяет при каждом открытии, а не только по четвергам. Даты можно изменить; год игнорируется."
+  },
+  "seasonsFrom": {
+    "message": "С"
+  },
+  "seasonsUntil": {
+    "message": "По"
+  },
+  "seasonsOn": {
+    "message": "Сезон идёт: Epic проверяется каждый день в 11:00 по нью-йоркскому времени, до $1."
+  },
+  "seasonsSoon": {
+    "message": "Следующий сезон: с $1. До тех пор ничего не меняется."
+  },
+  "reportIssue": {
+    "message": "Сообщить"
+  },
+  "reportIssueHint": {
+    "message": "Открывает issue на GitHub, уже заполненный этим отчётом. Вы его перечитаете: ничего не отправляется, пока вы не нажмёте «Submit new issue», а issue публичный."
+  },
+  "hotteTitle": {
+    "message": "Мешок подарков"
+  },
+  "hotteHint": {
+    "message": "Дубликаты кодов становятся запасом для подарков. «Подарить» убирает код из списка активации (расширение не активирует его само) и хранит здесь, с QR-кодом, который друг может отсканировать. Код — это предъявительская ценность: мешок остаётся на этом компьютере, никогда не попадает в резервную копию, оповещение или ретрансляцию."
+  },
+  "hotteEmpty": {
+    "message": "Мешок пуст. Код, который вы не собираетесь активировать, попадает сюда через «Подарить»."
+  },
+  "hotteGive": {
+    "message": "Подарить"
+  },
+  "hotteGiveHint": {
+    "message": "Убрать этот код из списка активации и положить в мешок, чтобы подарить"
+  },
+  "hotteDuplicate": {
+    "message": "Вероятно, уже ваша: игра есть в вашем реестре или коллекции в этом магазине."
+  },
+  "hotteShelved": {
+    "message": "«$1» в мешке"
+  },
+  "hotteQrShow": {
+    "message": "QR-код"
+  },
+  "hotteQrHide": {
+    "message": "Скрыть QR"
+  },
+  "hotteGiven": {
+    "message": "Подарено"
+  },
+  "hotteNotGiven": {
+    "message": "Для подарка"
+  },
+  "hotteGivenOn": {
+    "message": "Подарено $1"
+  },
+  "hotteTakeBack": {
+    "message": "Забрать обратно"
+  },
+  "hotteTakeBackHint": {
+    "message": "Вернуть этот код в список активации"
+  },
+  "preflightOneTitle": {
+    "message": "Перед раздачей Epic: нужно проверить 1 пункт"
+  },
+  "preflightManyTitle": {
+    "message": "Перед раздачей Epic: пунктов для проверки — $1"
+  },
+  "preflightSession": {
+    "message": "$1: вы больше не вошли в аккаунт. Войдите снова до раздачи."
+  },
+  "preflightRelay": {
+    "message": "Телефон не выходил на связь через ретрансляцию больше 12 ч."
+  },
+  "preflightPhone": {
+    "message": "Оповещение на телефон не удалось при последней отправке: оно вас не предупредит."
+  },
+  "preflightSetting": {
+    "message": "Проверка перед раздачей Epic"
+  },
+  "preflightSettingHint": {
+    "message": "За два часа до открытия смотрит входы, ретрансляцию и оповещение на телефон, и ничего не говорит, если всё в порядке."
+  },
+  "breatheLabel": {
+    "message": "Дыхание: избегать часов с проверками"
+  },
+  "breatheHint": {
+    "message": "Когда получение может подождать (раздача заканчивается больше чем через сутки), расширение сдвигает его — не более чем на двенадцать часов — на час, когда магазин давал вам меньше проверок, по его собственным наблюдениям. Без достаточно данных выводов нет; никогда для того, о чём вы попросили; никогда за конец раздачи. Проверка никогда не обходится."
+  },
+  "shieldHeadingWarn": {
+    "message": "Внимание: эта страница может быть не тем, за что себя выдаёт"
+  },
+  "shieldHeadingDanger": {
+    "message": "Подозрительная страница: не вводите пароль"
+  },
+  "shieldReasonTypo": {
+    "message": "Адрес $1 подражает адресу $2, но им не является."
+  },
+  "shieldReasonBrandInName": {
+    "message": "Адрес $1 повторяет название $2: это не его сайт."
+  },
+  "shieldReasonSameName": {
+    "message": "Адрес $1 носит то же название, что и $2 в другом расширении."
+  },
+  "shieldReasonFakeLogin": {
+    "message": "Запрашивает пароль, выдавая себя за $1."
+  },
+  "shieldReasonLure": {
+    "message": "Обещает бесплатные подарки (карты, V-Bucks, генераторы ключей): признак мошенничества."
+  },
+  "shieldOfficial": {
+    "message": "Официальные сайты: $1."
+  },
+  "shieldLabel": {
+    "message": "Защита от мошенников"
+  },
+  "shieldHint": {
+    "message": "Предупреждает, когда страница выдаёт себя за Epic, Steam или GOG: адрес, подражающий настоящему, поддельная страница входа, обещания подарков. Вычисляется на вашем компьютере, ничего не отправляется. Запрашивает доступ ко всем сайтам; снимается, когда вы убираете галочку."
+  },
+  "shieldOn": {
+    "message": "Теперь защита следит за открываемыми вами страницами."
+  },
+  "shieldDenied": {
+    "message": "Без доступа к сайтам защита не может читать страницы. Кнопка «Эта страница» остаётся доступной."
+  },
+  "wishPricesLabel": {
+    "message": "Цены желаемого"
+  },
+  "wishPricesHint": {
+    "message": "Лучшая текущая цена и самая низкая из виденных для каждой игры из желаемого, с магазином. Название (или идентификатор Steam) каждой игры отправляется в IsThereAnyDeal или CheapShark. По умолчанию выключено."
+  },
+  "itadKeyLabel": {
+    "message": "Ключ IsThereAnyDeal (необязательный, личный)"
+  },
+  "itadKeyPlaceholder": {
+    "message": "Вставьте ваш ключ"
+  },
+  "itadKeyStored": {
+    "message": "Ключ сохранён (скрыт): вставьте другой, чтобы заменить его"
+  },
+  "itadSave": {
+    "message": "Сохранить"
+  },
+  "itadTest": {
+    "message": "Проверить ключ"
+  },
+  "itadClear": {
+    "message": "Удалить ключ"
+  },
+  "itadCreate": {
+    "message": "Создать ключ"
+  },
+  "pricesRefresh": {
+    "message": "Обновить цены"
+  },
+  "itadHelp": {
+    "message": "С ключом цены берутся из IsThereAnyDeal, в евро (выбранная страна), как в приложении. Без ключа: CheapShark, доллары, прочитанные как евро по сегодняшнему курсу (≈). Ключ бесплатный (isthereanydeal.com/apps/my/, личное использование). Он остаётся на этом компьютере: никогда не попадает в резервную копию и не отправляется никуда, кроме IsThereAnyDeal."
+  },
+  "itadSaved": {
+    "message": "Ключ сохранён."
+  },
+  "itadCleared": {
+    "message": "Ключ удалён."
+  },
+  "itadBadKey": {
+    "message": "У этого ключа неверная форма (буквы, цифры, дефисы)."
+  },
+  "itadNoKey": {
+    "message": "Ключ не сохранён."
+  },
+  "itadOk": {
+    "message": "Ключ работает."
+  },
+  "itadRefused": {
+    "message": "IsThereAnyDeal отклоняет этот ключ."
+  },
+  "itadBusy": {
+    "message": "IsThereAnyDeal просит замедлиться: повторите через несколько минут."
+  },
+  "itadNet": {
+    "message": "IsThereAnyDeal недоступен."
+  },
+  "itadUnexpected": {
+    "message": "Неожиданный ответ от IsThereAnyDeal."
+  },
+  "priceSourceItad": {
+    "message": "Источник цен: IsThereAnyDeal (евро)."
+  },
+  "priceSourceShark": {
+    "message": "Источник цен: CheapShark (доллары, прочитанные как евро по сегодняшнему курсу)."
+  },
+  "priceKeyRefused": {
+    "message": "IsThereAnyDeal отклоняет сохранённый ключ: его заменяет CheapShark."
+  },
+  "priceBest": {
+    "message": "Лучшая цена: $1 в $2"
+  },
+  "priceLow": {
+    "message": "минимум: $1"
+  },
+  "priceVia": {
+    "message": "Цена: $1"
+  },
+  "priceOpenDeal": {
+    "message": "Смотреть предложение"
+  },
+  "priceCredit": {
+    "message": "Цены предоставлены $1."
+  },
+  "foldsCollapseAll": {
+    "message": "Свернуть все"
+  },
+  "foldsExpandAll": {
+    "message": "Развернуть все"
+  },
+  "horizonFold": {
+    "message": "Свернуть группу «$1»"
+  },
+  "horizonUnfold": {
+    "message": "Развернуть группу «$1»"
+  }
+}

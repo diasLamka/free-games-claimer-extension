@@ -4,6 +4,17 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.130.0 -- 2026-12-18 (appli 1.52.0)
+
+**Six langues de plus : italien, portugais (Bresil), polonais, russe, turc, chinois simplifie**
+
+Demande : etre aussi lisible que le concurrent (17 langues). L'interface passe de quatre a dix langues.
+
+- **1132 textes dans six langues** (`_locales/{it,pt_BR,pl,ru,tr,zh_CN}/messages.json`), memes cles que l'anglais. **Traduits a la machine, sans relecture par un natif** : c'est dit dans le README, et une phrase qui sonne faux se corrige dans son fichier. Les noms propres (Epic, GOG, Steam, Luna, ntfy, Home Assistant) et les mots que le robot Telegram comprend vraiment (`status`, `games`, `claim all`, `pause 3`, `resume`, `why`, `tonight`, `stop`, `help`) restent tels quels : traduire la liste d'aide du robot l'aurait rendu muet.
+- **La resolution de langue** (`lib/i18n.js`) : dix codes ; le selecteur du popup les propose (nom de chaque langue ecrit dans sa langue). `pt` s'ecrit `pt_BR` et `zh` `zh_CN` pour Chrome (`build/build.mjs`). Un navigateur en `pt-PT` ou `zh-TW` ne trouve pas de dossier chez Chrome, qui aurait repondu en anglais : ces langues-la passent par les tables embarquees (`chromeHasFolder`).
+- **Les dates** s'ecrivent dans l'ordre de la langue (`Intl` : `it-IT`, `pt-BR`, `pl-PL`, `ru-RU`, `tr-TR`, `zh-CN`). **Les descriptions Steam** (`Ce soir`, gout) se lisent dans la langue (`italian`, `brazilian`, `polish`, `russian`, `turkish`, `schinese`).
+- Moteur inchange. Tests : `test/locales-more.test.mjs` (14 : memes cles, variables `$1`/`%s` intactes, pas de phrase restee en anglais, bonne ecriture, dossiers Chrome, selecteur, garde Chrome, aide du robot) ; trois tests de `i18n.test.mjs` passent du italien au neerlandais pour dire « langue non livree ».
+
 ## Appli 1.51.0 -- 2026-12-18 (extension inchangee, 2.129.0)
 
 **Le parcours d'accueil sur le telephone : trois gestes, et l'appli tourne toute seule**

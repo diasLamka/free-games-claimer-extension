@@ -306,14 +306,18 @@ for (const fichier of ['pages/popup.js', 'pages/journal.js', 'pages/sentinel.js'
  * en plein milieu de la liste des jeux est un bug qu'aucun test unitaire ne
  * verrait, parce que le code fonctionne parfaitement.
  */
+/* Le code de la langue, et le dossier que Chrome lui attend : il veut « pt_BR »
+   et « zh_CN », pas « pt » ni « zh ». Nos tables gardent le code court. */
+const DOSSIERS = { pt: 'pt_BR', zh: 'zh_CN' };
+
 function lireLocale(code) {
-  const brut = JSON.parse(readFileSync(join(ROOT, '_locales', code, 'messages.json'), 'utf8'));
+  const brut = JSON.parse(readFileSync(join(ROOT, '_locales', DOSSIERS[code] || code, 'messages.json'), 'utf8'));
   const table = {};
   for (const [cle, valeur] of Object.entries(brut)) table[cle] = valeur.message;
   return table;
 }
 
-const LOCALES = ['en', 'fr', 'de', 'es'];
+const LOCALES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'pl', 'ru', 'tr', 'zh'];
 const tables = {};
 for (const code of LOCALES) tables[code] = lireLocale(code);
 
