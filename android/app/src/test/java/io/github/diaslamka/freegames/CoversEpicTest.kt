@@ -2,7 +2,10 @@ package io.github.diaslamka.freegames
 
 import io.github.diaslamka.freegames.data.Covers
 import io.github.diaslamka.freegames.model.AppState
+import io.github.diaslamka.freegames.model.CoverNote
 import io.github.diaslamka.freegames.model.LibraryEntry
+import io.github.diaslamka.freegames.model.Offer
+import io.github.diaslamka.freegames.model.Titles
 import io.github.diaslamka.freegames.model.Stores
 import io.github.diaslamka.freegames.sources.EpicSource
 import io.github.diaslamka.freegames.sources.Fetcher
@@ -143,5 +146,56 @@ class CoversEpicTest {
         val f = fetcher()
         Covers.refresh(f, AppState(library = mapOf("steam:x" to steam)), now, "FR")
         assertTrue(f.calls.none { it.contains("not-this-one") })
+    }
+
+    @Test
+    fun aMissNotedByAnOlderSearchIsTriedAgainOnceTheSearchHasImproved() = runBlocking {
+        // Le cas du 2026-12-18 : le passage d'avant la mise a jour avait note « introuvable » ; la semaine d'attente cachait la nouvelle recherche.
+        val k = Titles.normalise(warhammer)
+        val old = warhammerState(Stores.AMAZON).copy(covers = mapOf(k to CoverNote(now - 2 * h)))
+        assertEquals(listOf(warhammer), Covers.missing(old, now))
+        val f = fetcher("content/products/warhammer-40000-space-marine-master-crafted-edition" to warhammerPage)
+        val next = Covers.refresh(f, old, now, "FR")
+        assertEquals("https://cdn2.unrealengine.com/egs-warhammer-s1-2560x1440-bd3f.jpg", next.getValue(k).url)
+        assertEquals(Covers.LOGIC_V, next.getValue(k).v)
+    }
+
+    @Test
+    fun aMissOfTheCurrentSearchStillWaitsItsWeek() = runBlocking {
+        val k = Titles.normalise(warhammer)
+        val s = warhammerState(Stores.AMAZON)
+        val missed = Covers.refresh(fetcher(), s, now, "FR")
+        assertNull(missed.getValue(k).url)
+        assertEquals(Covers.LOGIC_V, missed.getValue(k).v)
+        val after = s.copy(covers = missed)
+        assertTrue(Covers.missing(after, now + h).isEmpty())
+        assertTrue(Covers.missing(after, now + 6 * 24 * h).isEmpty())
+        assertEquals(listOf(warhammer), Covers.missing(after, now + 8 * 24 * h))
+    }
+
+    @Test
+    fun aFoundImageIsNeverSearchedAgain() = runBlocking {
+        val k = Titles.normalise(warhammer)
+        val s = warhammerState(Stores.AMAZON).copy(covers = mapOf(k to CoverNote(now - 100 * 24 * h, "https://cdn2.unrealengine.com/x-2560x1440.jpg")))
+        assertTrue(Covers.missing(s, now).isEmpty())
+    }
+
+    @Test
+    fun theOffersOnShowComeBeforeTheRegisterInTheQueue() {
+        val others = (1..20).associate { i -> "epic:g$i" to LibraryEntry(store = Stores.EPIC, id = "g$i", title = "Old Game $i", url = null, ts = now - i * h) }
+        val offer = Offer(key = "luna:wh", source = "luna", store = Stores.AMAZON, title = warhammer, start = now - h, end = now + 24 * h, firstSeen = now - h, lastSeen = now)
+        val s = AppState(library = others, offers = mapOf(offer.key to offer))
+        val queue = Covers.missing(s, now)
+        assertEquals(warhammer, queue.first())
+        assertEquals(21, queue.size)
+        assertTrue(queue.indexOf(warhammer) < Covers.PER_RUN)
+    }
+
+    @Test
+    fun theDiagnosticCountsCoversWithoutNamingAnyGame() {
+        val s = warhammerState(Stores.AMAZON)
+        assertEquals(Covers.Stats(without = 1, queued = 1), Covers.stats(s, now))
+        val missed = s.copy(covers = mapOf(Titles.normalise(warhammer) to CoverNote(now - h, null, null, Covers.LOGIC_V)))
+        assertEquals(Covers.Stats(without = 1, queued = 0), Covers.stats(missed, now))
     }
 }

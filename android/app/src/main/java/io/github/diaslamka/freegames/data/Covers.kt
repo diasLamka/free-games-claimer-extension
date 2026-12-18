@@ -16,16 +16,33 @@ object Covers {
     const val PER_RUN = 8
     const val MISS_MS = 7 * 24 * 3_600_000L
 
-    /** Les titres sans image connue, a chercher : le registre d'abord (c'est ce qu'on regarde), puis les offres en cours. */
-    fun missing(s: AppState, now: Long): List<String> {
+    /**
+     * La version de la recherche (1.49.8). Un echec note par une recherche plus pauvre (avant la page Epic devinee, 1.49.6 / 1.49.7)
+     * ne vaut plus rien : sans cela, le jeu qu'elle sait maintenant trouver restait ecarte une semaine apres la mise a jour.
+     * A monter chaque fois que la recherche apprend a trouver ce qu'elle ne trouvait pas.
+     */
+    const val LOGIC_V = 2
+
+    /** Un titre est-il a (re)chercher ? Jamais cherche, ou echec d'une semaine, ou echec d'une recherche d'avant la version courante. */
+    private fun due(note: CoverNote?, now: Long): Boolean =
+        note == null || (note.url == null && (note.v < LOGIC_V || now - note.at >= MISS_MS))
+
+    /** Les titres que rien dans l'appli n'illustre : les offres en cours d'abord (c'est ce qu'on voit en ouvrant), puis le registre. */
+    private fun withoutImage(s: AppState, now: Long): List<String> {
         val index = Images.index(s)
-        val titles = s.library.values.sortedByDescending { it.ts ?: 0 }.mapNotNull { it.title } +
-            s.offers.values.filter { it.isOpen(now) }.map { it.title }
-        return titles.filter { t ->
-            val k = Titles.normalise(t)
-            k.isNotEmpty() && !index.hasReal(t) && s.covers[k].let { it == null || (it.url == null && now - it.at >= MISS_MS) }
-        }.distinctBy { Titles.normalise(it) }
+        val titles = s.offers.values.filter { it.isOpen(now) }.map { it.title } +
+            s.library.values.sortedByDescending { it.ts ?: 0 }.mapNotNull { it.title }
+        return titles.filter { t -> Titles.normalise(t).isNotEmpty() && !index.hasReal(t) }.distinctBy { Titles.normalise(it) }
     }
+
+    /** Les titres sans image connue, a chercher maintenant. */
+    fun missing(s: AppState, now: Long): List<String> =
+        withoutImage(s, now).filter { due(s.covers[Titles.normalise(it)], now) }
+
+    /** Ce que le diagnostic dit des jaquettes, en comptes : sans image, a chercher maintenant, et le reste (echec recent, attend sa semaine). */
+    data class Stats(val without: Int, val queued: Int)
+
+    fun stats(s: AppState, now: Long): Stats = Stats(withoutImage(s, now).size, missing(s, now).size)
 
     /**
      * Le nom de page Epic d'un titre : celui de l'adresse de son entree au registre (un jeu obtenu par le PC porte
@@ -59,7 +76,7 @@ object Covers {
                 }.getOrNull()
             }
             if (epic != null) {
-                next[k] = CoverNote(now, epic, null)
+                next[k] = CoverNote(now, epic, null, LOGIC_V)
                 continue
             }
             val hit = runCatchingSuspend {
@@ -67,14 +84,14 @@ object Covers {
                 if (r.ok) Wish.parseSteam(r.body).firstOrNull { Titles.normalise(it.title) == k } else null
             }.getOrNull()
             if (hit?.image != null) {
-                next[k] = CoverNote(now, hit.image, hit.thumb)
+                next[k] = CoverNote(now, hit.image, hit.thumb, LOGIC_V)
                 continue
             }
             // Ni adresse connue, ni Steam (« Master Crafted Edition » chez Epic et Amazon, « Anniversary Edition » chez Steam) : le nom de
             // page que le titre donnerait chez Epic (1.49.6), pris seulement si la fiche porte exactement ce titre -- quel que soit le
             // magasin du jeu (1.49.7 : celui de Warhammer venait d'Amazon Games), car la verification du titre ne laisse passer aucun autre jeu.
             val guess = epicGuess(fetcher, title, k, tried = epicSlug(s, k))
-            next[k] = CoverNote(now, guess, null)
+            next[k] = CoverNote(now, guess, null, LOGIC_V)
         }
         return next
     }

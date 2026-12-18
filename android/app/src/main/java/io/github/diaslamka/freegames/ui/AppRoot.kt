@@ -268,7 +268,12 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                 session.start()
             }
         }
-        if (stale) refresh(autoClaim) else autoClaim()
+        if (stale) refresh(autoClaim) else {
+            autoClaim()
+            // Les jaquettes qui manquent (1.49.8) : le passage les cherche, mais il n'a pas lieu si le dernier date de moins de vingt minutes ;
+            // une mise a jour de la recherche attendait alors le passage suivant. Rien a faire (donc aucun reseau) quand aucun jeu n'est a chercher.
+            runCatchingSuspend { io.github.diaslamka.freegames.data.Watcher.refreshCovers(System.currentTimeMillis()) }
+        }
     }
 
     // Une mise a jour de l'appli existe-t-elle ? (1.25.0) Une recherche a l'ouverture : le bandeau de l'accueil en vit.

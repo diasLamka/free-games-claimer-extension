@@ -200,6 +200,8 @@ object Diagnostic {
         line()
         line("== counts")
         line("offers ${s.offers.size}, library ${s.library.size}, wishlist ${s.wishlist.size}, imported wishes ${s.importedWishes.size}, family ${s.family.size}, steam owned ${s.steamOwned.size}")
+        // Les jaquettes (1.49.8), en comptes seulement : combien de jeux n'ont aucune image, combien la recherche attend, combien elle a deja essaye.
+        Covers.stats(s, now).let { c -> line("covers: ${c.without} games without image, ${c.queued} to search, ${s.covers.size} searched (search v${Covers.LOGIC_V})") }
         val r = s.relay
         line("relay: " + if (r == null) "not paired" else "paired ${age(r.pairedAt, now)} ago, sync ${r.lastSync?.let { age(it, now) + " ago" } ?: "never"}, alive ${r.lastAlive?.let { age(it, now) + " ago" } ?: "never"}")
         env.perf?.let { p ->

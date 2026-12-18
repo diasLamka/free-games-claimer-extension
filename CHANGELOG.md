@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.49.8 -- 2026-12-18 (extension inchangee, 2.127.0)
+
+**La jaquette de Warhammer restait absente apres la mise a jour : un echec note par l'ancienne recherche valait une semaine, meme apres l'amelioration de la recherche**
+
+Cause trouvee en relisant `data/Covers.kt` apres le retour « toujours rien » : un jeu dont la recherche d'image echoue est note « introuvable » et n'est pas recherche avant sept jours (`MISS_MS`). Les passages faits avant 1.49.6 / 1.49.7 avaient note Warhammer introuvable ; la nouvelle recherche (fiche Epic de meme nom) ne pouvait donc pas s'appliquer avant une semaine.
+
+- **Un echec porte la version de la recherche qui l'a note** (`CoverNote.v`, `Covers.LOGIC_V = 2`) : un echec d'une recherche plus ancienne est retente une fois, sans attendre ; un echec de la recherche courante attend toujours sa semaine. A monter chaque fois que la recherche apprend a trouver ce qu'elle ne trouvait pas. Les notes deja enregistrees n'ont pas de version (0) : elles sont retentees une fois.
+- **Les offres en cours passent avant le registre** dans la file des jaquettes : huit recherches au plus par passage, et une bibliotheque de soixante jeux sans image pouvait faire attendre l'offre qu'on a sous les yeux.
+- **Les jaquettes sont cherchees a l'ouverture de l'appli** quand le dernier passage date de moins de vingt minutes (jusque-la, seul un passage complet les cherchait, et une mise a jour attendait le passage suivant). Rien n'est demande au reseau quand aucun jeu n'est a chercher.
+- **Le diagnostic compte les jaquettes** : `covers: N games without image, M to search, K searched (search vV)` -- des comptes, jamais un titre -- pour savoir, la prochaine fois, si la recherche a tourne.
+- Tests : `CoversEpicTest` (+5 : echec d'une ancienne recherche retente, echec courant qui attend sa semaine, image trouvee jamais recherchee, offres avant registre, comptes), `WishTest` (echec note a la version courante), `DiagnosticTest` (+1 : comptes, aucun titre).
+
 ## Appli 1.49.7 -- 2026-12-18 (extension inchangee, 2.127.0)
 
 **Retour du premier controle sur un vrai telephone (OPPO, Android 14) : la jaquette de Warhammer venait d'Amazon, trois noms d'onglets etaient coupes, et le diagnostic cachait un passage en retard**

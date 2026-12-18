@@ -238,7 +238,7 @@ class WishTest {
         // Trouvee, elle n'est plus a chercher ; ratee, pas avant une semaine.
         val found = s.copy(covers = next)
         assertTrue(Covers.missing(found, now + 30 * 24 * h).isEmpty())
-        val missed = s.copy(covers = mapOf("vampire survivors" to CoverNote(now, null)))
+        val missed = s.copy(covers = mapOf("vampire survivors" to CoverNote(now, null, null, Covers.LOGIC_V)))
         assertTrue(Covers.missing(missed, now + h).isEmpty())
         assertEquals(listOf("Vampire Survivors"), Covers.missing(missed, now + 8 * 24 * h))
     }

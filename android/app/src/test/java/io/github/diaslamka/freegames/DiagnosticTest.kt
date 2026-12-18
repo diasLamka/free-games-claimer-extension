@@ -200,6 +200,14 @@ class DiagnosticTest {
     }
 
     @Test
+    fun coversAreCountedNeverNamed() {
+        // Le diagnostic du 2026-12-18 ne disait rien des jaquettes : on ne savait pas si la recherche avait tourne. Des comptes, aucun titre.
+        val t = Diagnostic.build(secretive, env, now)
+        assertTrue(t, Regex("covers: \\d+ games without image, \\d+ to search, \\d+ searched \\(search v\\d+\\)").containsMatchIn(t))
+        assertFalse(t, t.contains("Livre Prive"))
+    }
+
+    @Test
     fun withoutACountOrAScheduleItSaysSoInsteadOfInventingAnything() {
         val t = Diagnostic.build(secretive, env, now)
         assertTrue(t, t.contains("background constraints: wifi only no, charging only no"))

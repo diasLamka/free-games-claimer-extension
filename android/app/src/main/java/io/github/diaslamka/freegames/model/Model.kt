@@ -587,7 +587,7 @@ data class Giver(val name: String, val games: List<String> = emptyList(), val la
 data class RateTable(val base: String, val date: String? = null, val rates: Map<String, Double> = emptyMap(), val at: Long = 0)
 
 @Serializable
-data class CoverNote(val at: Long, val url: String? = null, val thumb: String? = null)
+data class CoverNote(val at: Long, val url: String? = null, val thumb: String? = null, val v: Int = 0)
 
 /**
  * Une offre chez un marchand. CheapShark : `store` est son identifiant, le prix est en dollars, `dealId` mene a la page.
