@@ -200,9 +200,14 @@ Pour regarder ce que fait l'appli sur un VRAI telephone (une jaquette qui manque
 ```
 android\tools\phone-check.cmd                                          # double-clic, telephone deja connecte a adb
 powershell -File android\tools\phone-check.ps1 -Connect 192.168.1.20:37215   # adb sans fil : l'adresse de « Debogage sans fil »
+powershell -File android\tools\phone-check.ps1 -Pair 192.168.1.20:41234 -PairCode 123456 -Connect 192.168.1.20:37215   # la premiere fois
 ```
 
-Le telephone doit avoir le **debogage sans fil** (Parametres > Options pour les developpeurs), appaire une fois avec `adb pair`, puis `adb connect`.
+`adb` n'a pas a etre dans le PATH : le script le retrouve (celui du SDK de `emulator.ps1`, ou d'Android Studio), ou propose de telecharger les
+`platform-tools` de Google (une dizaine de Mo, rien a installer). Le telephone doit avoir le **debogage sans fil** (Parametres > Options pour
+les developpeurs). Il y a DEUX adresses : celle du dialogue « Appairer l'appareil avec un code » (avec son code, `-Pair` et `-PairCode`, une seule fois)
+et celle de l'ecran principal « Debogage sans fil » (`-Connect`).
+
 Le script ne fait que LIRE : il n'installe rien, n'efface rien, ne change aucun reglage (a l'inverse de `emulator.ps1`, qui installe l'appli de
 test et ne doit jamais viser un telephone). Il ouvre l'appli, attend que tu ailles a l'ecran du probleme, puis ecrit dans `fgc-check-<date>` :
 

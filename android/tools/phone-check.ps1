@@ -2,6 +2,9 @@
 #
 #   android\tools\phone-check.cmd                                  # double-clic : le telephone est deja connecte
 #   powershell -File android\tools\phone-check.ps1 -Connect 192.168.1.20:37215   # adb sans fil : l'adresse de "Debogage sans fil"
+#   powershell -File android\tools\phone-check.ps1 -Pair 192.168.1.20:41234 -PairCode 123456 -Connect 192.168.1.20:37215   # la premiere fois
+#       (-Pair : l'adresse du dialogue "Appairer avec un code" ; -Connect : celle de l'ecran principal "Debogage sans fil". Deux ports differents.)
+# adb n'a pas a etre dans le PATH : le script le retrouve, ou propose de telecharger les platform-tools de Google.
 #   powershell -File android\tools\phone-check.ps1 -Serial R5CT1234ABC           # plusieurs appareils branches
 #
 # Ce que le script fait : LIRE, et prendre une capture. Il n'installe rien, ne desinstalle rien, n'efface aucune donnee, ne change aucun
@@ -16,6 +19,8 @@
 # Aucune cle, aucun jeton ni lien de webhook : ils sont masques dans le rapport (et l'appli ne les met pas dans son journal).
 # L'ecran et le journal montrent TES jeux : relis avant de partager, et garde ecran.png pour toi si tu preferes.
 param(
+    [string]$Pair = '',
+    [string]$PairCode = '',
     [string]$Connect = '',
     [string]$Serial = '',
     [string]$Package = 'io.github.diaslamka.freegames',
@@ -45,11 +50,35 @@ function Find-Adb {
 }
 
 $adb = Find-Adb
+if (-not $adb -and $env:USERPROFILE) {
+    # Pas d'adb : les platform-tools de Google (une dizaine de Mo, rien a installer), dans le dossier de emulateur.ps1.
+    $sdk = Join-Path $env:USERPROFILE 'android-dev\sdk'
+    Write-Host "adb est introuvable sur ce PC."
+    $answer = if ($NoPrompt) { 'n' } else { Read-Host "Telecharger les platform-tools d'Android (dl.google.com) dans $sdk\platform-tools ? (o/N)" }
+    if ($answer -match '^[oOyY]') {
+        try {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            $ProgressPreference = 'SilentlyContinue'
+            New-Item -ItemType Directory -Force -Path $sdk | Out-Null
+            $zip = Join-Path ([IO.Path]::GetTempPath()) 'platform-tools-latest-windows.zip'
+            Invoke-WebRequest -UseBasicParsing -Uri 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip' -OutFile $zip
+            Expand-Archive -Force -Path $zip -DestinationPath $sdk
+            Remove-Item $zip -ErrorAction SilentlyContinue
+            $adb = Find-Adb
+        } catch { Write-Host "Le telechargement a echoue : $($_.Exception.Message)" }
+    }
+}
 if (-not $adb) {
     Write-Host "adb est introuvable. Il vient avec les 'platform-tools' d'Android :"
     Write-Host "  https://developer.android.com/tools/releases/platform-tools  (decompresse-les, puis relance avec adb dans le PATH)"
     Write-Host "  ou lance emulateur.ps1 une fois : il installe un SDK dans %USERPROFILE%\android-dev\sdk, que ce script retrouve."
     exit 2
+}
+
+if ($Pair) {
+    if (-not $PairCode -and -not $NoPrompt) { $PairCode = Read-Host "Code d'appairage a 6 chiffres (affiche sur le telephone)" }
+    Write-Host "adb pair $Pair"
+    (& $adb pair $Pair $PairCode 2>&1) | ForEach-Object { Write-Host "  $_" }
 }
 
 if ($Connect) {
@@ -68,10 +97,12 @@ if ($Serial) { $devices = @($devices | Where-Object { $_.Serial -eq $Serial }) }
 
 if ($devices.Count -eq 0) {
     Write-Host "Aucun telephone connecte a adb."
-    Write-Host "  Sans fil : Parametres > Options pour les developpeurs > Debogage sans fil, active-le, puis :"
-    Write-Host "    adb pair <adresse:port du code d'appairage>      (une seule fois, avec le code a 6 chiffres)"
-    Write-Host "    adb connect <adresse:port affichee en haut de l'ecran Debogage sans fil>"
-    Write-Host "  puis relance ce script (ou donne-lui l'adresse avec -Connect)."
+    Write-Host "  Sur le telephone : Parametres > Options pour les developpeurs > Debogage sans fil, active-le."
+    Write-Host "  1. Touche 'Appairer l'appareil avec un code' : une adresse (ex. 192.168.1.20:41234) et un code a 6 chiffres s'affichent."
+    Write-Host "  2. Ferme ce dialogue : l'ecran principal affiche une AUTRE adresse (ex. 192.168.1.20:37215)."
+    Write-Host "  Puis relance, avec le dialogue d'appairage ENCORE OUVERT :"
+    Write-Host "    phone-check.ps1 -Pair <adresse du dialogue> -PairCode <code> -Connect <adresse de l'ecran principal>"
+    Write-Host "  (l'appairage ne se fait qu'une fois ; ensuite -Connect suffit)."
     exit 1
 }
 $usable = @($devices | Where-Object { $_.State -eq 'device' })
