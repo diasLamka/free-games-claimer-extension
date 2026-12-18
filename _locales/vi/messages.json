@@ -1,0 +1,3464 @@
+{
+  "appName": {
+    "message": "Free Games Auto-Claimer"
+  },
+  "appDesc": {
+    "message": "Tìm trò chơi miễn phí trên Epic Games Store, GOG, Amazon Luna và Steam, rồi nhận giúp bạn."
+  },
+  "workingLabel": {
+    "message": "Đang kiểm tra"
+  },
+  "tabsLabel": {
+    "message": "Chế độ xem"
+  },
+  "tabGames": {
+    "message": "Trò chơi"
+  },
+  "tabCodes": {
+    "message": "Mã"
+  },
+  "tabSettings": {
+    "message": "Cài đặt"
+  },
+  "searchPlaceholder": {
+    "message": "Tìm theo tên hoặc cửa hàng"
+  },
+  "sortLabel": {
+    "message": "Sắp xếp theo"
+  },
+  "sortEnding": {
+    "message": "Sắp hết hạn trước"
+  },
+  "sortAdded": {
+    "message": "Mới nhất trước"
+  },
+  "sortWorth": {
+    "message": "Giá trị cao nhất"
+  },
+  "sortStore": {
+    "message": "Theo cửa hàng"
+  },
+  "chipAll": {
+    "message": "Tất cả"
+  },
+  "chipsLabel": {
+    "message": "Lọc theo cửa hàng"
+  },
+  "freeNow": {
+    "message": "Miễn phí ngay bây giờ"
+  },
+  "claimAll": {
+    "message": "Nhận tất cả"
+  },
+  "comingUp": {
+    "message": "Sắp tới"
+  },
+  "alreadyClaimed": {
+    "message": "Đã nhận"
+  },
+  "resetLog": {
+    "message": "Làm lại từ đầu"
+  },
+  "resetLogHint": {
+    "message": "Xóa danh sách này. Danh sách sẽ được dựng lại ở lần bạn ghé từng cửa hàng tiếp theo: những trò bạn đã có sẽ hiện là “đã nhận”, không phải lỗi."
+  },
+  "undoResetLog": {
+    "message": "Đã xóa danh sách. Danh sách sẽ được dựng lại ở lần ghé cửa hàng tiếp theo."
+  },
+  "codesToRedeem": {
+    "message": "Mã cần đổi"
+  },
+  "statusNeverRan": {
+    "message": "Trình theo dõi chưa chạy lần nào."
+  },
+  "statusChecked": {
+    "message": "Đã kiểm tra $1"
+  },
+  "statusNext": {
+    "message": "lần sau $1"
+  },
+  "ago": {
+    "message": "$1 trước"
+  },
+  "inFuture": {
+    "message": "sau $1"
+  },
+  "durationDaysHours": {
+    "message": "$1 ngày $2 giờ"
+  },
+  "durationHoursMinutes": {
+    "message": "$1 giờ $2"
+  },
+  "durationMinutes": {
+    "message": "$1 phút"
+  },
+  "never": {
+    "message": "chưa bao giờ"
+  },
+  "checkNow": {
+    "message": "Kiểm tra ngay"
+  },
+  "checking": {
+    "message": "Đang kiểm tra..."
+  },
+  "emptyGames": {
+    "message": "Chưa thấy gì miễn phí. Trình theo dõi tự tìm và sẽ báo cho bạn."
+  },
+  "emptyGamesFiltered": {
+    "message": "Không có ưu đãi nào khớp với tìm kiếm này."
+  },
+  "emptyCodes": {
+    "message": "Không có gì để đổi. Mã GOG và Microsoft nhận được trên Luna sẽ hiện ở đây, kèm hạn dùng."
+  },
+  "emptyLog": {
+    "message": "Chưa nhận gì."
+  },
+  "emptySources": {
+    "message": "Chưa truy vấn nguồn nào."
+  },
+  "noEndDate": {
+    "message": "không có ngày kết thúc"
+  },
+  "alreadyOwned": {
+    "message": "đã sở hữu"
+  },
+  "openOfferTitle": {
+    "message": "Mở trang ưu đãi"
+  },
+  "pinTitle": {
+    "message": "Giữ ở trên cùng"
+  },
+  "unpinTitle": {
+    "message": "Bỏ giữ ở trên cùng"
+  },
+  "wishTitle": {
+    "message": "Theo dõi tựa game này"
+  },
+  "unwishTitle": {
+    "message": "Ngừng theo dõi tựa game này"
+  },
+  "wishSteamTitle": {
+    "message": "Có trong danh sách mong muốn Steam của bạn: hãy xóa nó ở đó, nếu không nó sẽ quay lại ở lần nhập tiếp theo"
+  },
+  "claimThisTitle": {
+    "message": "Nhận trò này ngay"
+  },
+  "snoozeTitle": {
+    "message": "Tạm gác lại một lúc"
+  },
+  "snoozedFor": {
+    "message": "đã tạm dừng $1"
+  },
+  "alsoFreeOn": {
+    "message": "cũng có trên $1"
+  },
+  "approxFrom": {
+    "message": "Quy đổi từ $1, theo tỷ giá ECB $2"
+  },
+  "upcomingUnannounced": {
+    "message": "Chưa công bố tên"
+  },
+  "mysteryGame": {
+    "message": "Trò chơi bí ẩn $1"
+  },
+  "upcomingOpen": {
+    "message": "Mở $1 trên cửa hàng"
+  },
+  "summary": {
+    "message": "Tóm tắt"
+  },
+  "foldTallyCount": {
+    "message": "Đã nhận $1"
+  },
+  "tallyNone": {
+    "message": "Chưa nhận gì."
+  },
+  "tallyOne": {
+    "message": "Đã nhận $1 trò chơi"
+  },
+  "tallyMany": {
+    "message": "Đã nhận $1 trò chơi"
+  },
+  "tallyValued": {
+    "message": ", $1 trò có giá đã biết: $2"
+  },
+  "foldTallyAlready": {
+    "message": "$1 đã là của bạn"
+  },
+  "tallyNoneTaken": {
+    "message": "Tiện ích chưa nhận gì"
+  },
+  "tallyAlready": {
+    "message": " · $1 đã là của bạn"
+  },
+  "claimForMe": {
+    "message": "Nhận mà không cần tôi"
+  },
+  "foldClaimOn": {
+    "message": "tự động"
+  },
+  "foldClaimOff": {
+    "message": "thủ công"
+  },
+  "autonomousLabel": {
+    "message": "Nhận mà không cần tôi"
+  },
+  "autonomousHint": {
+    "message": "Mở một thẻ nền và nhận ưu đãi"
+  },
+  "minWorthLabel": {
+    "message": "Chỉ nhận khi giá trị trên"
+  },
+  "noThreshold": {
+    "message": "không giới hạn"
+  },
+  "includeDlcLabel": {
+    "message": "Gồm vật phẩm trong game"
+  },
+  "includeDlcHint": {
+    "message": "Skin, vật phẩm và tiền tệ từ các trang tổng hợp. DLC do Steam, Epic và GOG cung cấp luôn được nhận."
+  },
+  "tagDlc": {
+    "message": "DLC"
+  },
+  "filtersPreview": {
+    "message": "Trong $1 ưu đãi đang mở: $2 có thể nhận mà không cần bạn, $3 bạn phải tự xử lý."
+  },
+  "filtersPreviewNone": {
+    "message": "Hiện không có ưu đãi nào đang mở."
+  },
+  "stores": {
+    "message": "Cửa hàng"
+  },
+  "foldStoresCount": {
+    "message": "Đang theo dõi $1"
+  },
+  "moreStores": {
+    "message": "Cửa hàng khác"
+  },
+  "moreStoresCount": {
+    "message": "Đang bật $1"
+  },
+  "moreStoresHint": {
+    "message": "Chỉ theo dõi và thông báo, không bao giờ nhận thay bạn: các cửa hàng này chưa có mô-đun nhận."
+  },
+  "storeReady": {
+    "message": "sẵn sàng"
+  },
+  "storeReadyCount": {
+    "message": "sẵn sàng, đã nhận $1"
+  },
+  "storePaused": {
+    "message": "đã tạm dừng $1"
+  },
+  "storeAutoOff": {
+    "message": "tự động tắt"
+  },
+  "storeDetectOnly": {
+    "message": "chỉ phát hiện"
+  },
+  "storeOff": {
+    "message": "tắt"
+  },
+  "watch": {
+    "message": "Theo dõi nền"
+  },
+  "foldSourcesCount": {
+    "message": "$1 nguồn"
+  },
+  "floorLabel": {
+    "message": "Số lần kiểm tra tối thiểu mỗi ngày"
+  },
+  "backgroundLabel": {
+    "message": "Tiếp tục theo dõi sau khi đóng trình duyệt"
+  },
+  "backgroundGranted": {
+    "message": "Trình theo dõi vẫn chạy sau khi đóng cửa sổ cuối cùng, miễn là máy tính còn bật."
+  },
+  "backgroundOffered": {
+    "message": "Trình theo dõi chỉ chạy khi trình duyệt đang mở. Hãy đánh dấu ô ở trên để nó chạy tiếp."
+  },
+  "backgroundUnsupported": {
+    "message": "Trình theo dõi chỉ chạy khi trình duyệt đang mở. Trình duyệt này không có cách nào thay đổi điều đó."
+  },
+  "predictionTitle": {
+    "message": "24 giờ tới"
+  },
+  "predictionLearning": {
+    "message": "Vẫn đang học: cần vài ưu đãi từ mỗi nguồn."
+  },
+  "predictionPeak": {
+    "message": "cao điểm khoảng $1"
+  },
+  "predictionNothing": {
+    "message": "không có gì dự kiến trước ngày mai"
+  },
+  "predictionBandTitle": {
+    "message": "24 giờ tới. Thanh càng sáng thì nguồn này càng hay ra ưu đãi vào giờ đó."
+  },
+  "now": {
+    "message": "bây giờ"
+  },
+  "plus24h": {
+    "message": "+24 giờ"
+  },
+  "notifications": {
+    "message": "Thông báo"
+  },
+  "notifyModeLabel": {
+    "message": "Hãy báo cho tôi"
+  },
+  "notifyEvery": {
+    "message": "Mỗi ưu đãi"
+  },
+  "notifyDigest": {
+    "message": "Một bản tóm tắt mỗi ngày"
+  },
+  "notifyOff": {
+    "message": "Không bao giờ"
+  },
+  "quietLabel": {
+    "message": "Giờ yên tĩnh"
+  },
+  "quietHint": {
+    "message": "Được giữ lại, không bị bỏ: sẽ đến sau"
+  },
+  "quietFrom": {
+    "message": "Từ"
+  },
+  "quietTo": {
+    "message": "đến"
+  },
+  "reminderLabel": {
+    "message": "Nhắc tôi trước khi ưu đãi kết thúc, số giờ:"
+  },
+  "reminderOff": {
+    "message": "tắt"
+  },
+  "onPagesIOpen": {
+    "message": "Trên các trang tôi mở"
+  },
+  "epicAutoLabel": {
+    "message": "Epic: luân phiên hằng tuần"
+  },
+  "lunaAutoLabel": {
+    "message": "Luna: nhận ngay trên trang"
+  },
+  "lunaDlcLabel": {
+    "message": "Luna: nội dung trong game"
+  },
+  "openEpic": {
+    "message": "Mở Epic"
+  },
+  "openLuna": {
+    "message": "Mở Luna"
+  },
+  "appearance": {
+    "message": "Giao diện"
+  },
+  "themeLabel": {
+    "message": "Chủ đề"
+  },
+  "themeSystem": {
+    "message": "Theo hệ thống"
+  },
+  "themeDark": {
+    "message": "Tối"
+  },
+  "themeLight": {
+    "message": "Sáng"
+  },
+  "languageLabel": {
+    "message": "Ngôn ngữ"
+  },
+  "languageAuto": {
+    "message": "Ngôn ngữ trình duyệt"
+  },
+  "countryLabel": {
+    "message": "Quốc gia cửa hàng"
+  },
+  "countryHint": {
+    "message": "Epic hiển thị giá và ngày theo quốc gia này. GOG và GamerPower không nhận tham số quốc gia nên cài đặt này không ảnh hưởng đến chúng. Đơn vị tiền tệ hiển thị theo lựa chọn này."
+  },
+  "hideOwnedLabel": {
+    "message": "Ẩn các trò tôi đã có"
+  },
+  "backup": {
+    "message": "Sao lưu"
+  },
+  "exportJson": {
+    "message": "Xuất JSON"
+  },
+  "exportCsv": {
+    "message": "Xuất CSV"
+  },
+  "exportIcs": {
+    "message": "Lịch (.ics)"
+  },
+  "exportIcsHint": {
+    "message": "Thời điểm kết thúc ưu đãi, ưu đãi sắp tới và mã cần đổi, dành cho lịch trên điện thoại của bạn. Xuất lại để thấy các ưu đãi về sau: lời nhắc đã nhập sẽ được cập nhật, không bị nhân đôi."
+  },
+  "phoneLabel": {
+    "message": "Cảnh báo trên điện thoại (ntfy, Discord, Telegram)"
+  },
+  "phoneHint": {
+    "message": "Sự cố, captcha, trò bạn đang chờ và bản tóm tắt thứ Năm, gửi qua ntfy, vào kênh Discord hoặc Telegram."
+  },
+  "phoneUrlLabel": {
+    "message": "Địa chỉ chủ đề"
+  },
+  "phoneNewTopic": {
+    "message": "Chủ đề mới"
+  },
+  "phoneCopy": {
+    "message": "Sao chép"
+  },
+  "phoneCopied": {
+    "message": "Đã sao chép địa chỉ: hãy dán vào ứng dụng ntfy"
+  },
+  "phoneTest": {
+    "message": "Gửi thử"
+  },
+  "phoneWishedLabel": {
+    "message": "Cả các trò trong danh sách mong muốn của tôi"
+  },
+  "phoneTokenLabel": {
+    "message": "Mã thông báo truy cập (máy chủ riêng)"
+  },
+  "phoneSecretHint": {
+    "message": "Trên ntfy.sh, ai biết tên chủ đề đều đọc được cảnh báo của bạn: hãy đặt tên dài và giữ bí mật. Không bao giờ gửi mã đổi."
+  },
+  "phoneInvalid": {
+    "message": "Địa chỉ không hợp lệ: hãy dùng https://máy-chủ/chủ-đề"
+  },
+  "phoneDenied": {
+    "message": "Quyền bị từ chối: cảnh báo vẫn tắt"
+  },
+  "storeHostDenied": {
+    "message": "Quyền bị từ chối: cửa hàng này vẫn tắt"
+  },
+  "phoneSent": {
+    "message": "Đã gửi thử: hãy kiểm tra điện thoại"
+  },
+  "phoneFailed": {
+    "message": "Chưa gửi được bản thử: $1"
+  },
+  "phoneLastOk": {
+    "message": "Lần gửi gần nhất: $1"
+  },
+  "phoneLastFailed": {
+    "message": "Lần gửi gần nhất thất bại, $1: $2"
+  },
+  "phoneIncidentTitle": {
+    "message": "Free Games cần bạn"
+  },
+  "phoneKindSelector": {
+    "message": "$1 đã đổi trang: tiện ích không tìm thấy nút"
+  },
+  "phoneKindSource": {
+    "message": "Nguồn $1 đã lỗi một thời gian"
+  },
+  "phoneKindSession": {
+    "message": "$1: bạn đã đăng xuất, hãy đăng nhập lại trong trình duyệt"
+  },
+  "phoneKindStalled": {
+    "message": "Trình theo dõi đã dừng: hãy mở trình duyệt trên máy tính"
+  },
+  "phoneKindMuted": {
+    "message": "Máy tính của bạn đang chặn thông báo của tiện ích"
+  },
+  "phoneWishedTitle": {
+    "message": "Trò bạn đang chờ đã miễn phí: $1"
+  },
+  "phoneTestTitle": {
+    "message": "Free Games: đã nhận bản thử"
+  },
+  "phoneTestBody": {
+    "message": "Cảnh báo của tiện ích sẽ đến đây."
+  },
+  "deckVerified": {
+    "message": "Đã xác minh trên Steam Deck"
+  },
+  "deckPlayable": {
+    "message": "Chơi được trên Steam Deck"
+  },
+  "deckVerifiedShort": {
+    "message": "Deck ✓"
+  },
+  "deckPlayableShort": {
+    "message": "Deck ~"
+  },
+  "deckFilterLabel": {
+    "message": "Steam Deck"
+  },
+  "deckFilterAll": {
+    "message": "Steam Deck: tất cả"
+  },
+  "deckFilterPlayable": {
+    "message": "Chơi được trên Deck"
+  },
+  "deckFilterVerified": {
+    "message": "Deck đã xác minh"
+  },
+  "updateTitle": {
+    "message": "Cập nhật"
+  },
+  "updateVersion": {
+    "message": "Phiên bản $1, tải từ thư mục của bạn."
+  },
+  "updateNow": {
+    "message": "Cập nhật ngay"
+  },
+  "updateHint": {
+    "message": "Lấy phiên bản mới nhất từ GitHub vào thư mục của bạn rồi tải lại tiện ích — không cần chờ bản cập nhật hằng giờ. Cần trình trợ giúp do tools\\maj-auto.ps1 -Installer cài đặt."
+  },
+  "updateWorking": {
+    "message": "Đang cập nhật…"
+  },
+  "updateDenied": {
+    "message": "Quyền bị từ chối: nút này cần trao đổi với trình trợ giúp đã cài trên máy tính này."
+  },
+  "updateNoHost": {
+    "message": "Chưa cài trình trợ giúp. Trong thư mục tiện ích, hãy chạy: $1"
+  },
+  "updateWrongId": {
+    "message": "Trình trợ giúp không nhận ra tiện ích này. Trong thư mục tiện ích, hãy chạy: $1"
+  },
+  "updateNoGit": {
+    "message": "Git chưa được cài trên máy tính này."
+  },
+  "updateNotRepo": {
+    "message": "Thư mục tiện ích không phải là bản sao Git."
+  },
+  "updateModified": {
+    "message": "Chưa làm gì: các tệp trong thư mục đã bị sửa tay. Chúng được giữ nguyên."
+  },
+  "updateBranch": {
+    "message": "Chưa làm gì: thư mục không ở nhánh chính."
+  },
+  "updateDiverged": {
+    "message": "Chưa làm gì: lịch sử của thư mục khác với GitHub. Nhật ký cập nhật cho biết cần chạy gì."
+  },
+  "updateNetwork": {
+    "message": "Không kết nối được GitHub. Hãy thử lại sau."
+  },
+  "updateBusyHost": {
+    "message": "Một bản cập nhật khác đang chạy."
+  },
+  "updateFailed": {
+    "message": "Cập nhật thất bại: $1"
+  },
+  "updateReloading": {
+    "message": "Đã có phiên bản $1: tiện ích sẽ khởi động lại."
+  },
+  "updateAfterClaim": {
+    "message": "Đã có phiên bản $1. Tiện ích sẽ khởi động lại sau khi lượt nhận hiện tại kết thúc."
+  },
+  "updatePulled": {
+    "message": "Đã cập nhật tệp, cùng phiên bản ($1): không cần tải lại."
+  },
+  "updateUpToDate": {
+    "message": "Đã mới nhất ($1)."
+  },
+  "updatedTitle": {
+    "message": "Free Games Auto-Claimer đã được cập nhật"
+  },
+  "updatedBody": {
+    "message": "Hiện đang chạy phiên bản $1."
+  },
+  "engReady": {
+    "message": "Sẵn sàng"
+  },
+  "engSearching": {
+    "message": "Đang tìm…"
+  },
+  "engAutoWeeklyRunning": {
+    "message": "Luân phiên hằng tuần: đang nhận…"
+  },
+  "engUrlNotFound": {
+    "message": "Không tìm thấy địa chỉ: $1"
+  },
+  "engEpicClaiming": {
+    "message": "Epic: đang nhận…"
+  },
+  "engEpicPurchaseWaiting": {
+    "message": "Epic: cửa sổ thanh toán đang mở, đang chờ…"
+  },
+  "engEpicPurchaseStuck": {
+    "message": "Epic: cửa sổ thanh toán vẫn đang mở"
+  },
+  "engEpicWrongPage": {
+    "message": "Không tìm thấy trang: hãy quay lại /free-games"
+  },
+  "engEpicNotLoggedIn": {
+    "message": "Chưa đăng nhập Epic"
+  },
+  "engCaptcha": {
+    "message": "Phát hiện captcha hoặc xác minh hai bước"
+  },
+  "engEpicPageNotLoaded": {
+    "message": "Trang Epic không tải được"
+  },
+  "engEpicAllClaimed": {
+    "message": "Mọi trò miễn phí tuần này đã được nhận"
+  },
+  "engEpicWorking": {
+    "message": "Epic: $1…"
+  },
+  "engEpicUnconfirmed": {
+    "message": "Epic: chưa xác nhận ($1)"
+  },
+  "engEpicClaimed": {
+    "message": "Epic: đã nhận $1"
+  },
+  "engEpicFailed": {
+    "message": "Epic: thất bại ($1) — $2"
+  },
+  "engEpicTally": {
+    "message": "Epic: đã nhận $1 trên $2"
+  },
+  "engEpicFindingCard": {
+    "message": "Epic: đang tìm “$1”…"
+  },
+  "engRepeatedFailure": {
+    "message": "Lại thất bại: $1"
+  },
+  "engNoFreeGameHere": {
+    "message": "Ở đây không có trò miễn phí"
+  },
+  "engGogChecking": {
+    "message": "GOG: đang kiểm tra…"
+  },
+  "engGogNotLoggedIn": {
+    "message": "Chưa đăng nhập GOG"
+  },
+  "engGogNoGiveaway": {
+    "message": "Ở đây không có đợt tặng nào đang diễn ra"
+  },
+  "engAlreadyClaimed": {
+    "message": "Đã nhận rồi"
+  },
+  "engGogClaimed": {
+    "message": "GOG: đã nhận $1"
+  },
+  "engGogFailed": {
+    "message": "GOG: thất bại ($1)"
+  },
+  "engLunaSummary": {
+    "message": "Luna: đã nhận $1, mã: $2, bỏ qua $3, thất bại $4"
+  },
+  "engLunaRemaining": {
+    "message": "Luna: còn $1 ưu đãi…"
+  },
+  "engLunaClaimed": {
+    "message": "Luna: đã nhận $1"
+  },
+  "engLunaGogCode": {
+    "message": "Luna: đã nhận mã GOG cho $1"
+  },
+  "engLunaCodeCopied": {
+    "message": "Luna: đã sao chép mã $1 ($2)"
+  },
+  "engLunaLinkNeeded": {
+    "message": "Luna: hãy liên kết tài khoản $1 của bạn ($2)"
+  },
+  "engLunaFailed": {
+    "message": "Luna: thất bại ($1)"
+  },
+  "engLunaEmergency": {
+    "message": "Luna: đã bật dừng khẩn cấp"
+  },
+  "engLunaPageDone": {
+    "message": "Luna: trang đã xử lý xong, không còn gì phải làm"
+  },
+  "engLunaPlatformSkipped": {
+    "message": "Luna: đã bỏ qua nền tảng $1"
+  },
+  "engLunaPageUnreadable": {
+    "message": "Luna: không đọc được trang ($1)"
+  },
+  "engLunaUnexpectedLabel": {
+    "message": "Luna: nhãn nút không như dự kiến ($1)"
+  },
+  "engLunaCodeReceived": {
+    "message": "Luna: đã nhận mã cho $1"
+  },
+  "engLunaAlreadyClaimed": {
+    "message": "Luna: đã nhận rồi ($1)"
+  },
+  "engLunaButtonMissing": {
+    "message": "Luna: không tìm thấy nút ($1)"
+  },
+  "engLunaClickRefused": {
+    "message": "Luna: bấm bị từ chối ($1)"
+  },
+  "engLunaWorkingOn": {
+    "message": "Luna: $1 ($2)…"
+  },
+  "engLunaNoOffer": {
+    "message": "Luna: không tìm thấy ưu đãi"
+  },
+  "engLunaNothingNew": {
+    "message": "Luna: không có gì mới để nhận"
+  },
+  "engLunaWorking": {
+    "message": "Luna: $1…"
+  },
+  "engLunaPagesToDo": {
+    "message": "Luna: còn $1 trang…"
+  },
+  "engLunaRelogin": {
+    "message": "Luna: hãy đăng nhập lại Amazon"
+  },
+  "engLunaChecking": {
+    "message": "Luna: đang kiểm tra…"
+  },
+  "engLunaOldDomain": {
+    "message": "Tên miền cũ: hãy vào luna.amazon.*"
+  },
+  "engAmazonNotLoggedIn": {
+    "message": "Chưa đăng nhập Amazon"
+  },
+  "engGoTo": {
+    "message": "Hãy vào $1"
+  },
+  "engLunaAutoChecking": {
+    "message": "Luna: đang tự động kiểm tra…"
+  },
+  "engGogManualCodes": {
+    "message": "GOG: $1 mã cần nhập tay (thẻ Mã trong cửa sổ bật lên)"
+  },
+  "engGogNoPendingCode": {
+    "message": "GOG: không có mã nào đang chờ"
+  },
+  "engGogRedeeming": {
+    "message": "GOG: đang đổi mã cho $1…"
+  },
+  "engGogLoginNeeded": {
+    "message": "GOG: cần đăng nhập"
+  },
+  "engGogSubmitUnknown": {
+    "message": "GOG: không nhận ra nút gửi"
+  },
+  "engGogClickRefused": {
+    "message": "GOG: bấm bị từ chối"
+  },
+  "engGogAdded": {
+    "message": "GOG: đã thêm $1"
+  },
+  "engGogCodeUsed": {
+    "message": "GOG: mã đã được dùng ($1)"
+  },
+  "engGogCaptcha": {
+    "message": "GOG: hãy giải captcha bằng tay"
+  },
+  "engGogUnconfirmed": {
+    "message": "GOG: chưa xác nhận đổi mã ($1)"
+  },
+  "engGogError": {
+    "message": "GOG: $1"
+  },
+  "engGogAutoRedeem": {
+    "message": "GOG: đang tự động đổi mã…"
+  },
+  "engUnsupportedDomain": {
+    "message": "Trang web không được hỗ trợ"
+  },
+  "engError": {
+    "message": "Lỗi: $1"
+  },
+  "engNotifyEpicWaitingClick": {
+    "message": "Một cửa sổ Epic đang chờ bạn bấm “$1”. Hãy hoàn tất trong thẻ đó."
+  },
+  "engNotifyPaymentCheck": {
+    "message": "Kiểm tra bảo mật khi thanh toán: bạn hãy tự thực hiện."
+  },
+  "engNotifyEpicFound": {
+    "message": "Tìm thấy $1 trò miễn phí: $2."
+  },
+  "engNotifyEpicAutoOff": {
+    "message": "$1 trò miễn phí mới. Tự động nhận đang tắt: hãy mở nút của tiện ích trên trang và bấm “Nhận tất cả”."
+  },
+  "engNotifyEpicRelogin": {
+    "message": "Đã có trò miễn phí mới, nhưng bạn cần đăng nhập lại Epic."
+  },
+  "engNotifyUrlNotFound": {
+    "message": "Không tìm thấy địa chỉ của “$1”. Hãy nhận trò này bằng tay từ trang trò chơi miễn phí."
+  },
+  "engNotifyPurchaseWaiting": {
+    "message": "Một cửa sổ thanh toán Epic đã chờ xác nhận $1 giây. Hãy xem thử nếu nó vẫn bị kẹt."
+  },
+  "engNotifyPurchaseStuck": {
+    "message": "Một cửa sổ thanh toán Epic vẫn đang mở: hãy hoàn tất bằng tay."
+  },
+  "engNotifyEpicLogin": {
+    "message": "Cần đăng nhập Epic: hãy đăng nhập rồi bắt đầu nhận lại."
+  },
+  "engNotifyCaptcha": {
+    "message": "Phát hiện captcha hoặc xác minh hai bước: đến lượt bạn."
+  },
+  "engNotifyEpicUnconfirmed": {
+    "message": "Chưa xác nhận đã nhận “$1”: nếu cần, hãy hoàn tất bằng tay."
+  },
+  "engNotifyEpicFailed": {
+    "message": "Thất bại với “$1”: $2"
+  },
+  "engNotifyEpicCannotClaim": {
+    "message": "Không tự nhận được “$1”: hãy nhận bằng tay trên trang của trò."
+  },
+  "engNotifyGogLogin": {
+    "message": "Cần đăng nhập GOG."
+  },
+  "engNotifySecurityCheck": {
+    "message": "Phát hiện kiểm tra bảo mật: bạn hãy tự thực hiện."
+  },
+  "engNotifyGogCodesOpen": {
+    "message": "Có $1 mã GOG cần đổi: gog.com/redeem sẽ mở, và việc đổi mã diễn ra tự động nếu bạn đã đăng nhập GOG."
+  },
+  "engNotifyGogCodesOpenShort": {
+    "message": "Có $1 mã GOG cần đổi: gog.com/redeem sẽ mở."
+  },
+  "engNotifyLunaCode": {
+    "message": "Mã $1 cho “$2”: $3."
+  },
+  "engNotifyCopied": {
+    "message": "Đã sao chép vào bộ nhớ tạm."
+  },
+  "engNotifyDeadline": {
+    "message": "Hãy dùng trước $1."
+  },
+  "engNotifyPasteAt": {
+    "message": "Hãy dán vào $1."
+  },
+  "engNotifyPasteOnSite": {
+    "message": "Hãy dán vào trang web $1."
+  },
+  "engNotifyLunaLink": {
+    "message": "“$1”: trước tiên hãy liên kết tài khoản $2 trong phần cài đặt của Luna, rồi thử lại."
+  },
+  "engNotifyAmazonRelogin": {
+    "message": "Amazon yêu cầu bạn đăng nhập lại: hãy đăng nhập, việc nhận sẽ tiếp tục."
+  },
+  "engNotifyLunaOldDomain": {
+    "message": "Tên miền cũ. Hãy vào luna.amazon.com$1 (hoặc phiên bản địa phương của bạn, ví dụ luna.amazon.co.uk)."
+  },
+  "engNotifyAmazonLogin": {
+    "message": "Cần đăng nhập Amazon: hãy đăng nhập trên Luna, việc nhận sẽ bắt đầu ở lần tải trang tiếp theo."
+  },
+  "engNotifyAmazonCaptcha": {
+    "message": "Phát hiện captcha Amazon hoặc xác minh hai bước: đến lượt bạn."
+  },
+  "engNotifyGogReopen": {
+    "message": "Hãy đăng nhập GOG rồi mở lại gog.com/redeem: có $1 mã đang chờ."
+  },
+  "engNotifyGogAdded": {
+    "message": "Đã thêm “$1” vào thư viện GOG của bạn."
+  },
+  "engNotifyGogCaptcha": {
+    "message": "Captcha GOG: hãy giải nó, rồi mở lại gog.com/redeem để thử lại."
+  },
+  "engNotifyGogManual": {
+    "message": "Không tự đổi được mã cho “$1”: $2 (đã sao chép vào bộ nhớ tạm). Hãy nhập tại gog.com/redeem."
+  },
+  "phoneMobileLabel": {
+    "message": "Cả các trò di động miễn phí của Epic (nhận trong ứng dụng Epic)"
+  },
+  "phoneMobileTitle": {
+    "message": "Miễn phí trên Epic di động: $1"
+  },
+  "mobileInApp": {
+    "message": "trong ứng dụng Epic"
+  },
+  "launcherButton": {
+    "message": "Free Games Auto-Claimer: bấm để mở, kéo để di chuyển"
+  },
+  "launcherThisPage": {
+    "message": "Trên trang này"
+  },
+  "launcherFreeNow": {
+    "message": "Miễn phí ngay bây giờ"
+  },
+  "launcherSeeAll": {
+    "message": "Xem tất cả"
+  },
+  "launcherFreeLeft": {
+    "message": "Miễn phí trên $1 · còn $2"
+  },
+  "launcherFreeNoEnd": {
+    "message": "Miễn phí trên $1 · chưa rõ ngày kết thúc"
+  },
+  "launcherCardLeft": {
+    "message": "Miễn phí · còn $1"
+  },
+  "launcherCardNoEnd": {
+    "message": "Miễn phí · chưa rõ ngày kết thúc"
+  },
+  "launcherNothing": {
+    "message": "Hiện không có trò miễn phí nào."
+  },
+  "overlayOwned": {
+    "message": "Bạn đã sở hữu nó trên $1."
+  },
+  "overlayFreeNow": {
+    "message": "Đang miễn phí trên $1."
+  },
+  "overlayFreeNowUntil": {
+    "message": "Đang miễn phí trên $1, đến $2."
+  },
+  "overlayClaimed": {
+    "message": "Đã được tiện ích nhận."
+  },
+  "overlayClaimedOn": {
+    "message": "Đã được tiện ích nhận vào $1."
+  },
+  "overlayRecurring": {
+    "message": "Đã được tặng $1 lần kể từ khi bạn bắt đầu theo dõi. Trò này bạn có thể đợi."
+  },
+  "overlayMissed": {
+    "message": "Từng được tặng một lần và bạn đã lỡ. Có thể nó sẽ quay lại."
+  },
+  "overlayMissedOn": {
+    "message": "Từng được tặng một lần ($1) và bạn đã lỡ. Có thể nó sẽ quay lại."
+  },
+  "icsCalendarName": {
+    "message": "Trò chơi miễn phí"
+  },
+  "icsEnding": {
+    "message": "Giờ cuối để nhận $1"
+  },
+  "icsEndingSoon": {
+    "message": "Còn 24 giờ để nhận $1"
+  },
+  "icsStarting": {
+    "message": "Miễn phí ngay: $1"
+  },
+  "icsCode": {
+    "message": "Ngày cuối để đổi mã cho $1"
+  },
+  "icsExported": {
+    "message": "Có $1 lời nhắc trong tệp: hãy mở nó bằng lịch của bạn"
+  },
+  "icsNothing": {
+    "message": "Hiện không có gì để đưa vào lịch"
+  },
+  "import": {
+    "message": "Nhập"
+  },
+  "exported": {
+    "message": "Đã xuất $1 mã và $2 lượt nhận."
+  },
+  "exportedCsv": {
+    "message": "Đã xuất $1 dòng."
+  },
+  "importNotOurs": {
+    "message": "Tệp đó không phải bản xuất của tiện ích này."
+  },
+  "importNoNew": {
+    "message": "Không có mã mới; đã áp dụng cài đặt."
+  },
+  "importFailed": {
+    "message": "Nhập thất bại: $1"
+  },
+  "backupHint": {
+    "message": "Bản sao lưu chứa mọi thứ không thể tự dựng lại: các trò đã nhận, lịch sử của chúng, mã, danh sách mong muốn, bộ sưu tập, nhãn đã dạy, cài đặt. Khôi phục sẽ gộp: không mất gì đang có sẵn. Cảnh báo điện thoại không được lưu, vì địa chỉ của nó là bí mật."
+  },
+  "shortcutsTitle": {
+    "message": "Phím tắt"
+  },
+  "shortcutsBody": {
+    "message": "1 2 3 chuyển thẻ. / chuyển đến ô tìm kiếm. Enter mở trò đầu tiên. Escape xóa tìm kiếm."
+  },
+  "undo": {
+    "message": "Hoàn tác"
+  },
+  "undoRemovedCode": {
+    "message": "Đã xóa mã của $1."
+  },
+  "copy": {
+    "message": "Sao chép"
+  },
+  "copied": {
+    "message": "Đã sao chép"
+  },
+  "redeemOnGog": {
+    "message": "Đổi trên GOG"
+  },
+  "openRedeemPage": {
+    "message": "Mở trang đổi mã"
+  },
+  "redeemUnknownHint": {
+    "message": "Chưa đo được trang đổi mã cho cửa hàng này. Hãy dán mã trên trang web của cửa hàng."
+  },
+  "codesAddTitle": {
+    "message": "Thêm khóa bằng tay"
+  },
+  "codesAddHint": {
+    "message": "Dán bất cứ thứ gì: tiêu đề, dấu đầu dòng và dòng trống đều bị bỏ qua."
+  },
+  "codesAddPlaceholder": {
+    "message": "ABCDE-12345-FGHIJ"
+  },
+  "codesAddStore": {
+    "message": "Cửa hàng cho các khóa này"
+  },
+  "codesAddButton": {
+    "message": "Thêm"
+  },
+  "codesNoneFound": {
+    "message": "Không tìm thấy khóa nào trong văn bản đó."
+  },
+  "codesAdded": {
+    "message": "Đã thêm $1 khóa."
+  },
+  "codesAllKnown": {
+    "message": "Mọi khóa đó đều đã có trong danh sách."
+  },
+  "remove": {
+    "message": "Xóa"
+  },
+  "untitledGame": {
+    "message": "Trò chơi chưa có tên"
+  },
+  "deadlineBefore": {
+    "message": "Hãy dùng trước $1"
+  },
+  "deadlineExpired": {
+    "message": "Đã hết hạn từ $1"
+  },
+  "deadlineLastDay": {
+    "message": "Ngày cuối: $1"
+  },
+  "deadlineDaysLeft": {
+    "message": "Còn $1 ngày, trước $2"
+  },
+  "claimAllDone": {
+    "message": "Xong: đã nhận $1, còn $2 dành cho bạn."
+  },
+  "footPaused": {
+    "message": "Việc nhận nghỉ giữa các lượt, để không chạy lại ở mọi trang."
+  },
+  "footIdle": {
+    "message": "Hãy mở một cửa hàng: việc nhận sẽ tự bắt đầu."
+  },
+  "diagnostics": {
+    "message": "Chẩn đoán"
+  },
+  "verdictClaimed": {
+    "message": "đã nhận"
+  },
+  "verdictRedeemed": {
+    "message": "đã thêm vào GOG"
+  },
+  "verdictAlreadyRedeemed": {
+    "message": "mã đã được dùng"
+  },
+  "verdictCodePending": {
+    "message": "mã cần đổi"
+  },
+  "verdictCodeCopied": {
+    "message": "đã sao chép mã"
+  },
+  "verdictNeedsLink": {
+    "message": "cần liên kết tài khoản"
+  },
+  "verdictNeedsLogin": {
+    "message": "cần đăng nhập"
+  },
+  "verdictChallenge": {
+    "message": "hãy tự xác nhận"
+  },
+  "verdictSkipped": {
+    "message": "đã bỏ qua"
+  },
+  "verdictBadUrl": {
+    "message": "không tìm thấy trang"
+  },
+  "verdictFailed": {
+    "message": "thất bại"
+  },
+  "verdictExpired": {
+    "message": "ưu đãi đã kết thúc"
+  },
+  "verdictUpcoming": {
+    "message": "chưa mở"
+  },
+  "verdictUndetermined": {
+    "message": "chưa rõ, để nguyên"
+  },
+  "verdictQuota": {
+    "message": "đã chạm giới hạn của cửa hàng"
+  },
+  "reasonAlreadyOwned": {
+    "message": "đã sở hữu"
+  },
+  "reasonAlreadyClaimed": {
+    "message": "đã nhận rồi"
+  },
+  "reasonStop": {
+    "message": "bị gián đoạn"
+  },
+  "notifyOneTitle": {
+    "message": "Miễn phí: $1"
+  },
+  "notifyDigestTitle": {
+    "message": "$1 trò miễn phí đang chờ"
+  },
+  "notifyEndingTitle": {
+    "message": "Sắp kết thúc: $1"
+  },
+  "notifyEndingBody": {
+    "message": "Còn $1 để nhận."
+  },
+  "notifyOneStore": {
+    "message": "Miễn phí trên $1"
+  },
+  "notifyOneStoreLeft": {
+    "message": "Miễn phí trên $1 · còn $2"
+  },
+  "notifyManyTitle": {
+    "message": "Phát hiện $1 trò miễn phí"
+  },
+  "incidentOneTitle": {
+    "message": "Có gì đó bị hỏng"
+  },
+  "incidentManyTitle": {
+    "message": "$1 vấn đề cần xem"
+  },
+  "notifyActionClaim": {
+    "message": "Nhận"
+  },
+  "notifyActionSnooze": {
+    "message": "Để sau"
+  },
+  "notifyActionJournal": {
+    "message": "Mở nhật ký"
+  },
+  "healthStalled": {
+    "message": "Theo dõi nền đã ngừng chạy $1."
+  },
+  "healthMuted": {
+    "message": "Hệ thống của bạn đang chặn thông báo của tiện ích này."
+  },
+  "notifyManyBody": {
+    "message": "$1 và $2 nữa"
+  },
+  "notifyClaimedOne": {
+    "message": "Đã nhận trò chơi"
+  },
+  "notifyClaimedMany": {
+    "message": "Đã nhận $1 trò chơi"
+  },
+  "notifyChallengeTitle": {
+    "message": "Một ưu đãi cần bạn"
+  },
+  "notifyChallengeBody": {
+    "message": "Một thử thách bảo mật đang chặn việc nhận. Thẻ đã được để mở."
+  },
+  "keepableOnlyLabel": {
+    "message": "Chỉ các trò có thứ để giữ lại"
+  },
+  "keepableOnlyHint": {
+    "message": "Bỏ qua trò free-to-play và đồ tặng vĩnh viễn: không có gì để nhận"
+  },
+  "emergency": {
+    "message": "Dừng khẩn cấp"
+  },
+  "emergencyHint": {
+    "message": "Dừng ngay mọi lượt bấm và mọi thẻ nền. Không mất gì: danh mục và mã của bạn vẫn còn nguyên."
+  },
+  "stopAll": {
+    "message": "Dừng tất cả"
+  },
+  "stoppedBanner": {
+    "message": "Đã dừng. Tiện ích không bấm gì cả."
+  },
+  "resume": {
+    "message": "Tiếp tục"
+  },
+  "waitingOnYou": {
+    "message": "Đang chờ bạn"
+  },
+  "horizonUnknown": {
+    "message": "Không có ngày kết thúc"
+  },
+  "horizonToday": {
+    "message": "Kết thúc hôm nay"
+  },
+  "horizonWeek": {
+    "message": "Tuần này"
+  },
+  "horizonLater": {
+    "message": "Sau này"
+  },
+  "changedSome": {
+    "message": "$1 mục mới kể từ lần xem trước"
+  },
+  "changedNone": {
+    "message": "Không có gì mới. Đã kiểm tra $1."
+  },
+  "alreadyYours": {
+    "message": "của bạn trên $1 từ $2"
+  },
+  "dropUnsupported": {
+    "message": "hãy tự mở"
+  },
+  "dropUnknownStore": {
+    "message": "chưa nhận ra cửa hàng"
+  },
+  "dropDisabled": {
+    "message": "cửa hàng đã tắt"
+  },
+  "dropBelow": {
+    "message": "dưới ngưỡng của bạn"
+  },
+  "dropNoWorth": {
+    "message": "chưa biết giá"
+  },
+  "dropNothingToKeep": {
+    "message": "vốn đã miễn phí, không có gì để nhận"
+  },
+  "dropAlreadyOwned": {
+    "message": "đã là của bạn"
+  },
+  "dropExtra": {
+    "message": "DLC hoặc vật phẩm trong game"
+  },
+  "dropExcluded": {
+    "message": "tựa game nằm trong danh sách “không bao giờ” của bạn"
+  },
+  "dropNoPage": {
+    "message": "không có trang để mở"
+  },
+  "neverThis": {
+    "message": "Không quan tâm — không bao giờ nhận tựa game này"
+  },
+  "undoNever": {
+    "message": "Sẽ không nhận $1 nữa."
+  },
+  "retryNow": {
+    "message": "Thử lại"
+  },
+  "copyReport": {
+    "message": "Báo cáo"
+  },
+  "reportCopied": {
+    "message": "Đã sao chép"
+  },
+  "copyReportHint": {
+    "message": "Sao chép báo cáo về lỗi này: trang đã hiển thị gì, để dán vào một tin nhắn"
+  },
+  "autTitle": {
+    "message": "Tự chủ"
+  },
+  "autOn": {
+    "message": "Tự nhận"
+  },
+  "autPartial": {
+    "message": "Tự nhận, có phanh"
+  },
+  "autOff": {
+    "message": "Không tự nhận"
+  },
+  "autWhyOff": {
+    "message": "Tự động nhận đang tắt."
+  },
+  "autWhyStopped": {
+    "message": "Dừng khẩn cấp đang bật."
+  },
+  "autWhyClosed": {
+    "message": "Chrome phải luôn mở: quyền chạy nền đang tắt."
+  },
+  "autWhySessions": {
+    "message": "Đã đăng xuất: $1."
+  },
+  "autWhyChallenges": {
+    "message": "$1 đã yêu cầu xác minh bằng người thật. Tiện ích không bao giờ tự giải."
+  },
+  "autCounts": {
+    "message": "$1 ngày qua: $2 do trình theo dõi, $3 theo yêu cầu của bạn."
+  },
+  "skipNeedsBaseLabel": {
+    "message": "Bỏ qua DLC khi tôi không có game gốc"
+  },
+  "skipNeedsBaseHint": {
+    "message": "Không thử, không tra cứu, không cảnh báo, ẩn khỏi danh sách. Chỉ sau khi đã nhập thư viện Steam của bạn."
+  },
+  "dropNeedsBase": {
+    "message": "Cần game gốc"
+  },
+  "minScoreLabel": {
+    "message": "Điểm Steam tối thiểu"
+  },
+  "minScoreValue": {
+    "message": "$1 % tích cực"
+  },
+  "minScoreOff": {
+    "message": "không có"
+  },
+  "minScoreHint": {
+    "message": "Game có điểm dưới mức này sẽ không tự nhận, nhưng vẫn nằm trong danh sách kèm lý do và có thể nhận bằng một lần chạm. Dưới 20 đánh giá thì điểm không được tính."
+  },
+  "skipAdultLabel": {
+    "message": "Bỏ qua nội dung người lớn"
+  },
+  "skipAdultHint": {
+    "message": "Nội dung tình dục chỉ dành cho người lớn hoặc thường xuyên khỏa thân, theo như trang Steam liệt kê. Game mà Steam không nói gì thì không bao giờ bị bỏ qua."
+  },
+  "skipTagsLabel": {
+    "message": "Thẻ cần tránh"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "Truy cập sớm"
+  },
+  "tagPresetHorror": {
+    "message": "Kinh dị"
+  },
+  "tagPresetGore": {
+    "message": "Gore"
+  },
+  "tagPresetAnime": {
+    "message": "Anime"
+  },
+  "tagPresetVisualNovel": {
+    "message": "Visual novel"
+  },
+  "tagPresetIdle": {
+    "message": "Idle / clicker"
+  },
+  "tagPresetGambling": {
+    "message": "Cờ bạc"
+  },
+  "dropLowScore": {
+    "message": "Điểm Steam dưới mức tối thiểu của bạn"
+  },
+  "dropAdult": {
+    "message": "Nội dung người lớn"
+  },
+  "dropTag": {
+    "message": "Thẻ bạn muốn tránh"
+  },
+  "claimAnywayTitle": {
+    "message": "Vẫn nhận"
+  },
+  "welcomeTitle": {
+    "message": "Chào mừng: ba bước là nó tự chạy"
+  },
+  "welcomeProgress": {
+    "message": "$1 trên $2"
+  },
+  "welcomeStoresTitle": {
+    "message": "Đăng nhập vào các cửa hàng của bạn"
+  },
+  "welcomeStoresHint": {
+    "message": "Nó nhận bằng phiên đăng nhập của chính bạn: không có gì rời khỏi trình duyệt. Hãy đăng nhập rồi kiểm tra."
+  },
+  "welcomeTestTitle": {
+    "message": "Chạy thử mà không nhận gì"
+  },
+  "welcomeTestHint": {
+    "message": "Mở trang của một trò miễn phí ở mỗi cửa hàng và tìm nút mà nó sẽ bấm. Không bấm gì cả."
+  },
+  "welcomeTestResult": {
+    "message": "$1 trên $2 cửa hàng đã sẵn sàng"
+  },
+  "welcomeTestAttention": {
+    "message": "Cần xem: $1. Xem Cài đặt."
+  },
+  "welcomeTestNone": {
+    "message": "Hiện không có trò miễn phí nào để mở. Hãy thử lại khi cửa hàng có trò mới."
+  },
+  "welcomeFirstTitle": {
+    "message": "Nhận trò đầu tiên của bạn"
+  },
+  "welcomeFirstHint": {
+    "message": "Nhận những gì đang miễn phí ở các cửa hàng bạn đã đăng nhập."
+  },
+  "welcomeFirstDone": {
+    "message": "Trong thư viện của bạn: $1"
+  },
+  "welcomeAllDone": {
+    "message": "Mọi thứ đã sẵn sàng: giờ tiện ích tự theo dõi."
+  },
+  "welcomeClose": {
+    "message": "Bỏ qua hướng dẫn"
+  },
+  "welcomeFinish": {
+    "message": "Xong hết rồi"
+  },
+  "tallyBestMonth": {
+    "message": "tháng tốt nhất: $1 với $2"
+  },
+  "tallyMainStore": {
+    "message": "chủ yếu là $1"
+  },
+  "journalTitle": {
+    "message": "Nhật ký theo dõi"
+  },
+  "journalSub": {
+    "message": "500 việc gần nhất mà trình theo dõi đã làm, được giữ qua các lần khởi động lại. Service worker mang theo console của nó khi dừng, nên đây là dấu vết duy nhất còn lại sau một đêm."
+  },
+  "journalInfo": {
+    "message": "thông tin"
+  },
+  "journalWarn": {
+    "message": "cảnh báo"
+  },
+  "journalError": {
+    "message": "lỗi"
+  },
+  "journalLevelAll": {
+    "message": "Tất cả"
+  },
+  "journalLevelWarn": {
+    "message": "Cảnh báo và lỗi"
+  },
+  "journalLevelError": {
+    "message": "Chỉ lỗi"
+  },
+  "journalSearch": {
+    "message": "Tìm kiếm"
+  },
+  "journalRefresh": {
+    "message": "Làm mới"
+  },
+  "journalCopy": {
+    "message": "Sao chép"
+  },
+  "journalCopied": {
+    "message": "Đã sao chép"
+  },
+  "journalCopyFailed": {
+    "message": "Sao chép bị từ chối"
+  },
+  "journalDownload": {
+    "message": "Tải xuống"
+  },
+  "journalClear": {
+    "message": "Xóa"
+  },
+  "journalWhen": {
+    "message": "Khi nào"
+  },
+  "journalLevel": {
+    "message": "Mức"
+  },
+  "journalWhat": {
+    "message": "Đã xảy ra gì"
+  },
+  "journalEmpty": {
+    "message": "Chưa ghi gì. Trình theo dõi ghi vào đây mỗi lần thức dậy."
+  },
+  "journalNoMatch": {
+    "message": "Không có mục nào khớp với bộ lọc này."
+  },
+  "journalNote": {
+    "message": "Đính kèm tệp đã tải xuống vào báo cáo lỗi: tệp được đọc theo thứ tự các sự việc diễn ra."
+  },
+  "historyTitle": {
+    "message": "Lịch sử"
+  },
+  "historySub": {
+    "message": "Những gì đã đi qua, nhận được hoặc bỏ lỡ. Được lưu lại vào lúc mỗi ưu đãi kết thúc, nên vẫn còn sau khi danh mục bị dọn."
+  },
+  "historyTaken": {
+    "message": "đã nhận"
+  },
+  "historyMissed": {
+    "message": "đã bỏ lỡ"
+  },
+  "historyUnknown": {
+    "message": "chưa rõ"
+  },
+  "historySearch": {
+    "message": "Tìm theo tên"
+  },
+  "historyRefresh": {
+    "message": "Làm mới"
+  },
+  "historyDownload": {
+    "message": "Tải CSV"
+  },
+  "historyGame": {
+    "message": "Trò chơi"
+  },
+  "historyStore": {
+    "message": "Cửa hàng"
+  },
+  "historyOutcome": {
+    "message": "Kết quả"
+  },
+  "historyRate": {
+    "message": "$1% ưu đãi đã xét kết thúc ở tài khoản của bạn. Bỏ lỡ: trị giá $2."
+  },
+  "historyRateNone": {
+    "message": "Chưa có gì kết thúc. Hãy quay lại khi một ưu đãi đã chạy hết."
+  },
+  "historyEmpty": {
+    "message": "Chưa có ưu đãi nào kết thúc kể từ khi cài phiên bản này."
+  },
+  "historyNoMatch": {
+    "message": "Không có mục nào khớp với các bộ lọc này."
+  },
+  "historyNote": {
+    "message": "Chỉ đọc. Giữ 1000 ưu đãi đã kết thúc gần nhất."
+  },
+  "historyRecurring": {
+    "message": "Những gì quay lại"
+  },
+  "historyRecurringSub": {
+    "message": "Các tựa game mà tiện ích này đã thấy được tặng nhiều hơn một lần. Những trò này bạn có thể đợi thay vì mua."
+  },
+  "historyTimes": {
+    "message": "Số lần"
+  },
+  "historyLastSeen": {
+    "message": "Thấy lần cuối"
+  },
+  "openJournal": {
+    "message": "Nhật ký theo dõi"
+  },
+  "navJournal": {
+    "message": "Nhật ký"
+  },
+  "dashboardOpen": {
+    "message": "Mở toàn kích thước, trong một thẻ"
+  },
+  "dashboardTitle": {
+    "message": "Free Games — bảng điều khiển"
+  },
+  "openHistory": {
+    "message": "Lịch sử"
+  },
+  "canaryStreak": {
+    "message": "Lỗi liên tiếp: $1"
+  },
+  "canaryAck": {
+    "message": "Đã xem"
+  },
+  "canaryHint": {
+    "message": "Nhiều khả năng cửa hàng này đã đổi trang. Việc nhận được thử lại với khoảng nghỉ tăng dần; thông báo ở trên nêu những gì bộ máy không tìm thấy."
+  },
+  "teachAsk": {
+    "message": "Lẽ ra phải bấm nút nào?"
+  },
+  "teachRefused": {
+    "message": "Nhãn này nhắc đến tiền. Không thể học nhãn này."
+  },
+  "teachLearned": {
+    "message": "Đã học: $1."
+  },
+  "teachForget": {
+    "message": "quên"
+  },
+  "syncCodesLabel": {
+    "message": "Sao lưu các mã đang chờ của tôi"
+  },
+  "syncCodesHint": {
+    "message": "Sao chép chúng vào tài khoản trình duyệt của bạn để cài lại vẫn lấy lại được. Không sao chép gì khác."
+  },
+  "syncCodesState": {
+    "message": "Đã sao lưu $1 mã"
+  },
+  "syncCodesEmpty": {
+    "message": "Chưa sao lưu gì."
+  },
+  "syncLibraryLabel": {
+    "message": "Nhận diện các trò đã nhận của tôi trên những máy tính khác của tôi"
+  },
+  "syncLibraryHint": {
+    "message": "Sao chép tên và cửa hàng của mỗi trò đã nhận vào tài khoản trình duyệt của bạn, để máy tính khác không mở lại những gì đã nhận. Hãy bật ở từng máy tính; tắt đi sẽ xóa bản sao."
+  },
+  "syncLibraryState": {
+    "message": "$1 trò chơi được chia sẻ với các máy tính khác của bạn"
+  },
+  "syncLibraryEmpty": {
+    "message": "Chưa chia sẻ gì."
+  },
+  "syncUnavailable": {
+    "message": "Trình duyệt này không có bộ nhớ đồng bộ."
+  },
+  "durationSeconds": {
+    "message": "$1 giây"
+  },
+  "sentinelTitle": {
+    "message": "Theo dõi dự phòng"
+  },
+  "sentinelSub": {
+    "message": "Một hoặc nhiều nguồn tìm kiếm đã lỗi ba lần liên tiếp. Khi thẻ này còn mở, nó thử lại chúng theo một đồng hồ đáng tin cậy — điều mà trình theo dõi nền không làm được, vì sau ba lần lỗi một nguồn sẽ ngủ nhiều giờ. Hãy đóng thẻ và mọi thứ trở lại bình thường."
+  },
+  "sentinelWhy": {
+    "message": "Vì sao thẻ này đang mở"
+  },
+  "sentinelJournal": {
+    "message": "Trình theo dõi đang làm gì"
+  },
+  "sentinelNote": {
+    "message": "Đây không bao giờ trở thành chế độ mặc định. Không gì ở đây tạm dừng việc theo dõi thông thường, và đóng thẻ — hay cả trình duyệt — không để lại gì cần dọn."
+  },
+  "sentinelTryNow": {
+    "message": "Thử lại ngay"
+  },
+  "sentinelClose": {
+    "message": "Đóng"
+  },
+  "sentinelTrying": {
+    "message": "Đang thử lại…"
+  },
+  "sentinelNextTry": {
+    "message": "Lần thử tiếp theo sau $1"
+  },
+  "sentinelAttempts": {
+    "message": "$1 lần thử kể từ khi mở"
+  },
+  "sentinelRecovered": {
+    "message": "$1 đã hoạt động lại. Việc theo dõi thông thường lại đủ dùng — bạn có thể đóng thẻ này."
+  },
+  "sentinelNothingFailing": {
+    "message": "Không có nguồn nào đang lỗi. Không có gì để ép, và không có gì đang được yêu cầu."
+  },
+  "sentinelStillFailing": {
+    "message": "Lỗi liên tiếp: $1"
+  },
+  "sentinelBack": {
+    "message": "đã hoạt động lại"
+  },
+  "sentinelLastSuccess": {
+    "message": "Lần thành công gần nhất: $1"
+  },
+  "sentinelNeverSucceeded": {
+    "message": "Chưa từng thành công."
+  },
+  "openSentinel": {
+    "message": "Theo dõi dự phòng"
+  },
+  "sentinelBanner": {
+    "message": "$1 cứ liên tục lỗi"
+  },
+  "sentinelBannerHint": {
+    "message": "Sau ba lần lỗi, một nguồn sẽ ngủ nhiều giờ. Thẻ dự phòng thử lại nó trong khi bạn theo dõi."
+  },
+  "openCollection": {
+    "message": "Bộ sưu tập của tôi"
+  },
+  "collectionTitle": {
+    "message": "Bộ sưu tập của tôi"
+  },
+  "collectionSub": {
+    "message": "Mọi thứ bạn sở hữu trên Steam, GOG và Epic, đọc bằng phiên đăng nhập của chính bạn và chỉ đọc, cộng với những gì tiện ích đã nhận. Không có gì rời khỏi trình duyệt, và không có gì được đọc cho đến khi bạn yêu cầu."
+  },
+  "collectionTitles": {
+    "message": "Tựa game"
+  },
+  "collectionDuplicates": {
+    "message": "Trên nhiều cửa hàng"
+  },
+  "collectionClaimed": {
+    "message": "Do tiện ích nhận"
+  },
+  "collectionSearch": {
+    "message": "Tìm một trò chơi"
+  },
+  "collectionAllStores": {
+    "message": "Tất cả cửa hàng"
+  },
+  "collectionKindLabel": {
+    "message": "Loại"
+  },
+  "collectionKindGames": {
+    "message": "Trò chơi"
+  },
+  "collectionKindDlc": {
+    "message": "DLC"
+  },
+  "collectionKindAll": {
+    "message": "Tất cả"
+  },
+  "collectionSortLabel": {
+    "message": "Thứ tự"
+  },
+  "collectionSortTitle": {
+    "message": "Theo tên"
+  },
+  "collectionSortSince": {
+    "message": "Mới nhất trước"
+  },
+  "collectionSortStores": {
+    "message": "Có trên nhiều cửa hàng nhất"
+  },
+  "collectionDuplicatesOnly": {
+    "message": "Chỉ bản trùng"
+  },
+  "collectionImportAll": {
+    "message": "Nhập tất cả"
+  },
+  "collectionImport": {
+    "message": "Nhập"
+  },
+  "collectionReimport": {
+    "message": "Nhập lại"
+  },
+  "collectionImporting": {
+    "message": "Đang nhập…"
+  },
+  "collectionBusy": {
+    "message": "Đang có một lượt nhập chạy."
+  },
+  "collectionCopyReport": {
+    "message": "Sao chép báo cáo"
+  },
+  "collectionReportCopied": {
+    "message": "Đã sao chép"
+  },
+  "collectionCopyFailed": {
+    "message": "Sao chép bị từ chối"
+  },
+  "collectionSignIn": {
+    "message": "Đăng nhập"
+  },
+  "collectionNever": {
+    "message": "Chưa từng nhập"
+  },
+  "collectionStateOk": {
+    "message": "Đã nhập $1"
+  },
+  "collectionStateLoggedOut": {
+    "message": "Chưa đăng nhập: hãy đăng nhập rồi nhập lại."
+  },
+  "collectionStateShape": {
+    "message": "Phản hồi bất ngờ: hãy sao chép báo cáo và gửi đi, nó sẽ cho biết điều gì đã đổi."
+  },
+  "collectionStateError": {
+    "message": "Thất bại: $1"
+  },
+  "collectionStateStale": {
+    "message": "Lượt nhập bị gián đoạn: hãy nhập lại."
+  },
+  "collectionKept": {
+    "message": "Vẫn đang hiển thị danh sách từ $1."
+  },
+  "collectionAmazonState": {
+    "message": "Chỉ những gì tiện ích đã nhận: thư viện riêng của Amazon chưa được đọc."
+  },
+  "collectionColTitle": {
+    "message": "Trò chơi"
+  },
+  "collectionColStores": {
+    "message": "Cửa hàng"
+  },
+  "collectionColSince": {
+    "message": "Từ"
+  },
+  "collectionEmpty": {
+    "message": "Chưa có gì: hãy nhập một cửa hàng ở trên."
+  },
+  "collectionNoMatch": {
+    "message": "Không có trò nào khớp."
+  },
+  "collectionNote": {
+    "message": "Steam: các trò đã sở hữu và tên công khai của chúng. GOG: danh sách trò của tài khoản bạn. Epic: lịch sử đơn hàng của bạn, gồm cả trò miễn phí (DLC ở đó trông như một trò chơi). Một tựa game có ở hai cửa hàng được ghép theo tên: đó là gợi ý, không phải bằng chứng, và không gì dùng nó để quyết định việc nhận. Tuy nhiên, những gì cửa hàng nói bạn sở hữu sẽ ngăn ưu đãi của nó bị mở lại: theo mã định danh chính xác, không bao giờ theo tên."
+  },
+  "mirrorRead": {
+    "message": "Đọc thời gian chơi trên Steam"
+  },
+  "mirrorReading": {
+    "message": "Đang đọc thời gian chơi trên Steam của bạn..."
+  },
+  "mirrorDenied": {
+    "message": "Quyền bị từ chối. Không đọc gì cả."
+  },
+  "mirrorDone": {
+    "message": "Đã đọc $1 trò chơi."
+  },
+  "mirrorFailed": {
+    "message": "Không đọc được: $1"
+  },
+  "bridgeSend": {
+    "message": "Gửi đến cầu nối cục bộ"
+  },
+  "bridgeSending": {
+    "message": "Đang gửi đến cầu nối cục bộ..."
+  },
+  "bridgeDenied": {
+    "message": "Quyền bị từ chối. Không gửi gì cả."
+  },
+  "bridgeDone": {
+    "message": "Đã ghi vào $1"
+  },
+  "bridgeFailed": {
+    "message": "Không kết nối được cầu nối: $1"
+  },
+  "backlogColStatus": {
+    "message": "Backlog"
+  },
+  "backlogFilterLabel": {
+    "message": "Lọc theo trạng thái backlog"
+  },
+  "backlogAll": {
+    "message": "Mọi trạng thái"
+  },
+  "backlogUntouched": {
+    "message": "Chưa đặt"
+  },
+  "backlogToTry": {
+    "message": "Muốn thử"
+  },
+  "backlogPlaying": {
+    "message": "Đang chơi"
+  },
+  "backlogDone": {
+    "message": "Đã xong"
+  },
+  "backlogDropped": {
+    "message": "Đã bỏ"
+  },
+  "backlogSurprise": {
+    "message": "Chọn giúp tôi"
+  },
+  "backlogNothingToTry": {
+    "message": "Chưa có trò nào được đánh dấu muốn thử."
+  },
+  "backlogPicked": {
+    "message": "Tối nay: $1"
+  },
+  "collectionUntitled": {
+    "message": "Chưa có tên (#$1)"
+  },
+  "collectionClaimedTag": {
+    "message": "do tiện ích nhận"
+  },
+  "collectionLaunch": {
+    "message": "Chạy trong Steam"
+  },
+  "steamAutoLabel": {
+    "message": "Cả Steam"
+  },
+  "steamAutoHint": {
+    "message": "Mặc định tắt: thỏa thuận của Steam cấm điều này"
+  },
+  "steamAutoWarn": {
+    "message": "Thỏa thuận đăng ký của Steam (mục 4.C) cấm các tập lệnh tương tác với Steam, và Valve có thể đóng tài khoản vì điều đó mà không báo trước (4.D). Tiện ích chỉ thêm những ưu đãi mà chính Steam đánh dấu là miễn phí để giữ, mỗi chu kỳ một cái và chậm rãi, nhưng rủi ro vẫn còn nguyên và liên quan đến toàn bộ tài khoản Steam của bạn."
+  },
+  "steamAutoAccept": {
+    "message": "Vẫn bật"
+  },
+  "steamAutoCancel": {
+    "message": "Hủy"
+  },
+  "storeSteamAuto": {
+    "message": "tự động, tự chịu rủi ro"
+  },
+  "sessionsCheck": {
+    "message": "Kiểm tra phiên đăng nhập"
+  },
+  "sessionsChecking": {
+    "message": "Đang kiểm tra..."
+  },
+  "sessionsChecked": {
+    "message": "đã kiểm tra $1"
+  },
+  "sessionsNever": {
+    "message": "chưa từng kiểm tra"
+  },
+  "sessionIn": {
+    "message": "đã đăng nhập"
+  },
+  "sessionOut": {
+    "message": "đã đăng xuất"
+  },
+  "sessionUnknown": {
+    "message": "không rõ"
+  },
+  "sessionNever": {
+    "message": "chưa kiểm tra"
+  },
+  "sessionSignIn": {
+    "message": "Đăng nhập"
+  },
+  "densityLabel": {
+    "message": "Mật độ"
+  },
+  "densityCosy": {
+    "message": "Thoải mái"
+  },
+  "densityCompact": {
+    "message": "Gọn"
+  },
+  "dryRunButton": {
+    "message": "Thử nhận"
+  },
+  "dryRunRunning": {
+    "message": "Đang thử..."
+  },
+  "dryRunHint": {
+    "message": "Mở ở chế độ nền trang của một trò miễn phí từ mỗi cửa hàng và kiểm tra tiện ích có tìm đúng nút ở đó không. Không bấm gì cả."
+  },
+  "dryRunWhen": {
+    "message": "đã thử $1"
+  },
+  "dryRunNever": {
+    "message": "chưa từng thử"
+  },
+  "dryRunStopped": {
+    "message": "Dừng khẩn cấp đang bật: không mở gì cả."
+  },
+  "dryRunNoStore": {
+    "message": "Không có cửa hàng để thử: không cửa hàng nào bạn theo dõi được nhận tự động."
+  },
+  "dryStateReady": {
+    "message": "đã tìm thấy nút"
+  },
+  "dryStateOwned": {
+    "message": "đã nhận ra trang"
+  },
+  "dryStateLogin": {
+    "message": "cần đăng nhập"
+  },
+  "dryStateChallenge": {
+    "message": "kiểm tra robot"
+  },
+  "dryStateNoButton": {
+    "message": "không có nút"
+  },
+  "dryStateRefused": {
+    "message": "bị từ chối"
+  },
+  "dryStateWrongPage": {
+    "message": "sai trang"
+  },
+  "dryStateNothing": {
+    "message": "không có gì để thử"
+  },
+  "dryStateError": {
+    "message": "thử thất bại"
+  },
+  "dryStateRunning": {
+    "message": "đang thử..."
+  },
+  "dryTextReady": {
+    "message": "Trên $2 sẽ bấm “$1”."
+  },
+  "dryTextOwned": {
+    "message": "$1 đã có trong thư viện của bạn, và trang cũng nói vậy như dự kiến."
+  },
+  "dryTextLogin": {
+    "message": "Hãy đăng nhập cửa hàng này rồi chạy thử lại."
+  },
+  "dryTextChallenge": {
+    "message": "Cửa hàng đang hiển thị kiểm tra bảo mật: hãy tự mở nó một lần."
+  },
+  "dryTextNoButton": {
+    "message": "Không có nút quen thuộc trên trang của $1. Có lẽ cửa hàng đã đổi trang."
+  },
+  "dryTextRefused": {
+    "message": "Nút “$1” sẽ bị các kiểm tra an toàn từ chối."
+  },
+  "dryTextWrongPage": {
+    "message": "Liên kết của $1 không dẫn đến trang cửa hàng."
+  },
+  "dryTextNothing": {
+    "message": "Hiện cửa hàng này không có trò miễn phí nào."
+  },
+  "dryTextError": {
+    "message": "Bài thử chưa hoàn tất: $1"
+  },
+  "dryErrorNoAnswer": {
+    "message": "trang không phản hồi."
+  },
+  "dryErrorLoad": {
+    "message": "trang chưa tải xong."
+  },
+  "dryErrorSteamAge": {
+    "message": "Steam đang hỏi tuổi của bạn. Hãy tự mở trang một lần."
+  },
+  "dryErrorEngineAbsent": {
+    "message": "tiện ích chưa khởi động trên trang."
+  },
+  "dryErrorEngineSilent": {
+    "message": "tiện ích không phản hồi trên trang."
+  },
+  "drySeen": {
+    "message": "Các nút đã thấy: $1"
+  },
+  "justNow": {
+    "message": "vừa xong"
+  },
+  "recapLabel": {
+    "message": "Bản tóm tắt tối thứ Năm"
+  },
+  "recapHint": {
+    "message": "Mỗi tuần một lần, sau các trò mới của Epic: đã nhận gì, còn gì dành cho bạn, đã bỏ lỡ gì"
+  },
+  "phoneRecapLabel": {
+    "message": "Cả bản tóm tắt tối thứ Năm"
+  },
+  "recapTitle": {
+    "message": "Tuần trò chơi miễn phí của bạn"
+  },
+  "recapTitleOne": {
+    "message": "Tuần của bạn: đã nhận 1 trò chơi"
+  },
+  "recapTitleMany": {
+    "message": "Tuần của bạn: đã nhận $1 trò chơi"
+  },
+  "recapClaimed": {
+    "message": "Đã nhận: $1"
+  },
+  "recapClaimedWorth": {
+    "message": "Đã nhận: $1 (trị giá $2)"
+  },
+  "recapManual": {
+    "message": "Để bạn nhận: $1"
+  },
+  "recapMissed": {
+    "message": "Bỏ lỡ: $1"
+  },
+  "recapNext": {
+    "message": "Sắp tới: $1"
+  },
+  "wishGogTitle": {
+    "message": "Có trong danh sách mong muốn GOG của bạn: hãy xóa nó ở đó, nếu không nó sẽ quay lại ở lần nhập tiếp theo"
+  },
+  "cmdOpenPopup": {
+    "message": "Mở tiện ích"
+  },
+  "cmdOpenDashboard": {
+    "message": "Mở bảng điều khiển"
+  },
+  "cmdCheckNow": {
+    "message": "Kiểm tra trò chơi miễn phí"
+  },
+  "shortcutsHint": {
+    "message": "Chúng hoạt động trên mọi trang của trình duyệt. Việc kiểm tra chạy nền: trò mới sẽ đến dưới dạng thông báo."
+  },
+  "shortcutsEdit": {
+    "message": "Đổi phím tắt"
+  },
+  "shortcutNone": {
+    "message": "chưa đặt"
+  },
+  "shortcutsCount": {
+    "message": "Đang bật $1"
+  },
+  "phoneServiceLabel": {
+    "message": "Dịch vụ"
+  },
+  "phoneUrlLabelDiscord": {
+    "message": "Địa chỉ webhook Discord"
+  },
+  "phoneTokenLabelTelegram": {
+    "message": "Mã thông báo bot (từ @BotFather)"
+  },
+  "phoneChatLabel": {
+    "message": "Cuộc trò chuyện: ID số của bạn, hoặc @kênh"
+  },
+  "phoneSecretHintDiscord": {
+    "message": "Cài đặt kênh, Tích hợp, Webhook, Webhook mới, Sao chép URL. Ai biết địa chỉ này đều đăng được vào kênh: hãy giữ bí mật. Không bao giờ gửi mã đổi."
+  },
+  "phoneSecretHintTelegram": {
+    "message": "Tạo bot bằng @BotFather, gửi cho nó một tin nhắn, rồi nhập ID của bạn (@userinfobot cho bạn biết). Mã thông báo ở lại trong trình duyệt này. Không bao giờ gửi mã đổi."
+  },
+  "phoneInvalidDiscord": {
+    "message": "Địa chỉ không hợp lệ: phải là https://discord.com/api/webhooks/…"
+  },
+  "phoneInvalidTelegram": {
+    "message": "Cần cả mã thông báo bot lẫn cuộc trò chuyện"
+  },
+  "phoneSentTo": {
+    "message": "Đã gửi thử: hãy xem $1"
+  },
+  "chartTitle": {
+    "message": "Trò chơi đã nhận, theo từng tháng"
+  },
+  "chartTable": {
+    "message": "Hiển thị dạng bảng"
+  },
+  "chartOne": {
+    "message": "1 trò chơi"
+  },
+  "chartMany": {
+    "message": "$1 trò chơi"
+  },
+  "chartWorth": {
+    "message": "trị giá $1"
+  },
+  "chartMonth": {
+    "message": "Tháng"
+  },
+  "chartGames": {
+    "message": "Trò chơi"
+  },
+  "chartValue": {
+    "message": "Giá trị"
+  },
+  "codeRemindTitleOne": {
+    "message": "Mã $1 cần dùng $2"
+  },
+  "codeRemindTitleMany": {
+    "message": "$1 mã sắp cần dùng"
+  },
+  "codeRemindToday": {
+    "message": "hôm nay"
+  },
+  "codeRemindTomorrow": {
+    "message": "trước ngày mai"
+  },
+  "codeRemindDays": {
+    "message": "trong $1 ngày"
+  },
+  "codeRemindLine": {
+    "message": "$1: đổi trên $2 trước $3"
+  },
+  "codeRemindWhere": {
+    "message": "Mã nằm trong thẻ Mã."
+  },
+  "codeRemindWhereMany": {
+    "message": "Các mã nằm trong thẻ Mã."
+  },
+  "shortcutsInPopup": {
+    "message": "Trong cửa sổ bật lên:"
+  },
+  "importRestoredAll": {
+    "message": "Đã khôi phục: $1 trò đã nhận, $2 mã, thêm $3 mục mong muốn. Phần còn lại vốn đã có ở đây."
+  },
+  "weekendsTitle": {
+    "message": "Chơi thử miễn phí cuối tuần này"
+  },
+  "weekendsOpen": {
+    "message": "Mở $1 trên Steam"
+  },
+  "weekendsPrice": {
+    "message": "sau đó $1"
+  },
+  "weekendsPriceDiscount": {
+    "message": "-$1% · $2"
+  },
+  "weekendsUntil": {
+    "message": "đến $1"
+  },
+  "weekendsLabel": {
+    "message": "Cuối tuần miễn phí của Steam"
+  },
+  "weekendsToggleHint": {
+    "message": "Các trò chơi miễn phí trong vài ngày. Không có gì để giữ: tiện ích chỉ hiển thị chúng, không nhận."
+  },
+  "heroLabel": {
+    "message": "Đã tiết kiệm từ đầu"
+  },
+  "heroGamesOne": {
+    "message": "Đã nhận 1 trò chơi"
+  },
+  "heroGamesMany": {
+    "message": "Đã nhận $1 trò chơi"
+  },
+  "heroGamesPriced": {
+    "message": "Đã nhận $1 trò chơi, $2 trò có giá đã biết"
+  },
+  "heroThisMonth": {
+    "message": "+$1 tháng này"
+  },
+  "autoBackupLabel": {
+    "message": "Sao lưu tự động hằng tuần"
+  },
+  "autoBackupHint": {
+    "message": "Lưu vào Downloads/free-games-claimer, giữ 4 bản gần nhất. Xin Chrome quyền truy cập tải xuống."
+  },
+  "autoBackupState": {
+    "message": "Lần sao lưu gần nhất: $1 · số tệp đang giữ: $2"
+  },
+  "autoBackupNone": {
+    "message": "Chưa có bản sao lưu."
+  },
+  "autoBackupFailed": {
+    "message": "Lần thử gần nhất thất bại: $1. Sẽ thử lại sau vài giờ."
+  },
+  "autoBackupDone": {
+    "message": "Đã lưu bản sao lưu: $1"
+  },
+  "autoBackupRunning": {
+    "message": "Bản sao lưu đầu tiên…"
+  },
+  "autoBackupShow": {
+    "message": "Hiện tệp"
+  },
+  "steamScore1": {
+    "message": "Cực kỳ tiêu cực"
+  },
+  "steamScore2": {
+    "message": "Rất tiêu cực"
+  },
+  "steamScore3": {
+    "message": "Tiêu cực"
+  },
+  "steamScore4": {
+    "message": "Phần lớn tiêu cực"
+  },
+  "steamScore5": {
+    "message": "Hỗn hợp"
+  },
+  "steamScore6": {
+    "message": "Phần lớn tích cực"
+  },
+  "steamScore7": {
+    "message": "Tích cực"
+  },
+  "steamScore8": {
+    "message": "Rất tích cực"
+  },
+  "steamScore9": {
+    "message": "Cực kỳ tích cực"
+  },
+  "ratingShort": {
+    "message": "$1% tích cực"
+  },
+  "ratingLong": {
+    "message": "$1 · $2%"
+  },
+  "ratingTitle": {
+    "message": "Đánh giá Steam, mọi ngôn ngữ: $1 — $2% trong $3 đánh giá là tích cực"
+  },
+  "ratingLine": {
+    "message": "Steam: $1 ($2%)"
+  },
+  "ratingsLabel": {
+    "message": "Điểm Steam"
+  },
+  "ratingsHint": {
+    "message": "Người chơi Steam nghĩ gì, ngay cạnh mỗi trò miễn phí và trong thông báo của nó, kèm điểm “bẫy hay kèo hời?” (từ A đến D) và lý do. Đọc từ store.steampowered.com, không dùng cookie."
+  },
+  "ctxWishMenu": {
+    "message": "Báo cho tôi khi trò này miễn phí"
+  },
+  "ctxWishAdded": {
+    "message": "Đã thêm vào danh sách mong muốn của bạn: $1"
+  },
+  "ctxWishAlready": {
+    "message": "Đã có trong danh sách mong muốn của bạn: $1"
+  },
+  "ctxWishBody": {
+    "message": "Bạn sẽ được báo ngay khi nó miễn phí, ở bất kỳ cửa hàng nào bạn theo dõi."
+  },
+  "ctxWishFreeNow": {
+    "message": "Nó đang miễn phí trên $1!"
+  },
+  "ctxWishFailTitle": {
+    "message": "Không tìm thấy tên trò chơi"
+  },
+  "ctxWishFail": {
+    "message": "Không đọc được tên trò chơi trên trang này. Hãy thêm nó từ cửa sổ bật lên."
+  },
+  "shareButton": {
+    "message": "Sao chép danh sách"
+  },
+  "shareButtonTitle": {
+    "message": "Sao chép các trò đang hiển thị kèm liên kết, để dán vào Discord, WhatsApp hoặc bất cứ đâu"
+  },
+  "shareHeader": {
+    "message": "Trò miễn phí đang chờ nhận — $1"
+  },
+  "shareUntil": {
+    "message": "đến $1"
+  },
+  "shareNoEnd": {
+    "message": "không có ngày kết thúc"
+  },
+  "shareUpcoming": {
+    "message": "Sắp tới:"
+  },
+  "shareFrom": {
+    "message": "từ $1"
+  },
+  "shareWeekends": {
+    "message": "Chơi thử miễn phí cuối tuần này trên Steam:"
+  },
+  "verdictNeedsBase": {
+    "message": "cần có game gốc"
+  },
+  "historyChipAll": {
+    "message": "Tất cả"
+  },
+  "historyRecurringNone": {
+    "message": "Chưa có tựa game nào quay lại."
+  },
+  "vacationLabel": {
+    "message": "Chế độ kỳ nghỉ"
+  },
+  "vacationHint": {
+    "message": "Tắt tiếng thông báo, cảnh báo và điện thoại; việc nhận vẫn tiếp tục. Khi bạn trở về, một tin nhắn sẽ cho biết đã xảy ra gì."
+  },
+  "vacationDays": {
+    "message": "$1 ngày"
+  },
+  "vacationGo": {
+    "message": "Bắt đầu"
+  },
+  "vacationExtend": {
+    "message": "Gia hạn"
+  },
+  "vacationOn": {
+    "message": "Đang nghỉ đến $1: việc nhận vẫn tiếp tục, âm thầm."
+  },
+  "vacationBack": {
+    "message": "Tôi đã về"
+  },
+  "vacationBackTitle": {
+    "message": "Chào mừng trở lại!"
+  },
+  "vacationBackTitleOne": {
+    "message": "Chào mừng trở lại: đã nhận 1 trò chơi khi bạn vắng mặt"
+  },
+  "vacationBackTitleMany": {
+    "message": "Chào mừng trở lại: đã nhận $1 trò chơi khi bạn vắng mặt"
+  },
+  "vacationBackNothing": {
+    "message": "Không bỏ lỡ gì: không có ưu đãi nào đến rồi đi trong lúc bạn vắng mặt."
+  },
+  "omniDefault": {
+    "message": "Tìm “%s” trong Free Games"
+  },
+  "omniFree": {
+    "message": "$1 — miễn phí trên $2 đến $3"
+  },
+  "omniFreeNoEnd": {
+    "message": "$1 — đang miễn phí trên $2"
+  },
+  "omniSoon": {
+    "message": "$1 — miễn phí trên $2 từ $3"
+  },
+  "omniClaimed": {
+    "message": "$1 — đã nhận trên $2 vào $3"
+  },
+  "omniClaimedNoDate": {
+    "message": "$1 — đã nhận trên $2"
+  },
+  "omniOwned": {
+    "message": "$1 — đã có trong thư viện $2 của bạn"
+  },
+  "omniWished": {
+    "message": "$1 — có trong danh sách mong muốn của bạn: bạn sẽ được báo"
+  },
+  "omniAlsoYours": {
+    "message": "đã là của bạn"
+  },
+  "relayTitle": {
+    "message": "Chuyển tiếp qua điện thoại"
+  },
+  "relayIntro": {
+    "message": "Ứng dụng Android và tiện ích báo cho nhau biết mình nhận gì: bên nào đang bật sẽ nhận trò, bên kia không thử lại. Mã hóa đầu cuối, qua ntfy — không có máy chủ của chúng tôi."
+  },
+  "relayPair": {
+    "message": "Ghép nối điện thoại của tôi"
+  },
+  "relayScanHint": {
+    "message": "Trong ứng dụng: Cài đặt → Chuyển tiếp với PC → Quét. Không có camera dùng được? Hãy sao chép mã và dán vào ứng dụng."
+  },
+  "relayQrLabel": {
+    "message": "Mã QR ghép nối"
+  },
+  "relayCopy": {
+    "message": "Sao chép mã"
+  },
+  "relayCopied": {
+    "message": "Đã sao chép mã. Hãy dán vào ứng dụng, rồi giữ kín."
+  },
+  "relayDone": {
+    "message": "Xong"
+  },
+  "relayShowAgain": {
+    "message": "Hiện lại mã QR"
+  },
+  "relayUnpair": {
+    "message": "Hủy ghép nối"
+  },
+  "relayUnpairConfirm": {
+    "message": "Bấm lần nữa để hủy ghép nối"
+  },
+  "relayUnpaired": {
+    "message": "Đã hủy ghép nối. Hãy hủy cả trong ứng dụng: nó không còn nghe máy tính này nữa."
+  },
+  "relaySecretHint": {
+    "message": "Mã là chìa khóa của chuyển tiếp: đừng chia sẻ. Nó không bao giờ được đồng bộ hay đưa vào bản sao lưu."
+  },
+  "relayPairedOn": {
+    "message": "Đã ghép nối vào $1."
+  },
+  "relaySeen": {
+    "message": "Điện thoại phản hồi gần nhất $1."
+  },
+  "relayNeverSeen": {
+    "message": "Điện thoại chưa phản hồi: hãy quét mã trong ứng dụng."
+  },
+  "relayLastError": {
+    "message": "Sự cố gần nhất: $1."
+  },
+  "relayDenied": {
+    "message": "Không truy cập được ntfy.sh thì chuyển tiếp không hoạt động."
+  },
+  "relayOnSay": {
+    "message": "đã ghép nối"
+  },
+  "relayOffSay": {
+    "message": "tắt"
+  },
+  "relayConfirmed": {
+    "message": "Đã ghép nối điện thoại: giờ chúng trao đổi với nhau."
+  },
+  "guardHeading": {
+    "message": "Đã là của bạn"
+  },
+  "guardIntro": {
+    "message": "Mua ở đây sẽ tạo ra bản trùng. Tiện ích chỉ biết những gì nó đã nhận, điện thoại đã nhận và Bộ sưu tập của tôi đã nhập."
+  },
+  "guardClaimedOn": {
+    "message": "trên $1 — đã nhận trên $2"
+  },
+  "guardClaimedByPhone": {
+    "message": "trên $1 — điện thoại đã nhận trên $2"
+  },
+  "guardOwnedSince": {
+    "message": "trên $1 — có trong thư viện của bạn từ $2"
+  },
+  "guardOwned": {
+    "message": "trên $1 — có trong thư viện của bạn"
+  },
+  "guardSitesTitle": {
+    "message": "Kiểm tra bản trùng."
+  },
+  "guardSitesHint": {
+    "message": "Trên trang trò chơi của Epic, GOG và Steam, một biểu ngữ cho biết khi trò trả phí đã là của bạn ở nơi khác. Cả trên các cửa hàng này:"
+  },
+  "guardDenied": {
+    "message": "Không truy cập được cửa hàng này thì việc kiểm tra không đọc được các trang của nó."
+  },
+  "guardOn": {
+    "message": "$1: các trang trò chơi giờ cảnh báo về bản trùng."
+  },
+  "timecodeLabel": {
+    "message": "Lần kết thúc tới"
+  },
+  "timecodeDays": {
+    "message": "$1 ngày"
+  },
+  "stampClaimed": {
+    "message": "Đã nhận"
+  },
+  "phoneChallengeHere": {
+    "message": "Chạm để hoàn tất trên điện thoại."
+  },
+  "phoneLastChanceTitle": {
+    "message": "Cơ hội cuối: $1"
+  },
+  "scanButton": {
+    "message": "Trang này"
+  },
+  "scanButtonTitle": {
+    "message": "Các trò được nhắc trên trang đang mở, và những gì bạn có trong đó"
+  },
+  "scanTitle": {
+    "message": "Trên trang này"
+  },
+  "scanNone": {
+    "message": "Không nhận ra trò chơi nào trên trang này."
+  },
+  "scanBlocked": {
+    "message": "Không đọc được trang này: đó là trang của trình duyệt hoặc cửa hàng tiện ích."
+  },
+  "scanFree": {
+    "message": "Miễn phí ngay bây giờ"
+  },
+  "scanWished": {
+    "message": "Đã mong muốn"
+  },
+  "scanUnknown": {
+    "message": "Chưa phải của bạn"
+  },
+  "scanOwned": {
+    "message": "Đã là của bạn"
+  },
+  "scanWish": {
+    "message": "Mong muốn"
+  },
+  "scanOpen": {
+    "message": "Trang"
+  },
+  "scanClaim": {
+    "message": "Nhận"
+  },
+  "scanFromText": {
+    "message": "được nhắc trong văn bản"
+  },
+  "dlcTitle": {
+    "message": "DLC miễn phí cho các trò Steam của bạn"
+  },
+  "dlcHint": {
+    "message": "Tìm thấy trong Bộ sưu tập của tôi. Steam chỉ thêm chúng từ ứng dụng của mình: trên trang, bấm “Tải xuống”."
+  },
+  "dlcFor": {
+    "message": "cho $1"
+  },
+  "dlcOpen": {
+    "message": "Mở"
+  },
+  "dlcOpenTitle": {
+    "message": "Trang Steam: “Tải xuống” sẽ thêm nó qua ứng dụng Steam"
+  },
+  "dlcHide": {
+    "message": "Ẩn"
+  },
+  "dlcFoundOne": {
+    "message": "Một DLC miễn phí cho $1"
+  },
+  "dlcFoundMany": {
+    "message": "$1 DLC miễn phí cho các trò Steam của bạn"
+  },
+  "dlcFoundBody": {
+    "message": "$1 -- trong cửa sổ bật lên, “DLC miễn phí cho các trò Steam của bạn”."
+  },
+  "dlcLabel": {
+    "message": "DLC miễn phí cho các trò Steam của tôi"
+  },
+  "dlcToggleHint": {
+    "message": "Tìm nhẹ nhàng trong các trò Steam ở Bộ sưu tập của tôi; Steam thêm chúng từ ứng dụng của mình."
+  },
+  "yearButton": {
+    "message": "Năm của tôi dưới dạng ảnh"
+  },
+  "yearPick": {
+    "message": "Năm"
+  },
+  "yearTitle": {
+    "message": "$1 của tôi"
+  },
+  "yearSubtitle": {
+    "message": "về trò chơi miễn phí"
+  },
+  "yearValueLabel": {
+    "message": "Giá trị đã nhận"
+  },
+  "yearGamesOne": {
+    "message": "1 trò chơi"
+  },
+  "yearGamesMany": {
+    "message": "$1 trò chơi"
+  },
+  "yearTop": {
+    "message": "Đắt nhất"
+  },
+  "yearBestMonth": {
+    "message": "Tháng tốt nhất: $1, $2 trò chơi"
+  },
+  "yearBestRated": {
+    "message": "Được đánh giá cao nhất: $1, $2 % trên Steam"
+  },
+  "yearPhone": {
+    "message": "Điện thoại đã nhận $1"
+  },
+  "yearFooter": {
+    "message": "Nhận bằng Free Games Auto-Claimer"
+  },
+  "yearDownload": {
+    "message": "Tải xuống"
+  },
+  "yearCopy": {
+    "message": "Sao chép ảnh"
+  },
+  "yearCopied": {
+    "message": "Đã sao chép ảnh"
+  },
+  "yearCopyFailed": {
+    "message": "Không sao chép được: hãy tải xuống"
+  },
+  "yearEmpty": {
+    "message": "Năm đó không nhận trò nào."
+  },
+  "wishesTitle": {
+    "message": "Mong muốn của bạn"
+  },
+  "oddsHint": {
+    "message": "Khả năng nó miễn phí: ước tính từ những gì tiện ích đã thấy, nhà phát hành và trang Steam. Không phải lời hứa."
+  },
+  "oddsHigh": {
+    "message": "Khả năng cao"
+  },
+  "oddsMedium": {
+    "message": "Có khả năng"
+  },
+  "oddsLow": {
+    "message": "Khả năng thấp"
+  },
+  "oddsUnknown": {
+    "message": "Chưa rõ"
+  },
+  "oddsF2p": {
+    "message": "Đã miễn phí"
+  },
+  "oddsGivenBefore": {
+    "message": "đã được tặng $1 lần"
+  },
+  "oddsGivenBeforeOn": {
+    "message": "đã được tặng $1 lần, lần gần nhất vào $2 ngày $3"
+  },
+  "oddsPublisherGave": {
+    "message": "$1 đã tặng $2 trò"
+  },
+  "oddsUnreleased": {
+    "message": "chưa phát hành"
+  },
+  "oddsRecent": {
+    "message": "phát hành chưa đầy một năm"
+  },
+  "oddsOld": {
+    "message": "phát hành cách đây $1 năm"
+  },
+  "oddsExpensive": {
+    "message": "giá niêm yết cao ($1)"
+  },
+  "oddsCheap": {
+    "message": "giá niêm yết vừa phải ($1)"
+  },
+  "oddsFreeToPlay": {
+    "message": "nó vốn đã miễn phí để chơi"
+  },
+  "wishRemove": {
+    "message": "Xóa khỏi mong muốn"
+  },
+  "wishesMore": {
+    "message": "+ $1 nữa, trong bảng điều khiển"
+  },
+  "oddsPending": {
+    "message": "Chưa đọc trang Steam"
+  },
+  "oddsNotOnSteam": {
+    "message": "không tìm thấy trên Steam với tên này"
+  },
+  "backlogNotForMe": {
+    "message": "Không dành cho tôi"
+  },
+  "tonightTitle": {
+    "message": "Tối nay tôi chơi…"
+  },
+  "tonightHint": {
+    "message": "Một trò trong đống chưa chạy của bạn, vừa với thời gian bạn có: chọn theo điểm Steam, thể thức mà người chơi Steam gán cho nó và, nếu bạn muốn, theo Steam Deck."
+  },
+  "tonightTimeLabel": {
+    "message": "Tối nay tôi có"
+  },
+  "tonightHour": {
+    "message": "1 giờ"
+  },
+  "tonightEvening": {
+    "message": "Một buổi tối"
+  },
+  "tonightWeekend": {
+    "message": "Một cuối tuần"
+  },
+  "tonightAny": {
+    "message": "Bất kỳ"
+  },
+  "tonightDeckOnly": {
+    "message": "Trên Steam Deck"
+  },
+  "tonightKicker": {
+    "message": "Tối nay"
+  },
+  "tonightLaunch": {
+    "message": "Chạy trong Steam"
+  },
+  "tonightOpen": {
+    "message": "Xem trang"
+  },
+  "tonightPlaying": {
+    "message": "Tôi đang chơi"
+  },
+  "tonightPlayingTitle": {
+    "message": "Đánh dấu là “Đang chơi” trong Bộ sưu tập của tôi."
+  },
+  "tonightAnother": {
+    "message": "Trò khác"
+  },
+  "tonightOther": {
+    "message": "Chọn trò khác"
+  },
+  "tonightNotForMe": {
+    "message": "Không dành cho tôi"
+  },
+  "tonightNotForMeTitle": {
+    "message": "Sẽ không gợi ý lại. Có thể hoàn tác trong Bộ sưu tập của tôi."
+  },
+  "tonightStarted": {
+    "message": "Chơi vui nhé! Nó là “Đang chơi” trong Bộ sưu tập của tôi."
+  },
+  "tonightDropped": {
+    "message": "“$1” sẽ không được gợi ý lại."
+  },
+  "tonightWrapped": {
+    "message": "Bạn đã xem hết: bắt đầu lại."
+  },
+  "tonightEmptyFilter": {
+    "message": "Không có gì trong đống của bạn phù hợp: hãy thử thời gian khác, hoặc bỏ Steam Deck hay nhiều người chơi."
+  },
+  "tonightReading": {
+    "message": "Trang Steam của nó sẽ được đọc ở lượt sau: điểm, thể thức, Steam Deck."
+  },
+  "tonightToTry": {
+    "message": "Bạn đã đặt là “muốn thử”"
+  },
+  "tonightNever": {
+    "message": "Chưa từng chạy, theo Steam"
+  },
+  "tonightShort": {
+    "message": "Ngắn, theo người chơi Steam"
+  },
+  "tonightSessions": {
+    "message": "Các lượt chơi ngắn"
+  },
+  "tonightLong": {
+    "message": "Một chặng dài"
+  },
+  "tonightRating": {
+    "message": "$1% tích cực trên Steam"
+  },
+  "tonightDeckVerified": {
+    "message": "Steam Deck đã xác minh"
+  },
+  "tonightDeckPlayable": {
+    "message": "Chơi được trên Steam Deck"
+  },
+  "tonightLabel": {
+    "message": "Tối nay tôi chơi…"
+  },
+  "tonightToggleHint": {
+    "message": "Đọc, không dùng cookie, điểm, thể thức và trạng thái Steam Deck của các trò trong đống của bạn."
+  },
+  "stampOwned": {
+    "message": "Đã là của bạn"
+  },
+  "stampSkipped": {
+    "message": "Đã bỏ qua"
+  },
+  "stampFailed": {
+    "message": "Thất bại"
+  },
+  "stampWaiting": {
+    "message": "Đang chờ"
+  },
+  "stampMissed": {
+    "message": "Đã bỏ lỡ"
+  },
+  "stampUnknown": {
+    "message": "Không chắc"
+  },
+  "tonightCoopOnly": {
+    "message": "Chơi cùng người khác"
+  },
+  "tonightCoop": {
+    "message": "Chơi được cùng người khác"
+  },
+  "notifySecondChanceTitle": {
+    "message": "Cơ hội thứ hai: $1"
+  },
+  "notifySecondChanceLine": {
+    "message": "Bạn đã không nhận được nó vào $1 ($2)."
+  },
+  "tagSecondChance": {
+    "message": "Cơ hội 2"
+  },
+  "tagForYou": {
+    "message": "Dành cho bạn"
+  },
+  "tasteLine": {
+    "message": "Gần với gu của bạn: $1."
+  },
+  "tasteLineBare": {
+    "message": "Gần với gu của bạn."
+  },
+  "tonightTaste": {
+    "message": "Trò hợp gu bạn: $1"
+  },
+  "tonightTasteBare": {
+    "message": "Trò hợp gu bạn"
+  },
+  "tasteLabel": {
+    "message": "Gu của bạn"
+  },
+  "tasteHint": {
+    "message": "Nhận ra các ưu đãi giống những trò bạn thích (chơi nhiều nhất, đã xong, để dành), dựa trên thẻ của người chơi Steam. Đọc không dùng cookie: chỉ có số hiệu trò chơi."
+  },
+  "tgBtnGame": {
+    "message": "Xem trò chơi"
+  },
+  "tgBtnRedeem": {
+    "message": "Đổi mã"
+  },
+  "tgBtnOpen": {
+    "message": "Mở trang"
+  },
+  "tasteQuietLabel": {
+    "message": "Im lặng thông minh"
+  },
+  "tasteQuietHint": {
+    "message": "Một trò mới không hợp gu bạn sẽ chờ bản tóm tắt hằng ngày thay vì báo ngay. Mong muốn của bạn, cơ hội thứ hai và những gì hợp gu sẽ báo ngay; khi còn phân vân, nó vẫn báo. Cần bật “Gu của bạn”."
+  },
+  "sessionAutoLabel": {
+    "message": "Tự kiểm tra các phiên đăng nhập"
+  },
+  "sessionAutoHint": {
+    "message": "Mỗi 4 giờ, chạy nền. Với Steam và Epic, trang tài khoản được mở thoáng qua trong một cửa sổ thu nhỏ: không bấm gì cả."
+  },
+  "engNotifyLearned": {
+    "message": "Đã học “$1” trên $2: việc nhận sẽ được thử lại."
+  },
+  "notifyTeachTitle": {
+    "message": "Chỉ cho tôi nút bấm"
+  },
+  "notifyTeachBody": {
+    "message": "Tôi không nhận ra nút: trang đang mở. Hãy bấm nó một lần, hoặc cho tôi biết bạn đã có trò này. Tôi sẽ không hỏi lại."
+  },
+  "teachBanner": {
+    "message": "Free Games Claimer: tôi không nhận ra nút để nhận trò. Hãy bấm nó một lần và tôi sẽ nhớ — hoặc cho tôi biết bạn đã có trò này, hay nó không còn miễn phí."
+  },
+  "verdictTeach": {
+    "message": "cần chỉ nút bấm"
+  },
+  "teachAnswerOwned": {
+    "message": "Tôi đã có trò này"
+  },
+  "teachAnswerGone": {
+    "message": "Không còn miễn phí"
+  },
+  "verdictOwned": {
+    "message": "đã là của bạn"
+  },
+  "verdictGone": {
+    "message": "không còn gì để nhận"
+  },
+  "bargainGradeA": {
+    "message": "Hời thật sự"
+  },
+  "bargainGradeB": {
+    "message": "Ưu đãi tốt"
+  },
+  "bargainGradeC": {
+    "message": "Xem kỹ"
+  },
+  "bargainGradeD": {
+    "message": "Không phải ưu đãi thật"
+  },
+  "bargainGradeNone": {
+    "message": "Chưa chấm điểm"
+  },
+  "bargainTitle": {
+    "message": "Bẫy hay kèo hời? $1: $2"
+  },
+  "bargainLine": {
+    "message": "Kết luận $1: $2. $3"
+  },
+  "bargainFreeForever": {
+    "message": "Dù sao cũng miễn phí mãi mãi: không có lợi gì thêm."
+  },
+  "bargainDemo": {
+    "message": "Bản demo hoặc bản thử, không phải trò đầy đủ."
+  },
+  "bargainNotAGame": {
+    "message": "Không phải trò chơi (nhạc, video hoặc quảng cáo)."
+  },
+  "bargainRatedHigh": {
+    "message": "Được đánh giá rất cao trên Steam ($1% trong $2 đánh giá)."
+  },
+  "bargainRatedGood": {
+    "message": "Được đánh giá tốt trên Steam ($1% trong $2 đánh giá)."
+  },
+  "bargainRatedMixed": {
+    "message": "Đánh giá trái chiều trên Steam ($1% trong $2 đánh giá)."
+  },
+  "bargainRatedLow": {
+    "message": "Bị đánh giá thấp trên Steam ($1% trong $2 đánh giá)."
+  },
+  "bargainFewReviews": {
+    "message": "Chỉ có $1 đánh giá trên Steam: điểm chưa đáng tin."
+  },
+  "bargainValueConfirmed": {
+    "message": "Giá trị đã xác nhận: $1."
+  },
+  "bargainValueSmall": {
+    "message": "Giá trị nhỏ: $1."
+  },
+  "bargainValueUnconfirmed": {
+    "message": "Giá trị do trang bên thứ ba nêu ($1), chưa xác nhận."
+  },
+  "bargainInflated": {
+    "message": "Giá trị bị thổi phồng: quảng cáo $1, nhưng trên Steam là $2."
+  },
+  "bargainNeedsBase": {
+    "message": "Cần “$1”, mà bạn không sở hữu."
+  },
+  "bargainNeedsBaseBare": {
+    "message": "Cần game gốc, mà bạn không sở hữu."
+  },
+  "bargainNeedsBaseUnknown": {
+    "message": "Cần game gốc; thư viện Steam của bạn chưa được nhập nên không kiểm tra được."
+  },
+  "bargainBaseOwned": {
+    "message": "Bạn đã sở hữu game gốc."
+  },
+  "bargainExtra": {
+    "message": "Nội dung gắn với một trò, không phải một trò chơi."
+  },
+  "bargainNoData": {
+    "message": "Không đủ thông tin để đánh giá."
+  },
+  "heroVerified": {
+    "message": "Đã xác minh: $1"
+  },
+  "heroUnverified": {
+    "message": "cần xác nhận: $1"
+  },
+  "heroTrimmed": {
+    "message": "để riêng (bị thổi phồng): $1"
+  },
+  "heroExcluded": {
+    "message": "$1 vốn miễn phí, không tính"
+  },
+  "heroVerifiedTitle": {
+    "message": "Đã xác minh: giá đến từ chính cửa hàng, hoặc đã đối chiếu với giá Steam. Cần xác nhận: do trang bên thứ ba nêu, không có bằng chứng. Để riêng: mức giá trị bị thổi phồng vượt giá Steam bao nhiêu."
+  },
+  "botHelp": {
+    "message": "Tôi trả lời: status · games · claim all · pause 3 (chế độ kỳ nghỉ, tính theo ngày) · resume · why <trò> · tonight · stop. Tôi không bao giờ đưa mã đổi, mã thông báo hay mật khẩu."
+  },
+  "botUnknown": {
+    "message": "Tôi không hiểu. Hãy viết “help” để xem danh sách."
+  },
+  "botStale": {
+    "message": "Tôi đang tắt khi bạn nhắn (cách đây $1). Tôi không thực hiện lệnh cũ như vậy: hãy gửi lại nếu vẫn còn cần."
+  },
+  "botSlowDown": {
+    "message": "Quá nhiều lệnh trong một giờ: tôi nghỉ một lát."
+  },
+  "botError": {
+    "message": "Tôi không làm được việc đó. Chi tiết nằm trong nhật ký của tiện ích."
+  },
+  "botStatusGames": {
+    "message": "Hiện có $1 trò miễn phí, trong đó tôi tự nhận được $2."
+  },
+  "botStatusNone": {
+    "message": "Hiện không có gì miễn phí ở các cửa hàng tôi theo dõi."
+  },
+  "botStatusLast": {
+    "message": "Lần kiểm tra gần nhất: $1 trước."
+  },
+  "botStatusNever": {
+    "message": "Trình theo dõi chưa chạy."
+  },
+  "botStatusStopped": {
+    "message": "Dừng khẩn cấp đang bật: tôi không nhận gì cả. Hãy viết “resume” để tiếp tục."
+  },
+  "botStatusAuto": {
+    "message": "Tự động nhận đang tắt trong phần cài đặt."
+  },
+  "botStatusVacation": {
+    "message": "Chế độ kỳ nghỉ đến $1: tôi im lặng và vẫn tiếp tục nhận."
+  },
+  "botStatusIncidents": {
+    "message": "$1 sự cố đang mở: hãy mở bảng điều khiển để xem."
+  },
+  "botGamesHeader": {
+    "message": "Miễn phí ngay bây giờ:"
+  },
+  "botGameLine": {
+    "message": "• $1 — $2 — còn $3"
+  },
+  "botGamesMore": {
+    "message": "… và $1 nữa."
+  },
+  "botClaimStart": {
+    "message": "Bắt đầu nhận $1 trò…"
+  },
+  "botClaimNothing": {
+    "message": "Hiện không có gì tôi tự nhận được."
+  },
+  "botClaimStopped": {
+    "message": "Dừng khẩn cấp đang bật: không nhận gì cả. Hãy viết “resume” để tiếp tục."
+  },
+  "botClaimDone": {
+    "message": "Xong: đã nhận $1, còn $2 để thử lại."
+  },
+  "botPauseBad": {
+    "message": "Bao nhiêu ngày? Ví dụ “pause 3” (từ 1 đến 60)."
+  },
+  "botPauseDone": {
+    "message": "Chế độ kỳ nghỉ trong $1 ngày, đến $2. Tôi im lặng nhưng vẫn tiếp tục nhận. Hãy viết “resume” để quay lại sớm hơn."
+  },
+  "botResumeDone": {
+    "message": "Đã trở lại bình thường: chế độ kỳ nghỉ đã kết thúc."
+  },
+  "botResumeStop": {
+    "message": "Đã tiếp tục: đã gỡ dừng khẩn cấp."
+  },
+  "botResumeNothing": {
+    "message": "Không có gì để tiếp tục: không có kỳ nghỉ và không có dừng khẩn cấp."
+  },
+  "botStopDone": {
+    "message": "Dừng khẩn cấp: không nhận nữa, các thẻ được điều khiển đã đóng. Hãy viết “resume” để tiếp tục."
+  },
+  "botWhyAsk": {
+    "message": "Trò nào? Ví dụ “why Hades”."
+  },
+  "botWhyNone": {
+    "message": "Tôi không thấy ưu đãi hiện tại nào giống “$1”."
+  },
+  "botWhyOwned": {
+    "message": "“$1” đã có trong thư viện của bạn ($2, trên $3)."
+  },
+  "botWhyHeader": {
+    "message": "“$1” ($2):"
+  },
+  "botWhyEnds": {
+    "message": "Kết thúc sau $1."
+  },
+  "botWhyDrop": {
+    "message": "Tôi không tự nhận nó: $1."
+  },
+  "botWhyVerdict": {
+    "message": "Lần thử gần nhất: $1."
+  },
+  "botWhyBackoff": {
+    "message": "Tôi sẽ thử lại sau $1."
+  },
+  "botWhyWaiting": {
+    "message": "Nó đang trong hàng đợi: tôi sẽ nhận ở lượt sau."
+  },
+  "botTonight": {
+    "message": "Tối nay: $1"
+  },
+  "botTonightNone": {
+    "message": "Không có gì trong đống của bạn phù hợp (hãy nhập Bộ sưu tập của tôi để tôi biết)."
+  },
+  "phoneBotLabel": {
+    "message": "Bot trả lời tin nhắn của tôi"
+  },
+  "phoneBotHint": {
+    "message": "Hãy viết “help” cho bot. Nó đọc tin nhắn của bạn mỗi phút khi máy tính bật và trình duyệt mở, và chỉ trả lời BẠN, trong cuộc trò chuyện riêng. Đừng dùng trong nhóm."
+  },
+  "phoneBotListening": {
+    "message": "Bot đang lắng nghe · lần đọc gần nhất $1"
+  },
+  "phoneBotWaiting": {
+    "message": "Bot sẽ bắt đầu lắng nghe trong vòng một phút."
+  },
+  "phoneBotFailed": {
+    "message": "Bot không đọc được ($1) · $2"
+  },
+  "phoneBotGroup": {
+    "message": "Bot chỉ trả lời trong cuộc trò chuyện riêng: hãy dùng số của chính bạn, không phải của nhóm hay kênh."
+  },
+  "ledgerTitle": {
+    "message": "Sổ cái"
+  },
+  "ledgerHint": {
+    "message": "Nhật ký những gì tiện ích đã nhận: mỗi dòng mang dấu vân tay (SHA-256) của dòng trước nó, nên việc sửa hay xóa một dòng sẽ lộ ra. Đây là nhật ký CỦA TÔI, không phải biên nhận do cửa hàng ký: nó không chứng minh gì với bên thứ ba. Hãy ghi lại dấu vân tay đầu ở nơi khác để phát hiện cả việc xóa các dòng cuối."
+  },
+  "ledgerCount": {
+    "message": "$1 dòng · dấu vân tay đầu $2"
+  },
+  "ledgerEmpty": {
+    "message": "Sổ cái trống: nó đầy lên theo từng trò đã nhận."
+  },
+  "ledgerVerify": {
+    "message": "Kiểm tra chuỗi"
+  },
+  "ledgerOk": {
+    "message": "Chuỗi nguyên vẹn: $1 dòng, dấu vân tay đầu $2."
+  },
+  "ledgerBad": {
+    "message": "Chuỗi bị đứt ở dòng $1: $2."
+  },
+  "ledgerReasonHash": {
+    "message": "dòng này đã bị sửa"
+  },
+  "ledgerReasonPrev": {
+    "message": "một dòng đã bị xóa, thêm hoặc dời trước nó"
+  },
+  "ledgerReasonN": {
+    "message": "đánh số bị hỏng"
+  },
+  "ledgerReasonHead": {
+    "message": "dấu vân tay đầu không còn là dấu đã công bố"
+  },
+  "ledgerExport": {
+    "message": "Xuất sổ cái"
+  },
+  "ledgerCheckFile": {
+    "message": "Kiểm tra một tệp"
+  },
+  "ledgerFileOk": {
+    "message": "Tệp nguyên vẹn: $1 dòng, dấu vân tay đầu $2."
+  },
+  "ledgerFileInLive": {
+    "message": "Dấu vân tay này có trong sổ cái hiện tại: từ đó đến nay không có gì bị ghi đè."
+  },
+  "ledgerFileNotInLive": {
+    "message": "Dấu vân tay này KHÔNG có trong sổ cái hiện tại: nó đã bị ghi đè, hoặc tệp này đến từ một sổ cái khác."
+  },
+  "ledgerFileBad": {
+    "message": "Không đọc được tệp hoặc chuỗi bị đứt ($1)."
+  },
+  "libWatchLabel": {
+    "message": "Theo dõi thư viện của tôi (mỗi tháng một lần)"
+  },
+  "libWatchHint": {
+    "message": "Đọc lại bộ sưu tập Steam, GOG và Epic bạn đã nhập (bằng phiên đăng nhập của bạn) và báo nếu một trò đã nhận không còn trong đó: cửa hàng gỡ xuống, hoàn tiền hoặc đổi tên, tôi không biết là trường hợp nào. Hai lần đọc cách nhau một ngày trước mọi cảnh báo."
+  },
+  "libWatchState": {
+    "message": "Lần đọc gần nhất: $1 · lần sau: $2"
+  },
+  "libWatchNever": {
+    "message": "Chưa đọc."
+  },
+  "libWatchNeedsImport": {
+    "message": "Hãy nhập bộ sưu tập của bạn trước (Bộ sưu tập của tôi): trình theo dõi đọc lại những gì bạn đã nhập."
+  },
+  "libWatchPending": {
+    "message": "Cần xác nhận ở lần đọc sau: $1"
+  },
+  "libWatchLost": {
+    "message": "Đã biến mất khỏi thư viện của bạn: $1"
+  },
+  "libWatchTitleOne": {
+    "message": "Một trò chơi bạn đã nhận đã biến mất khỏi thư viện của bạn"
+  },
+  "libWatchTitleMany": {
+    "message": "$1 trò chơi bạn đã nhận đã biến mất khỏi thư viện của bạn"
+  },
+  "libWatchLine": {
+    "message": "“$1” ($2), nhận ngày $3"
+  },
+  "libWatchMore": {
+    "message": "… và $1 trò nữa."
+  },
+  "libWatchWhy": {
+    "message": "Cửa hàng gỡ bỏ, hoàn tiền hoặc đổi tên: hãy mở thư viện để kiểm tra."
+  },
+  "homeLabel": {
+    "message": "Nhà: Home Assistant"
+  },
+  "homeHint": {
+    "message": "Mỗi trò chơi mới, mỗi trò chơi đã nhận và trạng thái “trò chơi cần nhận” đều được gửi tới Home Assistant của bạn, để bật đèn, cập nhật cảm biến hoặc đọc thông báo bằng giọng nói."
+  },
+  "homeUrlLabel": {
+    "message": "Địa chỉ webhook"
+  },
+  "homeTest": {
+    "message": "Gửi thử"
+  },
+  "homeSent": {
+    "message": "Đã gửi thử: hãy xem nhật ký thực thi của tự động hóa trong Home Assistant"
+  },
+  "homeFailed": {
+    "message": "Chưa gửi được bản thử: $1"
+  },
+  "homeDenied": {
+    "message": "Quyền bị từ chối: nhà vẫn tắt"
+  },
+  "homeInvalid": {
+    "message": "Địa chỉ không hợp lệ: phải có dạng http(s)://host:8123/api/webhook/id (http chỉ trong mạng nội bộ)"
+  },
+  "homeLastOk": {
+    "message": "Lần gửi gần nhất thành công: $1"
+  },
+  "homeLastFailed": {
+    "message": "Lần gửi gần nhất thất bại, $1: $2"
+  },
+  "homeSecretHint": {
+    "message": "Địa chỉ webhook chính là bí mật: hãy chọn một mã định danh dài. Không bao giờ gửi mã đổi thưởng hay thông tin tài khoản. Ví dụ tự động hóa: docs/home-assistant.md trong kho mã."
+  },
+  "seasonsLabel": {
+    "message": "Mùa lớn: mỗi ngày một trò chơi"
+  },
+  "seasonsHint": {
+    "message": "Trong hai tuần tặng quà cuối năm, Epic tặng một trò chơi mỗi ngày vào cùng một giờ. Trong những tuần đó, trình theo dõi kiểm tra mỗi lần cửa hàng mở, chứ không chỉ vào thứ Năm. Có thể đổi ngày; năm sẽ bị bỏ qua."
+  },
+  "seasonsFrom": {
+    "message": "Từ"
+  },
+  "seasonsUntil": {
+    "message": "Đến"
+  },
+  "seasonsOn": {
+    "message": "Mùa đang diễn ra: Epic được kiểm tra mỗi ngày lúc 11:00 giờ New York, đến $1."
+  },
+  "seasonsSoon": {
+    "message": "Mùa tiếp theo: từ $1. Trước đó không có gì thay đổi."
+  },
+  "reportIssue": {
+    "message": "Báo lỗi"
+  },
+  "reportIssueHint": {
+    "message": "Mở một issue GitHub đã điền sẵn báo cáo này. Bạn đọc lại: sẽ không có gì được gửi cho đến khi bạn bấm “Submit new issue”, và issue là công khai."
+  },
+  "hotteTitle": {
+    "message": "Túi quà"
+  },
+  "hotteHint": {
+    "message": "Các mã trùng sẽ thành kho quà để tặng. “Tặng” sẽ lấy mã ra khỏi danh sách cần đổi (nên tiện ích sẽ không tự đổi mã đó) và cất vào đây, kèm mã QR để bạn bè quét. Ai có mã đều dùng được: túi chỉ nằm trên máy tính này, không bao giờ nằm trong bản sao lưu, thông báo hay chuyển tiếp."
+  },
+  "hotteEmpty": {
+    "message": "Túi đang trống. Mã bạn không định đổi sẽ vào đây qua nút “Tặng”."
+  },
+  "hotteGive": {
+    "message": "Tặng"
+  },
+  "hotteGiveHint": {
+    "message": "Lấy mã này ra khỏi danh sách cần đổi và cho vào túi để tặng"
+  },
+  "hotteDuplicate": {
+    "message": "Có lẽ đã là của bạn: trò chơi nằm trong sổ ghi hoặc bộ sưu tập của bạn trên cửa hàng này."
+  },
+  "hotteShelved": {
+    "message": "“$1” đang ở trong túi"
+  },
+  "hotteQrShow": {
+    "message": "Mã QR"
+  },
+  "hotteQrHide": {
+    "message": "Ẩn QR"
+  },
+  "hotteGiven": {
+    "message": "Đã tặng"
+  },
+  "hotteNotGiven": {
+    "message": "Để tặng"
+  },
+  "hotteGivenOn": {
+    "message": "Đã tặng ngày $1"
+  },
+  "hotteTakeBack": {
+    "message": "Lấy lại"
+  },
+  "hotteTakeBackHint": {
+    "message": "Đưa mã này trở lại danh sách cần đổi"
+  },
+  "preflightOneTitle": {
+    "message": "Trước đợt tặng của Epic: 1 việc cần kiểm tra"
+  },
+  "preflightManyTitle": {
+    "message": "Trước đợt tặng của Epic: $1 việc cần kiểm tra"
+  },
+  "preflightSession": {
+    "message": "$1: bạn không còn đăng nhập. Hãy đăng nhập lại trước đợt tặng."
+  },
+  "preflightRelay": {
+    "message": "Điện thoại của bạn đã hơn 12 giờ không phản hồi trên kênh chuyển tiếp."
+  },
+  "preflightPhone": {
+    "message": "Lần gửi thông báo tới điện thoại gần nhất bị lỗi: nó sẽ không cảnh báo bạn."
+  },
+  "preflightSetting": {
+    "message": "Kiểm tra trước đợt tặng của Epic"
+  },
+  "preflightSettingHint": {
+    "message": "Hai giờ trước khi mở, kiểm tra phiên đăng nhập, kênh chuyển tiếp và thông báo điện thoại; nếu mọi thứ ổn thì không nói gì."
+  },
+  "breatheLabel": {
+    "message": "Thở: tránh những giờ có thử thách"
+  },
+  "breatheHint": {
+    "message": "Khi một lượt nhận có thể chờ (ưu đãi còn hơn một ngày), tiện ích sẽ dời nó, tối đa mười hai giờ, sang giờ mà cửa hàng ít đưa thử thách cho bạn hơn, dựa trên những gì chính tiện ích đã quan sát. Không đủ dữ liệu thì không kết luận; không bao giờ áp dụng cho thứ bạn tự yêu cầu; không bao giờ vượt quá thời điểm kết thúc ưu đãi. Thử thách không bao giờ bị vượt qua."
+  },
+  "shieldHeadingWarn": {
+    "message": "Cảnh báo: trang này có thể không phải là thứ nó tự nhận"
+  },
+  "shieldHeadingDanger": {
+    "message": "Trang đáng ngờ: đừng nhập bất kỳ mật khẩu nào"
+  },
+  "shieldReasonTypo": {
+    "message": "Địa chỉ $1 bắt chước địa chỉ của $2 nhưng không phải."
+  },
+  "shieldReasonBrandInName": {
+    "message": "Địa chỉ $1 dùng lại tên $2: đó không phải trang của họ."
+  },
+  "shieldReasonSameName": {
+    "message": "Địa chỉ $1 trùng tên với $2 nhưng nằm dưới một tiện ích khác."
+  },
+  "shieldReasonFakeLogin": {
+    "message": "Nó đòi mật khẩu trong khi tự nhận là $1."
+  },
+  "shieldReasonLure": {
+    "message": "Nó hứa tặng quà miễn phí (thẻ, V-Bucks, trình tạo khóa): dấu hiệu của lừa đảo."
+  },
+  "shieldOfficial": {
+    "message": "Các trang chính thức: $1."
+  },
+  "shieldLabel": {
+    "message": "Khiên chống lừa đảo"
+  },
+  "shieldHint": {
+    "message": "Cảnh báo khi một trang giả danh Epic, Steam hoặc GOG: địa chỉ bắt chước địa chỉ thật, trang đăng nhập giả, lời hứa tặng quà. Tính toán ngay trên máy của bạn, không gửi gì đi. Cần quyền truy cập mọi trang web; sẽ được gỡ khi bạn bỏ chọn."
+  },
+  "shieldOn": {
+    "message": "Khiên giờ đang theo dõi các trang bạn mở."
+  },
+  "shieldDenied": {
+    "message": "Không có quyền truy cập trang web, khiên không đọc được các trang. Nút “Trang này” vẫn dùng được."
+  },
+  "wishPricesLabel": {
+    "message": "Giá mong muốn"
+  },
+  "wishPricesHint": {
+    "message": "Giá tốt nhất hiện tại và giá thấp nhất từng thấy cho mỗi trò trong danh sách mong muốn, kèm cửa hàng. Tên (hoặc Steam id) của mỗi trò được gửi tới IsThereAnyDeal hoặc CheapShark. Mặc định tắt."
+  },
+  "itadKeyLabel": {
+    "message": "Khóa IsThereAnyDeal (tùy chọn, cá nhân)"
+  },
+  "itadKeyPlaceholder": {
+    "message": "Dán khóa của bạn"
+  },
+  "itadKeyStored": {
+    "message": "Đã lưu khóa (ẩn): dán khóa khác để thay thế"
+  },
+  "itadSave": {
+    "message": "Lưu"
+  },
+  "itadTest": {
+    "message": "Thử khóa"
+  },
+  "itadClear": {
+    "message": "Xóa khóa"
+  },
+  "itadCreate": {
+    "message": "Tạo khóa"
+  },
+  "pricesRefresh": {
+    "message": "Làm mới giá"
+  },
+  "itadHelp": {
+    "message": "Có khóa, giá lấy từ IsThereAnyDeal, tính bằng euro (theo quốc gia đã chọn), giống như trong ứng dụng. Không có khóa: CheapShark, đô la được quy đổi sang euro theo tỷ giá hôm nay (≈). Khóa miễn phí (isthereanydeal.com/apps/my/, dùng cá nhân). Khóa nằm lại trên máy tính này: không bao giờ nằm trong bản sao lưu và không gửi đi đâu ngoài IsThereAnyDeal."
+  },
+  "itadSaved": {
+    "message": "Đã lưu khóa."
+  },
+  "itadCleared": {
+    "message": "Đã xóa khóa."
+  },
+  "itadBadKey": {
+    "message": "Khóa này sai định dạng (chữ cái, chữ số, dấu gạch ngang)."
+  },
+  "itadNoKey": {
+    "message": "Chưa lưu khóa nào."
+  },
+  "itadOk": {
+    "message": "Khóa hoạt động."
+  },
+  "itadRefused": {
+    "message": "IsThereAnyDeal từ chối khóa này."
+  },
+  "itadBusy": {
+    "message": "IsThereAnyDeal yêu cầu chậm lại: hãy thử lại sau vài phút."
+  },
+  "itadNet": {
+    "message": "Không kết nối được với IsThereAnyDeal."
+  },
+  "itadUnexpected": {
+    "message": "Phản hồi bất ngờ từ IsThereAnyDeal."
+  },
+  "priceSourceItad": {
+    "message": "Nguồn giá: IsThereAnyDeal (euro)."
+  },
+  "priceSourceShark": {
+    "message": "Nguồn giá: CheapShark (đô la được quy đổi sang euro theo tỷ giá hôm nay)."
+  },
+  "priceKeyRefused": {
+    "message": "IsThereAnyDeal từ chối khóa đã lưu: CheapShark tiếp quản."
+  },
+  "priceBest": {
+    "message": "Giá tốt nhất: $1 tại $2"
+  },
+  "priceLow": {
+    "message": "thấp nhất: $1"
+  },
+  "priceVia": {
+    "message": "Giá: $1"
+  },
+  "priceOpenDeal": {
+    "message": "Xem ưu đãi"
+  },
+  "priceCredit": {
+    "message": "Giá do $1 cung cấp."
+  },
+  "foldsCollapseAll": {
+    "message": "Thu gọn tất cả"
+  },
+  "foldsExpandAll": {
+    "message": "Mở rộng tất cả"
+  },
+  "horizonFold": {
+    "message": "Thu gọn nhóm “$1”"
+  },
+  "horizonUnfold": {
+    "message": "Mở rộng nhóm “$1”"
+  },
+  "diffHead": {
+    "message": "Kể từ lần thành công gần nhất trên cửa hàng này ($1):"
+  },
+  "diffWhere": {
+    "message": "Trang không còn ở cùng chỗ: $1 → $2"
+  },
+  "diffTitle": {
+    "message": "Tiêu đề trang đã đổi: “$1” → “$2”"
+  },
+  "diffGone": {
+    "message": "Câu đã biến mất: “$1”"
+  },
+  "diffNew": {
+    "message": "Câu mới: “$1”"
+  },
+  "diffSame": {
+    "message": "Không thấy khác biệt nào so với trang của lần thành công gần nhất: lỗi có lẽ nằm ở chỗ khác."
+  },
+  "diffRecovered": {
+    "message": "Sau lần thất bại này đã có một lần thành công: cửa hàng vẫn hoạt động, chỉ riêng ưu đãi này bị kẹt."
+  },
+  "passportToggle": {
+    "message": "Hộ chiếu"
+  },
+  "passportToggleHint": {
+    "message": "Mọi thứ tiện ích biết về trò chơi này"
+  },
+  "passportOffered": {
+    "message": "Được tặng từ $1 đến $2."
+  },
+  "passportSeen": {
+    "message": "Thấy lần đầu ngày $1."
+  },
+  "passportEnded": {
+    "message": "Ưu đãi kết thúc ngày $1."
+  },
+  "passportWorth": {
+    "message": "Trị giá $1."
+  },
+  "passportWorthStore": {
+    "message": "Trị giá $1, giá đọc từ cửa hàng."
+  },
+  "passportWorthAggregator": {
+    "message": "Trị giá $1, ước tính từ một trang theo dõi giá."
+  },
+  "passportTaken": {
+    "message": "Được thêm vào tài khoản của bạn ngày $1."
+  },
+  "passportMissed": {
+    "message": "Ưu đãi đã kết thúc mà trò chơi không vào tài khoản của bạn."
+  },
+  "passportUnknown": {
+    "message": "Ưu đãi đã kết thúc và không có gì cho biết trò chơi có trong tài khoản của bạn hay không."
+  },
+  "passportVerdict": {
+    "message": "Trạng thái gần nhất: $1."
+  },
+  "passportLedger": {
+    "message": "Mục số $1 trong sổ cái (dấu vân tay $2…)."
+  },
+  "passportBacklog": {
+    "message": "Trong backlog của bạn: $1."
+  },
+  "passportNote": {
+    "message": "Ghi chú của bạn: “$1”"
+  }
+}

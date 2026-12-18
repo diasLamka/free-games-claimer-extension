@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.135.0 -- 2026-12-18 (appli inchangee, 1.52.0)
+
+**L'ukrainien, le slovaque, le slovene, le vietnamien et l'arabe -- la premiere langue qui s'ecrit de droite a gauche**
+
+Cinq langues de plus, dix-sept en tout : l'interface complete (1154 textes chacune -- popup, reglages, historique, journal, collection, notifications, aide du robot).
+
+- **`uk`, `sk`, `sl`, `vi`, `ar`** : une table par langue dans `_locales/`, memes cles que l'anglais (`npm run check` refuse une cle manquante, une variable `$1` perdue, un texte vide, plus d'une phrase sur dix identique a l'anglais ou une description du magasin de plus de 132 signes). Les cinq sont dans le selecteur de langue du popup (« Українська », « Slovenčina », « Slovenščina », « Tiếng Việt », « العربية ») et reconnues depuis la langue du navigateur (`uk`, `sk-SK`, `sl`, `vi-VN`, `ar-EG`, `ar-SA`...). Les marques (Epic Games Store, GOG, Amazon Luna, Steam, ntfy, Discord, Telegram) restent telles quelles ; les neuf libelles de note Steam suivent les mots de Steam dans chaque langue.
+- **Le robot garde ses mots anglais** : `status`, `games`, `claim all`, `pause 3`, `resume`, `why`, `tonight`, `stop`, `help` -- seuls le francais et l'anglais sont compris par `watch/bot.js`, l'aide des cinq langues le dit avec ces mots-la (le test des langues le verifie).
+- **L'arabe s'ecrit de droite a gauche** : la page prend `dir="rtl"` (`RTL_LOCALES`, `translateDocument`), les chiffres restent latins. Pour que la mise en page suive, les `margin-left`/`margin-right`/`padding-left`/`padding-right`/`border-left` et `text-align: left` du popup, de l'historique, du journal, de la collection, du diagnostic et de la sentinelle passent en proprietes logiques (`margin-inline-start`...) : a gauche-a-droite elles valent exactement les anciennes, a droite-a-gauche les boutons « pousses au bout de la ligne » (compteurs, version, bouton Annuler...) vont au bon bout au lieu de coller leur voisin. Verifie au rendu (popup : jeux, codes, reglages ; historique ; journal ; collection) sans debordement horizontal ni erreur de page. Les decors a position absolue (encoches des tickets, filet des jeux frais, curseurs) ne sont pas retournes.
+- **Steam** : `ukrainian`, `vietnamese` et `arabic` sont demandes a Steam pour les descriptions et etiquettes ; le slovaque et le slovene, que Steam ne propose pas, restent en anglais (watch/taste.js, watch/tonight.js).
+- **Machine, sans relecture par un natif** -- comme les huit precedentes. Une phrase qui sonne faux se corrige dans `_locales/<langue>/messages.json`. Rien de nouveau dans le moteur ni la veille. L'appli Android n'a pas ces langues : leur portage sera une version a part. Tests : `locales-more.test.mjs` (ecriture de chaque langue, region, Chrome, direction de la page, robot), `mystery-title.test.mjs`.
+
 ## Extension 2.134.0 -- 2026-12-18 (appli inchangee, 1.52.0)
 
 **L'espagnol d'Amerique latine et le chinois traditionnel, et le robot qui comprend enfin l'espagnol et l'allemand**
@@ -15,7 +27,7 @@ Un navigateur en `es-MX` lisait l'espagnol d'Espagne (« ordenador », « movil 
 - **Steam** : les descriptions et etiquettes d'un lecteur latino ou en chinois traditionnel sont demandees a Steam en `latam` et `tchinese` (watch/taste.js, watch/tonight.js).
 - **Le robot (Telegram/ntfy) ne repondait pas a l'aide allemande et espagnole** : l'aide disait « estado · juegos · coge todo · pausa 3 » et « Status · Spiele · hol alles », mais le robot ne comprend que le francais et l'anglais (`watch/bot.js`) -- seul « stop » passait. L'aide, le message « pas compris » et celui du nombre de jours de `de` et `es` (et donc `es_419`) citent maintenant les mots qui marchent (`status`, `games`, `claim all`, `pause 3`, `resume`, `why`, `tonight`, `stop`, `help`), comme les six autres langues. Le test qui le tenait ne couvrait que les six dernieres : il couvre maintenant l'anglais, l'allemand et l'espagnol aussi.
 - **Machine, sans relecture par un natif**, comme les six precedentes. Rien de nouveau dans le moteur ni la veille. Tests : `locales-more.test.mjs` (16, dont la region et la direction de la page), `i18n.test.mjs`, `mystery-title.test.mjs`, `taste.test.mjs`, `tonight.test.mjs`.
-- A suivre : l'ukrainien, le slovaque, le slovene, le vietnamien et l'arabe (de droite a gauche) -- et le portage de ces langues dans l'appli Android.
+- A suivre : le portage de ces langues dans l'appli Android.
 
 ## Extension 2.133.0 -- 2026-12-18 (appli inchangee, 1.52.0)
 

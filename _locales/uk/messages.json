@@ -1,0 +1,3464 @@
+{
+  "appName": {
+    "message": "Free Games Auto-Claimer"
+  },
+  "appDesc": {
+    "message": "Знаходить безкоштовні ігри в Epic Games Store, GOG, Amazon Luna та Steam і забирає їх за вас."
+  },
+  "workingLabel": {
+    "message": "Перевірка"
+  },
+  "tabsLabel": {
+    "message": "Вигляди"
+  },
+  "tabGames": {
+    "message": "Ігри"
+  },
+  "tabCodes": {
+    "message": "Коди"
+  },
+  "tabSettings": {
+    "message": "Налаштування"
+  },
+  "searchPlaceholder": {
+    "message": "Пошук за назвою або магазином"
+  },
+  "sortLabel": {
+    "message": "Сортувати за"
+  },
+  "sortEnding": {
+    "message": "Скоро закінчаться"
+  },
+  "sortAdded": {
+    "message": "Спочатку нові"
+  },
+  "sortWorth": {
+    "message": "Найцінніші"
+  },
+  "sortStore": {
+    "message": "За магазином"
+  },
+  "chipAll": {
+    "message": "Усі"
+  },
+  "chipsLabel": {
+    "message": "Фільтр за магазином"
+  },
+  "freeNow": {
+    "message": "Безкоштовно зараз"
+  },
+  "claimAll": {
+    "message": "Забрати все"
+  },
+  "comingUp": {
+    "message": "Незабаром"
+  },
+  "alreadyClaimed": {
+    "message": "Уже забрано"
+  },
+  "resetLog": {
+    "message": "Почати спочатку"
+  },
+  "resetLogHint": {
+    "message": "Очищає цей список. Він відновиться під час вашого наступного візиту до кожного магазину: ігри, які у вас уже є, повернуться як «уже забрано», а не як збої."
+  },
+  "undoResetLog": {
+    "message": "Список очищено. Він відновиться під час наступного візиту до магазину."
+  },
+  "codesToRedeem": {
+    "message": "Коди для активації"
+  },
+  "statusNeverRan": {
+    "message": "Спостереження ще не запускалося."
+  },
+  "statusChecked": {
+    "message": "Перевірено $1"
+  },
+  "statusNext": {
+    "message": "наступна $1"
+  },
+  "ago": {
+    "message": "$1 тому"
+  },
+  "inFuture": {
+    "message": "через $1"
+  },
+  "durationDaysHours": {
+    "message": "$1 д $2 год"
+  },
+  "durationHoursMinutes": {
+    "message": "$1 год $2"
+  },
+  "durationMinutes": {
+    "message": "$1 хв"
+  },
+  "never": {
+    "message": "ніколи"
+  },
+  "checkNow": {
+    "message": "Перевірити зараз"
+  },
+  "checking": {
+    "message": "Перевірка..."
+  },
+  "emptyGames": {
+    "message": "Нічого безкоштовного не знайдено. Спостереження працює саме й повідомить вас."
+  },
+  "emptyGamesFiltered": {
+    "message": "Жодна пропозиція не відповідає цьому пошуку."
+  },
+  "emptyCodes": {
+    "message": "Нічого активувати. Коди GOG і Microsoft, отримані в Luna, з’являються тут разом із терміном дії."
+  },
+  "emptyLog": {
+    "message": "Ще нічого не забрано."
+  },
+  "emptySources": {
+    "message": "Жодне джерело ще не опитано."
+  },
+  "noEndDate": {
+    "message": "без дати завершення"
+  },
+  "alreadyOwned": {
+    "message": "є у вас"
+  },
+  "openOfferTitle": {
+    "message": "Відкрити сторінку пропозиції"
+  },
+  "pinTitle": {
+    "message": "Тримати вгорі"
+  },
+  "unpinTitle": {
+    "message": "Більше не тримати вгорі"
+  },
+  "wishTitle": {
+    "message": "Стежити за цією грою"
+  },
+  "unwishTitle": {
+    "message": "Більше не стежити за цією грою"
+  },
+  "wishSteamTitle": {
+    "message": "У вашому списку бажаного в Steam: видаліть її звідти, інакше вона повернеться під час наступного імпорту"
+  },
+  "claimThisTitle": {
+    "message": "Забрати цю зараз"
+  },
+  "snoozeTitle": {
+    "message": "Відкласти на деякий час"
+  },
+  "snoozedFor": {
+    "message": "призупинено $1"
+  },
+  "alsoFreeOn": {
+    "message": "також у $1"
+  },
+  "approxFrom": {
+    "message": "Переведено з $1 за курсом ЄЦБ $2"
+  },
+  "upcomingUnannounced": {
+    "message": "Назву ще не оголошено"
+  },
+  "mysteryGame": {
+    "message": "Таємнича гра $1"
+  },
+  "upcomingOpen": {
+    "message": "Відкрити $1 у магазині"
+  },
+  "summary": {
+    "message": "Підсумок"
+  },
+  "foldTallyCount": {
+    "message": "Забрано: $1"
+  },
+  "tallyNone": {
+    "message": "Ще нічого не забрано."
+  },
+  "tallyOne": {
+    "message": "Забрано $1 гру"
+  },
+  "tallyMany": {
+    "message": "Забрано ігор: $1"
+  },
+  "tallyValued": {
+    "message": ", з відомою ціною: $1 на суму $2"
+  },
+  "foldTallyAlready": {
+    "message": "Уже ваші: $1"
+  },
+  "tallyNoneTaken": {
+    "message": "Розширення ще нічого не забрало"
+  },
+  "tallyAlready": {
+    "message": " · уже ваші: $1"
+  },
+  "claimForMe": {
+    "message": "Забирати без мене"
+  },
+  "foldClaimOn": {
+    "message": "автономно"
+  },
+  "foldClaimOff": {
+    "message": "вручну"
+  },
+  "autonomousLabel": {
+    "message": "Забирати без мене"
+  },
+  "autonomousHint": {
+    "message": "Відкриває фонову вкладку й забирає пропозицію"
+  },
+  "minWorthLabel": {
+    "message": "Забирати лише від"
+  },
+  "noThreshold": {
+    "message": "без порогу"
+  },
+  "includeDlcLabel": {
+    "message": "Додавати ігровий вміст"
+  },
+  "includeDlcHint": {
+    "message": "Скіни, предмети та валюта з агрегаторів. DLC, які пропонують Steam, Epic і GOG, забираються завжди."
+  },
+  "tagDlc": {
+    "message": "DLC"
+  },
+  "filtersPreview": {
+    "message": "З $1 відкритих пропозицій: $2 можна забрати без вас, $3 доведеться забрати самостійно."
+  },
+  "filtersPreviewNone": {
+    "message": "Зараз немає відкритих пропозицій."
+  },
+  "stores": {
+    "message": "Магазини"
+  },
+  "foldStoresCount": {
+    "message": "Під наглядом: $1"
+  },
+  "moreStores": {
+    "message": "Інші магазини"
+  },
+  "moreStoresCount": {
+    "message": "Увімкнено: $1"
+  },
+  "moreStoresHint": {
+    "message": "Стежимо й сповіщаємо, але ніколи не забираємо за вас: для цих магазинів немає модуля отримання."
+  },
+  "storeReady": {
+    "message": "готово"
+  },
+  "storeReadyCount": {
+    "message": "готово, забрано: $1"
+  },
+  "storePaused": {
+    "message": "призупинено $1"
+  },
+  "storeAutoOff": {
+    "message": "авто вимкнено"
+  },
+  "storeDetectOnly": {
+    "message": "лише виявлення"
+  },
+  "storeOff": {
+    "message": "вимкнено"
+  },
+  "watch": {
+    "message": "Фонове спостереження"
+  },
+  "foldSourcesCount": {
+    "message": "Джерел: $1"
+  },
+  "floorLabel": {
+    "message": "Мінімум перевірок на день"
+  },
+  "backgroundLabel": {
+    "message": "Стежити й після закриття браузера"
+  },
+  "backgroundGranted": {
+    "message": "Спостереження триває після закриття останнього вікна, поки комп’ютер увімкнений."
+  },
+  "backgroundOffered": {
+    "message": "Спостереження працює лише поки браузер відкритий. Поставте позначку вище, щоб воно тривало далі."
+  },
+  "backgroundUnsupported": {
+    "message": "Спостереження працює лише поки браузер відкритий. У цьому браузері це змінити неможливо."
+  },
+  "predictionTitle": {
+    "message": "Наступні 24 години"
+  },
+  "predictionLearning": {
+    "message": "Ще вчиться: потрібно кілька пропозицій від кожного джерела."
+  },
+  "predictionPeak": {
+    "message": "пік близько $1"
+  },
+  "predictionNothing": {
+    "message": "до завтра нічого не очікується"
+  },
+  "predictionBandTitle": {
+    "message": "Наступні 24 години. Чим яскравіша смужка, тим частіше це джерело дає пропозиції в цю годину."
+  },
+  "now": {
+    "message": "зараз"
+  },
+  "plus24h": {
+    "message": "+24 год"
+  },
+  "notifications": {
+    "message": "Сповіщення"
+  },
+  "notifyModeLabel": {
+    "message": "Повідомляти"
+  },
+  "notifyEvery": {
+    "message": "Про кожну пропозицію"
+  },
+  "notifyDigest": {
+    "message": "Один щоденний підсумок"
+  },
+  "notifyOff": {
+    "message": "Ніколи"
+  },
+  "quietLabel": {
+    "message": "Тихі години"
+  },
+  "quietHint": {
+    "message": "Утримуються, а не губляться: надійдуть пізніше"
+  },
+  "quietFrom": {
+    "message": "З"
+  },
+  "quietTo": {
+    "message": "до"
+  },
+  "reminderLabel": {
+    "message": "Нагадати до завершення пропозиції, годин:"
+  },
+  "reminderOff": {
+    "message": "вимкнено"
+  },
+  "onPagesIOpen": {
+    "message": "На сторінках, які я відкриваю"
+  },
+  "epicAutoLabel": {
+    "message": "Epic: щотижнева ротація"
+  },
+  "lunaAutoLabel": {
+    "message": "Luna: забирати на сторінці"
+  },
+  "lunaDlcLabel": {
+    "message": "Luna: ігровий вміст"
+  },
+  "openEpic": {
+    "message": "Відкрити Epic"
+  },
+  "openLuna": {
+    "message": "Відкрити Luna"
+  },
+  "appearance": {
+    "message": "Вигляд"
+  },
+  "themeLabel": {
+    "message": "Тема"
+  },
+  "themeSystem": {
+    "message": "Системна"
+  },
+  "themeDark": {
+    "message": "Темна"
+  },
+  "themeLight": {
+    "message": "Світла"
+  },
+  "languageLabel": {
+    "message": "Мова"
+  },
+  "languageAuto": {
+    "message": "Мова браузера"
+  },
+  "countryLabel": {
+    "message": "Країна магазину"
+  },
+  "countryHint": {
+    "message": "Epic показує ціни та дати для цієї країни. GOG і GamerPower не приймають параметра країни, тому це налаштування на них не впливає. Показана валюта залежить від цього вибору."
+  },
+  "hideOwnedLabel": {
+    "message": "Приховати ігри, які в мене вже є"
+  },
+  "backup": {
+    "message": "Резервна копія"
+  },
+  "exportJson": {
+    "message": "Експорт JSON"
+  },
+  "exportCsv": {
+    "message": "Експорт CSV"
+  },
+  "exportIcs": {
+    "message": "Календар (.ics)"
+  },
+  "exportIcsHint": {
+    "message": "Завершення пропозицій, майбутні пропозиції та коди для активації — для календаря вашого телефону. Експортуйте знову, щоб побачити пізніші пропозиції: уже імпортовані нагадування оновлюються, а не дублюються."
+  },
+  "phoneLabel": {
+    "message": "Сповіщення на телефон (ntfy, Discord, Telegram)"
+  },
+  "phoneHint": {
+    "message": "Збої, капчі, ігри, на які ви чекаєте, і щочетверговий підсумок — через ntfy, у канал Discord або в Telegram."
+  },
+  "phoneUrlLabel": {
+    "message": "Адреса теми"
+  },
+  "phoneNewTopic": {
+    "message": "Нова тема"
+  },
+  "phoneCopy": {
+    "message": "Копіювати"
+  },
+  "phoneCopied": {
+    "message": "Адресу скопійовано: вставте її в застосунок ntfy"
+  },
+  "phoneTest": {
+    "message": "Надіслати тест"
+  },
+  "phoneWishedLabel": {
+    "message": "Також ігри з мого списку бажаного"
+  },
+  "phoneTokenLabel": {
+    "message": "Токен доступу (приватний сервер)"
+  },
+  "phoneSecretHint": {
+    "message": "На ntfy.sh кожен, хто знає назву теми, може читати ваші сповіщення: зробіть її довгою та таємною. Коди для активації не надсилаються ніколи."
+  },
+  "phoneInvalid": {
+    "message": "Недійсна адреса: використовуйте https://сервер/тема"
+  },
+  "phoneDenied": {
+    "message": "Дозвіл відхилено: сповіщення залишаються вимкненими"
+  },
+  "storeHostDenied": {
+    "message": "Дозвіл відхилено: цей магазин залишається вимкненим"
+  },
+  "phoneSent": {
+    "message": "Тест надіслано: перевірте телефон"
+  },
+  "phoneFailed": {
+    "message": "Тест не надіслано: $1"
+  },
+  "phoneLastOk": {
+    "message": "Востаннє надіслано: $1"
+  },
+  "phoneLastFailed": {
+    "message": "Останнє надсилання не вдалося, $1: $2"
+  },
+  "phoneIncidentTitle": {
+    "message": "Free Games потребує вас"
+  },
+  "phoneKindSelector": {
+    "message": "$1 змінив свою сторінку: розширення не знаходить кнопку"
+  },
+  "phoneKindSource": {
+    "message": "Джерело $1 уже давно дає збої"
+  },
+  "phoneKindSession": {
+    "message": "$1: ви вийшли з облікового запису, увійдіть знову в браузері"
+  },
+  "phoneKindStalled": {
+    "message": "Спостереження зупинилося: відкрийте браузер на комп’ютері"
+  },
+  "phoneKindMuted": {
+    "message": "Ваш комп’ютер блокує сповіщення розширення"
+  },
+  "phoneWishedTitle": {
+    "message": "Гра, на яку ви чекаєте, безкоштовна: $1"
+  },
+  "phoneTestTitle": {
+    "message": "Free Games: тест отримано"
+  },
+  "phoneTestBody": {
+    "message": "Сповіщення розширення надходитимуть сюди."
+  },
+  "deckVerified": {
+    "message": "Перевірено для Steam Deck"
+  },
+  "deckPlayable": {
+    "message": "Можна грати на Steam Deck"
+  },
+  "deckVerifiedShort": {
+    "message": "Deck ✓"
+  },
+  "deckPlayableShort": {
+    "message": "Deck ~"
+  },
+  "deckFilterLabel": {
+    "message": "Steam Deck"
+  },
+  "deckFilterAll": {
+    "message": "Steam Deck: усі"
+  },
+  "deckFilterPlayable": {
+    "message": "Можна грати на Deck"
+  },
+  "deckFilterVerified": {
+    "message": "Перевірено для Deck"
+  },
+  "updateTitle": {
+    "message": "Оновлення"
+  },
+  "updateVersion": {
+    "message": "Версія $1, завантажена з вашої папки."
+  },
+  "updateNow": {
+    "message": "Оновити зараз"
+  },
+  "updateHint": {
+    "message": "Отримує останню версію з GitHub у вашу папку, потім перезавантажує розширення — не чекаючи щогодинного оновлення. Потрібен помічник, встановлений командою tools\\maj-auto.ps1 -Installer."
+  },
+  "updateWorking": {
+    "message": "Оновлення…"
+  },
+  "updateDenied": {
+    "message": "Дозвіл відхилено: кнопці потрібно зв’язатися з помічником, установленим на цьому комп’ютері."
+  },
+  "updateNoHost": {
+    "message": "Помічник не встановлений. У папці розширення виконайте: $1"
+  },
+  "updateWrongId": {
+    "message": "Помічник не знає цього розширення. У папці розширення виконайте: $1"
+  },
+  "updateNoGit": {
+    "message": "Git не встановлено на цьому комп’ютері."
+  },
+  "updateNotRepo": {
+    "message": "Папка розширення не є клоном Git."
+  },
+  "updateModified": {
+    "message": "Нічого не зроблено: файли в папці редагувалися вручну. Їх залишено як є."
+  },
+  "updateBranch": {
+    "message": "Нічого не зроблено: папка не на головній гілці."
+  },
+  "updateDiverged": {
+    "message": "Нічого не зроблено: історія папки відрізняється від GitHub. Журнал оновлень підкаже, що виконати."
+  },
+  "updateNetwork": {
+    "message": "GitHub недоступний. Спробуйте пізніше."
+  },
+  "updateBusyHost": {
+    "message": "Інше оновлення вже виконується."
+  },
+  "updateFailed": {
+    "message": "Не вдалося оновити: $1"
+  },
+  "updateReloading": {
+    "message": "Версія $1 готова: розширення перезапускається."
+  },
+  "updateAfterClaim": {
+    "message": "Версія $1 готова. Розширення перезапуститься після завершення поточного отримання."
+  },
+  "updatePulled": {
+    "message": "Файли оновлено, версія та сама ($1): перезавантажувати нічого."
+  },
+  "updateUpToDate": {
+    "message": "Уже актуально ($1)."
+  },
+  "updatedTitle": {
+    "message": "Free Games Auto-Claimer оновлено"
+  },
+  "updatedBody": {
+    "message": "Тепер працює версія $1."
+  },
+  "engReady": {
+    "message": "Готово"
+  },
+  "engSearching": {
+    "message": "Пошук…"
+  },
+  "engAutoWeeklyRunning": {
+    "message": "Щотижнева ротація: забираю…"
+  },
+  "engUrlNotFound": {
+    "message": "Адресу не знайдено: $1"
+  },
+  "engEpicClaiming": {
+    "message": "Epic: забираю…"
+  },
+  "engEpicPurchaseWaiting": {
+    "message": "Epic: вікно оформлення відкрите, чекаю…"
+  },
+  "engEpicPurchaseStuck": {
+    "message": "Epic: вікно оформлення залишилося відкритим"
+  },
+  "engEpicWrongPage": {
+    "message": "Сторінку не знайдено: поверніться на /free-games"
+  },
+  "engEpicNotLoggedIn": {
+    "message": "Вхід в Epic не виконано"
+  },
+  "engCaptcha": {
+    "message": "Виявлено капчу або двоетапну перевірку"
+  },
+  "engEpicPageNotLoaded": {
+    "message": "Сторінка Epic не завантажилась"
+  },
+  "engEpicAllClaimed": {
+    "message": "Усі безкоштовні ігри цього тижня вже забрано"
+  },
+  "engEpicWorking": {
+    "message": "Epic: $1…"
+  },
+  "engEpicUnconfirmed": {
+    "message": "Epic: не підтверджено ($1)"
+  },
+  "engEpicClaimed": {
+    "message": "Epic: забрано $1"
+  },
+  "engEpicFailed": {
+    "message": "Epic: не вдалося ($1) — $2"
+  },
+  "engEpicTally": {
+    "message": "Epic: забрано $1 з $2"
+  },
+  "engEpicFindingCard": {
+    "message": "Epic: шукаю «$1»…"
+  },
+  "engRepeatedFailure": {
+    "message": "Знову не вдалося: $1"
+  },
+  "engNoFreeGameHere": {
+    "message": "Тут немає безкоштовної гри"
+  },
+  "engGogChecking": {
+    "message": "GOG: перевірка…"
+  },
+  "engGogNotLoggedIn": {
+    "message": "Вхід в GOG не виконано"
+  },
+  "engGogNoGiveaway": {
+    "message": "Тут немає активної роздачі"
+  },
+  "engAlreadyClaimed": {
+    "message": "Уже забрано"
+  },
+  "engGogClaimed": {
+    "message": "GOG: забрано $1"
+  },
+  "engGogFailed": {
+    "message": "GOG: не вдалося ($1)"
+  },
+  "engLunaSummary": {
+    "message": "Luna: забрано $1, кодів: $2, пропущено $3, невдач: $4"
+  },
+  "engLunaRemaining": {
+    "message": "Luna: залишилось пропозицій: $1…"
+  },
+  "engLunaClaimed": {
+    "message": "Luna: забрано $1"
+  },
+  "engLunaGogCode": {
+    "message": "Luna: отримано код GOG для $1"
+  },
+  "engLunaCodeCopied": {
+    "message": "Luna: код $1 скопійовано ($2)"
+  },
+  "engLunaLinkNeeded": {
+    "message": "Luna: прив’яжіть свій обліковий запис $1 ($2)"
+  },
+  "engLunaFailed": {
+    "message": "Luna: не вдалося ($1)"
+  },
+  "engLunaEmergency": {
+    "message": "Luna: аварійну зупинку ввімкнено"
+  },
+  "engLunaPageDone": {
+    "message": "Luna: сторінку вже оброблено, робити нічого"
+  },
+  "engLunaPlatformSkipped": {
+    "message": "Luna: платформу $1 пропущено"
+  },
+  "engLunaPageUnreadable": {
+    "message": "Luna: сторінку неможливо прочитати ($1)"
+  },
+  "engLunaUnexpectedLabel": {
+    "message": "Luna: несподіваний напис на кнопці ($1)"
+  },
+  "engLunaCodeReceived": {
+    "message": "Luna: отримано код для $1"
+  },
+  "engLunaAlreadyClaimed": {
+    "message": "Luna: уже забрано ($1)"
+  },
+  "engLunaButtonMissing": {
+    "message": "Luna: кнопку не знайдено ($1)"
+  },
+  "engLunaClickRefused": {
+    "message": "Luna: клік відхилено ($1)"
+  },
+  "engLunaWorkingOn": {
+    "message": "Luna: $1 ($2)…"
+  },
+  "engLunaNoOffer": {
+    "message": "Luna: пропозицій не знайдено"
+  },
+  "engLunaNothingNew": {
+    "message": "Luna: нічого нового для отримання"
+  },
+  "engLunaWorking": {
+    "message": "Luna: $1…"
+  },
+  "engLunaPagesToDo": {
+    "message": "Luna: сторінок залишилось: $1…"
+  },
+  "engLunaRelogin": {
+    "message": "Luna: увійдіть в Amazon знову"
+  },
+  "engLunaChecking": {
+    "message": "Luna: перевірка…"
+  },
+  "engLunaOldDomain": {
+    "message": "Старий домен: перейдіть на luna.amazon.*"
+  },
+  "engAmazonNotLoggedIn": {
+    "message": "Вхід в Amazon не виконано"
+  },
+  "engGoTo": {
+    "message": "Перейдіть на $1"
+  },
+  "engLunaAutoChecking": {
+    "message": "Luna: автоматична перевірка…"
+  },
+  "engGogManualCodes": {
+    "message": "GOG: кодів для введення вручну: $1 (вкладка «Коди» у спливаючому вікні)"
+  },
+  "engGogNoPendingCode": {
+    "message": "GOG: немає коду в очікуванні"
+  },
+  "engGogRedeeming": {
+    "message": "GOG: активую код для $1…"
+  },
+  "engGogLoginNeeded": {
+    "message": "GOG: потрібен вхід"
+  },
+  "engGogSubmitUnknown": {
+    "message": "GOG: невідома кнопка підтвердження"
+  },
+  "engGogClickRefused": {
+    "message": "GOG: клік відхилено"
+  },
+  "engGogAdded": {
+    "message": "GOG: додано $1"
+  },
+  "engGogCodeUsed": {
+    "message": "GOG: код уже використано ($1)"
+  },
+  "engGogCaptcha": {
+    "message": "GOG: розв’яжіть капчу вручну"
+  },
+  "engGogUnconfirmed": {
+    "message": "GOG: активацію не підтверджено ($1)"
+  },
+  "engGogError": {
+    "message": "GOG: $1"
+  },
+  "engGogAutoRedeem": {
+    "message": "GOG: активую коди автоматично…"
+  },
+  "engUnsupportedDomain": {
+    "message": "Сайт не підтримується"
+  },
+  "engError": {
+    "message": "Помилка: $1"
+  },
+  "engNotifyEpicWaitingClick": {
+    "message": "Вікно Epic чекає кліку на «$1». Завершіть це у вкладці."
+  },
+  "engNotifyPaymentCheck": {
+    "message": "Перевірка безпеки під час оформлення: виконайте дію самі."
+  },
+  "engNotifyEpicFound": {
+    "message": "Знайдено безкоштовних ігор: $1 — $2."
+  },
+  "engNotifyEpicAutoOff": {
+    "message": "Нових безкоштовних ігор: $1. Автоматичне отримання вимкнено: відкрийте кнопку розширення на сторінці й натисніть «Забрати все»."
+  },
+  "engNotifyEpicRelogin": {
+    "message": "З’явилися нові безкоштовні ігри, але потрібно знову увійти в Epic."
+  },
+  "engNotifyUrlNotFound": {
+    "message": "Адресу для «$1» не знайдено. Заберіть цю гру вручну зі сторінки безкоштовних ігор."
+  },
+  "engNotifyPurchaseWaiting": {
+    "message": "Вікно оформлення Epic чекає підтвердження вже $1 с. Подивіться, якщо воно залишиться зависати."
+  },
+  "engNotifyPurchaseStuck": {
+    "message": "Вікно оформлення Epic залишилося відкритим: завершіть його вручну."
+  },
+  "engNotifyEpicLogin": {
+    "message": "Потрібен вхід в Epic: увійдіть, потім знову запустіть отримання."
+  },
+  "engNotifyCaptcha": {
+    "message": "Виявлено капчу або двоетапну перевірку: далі ваша черга."
+  },
+  "engNotifyEpicUnconfirmed": {
+    "message": "Отримання «$1» не підтверджено: за потреби завершіть його вручну."
+  },
+  "engNotifyEpicFailed": {
+    "message": "Не вдалося для «$1»: $2"
+  },
+  "engNotifyEpicCannotClaim": {
+    "message": "Не вдалося забрати «$1» автоматично: заберіть її вручну на її сторінці."
+  },
+  "engNotifyGogLogin": {
+    "message": "Потрібен вхід в GOG."
+  },
+  "engNotifySecurityCheck": {
+    "message": "Виявлено перевірку безпеки: виконайте дію самі."
+  },
+  "engNotifyGogCodesOpen": {
+    "message": "Кодів GOG для активації: $1 — відкривається gog.com/redeem, і якщо ви ввійшли в GOG, активація відбувається автоматично."
+  },
+  "engNotifyGogCodesOpenShort": {
+    "message": "Кодів GOG для активації: $1 — відкривається gog.com/redeem."
+  },
+  "engNotifyLunaCode": {
+    "message": "Код $1 для «$2»: $3."
+  },
+  "engNotifyCopied": {
+    "message": "Скопійовано в буфер обміну."
+  },
+  "engNotifyDeadline": {
+    "message": "Використайте до $1."
+  },
+  "engNotifyPasteAt": {
+    "message": "Вставте його на $1."
+  },
+  "engNotifyPasteOnSite": {
+    "message": "Вставте його на сайті $1."
+  },
+  "engNotifyLunaLink": {
+    "message": "«$1»: спочатку прив’яжіть свій обліковий запис $2 у налаштуваннях Luna, потім спробуйте знову."
+  },
+  "engNotifyAmazonRelogin": {
+    "message": "Amazon просить увійти знову: увійдіть, і отримання відновиться."
+  },
+  "engNotifyLunaOldDomain": {
+    "message": "Старий домен. Перейдіть на luna.amazon.com$1 (або вашу локальну версію, наприклад luna.amazon.co.uk)."
+  },
+  "engNotifyAmazonLogin": {
+    "message": "Потрібен вхід в Amazon: увійдіть у Luna, і отримання почнеться під час наступного завантаження сторінки."
+  },
+  "engNotifyAmazonCaptcha": {
+    "message": "Виявлено капчу Amazon або двоетапну перевірку: далі ваша черга."
+  },
+  "engNotifyGogReopen": {
+    "message": "Увійдіть в GOG, потім знову відкрийте gog.com/redeem: кодів в очікуванні: $1."
+  },
+  "engNotifyGogAdded": {
+    "message": "«$1» додано до вашої бібліотеки GOG."
+  },
+  "engNotifyGogCaptcha": {
+    "message": "Капча GOG: розв’яжіть її, потім знову відкрийте gog.com/redeem, щоб повторити спробу."
+  },
+  "engNotifyGogManual": {
+    "message": "Не вдалося активувати код для «$1» автоматично: $2 (скопійовано в буфер обміну). Введіть його на gog.com/redeem."
+  },
+  "phoneMobileLabel": {
+    "message": "Також безкоштовні мобільні ігри Epic (отримуються в застосунку Epic)"
+  },
+  "phoneMobileTitle": {
+    "message": "Безкоштовно в Epic Mobile: $1"
+  },
+  "mobileInApp": {
+    "message": "у застосунку Epic"
+  },
+  "launcherButton": {
+    "message": "Free Games Auto-Claimer: клацніть, щоб відкрити, перетягніть, щоб перемістити"
+  },
+  "launcherThisPage": {
+    "message": "На цій сторінці"
+  },
+  "launcherFreeNow": {
+    "message": "Безкоштовно зараз"
+  },
+  "launcherSeeAll": {
+    "message": "Показати все"
+  },
+  "launcherFreeLeft": {
+    "message": "Безкоштовно в $1 · залишилось $2"
+  },
+  "launcherFreeNoEnd": {
+    "message": "Безкоштовно в $1 · кінець невідомий"
+  },
+  "launcherCardLeft": {
+    "message": "Безкоштовно · залишилось $1"
+  },
+  "launcherCardNoEnd": {
+    "message": "Безкоштовно · кінець невідомий"
+  },
+  "launcherNothing": {
+    "message": "Зараз немає безкоштовних ігор."
+  },
+  "overlayOwned": {
+    "message": "Вона вже є у вас у $1."
+  },
+  "overlayFreeNow": {
+    "message": "Безкоштовно зараз у $1."
+  },
+  "overlayFreeNowUntil": {
+    "message": "Безкоштовно зараз у $1, до $2."
+  },
+  "overlayClaimed": {
+    "message": "Забрано розширенням."
+  },
+  "overlayClaimedOn": {
+    "message": "Забрано розширенням $1."
+  },
+  "overlayRecurring": {
+    "message": "Роздавалася $1 разів, відколи ви почали стежити. Цю можна почекати."
+  },
+  "overlayMissed": {
+    "message": "Раніше роздавалася один раз, і ви її пропустили. Вона може повернутися."
+  },
+  "overlayMissedOn": {
+    "message": "Раніше роздавалася один раз ($1), і ви її пропустили. Вона може повернутися."
+  },
+  "icsCalendarName": {
+    "message": "Безкоштовні ігри"
+  },
+  "icsEnding": {
+    "message": "Остання година, щоб забрати $1"
+  },
+  "icsEndingSoon": {
+    "message": "Залишилось 24 години, щоб забрати $1"
+  },
+  "icsStarting": {
+    "message": "Безкоштовно зараз: $1"
+  },
+  "icsCode": {
+    "message": "Останній день, щоб активувати код для $1"
+  },
+  "icsExported": {
+    "message": "Нагадувань у файлі: $1 — відкрийте його у своєму календарі"
+  },
+  "icsNothing": {
+    "message": "Зараз у календар нічого додавати"
+  },
+  "import": {
+    "message": "Імпорт"
+  },
+  "exported": {
+    "message": "Експортовано кодів: $1 і отримань: $2."
+  },
+  "exportedCsv": {
+    "message": "Експортовано рядків: $1."
+  },
+  "importNotOurs": {
+    "message": "Цей файл не є експортом цього розширення."
+  },
+  "importNoNew": {
+    "message": "Нових кодів немає; налаштування застосовано."
+  },
+  "importFailed": {
+    "message": "Не вдалося імпортувати: $1"
+  },
+  "backupHint": {
+    "message": "Резервна копія містить усе, що не відновлюється саме: забрані ігри, їхню історію, коди, списки бажаного, колекцію, навчені мітки, налаштування. Відновлення зливає дані: нічого з наявного не втрачається. Сповіщення на телефон не зберігається, адже його адреса є таємницею."
+  },
+  "shortcutsTitle": {
+    "message": "Комбінації клавіш"
+  },
+  "shortcutsBody": {
+    "message": "1 2 3 перемикають вкладки. / переходить до поля пошуку. Enter відкриває першу гру. Escape очищає пошук."
+  },
+  "undo": {
+    "message": "Скасувати"
+  },
+  "undoRemovedCode": {
+    "message": "Код для $1 видалено."
+  },
+  "copy": {
+    "message": "Копіювати"
+  },
+  "copied": {
+    "message": "Скопійовано"
+  },
+  "redeemOnGog": {
+    "message": "Активувати в GOG"
+  },
+  "openRedeemPage": {
+    "message": "Відкрити сторінку активації"
+  },
+  "redeemUnknownHint": {
+    "message": "Для цього магазину сторінку активації ще не виміряно. Вставте код на сайті магазину."
+  },
+  "codesAddTitle": {
+    "message": "Додати ключі вручну"
+  },
+  "codesAddHint": {
+    "message": "Вставте що завгодно: назви, маркери й порожні рядки ігноруються."
+  },
+  "codesAddPlaceholder": {
+    "message": "ABCDE-12345-FGHIJ"
+  },
+  "codesAddStore": {
+    "message": "Магазин для цих ключів"
+  },
+  "codesAddButton": {
+    "message": "Додати"
+  },
+  "codesNoneFound": {
+    "message": "У цьому тексті ключів не знайдено."
+  },
+  "codesAdded": {
+    "message": "Додано ключів: $1."
+  },
+  "codesAllKnown": {
+    "message": "Усі ці ключі вже були в списку."
+  },
+  "remove": {
+    "message": "Видалити"
+  },
+  "untitledGame": {
+    "message": "Гра без назви"
+  },
+  "deadlineBefore": {
+    "message": "Використайте до $1"
+  },
+  "deadlineExpired": {
+    "message": "Минув термін: $1"
+  },
+  "deadlineLastDay": {
+    "message": "Останній день: $1"
+  },
+  "deadlineDaysLeft": {
+    "message": "Залишилось днів: $1, до $2"
+  },
+  "claimAllDone": {
+    "message": "Готово: забрано $1, вам лишилось $2."
+  },
+  "footPaused": {
+    "message": "Отримання відпочиває між проходами, щоб не запускатися на кожній сторінці."
+  },
+  "footIdle": {
+    "message": "Відкрийте магазин: отримання почнеться саме."
+  },
+  "diagnostics": {
+    "message": "Діагностика"
+  },
+  "verdictClaimed": {
+    "message": "забрано"
+  },
+  "verdictRedeemed": {
+    "message": "додано в GOG"
+  },
+  "verdictAlreadyRedeemed": {
+    "message": "код уже використано"
+  },
+  "verdictCodePending": {
+    "message": "код для активації"
+  },
+  "verdictCodeCopied": {
+    "message": "код скопійовано"
+  },
+  "verdictNeedsLink": {
+    "message": "потрібно прив’язати обліковий запис"
+  },
+  "verdictNeedsLogin": {
+    "message": "потрібен вхід"
+  },
+  "verdictChallenge": {
+    "message": "підтвердьте самі"
+  },
+  "verdictSkipped": {
+    "message": "пропущено"
+  },
+  "verdictBadUrl": {
+    "message": "сторінку не знайдено"
+  },
+  "verdictFailed": {
+    "message": "не вдалося"
+  },
+  "verdictExpired": {
+    "message": "пропозиція завершилась"
+  },
+  "verdictUpcoming": {
+    "message": "ще не відкрита"
+  },
+  "verdictUndetermined": {
+    "message": "незрозуміло, не чіпали"
+  },
+  "verdictQuota": {
+    "message": "досягнуто ліміт магазину"
+  },
+  "reasonAlreadyOwned": {
+    "message": "уже є у вас"
+  },
+  "reasonAlreadyClaimed": {
+    "message": "уже забрано"
+  },
+  "reasonStop": {
+    "message": "перервано"
+  },
+  "notifyOneTitle": {
+    "message": "Безкоштовно: $1"
+  },
+  "notifyDigestTitle": {
+    "message": "Безкоштовних ігор очікує: $1"
+  },
+  "notifyEndingTitle": {
+    "message": "Скоро закінчується: $1"
+  },
+  "notifyEndingBody": {
+    "message": "Залишилось $1, щоб забрати."
+  },
+  "notifyOneStore": {
+    "message": "Безкоштовно в $1"
+  },
+  "notifyOneStoreLeft": {
+    "message": "Безкоштовно в $1 · залишилось $2"
+  },
+  "notifyManyTitle": {
+    "message": "Помічено безкоштовних ігор: $1"
+  },
+  "incidentOneTitle": {
+    "message": "Щось зламалося"
+  },
+  "incidentManyTitle": {
+    "message": "Проблем, які варто переглянути: $1"
+  },
+  "notifyActionClaim": {
+    "message": "Забрати"
+  },
+  "notifyActionSnooze": {
+    "message": "Пізніше"
+  },
+  "notifyActionJournal": {
+    "message": "Відкрити журнал"
+  },
+  "healthStalled": {
+    "message": "Фонове спостереження припинило працювати $1."
+  },
+  "healthMuted": {
+    "message": "Ваша система блокує сповіщення цього розширення."
+  },
+  "notifyManyBody": {
+    "message": "$1 і ще $2"
+  },
+  "notifyClaimedOne": {
+    "message": "Гру забрано"
+  },
+  "notifyClaimedMany": {
+    "message": "Забрано ігор: $1"
+  },
+  "notifyChallengeTitle": {
+    "message": "Одна пропозиція потребує вас"
+  },
+  "notifyChallengeBody": {
+    "message": "Перевірка безпеки блокує отримання. Вкладку залишено відкритою."
+  },
+  "keepableOnlyLabel": {
+    "message": "Лише ігри, які можна залишити собі"
+  },
+  "keepableOnlyHint": {
+    "message": "Пропускає безкоштовні назавжди та вільно розповсюджувані ігри: нічого забирати"
+  },
+  "emergency": {
+    "message": "Аварійна зупинка"
+  },
+  "emergencyHint": {
+    "message": "Зупиняє всі кліки та всі фонові вкладки одразу. Нічого не втрачається: каталог і ваші коди залишаються на місці."
+  },
+  "stopAll": {
+    "message": "Зупинити все"
+  },
+  "stoppedBanner": {
+    "message": "Зупинено. Розширення нічого не натискає."
+  },
+  "resume": {
+    "message": "Відновити"
+  },
+  "waitingOnYou": {
+    "message": "Чекає на вас"
+  },
+  "horizonUnknown": {
+    "message": "Без дати завершення"
+  },
+  "horizonToday": {
+    "message": "Закінчується сьогодні"
+  },
+  "horizonWeek": {
+    "message": "Цього тижня"
+  },
+  "horizonLater": {
+    "message": "Пізніше"
+  },
+  "changedSome": {
+    "message": "Нового з вашого останнього перегляду: $1"
+  },
+  "changedNone": {
+    "message": "Нічого нового. Перевірено $1."
+  },
+  "alreadyYours": {
+    "message": "ваша в $1 з $2"
+  },
+  "dropUnsupported": {
+    "message": "відкрийте самі"
+  },
+  "dropUnknownStore": {
+    "message": "магазин не визначено"
+  },
+  "dropDisabled": {
+    "message": "магазин вимкнено"
+  },
+  "dropBelow": {
+    "message": "нижче вашого порога"
+  },
+  "dropNoWorth": {
+    "message": "ціна невідома"
+  },
+  "dropNothingToKeep": {
+    "message": "і так безкоштовна, забирати нічого"
+  },
+  "dropAlreadyOwned": {
+    "message": "уже ваша"
+  },
+  "dropExtra": {
+    "message": "DLC або ігровий вміст"
+  },
+  "dropExcluded": {
+    "message": "назва у вашому списку «ніколи»"
+  },
+  "dropNoPage": {
+    "message": "немає сторінки для відкриття"
+  },
+  "neverThis": {
+    "message": "Не цікавить — ніколи не забирати цю гру"
+  },
+  "undoNever": {
+    "message": "Більше не забиратиму: $1."
+  },
+  "retryNow": {
+    "message": "Повторити"
+  },
+  "copyReport": {
+    "message": "Звіт"
+  },
+  "reportCopied": {
+    "message": "Скопійовано"
+  },
+  "copyReportHint": {
+    "message": "Скопіювати звіт про цей збій: що показала сторінка, щоб вставити в повідомлення"
+  },
+  "autTitle": {
+    "message": "Автономність"
+  },
+  "autOn": {
+    "message": "Забирає самостійно"
+  },
+  "autPartial": {
+    "message": "Забирає самостійно, із застереженнями"
+  },
+  "autOff": {
+    "message": "Самостійно не забирає"
+  },
+  "autWhyOff": {
+    "message": "Автоматичне отримання вимкнено."
+  },
+  "autWhyStopped": {
+    "message": "Аварійну зупинку ввімкнено."
+  },
+  "autWhyClosed": {
+    "message": "Chrome має залишатися відкритим: дозвіл на роботу у фоні вимкнено."
+  },
+  "autWhySessions": {
+    "message": "Не виконано вхід: $1."
+  },
+  "autWhyChallenges": {
+    "message": "$1 вимагає перевірки людиною. Розширення ніколи її не проходить."
+  },
+  "autCounts": {
+    "message": "Останні $1 дн.: $2 — спостереженням, $3 — на ваш запит."
+  },
+  "skipNeedsBaseLabel": {
+    "message": "Пропускати DLC, якщо в мене немає базової гри"
+  },
+  "skipNeedsBaseHint": {
+    "message": "Без спроб, без пошуку, без сповіщень, приховано зі списку. Лише після імпорту вашої бібліотеки Steam."
+  },
+  "dropNeedsBase": {
+    "message": "Потрібна базова гра"
+  },
+  "minScoreLabel": {
+    "message": "Мінімальна оцінка Steam"
+  },
+  "minScoreValue": {
+    "message": "$1 % позитивних"
+  },
+  "minScoreOff": {
+    "message": "немає"
+  },
+  "minScoreHint": {
+    "message": "Гра з оцінкою нижче цієї не забирається сама, але лишається в списку з причиною й може бути забрана одним дотиком. Якщо відгуків менше 20, оцінка не враховується."
+  },
+  "skipAdultLabel": {
+    "message": "Пропускати контент для дорослих"
+  },
+  "skipAdultHint": {
+    "message": "Сексуальний контент лише для дорослих або часта оголеність — за даними сторінки Steam. Гра, про яку Steam нічого не каже, не пропускається ніколи."
+  },
+  "skipTagsLabel": {
+    "message": "Теги, яких слід уникати"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "Ранній доступ"
+  },
+  "tagPresetHorror": {
+    "message": "Жахи"
+  },
+  "tagPresetGore": {
+    "message": "Гор"
+  },
+  "tagPresetAnime": {
+    "message": "Аніме"
+  },
+  "tagPresetVisualNovel": {
+    "message": "Візуальна новела"
+  },
+  "tagPresetIdle": {
+    "message": "Ідл / клікер"
+  },
+  "tagPresetGambling": {
+    "message": "Азартні ігри"
+  },
+  "dropLowScore": {
+    "message": "Оцінка Steam нижча за ваш мінімум"
+  },
+  "dropAdult": {
+    "message": "Контент для дорослих"
+  },
+  "dropTag": {
+    "message": "Тег, якого ви уникаєте"
+  },
+  "claimAnywayTitle": {
+    "message": "Усе одно забрати"
+  },
+  "welcomeTitle": {
+    "message": "Ласкаво просимо: три кроки, і все працює саме"
+  },
+  "welcomeProgress": {
+    "message": "$1 з $2"
+  },
+  "welcomeStoresTitle": {
+    "message": "Увійдіть у свої магазини"
+  },
+  "welcomeStoresHint": {
+    "message": "Розширення працює з вашими власними сесіями: нічого не залишає ваш браузер. Увійдіть, потім перевірте."
+  },
+  "welcomeTestTitle": {
+    "message": "Перевірка без отримання"
+  },
+  "welcomeTestHint": {
+    "message": "Відкриває сторінку безкоштовної гри для кожного магазину й шукає кнопку, яку натиснуло б. Нічого не натискається."
+  },
+  "welcomeTestResult": {
+    "message": "Готово магазинів: $1 з $2"
+  },
+  "welcomeTestAttention": {
+    "message": "Потребує уваги: $1. Дивіться Налаштування."
+  },
+  "welcomeTestNone": {
+    "message": "Зараз немає безкоштовної гри для відкриття. Спробуйте, коли магазин запропонує якусь."
+  },
+  "welcomeFirstTitle": {
+    "message": "Заберіть свою першу гру"
+  },
+  "welcomeFirstHint": {
+    "message": "Забирає те, що зараз безкоштовне в магазинах, куди ви ввійшли."
+  },
+  "welcomeFirstDone": {
+    "message": "У вашій бібліотеці: $1"
+  },
+  "welcomeAllDone": {
+    "message": "Усе готово: тепер розширення стежить саме."
+  },
+  "welcomeClose": {
+    "message": "Пропустити посібник"
+  },
+  "welcomeFinish": {
+    "message": "Усе налаштовано"
+  },
+  "tallyBestMonth": {
+    "message": "найкращий місяць: $1 з $2"
+  },
+  "tallyMainStore": {
+    "message": "переважно $1"
+  },
+  "journalTitle": {
+    "message": "Журнал спостереження"
+  },
+  "journalSub": {
+    "message": "Останні 500 дій спостерігача, збережені після перезапусків. Сервісний воркер забирає свою консоль із собою, коли зупиняється, тому це єдиний слід, що переживає ніч."
+  },
+  "journalInfo": {
+    "message": "інфо"
+  },
+  "journalWarn": {
+    "message": "попередження"
+  },
+  "journalError": {
+    "message": "помилки"
+  },
+  "journalLevelAll": {
+    "message": "Усе"
+  },
+  "journalLevelWarn": {
+    "message": "Попередження й помилки"
+  },
+  "journalLevelError": {
+    "message": "Лише помилки"
+  },
+  "journalSearch": {
+    "message": "Пошук"
+  },
+  "journalRefresh": {
+    "message": "Оновити"
+  },
+  "journalCopy": {
+    "message": "Копіювати"
+  },
+  "journalCopied": {
+    "message": "Скопійовано"
+  },
+  "journalCopyFailed": {
+    "message": "Копіювання відхилено"
+  },
+  "journalDownload": {
+    "message": "Завантажити"
+  },
+  "journalClear": {
+    "message": "Очистити"
+  },
+  "journalWhen": {
+    "message": "Коли"
+  },
+  "journalLevel": {
+    "message": "Рівень"
+  },
+  "journalWhat": {
+    "message": "Що сталося"
+  },
+  "journalEmpty": {
+    "message": "Поки нічого не записано. Спостерігач пише сюди під час кожного пробудження."
+  },
+  "journalNoMatch": {
+    "message": "Жоден запис не відповідає цьому фільтру."
+  },
+  "journalNote": {
+    "message": "Додайте завантажений файл до звіту про помилку: він читається в порядку подій."
+  },
+  "historyTitle": {
+    "message": "Історія"
+  },
+  "historySub": {
+    "message": "Що пройшло повз: забране або пропущене. Зафіксовано на момент завершення кожної пропозиції, тому переживає очищення каталогу."
+  },
+  "historyTaken": {
+    "message": "забрано"
+  },
+  "historyMissed": {
+    "message": "пропущено"
+  },
+  "historyUnknown": {
+    "message": "незрозуміло"
+  },
+  "historySearch": {
+    "message": "Пошук за назвою"
+  },
+  "historyRefresh": {
+    "message": "Оновити"
+  },
+  "historyDownload": {
+    "message": "Завантажити CSV"
+  },
+  "historyGame": {
+    "message": "Гра"
+  },
+  "historyStore": {
+    "message": "Магазин"
+  },
+  "historyOutcome": {
+    "message": "Результат"
+  },
+  "historyRate": {
+    "message": "$1% оцінених пропозицій опинилися у вашому обліковому записі. Пропущено: на суму $2."
+  },
+  "historyRateNone": {
+    "message": "Ще нічого не завершилося. Поверніться, коли якась пропозиція добіжить кінця."
+  },
+  "historyEmpty": {
+    "message": "Жодна пропозиція не завершилася відтоді, як встановлено цю версію."
+  },
+  "historyNoMatch": {
+    "message": "Жоден запис не відповідає цим фільтрам."
+  },
+  "historyNote": {
+    "message": "Лише для читання. Зберігаються останні 1000 завершених пропозицій."
+  },
+  "historyRecurring": {
+    "message": "Що повертається"
+  },
+  "historyRecurringSub": {
+    "message": "Назви, які це розширення бачило в пропозиціях більш ніж один раз. На ці можна почекати, замість того щоб купувати."
+  },
+  "historyTimes": {
+    "message": "Разів"
+  },
+  "historyLastSeen": {
+    "message": "Востаннє бачено"
+  },
+  "openJournal": {
+    "message": "Журнал спостереження"
+  },
+  "navJournal": {
+    "message": "Журнал"
+  },
+  "dashboardOpen": {
+    "message": "Відкрити на весь розмір, у вкладці"
+  },
+  "dashboardTitle": {
+    "message": "Free Games — панель"
+  },
+  "openHistory": {
+    "message": "Історія"
+  },
+  "canaryStreak": {
+    "message": "Збоїв поспіль: $1"
+  },
+  "canaryAck": {
+    "message": "Бачив"
+  },
+  "canaryHint": {
+    "message": "Цей магазин, імовірно, змінив свою сторінку. Отримання повторюється зі зростаючою паузою; повідомлення вище називає те, чого рушій не зміг знайти."
+  },
+  "teachAsk": {
+    "message": "Яку кнопку слід було натиснути?"
+  },
+  "teachRefused": {
+    "message": "Цей напис згадує гроші. Його не можна запам’ятати."
+  },
+  "teachLearned": {
+    "message": "Запам’ятано: $1."
+  },
+  "teachForget": {
+    "message": "забути"
+  },
+  "syncCodesLabel": {
+    "message": "Резервна копія моїх кодів у черзі"
+  },
+  "syncCodesHint": {
+    "message": "Копіює їх у ваш обліковий запис браузера, щоб після перевстановлення вони повернулися. Більше нічого не копіюється."
+  },
+  "syncCodesState": {
+    "message": "Резервних копій кодів: $1"
+  },
+  "syncCodesEmpty": {
+    "message": "Поки нічого не збережено."
+  },
+  "syncLibraryLabel": {
+    "message": "Розпізнавати мої забрані ігри на інших моїх комп’ютерах"
+  },
+  "syncLibraryHint": {
+    "message": "Копіює назву й магазин кожної забраної гри в ваш обліковий запис браузера, щоб інший комп’ютер не відкривав повторно те, що вже забрано. Увімкніть це на кожному комп’ютері; вимкнення видаляє копію."
+  },
+  "syncLibraryState": {
+    "message": "Ігор, доступних іншим вашим комп’ютерам: $1"
+  },
+  "syncLibraryEmpty": {
+    "message": "Поки нічого не передано."
+  },
+  "syncUnavailable": {
+    "message": "У цьому браузері немає сховища синхронізації."
+  },
+  "durationSeconds": {
+    "message": "$1 с"
+  },
+  "sentinelTitle": {
+    "message": "Запасне спостереження"
+  },
+  "sentinelSub": {
+    "message": "Одне чи кілька джерел пошуку тричі поспіль дали збій. Поки ця вкладка відкрита, вона повторює спроби за надійним таймером — чого фоновий спостерігач зробити не може, бо після трьох збоїв джерело засинає на години. Закрийте вкладку, і все повернеться до норми."
+  },
+  "sentinelWhy": {
+    "message": "Чому відкрито цю вкладку"
+  },
+  "sentinelJournal": {
+    "message": "Що робить спостерігач"
+  },
+  "sentinelNote": {
+    "message": "Це ніколи не стає режимом за замовчуванням. Тут ніщо не призупиняє звичайне спостереження, а закриття вкладки — чи всього браузера — не лишає нічого, що треба прибирати."
+  },
+  "sentinelTryNow": {
+    "message": "Повторити зараз"
+  },
+  "sentinelClose": {
+    "message": "Закрити"
+  },
+  "sentinelTrying": {
+    "message": "Повторення…"
+  },
+  "sentinelNextTry": {
+    "message": "Наступна спроба через $1"
+  },
+  "sentinelAttempts": {
+    "message": "Спроб після відкриття: $1"
+  },
+  "sentinelRecovered": {
+    "message": "$1 знову працює. Звичайного спостереження знову досить — можна закрити цю вкладку."
+  },
+  "sentinelNothingFailing": {
+    "message": "Жодне джерело не дає збоїв. Нічого примушувати, і нічого не запитується."
+  },
+  "sentinelStillFailing": {
+    "message": "Збоїв поспіль: $1"
+  },
+  "sentinelBack": {
+    "message": "знову працює"
+  },
+  "sentinelLastSuccess": {
+    "message": "Остання вдала спроба: $1"
+  },
+  "sentinelNeverSucceeded": {
+    "message": "Ще жодного разу не вдалося."
+  },
+  "openSentinel": {
+    "message": "Запасне спостереження"
+  },
+  "sentinelBanner": {
+    "message": "$1 раз за разом дає збої"
+  },
+  "sentinelBannerHint": {
+    "message": "Після трьох збоїв джерело засинає на години. Запасна вкладка повторює спроби, поки ви дивитеся."
+  },
+  "openCollection": {
+    "message": "Моя колекція"
+  },
+  "collectionTitle": {
+    "message": "Моя колекція"
+  },
+  "collectionSub": {
+    "message": "Усе, що у вас є в Steam, GOG та Epic, прочитане вашою власною сесією лише для читання, плюс те, що забрало розширення. Нічого не залишає ваш браузер, і нічого не читається, поки ви не попросите."
+  },
+  "collectionTitles": {
+    "message": "Назви"
+  },
+  "collectionDuplicates": {
+    "message": "У кількох магазинах"
+  },
+  "collectionClaimed": {
+    "message": "Забрано розширенням"
+  },
+  "collectionSearch": {
+    "message": "Пошук гри"
+  },
+  "collectionAllStores": {
+    "message": "Усі магазини"
+  },
+  "collectionKindLabel": {
+    "message": "Вид"
+  },
+  "collectionKindGames": {
+    "message": "Ігри"
+  },
+  "collectionKindDlc": {
+    "message": "DLC"
+  },
+  "collectionKindAll": {
+    "message": "Усе"
+  },
+  "collectionSortLabel": {
+    "message": "Порядок"
+  },
+  "collectionSortTitle": {
+    "message": "За назвою"
+  },
+  "collectionSortSince": {
+    "message": "Спочатку найновіші"
+  },
+  "collectionSortStores": {
+    "message": "У найбільшій кількості магазинів"
+  },
+  "collectionDuplicatesOnly": {
+    "message": "Лише дублікати"
+  },
+  "collectionImportAll": {
+    "message": "Імпортувати все"
+  },
+  "collectionImport": {
+    "message": "Імпортувати"
+  },
+  "collectionReimport": {
+    "message": "Імпортувати ще раз"
+  },
+  "collectionImporting": {
+    "message": "Імпорт…"
+  },
+  "collectionBusy": {
+    "message": "Імпорт уже виконується."
+  },
+  "collectionCopyReport": {
+    "message": "Скопіювати звіт"
+  },
+  "collectionReportCopied": {
+    "message": "Скопійовано"
+  },
+  "collectionCopyFailed": {
+    "message": "Копіювання відхилено"
+  },
+  "collectionSignIn": {
+    "message": "Увійти"
+  },
+  "collectionNever": {
+    "message": "Ніколи не імпортувалося"
+  },
+  "collectionStateOk": {
+    "message": "Імпортовано $1"
+  },
+  "collectionStateLoggedOut": {
+    "message": "Вхід не виконано: увійдіть, потім імпортуйте знову."
+  },
+  "collectionStateShape": {
+    "message": "Несподівана відповідь: скопіюйте звіт і надішліть його, він покаже, що змінилося."
+  },
+  "collectionStateError": {
+    "message": "Не вдалося: $1"
+  },
+  "collectionStateStale": {
+    "message": "Імпорт перервано: імпортуйте знову."
+  },
+  "collectionKept": {
+    "message": "Усе ще показано список від $1."
+  },
+  "collectionAmazonState": {
+    "message": "Лише те, що забрало розширення: власну бібліотеку Amazon ще не читається."
+  },
+  "collectionColTitle": {
+    "message": "Гра"
+  },
+  "collectionColStores": {
+    "message": "Магазини"
+  },
+  "collectionColSince": {
+    "message": "З"
+  },
+  "collectionEmpty": {
+    "message": "Поки нічого: імпортуйте магазин вище."
+  },
+  "collectionNoMatch": {
+    "message": "Жодна гра не підходить."
+  },
+  "collectionNote": {
+    "message": "Steam: ігри, які у вас є, та їхні публічні назви. GOG: список ігор вашого облікового запису. Epic: ваша історія замовлень, включно з безкоштовними іграми (DLC там виглядає як гра). Назва, знайдена у двох магазинах, зіставляється за назвою: це підказка, а не доказ, і ніщо не використовує її, щоб вирішити, забирати чи ні. А от те, що магазин вважає вашим, не дає відкрити пропозицію знову: за точним ідентифікатором, ніколи за назвою."
+  },
+  "mirrorRead": {
+    "message": "Прочитати час гри в Steam"
+  },
+  "mirrorReading": {
+    "message": "Читаю ваш час гри в Steam..."
+  },
+  "mirrorDenied": {
+    "message": "Дозвіл відхилено. Нічого не прочитано."
+  },
+  "mirrorDone": {
+    "message": "Прочитано ігор: $1."
+  },
+  "mirrorFailed": {
+    "message": "Не вдалося прочитати: $1"
+  },
+  "bridgeSend": {
+    "message": "Надіслати на локальний міст"
+  },
+  "bridgeSending": {
+    "message": "Надсилаю на локальний міст..."
+  },
+  "bridgeDenied": {
+    "message": "Дозвіл відхилено. Нічого не надіслано."
+  },
+  "bridgeDone": {
+    "message": "Записано в $1"
+  },
+  "bridgeFailed": {
+    "message": "Міст недоступний: $1"
+  },
+  "backlogColStatus": {
+    "message": "Беклог"
+  },
+  "backlogFilterLabel": {
+    "message": "Фільтр за статусом беклогу"
+  },
+  "backlogAll": {
+    "message": "Будь-який статус"
+  },
+  "backlogUntouched": {
+    "message": "Не задано"
+  },
+  "backlogToTry": {
+    "message": "Спробувати"
+  },
+  "backlogPlaying": {
+    "message": "Граю"
+  },
+  "backlogDone": {
+    "message": "Пройдено"
+  },
+  "backlogDropped": {
+    "message": "Покинуто"
+  },
+  "backlogSurprise": {
+    "message": "Виберіть за мене"
+  },
+  "backlogNothingToTry": {
+    "message": "Поки нічого не позначено «спробувати»."
+  },
+  "backlogPicked": {
+    "message": "Сьогодні ввечері: $1"
+  },
+  "collectionUntitled": {
+    "message": "Без назви (#$1)"
+  },
+  "collectionClaimedTag": {
+    "message": "забрано розширенням"
+  },
+  "collectionLaunch": {
+    "message": "Запустити в Steam"
+  },
+  "steamAutoLabel": {
+    "message": "Steam теж"
+  },
+  "steamAutoHint": {
+    "message": "Типово вимкнено: угода Steam це забороняє"
+  },
+  "steamAutoWarn": {
+    "message": "Угода передплатника Steam (розділ 4.C) забороняє скрипти, що взаємодіють зі Steam, і Valve може закрити обліковий запис за це без попередження (4.D). Розширення лише додає пропозиції, які сам Steam позначає як безкоштовні назавжди, по одній за цикл і повільно, але ризик залишається повним, і він стосується всього вашого облікового запису Steam."
+  },
+  "steamAutoAccept": {
+    "message": "Усе одно ввімкнути"
+  },
+  "steamAutoCancel": {
+    "message": "Скасувати"
+  },
+  "storeSteamAuto": {
+    "message": "автоматично, на ваш власний ризик"
+  },
+  "sessionsCheck": {
+    "message": "Перевірити сесії"
+  },
+  "sessionsChecking": {
+    "message": "Перевірка..."
+  },
+  "sessionsChecked": {
+    "message": "перевірено $1"
+  },
+  "sessionsNever": {
+    "message": "ніколи не перевірялося"
+  },
+  "sessionIn": {
+    "message": "вхід виконано"
+  },
+  "sessionOut": {
+    "message": "вхід не виконано"
+  },
+  "sessionUnknown": {
+    "message": "невідомо"
+  },
+  "sessionNever": {
+    "message": "ще не перевірено"
+  },
+  "sessionSignIn": {
+    "message": "Увійти"
+  },
+  "densityLabel": {
+    "message": "Щільність"
+  },
+  "densityCosy": {
+    "message": "Зручна"
+  },
+  "densityCompact": {
+    "message": "Компактна"
+  },
+  "dryRunButton": {
+    "message": "Перевірити отримання"
+  },
+  "dryRunRunning": {
+    "message": "Перевірка..."
+  },
+  "dryRunHint": {
+    "message": "Відкриває у фоні сторінку безкоштовної гри з кожного магазину й перевіряє, що розширення знаходить там потрібну кнопку. Нічого не натискається."
+  },
+  "dryRunWhen": {
+    "message": "перевірено $1"
+  },
+  "dryRunNever": {
+    "message": "ніколи не перевірялося"
+  },
+  "dryRunStopped": {
+    "message": "Аварійну зупинку ввімкнено: нічого не відкрито."
+  },
+  "dryRunNoStore": {
+    "message": "Немає магазину для перевірки: жоден із магазинів, за якими ви стежите, не забирається автоматично."
+  },
+  "dryStateReady": {
+    "message": "кнопку знайдено"
+  },
+  "dryStateOwned": {
+    "message": "сторінку розпізнано"
+  },
+  "dryStateLogin": {
+    "message": "потрібен вхід"
+  },
+  "dryStateChallenge": {
+    "message": "перевірка на робота"
+  },
+  "dryStateNoButton": {
+    "message": "немає кнопки"
+  },
+  "dryStateRefused": {
+    "message": "відхилено"
+  },
+  "dryStateWrongPage": {
+    "message": "не та сторінка"
+  },
+  "dryStateNothing": {
+    "message": "нічого перевіряти"
+  },
+  "dryStateError": {
+    "message": "перевірка не вдалася"
+  },
+  "dryStateRunning": {
+    "message": "перевіряю..."
+  },
+  "dryTextReady": {
+    "message": "У $2 було б натиснуто «$1»."
+  },
+  "dryTextOwned": {
+    "message": "$1 уже у вашій бібліотеці, і сторінка про це повідомляє, як і слід."
+  },
+  "dryTextLogin": {
+    "message": "Увійдіть у цей магазин, потім запустіть перевірку знову."
+  },
+  "dryTextChallenge": {
+    "message": "Магазин показує перевірку безпеки: відкрийте його один раз самі."
+  },
+  "dryTextNoButton": {
+    "message": "На сторінці $1 немає відомої кнопки. Магазин, імовірно, змінив свою сторінку."
+  },
+  "dryTextRefused": {
+    "message": "Кнопку «$1» відхилили б перевірки безпеки."
+  },
+  "dryTextWrongPage": {
+    "message": "Посилання $1 не веде на сторінку магазину."
+  },
+  "dryTextNothing": {
+    "message": "Зараз у цьому магазині немає безкоштовної гри."
+  },
+  "dryTextError": {
+    "message": "Перевірка не завершилася: $1"
+  },
+  "dryErrorNoAnswer": {
+    "message": "сторінка не відповіла."
+  },
+  "dryErrorLoad": {
+    "message": "сторінка не завантажилась до кінця."
+  },
+  "dryErrorSteamAge": {
+    "message": "Steam запитує ваш вік. Відкрийте сторінку один раз самі."
+  },
+  "dryErrorEngineAbsent": {
+    "message": "розширення не запустилося на сторінці."
+  },
+  "dryErrorEngineSilent": {
+    "message": "розширення не відповіло на сторінці."
+  },
+  "drySeen": {
+    "message": "Помічені кнопки: $1"
+  },
+  "justNow": {
+    "message": "щойно"
+  },
+  "recapLabel": {
+    "message": "Підсумок четвергового вечора"
+  },
+  "recapHint": {
+    "message": "Раз на тиждень, після нових ігор Epic: що забрано, що лишилося вам, що пропущено"
+  },
+  "phoneRecapLabel": {
+    "message": "Також підсумок четвергового вечора"
+  },
+  "recapTitle": {
+    "message": "Ваш тиждень безкоштовних ігор"
+  },
+  "recapTitleOne": {
+    "message": "Ваш тиждень: забрано 1 гру"
+  },
+  "recapTitleMany": {
+    "message": "Ваш тиждень: забрано ігор: $1"
+  },
+  "recapClaimed": {
+    "message": "Забрано: $1"
+  },
+  "recapClaimedWorth": {
+    "message": "Забрано: $1 (вартість $2)"
+  },
+  "recapManual": {
+    "message": "Вам забрати: $1"
+  },
+  "recapMissed": {
+    "message": "Пропущено: $1"
+  },
+  "recapNext": {
+    "message": "Незабаром: $1"
+  },
+  "wishGogTitle": {
+    "message": "У вашому списку бажаного GOG: видаліть її звідти, інакше вона повернеться під час наступного імпорту"
+  },
+  "cmdOpenPopup": {
+    "message": "Відкрити розширення"
+  },
+  "cmdOpenDashboard": {
+    "message": "Відкрити панель"
+  },
+  "cmdCheckNow": {
+    "message": "Перевірити безкоштовні ігри"
+  },
+  "shortcutsHint": {
+    "message": "Вони працюють на будь-якій сторінці браузера. Перевірка виконується у фоні: нові ігри приходять сповіщеннями."
+  },
+  "shortcutsEdit": {
+    "message": "Змінити комбінації"
+  },
+  "shortcutNone": {
+    "message": "не задано"
+  },
+  "shortcutsCount": {
+    "message": "Активно: $1"
+  },
+  "phoneServiceLabel": {
+    "message": "Сервіс"
+  },
+  "phoneUrlLabelDiscord": {
+    "message": "Адреса вебхука Discord"
+  },
+  "phoneTokenLabelTelegram": {
+    "message": "Токен бота (від @BotFather)"
+  },
+  "phoneChatLabel": {
+    "message": "Чат: ваш числовий ID або @канал"
+  },
+  "phoneSecretHintDiscord": {
+    "message": "Налаштування каналу, Інтеграції, Вебхуки, Новий вебхук, Копіювати URL. Кожен, хто знає адресу, може писати в канал: тримайте її в таємниці. Коди для активації не надсилаються ніколи."
+  },
+  "phoneSecretHintTelegram": {
+    "message": "Створіть бота через @BotFather, надішліть йому одне повідомлення, потім введіть свій ID (його дає @userinfobot). Токен залишається в цьому браузері. Коди для активації не надсилаються ніколи."
+  },
+  "phoneInvalidDiscord": {
+    "message": "Недійсна адреса: вона має бути https://discord.com/api/webhooks/…"
+  },
+  "phoneInvalidTelegram": {
+    "message": "Потрібні і токен бота, і чат"
+  },
+  "phoneSentTo": {
+    "message": "Тест надіслано: дивіться $1"
+  },
+  "chartTitle": {
+    "message": "Забрані ігри по місяцях"
+  },
+  "chartTable": {
+    "message": "Показати таблицею"
+  },
+  "chartOne": {
+    "message": "1 гра"
+  },
+  "chartMany": {
+    "message": "Ігор: $1"
+  },
+  "chartWorth": {
+    "message": "на суму $1"
+  },
+  "chartMonth": {
+    "message": "Місяць"
+  },
+  "chartGames": {
+    "message": "Ігри"
+  },
+  "chartValue": {
+    "message": "Вартість"
+  },
+  "codeRemindTitleOne": {
+    "message": "Код $1, який варто використати $2"
+  },
+  "codeRemindTitleMany": {
+    "message": "Кодів, які скоро варто використати: $1"
+  },
+  "codeRemindToday": {
+    "message": "сьогодні"
+  },
+  "codeRemindTomorrow": {
+    "message": "до завтра"
+  },
+  "codeRemindDays": {
+    "message": "протягом $1 дн."
+  },
+  "codeRemindLine": {
+    "message": "$1: активуйте в $2 до $3"
+  },
+  "codeRemindWhere": {
+    "message": "Код — на вкладці «Коди»."
+  },
+  "codeRemindWhereMany": {
+    "message": "Коди — на вкладці «Коди»."
+  },
+  "shortcutsInPopup": {
+    "message": "У спливаючому вікні:"
+  },
+  "importRestoredAll": {
+    "message": "Відновлено: забраних ігор $1, кодів $2, додано бажаних $3. Решта вже була тут."
+  },
+  "weekendsTitle": {
+    "message": "Безкоштовно спробувати на вихідних"
+  },
+  "weekendsOpen": {
+    "message": "Відкрити $1 у Steam"
+  },
+  "weekendsPrice": {
+    "message": "потім $1"
+  },
+  "weekendsPriceDiscount": {
+    "message": "-$1% · $2"
+  },
+  "weekendsUntil": {
+    "message": "до $1"
+  },
+  "weekendsLabel": {
+    "message": "Безкоштовні вихідні Steam"
+  },
+  "weekendsToggleHint": {
+    "message": "Ігри, у які можна грати безкоштовно кілька днів. Нічого залишати собі: розширення їх показує, але не забирає."
+  },
+  "heroLabel": {
+    "message": "Зекономлено від початку"
+  },
+  "heroGamesOne": {
+    "message": "Забрано 1 гру"
+  },
+  "heroGamesMany": {
+    "message": "Забрано ігор: $1"
+  },
+  "heroGamesPriced": {
+    "message": "Забрано ігор: $1, з відомою ціною: $2"
+  },
+  "heroThisMonth": {
+    "message": "+$1 цього місяця"
+  },
+  "autoBackupLabel": {
+    "message": "Автоматична щотижнева резервна копія"
+  },
+  "autoBackupHint": {
+    "message": "Зберігається в Завантаження/free-games-claimer, останні 4 залишаються. Запитує в Chrome доступ до завантажень."
+  },
+  "autoBackupState": {
+    "message": "Остання копія: $1 · збережено файлів: $2"
+  },
+  "autoBackupNone": {
+    "message": "Резервних копій ще немає."
+  },
+  "autoBackupFailed": {
+    "message": "Остання спроба не вдалася: $1. Повторимо за кілька годин."
+  },
+  "autoBackupDone": {
+    "message": "Резервну копію збережено: $1"
+  },
+  "autoBackupRunning": {
+    "message": "Перша резервна копія…"
+  },
+  "autoBackupShow": {
+    "message": "Показати файл"
+  },
+  "steamScore1": {
+    "message": "Надзвичайно негативні"
+  },
+  "steamScore2": {
+    "message": "Дуже негативні"
+  },
+  "steamScore3": {
+    "message": "Негативні"
+  },
+  "steamScore4": {
+    "message": "Переважно негативні"
+  },
+  "steamScore5": {
+    "message": "Неоднозначні"
+  },
+  "steamScore6": {
+    "message": "Переважно позитивні"
+  },
+  "steamScore7": {
+    "message": "Позитивні"
+  },
+  "steamScore8": {
+    "message": "Дуже позитивні"
+  },
+  "steamScore9": {
+    "message": "Надзвичайно позитивні"
+  },
+  "ratingShort": {
+    "message": "$1% позитивних"
+  },
+  "ratingLong": {
+    "message": "$1 · $2%"
+  },
+  "ratingTitle": {
+    "message": "Відгуки Steam, усіма мовами: $1 — $2% із $3 відгуків позитивні"
+  },
+  "ratingLine": {
+    "message": "Steam: $1 ($2%)"
+  },
+  "ratingsLabel": {
+    "message": "Оцінки Steam"
+  },
+  "ratingsHint": {
+    "message": "Що думають гравці Steam, поруч із кожною безкоштовною грою та в її сповіщенні, з оцінкою «пастка чи вигідна пропозиція?» (від A до D) і її причинами. Читається з store.steampowered.com, без cookie."
+  },
+  "ctxWishMenu": {
+    "message": "Сповістити, коли ця гра стане безкоштовною"
+  },
+  "ctxWishAdded": {
+    "message": "Додано до вашого списку бажаного: $1"
+  },
+  "ctxWishAlready": {
+    "message": "Уже у вашому списку бажаного: $1"
+  },
+  "ctxWishBody": {
+    "message": "Ви отримаєте сповіщення, щойно вона стане безкоштовною, у будь-якому магазині, за яким ви стежите."
+  },
+  "ctxWishFreeNow": {
+    "message": "Вона безкоштовна зараз у $1!"
+  },
+  "ctxWishFailTitle": {
+    "message": "Назву гри не знайдено"
+  },
+  "ctxWishFail": {
+    "message": "Назву гри не вдалося прочитати на цій сторінці. Додайте її зі спливаючого вікна."
+  },
+  "shareButton": {
+    "message": "Копіювати список"
+  },
+  "shareButtonTitle": {
+    "message": "Копіювати показані ігри з їхніми посиланнями, щоб вставити в Discord, WhatsApp чи будь-куди"
+  },
+  "shareHeader": {
+    "message": "Безкоштовні ігри, які варто забрати — $1"
+  },
+  "shareUntil": {
+    "message": "до $1"
+  },
+  "shareNoEnd": {
+    "message": "без дати завершення"
+  },
+  "shareUpcoming": {
+    "message": "Незабаром:"
+  },
+  "shareFrom": {
+    "message": "з $1"
+  },
+  "shareWeekends": {
+    "message": "Безкоштовно спробувати на вихідних у Steam:"
+  },
+  "verdictNeedsBase": {
+    "message": "потрібна базова гра"
+  },
+  "historyChipAll": {
+    "message": "Усі"
+  },
+  "historyRecurringNone": {
+    "message": "Жодна назва ще не поверталася."
+  },
+  "vacationLabel": {
+    "message": "Режим відпустки"
+  },
+  "vacationHint": {
+    "message": "Вимикає сповіщення, оповіщення й телефон; отримання триває. Коли ви повернетеся, одне повідомлення розповість, що сталося."
+  },
+  "vacationDays": {
+    "message": "Днів: $1"
+  },
+  "vacationGo": {
+    "message": "Почати"
+  },
+  "vacationExtend": {
+    "message": "Продовжити"
+  },
+  "vacationOn": {
+    "message": "У відпустці до $1: отримання триває, без сповіщень."
+  },
+  "vacationBack": {
+    "message": "Я повернувся"
+  },
+  "vacationBackTitle": {
+    "message": "З поверненням!"
+  },
+  "vacationBackTitleOne": {
+    "message": "З поверненням: поки вас не було, забрано 1 гру"
+  },
+  "vacationBackTitleMany": {
+    "message": "З поверненням: поки вас не було, забрано ігор: $1"
+  },
+  "vacationBackNothing": {
+    "message": "Нічого не пропущено: поки вас не було, жодна пропозиція не з’явилася й не зникла."
+  },
+  "omniDefault": {
+    "message": "Шукати «%s» у Free Games"
+  },
+  "omniFree": {
+    "message": "$1 — безкоштовно в $2 до $3"
+  },
+  "omniFreeNoEnd": {
+    "message": "$1 — безкоштовно в $2 зараз"
+  },
+  "omniSoon": {
+    "message": "$1 — безкоштовно в $2 з $3"
+  },
+  "omniClaimed": {
+    "message": "$1 — забрано в $2 — $3"
+  },
+  "omniClaimedNoDate": {
+    "message": "$1 — забрано в $2"
+  },
+  "omniOwned": {
+    "message": "$1 — уже у вашій бібліотеці $2"
+  },
+  "omniWished": {
+    "message": "$1 — у вашому списку бажаного: ви отримаєте сповіщення"
+  },
+  "omniAlsoYours": {
+    "message": "уже ваша"
+  },
+  "relayTitle": {
+    "message": "Реле з телефоном"
+  },
+  "relayIntro": {
+    "message": "Застосунок для Android і розширення повідомляють одне одному, що забирають: хто ввімкнений, той і забирає гру, а інший її більше не пробує. Наскрізне шифрування, через ntfy — без нашого сервера."
+  },
+  "relayPair": {
+    "message": "Прив’язати мій телефон"
+  },
+  "relayScanHint": {
+    "message": "У застосунку: Налаштування → Реле з ПК → Сканувати. Немає придатної камери? Скопіюйте код і вставте його в застосунок."
+  },
+  "relayQrLabel": {
+    "message": "QR-код прив’язки"
+  },
+  "relayCopy": {
+    "message": "Скопіювати код"
+  },
+  "relayCopied": {
+    "message": "Код скопійовано. Вставте його в застосунок і нікому не показуйте."
+  },
+  "relayDone": {
+    "message": "Готово"
+  },
+  "relayShowAgain": {
+    "message": "Показати QR-код знову"
+  },
+  "relayUnpair": {
+    "message": "Відв’язати"
+  },
+  "relayUnpairConfirm": {
+    "message": "Натисніть ще раз, щоб відв’язати"
+  },
+  "relayUnpaired": {
+    "message": "Відв’язано. Відв’яжіть і в застосунку: він більше не чує цей комп’ютер."
+  },
+  "relaySecretHint": {
+    "message": "Код — це ключ до реле: не діліться ним. Він ніколи не синхронізується й не входить у резервну копію."
+  },
+  "relayPairedOn": {
+    "message": "Прив’язано $1."
+  },
+  "relaySeen": {
+    "message": "Телефон востаннє відгукувався $1."
+  },
+  "relayNeverSeen": {
+    "message": "Телефон ще не озвався: проскануйте код у застосунку."
+  },
+  "relayLastError": {
+    "message": "Остання проблема: $1."
+  },
+  "relayDenied": {
+    "message": "Без доступу до ntfy.sh реле працювати не може."
+  },
+  "relayOnSay": {
+    "message": "прив’язано"
+  },
+  "relayOffSay": {
+    "message": "вимкнено"
+  },
+  "relayConfirmed": {
+    "message": "Телефон прив’язано: тепер вони спілкуються між собою."
+  },
+  "guardHeading": {
+    "message": "Уже ваша"
+  },
+  "guardIntro": {
+    "message": "Купівля тут створила б дублікат. Розширення знає лише те, що воно забрало, що забрав телефон і що імпортувала «Моя колекція»."
+  },
+  "guardClaimedOn": {
+    "message": "у $1 — забрано в $2"
+  },
+  "guardClaimedByPhone": {
+    "message": "у $1 — забрано телефоном у $2"
+  },
+  "guardOwnedSince": {
+    "message": "у $1 — у вашій бібліотеці з $2"
+  },
+  "guardOwned": {
+    "message": "у $1 — у вашій бібліотеці"
+  },
+  "guardSitesTitle": {
+    "message": "Перевірка дублікатів."
+  },
+  "guardSitesHint": {
+    "message": "На сторінках ігор Epic, GOG і Steam банер повідомляє, коли платна гра вже є у вас в іншому місці. Також у цих магазинах:"
+  },
+  "guardDenied": {
+    "message": "Без доступу до цього магазину перевірка не може читати його сторінки."
+  },
+  "guardOn": {
+    "message": "$1: сторінки ігор тепер попереджають про дублікати."
+  },
+  "timecodeLabel": {
+    "message": "Наступне завершення"
+  },
+  "timecodeDays": {
+    "message": "$1 д"
+  },
+  "stampClaimed": {
+    "message": "Забрано"
+  },
+  "phoneChallengeHere": {
+    "message": "Торкніться, щоб завершити на телефоні."
+  },
+  "phoneLastChanceTitle": {
+    "message": "Останній шанс: $1"
+  },
+  "scanButton": {
+    "message": "Ця сторінка"
+  },
+  "scanButtonTitle": {
+    "message": "Ігри, названі на відкритій сторінці, і що з них у вас є"
+  },
+  "scanTitle": {
+    "message": "На цій сторінці"
+  },
+  "scanNone": {
+    "message": "На цій сторінці не розпізнано жодної гри."
+  },
+  "scanBlocked": {
+    "message": "Цю сторінку неможливо прочитати: це сторінка браузера або магазину розширень."
+  },
+  "scanFree": {
+    "message": "Безкоштовно зараз"
+  },
+  "scanWished": {
+    "message": "У бажаному"
+  },
+  "scanUnknown": {
+    "message": "Не ваша"
+  },
+  "scanOwned": {
+    "message": "Уже ваша"
+  },
+  "scanWish": {
+    "message": "У бажане"
+  },
+  "scanOpen": {
+    "message": "Сторінка"
+  },
+  "scanClaim": {
+    "message": "Забрати"
+  },
+  "scanFromText": {
+    "message": "названо в тексті"
+  },
+  "dlcTitle": {
+    "message": "Безкоштовні DLC для ваших ігор Steam"
+  },
+  "dlcHint": {
+    "message": "Знайдено в «Моїй колекції». Steam додає їх лише зі свого застосунку: на сторінці — «Завантажити»."
+  },
+  "dlcFor": {
+    "message": "для $1"
+  },
+  "dlcOpen": {
+    "message": "Відкрити"
+  },
+  "dlcOpenTitle": {
+    "message": "Сторінка Steam: «Завантажити» додає це через застосунок Steam"
+  },
+  "dlcHide": {
+    "message": "Приховати"
+  },
+  "dlcFoundOne": {
+    "message": "Безкоштовне DLC для $1"
+  },
+  "dlcFoundMany": {
+    "message": "Безкоштовних DLC для ваших ігор Steam: $1"
+  },
+  "dlcFoundBody": {
+    "message": "$1 -- у спливаючому вікні, «Безкоштовні DLC для ваших ігор Steam»."
+  },
+  "dlcLabel": {
+    "message": "Безкоштовні DLC для моїх ігор Steam"
+  },
+  "dlcToggleHint": {
+    "message": "Обережно шукається серед ігор Steam у «Моїй колекції»; Steam додає їх зі свого застосунку."
+  },
+  "yearButton": {
+    "message": "Мій рік у вигляді зображення"
+  },
+  "yearPick": {
+    "message": "Рік"
+  },
+  "yearTitle": {
+    "message": "Мій $1"
+  },
+  "yearSubtitle": {
+    "message": "у безкоштовних іграх"
+  },
+  "yearValueLabel": {
+    "message": "Вартість забраного"
+  },
+  "yearGamesOne": {
+    "message": "1 гра"
+  },
+  "yearGamesMany": {
+    "message": "Ігор: $1"
+  },
+  "yearTop": {
+    "message": "Найдорожчі"
+  },
+  "yearBestMonth": {
+    "message": "Найкращий місяць: $1, ігор: $2"
+  },
+  "yearBestRated": {
+    "message": "Найвище оцінена: $1, $2 % у Steam"
+  },
+  "yearPhone": {
+    "message": "Телефоном забрано: $1"
+  },
+  "yearFooter": {
+    "message": "Забрано за допомогою Free Games Auto-Claimer"
+  },
+  "yearDownload": {
+    "message": "Завантажити"
+  },
+  "yearCopy": {
+    "message": "Копіювати зображення"
+  },
+  "yearCopied": {
+    "message": "Зображення скопійовано"
+  },
+  "yearCopyFailed": {
+    "message": "Не вдається скопіювати: завантажте його"
+  },
+  "yearEmpty": {
+    "message": "Того року не забрано жодної гри."
+  },
+  "wishesTitle": {
+    "message": "Ваші бажання"
+  },
+  "oddsHint": {
+    "message": "Шанси, що вона стане безкоштовною: оцінка за тим, що бачило розширення, видавцем і сторінкою Steam. Не обіцянка."
+  },
+  "oddsHigh": {
+    "message": "Хороші шанси"
+  },
+  "oddsMedium": {
+    "message": "Певні шанси"
+  },
+  "oddsLow": {
+    "message": "Малі шанси"
+  },
+  "oddsUnknown": {
+    "message": "Невідомо"
+  },
+  "oddsF2p": {
+    "message": "Уже безкоштовна"
+  },
+  "oddsGivenBefore": {
+    "message": "уже роздавалася: $1 раз(ів)"
+  },
+  "oddsGivenBeforeOn": {
+    "message": "уже роздавалася: $1 раз(ів), востаннє в $2 — $3"
+  },
+  "oddsPublisherGave": {
+    "message": "$1 уже роздавав ігор: $2"
+  },
+  "oddsUnreleased": {
+    "message": "ще не вийшла"
+  },
+  "oddsRecent": {
+    "message": "вийшла менш ніж рік тому"
+  },
+  "oddsOld": {
+    "message": "вийшла $1 р. тому"
+  },
+  "oddsExpensive": {
+    "message": "висока ціна за прайсом ($1)"
+  },
+  "oddsCheap": {
+    "message": "скромна ціна за прайсом ($1)"
+  },
+  "oddsFreeToPlay": {
+    "message": "вона вже безкоштовна (free-to-play)"
+  },
+  "wishRemove": {
+    "message": "Прибрати з бажань"
+  },
+  "wishesMore": {
+    "message": "+ ще $1, у панелі"
+  },
+  "oddsPending": {
+    "message": "Сторінку Steam ще не прочитано"
+  },
+  "oddsNotOnSteam": {
+    "message": "не знайдено в Steam за цією назвою"
+  },
+  "backlogNotForMe": {
+    "message": "Не для мене"
+  },
+  "tonightTitle": {
+    "message": "Сьогодні ввечері граю в…"
+  },
+  "tonightHint": {
+    "message": "Одна гра з вашої купи нерозпочатих — на той час, що у вас є: підібрана за оцінкою Steam, форматом, який їй дають гравці Steam, і, якщо попросите, за Steam Deck."
+  },
+  "tonightTimeLabel": {
+    "message": "Сьогодні ввечері в мене є"
+  },
+  "tonightHour": {
+    "message": "1 година"
+  },
+  "tonightEvening": {
+    "message": "Вечір"
+  },
+  "tonightWeekend": {
+    "message": "Вихідні"
+  },
+  "tonightAny": {
+    "message": "Будь-що"
+  },
+  "tonightDeckOnly": {
+    "message": "На Steam Deck"
+  },
+  "tonightKicker": {
+    "message": "Сьогодні ввечері"
+  },
+  "tonightLaunch": {
+    "message": "Запустити в Steam"
+  },
+  "tonightOpen": {
+    "message": "Дивитися сторінку"
+  },
+  "tonightPlaying": {
+    "message": "Граю в неї"
+  },
+  "tonightPlayingTitle": {
+    "message": "Позначає її «Граю» в «Моїй колекції»."
+  },
+  "tonightAnother": {
+    "message": "Іншу"
+  },
+  "tonightOther": {
+    "message": "Вибрати іншу гру"
+  },
+  "tonightNotForMe": {
+    "message": "Не для мене"
+  },
+  "tonightNotForMeTitle": {
+    "message": "Її більше не пропонуватимуть. Можна скасувати в «Моїй колекції»."
+  },
+  "tonightStarted": {
+    "message": "Гарної гри! Вона позначена «Граю» в «Моїй колекції»."
+  },
+  "tonightDropped": {
+    "message": "«$1» більше не пропонуватимуть."
+  },
+  "tonightWrapped": {
+    "message": "Ви переглянули всі: починаємо спочатку."
+  },
+  "tonightEmptyFilter": {
+    "message": "У вашій купі нічого не підходить: спробуйте інший час або без Steam Deck чи мультиплеєра."
+  },
+  "tonightReading": {
+    "message": "Її сторінку Steam буде прочитано під час наступного проходу: оцінка, формат, Steam Deck."
+  },
+  "tonightToTry": {
+    "message": "Ви позначили її «спробувати»"
+  },
+  "tonightNever": {
+    "message": "Ніколи не запускалася, за даними Steam"
+  },
+  "tonightShort": {
+    "message": "Коротка, кажуть гравці Steam"
+  },
+  "tonightSessions": {
+    "message": "Короткі сесії"
+  },
+  "tonightLong": {
+    "message": "Надовго"
+  },
+  "tonightRating": {
+    "message": "$1% позитивних у Steam"
+  },
+  "tonightDeckVerified": {
+    "message": "Перевірено для Steam Deck"
+  },
+  "tonightDeckPlayable": {
+    "message": "Можна грати на Steam Deck"
+  },
+  "tonightLabel": {
+    "message": "Сьогодні ввечері граю в…"
+  },
+  "tonightToggleHint": {
+    "message": "Без cookie читає оцінку, формат і стан Steam Deck ігор із вашої купи."
+  },
+  "stampOwned": {
+    "message": "Уже ваша"
+  },
+  "stampSkipped": {
+    "message": "Пропущено"
+  },
+  "stampFailed": {
+    "message": "Не вдалося"
+  },
+  "stampWaiting": {
+    "message": "Очікує"
+  },
+  "stampMissed": {
+    "message": "Пропущено"
+  },
+  "stampUnknown": {
+    "message": "Не впевнений"
+  },
+  "tonightCoopOnly": {
+    "message": "З іншими"
+  },
+  "tonightCoop": {
+    "message": "Можна грати з іншими"
+  },
+  "notifySecondChanceTitle": {
+    "message": "Другий шанс: $1"
+  },
+  "notifySecondChanceLine": {
+    "message": "Ви не забрали її в $1 ($2)."
+  },
+  "tagSecondChance": {
+    "message": "2-й шанс"
+  },
+  "tagForYou": {
+    "message": "Для вас"
+  },
+  "tasteLine": {
+    "message": "Близько до ваших смаків: $1."
+  },
+  "tasteLineBare": {
+    "message": "Близько до ваших смаків."
+  },
+  "tonightTaste": {
+    "message": "Гра у вашому дусі: $1"
+  },
+  "tonightTasteBare": {
+    "message": "Гра у вашому дусі"
+  },
+  "tasteLabel": {
+    "message": "Ваші смаки"
+  },
+  "tasteHint": {
+    "message": "Помічає пропозиції, схожі на ігри, які вам подобаються (найбільше зіграні, пройдені, відкладені), за тегами гравців Steam. Читається без cookie: лише номери ігор."
+  },
+  "tgBtnGame": {
+    "message": "Дивитися гру"
+  },
+  "tgBtnRedeem": {
+    "message": "Активувати код"
+  },
+  "tgBtnOpen": {
+    "message": "Відкрити сторінку"
+  },
+  "tasteQuietLabel": {
+    "message": "Розумна тиша"
+  },
+  "tasteQuietHint": {
+    "message": "Нова гра, що не відповідає вашим смакам, чекає на щоденний підсумок замість сповіщення. Ваші бажання, другі шанси й те, що відповідає смакам, сповіщають одразу; якщо є сумнів, сповіщає. Потрібні «Ваші смаки»."
+  },
+  "sessionAutoLabel": {
+    "message": "Перевіряти входи автоматично"
+  },
+  "sessionAutoHint": {
+    "message": "Кожні 4 год, у фоні. Для Steam і Epic сторінка облікового запису ненадовго відкривається у згорнутому вікні: нічого не натискається."
+  },
+  "engNotifyLearned": {
+    "message": "«$1» запам’ятано на $2: отримання буде повторено."
+  },
+  "notifyTeachTitle": {
+    "message": "Покажіть мені кнопку"
+  },
+  "notifyTeachBody": {
+    "message": "Я не розпізнав кнопку: сторінка відкрита. Натисніть її один раз або скажіть, що гра вже у вас. Більше не питатиму."
+  },
+  "teachBanner": {
+    "message": "Free Games Claimer: я не розпізнав кнопку, що забирає гру. Натисніть її один раз, і я запам’ятаю — або скажіть, що гра вже у вас чи що вона більше не безкоштовна."
+  },
+  "verdictTeach": {
+    "message": "кнопку треба показати"
+  },
+  "teachAnswerOwned": {
+    "message": "Вона вже у мене"
+  },
+  "teachAnswerGone": {
+    "message": "Більше не безкоштовна"
+  },
+  "verdictOwned": {
+    "message": "уже ваша"
+  },
+  "verdictGone": {
+    "message": "нічого забирати"
+  },
+  "bargainGradeA": {
+    "message": "Справжня вигода"
+  },
+  "bargainGradeB": {
+    "message": "Вигідна пропозиція"
+  },
+  "bargainGradeC": {
+    "message": "Придивіться уважніше"
+  },
+  "bargainGradeD": {
+    "message": "Не справжня вигода"
+  },
+  "bargainGradeNone": {
+    "message": "Без оцінки"
+  },
+  "bargainTitle": {
+    "message": "Пастка чи вигідна пропозиція? $1: $2"
+  },
+  "bargainLine": {
+    "message": "Вердикт $1: $2. $3"
+  },
+  "bargainFreeForever": {
+    "message": "І так безкоштовна назавжди: нічого не виграно."
+  },
+  "bargainDemo": {
+    "message": "Демо або тест, а не повна гра."
+  },
+  "bargainNotAGame": {
+    "message": "Не гра (музика, відео чи реклама)."
+  },
+  "bargainRatedHigh": {
+    "message": "Дуже високо оцінена в Steam ($1% із $2 відгуків)."
+  },
+  "bargainRatedGood": {
+    "message": "Добре оцінена в Steam ($1% із $2 відгуків)."
+  },
+  "bargainRatedMixed": {
+    "message": "Неоднозначні відгуки в Steam ($1% із $2 відгуків)."
+  },
+  "bargainRatedLow": {
+    "message": "Низько оцінена в Steam ($1% із $2 відгуків)."
+  },
+  "bargainFewReviews": {
+    "message": "Лише $1 відгуків у Steam: оцінка ненадійна."
+  },
+  "bargainValueConfirmed": {
+    "message": "Вартість підтверджено: $1."
+  },
+  "bargainValueSmall": {
+    "message": "Невелика вартість: $1."
+  },
+  "bargainValueUnconfirmed": {
+    "message": "Вартість заявлено стороннім сайтом ($1), не підтверджено."
+  },
+  "bargainInflated": {
+    "message": "Завищена вартість: заявлено $1, але в Steam $2."
+  },
+  "bargainNeedsBase": {
+    "message": "Потрібна «$1», якої у вас немає."
+  },
+  "bargainNeedsBaseBare": {
+    "message": "Потрібна базова гра, якої у вас немає."
+  },
+  "bargainNeedsBaseUnknown": {
+    "message": "Потрібна базова гра; вашу бібліотеку Steam не імпортовано, тому перевірити неможливо."
+  },
+  "bargainBaseOwned": {
+    "message": "Базова гра у вас є."
+  },
+  "bargainExtra": {
+    "message": "Вміст, прив’язаний до гри, а не гра."
+  },
+  "bargainNoData": {
+    "message": "Недостатньо відомостей для оцінки."
+  },
+  "heroVerified": {
+    "message": "Підтверджено: $1"
+  },
+  "heroUnverified": {
+    "message": "до підтвердження: $1"
+  },
+  "heroTrimmed": {
+    "message": "відкладено (завищено): $1"
+  },
+  "heroExcluded": {
+    "message": "$1 і так безкоштовні, не враховано"
+  },
+  "heroVerifiedTitle": {
+    "message": "Підтверджено: ціна походить від самого магазину або звірена з ціною Steam. До підтвердження: заявлено стороннім сайтом, без доказів. Відкладено: наскільки завищена вартість перевищує ціну Steam."
+  },
+  "botHelp": {
+    "message": "Відповідаю на: status · games · claim all · pause 3 (режим відпустки, у днях) · resume · why <гра> · tonight · stop. Я ніколи не повідомляю коди для активації, токени чи паролі."
+  },
+  "botUnknown": {
+    "message": "Я не зрозумів. Напишіть «help», щоб побачити список."
+  },
+  "botStale": {
+    "message": "Я був вимкнений, коли ви писали (це було $1 тому). Такого старого я не виконую: надішліть ще раз, якщо це ще актуально."
+  },
+  "botSlowDown": {
+    "message": "Забагато команд за годину: роблю перерву."
+  },
+  "botError": {
+    "message": "Мені не вдалося це зробити. Подробиці в журналі розширення."
+  },
+  "botStatusGames": {
+    "message": "Безкоштовних ігор зараз: $1, з них $2 я можу забрати сам."
+  },
+  "botStatusNone": {
+    "message": "Зараз у магазинах, за якими я стежу, немає нічого безкоштовного."
+  },
+  "botStatusLast": {
+    "message": "Остання перевірка: $1 тому."
+  },
+  "botStatusNever": {
+    "message": "Спостереження ще не запускалося."
+  },
+  "botStatusStopped": {
+    "message": "Аварійну зупинку ввімкнено: нічого не забираю. Напишіть «resume», щоб продовжити."
+  },
+  "botStatusAuto": {
+    "message": "Автоматичне отримання вимкнено в налаштуваннях."
+  },
+  "botStatusVacation": {
+    "message": "Режим відпустки до $1: мовчу й продовжую забирати."
+  },
+  "botStatusIncidents": {
+    "message": "Відкритих інцидентів: $1 — відкрийте панель, щоб їх побачити."
+  },
+  "botGamesHeader": {
+    "message": "Безкоштовно зараз:"
+  },
+  "botGameLine": {
+    "message": "• $1 — $2 — залишилось $3"
+  },
+  "botGamesMore": {
+    "message": "… і ще $1."
+  },
+  "botClaimStart": {
+    "message": "Починаю забирати ігор: $1…"
+  },
+  "botClaimNothing": {
+    "message": "Зараз немає нічого, що я міг би забрати сам."
+  },
+  "botClaimStopped": {
+    "message": "Аварійну зупинку ввімкнено: нічого не забрано. Напишіть «resume», щоб продовжити."
+  },
+  "botClaimDone": {
+    "message": "Готово: забрано $1, залишилось повторити $2."
+  },
+  "botPauseBad": {
+    "message": "Скільки днів? Наприклад «pause 3» (від 1 до 60)."
+  },
+  "botPauseDone": {
+    "message": "Режим відпустки на $1 дн., до $2. Мовчу, але продовжую забирати. Напишіть «resume», щоб повернутися раніше."
+  },
+  "botResumeDone": {
+    "message": "Усе як зазвичай: режим відпустки завершено."
+  },
+  "botResumeStop": {
+    "message": "Відновлено: аварійну зупинку знято."
+  },
+  "botResumeNothing": {
+    "message": "Нічого відновлювати: немає ні відпустки, ні аварійної зупинки."
+  },
+  "botStopDone": {
+    "message": "Аварійна зупинка: більше нічого не забираю, керовані вкладки закрито. Напишіть «resume», щоб продовжити."
+  },
+  "botWhyAsk": {
+    "message": "Яка гра? Наприклад «why Hades»."
+  },
+  "botWhyNone": {
+    "message": "Не бачу поточної пропозиції, схожої на «$1»."
+  },
+  "botWhyOwned": {
+    "message": "«$1» уже у вашій бібліотеці ($2, у $3)."
+  },
+  "botWhyHeader": {
+    "message": "«$1» ($2):"
+  },
+  "botWhyEnds": {
+    "message": "Закінчується через $1."
+  },
+  "botWhyDrop": {
+    "message": "Сам її не забираю: $1."
+  },
+  "botWhyVerdict": {
+    "message": "Остання спроба: $1."
+  },
+  "botWhyBackoff": {
+    "message": "Спробую знову через $1."
+  },
+  "botWhyWaiting": {
+    "message": "Вона в черзі: заберу під час наступного проходу."
+  },
+  "botTonight": {
+    "message": "Сьогодні ввечері: $1"
+  },
+  "botTonightNone": {
+    "message": "У вашій купі нічого не підходить (імпортуйте «Мою колекцію», щоб я її знав)."
+  },
+  "phoneBotLabel": {
+    "message": "Бот відповідає на мої повідомлення"
+  },
+  "phoneBotHint": {
+    "message": "Напишіть боту «help». Він читає ваші повідомлення щохвилини, поки комп’ютер увімкнений, а браузер відкритий, і відповідає лише ВАМ, у приватному чаті. Не використовуйте його в групі."
+  },
+  "phoneBotListening": {
+    "message": "Бот слухає · останнє читання $1"
+  },
+  "phoneBotWaiting": {
+    "message": "Бот почне слухати протягом хвилини."
+  },
+  "phoneBotFailed": {
+    "message": "Бот не може прочитати ($1) · $2"
+  },
+  "phoneBotGroup": {
+    "message": "Бот відповідає лише в приватному чаті: використовуйте свій номер, а не групи чи каналу."
+  },
+  "ledgerTitle": {
+    "message": "Журнал обліку"
+  },
+  "ledgerHint": {
+    "message": "Запис того, що забрало розширення: кожен рядок містить відбиток (SHA-256) попереднього, тож редагування чи видалення рядка видно. Це МІЙ журнал, а не квитанція, підписана магазином: він нічого не доводить стороннім. Запишіть відбиток голови деінде, щоб помітити й видалення останніх рядків."
+  },
+  "ledgerCount": {
+    "message": "Рядків: $1 · відбиток голови $2"
+  },
+  "ledgerEmpty": {
+    "message": "Журнал обліку порожній: він наповнюється з кожною забраною грою."
+  },
+  "ledgerVerify": {
+    "message": "Перевірити ланцюг"
+  },
+  "ledgerOk": {
+    "message": "Ланцюг цілий: рядків $1, відбиток голови $2."
+  },
+  "ledgerBad": {
+    "message": "Ланцюг розірвано на рядку $1: $2."
+  },
+  "ledgerReasonHash": {
+    "message": "цей рядок було змінено"
+  },
+  "ledgerReasonPrev": {
+    "message": "перед ним рядок було видалено, додано або переміщено"
+  },
+  "ledgerReasonN": {
+    "message": "нумерацію порушено"
+  },
+  "ledgerReasonHead": {
+    "message": "відбиток голови більше не той, що було оголошено"
+  },
+  "ledgerExport": {
+    "message": "Експортувати журнал обліку"
+  },
+  "ledgerCheckFile": {
+    "message": "Перевірити файл"
+  },
+  "ledgerFileOk": {
+    "message": "Файл цілий: рядків $1, відбиток голови $2."
+  },
+  "ledgerFileInLive": {
+    "message": "Цей відбиток є в поточному журналі: відтоді нічого не переписувалося."
+  },
+  "ledgerFileNotInLive": {
+    "message": "Цього відбитка НЕМАЄ в поточному журналі: його переписано, або цей файл походить з іншого журналу."
+  },
+  "ledgerFileBad": {
+    "message": "Файл неможливо прочитати або ланцюг розірвано ($1)."
+  },
+  "libWatchLabel": {
+    "message": "Стежити за моєю бібліотекою (раз на місяць)"
+  },
+  "libWatchHint": {
+    "message": "Перечитує колекцію Steam, GOG і Epic, яку ви вже імпортували (вашою сесією), і повідомляє, якщо забраної гри в ній більше немає: зняття магазином, повернення коштів чи інша назва, я не можу сказати, що саме. Два прочитання з інтервалом у день до будь-якого сповіщення."
+  },
+  "libWatchState": {
+    "message": "Останнє читання: $1 · наступне: $2"
+  },
+  "libWatchNever": {
+    "message": "Ще не читалося."
+  },
+  "libWatchNeedsImport": {
+    "message": "Спершу імпортуйте колекцію («Моя колекція»): спостерігач перечитує те, що ви вже імпортували."
+  },
+  "libWatchPending": {
+    "message": "На підтвердження під час наступного читання: $1"
+  },
+  "libWatchLost": {
+    "message": "Зникло з вашої бібліотеки: $1"
+  },
+  "libWatchTitleOne": {
+    "message": "Гра, яку ви забрали, зникла з вашої бібліотеки"
+  },
+  "libWatchTitleMany": {
+    "message": "Забрані ігри зникли з вашої бібліотеки: $1"
+  },
+  "libWatchLine": {
+    "message": "«$1» ($2), забрано $3"
+  },
+  "libWatchMore": {
+    "message": "… та ще $1."
+  },
+  "libWatchWhy": {
+    "message": "Магазин прибрав гру, повернення коштів або інша назва: відкрийте бібліотеку, щоб перевірити."
+  },
+  "homeLabel": {
+    "message": "Дім: Home Assistant"
+  },
+  "homeHint": {
+    "message": "Кожна нова гра, кожна забрана гра і стан «ігри, які можна забрати» надходять у ваш Home Assistant — для лампи, датчика чи голосового оголошення."
+  },
+  "homeUrlLabel": {
+    "message": "Адреса вебхука"
+  },
+  "homeTest": {
+    "message": "Надіслати тест"
+  },
+  "homeSent": {
+    "message": "Тест надіслано: перевірте трасування автоматизації в Home Assistant"
+  },
+  "homeFailed": {
+    "message": "Тест не надіслано: $1"
+  },
+  "homeDenied": {
+    "message": "У дозволі відмовлено: дім залишається вимкненим"
+  },
+  "homeInvalid": {
+    "message": "Недійсна адреса: вона має виглядати як http(s)://host:8123/api/webhook/id (http — лише в локальній мережі)"
+  },
+  "homeLastOk": {
+    "message": "Остання відправка вдалася: $1"
+  },
+  "homeLastFailed": {
+    "message": "Остання відправка не вдалася, $1: $2"
+  },
+  "homeSecretHint": {
+    "message": "Адреса вебхука — це секрет: оберіть довгий ідентифікатор. Жодного коду активації й жодних даних облікового запису ніколи не надсилається. Приклади автоматизацій: docs/home-assistant.md у репозиторії."
+  },
+  "seasonsLabel": {
+    "message": "Великі сезони: гра щодня"
+  },
+  "seasonsHint": {
+    "message": "Протягом двох тижнів різдвяної роздачі наприкінці року Epic роздає гру щодня в один і той самий час. У ці тижні спостереження перевіряє магазин при кожному відкритті, а не лише по четвергах. Дати можна змінити; рік ігнорується."
+  },
+  "seasonsFrom": {
+    "message": "З"
+  },
+  "seasonsUntil": {
+    "message": "До"
+  },
+  "seasonsOn": {
+    "message": "Триває сезон: Epic перевіряється щодня об 11:00 за нью-йоркським часом, до $1."
+  },
+  "seasonsSoon": {
+    "message": "Наступний сезон: з $1. До того нічого не змінюється."
+  },
+  "reportIssue": {
+    "message": "Повідомити"
+  },
+  "reportIssueHint": {
+    "message": "Відкрити issue на GitHub, уже заповнений цим звітом. Ви його перечитаєте: нічого не надсилається, доки ви не натиснете «Submit new issue», а issue є публічним."
+  },
+  "hotteTitle": {
+    "message": "Подарунковий мішок"
+  },
+  "hotteHint": {
+    "message": "Дублікати кодів стають запасом для подарунків. «Подарувати» вилучає код зі списку активації (тож розширення не активує його саме) і зберігає тут разом із QR-кодом, який друг може просканувати. Код працює для будь-кого, хто його має: мішок залишається на цьому комп’ютері й ніколи не потрапляє в резервну копію, сповіщення чи релей."
+  },
+  "hotteEmpty": {
+    "message": "Мішок порожній. Код, який ви не збираєтеся активувати, потрапляє сюди через «Подарувати»."
+  },
+  "hotteGive": {
+    "message": "Подарувати"
+  },
+  "hotteGiveHint": {
+    "message": "Вилучити цей код зі списку активації й покласти в мішок, щоб подарувати"
+  },
+  "hotteDuplicate": {
+    "message": "Імовірно, вже ваша: гра є у вашому реєстрі чи колекції в цьому магазині."
+  },
+  "hotteShelved": {
+    "message": "«$1» у мішку"
+  },
+  "hotteQrShow": {
+    "message": "QR-код"
+  },
+  "hotteQrHide": {
+    "message": "Сховати QR"
+  },
+  "hotteGiven": {
+    "message": "Подаровано"
+  },
+  "hotteNotGiven": {
+    "message": "Для подарунка"
+  },
+  "hotteGivenOn": {
+    "message": "Подаровано $1"
+  },
+  "hotteTakeBack": {
+    "message": "Забрати назад"
+  },
+  "hotteTakeBackHint": {
+    "message": "Повернути цей код до списку активації"
+  },
+  "preflightOneTitle": {
+    "message": "Перед роздачею Epic: 1 пункт для перевірки"
+  },
+  "preflightManyTitle": {
+    "message": "Перед роздачею Epic: пунктів для перевірки — $1"
+  },
+  "preflightSession": {
+    "message": "$1: ви більше не ввійшли. Увійдіть знову до роздачі."
+  },
+  "preflightRelay": {
+    "message": "Ваш телефон не виходив на зв’язок через релей понад 12 год."
+  },
+  "preflightPhone": {
+    "message": "Сповіщення на телефон востаннє не вдалося надіслати: воно вас не попередить."
+  },
+  "preflightSetting": {
+    "message": "Перевірка перед роздачею Epic"
+  },
+  "preflightSettingHint": {
+    "message": "За дві години до відкриття перевіряє сесії, релей і сповіщення на телефон; якщо все гаразд, мовчить."
+  },
+  "breatheLabel": {
+    "message": "Подих: уникати годин із перевірками"
+  },
+  "breatheHint": {
+    "message": "Коли гру можна забрати пізніше (пропозиція діє ще понад добу), розширення переносить отримання — щонайбільше на дванадцять годин — на годину, коли магазин ставив вам менше перевірок безпеки, за власними спостереженнями розширення. Без достатньої кількості даних жодних висновків; ніколи — для того, що ви запросили самі; ніколи — за межі закінчення пропозиції. Перевірка ніколи не обходиться."
+  },
+  "shieldHeadingWarn": {
+    "message": "Увага: ця сторінка може бути не тим, за що себе видає"
+  },
+  "shieldHeadingDanger": {
+    "message": "Підозріла сторінка: не вводьте жодного пароля"
+  },
+  "shieldReasonTypo": {
+    "message": "Адреса $1 імітує адресу $2, але нею не є."
+  },
+  "shieldReasonBrandInName": {
+    "message": "Адреса $1 повторює назву $2: це не його сайт."
+  },
+  "shieldReasonSameName": {
+    "message": "Адреса $1 має ту саму назву, що й $2, але під іншим розширенням."
+  },
+  "shieldReasonFakeLogin": {
+    "message": "Вона просить пароль, видаючи себе за $1."
+  },
+  "shieldReasonLure": {
+    "message": "Вона обіцяє безкоштовні подарунки (картки, V-Bucks, генератори ключів): ознака шахрайства."
+  },
+  "shieldOfficial": {
+    "message": "Офіційні сайти: $1."
+  },
+  "shieldLabel": {
+    "message": "Захист від шахрайства"
+  },
+  "shieldHint": {
+    "message": "Попереджає, коли сторінка видає себе за Epic, Steam чи GOG: адреса, що імітує справжню, фальшива сторінка входу, обіцянки подарунків. Обчислюється на вашому комп’ютері, нічого не надсилається. Просить доступ до всіх сайтів; знімається, коли ви прибираєте позначку."
+  },
+  "shieldOn": {
+    "message": "Захист тепер стежить за сторінками, які ви відкриваєте."
+  },
+  "shieldDenied": {
+    "message": "Без доступу до сайтів захист не може читати сторінки. Кнопка «Ця сторінка» залишається доступною."
+  },
+  "wishPricesLabel": {
+    "message": "Ціни бажаного"
+  },
+  "wishPricesHint": {
+    "message": "Найкраща поточна ціна й найнижча з будь-коли зафіксованих для кожної гри зі списку бажаного, із зазначенням магазину. Назва (або Steam id) кожної гри зі списку надсилається до IsThereAnyDeal або CheapShark. За замовчуванням вимкнено."
+  },
+  "itadKeyLabel": {
+    "message": "Ключ IsThereAnyDeal (необов’язковий, особистий)"
+  },
+  "itadKeyPlaceholder": {
+    "message": "Вставте свій ключ"
+  },
+  "itadKeyStored": {
+    "message": "Ключ збережено (приховано): вставте інший, щоб замінити його"
+  },
+  "itadSave": {
+    "message": "Зберегти"
+  },
+  "itadTest": {
+    "message": "Перевірити ключ"
+  },
+  "itadClear": {
+    "message": "Видалити ключ"
+  },
+  "itadCreate": {
+    "message": "Створити ключ"
+  },
+  "pricesRefresh": {
+    "message": "Оновити ціни"
+  },
+  "itadHelp": {
+    "message": "З ключем ціни беруться з IsThereAnyDeal, в євро (за обраною країною), як у застосунку. Без ключа: CheapShark, долари, прочитані як євро за сьогоднішнім курсом (≈). Ключ безкоштовний (isthereanydeal.com/apps/my/, особисте використання). Він залишається на цьому комп’ютері: ніколи не потрапляє в резервну копію й не надсилається нікуди, крім IsThereAnyDeal."
+  },
+  "itadSaved": {
+    "message": "Ключ збережено."
+  },
+  "itadCleared": {
+    "message": "Ключ видалено."
+  },
+  "itadBadKey": {
+    "message": "У цього ключа неправильний формат (літери, цифри, дефіси)."
+  },
+  "itadNoKey": {
+    "message": "Ключ не збережено."
+  },
+  "itadOk": {
+    "message": "Ключ працює."
+  },
+  "itadRefused": {
+    "message": "IsThereAnyDeal відхиляє цей ключ."
+  },
+  "itadBusy": {
+    "message": "IsThereAnyDeal просить сповільнитися: повторіть за кілька хвилин."
+  },
+  "itadNet": {
+    "message": "IsThereAnyDeal недоступний."
+  },
+  "itadUnexpected": {
+    "message": "Несподівана відповідь від IsThereAnyDeal."
+  },
+  "priceSourceItad": {
+    "message": "Джерело цін: IsThereAnyDeal (євро)."
+  },
+  "priceSourceShark": {
+    "message": "Джерело цін: CheapShark (долари, прочитані як євро за сьогоднішнім курсом)."
+  },
+  "priceKeyRefused": {
+    "message": "IsThereAnyDeal відхиляє збережений ключ: далі працює CheapShark."
+  },
+  "priceBest": {
+    "message": "Найкраща ціна: $1 у $2"
+  },
+  "priceLow": {
+    "message": "найнижча: $1"
+  },
+  "priceVia": {
+    "message": "Ціна: $1"
+  },
+  "priceOpenDeal": {
+    "message": "Переглянути пропозицію"
+  },
+  "priceCredit": {
+    "message": "Ціни надає $1."
+  },
+  "foldsCollapseAll": {
+    "message": "Згорнути все"
+  },
+  "foldsExpandAll": {
+    "message": "Розгорнути все"
+  },
+  "horizonFold": {
+    "message": "Згорнути групу «$1»"
+  },
+  "horizonUnfold": {
+    "message": "Розгорнути групу «$1»"
+  },
+  "diffHead": {
+    "message": "З часу останнього успіху в цьому магазині ($1):"
+  },
+  "diffWhere": {
+    "message": "Сторінка змінила місце: $1 → $2"
+  },
+  "diffTitle": {
+    "message": "Заголовок сторінки змінився: «$1» → «$2»"
+  },
+  "diffGone": {
+    "message": "Речення зникло: «$1»"
+  },
+  "diffNew": {
+    "message": "Нове речення: «$1»"
+  },
+  "diffSame": {
+    "message": "Жодної видимої різниці зі сторінкою останнього успіху: причина, імовірно, в іншому."
+  },
+  "diffRecovered": {
+    "message": "Після цієї невдачі був успіх: магазин працює, застрягла лише ця пропозиція."
+  },
+  "passportToggle": {
+    "message": "Паспорт"
+  },
+  "passportToggleHint": {
+    "message": "Усе, що розширення знає про цю гру"
+  },
+  "passportOffered": {
+    "message": "Роздавалася з $1 до $2."
+  },
+  "passportSeen": {
+    "message": "Уперше помічено $1."
+  },
+  "passportEnded": {
+    "message": "Пропозиція закінчилася $1."
+  },
+  "passportWorth": {
+    "message": "Вартість: $1."
+  },
+  "passportWorthStore": {
+    "message": "Вартість: $1, ціну прочитано в магазині."
+  },
+  "passportWorthAggregator": {
+    "message": "Вартість: $1, оцінка за даними трекера цін."
+  },
+  "passportTaken": {
+    "message": "Додано до вашого облікового запису $1."
+  },
+  "passportMissed": {
+    "message": "Пропозиція закінчилася, а гра так і не потрапила до вашого облікового запису."
+  },
+  "passportUnknown": {
+    "message": "Пропозиція закінчилася, і ніщо не показує, чи є гра у вашому обліковому записі."
+  },
+  "passportVerdict": {
+    "message": "Останній стан: $1."
+  },
+  "passportLedger": {
+    "message": "Запис журналу обліку № $1 (відбиток $2…)."
+  },
+  "passportBacklog": {
+    "message": "У вашому беклозі: $1."
+  },
+  "passportNote": {
+    "message": "Ваша нотатка: «$1»"
+  }
+}

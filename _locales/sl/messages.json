@@ -1,0 +1,3464 @@
+{
+  "appName": {
+    "message": "Free Games Auto-Claimer"
+  },
+  "appDesc": {
+    "message": "Poišče brezplačne igre v trgovinah Epic Games Store, GOG, Amazon Luna in Steam ter jih prevzame namesto vas."
+  },
+  "workingLabel": {
+    "message": "Preverjanje"
+  },
+  "tabsLabel": {
+    "message": "Pogledi"
+  },
+  "tabGames": {
+    "message": "Igre"
+  },
+  "tabCodes": {
+    "message": "Kode"
+  },
+  "tabSettings": {
+    "message": "Nastavitve"
+  },
+  "searchPlaceholder": {
+    "message": "Iskanje po naslovu ali trgovini"
+  },
+  "sortLabel": {
+    "message": "Razvrsti po"
+  },
+  "sortEnding": {
+    "message": "Kmalu potečejo"
+  },
+  "sortAdded": {
+    "message": "Najnovejše najprej"
+  },
+  "sortWorth": {
+    "message": "Najvrednejše"
+  },
+  "sortStore": {
+    "message": "Po trgovini"
+  },
+  "chipAll": {
+    "message": "Vse"
+  },
+  "chipsLabel": {
+    "message": "Filtriraj po trgovini"
+  },
+  "freeNow": {
+    "message": "Zdaj brezplačno"
+  },
+  "claimAll": {
+    "message": "Prevzemi vse"
+  },
+  "comingUp": {
+    "message": "Kmalu"
+  },
+  "alreadyClaimed": {
+    "message": "Že prevzeto"
+  },
+  "resetLog": {
+    "message": "Začni znova"
+  },
+  "resetLogHint": {
+    "message": "Počisti ta seznam. Znova se sestavi ob vašem naslednjem obisku posamezne trgovine: igre, ki jih že imate, se vrnejo kot »že prevzeto«, ne kot napake."
+  },
+  "undoResetLog": {
+    "message": "Seznam je počiščen. Znova se sestavi ob naslednjem obisku trgovine."
+  },
+  "codesToRedeem": {
+    "message": "Kode za unovčenje"
+  },
+  "statusNeverRan": {
+    "message": "Spremljanje se še ni zagnalo."
+  },
+  "statusChecked": {
+    "message": "Preverjeno $1"
+  },
+  "statusNext": {
+    "message": "naslednje $1"
+  },
+  "ago": {
+    "message": "pred $1"
+  },
+  "inFuture": {
+    "message": "čez $1"
+  },
+  "durationDaysHours": {
+    "message": "$1 d $2 h"
+  },
+  "durationHoursMinutes": {
+    "message": "$1 h $2"
+  },
+  "durationMinutes": {
+    "message": "$1 min"
+  },
+  "never": {
+    "message": "nikoli"
+  },
+  "checkNow": {
+    "message": "Preveri zdaj"
+  },
+  "checking": {
+    "message": "Preverjanje ..."
+  },
+  "emptyGames": {
+    "message": "Nič brezplačnega ni najdenega. Spremljanje teče samo in vas bo obvestilo."
+  },
+  "emptyGamesFiltered": {
+    "message": "Nobena ponudba ne ustreza temu iskanju."
+  },
+  "emptyCodes": {
+    "message": "Nič za unovčenje. Kode GOG in Microsoft, pridobljene v Luni, se pojavijo tukaj skupaj z rokom."
+  },
+  "emptyLog": {
+    "message": "Še nič ni prevzeto."
+  },
+  "emptySources": {
+    "message": "Noben vir še ni bil poizvedovan."
+  },
+  "noEndDate": {
+    "message": "brez datuma poteka"
+  },
+  "alreadyOwned": {
+    "message": "v lasti"
+  },
+  "openOfferTitle": {
+    "message": "Odpri stran ponudbe"
+  },
+  "pinTitle": {
+    "message": "Obdrži na vrhu"
+  },
+  "unpinTitle": {
+    "message": "Ne obdrži več na vrhu"
+  },
+  "wishTitle": {
+    "message": "Spremljaj ta naslov"
+  },
+  "unwishTitle": {
+    "message": "Prenehaj spremljati ta naslov"
+  },
+  "wishSteamTitle": {
+    "message": "Na vašem seznamu želja v Steamu: odstranite jo tam, sicer se ob naslednjem uvozu vrne"
+  },
+  "claimThisTitle": {
+    "message": "Prevzemi to zdaj"
+  },
+  "snoozeTitle": {
+    "message": "Odloži za nekaj časa"
+  },
+  "snoozedFor": {
+    "message": "začasno ustavljeno $1"
+  },
+  "alsoFreeOn": {
+    "message": "tudi na $1"
+  },
+  "approxFrom": {
+    "message": "Pretvorjeno iz $1 po tečaju ECB $2"
+  },
+  "upcomingUnannounced": {
+    "message": "Naslov še ni objavljen"
+  },
+  "mysteryGame": {
+    "message": "Skrivnostna igra $1"
+  },
+  "upcomingOpen": {
+    "message": "Odpri $1 v trgovini"
+  },
+  "summary": {
+    "message": "Povzetek"
+  },
+  "foldTallyCount": {
+    "message": "Prevzeto: $1"
+  },
+  "tallyNone": {
+    "message": "Še nič ni prevzeto."
+  },
+  "tallyOne": {
+    "message": "Prevzeta $1 igra"
+  },
+  "tallyMany": {
+    "message": "Prevzetih iger: $1"
+  },
+  "tallyValued": {
+    "message": ", od tega $1 z znano ceno: $2"
+  },
+  "foldTallyAlready": {
+    "message": "Že vaše: $1"
+  },
+  "tallyNoneTaken": {
+    "message": "Razširitev še ni prevzela ničesar"
+  },
+  "tallyAlready": {
+    "message": " · že vaše: $1"
+  },
+  "claimForMe": {
+    "message": "Prevzemaj brez mene"
+  },
+  "foldClaimOn": {
+    "message": "samodejno"
+  },
+  "foldClaimOff": {
+    "message": "ročno"
+  },
+  "autonomousLabel": {
+    "message": "Prevzemaj brez mene"
+  },
+  "autonomousHint": {
+    "message": "Odpre zavihek v ozadju in prevzame ponudbo"
+  },
+  "minWorthLabel": {
+    "message": "Prevzemi le nad"
+  },
+  "noThreshold": {
+    "message": "brez praga"
+  },
+  "includeDlcLabel": {
+    "message": "Vključi vsebino v igri"
+  },
+  "includeDlcHint": {
+    "message": "Skini, predmeti in valuta iz agregatorjev. DLC-ji, ki jih ponujajo Steam, Epic in GOG, se prevzamejo vedno."
+  },
+  "tagDlc": {
+    "message": "DLC"
+  },
+  "filtersPreview": {
+    "message": "Od $1 odprtih ponudb jih je $2 mogoče prevzeti brez vas, $3 morate urediti sami."
+  },
+  "filtersPreviewNone": {
+    "message": "Trenutno ni nobene odprte ponudbe."
+  },
+  "stores": {
+    "message": "Trgovine"
+  },
+  "foldStoresCount": {
+    "message": "Spremljanih: $1"
+  },
+  "moreStores": {
+    "message": "Druge trgovine"
+  },
+  "moreStoresCount": {
+    "message": "Vklopljenih: $1"
+  },
+  "moreStoresHint": {
+    "message": "Spremljane in z obvestili, a nikoli prevzete namesto vas: za te trgovine ni modula za prevzem."
+  },
+  "storeReady": {
+    "message": "pripravljeno"
+  },
+  "storeReadyCount": {
+    "message": "pripravljeno, prevzeto: $1"
+  },
+  "storePaused": {
+    "message": "začasno ustavljeno $1"
+  },
+  "storeAutoOff": {
+    "message": "samodejno izklopljeno"
+  },
+  "storeDetectOnly": {
+    "message": "samo zaznavanje"
+  },
+  "storeOff": {
+    "message": "izklopljeno"
+  },
+  "watch": {
+    "message": "Spremljanje v ozadju"
+  },
+  "foldSourcesCount": {
+    "message": "Virov: $1"
+  },
+  "floorLabel": {
+    "message": "Najmanj preverjanj na dan"
+  },
+  "backgroundLabel": {
+    "message": "Spremljaj tudi po zaprtju brskalnika"
+  },
+  "backgroundGranted": {
+    "message": "Spremljanje teče naprej tudi po zaprtju zadnjega okna, dokler je računalnik vklopljen."
+  },
+  "backgroundOffered": {
+    "message": "Spremljanje teče le, dokler je brskalnik odprt. Obkljukajte polje zgoraj, da bo teklo naprej."
+  },
+  "backgroundUnsupported": {
+    "message": "Spremljanje teče le, dokler je brskalnik odprt. Tega v tem brskalniku ni mogoče spremeniti."
+  },
+  "predictionTitle": {
+    "message": "Naslednjih 24 ur"
+  },
+  "predictionLearning": {
+    "message": "Se še uči: potrebuje nekaj ponudb iz vsakega vira."
+  },
+  "predictionPeak": {
+    "message": "vrh okoli $1"
+  },
+  "predictionNothing": {
+    "message": "do jutri se ne pričakuje nič"
+  },
+  "predictionBandTitle": {
+    "message": "Naslednjih 24 ur. Svetlejši ko je stolpec, pogosteje ta vir ob tej uri objavlja ponudbe."
+  },
+  "now": {
+    "message": "zdaj"
+  },
+  "plus24h": {
+    "message": "+24 h"
+  },
+  "notifications": {
+    "message": "Obvestila"
+  },
+  "notifyModeLabel": {
+    "message": "Obveščaj me"
+  },
+  "notifyEvery": {
+    "message": "O vsaki ponudbi"
+  },
+  "notifyDigest": {
+    "message": "Eden dnevni povzetek"
+  },
+  "notifyOff": {
+    "message": "Nikoli"
+  },
+  "quietLabel": {
+    "message": "Tihe ure"
+  },
+  "quietHint": {
+    "message": "Zadržano, ne izgubljeno: prispe pozneje"
+  },
+  "quietFrom": {
+    "message": "Od"
+  },
+  "quietTo": {
+    "message": "do"
+  },
+  "reminderLabel": {
+    "message": "Opomni me pred koncem ponudbe, ur:"
+  },
+  "reminderOff": {
+    "message": "izklopljeno"
+  },
+  "onPagesIOpen": {
+    "message": "Na straneh, ki jih odprem"
+  },
+  "epicAutoLabel": {
+    "message": "Epic: tedenska rotacija"
+  },
+  "lunaAutoLabel": {
+    "message": "Luna: prevzemi na strani"
+  },
+  "lunaDlcLabel": {
+    "message": "Luna: vsebina v igri"
+  },
+  "openEpic": {
+    "message": "Odpri Epic"
+  },
+  "openLuna": {
+    "message": "Odpri Luno"
+  },
+  "appearance": {
+    "message": "Videz"
+  },
+  "themeLabel": {
+    "message": "Tema"
+  },
+  "themeSystem": {
+    "message": "Sistemska"
+  },
+  "themeDark": {
+    "message": "Temna"
+  },
+  "themeLight": {
+    "message": "Svetla"
+  },
+  "languageLabel": {
+    "message": "Jezik"
+  },
+  "languageAuto": {
+    "message": "Jezik brskalnika"
+  },
+  "countryLabel": {
+    "message": "Država trgovine"
+  },
+  "countryHint": {
+    "message": "Epic prikazuje cene in datume za to državo. GOG in GamerPower ne sprejmeta parametra države, zato ta nastavitev nanju ne vpliva. Prikazana valuta sledi tej izbiri."
+  },
+  "hideOwnedLabel": {
+    "message": "Skrij igre, ki jih že imam"
+  },
+  "backup": {
+    "message": "Varnostna kopija"
+  },
+  "exportJson": {
+    "message": "Izvozi JSON"
+  },
+  "exportCsv": {
+    "message": "Izvozi CSV"
+  },
+  "exportIcs": {
+    "message": "Koledar (.ics)"
+  },
+  "exportIcsHint": {
+    "message": "Konci ponudb, prihajajoče ponudbe in kode za unovčenje za koledar na vašem telefonu. Izvozite znova, da vidite poznejše ponudbe: že uvoženi opomniki se posodobijo, ne podvojijo."
+  },
+  "phoneLabel": {
+    "message": "Opozorila na telefonu (ntfy, Discord, Telegram)"
+  },
+  "phoneHint": {
+    "message": "Okvare, captche, igre, ki jih čakate, in četrtkov povzetek, poslani prek ntfy, v kanal Discord ali na Telegram."
+  },
+  "phoneUrlLabel": {
+    "message": "Naslov teme"
+  },
+  "phoneNewTopic": {
+    "message": "Nova tema"
+  },
+  "phoneCopy": {
+    "message": "Kopiraj"
+  },
+  "phoneCopied": {
+    "message": "Naslov kopiran: prilepite ga v aplikacijo ntfy"
+  },
+  "phoneTest": {
+    "message": "Pošlji preizkus"
+  },
+  "phoneWishedLabel": {
+    "message": "Tudi igre z mojega seznama želja"
+  },
+  "phoneTokenLabel": {
+    "message": "Dostopni žeton (zasebni strežnik)"
+  },
+  "phoneSecretHint": {
+    "message": "Na ntfy.sh lahko vaša opozorila prebere vsakdo, ki pozna ime teme: naj bo dolgo in skrivno. Nobena koda za unovčenje se ne pošlje nikoli."
+  },
+  "phoneInvalid": {
+    "message": "Neveljaven naslov: uporabite https://strežnik/tema"
+  },
+  "phoneDenied": {
+    "message": "Dovoljenje zavrnjeno: opozorila ostanejo izklopljena"
+  },
+  "storeHostDenied": {
+    "message": "Dovoljenje zavrnjeno: ta trgovina ostane izklopljena"
+  },
+  "phoneSent": {
+    "message": "Preizkus poslan: preverite telefon"
+  },
+  "phoneFailed": {
+    "message": "Preizkus ni bil poslan: $1"
+  },
+  "phoneLastOk": {
+    "message": "Nazadnje poslano: $1"
+  },
+  "phoneLastFailed": {
+    "message": "Zadnje pošiljanje ni uspelo, $1: $2"
+  },
+  "phoneIncidentTitle": {
+    "message": "Free Games vas potrebuje"
+  },
+  "phoneKindSelector": {
+    "message": "$1 je spremenil svojo stran: razširitev ne najde gumba"
+  },
+  "phoneKindSource": {
+    "message": "Vir $1 že nekaj časa odpoveduje"
+  },
+  "phoneKindSession": {
+    "message": "$1: ste odjavljeni, znova se prijavite v brskalniku"
+  },
+  "phoneKindStalled": {
+    "message": "Spremljanje se je ustavilo: odprite brskalnik na računalniku"
+  },
+  "phoneKindMuted": {
+    "message": "Vaš računalnik blokira obvestila razširitve"
+  },
+  "phoneWishedTitle": {
+    "message": "Igra, ki jo čakate, je brezplačna: $1"
+  },
+  "phoneTestTitle": {
+    "message": "Free Games: preizkus prejet"
+  },
+  "phoneTestBody": {
+    "message": "Opozorila razširitve bodo prihajala sem."
+  },
+  "deckVerified": {
+    "message": "Preverjeno za Steam Deck"
+  },
+  "deckPlayable": {
+    "message": "Igrljivo na Steam Deck"
+  },
+  "deckVerifiedShort": {
+    "message": "Deck ✓"
+  },
+  "deckPlayableShort": {
+    "message": "Deck ~"
+  },
+  "deckFilterLabel": {
+    "message": "Steam Deck"
+  },
+  "deckFilterAll": {
+    "message": "Steam Deck: vse"
+  },
+  "deckFilterPlayable": {
+    "message": "Igrljivo na Decku"
+  },
+  "deckFilterVerified": {
+    "message": "Preverjeno za Deck"
+  },
+  "updateTitle": {
+    "message": "Posodobitve"
+  },
+  "updateVersion": {
+    "message": "Različica $1, naložena iz vaše mape."
+  },
+  "updateNow": {
+    "message": "Posodobi zdaj"
+  },
+  "updateHint": {
+    "message": "Prenese najnovejšo različico z GitHuba v vašo mapo in nato znova naloži razširitev — brez čakanja na urno posodobitev. Potrebuje pomočnika, nameščenega z ukazom tools\\maj-auto.ps1 -Installer."
+  },
+  "updateWorking": {
+    "message": "Posodabljanje…"
+  },
+  "updateDenied": {
+    "message": "Dovoljenje zavrnjeno: gumb mora komunicirati s pomočnikom, nameščenim v tem računalniku."
+  },
+  "updateNoHost": {
+    "message": "Pomočnik ni nameščen. V mapi razširitve zaženite: $1"
+  },
+  "updateWrongId": {
+    "message": "Pomočnik te razširitve ne pozna. V mapi razširitve zaženite: $1"
+  },
+  "updateNoGit": {
+    "message": "Git ni nameščen v tem računalniku."
+  },
+  "updateNotRepo": {
+    "message": "Mapa razširitve ni klon Gita."
+  },
+  "updateModified": {
+    "message": "Nič ni bilo storjeno: datoteke v mapi so bile urejene ročno. Ostanejo, kakršne so."
+  },
+  "updateBranch": {
+    "message": "Nič ni bilo storjeno: mapa ni na glavni veji."
+  },
+  "updateDiverged": {
+    "message": "Nič ni bilo storjeno: zgodovina mape se razlikuje od GitHuba. Dnevnik posodobitev pove, kaj zagnati."
+  },
+  "updateNetwork": {
+    "message": "GitHub ni dosegljiv. Poskusite znova pozneje."
+  },
+  "updateBusyHost": {
+    "message": "Druga posodobitev že teče."
+  },
+  "updateFailed": {
+    "message": "Posodobitev ni uspela: $1"
+  },
+  "updateReloading": {
+    "message": "Različica $1 je tu: razširitev se znova zažene."
+  },
+  "updateAfterClaim": {
+    "message": "Različica $1 je tu. Razširitev se bo znova zagnala po koncu trenutnega prevzema."
+  },
+  "updatePulled": {
+    "message": "Datoteke posodobljene, ista različica ($1): ni česa znova naložiti."
+  },
+  "updateUpToDate": {
+    "message": "Že posodobljeno ($1)."
+  },
+  "updatedTitle": {
+    "message": "Free Games Auto-Claimer je posodobljen"
+  },
+  "updatedBody": {
+    "message": "Zdaj teče različica $1."
+  },
+  "engReady": {
+    "message": "Pripravljeno"
+  },
+  "engSearching": {
+    "message": "Iskanje…"
+  },
+  "engAutoWeeklyRunning": {
+    "message": "Tedenska rotacija: prevzemam…"
+  },
+  "engUrlNotFound": {
+    "message": "Naslov ni najden: $1"
+  },
+  "engEpicClaiming": {
+    "message": "Epic: prevzemam…"
+  },
+  "engEpicPurchaseWaiting": {
+    "message": "Epic: okno blagajne je odprto, čakam…"
+  },
+  "engEpicPurchaseStuck": {
+    "message": "Epic: okno blagajne je ostalo odprto"
+  },
+  "engEpicWrongPage": {
+    "message": "Stran ni najdena: vrnite se na /free-games"
+  },
+  "engEpicNotLoggedIn": {
+    "message": "Niste prijavljeni v Epic"
+  },
+  "engCaptcha": {
+    "message": "Zaznan captcha ali dvostopenjsko preverjanje"
+  },
+  "engEpicPageNotLoaded": {
+    "message": "Stran Epic se ni naložila"
+  },
+  "engEpicAllClaimed": {
+    "message": "Vse brezplačne igre tega tedna so že prevzete"
+  },
+  "engEpicWorking": {
+    "message": "Epic: $1…"
+  },
+  "engEpicUnconfirmed": {
+    "message": "Epic: ni potrjeno ($1)"
+  },
+  "engEpicClaimed": {
+    "message": "Epic: prevzeto $1"
+  },
+  "engEpicFailed": {
+    "message": "Epic: ni uspelo ($1) — $2"
+  },
+  "engEpicTally": {
+    "message": "Epic: prevzeto $1 od $2"
+  },
+  "engEpicFindingCard": {
+    "message": "Epic: iščem »$1«…"
+  },
+  "engRepeatedFailure": {
+    "message": "Spet ni uspelo: $1"
+  },
+  "engNoFreeGameHere": {
+    "message": "Tukaj ni brezplačne igre"
+  },
+  "engGogChecking": {
+    "message": "GOG: preverjam…"
+  },
+  "engGogNotLoggedIn": {
+    "message": "Niste prijavljeni v GOG"
+  },
+  "engGogNoGiveaway": {
+    "message": "Tukaj ne poteka nobeno podarjanje"
+  },
+  "engAlreadyClaimed": {
+    "message": "Že prevzeto"
+  },
+  "engGogClaimed": {
+    "message": "GOG: prevzeto $1"
+  },
+  "engGogFailed": {
+    "message": "GOG: ni uspelo ($1)"
+  },
+  "engLunaSummary": {
+    "message": "Luna: prevzeto $1, kod: $2, preskočeno $3, neuspelo $4"
+  },
+  "engLunaRemaining": {
+    "message": "Luna: preostalih ponudb: $1…"
+  },
+  "engLunaClaimed": {
+    "message": "Luna: prevzeto $1"
+  },
+  "engLunaGogCode": {
+    "message": "Luna: koda GOG prejeta za $1"
+  },
+  "engLunaCodeCopied": {
+    "message": "Luna: koda $1 kopirana ($2)"
+  },
+  "engLunaLinkNeeded": {
+    "message": "Luna: povežite svoj račun $1 ($2)"
+  },
+  "engLunaFailed": {
+    "message": "Luna: ni uspelo ($1)"
+  },
+  "engLunaEmergency": {
+    "message": "Luna: zasilna ustavitev je vklopljena"
+  },
+  "engLunaPageDone": {
+    "message": "Luna: stran je že obdelana, nič ni za storiti"
+  },
+  "engLunaPlatformSkipped": {
+    "message": "Luna: platforma $1 preskočena"
+  },
+  "engLunaPageUnreadable": {
+    "message": "Luna: strani ni mogoče prebrati ($1)"
+  },
+  "engLunaUnexpectedLabel": {
+    "message": "Luna: nepričakovano besedilo gumba ($1)"
+  },
+  "engLunaCodeReceived": {
+    "message": "Luna: koda prejeta za $1"
+  },
+  "engLunaAlreadyClaimed": {
+    "message": "Luna: že prevzeto ($1)"
+  },
+  "engLunaButtonMissing": {
+    "message": "Luna: gumb ni najden ($1)"
+  },
+  "engLunaClickRefused": {
+    "message": "Luna: klik zavrnjen ($1)"
+  },
+  "engLunaWorkingOn": {
+    "message": "Luna: $1 ($2)…"
+  },
+  "engLunaNoOffer": {
+    "message": "Luna: ponudba ni najdena"
+  },
+  "engLunaNothingNew": {
+    "message": "Luna: nič novega za prevzem"
+  },
+  "engLunaWorking": {
+    "message": "Luna: $1…"
+  },
+  "engLunaPagesToDo": {
+    "message": "Luna: preostalih strani: $1…"
+  },
+  "engLunaRelogin": {
+    "message": "Luna: znova se prijavite v Amazon"
+  },
+  "engLunaChecking": {
+    "message": "Luna: preverjam…"
+  },
+  "engLunaOldDomain": {
+    "message": "Stara domena: pojdite na luna.amazon.*"
+  },
+  "engAmazonNotLoggedIn": {
+    "message": "Niste prijavljeni v Amazon"
+  },
+  "engGoTo": {
+    "message": "Pojdite na $1"
+  },
+  "engLunaAutoChecking": {
+    "message": "Luna: samodejno preverjanje…"
+  },
+  "engGogManualCodes": {
+    "message": "GOG: kod za ročni vnos: $1 (zavihek Kode v pojavnem oknu)"
+  },
+  "engGogNoPendingCode": {
+    "message": "GOG: nobena koda ne čaka"
+  },
+  "engGogRedeeming": {
+    "message": "GOG: unovčujem kodo za $1…"
+  },
+  "engGogLoginNeeded": {
+    "message": "GOG: potrebna je prijava"
+  },
+  "engGogSubmitUnknown": {
+    "message": "GOG: neprepoznan gumb za pošiljanje"
+  },
+  "engGogClickRefused": {
+    "message": "GOG: klik zavrnjen"
+  },
+  "engGogAdded": {
+    "message": "GOG: dodano $1"
+  },
+  "engGogCodeUsed": {
+    "message": "GOG: koda je že uporabljena ($1)"
+  },
+  "engGogCaptcha": {
+    "message": "GOG: captcho rešite ročno"
+  },
+  "engGogUnconfirmed": {
+    "message": "GOG: unovčenje ni potrjeno ($1)"
+  },
+  "engGogError": {
+    "message": "GOG: $1"
+  },
+  "engGogAutoRedeem": {
+    "message": "GOG: kode unovčujem samodejno…"
+  },
+  "engUnsupportedDomain": {
+    "message": "Spletno mesto ni podprto"
+  },
+  "engError": {
+    "message": "Napaka: $1"
+  },
+  "engNotifyEpicWaitingClick": {
+    "message": "Okno Epic čaka na klik na »$1«. Dokončajte to v zavihku."
+  },
+  "engNotifyPaymentCheck": {
+    "message": "Varnostno preverjanje pri blagajni: ukrepajte sami."
+  },
+  "engNotifyEpicFound": {
+    "message": "Najdenih brezplačnih iger: $1 — $2."
+  },
+  "engNotifyEpicAutoOff": {
+    "message": "Novih brezplačnih iger: $1. Samodejni prevzem je izklopljen: odprite gumb razširitve na strani in kliknite »Prevzemi vse«."
+  },
+  "engNotifyEpicRelogin": {
+    "message": "Izšle so nove brezplačne igre, vendar se morate znova prijaviti v Epic."
+  },
+  "engNotifyUrlNotFound": {
+    "message": "Naslov za »$1« ni najden. To igro prevzemite ročno na strani brezplačnih iger."
+  },
+  "engNotifyPurchaseWaiting": {
+    "message": "Okno blagajne Epic že $1 s čaka na potrditev. Poglejte, če ostane obstalo."
+  },
+  "engNotifyPurchaseStuck": {
+    "message": "Okno blagajne Epic je ostalo odprto: dokončajte ga ročno."
+  },
+  "engNotifyEpicLogin": {
+    "message": "Potrebna je prijava v Epic: prijavite se in nato znova zaženite prevzemanje."
+  },
+  "engNotifyCaptcha": {
+    "message": "Zaznan captcha ali dvostopenjsko preverjanje: zdaj ste na vrsti vi."
+  },
+  "engNotifyEpicUnconfirmed": {
+    "message": "Prevzem za »$1« ni potrjen: po potrebi ga dokončajte ročno."
+  },
+  "engNotifyEpicFailed": {
+    "message": "Ni uspelo za »$1«: $2"
+  },
+  "engNotifyEpicCannotClaim": {
+    "message": "Igre »$1« ni bilo mogoče prevzeti samodejno: prevzemite jo ročno na njeni strani."
+  },
+  "engNotifyGogLogin": {
+    "message": "Potrebna je prijava v GOG."
+  },
+  "engNotifySecurityCheck": {
+    "message": "Zaznano varnostno preverjanje: ukrepajte sami."
+  },
+  "engNotifyGogCodesOpen": {
+    "message": "Kod GOG za unovčenje: $1 — odpre se gog.com/redeem, in če ste prijavljeni v GOG, je unovčenje samodejno."
+  },
+  "engNotifyGogCodesOpenShort": {
+    "message": "Kod GOG za unovčenje: $1 — odpre se gog.com/redeem."
+  },
+  "engNotifyLunaCode": {
+    "message": "Koda $1 za »$2«: $3."
+  },
+  "engNotifyCopied": {
+    "message": "Kopirano v odložišče."
+  },
+  "engNotifyDeadline": {
+    "message": "Uporabite jo pred $1."
+  },
+  "engNotifyPasteAt": {
+    "message": "Prilepite jo na $1."
+  },
+  "engNotifyPasteOnSite": {
+    "message": "Prilepite jo na spletnem mestu $1."
+  },
+  "engNotifyLunaLink": {
+    "message": "»$1«: najprej povežite svoj račun $2 v nastavitvah Lune, nato poskusite znova."
+  },
+  "engNotifyAmazonRelogin": {
+    "message": "Amazon vas prosi, da se znova prijavite: prijavite se in prevzemanje se bo nadaljevalo."
+  },
+  "engNotifyLunaOldDomain": {
+    "message": "Stara domena. Pojdite na luna.amazon.com$1 (ali na svojo krajevno različico, npr. luna.amazon.co.uk)."
+  },
+  "engNotifyAmazonLogin": {
+    "message": "Potrebna je prijava v Amazon: prijavite se v Luni in prevzemanje se bo začelo ob naslednjem nalaganju strani."
+  },
+  "engNotifyAmazonCaptcha": {
+    "message": "Zaznan captcha Amazona ali dvostopenjsko preverjanje: zdaj ste na vrsti vi."
+  },
+  "engNotifyGogReopen": {
+    "message": "Prijavite se v GOG in nato znova odprite gog.com/redeem: čakajočih kod: $1."
+  },
+  "engNotifyGogAdded": {
+    "message": "»$1« je dodano v vašo knjižnico GOG."
+  },
+  "engNotifyGogCaptcha": {
+    "message": "Captcha GOG: rešite ga in nato znova odprite gog.com/redeem, da poskusite znova."
+  },
+  "engNotifyGogManual": {
+    "message": "Kode za »$1« ni bilo mogoče samodejno unovčiti: $2 (kopirano v odložišče). Vnesite jo na gog.com/redeem."
+  },
+  "phoneMobileLabel": {
+    "message": "Tudi brezplačne mobilne igre Epic (prevzamejo se v aplikaciji Epic)"
+  },
+  "phoneMobileTitle": {
+    "message": "Brezplačno v Epic Mobile: $1"
+  },
+  "mobileInApp": {
+    "message": "v aplikaciji Epic"
+  },
+  "launcherButton": {
+    "message": "Free Games Auto-Claimer: kliknite za odprtje, povlecite za premik"
+  },
+  "launcherThisPage": {
+    "message": "Na tej strani"
+  },
+  "launcherFreeNow": {
+    "message": "Zdaj brezplačno"
+  },
+  "launcherSeeAll": {
+    "message": "Prikaži vse"
+  },
+  "launcherFreeLeft": {
+    "message": "Brezplačno v $1 · še $2"
+  },
+  "launcherFreeNoEnd": {
+    "message": "Brezplačno v $1 · konec ni znan"
+  },
+  "launcherCardLeft": {
+    "message": "Brezplačno · še $1"
+  },
+  "launcherCardNoEnd": {
+    "message": "Brezplačno · konec ni znan"
+  },
+  "launcherNothing": {
+    "message": "Trenutno ni brezplačnih iger."
+  },
+  "overlayOwned": {
+    "message": "Že jo imate v $1."
+  },
+  "overlayFreeNow": {
+    "message": "Zdaj brezplačno v $1."
+  },
+  "overlayFreeNowUntil": {
+    "message": "Zdaj brezplačno v $1, do $2."
+  },
+  "overlayClaimed": {
+    "message": "Prevzela razširitev."
+  },
+  "overlayClaimedOn": {
+    "message": "Prevzela razširitev $1."
+  },
+  "overlayRecurring": {
+    "message": "Podarjena $1-krat, odkar jo spremljate. Na to lahko počakate."
+  },
+  "overlayMissed": {
+    "message": "Že enkrat podarjena, pa ste jo zamudili. Morda se vrne."
+  },
+  "overlayMissedOn": {
+    "message": "Že enkrat podarjena ($1), pa ste jo zamudili. Morda se vrne."
+  },
+  "icsCalendarName": {
+    "message": "Brezplačne igre"
+  },
+  "icsEnding": {
+    "message": "Zadnja ura za prevzem: $1"
+  },
+  "icsEndingSoon": {
+    "message": "Še 24 ur za prevzem: $1"
+  },
+  "icsStarting": {
+    "message": "Zdaj brezplačno: $1"
+  },
+  "icsCode": {
+    "message": "Zadnji dan za unovčenje kode za $1"
+  },
+  "icsExported": {
+    "message": "Opomnikov v datoteki: $1 — odprite jo v svojem koledarju"
+  },
+  "icsNothing": {
+    "message": "Trenutno ni česa dati v koledar"
+  },
+  "import": {
+    "message": "Uvozi"
+  },
+  "exported": {
+    "message": "Izvoženih kod: $1 in prevzemov: $2."
+  },
+  "exportedCsv": {
+    "message": "Izvoženih vrstic: $1."
+  },
+  "importNotOurs": {
+    "message": "Ta datoteka ni izvoz te razširitve."
+  },
+  "importNoNew": {
+    "message": "Nobene nove kode; nastavitve so uporabljene."
+  },
+  "importFailed": {
+    "message": "Uvoz ni uspel: $1"
+  },
+  "backupHint": {
+    "message": "Varnostna kopija vsebuje vse, kar se ne obnovi samo: prevzete igre, njihovo zgodovino, kode, sezname želja, zbirko, naučene oznake, nastavitve. Obnovitev združuje: nič, kar je že tu, se ne izgubi. Opozorilo na telefonu se ne shrani, ker je njegov naslov skrivnost."
+  },
+  "shortcutsTitle": {
+    "message": "Bližnjice na tipkovnici"
+  },
+  "shortcutsBody": {
+    "message": "1 2 3 preklopijo zavihke. / preskoči na iskalno polje. Enter odpre prvo igro. Escape počisti iskanje."
+  },
+  "undo": {
+    "message": "Razveljavi"
+  },
+  "undoRemovedCode": {
+    "message": "Koda za $1 je odstranjena."
+  },
+  "copy": {
+    "message": "Kopiraj"
+  },
+  "copied": {
+    "message": "Kopirano"
+  },
+  "redeemOnGog": {
+    "message": "Unovči v GOG"
+  },
+  "openRedeemPage": {
+    "message": "Odpri stran za unovčenje"
+  },
+  "redeemUnknownHint": {
+    "message": "Za to trgovino stran za unovčenje še ni izmerjena. Kodo prilepite na spletnem mestu trgovine."
+  },
+  "codesAddTitle": {
+    "message": "Dodaj ključe ročno"
+  },
+  "codesAddHint": {
+    "message": "Prilepite karkoli: naslovi, alineje in prazne vrstice se prezrejo."
+  },
+  "codesAddPlaceholder": {
+    "message": "ABCDE-12345-FGHIJ"
+  },
+  "codesAddStore": {
+    "message": "Trgovina za te ključe"
+  },
+  "codesAddButton": {
+    "message": "Dodaj"
+  },
+  "codesNoneFound": {
+    "message": "V tem besedilu ni najden noben ključ."
+  },
+  "codesAdded": {
+    "message": "Dodanih ključev: $1."
+  },
+  "codesAllKnown": {
+    "message": "Vsi ti ključi so bili že na seznamu."
+  },
+  "remove": {
+    "message": "Odstrani"
+  },
+  "untitledGame": {
+    "message": "Igra brez naslova"
+  },
+  "deadlineBefore": {
+    "message": "Uporabite pred $1"
+  },
+  "deadlineExpired": {
+    "message": "Poteklo: $1"
+  },
+  "deadlineLastDay": {
+    "message": "Zadnji dan: $1"
+  },
+  "deadlineDaysLeft": {
+    "message": "Še dni: $1, do $2"
+  },
+  "claimAllDone": {
+    "message": "Končano: prevzeto $1, vam ostane $2."
+  },
+  "footPaused": {
+    "message": "Prevzemanje počiva med prehodi, da se ne zažene na vsaki strani."
+  },
+  "footIdle": {
+    "message": "Odprite trgovino: prevzemanje se začne samo."
+  },
+  "diagnostics": {
+    "message": "Diagnostika"
+  },
+  "verdictClaimed": {
+    "message": "prevzeto"
+  },
+  "verdictRedeemed": {
+    "message": "dodano v GOG"
+  },
+  "verdictAlreadyRedeemed": {
+    "message": "koda že uporabljena"
+  },
+  "verdictCodePending": {
+    "message": "koda za unovčenje"
+  },
+  "verdictCodeCopied": {
+    "message": "koda kopirana"
+  },
+  "verdictNeedsLink": {
+    "message": "račun za povezavo"
+  },
+  "verdictNeedsLogin": {
+    "message": "potrebna je prijava"
+  },
+  "verdictChallenge": {
+    "message": "potrdite sami"
+  },
+  "verdictSkipped": {
+    "message": "preskočeno"
+  },
+  "verdictBadUrl": {
+    "message": "stran ni najdena"
+  },
+  "verdictFailed": {
+    "message": "ni uspelo"
+  },
+  "verdictExpired": {
+    "message": "ponudba je končana"
+  },
+  "verdictUpcoming": {
+    "message": "še ni odprta"
+  },
+  "verdictUndetermined": {
+    "message": "nejasno, pustili smo pri miru"
+  },
+  "verdictQuota": {
+    "message": "dosežena omejitev trgovine"
+  },
+  "reasonAlreadyOwned": {
+    "message": "že v lasti"
+  },
+  "reasonAlreadyClaimed": {
+    "message": "že prevzeto"
+  },
+  "reasonStop": {
+    "message": "prekinjeno"
+  },
+  "notifyOneTitle": {
+    "message": "Brezplačno: $1"
+  },
+  "notifyDigestTitle": {
+    "message": "Čaka brezplačnih iger: $1"
+  },
+  "notifyEndingTitle": {
+    "message": "Kmalu poteče: $1"
+  },
+  "notifyEndingBody": {
+    "message": "Še $1 za prevzem."
+  },
+  "notifyOneStore": {
+    "message": "Brezplačno v $1"
+  },
+  "notifyOneStoreLeft": {
+    "message": "Brezplačno v $1 · še $2"
+  },
+  "notifyManyTitle": {
+    "message": "Opaženih brezplačnih iger: $1"
+  },
+  "incidentOneTitle": {
+    "message": "Nekaj ne deluje"
+  },
+  "incidentManyTitle": {
+    "message": "Težav za pregled: $1"
+  },
+  "notifyActionClaim": {
+    "message": "Prevzemi"
+  },
+  "notifyActionSnooze": {
+    "message": "Pozneje"
+  },
+  "notifyActionJournal": {
+    "message": "Odpri dnevnik"
+  },
+  "healthStalled": {
+    "message": "Spremljanje v ozadju ne teče že $1."
+  },
+  "healthMuted": {
+    "message": "Vaš sistem blokira obvestila te razširitve."
+  },
+  "notifyManyBody": {
+    "message": "$1 in še $2"
+  },
+  "notifyClaimedOne": {
+    "message": "Igra prevzeta"
+  },
+  "notifyClaimedMany": {
+    "message": "Prevzetih iger: $1"
+  },
+  "notifyChallengeTitle": {
+    "message": "Ena ponudba vas potrebuje"
+  },
+  "notifyChallengeBody": {
+    "message": "Varnostni izziv blokira prevzem. Zavihek je ostal odprt."
+  },
+  "keepableOnlyLabel": {
+    "message": "Samo igre, ki jih lahko obdržite"
+  },
+  "keepableOnlyHint": {
+    "message": "Preskoči igre z brezplačnim igranjem in trajne brezplačne stvari: ni česa prevzeti"
+  },
+  "emergency": {
+    "message": "Zasilna ustavitev"
+  },
+  "emergencyHint": {
+    "message": "Takoj ustavi vsak klik in vsak zavihek v ozadju. Nič ni izgubljeno: katalog in vaše kode ostanejo na mestu."
+  },
+  "stopAll": {
+    "message": "Ustavi vse"
+  },
+  "stoppedBanner": {
+    "message": "Ustavljeno. Razširitev ne klika ničesar."
+  },
+  "resume": {
+    "message": "Nadaljuj"
+  },
+  "waitingOnYou": {
+    "message": "Čaka na vas"
+  },
+  "horizonUnknown": {
+    "message": "Brez datuma poteka"
+  },
+  "horizonToday": {
+    "message": "Poteče danes"
+  },
+  "horizonWeek": {
+    "message": "Ta teden"
+  },
+  "horizonLater": {
+    "message": "Pozneje"
+  },
+  "changedSome": {
+    "message": "Novega od vašega zadnjega pogleda: $1"
+  },
+  "changedNone": {
+    "message": "Nič novega. Preverjeno $1."
+  },
+  "alreadyYours": {
+    "message": "vaša v $1 od $2"
+  },
+  "dropUnsupported": {
+    "message": "odprite sami"
+  },
+  "dropUnknownStore": {
+    "message": "trgovina ni prepoznana"
+  },
+  "dropDisabled": {
+    "message": "trgovina je izklopljena"
+  },
+  "dropBelow": {
+    "message": "pod vašim pragom"
+  },
+  "dropNoWorth": {
+    "message": "cena ni znana"
+  },
+  "dropNothingToKeep": {
+    "message": "je tako ali tako brezplačna, ni česa prevzeti"
+  },
+  "dropAlreadyOwned": {
+    "message": "že vaša"
+  },
+  "dropExtra": {
+    "message": "DLC ali vsebina v igri"
+  },
+  "dropExcluded": {
+    "message": "naslov je na vašem seznamu »nikoli«"
+  },
+  "dropNoPage": {
+    "message": "ni strani za odpiranje"
+  },
+  "neverThis": {
+    "message": "Ne zanima me — te igre nikoli ne prevzemaj"
+  },
+  "undoNever": {
+    "message": "Igre $1 ne bom več prevzemal."
+  },
+  "retryNow": {
+    "message": "Poskusi znova"
+  },
+  "copyReport": {
+    "message": "Poročilo"
+  },
+  "reportCopied": {
+    "message": "Kopirano"
+  },
+  "copyReportHint": {
+    "message": "Kopiraj poročilo o tej napaki: kaj je prikazala stran, za lepljenje v sporočilo"
+  },
+  "autTitle": {
+    "message": "Samostojnost"
+  },
+  "autOn": {
+    "message": "Prevzema sam"
+  },
+  "autPartial": {
+    "message": "Prevzema sam, z zavorami"
+  },
+  "autOff": {
+    "message": "Ne prevzema sam"
+  },
+  "autWhyOff": {
+    "message": "Samodejni prevzem je izklopljen."
+  },
+  "autWhyStopped": {
+    "message": "Zasilna ustavitev je vklopljena."
+  },
+  "autWhyClosed": {
+    "message": "Chrome mora ostati odprt: dovoljenje za delo v ozadju je izklopljeno."
+  },
+  "autWhySessions": {
+    "message": "Odjavljeni: $1."
+  },
+  "autWhyChallenges": {
+    "message": "$1 je zahteval preverjanje s strani človeka. Razširitev ga nikoli ne rešuje."
+  },
+  "autCounts": {
+    "message": "Zadnjih $1 dni: $2 s spremljanjem, $3 na vašo zahtevo."
+  },
+  "skipNeedsBaseLabel": {
+    "message": "Preskoči DLC, kadar nimam osnovne igre"
+  },
+  "skipNeedsBaseHint": {
+    "message": "Brez poskusov, brez poizvedb, brez opozoril, skrito na seznamu. Šele ko je vaša knjižnica Steam uvožena."
+  },
+  "dropNeedsBase": {
+    "message": "Potrebuje osnovno igro"
+  },
+  "minScoreLabel": {
+    "message": "Najnižja ocena Steam"
+  },
+  "minScoreValue": {
+    "message": "$1 % pozitivnih"
+  },
+  "minScoreOff": {
+    "message": "brez"
+  },
+  "minScoreHint": {
+    "message": "Igra z oceno pod to mejo se ne prevzame sama, a ostane na seznamu z razlogom in jo je mogoče prevzeti z enim dotikom. Pri manj kot 20 ocenah ocena ne šteje."
+  },
+  "skipAdultLabel": {
+    "message": "Preskoči vsebino za odrasle"
+  },
+  "skipAdultHint": {
+    "message": "Spolna vsebina samo za odrasle ali pogosta golota, kot jo navaja stran Steam. Igra, o kateri Steam ne pove nič, se nikoli ne preskoči."
+  },
+  "skipTagsLabel": {
+    "message": "Oznake, ki se jim želite izogniti"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "Predčasni dostop"
+  },
+  "tagPresetHorror": {
+    "message": "Grozljivke"
+  },
+  "tagPresetGore": {
+    "message": "Krvavo nasilje"
+  },
+  "tagPresetAnime": {
+    "message": "Anime"
+  },
+  "tagPresetVisualNovel": {
+    "message": "Vizualni roman"
+  },
+  "tagPresetIdle": {
+    "message": "Idle / clicker"
+  },
+  "tagPresetGambling": {
+    "message": "Igre na srečo"
+  },
+  "dropLowScore": {
+    "message": "Ocena Steam pod vašim najnižjim pragom"
+  },
+  "dropAdult": {
+    "message": "Vsebina za odrasle"
+  },
+  "dropTag": {
+    "message": "Oznaka, ki se ji izogibate"
+  },
+  "claimAnywayTitle": {
+    "message": "Vseeno prevzemi"
+  },
+  "welcomeTitle": {
+    "message": "Dobrodošli: trije koraki in deluje samo"
+  },
+  "welcomeProgress": {
+    "message": "$1 od $2"
+  },
+  "welcomeStoresTitle": {
+    "message": "Prijavite se v svoje trgovine"
+  },
+  "welcomeStoresHint": {
+    "message": "Prevzema z vašimi lastnimi sejami: nič ne zapusti vašega brskalnika. Prijavite se, nato preverite."
+  },
+  "welcomeTestTitle": {
+    "message": "Preizkus brez prevzemanja"
+  },
+  "welcomeTestHint": {
+    "message": "Za vsako trgovino odpre stran brezplačne igre in poišče gumb, na katerega bi kliknil. Nič se ne klikne."
+  },
+  "welcomeTestResult": {
+    "message": "Pripravljenih trgovin: $1 od $2"
+  },
+  "welcomeTestAttention": {
+    "message": "Za pregled: $1. Glejte Nastavitve."
+  },
+  "welcomeTestNone": {
+    "message": "Trenutno ni brezplačne igre za odpiranje. Poskusite znova, ko jo kakšna trgovina ponudi."
+  },
+  "welcomeFirstTitle": {
+    "message": "Prevzemite svojo prvo igro"
+  },
+  "welcomeFirstHint": {
+    "message": "Prevzame, kar je zdaj brezplačno v trgovinah, v katere ste prijavljeni."
+  },
+  "welcomeFirstDone": {
+    "message": "V vaši knjižnici: $1"
+  },
+  "welcomeAllDone": {
+    "message": "Vse je pripravljeno: razširitev zdaj spremlja sama."
+  },
+  "welcomeClose": {
+    "message": "Preskoči vodnik"
+  },
+  "welcomeFinish": {
+    "message": "Vse nastavljeno"
+  },
+  "tallyBestMonth": {
+    "message": "najboljši mesec: $1 z $2"
+  },
+  "tallyMainStore": {
+    "message": "večinoma $1"
+  },
+  "journalTitle": {
+    "message": "Dnevnik spremljanja"
+  },
+  "journalSub": {
+    "message": "Zadnjih 500 stvari, ki jih je spremljanje naredilo, shranjenih tudi po ponovnih zagonih. Service worker ob ustavitvi odnese svojo konzolo s sabo, zato je to edina sled, ki preživi noč."
+  },
+  "journalInfo": {
+    "message": "info"
+  },
+  "journalWarn": {
+    "message": "opozorila"
+  },
+  "journalError": {
+    "message": "napake"
+  },
+  "journalLevelAll": {
+    "message": "Vse"
+  },
+  "journalLevelWarn": {
+    "message": "Opozorila in napake"
+  },
+  "journalLevelError": {
+    "message": "Samo napake"
+  },
+  "journalSearch": {
+    "message": "Iskanje"
+  },
+  "journalRefresh": {
+    "message": "Osveži"
+  },
+  "journalCopy": {
+    "message": "Kopiraj"
+  },
+  "journalCopied": {
+    "message": "Kopirano"
+  },
+  "journalCopyFailed": {
+    "message": "Kopiranje zavrnjeno"
+  },
+  "journalDownload": {
+    "message": "Prenesi"
+  },
+  "journalClear": {
+    "message": "Počisti"
+  },
+  "journalWhen": {
+    "message": "Kdaj"
+  },
+  "journalLevel": {
+    "message": "Stopnja"
+  },
+  "journalWhat": {
+    "message": "Kaj se je zgodilo"
+  },
+  "journalEmpty": {
+    "message": "Še nič ni zabeleženo. Spremljanje piše sem ob vsaki prebuditvi."
+  },
+  "journalNoMatch": {
+    "message": "Noben vnos ne ustreza temu filtru."
+  },
+  "journalNote": {
+    "message": "Preneseno datoteko priložite poročilu o napaki: bere se v vrstnem redu dogodkov."
+  },
+  "historyTitle": {
+    "message": "Zgodovina"
+  },
+  "historySub": {
+    "message": "Kar je šlo mimo, prevzeto ali zamujeno. Zamrznjeno ob koncu vsake ponudbe, zato preživi čiščenje kataloga."
+  },
+  "historyTaken": {
+    "message": "prevzeto"
+  },
+  "historyMissed": {
+    "message": "zamujeno"
+  },
+  "historyUnknown": {
+    "message": "nejasno"
+  },
+  "historySearch": {
+    "message": "Išči naslov"
+  },
+  "historyRefresh": {
+    "message": "Osveži"
+  },
+  "historyDownload": {
+    "message": "Prenesi CSV"
+  },
+  "historyGame": {
+    "message": "Igra"
+  },
+  "historyStore": {
+    "message": "Trgovina"
+  },
+  "historyOutcome": {
+    "message": "Izid"
+  },
+  "historyRate": {
+    "message": "$1 % ocenjenih ponudb je končalo na vašem računu. Zamujeno: v vrednosti $2."
+  },
+  "historyRateNone": {
+    "message": "Še nič se ni končalo. Vrnite se, ko bo katera ponudba potekla."
+  },
+  "historyEmpty": {
+    "message": "Od namestitve te različice se ni končala nobena ponudba."
+  },
+  "historyNoMatch": {
+    "message": "Nobeden vnos ne ustreza tem filtrom."
+  },
+  "historyNote": {
+    "message": "Samo za branje. Hrani se zadnjih 1000 končanih ponudb."
+  },
+  "historyRecurring": {
+    "message": "Kar se vrača"
+  },
+  "historyRecurringSub": {
+    "message": "Naslovi, ki jih je ta razširitev videla ponujene več kot enkrat. Na te lahko počakate, namesto da bi jih kupili."
+  },
+  "historyTimes": {
+    "message": "Krat"
+  },
+  "historyLastSeen": {
+    "message": "Nazadnje videno"
+  },
+  "openJournal": {
+    "message": "Dnevnik spremljanja"
+  },
+  "navJournal": {
+    "message": "Dnevnik"
+  },
+  "dashboardOpen": {
+    "message": "Odpri v polni velikosti, v zavihku"
+  },
+  "dashboardTitle": {
+    "message": "Free Games — nadzorna plošča"
+  },
+  "openHistory": {
+    "message": "Zgodovina"
+  },
+  "canaryStreak": {
+    "message": "Zaporednih napak: $1"
+  },
+  "canaryAck": {
+    "message": "Videno"
+  },
+  "canaryHint": {
+    "message": "Ta trgovina je verjetno spremenila svojo stran. Prevzem se ponavlja z naraščajočim premorom; sporočilo zgoraj pove, česa mehanizem ni našel."
+  },
+  "teachAsk": {
+    "message": "Na kateri gumb bi bilo treba klikniti?"
+  },
+  "teachRefused": {
+    "message": "To besedilo omenja denar. Naučiti se ga ni mogoče."
+  },
+  "teachLearned": {
+    "message": "Naučeno: $1."
+  },
+  "teachForget": {
+    "message": "pozabi"
+  },
+  "syncCodesLabel": {
+    "message": "Varnostno kopiraj moje čakajoče kode"
+  },
+  "syncCodesHint": {
+    "message": "Kopira jih v račun vašega brskalnika, da se po ponovni namestitvi vrnejo. Nič drugega se ne kopira."
+  },
+  "syncCodesState": {
+    "message": "Varnostno kopiranih kod: $1"
+  },
+  "syncCodesEmpty": {
+    "message": "Še nič ni varnostno kopirano."
+  },
+  "syncLibraryLabel": {
+    "message": "Prepoznaj moje prevzete igre na mojih drugih računalnikih"
+  },
+  "syncLibraryHint": {
+    "message": "Kopira ime in trgovino vsake prevzete igre v račun vašega brskalnika, da drug računalnik ne odpira znova tega, kar je že prevzeto. Vklopite to na vsakem računalniku; izklop kopijo odstrani."
+  },
+  "syncLibraryState": {
+    "message": "Iger, deljenih z vašimi drugimi računalniki: $1"
+  },
+  "syncLibraryEmpty": {
+    "message": "Še nič ni deljeno."
+  },
+  "syncUnavailable": {
+    "message": "Ta brskalnik nima na voljo shrambe za sinhronizacijo."
+  },
+  "durationSeconds": {
+    "message": "$1 s"
+  },
+  "sentinelTitle": {
+    "message": "Nadomestno spremljanje"
+  },
+  "sentinelSub": {
+    "message": "En ali več virov odkrivanja je trikrat zapored odpovedalo. Dokler je ta zavihek odprt, jih ponavlja po zanesljivi uri — česar spremljanje v ozadju ne zmore, ker po treh odpovedih vir zaspi za več ur. Zaprite zavihek in vse se vrne v običajno stanje."
+  },
+  "sentinelWhy": {
+    "message": "Zakaj je ta zavihek odprt"
+  },
+  "sentinelJournal": {
+    "message": "Kaj počne spremljanje"
+  },
+  "sentinelNote": {
+    "message": "To nikoli ne postane privzeti način. Nič tu ne ustavi običajnega spremljanja, zapiranje zavihka — ali celotnega brskalnika — pa ne pusti ničesar, kar bi bilo treba pospraviti."
+  },
+  "sentinelTryNow": {
+    "message": "Poskusi zdaj"
+  },
+  "sentinelClose": {
+    "message": "Zapri"
+  },
+  "sentinelTrying": {
+    "message": "Ponavljam…"
+  },
+  "sentinelNextTry": {
+    "message": "Naslednji poskus čez $1"
+  },
+  "sentinelAttempts": {
+    "message": "Poskusov od odprtja: $1"
+  },
+  "sentinelRecovered": {
+    "message": "$1 spet deluje. Običajno spremljanje spet zadošča — ta zavihek lahko zaprete."
+  },
+  "sentinelNothingFailing": {
+    "message": "Noben vir ne odpoveduje. Nič ni treba vsiliti in nič se ne zahteva."
+  },
+  "sentinelStillFailing": {
+    "message": "Zaporednih napak: $1"
+  },
+  "sentinelBack": {
+    "message": "spet deluje"
+  },
+  "sentinelLastSuccess": {
+    "message": "Zadnji uspeh: $1"
+  },
+  "sentinelNeverSucceeded": {
+    "message": "Še nikoli ni uspelo."
+  },
+  "openSentinel": {
+    "message": "Nadomestno spremljanje"
+  },
+  "sentinelBanner": {
+    "message": "$1 ves čas odpoveduje"
+  },
+  "sentinelBannerHint": {
+    "message": "Po treh odpovedih vir zaspi za več ur. Nadomestni zavihek ga ponavlja, medtem ko gledate."
+  },
+  "openCollection": {
+    "message": "Moja zbirka"
+  },
+  "collectionTitle": {
+    "message": "Moja zbirka"
+  },
+  "collectionSub": {
+    "message": "Vse, kar imate v Steamu, GOG in Epicu, prebrano z vašo lastno sejo in samo za branje, plus tisto, kar je prevzela razširitev. Nič ne zapusti vašega brskalnika in nič se ne prebere, dokler ne zaprosite."
+  },
+  "collectionTitles": {
+    "message": "Naslovi"
+  },
+  "collectionDuplicates": {
+    "message": "V več trgovinah"
+  },
+  "collectionClaimed": {
+    "message": "Prevzela razširitev"
+  },
+  "collectionSearch": {
+    "message": "Išči igro"
+  },
+  "collectionAllStores": {
+    "message": "Vse trgovine"
+  },
+  "collectionKindLabel": {
+    "message": "Vrsta"
+  },
+  "collectionKindGames": {
+    "message": "Igre"
+  },
+  "collectionKindDlc": {
+    "message": "DLC"
+  },
+  "collectionKindAll": {
+    "message": "Vse"
+  },
+  "collectionSortLabel": {
+    "message": "Vrstni red"
+  },
+  "collectionSortTitle": {
+    "message": "Po naslovu"
+  },
+  "collectionSortSince": {
+    "message": "Najnovejše najprej"
+  },
+  "collectionSortStores": {
+    "message": "V največ trgovinah"
+  },
+  "collectionDuplicatesOnly": {
+    "message": "Samo dvojniki"
+  },
+  "collectionImportAll": {
+    "message": "Uvozi vse"
+  },
+  "collectionImport": {
+    "message": "Uvozi"
+  },
+  "collectionReimport": {
+    "message": "Uvozi znova"
+  },
+  "collectionImporting": {
+    "message": "Uvažam…"
+  },
+  "collectionBusy": {
+    "message": "Uvoz že teče."
+  },
+  "collectionCopyReport": {
+    "message": "Kopiraj poročilo"
+  },
+  "collectionReportCopied": {
+    "message": "Kopirano"
+  },
+  "collectionCopyFailed": {
+    "message": "Kopiranje zavrnjeno"
+  },
+  "collectionSignIn": {
+    "message": "Prijava"
+  },
+  "collectionNever": {
+    "message": "Nikoli uvoženo"
+  },
+  "collectionStateOk": {
+    "message": "Uvoženo $1"
+  },
+  "collectionStateLoggedOut": {
+    "message": "Niste prijavljeni: prijavite se in nato znova uvozite."
+  },
+  "collectionStateShape": {
+    "message": "Nepričakovan odgovor: kopirajte poročilo in ga pošljite, povedalo bo, kaj se je spremenilo."
+  },
+  "collectionStateError": {
+    "message": "Ni uspelo: $1"
+  },
+  "collectionStateStale": {
+    "message": "Uvoz je bil prekinjen: znova uvozite."
+  },
+  "collectionKept": {
+    "message": "Še vedno je prikazan seznam iz $1."
+  },
+  "collectionAmazonState": {
+    "message": "Samo to, kar je prevzela razširitev: lastna knjižnica Amazon se še ne bere."
+  },
+  "collectionColTitle": {
+    "message": "Igra"
+  },
+  "collectionColStores": {
+    "message": "Trgovine"
+  },
+  "collectionColSince": {
+    "message": "Od"
+  },
+  "collectionEmpty": {
+    "message": "Še nič: uvozite trgovino zgoraj."
+  },
+  "collectionNoMatch": {
+    "message": "Nobena igra ne ustreza."
+  },
+  "collectionNote": {
+    "message": "Steam: igre v lasti in njihova javna imena. GOG: seznam iger vašega računa. Epic: zgodovina vaših naročil, vključno z brezplačnimi igrami (DLC tam izgleda kot igra). Naslov, najden v dveh trgovinah, se poveže po imenu: to je namig, ne dokaz, in nič ga ne uporablja za odločitev o prevzemu. Kar trgovina pravi, da imate, pa prepreči ponovno odpiranje njene ponudbe: po natančnem identifikatorju, nikoli po imenu."
+  },
+  "mirrorRead": {
+    "message": "Preberi čas igranja na Steamu"
+  },
+  "mirrorReading": {
+    "message": "Berem vaš čas igranja na Steamu..."
+  },
+  "mirrorDenied": {
+    "message": "Dovoljenje zavrnjeno. Nič ni prebrano."
+  },
+  "mirrorDone": {
+    "message": "Prebranih iger: $1."
+  },
+  "mirrorFailed": {
+    "message": "Branje ni uspelo: $1"
+  },
+  "bridgeSend": {
+    "message": "Pošlji na lokalni most"
+  },
+  "bridgeSending": {
+    "message": "Pošiljam na lokalni most..."
+  },
+  "bridgeDenied": {
+    "message": "Dovoljenje zavrnjeno. Nič ni poslano."
+  },
+  "bridgeDone": {
+    "message": "Zapisano v $1"
+  },
+  "bridgeFailed": {
+    "message": "Most je nedosegljiv: $1"
+  },
+  "backlogColStatus": {
+    "message": "Zaostanek"
+  },
+  "backlogFilterLabel": {
+    "message": "Filtriraj po stanju zaostanka"
+  },
+  "backlogAll": {
+    "message": "Katero koli stanje"
+  },
+  "backlogUntouched": {
+    "message": "Ni nastavljeno"
+  },
+  "backlogToTry": {
+    "message": "Za preizkus"
+  },
+  "backlogPlaying": {
+    "message": "Igram"
+  },
+  "backlogDone": {
+    "message": "Dokončano"
+  },
+  "backlogDropped": {
+    "message": "Opuščeno"
+  },
+  "backlogSurprise": {
+    "message": "Izberi namesto mene"
+  },
+  "backlogNothingToTry": {
+    "message": "Še nič ni označeno za preizkus."
+  },
+  "backlogPicked": {
+    "message": "Nocoj: $1"
+  },
+  "collectionUntitled": {
+    "message": "Brez naslova (#$1)"
+  },
+  "collectionClaimedTag": {
+    "message": "prevzela razširitev"
+  },
+  "collectionLaunch": {
+    "message": "Zaženi v Steamu"
+  },
+  "steamAutoLabel": {
+    "message": "Tudi Steam"
+  },
+  "steamAutoHint": {
+    "message": "Privzeto izklopljeno: pogodba Steama to prepoveduje"
+  },
+  "steamAutoWarn": {
+    "message": "Naročniška pogodba Steama (razdelek 4.C) prepoveduje skripte, ki komunicirajo s Steamom, in Valve lahko zaradi tega račun zapre brez opozorila (4.D). Razširitev doda le ponudbe, ki jih Steam sam označi kot brezplačne za vedno, po eno na cikel in počasi, vendar tveganje ostane celotno in zadeva ves vaš račun Steam."
+  },
+  "steamAutoAccept": {
+    "message": "Vseeno vklopi"
+  },
+  "steamAutoCancel": {
+    "message": "Prekliči"
+  },
+  "storeSteamAuto": {
+    "message": "samodejno, na lastno odgovornost"
+  },
+  "sessionsCheck": {
+    "message": "Preveri seje"
+  },
+  "sessionsChecking": {
+    "message": "Preverjam..."
+  },
+  "sessionsChecked": {
+    "message": "preverjeno $1"
+  },
+  "sessionsNever": {
+    "message": "nikoli preverjeno"
+  },
+  "sessionIn": {
+    "message": "prijavljen"
+  },
+  "sessionOut": {
+    "message": "odjavljen"
+  },
+  "sessionUnknown": {
+    "message": "neznano"
+  },
+  "sessionNever": {
+    "message": "še ni preverjeno"
+  },
+  "sessionSignIn": {
+    "message": "Prijava"
+  },
+  "densityLabel": {
+    "message": "Gostota"
+  },
+  "densityCosy": {
+    "message": "Udobna"
+  },
+  "densityCompact": {
+    "message": "Strnjena"
+  },
+  "dryRunButton": {
+    "message": "Preizkusi prevzemanje"
+  },
+  "dryRunRunning": {
+    "message": "Preizkušam..."
+  },
+  "dryRunHint": {
+    "message": "V ozadju odpre stran brezplačne igre iz vsake trgovine in preveri, ali razširitev tam najde pravi gumb. Nič se ne klikne."
+  },
+  "dryRunWhen": {
+    "message": "preizkušeno $1"
+  },
+  "dryRunNever": {
+    "message": "nikoli preizkušeno"
+  },
+  "dryRunStopped": {
+    "message": "Zasilna ustavitev je vklopljena: nič ni bilo odprto."
+  },
+  "dryRunNoStore": {
+    "message": "Ni trgovine za preizkus: nobena trgovina, ki jo spremljate, se ne prevzema samodejno."
+  },
+  "dryStateReady": {
+    "message": "gumb najden"
+  },
+  "dryStateOwned": {
+    "message": "stran prepoznana"
+  },
+  "dryStateLogin": {
+    "message": "potrebna je prijava"
+  },
+  "dryStateChallenge": {
+    "message": "preverjanje robota"
+  },
+  "dryStateNoButton": {
+    "message": "ni gumba"
+  },
+  "dryStateRefused": {
+    "message": "zavrnjeno"
+  },
+  "dryStateWrongPage": {
+    "message": "napačna stran"
+  },
+  "dryStateNothing": {
+    "message": "ni česa preizkusiti"
+  },
+  "dryStateError": {
+    "message": "preizkus ni uspel"
+  },
+  "dryStateRunning": {
+    "message": "preizkušam..."
+  },
+  "dryTextReady": {
+    "message": "V $2 bi se kliknilo »$1«."
+  },
+  "dryTextOwned": {
+    "message": "$1 je že v vaši knjižnici in stran to pove, kot je pričakovano."
+  },
+  "dryTextLogin": {
+    "message": "Prijavite se v to trgovino in nato znova zaženite preizkus."
+  },
+  "dryTextChallenge": {
+    "message": "Trgovina prikazuje varnostno preverjanje: odprite jo enkrat sami."
+  },
+  "dryTextNoButton": {
+    "message": "Na strani $1 ni znanega gumba. Trgovina je verjetno spremenila svojo stran."
+  },
+  "dryTextRefused": {
+    "message": "Gumb »$1« bi varnostna preverjanja zavrnila."
+  },
+  "dryTextWrongPage": {
+    "message": "Povezava $1 ne vodi na stran trgovine."
+  },
+  "dryTextNothing": {
+    "message": "V tej trgovini trenutno ni brezplačne igre."
+  },
+  "dryTextError": {
+    "message": "Preizkus se ni končal: $1"
+  },
+  "dryErrorNoAnswer": {
+    "message": "stran ni odgovorila."
+  },
+  "dryErrorLoad": {
+    "message": "stran se ni naložila do konca."
+  },
+  "dryErrorSteamAge": {
+    "message": "Steam zahteva vašo starost. Odprite stran enkrat sami."
+  },
+  "dryErrorEngineAbsent": {
+    "message": "razširitev se na strani ni zagnala."
+  },
+  "dryErrorEngineSilent": {
+    "message": "razširitev na strani ni odgovorila."
+  },
+  "drySeen": {
+    "message": "Opaženi gumbi: $1"
+  },
+  "justNow": {
+    "message": "pravkar"
+  },
+  "recapLabel": {
+    "message": "Četrtkov večerni povzetek"
+  },
+  "recapHint": {
+    "message": "Enkrat na teden, po novih igrah Epic: kaj je prevzeto, kaj ostane vam, kaj je zamujeno"
+  },
+  "phoneRecapLabel": {
+    "message": "Tudi četrtkov večerni povzetek"
+  },
+  "recapTitle": {
+    "message": "Vaš teden brezplačnih iger"
+  },
+  "recapTitleOne": {
+    "message": "Vaš teden: prevzeta 1 igra"
+  },
+  "recapTitleMany": {
+    "message": "Vaš teden: prevzetih iger: $1"
+  },
+  "recapClaimed": {
+    "message": "Prevzeto: $1"
+  },
+  "recapClaimedWorth": {
+    "message": "Prevzeto: $1 (vredno $2)"
+  },
+  "recapManual": {
+    "message": "Za vas za prevzem: $1"
+  },
+  "recapMissed": {
+    "message": "Zamujeno: $1"
+  },
+  "recapNext": {
+    "message": "Kmalu: $1"
+  },
+  "wishGogTitle": {
+    "message": "Na vašem seznamu želja na GOG: odstranite jo tam, sicer se ob naslednjem uvozu vrne"
+  },
+  "cmdOpenPopup": {
+    "message": "Odpri razširitev"
+  },
+  "cmdOpenDashboard": {
+    "message": "Odpri nadzorno ploščo"
+  },
+  "cmdCheckNow": {
+    "message": "Preveri brezplačne igre"
+  },
+  "shortcutsHint": {
+    "message": "Delujejo na kateri koli strani brskalnika. Preverjanje teče v ozadju: nove igre prispejo kot obvestila."
+  },
+  "shortcutsEdit": {
+    "message": "Spremeni bližnjice"
+  },
+  "shortcutNone": {
+    "message": "ni nastavljeno"
+  },
+  "shortcutsCount": {
+    "message": "Aktivnih: $1"
+  },
+  "phoneServiceLabel": {
+    "message": "Storitev"
+  },
+  "phoneUrlLabelDiscord": {
+    "message": "Naslov webhooka Discord"
+  },
+  "phoneTokenLabelTelegram": {
+    "message": "Žeton bota (od @BotFather)"
+  },
+  "phoneChatLabel": {
+    "message": "Klepet: vaš številčni ID ali @kanal"
+  },
+  "phoneSecretHintDiscord": {
+    "message": "Nastavitve kanala, Integracije, Webhooki, Nov webhook, Kopiraj URL. Vsakdo, ki pozna naslov, lahko piše v kanal: ohranite ga skrivnega. Nobena koda za unovčenje se ne pošlje nikoli."
+  },
+  "phoneSecretHintTelegram": {
+    "message": "Ustvarite bota prek @BotFather, mu pošljite eno sporočilo, nato vnesite svoj ID (ga da @userinfobot). Žeton ostane v tem brskalniku. Nobena koda za unovčenje se ne pošlje nikoli."
+  },
+  "phoneInvalidDiscord": {
+    "message": "Neveljaven naslov: biti mora https://discord.com/api/webhooks/…"
+  },
+  "phoneInvalidTelegram": {
+    "message": "Potrebna sta žeton bota in klepet"
+  },
+  "phoneSentTo": {
+    "message": "Preizkus poslan: poglejte $1"
+  },
+  "chartTitle": {
+    "message": "Prevzete igre po mesecih"
+  },
+  "chartTable": {
+    "message": "Prikaži kot tabelo"
+  },
+  "chartOne": {
+    "message": "1 igra"
+  },
+  "chartMany": {
+    "message": "Iger: $1"
+  },
+  "chartWorth": {
+    "message": "vredno $1"
+  },
+  "chartMonth": {
+    "message": "Mesec"
+  },
+  "chartGames": {
+    "message": "Igre"
+  },
+  "chartValue": {
+    "message": "Vrednost"
+  },
+  "codeRemindTitleOne": {
+    "message": "Koda $1 za uporabo $2"
+  },
+  "codeRemindTitleMany": {
+    "message": "Kod za kmalu uporabo: $1"
+  },
+  "codeRemindToday": {
+    "message": "danes"
+  },
+  "codeRemindTomorrow": {
+    "message": "do jutri"
+  },
+  "codeRemindDays": {
+    "message": "v $1 dneh"
+  },
+  "codeRemindLine": {
+    "message": "$1: unovčite v $2 do $3"
+  },
+  "codeRemindWhere": {
+    "message": "Koda je na zavihku Kode."
+  },
+  "codeRemindWhereMany": {
+    "message": "Kode so na zavihku Kode."
+  },
+  "shortcutsInPopup": {
+    "message": "V pojavnem oknu:"
+  },
+  "importRestoredAll": {
+    "message": "Obnovljeno: prevzetih iger $1, kod $2, dodanih želja $3. Ostalo je bilo že tu."
+  },
+  "weekendsTitle": {
+    "message": "Brezplačno za preizkus ta vikend"
+  },
+  "weekendsOpen": {
+    "message": "Odpri $1 v Steamu"
+  },
+  "weekendsPrice": {
+    "message": "nato $1"
+  },
+  "weekendsPriceDiscount": {
+    "message": "-$1 % · $2"
+  },
+  "weekendsUntil": {
+    "message": "do $1"
+  },
+  "weekendsLabel": {
+    "message": "Brezplačni vikendi Steam"
+  },
+  "weekendsToggleHint": {
+    "message": "Igre, ki jih lahko nekaj dni igrate brezplačno. Nič ni za obdržati: razširitev jih prikaže, ne prevzame."
+  },
+  "heroLabel": {
+    "message": "Prihranjeno od začetka"
+  },
+  "heroGamesOne": {
+    "message": "Prevzeta 1 igra"
+  },
+  "heroGamesMany": {
+    "message": "Prevzetih iger: $1"
+  },
+  "heroGamesPriced": {
+    "message": "Prevzetih iger: $1, z znano ceno: $2"
+  },
+  "heroThisMonth": {
+    "message": "+$1 ta mesec"
+  },
+  "autoBackupLabel": {
+    "message": "Samodejna tedenska varnostna kopija"
+  },
+  "autoBackupHint": {
+    "message": "Shranjeno v Prenosi/free-games-claimer, hranijo se zadnje 4. Zaprosi Chrome za dostop do prenosov."
+  },
+  "autoBackupState": {
+    "message": "Zadnja kopija: $1 · ohranjenih datotek: $2"
+  },
+  "autoBackupNone": {
+    "message": "Še ni varnostne kopije."
+  },
+  "autoBackupFailed": {
+    "message": "Zadnji poskus ni uspel: $1. Ponovni poskus čez nekaj ur."
+  },
+  "autoBackupDone": {
+    "message": "Varnostna kopija shranjena: $1"
+  },
+  "autoBackupRunning": {
+    "message": "Prva varnostna kopija…"
+  },
+  "autoBackupShow": {
+    "message": "Pokaži datoteko"
+  },
+  "steamScore1": {
+    "message": "Silno negativne"
+  },
+  "steamScore2": {
+    "message": "Zelo negativne"
+  },
+  "steamScore3": {
+    "message": "Negativne"
+  },
+  "steamScore4": {
+    "message": "Pretežno negativne"
+  },
+  "steamScore5": {
+    "message": "Mešane"
+  },
+  "steamScore6": {
+    "message": "Pretežno pozitivne"
+  },
+  "steamScore7": {
+    "message": "Pozitivne"
+  },
+  "steamScore8": {
+    "message": "Zelo pozitivne"
+  },
+  "steamScore9": {
+    "message": "Silno pozitivne"
+  },
+  "ratingShort": {
+    "message": "$1 % pozitivnih"
+  },
+  "ratingLong": {
+    "message": "$1 · $2 %"
+  },
+  "ratingTitle": {
+    "message": "Ocene Steam, vsi jeziki: $1 — $2 % od $3 ocen je pozitivnih"
+  },
+  "ratingLine": {
+    "message": "Steam: $1 ($2 %)"
+  },
+  "ratingsLabel": {
+    "message": "Ocene Steam"
+  },
+  "ratingsHint": {
+    "message": "Kaj menijo igralci Steam, ob vsaki brezplačni igri in v njenem obvestilu, z oceno »past ali dober posel?« (od A do D) in razlogi zanjo. Prebrano s store.steampowered.com, brez piškotkov."
+  },
+  "ctxWishMenu": {
+    "message": "Obvesti me, ko bo ta igra brezplačna"
+  },
+  "ctxWishAdded": {
+    "message": "Dodano na vaš seznam želja: $1"
+  },
+  "ctxWishAlready": {
+    "message": "Že na vašem seznamu želja: $1"
+  },
+  "ctxWishBody": {
+    "message": "Obveščeni boste takoj, ko bo brezplačna, v kateri koli trgovini, ki jo spremljate."
+  },
+  "ctxWishFreeNow": {
+    "message": "Zdaj je brezplačna v $1!"
+  },
+  "ctxWishFailTitle": {
+    "message": "Ime igre ni najdeno"
+  },
+  "ctxWishFail": {
+    "message": "Imena igre na tej strani ni bilo mogoče prebrati. Dodajte jo iz pojavnega okna."
+  },
+  "shareButton": {
+    "message": "Kopiraj seznam"
+  },
+  "shareButtonTitle": {
+    "message": "Kopiraj prikazane igre z njihovimi povezavami, za lepljenje v Discord, WhatsApp ali kamor koli"
+  },
+  "shareHeader": {
+    "message": "Brezplačne igre za prevzem — $1"
+  },
+  "shareUntil": {
+    "message": "do $1"
+  },
+  "shareNoEnd": {
+    "message": "brez datuma poteka"
+  },
+  "shareUpcoming": {
+    "message": "Kmalu:"
+  },
+  "shareFrom": {
+    "message": "od $1"
+  },
+  "shareWeekends": {
+    "message": "Brezplačno za preizkus ta vikend v Steamu:"
+  },
+  "verdictNeedsBase": {
+    "message": "potrebna je osnovna igra"
+  },
+  "historyChipAll": {
+    "message": "Vse"
+  },
+  "historyRecurringNone": {
+    "message": "Noben naslov se še ni vrnil."
+  },
+  "vacationLabel": {
+    "message": "Način počitnic"
+  },
+  "vacationHint": {
+    "message": "Utiša obvestila, opozorila in telefon; prevzemanje se nadaljuje. Ko se vrnete, eno sporočilo pove, kaj se je zgodilo."
+  },
+  "vacationDays": {
+    "message": "Dni: $1"
+  },
+  "vacationGo": {
+    "message": "Začni"
+  },
+  "vacationExtend": {
+    "message": "Podaljšaj"
+  },
+  "vacationOn": {
+    "message": "Na počitnicah do $1: prevzemanje se nadaljuje, tiho."
+  },
+  "vacationBack": {
+    "message": "Vrnil sem se"
+  },
+  "vacationBackTitle": {
+    "message": "Dobrodošli nazaj!"
+  },
+  "vacationBackTitleOne": {
+    "message": "Dobrodošli nazaj: med vašo odsotnostjo je bila prevzeta 1 igra"
+  },
+  "vacationBackTitleMany": {
+    "message": "Dobrodošli nazaj: med vašo odsotnostjo prevzetih iger: $1"
+  },
+  "vacationBackNothing": {
+    "message": "Nič niste zamudili: med vašo odsotnostjo ni prišla in šla nobena ponudba."
+  },
+  "omniDefault": {
+    "message": "Išči »%s« v Free Games"
+  },
+  "omniFree": {
+    "message": "$1 — brezplačno v $2 do $3"
+  },
+  "omniFreeNoEnd": {
+    "message": "$1 — brezplačno v $2 zdaj"
+  },
+  "omniSoon": {
+    "message": "$1 — brezplačno v $2 od $3"
+  },
+  "omniClaimed": {
+    "message": "$1 — prevzeto v $2 dne $3"
+  },
+  "omniClaimedNoDate": {
+    "message": "$1 — prevzeto v $2"
+  },
+  "omniOwned": {
+    "message": "$1 — že v vaši knjižnici $2"
+  },
+  "omniWished": {
+    "message": "$1 — na vašem seznamu želja: obveščeni boste"
+  },
+  "omniAlsoYours": {
+    "message": "že vaša"
+  },
+  "relayTitle": {
+    "message": "Povezava s telefonom"
+  },
+  "relayIntro": {
+    "message": "Aplikacija za Android in razširitev drug drugemu povesta, kaj prevzemata: kdor je vklopljen, igro prevzame, drugi je ne poskuša več. Šifrirano od konca do konca, prek ntfy — brez našega strežnika."
+  },
+  "relayPair": {
+    "message": "Seznani moj telefon"
+  },
+  "relayScanHint": {
+    "message": "V aplikaciji: Nastavitve → Povezava z računalnikom → Skeniraj. Nimate uporabne kamere? Kopirajte kodo in jo prilepite v aplikacijo."
+  },
+  "relayQrLabel": {
+    "message": "QR-koda za seznanitev"
+  },
+  "relayCopy": {
+    "message": "Kopiraj kodo"
+  },
+  "relayCopied": {
+    "message": "Koda kopirana. Prilepite jo v aplikacijo in je nikomur ne kažite."
+  },
+  "relayDone": {
+    "message": "Končano"
+  },
+  "relayShowAgain": {
+    "message": "Znova pokaži QR-kodo"
+  },
+  "relayUnpair": {
+    "message": "Prekini seznanitev"
+  },
+  "relayUnpairConfirm": {
+    "message": "Kliknite znova za prekinitev seznanitve"
+  },
+  "relayUnpaired": {
+    "message": "Seznanitev prekinjena. Prekinite jo tudi v aplikaciji: ne sliši več tega računalnika."
+  },
+  "relaySecretHint": {
+    "message": "Koda je ključ do povezave: ne delite je. Nikoli se ne sinhronizira in ni del varnostne kopije."
+  },
+  "relayPairedOn": {
+    "message": "Seznanjeno $1."
+  },
+  "relaySeen": {
+    "message": "Telefon se je nazadnje oglasil $1."
+  },
+  "relayNeverSeen": {
+    "message": "Telefon se še ni oglasil: skenirajte kodo v aplikaciji."
+  },
+  "relayLastError": {
+    "message": "Zadnja težava: $1."
+  },
+  "relayDenied": {
+    "message": "Brez dostopa do ntfy.sh povezava ne more delovati."
+  },
+  "relayOnSay": {
+    "message": "seznanjeno"
+  },
+  "relayOffSay": {
+    "message": "izklopljeno"
+  },
+  "relayConfirmed": {
+    "message": "Telefon je seznanjen: zdaj se pogovarjata."
+  },
+  "guardHeading": {
+    "message": "Že vaša"
+  },
+  "guardIntro": {
+    "message": "Nakup tukaj bi ustvaril dvojnik. Razširitev ve le, kaj je prevzela, kaj je prevzel telefon in kaj je uvozila Moja zbirka."
+  },
+  "guardClaimedOn": {
+    "message": "v $1 — prevzeto v $2"
+  },
+  "guardClaimedByPhone": {
+    "message": "v $1 — prevzel telefon v $2"
+  },
+  "guardOwnedSince": {
+    "message": "v $1 — v vaši knjižnici od $2"
+  },
+  "guardOwned": {
+    "message": "v $1 — v vaši knjižnici"
+  },
+  "guardSitesTitle": {
+    "message": "Preverjanje dvojnikov."
+  },
+  "guardSitesHint": {
+    "message": "Na straneh iger Epic, GOG in Steam pasica pove, kdaj je plačljiva igra že vaša drugje. Tudi v teh trgovinah:"
+  },
+  "guardDenied": {
+    "message": "Brez dostopa do te trgovine preverjanje ne more brati njenih strani."
+  },
+  "guardOn": {
+    "message": "$1: strani iger zdaj opozarjajo na dvojnike."
+  },
+  "timecodeLabel": {
+    "message": "Naslednji konec"
+  },
+  "timecodeDays": {
+    "message": "$1 d"
+  },
+  "stampClaimed": {
+    "message": "Prevzeto"
+  },
+  "phoneChallengeHere": {
+    "message": "Tapnite za dokončanje na telefonu."
+  },
+  "phoneLastChanceTitle": {
+    "message": "Zadnja priložnost: $1"
+  },
+  "scanButton": {
+    "message": "Ta stran"
+  },
+  "scanButtonTitle": {
+    "message": "Igre, omenjene na odprti strani, in kaj od njih imate"
+  },
+  "scanTitle": {
+    "message": "Na tej strani"
+  },
+  "scanNone": {
+    "message": "Na tej strani ni prepoznana nobena igra."
+  },
+  "scanBlocked": {
+    "message": "Te strani ni mogoče prebrati: je stran brskalnika ali trgovine z razširitvami."
+  },
+  "scanFree": {
+    "message": "Zdaj brezplačno"
+  },
+  "scanWished": {
+    "message": "Na seznamu želja"
+  },
+  "scanUnknown": {
+    "message": "Ni vaša"
+  },
+  "scanOwned": {
+    "message": "Že vaša"
+  },
+  "scanWish": {
+    "message": "Zaželi"
+  },
+  "scanOpen": {
+    "message": "Stran"
+  },
+  "scanClaim": {
+    "message": "Prevzemi"
+  },
+  "scanFromText": {
+    "message": "omenjeno v besedilu"
+  },
+  "dlcTitle": {
+    "message": "Brezplačni DLC-ji za vaše igre Steam"
+  },
+  "dlcHint": {
+    "message": "Najdeno v Moji zbirki. Steam jih doda le iz svoje aplikacije: na strani »Prenesi«."
+  },
+  "dlcFor": {
+    "message": "za $1"
+  },
+  "dlcOpen": {
+    "message": "Odpri"
+  },
+  "dlcOpenTitle": {
+    "message": "Stran Steam: »Prenesi« ga doda prek aplikacije Steam"
+  },
+  "dlcHide": {
+    "message": "Skrij"
+  },
+  "dlcFoundOne": {
+    "message": "Brezplačen DLC za $1"
+  },
+  "dlcFoundMany": {
+    "message": "Brezplačnih DLC-jev za vaše igre Steam: $1"
+  },
+  "dlcFoundBody": {
+    "message": "$1 -- v pojavnem oknu, »Brezplačni DLC-ji za vaše igre Steam«."
+  },
+  "dlcLabel": {
+    "message": "Brezplačni DLC-ji za moje igre Steam"
+  },
+  "dlcToggleHint": {
+    "message": "Previdno se išče med igrami Steam v Moji zbirki; Steam jih doda iz svoje aplikacije."
+  },
+  "yearButton": {
+    "message": "Moje leto kot slika"
+  },
+  "yearPick": {
+    "message": "Leto"
+  },
+  "yearTitle": {
+    "message": "Moj $1"
+  },
+  "yearSubtitle": {
+    "message": "v brezplačnih igrah"
+  },
+  "yearValueLabel": {
+    "message": "Vrednost prevzetega"
+  },
+  "yearGamesOne": {
+    "message": "1 igra"
+  },
+  "yearGamesMany": {
+    "message": "Iger: $1"
+  },
+  "yearTop": {
+    "message": "Najdražje"
+  },
+  "yearBestMonth": {
+    "message": "Najboljši mesec: $1, iger: $2"
+  },
+  "yearBestRated": {
+    "message": "Najbolje ocenjena: $1, $2 % na Steamu"
+  },
+  "yearPhone": {
+    "message": "Prevzel telefon: $1"
+  },
+  "yearFooter": {
+    "message": "Prevzeto z Free Games Auto-Claimer"
+  },
+  "yearDownload": {
+    "message": "Prenesi"
+  },
+  "yearCopy": {
+    "message": "Kopiraj sliko"
+  },
+  "yearCopied": {
+    "message": "Slika kopirana"
+  },
+  "yearCopyFailed": {
+    "message": "Kopiranje ni mogoče: raje jo prenesite"
+  },
+  "yearEmpty": {
+    "message": "Tisto leto ni bila prevzeta nobena igra."
+  },
+  "wishesTitle": {
+    "message": "Vaše želje"
+  },
+  "oddsHint": {
+    "message": "Možnosti, da bo brezplačna: ocena na podlagi tega, kar je razširitev videla, založnika in strani Steam. Ni obljuba."
+  },
+  "oddsHigh": {
+    "message": "Dobre možnosti"
+  },
+  "oddsMedium": {
+    "message": "Nekaj možnosti"
+  },
+  "oddsLow": {
+    "message": "Majhne možnosti"
+  },
+  "oddsUnknown": {
+    "message": "Neznano"
+  },
+  "oddsF2p": {
+    "message": "Že brezplačna"
+  },
+  "oddsGivenBefore": {
+    "message": "že podarjena: $1-krat"
+  },
+  "oddsGivenBeforeOn": {
+    "message": "že podarjena: $1-krat, nazadnje v $2 dne $3"
+  },
+  "oddsPublisherGave": {
+    "message": "$1 je že podaril iger: $2"
+  },
+  "oddsUnreleased": {
+    "message": "še ni izšla"
+  },
+  "oddsRecent": {
+    "message": "izšla pred manj kot letom"
+  },
+  "oddsOld": {
+    "message": "izšla pred $1 leti"
+  },
+  "oddsExpensive": {
+    "message": "visoka cena po ceniku ($1)"
+  },
+  "oddsCheap": {
+    "message": "skromna cena po ceniku ($1)"
+  },
+  "oddsFreeToPlay": {
+    "message": "je že brezplačna za igranje (free-to-play)"
+  },
+  "wishRemove": {
+    "message": "Odstrani z želja"
+  },
+  "wishesMore": {
+    "message": "+ še $1, na nadzorni plošči"
+  },
+  "oddsPending": {
+    "message": "Stran Steam še ni prebrana"
+  },
+  "oddsNotOnSteam": {
+    "message": "pod tem imenom ni najdena na Steamu"
+  },
+  "backlogNotForMe": {
+    "message": "Ni zame"
+  },
+  "tonightTitle": {
+    "message": "Nocoj igram…"
+  },
+  "tonightHint": {
+    "message": "Ena igra z vaše kupa še nezagnanih, za čas, ki ga imate: izbrana po oceni Steam, obliki, ki ji jo dajo igralci Steam, in, če želite, po Steam Decku."
+  },
+  "tonightTimeLabel": {
+    "message": "Nocoj imam"
+  },
+  "tonightHour": {
+    "message": "1 uro"
+  },
+  "tonightEvening": {
+    "message": "Večer"
+  },
+  "tonightWeekend": {
+    "message": "Vikend"
+  },
+  "tonightAny": {
+    "message": "Karkoli"
+  },
+  "tonightDeckOnly": {
+    "message": "Na Steam Decku"
+  },
+  "tonightKicker": {
+    "message": "Nocoj"
+  },
+  "tonightLaunch": {
+    "message": "Zaženi v Steamu"
+  },
+  "tonightOpen": {
+    "message": "Poglej stran"
+  },
+  "tonightPlaying": {
+    "message": "Igram jo"
+  },
+  "tonightPlayingTitle": {
+    "message": "Označi jo kot »Igram« v Moji zbirki."
+  },
+  "tonightAnother": {
+    "message": "Drugo"
+  },
+  "tonightOther": {
+    "message": "Izberi drugo igro"
+  },
+  "tonightNotForMe": {
+    "message": "Ni zame"
+  },
+  "tonightNotForMeTitle": {
+    "message": "Ne bo več predlagana. Razveljavljivo v Moji zbirki."
+  },
+  "tonightStarted": {
+    "message": "Lep večer! V Moji zbirki je označena »Igram«."
+  },
+  "tonightDropped": {
+    "message": "»$1« ne bo več predlagana."
+  },
+  "tonightWrapped": {
+    "message": "Videli ste vse: začenjamo znova."
+  },
+  "tonightEmptyFilter": {
+    "message": "Na vašem kupu nič ne ustreza: poskusite drug čas ali brez Steam Decka ali večigralstva."
+  },
+  "tonightReading": {
+    "message": "Njena stran Steam bo prebrana ob naslednjem prehodu: ocena, oblika, Steam Deck."
+  },
+  "tonightToTry": {
+    "message": "Označili ste jo »za preizkus«"
+  },
+  "tonightNever": {
+    "message": "Nikoli zagnana, pravi Steam"
+  },
+  "tonightShort": {
+    "message": "Kratka, pravijo igralci Steam"
+  },
+  "tonightSessions": {
+    "message": "Kratke seje"
+  },
+  "tonightLong": {
+    "message": "Dolga pot"
+  },
+  "tonightRating": {
+    "message": "$1 % pozitivnih na Steamu"
+  },
+  "tonightDeckVerified": {
+    "message": "Preverjeno za Steam Deck"
+  },
+  "tonightDeckPlayable": {
+    "message": "Igrljivo na Steam Deck"
+  },
+  "tonightLabel": {
+    "message": "Nocoj igram…"
+  },
+  "tonightToggleHint": {
+    "message": "Brez piškotkov prebere oceno, obliko in stanje Steam Decka iger z vašega kupa."
+  },
+  "stampOwned": {
+    "message": "Že vaša"
+  },
+  "stampSkipped": {
+    "message": "Preskočeno"
+  },
+  "stampFailed": {
+    "message": "Ni uspelo"
+  },
+  "stampWaiting": {
+    "message": "Čaka"
+  },
+  "stampMissed": {
+    "message": "Zamujeno"
+  },
+  "stampUnknown": {
+    "message": "Neznano"
+  },
+  "tonightCoopOnly": {
+    "message": "Z drugimi"
+  },
+  "tonightCoop": {
+    "message": "Igrljivo z drugimi"
+  },
+  "notifySecondChanceTitle": {
+    "message": "Druga priložnost: $1"
+  },
+  "notifySecondChanceLine": {
+    "message": "Niste je prevzeli v $1 ($2)."
+  },
+  "tagSecondChance": {
+    "message": "2. priložnost"
+  },
+  "tagForYou": {
+    "message": "Za vas"
+  },
+  "tasteLine": {
+    "message": "Blizu vašemu okusu: $1."
+  },
+  "tasteLineBare": {
+    "message": "Blizu vašemu okusu."
+  },
+  "tonightTaste": {
+    "message": "Igra po vašem okusu: $1"
+  },
+  "tonightTasteBare": {
+    "message": "Igra po vašem okusu"
+  },
+  "tasteLabel": {
+    "message": "Vaš okus"
+  },
+  "tasteHint": {
+    "message": "Opazi ponudbe, podobne igram, ki jih imate radi (največ igrane, dokončane, odložene), po oznakah igralcev Steam. Prebrano brez piškotkov: samo številke iger."
+  },
+  "tgBtnGame": {
+    "message": "Poglej igro"
+  },
+  "tgBtnRedeem": {
+    "message": "Unovči kodo"
+  },
+  "tgBtnOpen": {
+    "message": "Odpri stran"
+  },
+  "tasteQuietLabel": {
+    "message": "Pametna tišina"
+  },
+  "tasteQuietHint": {
+    "message": "Nova igra, ki ne ustreza vašemu okusu, počaka na dnevni povzetek namesto zvonjenja. Vaše želje, druge priložnosti in kar ustreza vašemu okusu zvonijo takoj; v dvomu zvoni. Potrebuje »Vaš okus«."
+  },
+  "sessionAutoLabel": {
+    "message": "Samodejno preverjaj prijave"
+  },
+  "sessionAutoHint": {
+    "message": "Vsake 4 h, v ozadju. Za Steam in Epic se stran računa za kratek čas odpre v pomanjšanem oknu: nič se ne klikne."
+  },
+  "engNotifyLearned": {
+    "message": "»$1« se je naučilo v $2: prevzem bo ponovljen."
+  },
+  "notifyTeachTitle": {
+    "message": "Pokažite mi gumb"
+  },
+  "notifyTeachBody": {
+    "message": "Gumba nisem prepoznal: stran je odprta. Enkrat kliknite nanj ali povejte, da igro že imate. Ne bom več spraševal."
+  },
+  "teachBanner": {
+    "message": "Free Games Claimer: nisem prepoznal gumba, ki prevzame igro. Enkrat kliknite nanj in si ga bom zapomnil — ali mi povejte, da igro že imate ali da ni več brezplačna."
+  },
+  "verdictTeach": {
+    "message": "gumb za pokazati"
+  },
+  "teachAnswerOwned": {
+    "message": "Že imam"
+  },
+  "teachAnswerGone": {
+    "message": "Ni več brezplačna"
+  },
+  "verdictOwned": {
+    "message": "že vaša"
+  },
+  "verdictGone": {
+    "message": "ni česa prevzeti"
+  },
+  "bargainGradeA": {
+    "message": "Pravi poceni nakup"
+  },
+  "bargainGradeB": {
+    "message": "Dobra ponudba"
+  },
+  "bargainGradeC": {
+    "message": "Poglejte natančneje"
+  },
+  "bargainGradeD": {
+    "message": "Ni prava ponudba"
+  },
+  "bargainGradeNone": {
+    "message": "Brez ocene"
+  },
+  "bargainTitle": {
+    "message": "Past ali dobra ponudba? $1: $2"
+  },
+  "bargainLine": {
+    "message": "Ocena $1: $2. $3"
+  },
+  "bargainFreeForever": {
+    "message": "Je tako ali tako brezplačna za vedno: nič se ne pridobi."
+  },
+  "bargainDemo": {
+    "message": "Demo ali preizkus, ne polna igra."
+  },
+  "bargainNotAGame": {
+    "message": "Ni igra (glasba, video ali oglas)."
+  },
+  "bargainRatedHigh": {
+    "message": "Zelo dobro ocenjena na Steamu ($1 % od $2 ocen)."
+  },
+  "bargainRatedGood": {
+    "message": "Dobro ocenjena na Steamu ($1 % od $2 ocen)."
+  },
+  "bargainRatedMixed": {
+    "message": "Mešane ocene na Steamu ($1 % od $2 ocen)."
+  },
+  "bargainRatedLow": {
+    "message": "Slabo ocenjena na Steamu ($1 % od $2 ocen)."
+  },
+  "bargainFewReviews": {
+    "message": "Samo $1 ocen na Steamu: ocena ni zanesljiva."
+  },
+  "bargainValueConfirmed": {
+    "message": "Vrednost potrjena: $1."
+  },
+  "bargainValueSmall": {
+    "message": "Majhna vrednost: $1."
+  },
+  "bargainValueUnconfirmed": {
+    "message": "Vrednost navaja spletno mesto tretje osebe ($1), ni potrjena."
+  },
+  "bargainInflated": {
+    "message": "Napihnjena vrednost: oglaševano $1, a na Steamu $2."
+  },
+  "bargainNeedsBase": {
+    "message": "Potrebuje »$1«, ki je nimate."
+  },
+  "bargainNeedsBaseBare": {
+    "message": "Potrebuje osnovno igro, ki je nimate."
+  },
+  "bargainNeedsBaseUnknown": {
+    "message": "Potrebuje osnovno igro; vaša knjižnica Steam ni uvožena, zato ni mogoče preveriti."
+  },
+  "bargainBaseOwned": {
+    "message": "Osnovno igro imate."
+  },
+  "bargainExtra": {
+    "message": "Vsebina, vezana na igro, ne igra."
+  },
+  "bargainNoData": {
+    "message": "Premalo podatkov za presojo."
+  },
+  "heroVerified": {
+    "message": "Preverjeno: $1"
+  },
+  "heroUnverified": {
+    "message": "za potrditev: $1"
+  },
+  "heroTrimmed": {
+    "message": "odloženo (napihnjeno): $1"
+  },
+  "heroExcluded": {
+    "message": "$1 tako ali tako brezplačno, ni všteto"
+  },
+  "heroVerifiedTitle": {
+    "message": "Preverjeno: cena prihaja iz same trgovine ali je primerjana s ceno na Steamu. Za potrditev: navaja spletno mesto tretje osebe, brez dokaza. Odloženo: za koliko napihnjena vrednost presega ceno na Steamu."
+  },
+  "botHelp": {
+    "message": "Odgovarjam na: status · games · claim all · pause 3 (način počitnic, v dneh) · resume · why <igra> · tonight · stop. Nikoli ne izdajam kod za unovčenje, žetonov ali gesel."
+  },
+  "botUnknown": {
+    "message": "Nisem razumel. Napišite »help« za seznam."
+  },
+  "botStale": {
+    "message": "Bil sem izklopljen, ko ste pisali (to je bilo pred $1). Tako starega ukaza ne izvedem: pošljite ga znova, če je še pomemben."
+  },
+  "botSlowDown": {
+    "message": "Preveč ukazov v eni uri: delam premor."
+  },
+  "botError": {
+    "message": "Tega nisem mogel storiti. Podrobnosti so v dnevniku razširitve."
+  },
+  "botStatusGames": {
+    "message": "Brezplačnih iger zdaj: $1, od tega jih $2 lahko prevzamem sam."
+  },
+  "botStatusNone": {
+    "message": "V trgovinah, ki jih spremljam, trenutno ni nič brezplačnega."
+  },
+  "botStatusLast": {
+    "message": "Zadnje preverjanje: pred $1."
+  },
+  "botStatusNever": {
+    "message": "Spremljanje še ni teklo."
+  },
+  "botStatusStopped": {
+    "message": "Zasilna ustavitev je vklopljena: ničesar ne prevzemam. Napišite »resume« za nadaljevanje."
+  },
+  "botStatusAuto": {
+    "message": "Samodejni prevzem je izklopljen v nastavitvah."
+  },
+  "botStatusVacation": {
+    "message": "Način počitnic do $1: molčim in še naprej prevzemam."
+  },
+  "botStatusIncidents": {
+    "message": "Odprtih incidentov: $1 — odprite nadzorno ploščo, da jih vidite."
+  },
+  "botGamesHeader": {
+    "message": "Zdaj brezplačno:"
+  },
+  "botGameLine": {
+    "message": "• $1 — $2 — še $3"
+  },
+  "botGamesMore": {
+    "message": "… in še $1."
+  },
+  "botClaimStart": {
+    "message": "Začenjam prevzemati iger: $1…"
+  },
+  "botClaimNothing": {
+    "message": "Trenutno nič, kar bi lahko prevzel sam."
+  },
+  "botClaimStopped": {
+    "message": "Zasilna ustavitev je vklopljena: nič ni bilo prevzeto. Napišite »resume« za nadaljevanje."
+  },
+  "botClaimDone": {
+    "message": "Končano: prevzeto $1, za ponovni poskus ostane $2."
+  },
+  "botPauseBad": {
+    "message": "Koliko dni? Na primer »pause 3« (od 1 do 60)."
+  },
+  "botPauseDone": {
+    "message": "Način počitnic za $1 dni, do $2. Molčim, a še naprej prevzemam. Napišite »resume« za zgodnejšo vrnitev."
+  },
+  "botResumeDone": {
+    "message": "Spet običajno: način počitnic je končan."
+  },
+  "botResumeStop": {
+    "message": "Nadaljevano: zasilna ustavitev je preklicana."
+  },
+  "botResumeNothing": {
+    "message": "Ni česa nadaljevati: ni počitnic ne zasilne ustavitve."
+  },
+  "botStopDone": {
+    "message": "Zasilna ustavitev: ničesar več ne prevzemam, vodeni zavihki so zaprti. Napišite »resume« za nadaljevanje."
+  },
+  "botWhyAsk": {
+    "message": "Katera igra? Na primer »why Hades«."
+  },
+  "botWhyNone": {
+    "message": "Ne vidim trenutne ponudbe, ki bi bila podobna »$1«."
+  },
+  "botWhyOwned": {
+    "message": "»$1« je že v vaši knjižnici ($2, v $3)."
+  },
+  "botWhyHeader": {
+    "message": "»$1« ($2):"
+  },
+  "botWhyEnds": {
+    "message": "Poteče čez $1."
+  },
+  "botWhyDrop": {
+    "message": "Sam je ne prevzamem: $1."
+  },
+  "botWhyVerdict": {
+    "message": "Zadnji poskus: $1."
+  },
+  "botWhyBackoff": {
+    "message": "Poskusil bom znova čez $1."
+  },
+  "botWhyWaiting": {
+    "message": "Je v vrsti: prevzel jo bom ob naslednjem prehodu."
+  },
+  "botTonight": {
+    "message": "Nocoj: $1"
+  },
+  "botTonightNone": {
+    "message": "Na vašem kupu nič ne ustreza (uvozite Mojo zbirko, da jo poznam)."
+  },
+  "phoneBotLabel": {
+    "message": "Bot odgovarja na moja sporočila"
+  },
+  "phoneBotHint": {
+    "message": "Napišite botu »help«. Vaša sporočila bere vsako minuto, dokler je računalnik vklopljen in brskalnik odprt, in odgovarja samo VAM, v zasebnem klepetu. Ne uporabljajte ga v skupini."
+  },
+  "phoneBotListening": {
+    "message": "Bot posluša · zadnje branje $1"
+  },
+  "phoneBotWaiting": {
+    "message": "Bot bo začel poslušati v minuti."
+  },
+  "phoneBotFailed": {
+    "message": "Bot ne more brati ($1) · $2"
+  },
+  "phoneBotGroup": {
+    "message": "Bot odgovarja samo v zasebnem klepetu: uporabite svojo številko, ne številke skupine ali kanala."
+  },
+  "ledgerTitle": {
+    "message": "Knjiga prevzemov"
+  },
+  "ledgerHint": {
+    "message": "Zapis tega, kar je razširitev prevzela: vsaka vrstica nosi prstni odtis (SHA-256) prejšnje, zato se urejanje ali odstranitev vrstice pozna. To je MOJ zapis, ne potrdilo, ki ga je podpisala trgovina: tretji osebi ne dokazuje ničesar. Prstni odtis glave si zabeležite drugje, da ujamete tudi odstranitev zadnjih vrstic."
+  },
+  "ledgerCount": {
+    "message": "Vrstic: $1 · prstni odtis glave $2"
+  },
+  "ledgerEmpty": {
+    "message": "Knjiga prevzemov je prazna: polni se z vsako prevzeto igro."
+  },
+  "ledgerVerify": {
+    "message": "Preveri verigo"
+  },
+  "ledgerOk": {
+    "message": "Veriga je nedotaknjena: vrstic $1, prstni odtis glave $2."
+  },
+  "ledgerBad": {
+    "message": "Veriga je pretrgana pri vrstici $1: $2."
+  },
+  "ledgerReasonHash": {
+    "message": "ta vrstica je bila urejena"
+  },
+  "ledgerReasonPrev": {
+    "message": "pred njo je bila vrstica odstranjena, dodana ali premaknjena"
+  },
+  "ledgerReasonN": {
+    "message": "oštevilčenje je pokvarjeno"
+  },
+  "ledgerReasonHead": {
+    "message": "prstni odtis glave ni več objavljeni"
+  },
+  "ledgerExport": {
+    "message": "Izvozi knjigo prevzemov"
+  },
+  "ledgerCheckFile": {
+    "message": "Preveri datoteko"
+  },
+  "ledgerFileOk": {
+    "message": "Datoteka je nedotaknjena: vrstic $1, prstni odtis glave $2."
+  },
+  "ledgerFileInLive": {
+    "message": "Ta prstni odtis je v trenutni knjigi: od tedaj ni bilo nič prepisano."
+  },
+  "ledgerFileNotInLive": {
+    "message": "Tega prstnega odtisa NI v trenutni knjigi: bila je prepisana ali pa ta datoteka izvira iz druge knjige."
+  },
+  "ledgerFileBad": {
+    "message": "Datoteke ni mogoče prebrati ali pa je veriga pretrgana ($1)."
+  },
+  "libWatchLabel": {
+    "message": "Spremljaj mojo knjižnico (enkrat na mesec)"
+  },
+  "libWatchHint": {
+    "message": "Znova prebere zbirko Steam, GOG in Epic, ki ste jo že uvozili (z vašo sejo), in vam pove, če prevzete igre v njej ni več: umik s strani trgovine, vračilo ali drug naslov, ne znam reči, kaj od tega. Dve branji z dnevnim razmikom pred vsakim opozorilom."
+  },
+  "libWatchState": {
+    "message": "Zadnje branje: $1 · naslednje: $2"
+  },
+  "libWatchNever": {
+    "message": "Še ni prebrano."
+  },
+  "libWatchNeedsImport": {
+    "message": "Najprej uvozite svojo zbirko (Moja zbirka): spremljanje znova bere to, kar ste že uvozili."
+  },
+  "libWatchPending": {
+    "message": "Za potrditev ob naslednjem branju: $1"
+  },
+  "libWatchLost": {
+    "message": "Izginilo iz vaše knjižnice: $1"
+  },
+  "libWatchTitleOne": {
+    "message": "Igra, ki ste jo prevzeli, je izginila iz vaše knjižnice"
+  },
+  "libWatchTitleMany": {
+    "message": "Prevzete igre so izginile iz vaše knjižnice: $1"
+  },
+  "libWatchLine": {
+    "message": "»$1« ($2), prevzeta $3"
+  },
+  "libWatchMore": {
+    "message": "… in še $1."
+  },
+  "libWatchWhy": {
+    "message": "Trgovina je igro odstranila, vračilo ali drug naslov: odprite knjižnico in preverite."
+  },
+  "homeLabel": {
+    "message": "Dom: Home Assistant"
+  },
+  "homeHint": {
+    "message": "Vsaka nova igra, vsaka prevzeta igra in stanje »igre za prevzem« se pošljejo v vaš Home Assistant — za luč, senzor ali glasovno obvestilo."
+  },
+  "homeUrlLabel": {
+    "message": "Naslov spletnega kavlja"
+  },
+  "homeTest": {
+    "message": "Pošlji preizkus"
+  },
+  "homeSent": {
+    "message": "Preizkus poslan: preverite sled avtomatizacije v Home Assistant"
+  },
+  "homeFailed": {
+    "message": "Preizkus ni bil poslan: $1"
+  },
+  "homeDenied": {
+    "message": "Dovoljenje zavrnjeno: dom ostaja izklopljen"
+  },
+  "homeInvalid": {
+    "message": "Neveljaven naslov: biti mora oblike http(s)://host:8123/api/webhook/id (http samo v lokalnem omrežju)"
+  },
+  "homeLastOk": {
+    "message": "Zadnje pošiljanje je uspelo: $1"
+  },
+  "homeLastFailed": {
+    "message": "Zadnje pošiljanje ni uspelo, $1: $2"
+  },
+  "homeSecretHint": {
+    "message": "Naslov spletnega kavlja je skrivnost: izberite dolg identifikator. Nikoli se ne pošlje nobena koda za unovčenje ali podatek o računu. Primeri avtomatizacij: docs/home-assistant.md v repozitoriju."
+  },
+  "seasonsLabel": {
+    "message": "Velike sezone: igra vsak dan"
+  },
+  "seasonsHint": {
+    "message": "V dveh tednih ob koncu leta Epic vsak dan ob isti uri podari igro. V teh tednih spremljanje preveri trgovino ob vsakem odprtju, ne le ob četrtkih. Datume je mogoče spremeniti; leto se prezre."
+  },
+  "seasonsFrom": {
+    "message": "Od"
+  },
+  "seasonsUntil": {
+    "message": "Do"
+  },
+  "seasonsOn": {
+    "message": "Sezona poteka: Epic se preverja vsak dan ob 11:00 po newyorškem času, do $1."
+  },
+  "seasonsSoon": {
+    "message": "Naslednja sezona: od $1. Do takrat se nič ne spremeni."
+  },
+  "reportIssue": {
+    "message": "Prijavi"
+  },
+  "reportIssueHint": {
+    "message": "Odpre issue na GitHubu, že izpolnjen s tem poročilom. Preberete ga: nič se ne pošlje, dokler ne kliknete »Submit new issue«, issue pa je javen."
+  },
+  "hotteTitle": {
+    "message": "Darilna vreča"
+  },
+  "hotteHint": {
+    "message": "Podvojene kode postanejo zaloga za podarjanje. »Podari« odstrani kodo s seznama za unovčenje (razširitev je torej ne unovči sama) in jo shrani sem skupaj s kodo QR, ki jo prijatelj lahko skenira. Koda deluje za vsakogar, ki jo ima: vreča ostane v tem računalniku in nikoli ne pride v varnostno kopijo, obvestilo ali povezavo."
+  },
+  "hotteEmpty": {
+    "message": "Vreča je prazna. Koda, ki je ne nameravate unovčiti, pride sem prek »Podari«."
+  },
+  "hotteGive": {
+    "message": "Podari"
+  },
+  "hotteGiveHint": {
+    "message": "Odstrani to kodo s seznama za unovčenje in jo daj v vrečo za podaritev"
+  },
+  "hotteDuplicate": {
+    "message": "Verjetno že vaša: igra je v vašem registru ali zbirki v tej trgovini."
+  },
+  "hotteShelved": {
+    "message": "»$1« je v vreči"
+  },
+  "hotteQrShow": {
+    "message": "Koda QR"
+  },
+  "hotteQrHide": {
+    "message": "Skrij QR"
+  },
+  "hotteGiven": {
+    "message": "Podarjeno"
+  },
+  "hotteNotGiven": {
+    "message": "Za podaritev"
+  },
+  "hotteGivenOn": {
+    "message": "Podarjeno $1"
+  },
+  "hotteTakeBack": {
+    "message": "Vzemi nazaj"
+  },
+  "hotteTakeBackHint": {
+    "message": "Vrni to kodo na seznam za unovčenje"
+  },
+  "preflightOneTitle": {
+    "message": "Pred Epicovim deljenjem: 1 stvar za preverjanje"
+  },
+  "preflightManyTitle": {
+    "message": "Pred Epicovim deljenjem: stvari za preverjanje: $1"
+  },
+  "preflightSession": {
+    "message": "$1: niste več prijavljeni. Prijavite se znova pred deljenjem."
+  },
+  "preflightRelay": {
+    "message": "Vaš telefon se prek povezave ni oglasil že več kot 12 ur."
+  },
+  "preflightPhone": {
+    "message": "Zadnje obvestilo na telefon ni bilo poslano: ne bo vas opozorilo."
+  },
+  "preflightSetting": {
+    "message": "Preverjanje pred Epicovim deljenjem"
+  },
+  "preflightSettingHint": {
+    "message": "Dve uri pred odprtjem preveri seje, povezavo in obvestilo na telefon; če je vse v redu, molči."
+  },
+  "breatheLabel": {
+    "message": "Dihanje: izogibanje urom z izzivi"
+  },
+  "breatheHint": {
+    "message": "Ko lahko igro prevzamete pozneje (ponudba traja še več kot dan), razširitev prevzem premakne — največ za dvanajst ur — na uro, ko vam je trgovina postavila manj izzivov, po lastnih opažanjih razširitve. Brez dovolj podatkov ni sklepov; nikoli za to, kar ste zahtevali sami; nikoli čez konec ponudbe. Izziv se nikoli ne zaobide."
+  },
+  "shieldHeadingWarn": {
+    "message": "Pozor: ta stran morda ni to, za kar se izdaja"
+  },
+  "shieldHeadingDanger": {
+    "message": "Sumljiva stran: ne vnašajte nobenega gesla"
+  },
+  "shieldReasonTypo": {
+    "message": "Naslov $1 posnema naslov $2, a to ni."
+  },
+  "shieldReasonBrandInName": {
+    "message": "Naslov $1 povzema ime $2: to ni njegovo spletno mesto."
+  },
+  "shieldReasonSameName": {
+    "message": "Naslov $1 ima enako ime kot $2 pod drugo razširitvijo."
+  },
+  "shieldReasonFakeLogin": {
+    "message": "Zahteva geslo, medtem ko se izdaja za $1."
+  },
+  "shieldReasonLure": {
+    "message": "Obljublja brezplačna darila (kartice, V-Bucks, generatorje ključev): znak prevar."
+  },
+  "shieldOfficial": {
+    "message": "Uradna spletna mesta: $1."
+  },
+  "shieldLabel": {
+    "message": "Ščit pred prevarami"
+  },
+  "shieldHint": {
+    "message": "Opozori, ko se stran izdaja za Epic, Steam ali GOG: naslov, ki posnema pravega, lažna prijavna stran, obljube daril. Izračunano na vašem računalniku, nič se ne pošilja. Zahteva dostop do vseh spletnih mest; odstrani se, ko odznačite."
+  },
+  "shieldOn": {
+    "message": "Ščit zdaj spremlja strani, ki jih odpirate."
+  },
+  "shieldDenied": {
+    "message": "Brez dostopa do spletnih mest ščit ne more brati strani. Gumb »Ta stran« ostane na voljo."
+  },
+  "wishPricesLabel": {
+    "message": "Cene želja"
+  },
+  "wishPricesHint": {
+    "message": "Najboljša trenutna cena in najnižja doslej videna za vsako željo, s trgovino. Naslov (ali Steam id) vsake želje se pošlje v IsThereAnyDeal ali CheapShark. Privzeto izklopljeno."
+  },
+  "itadKeyLabel": {
+    "message": "Ključ IsThereAnyDeal (neobvezen, osebni)"
+  },
+  "itadKeyPlaceholder": {
+    "message": "Prilepite svoj ključ"
+  },
+  "itadKeyStored": {
+    "message": "Ključ shranjen (skrit): prilepite drugega, da ga zamenjate"
+  },
+  "itadSave": {
+    "message": "Shrani"
+  },
+  "itadTest": {
+    "message": "Preizkusi ključ"
+  },
+  "itadClear": {
+    "message": "Izbriši ključ"
+  },
+  "itadCreate": {
+    "message": "Ustvari ključ"
+  },
+  "pricesRefresh": {
+    "message": "Osveži cene"
+  },
+  "itadHelp": {
+    "message": "S ključem so cene iz IsThereAnyDeal, v evrih (izbrana država), kot v aplikaciji. Brez ključa: CheapShark, dolarji, brani kot evri po današnjem tečaju (≈). Ključ je brezplačen (isthereanydeal.com/apps/my/, osebna uporaba). Ostane v tem računalniku: nikoli v varnostni kopiji in se nikamor ne pošilja, razen v IsThereAnyDeal."
+  },
+  "itadSaved": {
+    "message": "Ključ shranjen."
+  },
+  "itadCleared": {
+    "message": "Ključ izbrisan."
+  },
+  "itadBadKey": {
+    "message": "Ta ključ ima napačno obliko (črke, števke, vezaji)."
+  },
+  "itadNoKey": {
+    "message": "Noben ključ ni shranjen."
+  },
+  "itadOk": {
+    "message": "Ključ deluje."
+  },
+  "itadRefused": {
+    "message": "IsThereAnyDeal ta ključ zavrača."
+  },
+  "itadBusy": {
+    "message": "IsThereAnyDeal prosi za upočasnitev: poskusite znova čez nekaj minut."
+  },
+  "itadNet": {
+    "message": "IsThereAnyDeal ni dosegljiv."
+  },
+  "itadUnexpected": {
+    "message": "Nepričakovan odgovor od IsThereAnyDeal."
+  },
+  "priceSourceItad": {
+    "message": "Vir cen: IsThereAnyDeal (evri)."
+  },
+  "priceSourceShark": {
+    "message": "Vir cen: CheapShark (dolarji, brani kot evri po današnjem tečaju)."
+  },
+  "priceKeyRefused": {
+    "message": "IsThereAnyDeal zavrača shranjeni ključ: prevzame CheapShark."
+  },
+  "priceBest": {
+    "message": "Najboljša cena: $1 – $2"
+  },
+  "priceLow": {
+    "message": "najnižja: $1"
+  },
+  "priceVia": {
+    "message": "Cena: $1"
+  },
+  "priceOpenDeal": {
+    "message": "Poglej ponudbo"
+  },
+  "priceCredit": {
+    "message": "Cene zagotavlja $1."
+  },
+  "foldsCollapseAll": {
+    "message": "Strni vse"
+  },
+  "foldsExpandAll": {
+    "message": "Razširi vse"
+  },
+  "horizonFold": {
+    "message": "Strni skupino »$1«"
+  },
+  "horizonUnfold": {
+    "message": "Razširi skupino »$1«"
+  },
+  "diffHead": {
+    "message": "Od zadnjega uspeha v tej trgovini ($1):"
+  },
+  "diffWhere": {
+    "message": "Stran ni na istem mestu: $1 → $2"
+  },
+  "diffTitle": {
+    "message": "Naslov strani se je spremenil: »$1« → »$2«"
+  },
+  "diffGone": {
+    "message": "Poved je izginila: »$1«"
+  },
+  "diffNew": {
+    "message": "Nova poved: »$1«"
+  },
+  "diffSame": {
+    "message": "Ni vidne razlike s stranjo zadnjega uspeha: napaka je verjetno drugje."
+  },
+  "diffRecovered": {
+    "message": "Po tej napaki je sledil uspeh: trgovina deluje, obtičala je samo ta ponudba."
+  },
+  "passportToggle": {
+    "message": "Potni list"
+  },
+  "passportToggleHint": {
+    "message": "Vse, kar razširitev ve o tej igri"
+  },
+  "passportOffered": {
+    "message": "Ponujena od $1 do $2."
+  },
+  "passportSeen": {
+    "message": "Prvič opažena $1."
+  },
+  "passportEnded": {
+    "message": "Ponudba se je končala $1."
+  },
+  "passportWorth": {
+    "message": "Vredna $1."
+  },
+  "passportWorthStore": {
+    "message": "Vredna $1, cena prebrana v trgovini."
+  },
+  "passportWorthAggregator": {
+    "message": "Vredna $1, ocena iz sledilnika cen."
+  },
+  "passportTaken": {
+    "message": "Dodana v vaš račun $1."
+  },
+  "passportMissed": {
+    "message": "Ponudba se je končala, ne da bi igra prišla v vaš račun."
+  },
+  "passportUnknown": {
+    "message": "Ponudba se je končala in nič ne pove, ali je igra v vašem računu."
+  },
+  "passportVerdict": {
+    "message": "Zadnje stanje: $1."
+  },
+  "passportLedger": {
+    "message": "Vnos v knjigi prevzemov št. $1 (prstni odtis $2…)."
+  },
+  "passportBacklog": {
+    "message": "V vašem zaostanku: $1."
+  },
+  "passportNote": {
+    "message": "Vaša opomba: »$1«"
+  }
+}

@@ -1,7 +1,9 @@
 /* Les langues ajoutees apres le francais, l'anglais, l'allemand et l'espagnol :
  * en 2.130.0 l'italien, le portugais (Bresil), le polonais, le russe, le turc et
  * le chinois simplifie ; en 2.134.0 l'espagnol d'Amerique latine et le chinois
- * traditionnel (tire du simplifie par OpenCC, puis relu terme a terme).
+ * traditionnel (tire du simplifie par OpenCC, puis relu terme a terme) ; en
+ * 2.135.0 l'ukrainien, le slovaque, le slovene, le vietnamien et l'arabe (le
+ * premier a s'ecrire de droite a gauche).
  *
  * Ces traductions sont faites a la machine, sans relecture native : ce fichier
  * ne juge donc pas leur QUALITE, il tient ce qu'un test peut tenir -- que
@@ -30,7 +32,7 @@ const { TABLES } = await import('../lib/i18n-tables.js');
 const { parseCommand, COMMANDS } = await import('../watch/bot.js');
 
 const NEW = ['it', 'pt', 'pl', 'ru', 'tr', 'zh'];
-const PLUS = ['es419', 'zhtw'];
+const PLUS = ['es419', 'zhtw', 'uk', 'sk', 'sl', 'vi', 'ar'];
 const ALL = [...NEW, ...PLUS];
 const FOLDERS = {
   it: 'it', pt: 'pt_BR', pl: 'pl', ru: 'ru', tr: 'tr', zh: 'zh_CN',
@@ -44,7 +46,7 @@ test.afterEach(() => {
   chromeAnswer = '';
 });
 
-test('douze langues sont livrees, l\'anglais en tete', () => {
+test('dix-sept langues sont livrees, l\'anglais en tete', () => {
   assert.deepEqual([...LOCALES], ['en', 'fr', 'de', 'es', ...ALL]);
   for (const code of ALL) assert.ok(TABLES[code], `${code} : table absente de i18n-tables.js`);
 });
@@ -83,17 +85,27 @@ test('rien n\'est resté en anglais : moins d\'une phrase sur dix est identique'
   }
 });
 
-test('l\'ecriture est la bonne : cyrillique en russe, caracteres chinois en chinois', () => {
+test('l\'ecriture est la bonne : cyrillique, caracteres chinois, lettres arabes, diacritiques', () => {
   const part = (code, re) => {
     const lettres = Object.values(TABLES[code]).join('');
     return (lettres.match(re) || []).length / Math.max(1, lettres.length);
   };
   assert.ok(part('ru', /[\u0400-\u04FF]/g) > 0.5, 'ru');
+  assert.ok(part('uk', /[\u0400-\u04FF]/g) > 0.5, 'uk');
+  // L'ukrainien a ses lettres a lui (i, yi, ye, ghe) que le russe n'ecrit pas.
+  assert.match(Object.values(TABLES.uk).join(''), /[іїєґ]/);
+  assert.ok(part('ar', /[\u0600-\u06FF]/g) > 0.4, 'ar');
+  assert.ok(part('vi', /[ăâêôơưđạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/gi) > 0.1, 'vi');
+  assert.match(Object.values(TABLES.sk).join(''), /[ľĺŕäô]/);
+  assert.match(Object.values(TABLES.sl).join(''), /[čšž]/);
   assert.ok(part('zh', /[\u4E00-\u9FFF]/g) > 0.3, 'zh');
   assert.ok(part('zhtw', /[\u4E00-\u9FFF]/g) > 0.3, 'zhtw');
   // Le traditionnel ne garde aucun caractere que seul le simplifie ecrit.
   assert.doesNotMatch(Object.values(TABLES.zhtw).join(''), /[这个们来对说时没还让从东车见发问间机关开无应现样两种动书长门风马电网视频软设录户扩]/);
-  for (const code of ['it', 'pt', 'pl', 'tr', 'es419']) assert.equal(part(code, /[\u0400-\u04FF\u4E00-\u9FFF]/g), 0, code);
+  for (const code of ['it', 'pt', 'pl', 'tr', 'es419', 'sk', 'sl', 'vi']) assert.equal(part(code, /[\u0400-\u04FF\u0600-\u06FF\u4E00-\u9FFF]/g), 0, code);
+  for (const code of ['uk', 'ar']) assert.equal(part(code, /[\u4E00-\u9FFF]/g), 0, code);
+  assert.equal(part('ar', /[\u0400-\u04FF]/g), 0, 'ar');
+  assert.equal(part('uk', /[\u0600-\u06FF]/g), 0, 'uk');
 });
 
 test('Chrome trouve un dossier par langue, et la langue par defaut reste l\'anglais', () => {
@@ -126,6 +138,8 @@ test('la langue du navigateur est reconnue avec sa region', () => {
     ['es-ES', 'es', 'es-ES'], ['es', 'es', 'es-ES'], ['es-419', 'es419', 'es-419'], ['es-MX', 'es419', 'es-419'],
     ['es-AR', 'es419', 'es-419'], ['es_CO', 'es419', 'es-419'], ['es-US', 'es419', 'es-419'],
     ['it-IT', 'it', 'it-IT'], ['pl', 'pl', 'pl-PL'], ['ru-RU', 'ru', 'ru-RU'], ['tr-TR', 'tr', 'tr-TR'],
+    ['uk', 'uk', 'uk-UA'], ['uk-UA', 'uk', 'uk-UA'], ['sk-SK', 'sk', 'sk-SK'], ['sl', 'sl', 'sl-SI'],
+    ['vi-VN', 'vi', 'vi-VN'], ['ar', 'ar', 'ar-AE'], ['ar-EG', 'ar', 'ar-AE'], ['ar-SA', 'ar', 'ar-AE'],
   ]) {
     uiLanguage = ui;
     assert.equal(currentLocale(), attendu, ui);
@@ -135,7 +149,7 @@ test('la langue du navigateur est reconnue avec sa region', () => {
 
 test('Chrome ne repond que pour une langue dont il a le dossier', () => {
   chromeAnswer = 'REPONSE-DE-CHROME';
-  for (const ui of ['it-IT', 'pt-BR', 'zh-CN', 'zh-TW', 'es-419', 'es-ES', 'ru', 'pl-PL', 'tr']) {
+  for (const ui of ['it-IT', 'pt-BR', 'zh-CN', 'zh-TW', 'es-419', 'es-ES', 'ru', 'pl-PL', 'tr', 'uk', 'sk-SK', 'sl', 'vi', 'ar']) {
     uiLanguage = ui;
     assert.equal(t('claimAll'), 'REPONSE-DE-CHROME', `${ui} : Chrome a son dossier`);
   }
@@ -159,6 +173,10 @@ test('le choix explicite d\'une langue donne la bonne phrase, avec ses variables
   assert.equal(t('ago', '3 godz.'), '3 godz. temu');
   setLocale('it');
   assert.equal(t('inFuture', '2 h'), 'tra 2 h');
+  // Une variable au milieu d'une phrase arabe, chiffres latins compris.
+  setLocale('ar');
+  assert.match(t('preflightManyTitle', '3'), /3/);
+  assert.match(t('libWatchTitleMany', '2'), /2/);
 });
 
 test('les neuf libelles de note Steam sont tous distincts, dans chaque langue', () => {
@@ -196,14 +214,17 @@ test('localeOfTag : la region compte pour le chinois et l\'espagnol, pas pour le
 
 test('la page porte la langue et le sens d\'ecriture de la langue choisie', () => {
   const page = () => ({ documentElement: { lang: '', dir: '' }, querySelectorAll: () => [] });
-  for (const [code, lang, dir] of [['fr', 'fr', 'ltr'], ['zhtw', 'zh-TW', 'ltr'], ['es419', 'es-419', 'ltr'], ['zh', 'zh', 'ltr']]) {
+  for (const [code, lang, dir] of [['fr', 'fr', 'ltr'], ['zhtw', 'zh-TW', 'ltr'], ['es419', 'es-419', 'ltr'], ['zh', 'zh', 'ltr'], ['uk', 'uk', 'ltr'], ['vi', 'vi', 'ltr'], ['sk', 'sk', 'ltr'], ['sl', 'sl', 'ltr'], ['ar', 'ar', 'rtl']]) {
     setLocale(code);
     const root = page();
     translateDocument(root);
     assert.equal(root.documentElement.lang, lang, code);
     assert.equal(root.documentElement.dir, dir, code);
   }
-  for (const code of RTL_LOCALES.filter((c) => LOCALES.includes(c))) {
+  // Chaque langue declaree de droite a gauche est bien livree, et elle seule.
+  assert.deepEqual([...RTL_LOCALES].filter((c) => !LOCALES.includes(c)), []);
+  assert.deepEqual([...RTL_LOCALES], ['ar']);
+  for (const code of RTL_LOCALES) {
     setLocale(code);
     const root = page();
     translateDocument(root);

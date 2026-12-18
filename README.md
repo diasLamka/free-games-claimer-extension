@@ -131,12 +131,14 @@ sait de CE jeu -- la fenetre de l'offre, sa valeur (lue sur le magasin ou estime
 dans le compte, le dernier etat, la ligne du carnet, la note Steam, le nombre de passages, le backlog et
 votre note. Un fait qu'on ne connait pas n'a pas de ligne (`watch/passport.js`).
 
-**Douze langues** (2.130.0, 2.134.0) : en plus du francais, de l'anglais, de l'allemand et de l'espagnol, l'interface
-parle italien, portugais (Bresil), polonais, russe, turc, chinois simplifie, espagnol d'Amerique latine et chinois
-traditionnel. Le choix est dans Reglages > Apparence > Langue ; « Langue du navigateur » suit le navigateur, region
-comprise (un navigateur en `es-MX` lit l'espagnol latino, en `zh-TW` ou `zh-HK` le chinois traditionnel). Ces
-traductions sont faites a la machine, sans relecture par des natifs (le chinois traditionnel est tire du simplifie par
-OpenCC puis relu terme a terme) : une phrase qui sonne faux se corrige dans
+**Dix-sept langues** (2.130.0, 2.134.0, 2.135.0) : en plus du francais, de l'anglais, de l'allemand et de l'espagnol,
+l'interface parle italien, portugais (Bresil), polonais, russe, turc, chinois simplifie, espagnol d'Amerique latine,
+chinois traditionnel, ukrainien, slovaque, slovene, vietnamien et arabe (ecrit de droite a gauche). Le choix est dans
+Reglages > Apparence > Langue ; « Langue du navigateur » suit le navigateur, region comprise (un navigateur en `es-MX`
+lit l'espagnol latino, en `zh-TW` ou `zh-HK` le chinois traditionnel). Ces traductions sont faites a la machine, sans
+relecture par des natifs (le chinois traditionnel est tire du simplifie par OpenCC puis relu terme a terme) ; le robot
+Telegram/ntfy ne comprend que le francais et l'anglais, l'aide des autres langues garde donc ses mots anglais : une
+phrase qui sonne faux se corrige dans
 `_locales/<langue>/messages.json` (une langue = un fichier, memes cles que l'anglais ; `npm run check`
 refuse une cle manquante ou une variable $1 perdue).
 
@@ -400,7 +402,7 @@ D'ou l'alarme filet periodique, et le rearmement en tete de cycle.
 manifest.json               Chrome / Edge
 manifest.firefox.json       Firefox
 background.js               service worker (module ES) : relais + veille
-_locales/                   textes de l'interface : fr, en, de, es, es_419, it, pt_BR, pl, ru, tr, zh_CN, zh_TW (emplacement impose)
+_locales/                   textes de l'interface : fr, en, de, es, es_419, it, pt_BR, pl, ru, tr, zh_CN, zh_TW, uk, sk, sl, vi, ar (emplacement impose)
 
 pages/                      les pages de l'extension, une paire .html / .js chacune
   popup                       le popup -- et, ouvert en grand, le tableau de bord (page d'options)

@@ -285,7 +285,7 @@ button.primary:hover:not(:disabled) { background: var(--accent); }
 }
 .game:hover { background: var(--block); border-color: #000; }
 /* L'asymetrie voulue : une carte sur deux decalee. */
-.game:nth-of-type(even) { margin-left: 5px; }
+.game:nth-of-type(even) { margin-inline-start: 5px; }
 .art > img, .art > .letter { border: 2px solid #000; background: #FFFFFF; }
 .art > .letter { font-family: var(--display); color: #000; }
 .ring { display: none; }
@@ -391,7 +391,7 @@ input[type="range"]::-webkit-slider-thumb { width: 16px; height: 16px; backgroun
   background: var(--block);
   color: #000;
   border: 3px solid #000;
-  border-left-width: 8px;
+  border-inline-start-width: 8px;
   box-shadow: 5px 5px 0 var(--shadow);
 }
 .code { background: #FFFFFF; color: #000; border: 2px dashed #000; }
@@ -413,7 +413,7 @@ h2 .count:empty { display: none; }
 .toolbar input[type="search"], .toolbar select { font-size: 11px; }
 /* Space Mono est plus large que la police systeme : a 48 %, le tri
    redevenait « Fin la plus proc ». */
-.toolbar select { max-width: 56%; padding-left: 7px; padding-right: 4px; }
+.toolbar select { max-width: 56%; padding-inline-start: 7px; padding-inline-end: 4px; }
 .toolbar input[type="search"] { min-width: 0; }
 
 /* Le tableau de bord : les titres de volet deviennent massifs, les volets
@@ -429,7 +429,7 @@ h2 .count:empty { display: none; }
     padding: 18px var(--pad) 8px;
   }
   :root[data-vue="onglet"] #pane-codes,
-  :root[data-vue="onglet"] #pane-settings { border-left-width: 3px; border-top-width: 3px; border-color: var(--txt); }
+  :root[data-vue="onglet"] #pane-settings { border-inline-start-width: 3px; border-top-width: 3px; border-color: var(--txt); }
 }
 
 /* Les lignes cliquables (Bientot, les week-ends, les jeux bloques) et le
@@ -541,7 +541,7 @@ a.link:hover { background: var(--accent); color: #000; }
   --s-ink: var(--txt);
   --s-paper: var(--base);
   flex: none;
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: var(--display);
   font-size: 9.5px;
   letter-spacing: .1em;
@@ -626,7 +626,7 @@ header.top {
 }
 header.top img { grid-area: logo; }
 header.top .wordmark { grid-area: word; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-header.top .version { grid-area: ver; margin-left: 0; font-size: 10.5px; line-height: 1.2; }
+header.top .version { grid-area: ver; margin-inline-start: 0; font-size: 10.5px; line-height: 1.2; }
 header.top .scan-button { grid-area: scan; }
 header.top #open-dashboard { grid-area: dash; }
 .scan {
@@ -743,7 +743,7 @@ header.top #open-dashboard { grid-area: dash; }
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
-.tonight-why { margin: 6px 0 0; padding-left: 16px; font-size: 12px; }
+.tonight-why { margin: 6px 0 0; padding-inline-start: 16px; font-size: 12px; }
 .tonight-why li { margin: 1px 0; }
 .tonight-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 @media (max-width: 360px) {
@@ -765,7 +765,7 @@ header.top #open-dashboard { grid-area: dash; }
 .tonight-art img { aspect-ratio: 460 / 215; object-fit: cover; background: #fff; }
 
 /* Les tampons de la page Historique (2.97.0) : un peu plus grands, la page l'est aussi. */
-.game .stamp { font-size: 10.5px; padding: 2px 7px; margin-right: 6px; }
+.game .stamp { font-size: 10.5px; padding: 2px 7px; margin-inline-end: 6px; }
 /* Le passeport d'un jeu (2.131.0) : une chevron carree, et ses faits sous un trait en pointilles. */
 .game .passport-toggle { width: 28px; height: 28px; padding: 0; border-radius: 0; box-shadow: 2px 2px 0 var(--shadow); font-size: 13px; }
 .game .passport-toggle[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); transform: rotate(180deg); }

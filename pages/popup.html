@@ -218,7 +218,7 @@
     line-height: 1;
   }
 
-  .version { margin-left: auto; color: var(--mute); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .version { margin-inline-start: auto; color: var(--mute); font-size: 11px; font-variant-numeric: tabular-nums; }
 
   /* Un bouton sans texte : l'icone dit « en grand », le title le dit en mots. */
   .icon-button {
@@ -227,7 +227,7 @@
     width: 24px;
     height: 24px;
     padding: 0;
-    margin-right: -4px;
+    margin-inline-end: -4px;
     background: none;
     border-color: transparent;
     color: var(--mute);
@@ -274,7 +274,7 @@
     font-size: 12px;
     font-weight: 600;
   }
-  .stopped button { margin-left: auto; font-weight: 400; flex: none; white-space: nowrap; }
+  .stopped button { margin-inline-start: auto; font-weight: 400; flex: none; white-space: nowrap; }
   /* Les vacances ne sont pas une panne : la meme bande, en ambre. */
   .stopped.vacation {
     background: color-mix(in srgb, var(--amber) 14%, transparent);
@@ -308,10 +308,10 @@
   .canary-head { display: flex; align-items: baseline; gap: 7px; }
   .canary-store { font-weight: 600; }
   .canary-count { color: var(--amber); font-size: 11px; }
-  .canary-head .btn-sm { margin-left: auto; }
+  .canary-head .btn-sm { margin-inline-start: auto; }
   /* Les libelles proposes : des puces, une par bouton vu sur la page. */
   .canary .btn-sm.choice { margin: 0 6px 6px 0; }
-  .canary .hint .btn-sm { margin-left: 4px; vertical-align: baseline; }
+  .canary .hint .btn-sm { margin-inline-start: 4px; vertical-align: baseline; }
   .canary-why {
     font-family: var(--mono);
     font-size: 11px;
@@ -365,7 +365,7 @@
     cursor: pointer;
   }
   .tab:hover { color: var(--paper); }
-  .tab .n { color: var(--amber); font-variant-numeric: tabular-nums; margin-left: 4px; }
+  .tab .n { color: var(--amber); font-variant-numeric: tabular-nums; margin-inline-start: 4px; }
   .tab[aria-selected="true"] { color: var(--paper); border-bottom-color: var(--amber); }
   .tab:focus-visible { outline: 2px solid var(--amber); outline-offset: -3px; }
 
@@ -388,7 +388,7 @@
     min-width: 0;
   }
   input[type="search"]::-webkit-search-cancel-button { filter: invert(.6); }
-  select { padding-right: 22px; cursor: pointer; }
+  select { padding-inline-end: 22px; cursor: pointer; }
   input[type="search"]:focus-visible, input[type="url"]:focus-visible, input[type="password"]:focus-visible, input[type="text"]:focus-visible, select:focus-visible { outline: 2px solid var(--amber); outline-offset: -1px; }
 
   .toolbar { display: flex; gap: 6px; padding: 9px var(--pad); border-bottom: 1px solid var(--line); }
@@ -477,7 +477,7 @@
     display: flex;
     gap: 10px;
     width: 100%;
-    text-align: left;
+    text-align: start;
     align-items: center;
     padding: 6px 7px;
     margin-bottom: 2px;
@@ -555,7 +555,7 @@
     align-items: center;
     gap: 2px;
     min-height: 20px;
-    margin-left: -4px;
+    margin-inline-start: -4px;
   }
 
   .store-tag {
@@ -594,7 +594,7 @@
   .rating.good  { color: var(--jade); }
   .rating.mixed { color: var(--amber); }
   .rating.bad   { color: var(--rose); }
-  .game-actions .rating { margin-left: auto; padding-right: 2px; }
+  .game-actions .rating { margin-inline-start: auto; padding-inline-end: 2px; }
 
   /* Piege ou bonne affaire ? (2.103.0) : une lettre dans un carre, comme un
      tampon. La couleur dit le sens ; le « ? » grise dit « pas assez de donnees ». */
@@ -603,13 +603,13 @@
   .bargain.mixed { color: var(--amber); }
   .bargain.bad   { color: var(--rose); }
   .bargain.none  { opacity: .55; }
-  .game-actions .bargain { margin-left: auto; }
-  .game-actions .rating + .bargain { margin-left: 4px; }
+  .game-actions .bargain { margin-inline-start: auto; }
+  .game-actions .rating + .bargain { margin-inline-start: 4px; }
 
   /* The countdown reads as a chip, and its colour is the whole message.
      Digits, not words: "3 h 40" is checkable, "soon" is not. */
   .left {
-    margin-left: auto;
+    margin-inline-start: auto;
     flex: none;
     font-family: var(--mono);
     font-size: 10.5px;
@@ -707,9 +707,9 @@
     white-space: nowrap;
     /* Dans la rangee des actions, poussee a droite. Au survol elle cede la
        place aux boutons plutot que de les tasser. */
-    margin-left: auto;
+    margin-inline-start: auto;
     min-width: 0;
-    padding-left: 6px;
+    padding-inline-start: 6px;
   }
   .game:hover .why, .game:focus-within .why { display: none; }
 
@@ -747,7 +747,7 @@
     align-items: center;
     gap: 8px;
     width: 100%;
-    text-align: left;
+    text-align: start;
     padding: 5px 0;
     border: 0;
     border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
@@ -804,7 +804,7 @@
   .row .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
   .row .aside {
     flex: none;
-    margin-left: auto;
+    margin-inline-start: auto;
     font-family: var(--mono);
     font-size: 10.5px;
     color: var(--mute);
@@ -901,7 +901,7 @@
   .mchart-table table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 11px; }
   .mchart-table th, .mchart-table td { padding: 2px 4px; text-align: right; font-variant-numeric: tabular-nums; }
   .mchart-table th { color: var(--mute); font-weight: 500; }
-  .mchart-table th:first-child, .mchart-table td:first-child { text-align: left; }
+  .mchart-table th:first-child, .mchart-table td:first-child { text-align: start; }
 
   /* Le chiffre du tableau de bord (2.76.0) : la police du reste, en grand,
      chiffres proportionnels ; le libelle et la ligne du dessous en retrait. */
@@ -969,7 +969,7 @@
     position: relative;
     background: var(--ink-2);
     border: 1px solid var(--line);
-    border-left: 3px solid var(--amber);
+    border-inline-start: 3px solid var(--amber);
     border-radius: 4px 10px 10px 4px;
     padding: 10px 11px 10px 16px;
     margin-bottom: 7px;
@@ -996,7 +996,7 @@
 
   .ticket-head { display: flex; align-items: baseline; gap: 7px; margin-bottom: 7px; min-width: 0; }
   .ticket-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ticket-head .store-tag { margin-left: auto; }
+  .ticket-head .store-tag { margin-inline-start: auto; }
 
   .code-row { display: flex; gap: 6px; align-items: center; }
   .code {
@@ -1099,8 +1099,8 @@
   input[type="range"]:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
 
   .field { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 12px; }
-  .field select { margin-left: auto; }
-  .field .pair { margin-left: auto; display: flex; gap: 5px; align-items: center; }
+  .field select { margin-inline-start: auto; }
+  .field .pair { margin-inline-start: auto; display: flex; gap: 5px; align-items: center; }
   /* Une adresse ne tient pas a droite d'un libelle a 328 px : elle passe dessous. */
   .field.stack { flex-direction: column; align-items: stretch; gap: 4px; }
   .field.stack input { width: 100%; font-family: var(--mono); font-size: 11px; }
@@ -1150,7 +1150,7 @@
     flex: none;
   }
   details[open] > summary::before { transform: rotate(45deg); }
-  summary .aside { margin-left: auto; color: var(--mute); font-size: 11px; }
+  summary .aside { margin-inline-start: auto; color: var(--mute); font-size: 11px; }
   summary:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
   details > *:not(summary):last-child { padding-bottom: 8px; }
 
@@ -1190,7 +1190,7 @@
     color: var(--mute);
     margin-bottom: 4px;
   }
-  .pred-name .peak { margin-left: auto; color: var(--amber); }
+  .pred-name .peak { margin-inline-start: auto; color: var(--amber); }
   .pred-band { display: flex; gap: 1px; height: 16px; align-items: flex-end; }
   .pred-band i {
     flex: 1;
@@ -1221,7 +1221,7 @@
   /* Le parcours d'accueil (2.129.0) : trois etapes, la premiere pas faite est en avant. */
   .onboard .head { display: flex; align-items: baseline; gap: 8px; }
   .onboard .head h3 { margin: 0; }
-  .onboard .head .count { margin-left: auto; flex: none; white-space: nowrap; font-family: var(--mono); font-size: 11px; color: var(--mute); }
+  .onboard .head .count { margin-inline-start: auto; flex: none; white-space: nowrap; font-family: var(--mono); font-size: 11px; color: var(--mute); }
   .onboard .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
   .onboard .step { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; }
   .onboard .mark { width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font: 600 10px var(--mono); }
@@ -1252,7 +1252,7 @@
     font-size: 12px;
     z-index: 4;
   }
-  .undo button { margin-left: auto; }
+  .undo button { margin-inline-start: auto; }
 
   /* ------------------------------------------------------------- footer */
   /* Trois liens et une phrase ne tiennent pas sur 328 px : la phrase prend sa
@@ -1270,8 +1270,8 @@
   footer .grow:empty { display: none; }
   /* Les autres pages : trois boutons, et le diagnostic en icone -- il ne sert
      qu'aux mesures, il n'a pas a peser autant que la collection. */
-  footer .btn-sm:first-of-type { margin-left: auto; }
-  footer .icon-button { margin-right: 0; }
+  footer .btn-sm:first-of-type { margin-inline-start: auto; }
+  footer .icon-button { margin-inline-end: 0; }
 
   /* ------------------------------------------------ le tableau de bord
      Le MEME popup, ouvert en grand dans un onglet (2.58.0) : l'onglet dedie
@@ -2057,6 +2057,11 @@
             <option value="zh">简体中文</option>
             <option value="es419">Español (Latinoamérica)</option>
             <option value="zhtw">繁體中文</option>
+            <option value="uk">Українська</option>
+            <option value="sk">Slovenčina</option>
+            <option value="sl">Slovenščina</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="ar">العربية</option>
           </select>
         </div>
         <div class="field">

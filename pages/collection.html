@@ -156,8 +156,8 @@
   h1 { font: 600 19px/1.2 var(--display); margin: 0; letter-spacing: .02em; }
   .sub { color: var(--mute); font-size: 12px; margin: 0 0 18px; max-width: 76ch; }
 
-  .counts { display: flex; gap: 16px; margin-left: auto; font-size: 12px; flex-wrap: wrap; color: var(--mute); }
-  .counts b { font: 600 15px/1 var(--display); color: var(--paper); margin-left: 4px; }
+  .counts { display: flex; gap: 16px; margin-inline-start: auto; font-size: 12px; flex-wrap: wrap; color: var(--mute); }
+  .counts b { font: 600 15px/1 var(--display); color: var(--paper); margin-inline-start: 4px; }
   .counts .dup b { color: var(--amber); }
   .counts .claimed b { color: var(--jade); }
 
@@ -218,7 +218,7 @@
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; }
   th {
-    text-align: left; font: 600 11px/1 var(--body); text-transform: uppercase;
+    text-align: start; font: 600 11px/1 var(--body); text-transform: uppercase;
     letter-spacing: .06em; color: var(--mute);
     padding: 0 10px 8px; border-bottom: 1px solid var(--line);
   }
@@ -227,7 +227,7 @@
 
   td.title { word-break: break-word; }
   td.title .untitled { color: var(--mute); font-style: italic; }
-  .tag { display: inline-block; margin-left: 8px; font-size: 11px; color: var(--jade); white-space: nowrap; }
+  .tag { display: inline-block; margin-inline-start: 8px; font-size: 11px; color: var(--jade); white-space: nowrap; }
   .tag.deck { color: var(--mute); }
   .tag.deck.verified { color: var(--jade); }
   td.stores { white-space: nowrap; width: 1%; }

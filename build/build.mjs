@@ -317,7 +317,7 @@ function lireLocale(code) {
   return table;
 }
 
-const LOCALES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'pl', 'ru', 'tr', 'zh', 'es419', 'zhtw'];
+const LOCALES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'pl', 'ru', 'tr', 'zh', 'es419', 'zhtw', 'uk', 'sk', 'sl', 'vi', 'ar'];
 const tables = {};
 for (const code of LOCALES) tables[code] = lireLocale(code);
 

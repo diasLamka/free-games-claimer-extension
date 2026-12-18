@@ -1,0 +1,3464 @@
+{
+  "appName": {
+    "message": "Free Games Auto-Claimer"
+  },
+  "appDesc": {
+    "message": "يعثر على الألعاب المجانية في Epic Games Store وGOG وAmazon Luna وSteam ويستلمها نيابةً عنك."
+  },
+  "workingLabel": {
+    "message": "جارٍ الفحص"
+  },
+  "tabsLabel": {
+    "message": "العروض"
+  },
+  "tabGames": {
+    "message": "الألعاب"
+  },
+  "tabCodes": {
+    "message": "الرموز"
+  },
+  "tabSettings": {
+    "message": "الإعدادات"
+  },
+  "searchPlaceholder": {
+    "message": "ابحث بالعنوان أو المتجر"
+  },
+  "sortLabel": {
+    "message": "ترتيب حسب"
+  },
+  "sortEnding": {
+    "message": "الأقرب انتهاءً أولاً"
+  },
+  "sortAdded": {
+    "message": "الأحدث أولاً"
+  },
+  "sortWorth": {
+    "message": "الأعلى قيمة"
+  },
+  "sortStore": {
+    "message": "حسب المتجر"
+  },
+  "chipAll": {
+    "message": "الكل"
+  },
+  "chipsLabel": {
+    "message": "التصفية حسب المتجر"
+  },
+  "freeNow": {
+    "message": "مجاني الآن"
+  },
+  "claimAll": {
+    "message": "استلام الكل"
+  },
+  "comingUp": {
+    "message": "قريباً"
+  },
+  "alreadyClaimed": {
+    "message": "تم استلامها"
+  },
+  "resetLog": {
+    "message": "البدء من جديد"
+  },
+  "resetLogHint": {
+    "message": "يمسح هذه القائمة. تُعاد بناؤها عند زيارتك التالية لكل متجر: الألعاب التي تملكها تعود بصفة «تم استلامها» لا كإخفاقات."
+  },
+  "undoResetLog": {
+    "message": "تم مسح القائمة. ستُعاد بناؤها عند زيارتك التالية للمتجر."
+  },
+  "codesToRedeem": {
+    "message": "رموز بانتظار الاستبدال"
+  },
+  "statusNeverRan": {
+    "message": "لم تعمل المراقبة بعد."
+  },
+  "statusChecked": {
+    "message": "آخر فحص: $1"
+  },
+  "statusNext": {
+    "message": "التالي $1"
+  },
+  "ago": {
+    "message": "منذ $1"
+  },
+  "inFuture": {
+    "message": "بعد $1"
+  },
+  "durationDaysHours": {
+    "message": "$1 يوم $2 س"
+  },
+  "durationHoursMinutes": {
+    "message": "$1 س $2"
+  },
+  "durationMinutes": {
+    "message": "$1 د"
+  },
+  "never": {
+    "message": "أبداً"
+  },
+  "checkNow": {
+    "message": "افحص الآن"
+  },
+  "checking": {
+    "message": "جارٍ الفحص..."
+  },
+  "emptyGames": {
+    "message": "لم يُعثر على شيء مجاني. تعمل المراقبة من تلقاء نفسها وستخبرك."
+  },
+  "emptyGamesFiltered": {
+    "message": "لا يوجد عرض يطابق هذا البحث."
+  },
+  "emptyCodes": {
+    "message": "لا شيء للاستبدال. تظهر هنا رموز GOG وMicrosoft التي تحصل عليها من Luna مع مهلتها."
+  },
+  "emptyLog": {
+    "message": "لم يُستلم شيء بعد."
+  },
+  "emptySources": {
+    "message": "لم يتم الاستعلام عن أي مصدر بعد."
+  },
+  "noEndDate": {
+    "message": "بلا تاريخ انتهاء"
+  },
+  "alreadyOwned": {
+    "message": "مملوكة"
+  },
+  "openOfferTitle": {
+    "message": "فتح صفحة العرض"
+  },
+  "pinTitle": {
+    "message": "إبقاؤها في الأعلى"
+  },
+  "unpinTitle": {
+    "message": "إيقاف إبقائها في الأعلى"
+  },
+  "wishTitle": {
+    "message": "مراقبة هذه اللعبة"
+  },
+  "unwishTitle": {
+    "message": "إيقاف مراقبة هذه اللعبة"
+  },
+  "wishSteamTitle": {
+    "message": "في قائمة أمنياتك على Steam: احذفها من هناك، وإلا ستعود عند الاستيراد التالي"
+  },
+  "claimThisTitle": {
+    "message": "استلم هذه الآن"
+  },
+  "snoozeTitle": {
+    "message": "تأجيل لبعض الوقت"
+  },
+  "snoozedFor": {
+    "message": "متوقفة مؤقتاً $1"
+  },
+  "alsoFreeOn": {
+    "message": "متوفرة أيضاً على $1"
+  },
+  "approxFrom": {
+    "message": "محوّل من $1 بسعر صرف البنك المركزي الأوروبي $2"
+  },
+  "upcomingUnannounced": {
+    "message": "لم يُعلن عن العنوان بعد"
+  },
+  "mysteryGame": {
+    "message": "لعبة غامضة $1"
+  },
+  "upcomingOpen": {
+    "message": "فتح $1 في المتجر"
+  },
+  "summary": {
+    "message": "الملخص"
+  },
+  "foldTallyCount": {
+    "message": "تم استلام $1"
+  },
+  "tallyNone": {
+    "message": "لم يُستلم شيء بعد."
+  },
+  "tallyOne": {
+    "message": "الألعاب المستلمة: $1"
+  },
+  "tallyMany": {
+    "message": "الألعاب المستلمة: $1"
+  },
+  "tallyValued": {
+    "message": "، منها $1 بسعر معروف: $2"
+  },
+  "foldTallyAlready": {
+    "message": "$1 أصبحت ملكك"
+  },
+  "tallyNoneTaken": {
+    "message": "لم تستلم الإضافة شيئاً بعد"
+  },
+  "tallyAlready": {
+    "message": " · $1 أصبحت ملكك"
+  },
+  "claimForMe": {
+    "message": "استلم بدوني"
+  },
+  "foldClaimOn": {
+    "message": "تلقائي"
+  },
+  "foldClaimOff": {
+    "message": "يدوي"
+  },
+  "autonomousLabel": {
+    "message": "استلم بدوني"
+  },
+  "autonomousHint": {
+    "message": "يفتح تبويباً في الخلفية ويستلم العرض"
+  },
+  "minWorthLabel": {
+    "message": "استلم فقط ما قيمته فوق"
+  },
+  "noThreshold": {
+    "message": "بلا حد أدنى"
+  },
+  "includeDlcLabel": {
+    "message": "تضمين محتوى داخل اللعبة"
+  },
+  "includeDlcHint": {
+    "message": "الأزياء والعناصر والعملات من المواقع المجمِّعة. تُستلم دائماً الإضافات (DLC) التي تعرضها Steam وEpic وGOG."
+  },
+  "tagDlc": {
+    "message": "DLC"
+  },
+  "filtersPreview": {
+    "message": "من بين $1 عروض مفتوحة: $2 يمكن استلامها دونك، و$3 عليك التعامل معها بنفسك."
+  },
+  "filtersPreviewNone": {
+    "message": "لا يوجد عرض مفتوح الآن."
+  },
+  "stores": {
+    "message": "المتاجر"
+  },
+  "foldStoresCount": {
+    "message": "قيد المراقبة: $1"
+  },
+  "moreStores": {
+    "message": "متاجر أخرى"
+  },
+  "moreStoresCount": {
+    "message": "مفعّلة: $1"
+  },
+  "moreStoresHint": {
+    "message": "تُراقب ويُرسل عنها إشعار، لكنها لا تُستلم نيابةً عنك أبداً: لا توجد وحدة استلام لهذه المتاجر."
+  },
+  "storeReady": {
+    "message": "جاهز"
+  },
+  "storeReadyCount": {
+    "message": "جاهز، تم استلام $1"
+  },
+  "storePaused": {
+    "message": "متوقف مؤقتاً $1"
+  },
+  "storeAutoOff": {
+    "message": "التلقائي متوقف"
+  },
+  "storeDetectOnly": {
+    "message": "اكتشاف فقط"
+  },
+  "storeOff": {
+    "message": "متوقف"
+  },
+  "watch": {
+    "message": "المراقبة في الخلفية"
+  },
+  "foldSourcesCount": {
+    "message": "المصادر: $1"
+  },
+  "floorLabel": {
+    "message": "الحد الأدنى لعدد الفحوصات يومياً"
+  },
+  "backgroundLabel": {
+    "message": "واصل المراقبة بعد إغلاق المتصفح"
+  },
+  "backgroundGranted": {
+    "message": "تستمر المراقبة بعد إغلاق آخر نافذة ما دام الحاسوب يعمل."
+  },
+  "backgroundOffered": {
+    "message": "تعمل المراقبة فقط أثناء فتح المتصفح. فعّل المربع أعلاه لتستمر."
+  },
+  "backgroundUnsupported": {
+    "message": "تعمل المراقبة فقط أثناء فتح المتصفح. لا يتيح هذا المتصفح تغيير ذلك."
+  },
+  "predictionTitle": {
+    "message": "الـ24 ساعة القادمة"
+  },
+  "predictionLearning": {
+    "message": "لا يزال يتعلم: يحتاج إلى بضعة عروض من كل مصدر."
+  },
+  "predictionPeak": {
+    "message": "الذروة نحو $1"
+  },
+  "predictionNothing": {
+    "message": "لا يُتوقع شيء قبل الغد"
+  },
+  "predictionBandTitle": {
+    "message": "الـ24 ساعة القادمة. كلما زاد سطوع الشريط زاد تكرار طرح هذا المصدر لعروضه في تلك الساعة."
+  },
+  "now": {
+    "message": "الآن"
+  },
+  "plus24h": {
+    "message": "+24 س"
+  },
+  "notifications": {
+    "message": "الإشعارات"
+  },
+  "notifyModeLabel": {
+    "message": "أخبرني"
+  },
+  "notifyEvery": {
+    "message": "عن كل عرض"
+  },
+  "notifyDigest": {
+    "message": "ملخصاً يومياً واحداً"
+  },
+  "notifyOff": {
+    "message": "أبداً"
+  },
+  "quietLabel": {
+    "message": "ساعات الهدوء"
+  },
+  "quietHint": {
+    "message": "مؤجلة وليست محذوفة: تصل لاحقاً"
+  },
+  "quietFrom": {
+    "message": "من"
+  },
+  "quietTo": {
+    "message": "إلى"
+  },
+  "reminderLabel": {
+    "message": "ذكّرني قبل انتهاء العرض، بالساعات:"
+  },
+  "reminderOff": {
+    "message": "متوقف"
+  },
+  "onPagesIOpen": {
+    "message": "في الصفحات التي أفتحها"
+  },
+  "epicAutoLabel": {
+    "message": "Epic: الدوران الأسبوعي"
+  },
+  "lunaAutoLabel": {
+    "message": "Luna: الاستلام في الصفحة"
+  },
+  "lunaDlcLabel": {
+    "message": "Luna: المحتوى داخل اللعبة"
+  },
+  "openEpic": {
+    "message": "فتح Epic"
+  },
+  "openLuna": {
+    "message": "فتح Luna"
+  },
+  "appearance": {
+    "message": "المظهر"
+  },
+  "themeLabel": {
+    "message": "السمة"
+  },
+  "themeSystem": {
+    "message": "النظام"
+  },
+  "themeDark": {
+    "message": "داكن"
+  },
+  "themeLight": {
+    "message": "فاتح"
+  },
+  "languageLabel": {
+    "message": "اللغة"
+  },
+  "languageAuto": {
+    "message": "لغة المتصفح"
+  },
+  "countryLabel": {
+    "message": "بلد المتجر"
+  },
+  "countryHint": {
+    "message": "يعرض Epic أسعاره وتواريخه لهذا البلد. لا يقبل GOG وGamerPower معامل البلد، فلا يغيّرهما هذا الإعداد. تتبع العملة المعروضة هذا الاختيار."
+  },
+  "hideOwnedLabel": {
+    "message": "إخفاء الألعاب التي أملكها"
+  },
+  "backup": {
+    "message": "نسخة احتياطية"
+  },
+  "exportJson": {
+    "message": "تصدير JSON"
+  },
+  "exportCsv": {
+    "message": "تصدير CSV"
+  },
+  "exportIcs": {
+    "message": "التقويم (.ics)"
+  },
+  "exportIcsHint": {
+    "message": "مواعيد انتهاء العروض والعروض القادمة والرموز المطلوب استبدالها، لتقويم هاتفك. صدّر مجدداً لترى العروض اللاحقة: التذكيرات المستوردة سابقاً تُحدَّث ولا تتكرر."
+  },
+  "phoneLabel": {
+    "message": "تنبيهات على هاتفك (ntfy وDiscord وTelegram)"
+  },
+  "phoneHint": {
+    "message": "الأعطال وكلمات التحقق (captcha) والألعاب التي تنتظرها وملخص يوم الخميس، تُرسل عبر ntfy أو إلى قناة Discord أو إلى Telegram."
+  },
+  "phoneUrlLabel": {
+    "message": "عنوان الموضوع"
+  },
+  "phoneNewTopic": {
+    "message": "موضوع جديد"
+  },
+  "phoneCopy": {
+    "message": "نسخ"
+  },
+  "phoneCopied": {
+    "message": "تم نسخ العنوان: الصقه في تطبيق ntfy"
+  },
+  "phoneTest": {
+    "message": "إرسال اختبار"
+  },
+  "phoneWishedLabel": {
+    "message": "وألعاب قائمة أمنياتي أيضاً"
+  },
+  "phoneTokenLabel": {
+    "message": "رمز الوصول (خادم خاص)"
+  },
+  "phoneSecretHint": {
+    "message": "على ntfy.sh يستطيع كل من يعرف اسم الموضوع قراءة تنبيهاتك: اجعله طويلاً وسرياً. لا يُرسل أي رمز استبدال أبداً."
+  },
+  "phoneInvalid": {
+    "message": "عنوان غير صالح: استخدم https://الخادم/الموضوع"
+  },
+  "phoneDenied": {
+    "message": "تم رفض الإذن: تبقى التنبيهات متوقفة"
+  },
+  "storeHostDenied": {
+    "message": "تم رفض الإذن: يبقى هذا المتجر متوقفاً"
+  },
+  "phoneSent": {
+    "message": "تم إرسال الاختبار: تحقق من هاتفك"
+  },
+  "phoneFailed": {
+    "message": "لم يُرسل الاختبار: $1"
+  },
+  "phoneLastOk": {
+    "message": "آخر إرسال: $1"
+  },
+  "phoneLastFailed": {
+    "message": "فشل آخر إرسال، $1: $2"
+  },
+  "phoneIncidentTitle": {
+    "message": "Free Games يحتاج إليك"
+  },
+  "phoneKindSelector": {
+    "message": "غيّر $1 صفحته: لا تجد الإضافة الزر"
+  },
+  "phoneKindSource": {
+    "message": "المصدر $1 يفشل منذ فترة"
+  },
+  "phoneKindSession": {
+    "message": "$1: تم تسجيل خروجك، سجّل الدخول مجدداً في المتصفح"
+  },
+  "phoneKindStalled": {
+    "message": "توقفت المراقبة: افتح المتصفح على حاسوبك"
+  },
+  "phoneKindMuted": {
+    "message": "حاسوبك يحجب إشعارات الإضافة"
+  },
+  "phoneWishedTitle": {
+    "message": "لعبة تنتظرها أصبحت مجانية: $1"
+  },
+  "phoneTestTitle": {
+    "message": "Free Games: تم استلام الاختبار"
+  },
+  "phoneTestBody": {
+    "message": "ستصل تنبيهات الإضافة إلى هنا."
+  },
+  "deckVerified": {
+    "message": "موثّقة على Steam Deck"
+  },
+  "deckPlayable": {
+    "message": "قابلة للعب على Steam Deck"
+  },
+  "deckVerifiedShort": {
+    "message": "Deck ✓"
+  },
+  "deckPlayableShort": {
+    "message": "Deck ~"
+  },
+  "deckFilterLabel": {
+    "message": "Steam Deck"
+  },
+  "deckFilterAll": {
+    "message": "Steam Deck: الكل"
+  },
+  "deckFilterPlayable": {
+    "message": "قابلة للعب على Deck"
+  },
+  "deckFilterVerified": {
+    "message": "موثّقة على Deck"
+  },
+  "updateTitle": {
+    "message": "التحديثات"
+  },
+  "updateVersion": {
+    "message": "الإصدار $1، محمّل من مجلدك."
+  },
+  "updateNow": {
+    "message": "حدّث الآن"
+  },
+  "updateHint": {
+    "message": "يجلب أحدث إصدار من GitHub إلى مجلدك ثم يعيد تحميل الإضافة — دون انتظار التحديث كل ساعة. يتطلب المساعد الذي يثبّته الأمر tools\\maj-auto.ps1 -Installer."
+  },
+  "updateWorking": {
+    "message": "جارٍ التحديث…"
+  },
+  "updateDenied": {
+    "message": "تم رفض الإذن: يحتاج الزر إلى التواصل مع المساعد المثبّت على هذا الحاسوب."
+  },
+  "updateNoHost": {
+    "message": "المساعد غير مثبّت. في مجلد الإضافة، نفّذ: $1"
+  },
+  "updateWrongId": {
+    "message": "المساعد لا يعرف هذه الإضافة. في مجلد الإضافة، نفّذ: $1"
+  },
+  "updateNoGit": {
+    "message": "Git غير مثبّت على هذا الحاسوب."
+  },
+  "updateNotRepo": {
+    "message": "مجلد الإضافة ليس نسخة Git."
+  },
+  "updateModified": {
+    "message": "لم يتم شيء: عُدّلت ملفات في المجلد يدوياً. تُركت كما هي."
+  },
+  "updateBranch": {
+    "message": "لم يتم شيء: المجلد ليس على الفرع الرئيسي."
+  },
+  "updateDiverged": {
+    "message": "لم يتم شيء: تاريخ المجلد يختلف عن GitHub. يوضح سجل التحديث ما يجب تنفيذه."
+  },
+  "updateNetwork": {
+    "message": "تعذّر الوصول إلى GitHub. حاول لاحقاً."
+  },
+  "updateBusyHost": {
+    "message": "هناك تحديث آخر قيد التنفيذ."
+  },
+  "updateFailed": {
+    "message": "فشل التحديث: $1"
+  },
+  "updateReloading": {
+    "message": "وصل الإصدار $1: ستعيد الإضافة تشغيل نفسها."
+  },
+  "updateAfterClaim": {
+    "message": "وصل الإصدار $1. ستعيد الإضافة تشغيل نفسها بعد انتهاء الاستلام الجاري."
+  },
+  "updatePulled": {
+    "message": "تم تحديث الملفات، الإصدار نفسه ($1): لا شيء لإعادة تحميله."
+  },
+  "updateUpToDate": {
+    "message": "محدّث بالفعل ($1)."
+  },
+  "updatedTitle": {
+    "message": "تم تحديث Free Games Auto-Claimer"
+  },
+  "updatedBody": {
+    "message": "الإصدار $1 قيد التشغيل الآن."
+  },
+  "engReady": {
+    "message": "جاهز"
+  },
+  "engSearching": {
+    "message": "جارٍ البحث…"
+  },
+  "engAutoWeeklyRunning": {
+    "message": "الدوران الأسبوعي: جارٍ الاستلام…"
+  },
+  "engUrlNotFound": {
+    "message": "لم يُعثر على العنوان: $1"
+  },
+  "engEpicClaiming": {
+    "message": "Epic: جارٍ الاستلام…"
+  },
+  "engEpicPurchaseWaiting": {
+    "message": "Epic: نافذة الدفع مفتوحة، في الانتظار…"
+  },
+  "engEpicPurchaseStuck": {
+    "message": "Epic: بقيت نافذة الدفع مفتوحة"
+  },
+  "engEpicWrongPage": {
+    "message": "لم يُعثر على الصفحة: ارجع إلى /free-games"
+  },
+  "engEpicNotLoggedIn": {
+    "message": "لم تسجّل الدخول إلى Epic"
+  },
+  "engCaptcha": {
+    "message": "تم رصد captcha أو تحقق بخطوتين"
+  },
+  "engEpicPageNotLoaded": {
+    "message": "لم تُحمَّل صفحة Epic"
+  },
+  "engEpicAllClaimed": {
+    "message": "تم استلام كل ألعاب هذا الأسبوع المجانية"
+  },
+  "engEpicWorking": {
+    "message": "Epic: $1…"
+  },
+  "engEpicUnconfirmed": {
+    "message": "Epic: غير مؤكد ($1)"
+  },
+  "engEpicClaimed": {
+    "message": "Epic: تم استلام $1"
+  },
+  "engEpicFailed": {
+    "message": "Epic: فشل ($1) — $2"
+  },
+  "engEpicTally": {
+    "message": "Epic: تم استلام $1 من $2"
+  },
+  "engEpicFindingCard": {
+    "message": "Epic: جارٍ البحث عن «$1»…"
+  },
+  "engRepeatedFailure": {
+    "message": "فشل مجدداً: $1"
+  },
+  "engNoFreeGameHere": {
+    "message": "لا توجد لعبة مجانية هنا"
+  },
+  "engGogChecking": {
+    "message": "GOG: جارٍ الفحص…"
+  },
+  "engGogNotLoggedIn": {
+    "message": "لم تسجّل الدخول إلى GOG"
+  },
+  "engGogNoGiveaway": {
+    "message": "لا توجد هدايا جارية هنا"
+  },
+  "engAlreadyClaimed": {
+    "message": "تم استلامها سابقاً"
+  },
+  "engGogClaimed": {
+    "message": "GOG: تم استلام $1"
+  },
+  "engGogFailed": {
+    "message": "GOG: فشل ($1)"
+  },
+  "engLunaSummary": {
+    "message": "Luna: تم استلام $1، الرموز: $2، تم تخطي $3، فشل $4"
+  },
+  "engLunaRemaining": {
+    "message": "Luna: المتبقي من العروض: $1…"
+  },
+  "engLunaClaimed": {
+    "message": "Luna: تم استلام $1"
+  },
+  "engLunaGogCode": {
+    "message": "Luna: تم استلام رمز GOG للعبة $1"
+  },
+  "engLunaCodeCopied": {
+    "message": "Luna: تم نسخ رمز $1 ($2)"
+  },
+  "engLunaLinkNeeded": {
+    "message": "Luna: اربط حسابك على $1 ($2)"
+  },
+  "engLunaFailed": {
+    "message": "Luna: فشل ($1)"
+  },
+  "engLunaEmergency": {
+    "message": "Luna: الإيقاف الطارئ مفعّل"
+  },
+  "engLunaPageDone": {
+    "message": "Luna: عولجت الصفحة بالفعل، لا شيء لفعله"
+  },
+  "engLunaPlatformSkipped": {
+    "message": "Luna: تم تخطي منصة $1"
+  },
+  "engLunaPageUnreadable": {
+    "message": "Luna: تعذّرت قراءة الصفحة ($1)"
+  },
+  "engLunaUnexpectedLabel": {
+    "message": "Luna: نص زر غير متوقع ($1)"
+  },
+  "engLunaCodeReceived": {
+    "message": "Luna: تم استلام الرمز للعبة $1"
+  },
+  "engLunaAlreadyClaimed": {
+    "message": "Luna: تم استلامها سابقاً ($1)"
+  },
+  "engLunaButtonMissing": {
+    "message": "Luna: لم يُعثر على الزر ($1)"
+  },
+  "engLunaClickRefused": {
+    "message": "Luna: تم رفض النقر ($1)"
+  },
+  "engLunaWorkingOn": {
+    "message": "Luna: $1 ($2)…"
+  },
+  "engLunaNoOffer": {
+    "message": "Luna: لم يُعثر على أي عرض"
+  },
+  "engLunaNothingNew": {
+    "message": "Luna: لا جديد للاستلام"
+  },
+  "engLunaWorking": {
+    "message": "Luna: $1…"
+  },
+  "engLunaPagesToDo": {
+    "message": "Luna: المتبقي من الصفحات: $1…"
+  },
+  "engLunaRelogin": {
+    "message": "Luna: سجّل الدخول إلى Amazon مجدداً"
+  },
+  "engLunaChecking": {
+    "message": "Luna: جارٍ الفحص…"
+  },
+  "engLunaOldDomain": {
+    "message": "نطاق قديم: انتقل إلى luna.amazon.*"
+  },
+  "engAmazonNotLoggedIn": {
+    "message": "لم تسجّل الدخول إلى Amazon"
+  },
+  "engGoTo": {
+    "message": "انتقل إلى $1"
+  },
+  "engLunaAutoChecking": {
+    "message": "Luna: فحص تلقائي…"
+  },
+  "engGogManualCodes": {
+    "message": "GOG: رموز تُدخل يدوياً: $1 (تبويب الرموز في النافذة المنبثقة)"
+  },
+  "engGogNoPendingCode": {
+    "message": "GOG: لا يوجد رمز بانتظار الاستبدال"
+  },
+  "engGogRedeeming": {
+    "message": "GOG: جارٍ استبدال الرمز للعبة $1…"
+  },
+  "engGogLoginNeeded": {
+    "message": "GOG: تسجيل الدخول مطلوب"
+  },
+  "engGogSubmitUnknown": {
+    "message": "GOG: زر الإرسال غير معروف"
+  },
+  "engGogClickRefused": {
+    "message": "GOG: تم رفض النقر"
+  },
+  "engGogAdded": {
+    "message": "GOG: تمت إضافة $1"
+  },
+  "engGogCodeUsed": {
+    "message": "GOG: الرمز مستخدم بالفعل ($1)"
+  },
+  "engGogCaptcha": {
+    "message": "GOG: حلّ captcha يدوياً"
+  },
+  "engGogUnconfirmed": {
+    "message": "GOG: لم يتأكد الاستبدال ($1)"
+  },
+  "engGogError": {
+    "message": "GOG: $1"
+  },
+  "engGogAutoRedeem": {
+    "message": "GOG: جارٍ استبدال الرموز تلقائياً…"
+  },
+  "engUnsupportedDomain": {
+    "message": "الموقع غير مدعوم"
+  },
+  "engError": {
+    "message": "خطأ: $1"
+  },
+  "engNotifyEpicWaitingClick": {
+    "message": "نافذة Epic تنتظر نقرة على «$1». أكمل ذلك في التبويب."
+  },
+  "engNotifyPaymentCheck": {
+    "message": "فحص أمني أثناء الدفع: تصرّف بنفسك من فضلك."
+  },
+  "engNotifyEpicFound": {
+    "message": "تم العثور على ألعاب مجانية: $1 — $2."
+  },
+  "engNotifyEpicAutoOff": {
+    "message": "ألعاب مجانية جديدة: $1. الاستلام التلقائي متوقف: افتح زر الإضافة في الصفحة وانقر «استلام الكل»."
+  },
+  "engNotifyEpicRelogin": {
+    "message": "صدرت ألعاب مجانية جديدة، لكن عليك تسجيل الدخول إلى Epic من جديد."
+  },
+  "engNotifyUrlNotFound": {
+    "message": "لم يُعثر على عنوان «$1». استلم هذه اللعبة يدوياً من صفحة الألعاب المجانية."
+  },
+  "engNotifyPurchaseWaiting": {
+    "message": "نافذة دفع Epic تنتظر التأكيد منذ $1 ث. ألقِ نظرة إن بقيت عالقة."
+  },
+  "engNotifyPurchaseStuck": {
+    "message": "بقيت نافذة دفع Epic مفتوحة: أكملها يدوياً."
+  },
+  "engNotifyEpicLogin": {
+    "message": "تسجيل الدخول إلى Epic مطلوب: سجّل الدخول ثم أعد بدء الاستلام."
+  },
+  "engNotifyCaptcha": {
+    "message": "تم رصد captcha أو تحقق بخطوتين: الدور عليك."
+  },
+  "engNotifyEpicUnconfirmed": {
+    "message": "لم يتأكد استلام «$1»: أكمله يدوياً عند الحاجة."
+  },
+  "engNotifyEpicFailed": {
+    "message": "فشل «$1»: $2"
+  },
+  "engNotifyEpicCannotClaim": {
+    "message": "تعذّر استلام «$1» تلقائياً: استلمها يدوياً من صفحتها."
+  },
+  "engNotifyGogLogin": {
+    "message": "تسجيل الدخول إلى GOG مطلوب."
+  },
+  "engNotifySecurityCheck": {
+    "message": "تم رصد فحص أمني: تصرّف بنفسك من فضلك."
+  },
+  "engNotifyGogCodesOpen": {
+    "message": "رموز GOG المطلوب استبدالها: $1 — يُفتح gog.com/redeem، ويتم الاستبدال تلقائياً إن كنت مسجّل الدخول إلى GOG."
+  },
+  "engNotifyGogCodesOpenShort": {
+    "message": "رموز GOG المطلوب استبدالها: $1 — يُفتح gog.com/redeem."
+  },
+  "engNotifyLunaCode": {
+    "message": "رمز $1 للعبة «$2»: $3."
+  },
+  "engNotifyCopied": {
+    "message": "تم النسخ إلى الحافظة."
+  },
+  "engNotifyDeadline": {
+    "message": "استخدمه قبل $1."
+  },
+  "engNotifyPasteAt": {
+    "message": "الصقه في $1."
+  },
+  "engNotifyPasteOnSite": {
+    "message": "الصقه في موقع $1."
+  },
+  "engNotifyLunaLink": {
+    "message": "«$1»: اربط أولاً حسابك على $2 من إعدادات Luna ثم حاول مجدداً."
+  },
+  "engNotifyAmazonRelogin": {
+    "message": "يطلب منك Amazon تسجيل الدخول مجدداً: سجّل الدخول وسيُستأنف الاستلام."
+  },
+  "engNotifyLunaOldDomain": {
+    "message": "نطاق قديم. انتقل إلى luna.amazon.com$1 (أو نسختك المحلية، مثل luna.amazon.co.uk)."
+  },
+  "engNotifyAmazonLogin": {
+    "message": "تسجيل الدخول إلى Amazon مطلوب: سجّل الدخول في Luna وسيبدأ الاستلام عند التحميل التالي للصفحة."
+  },
+  "engNotifyAmazonCaptcha": {
+    "message": "تم رصد captcha من Amazon أو تحقق بخطوتين: الدور عليك."
+  },
+  "engNotifyGogReopen": {
+    "message": "سجّل الدخول إلى GOG ثم أعد فتح gog.com/redeem: رموز بالانتظار: $1."
+  },
+  "engNotifyGogAdded": {
+    "message": "تمت إضافة «$1» إلى مكتبتك على GOG."
+  },
+  "engNotifyGogCaptcha": {
+    "message": "captcha على GOG: حلّه ثم أعد فتح gog.com/redeem للمحاولة مجدداً."
+  },
+  "engNotifyGogManual": {
+    "message": "تعذّر استبدال رمز «$1» تلقائياً: $2 (تم نسخه إلى الحافظة). أدخله في gog.com/redeem."
+  },
+  "phoneMobileLabel": {
+    "message": "وألعاب Epic المجانية على الجوال أيضاً (تُستلم في تطبيق Epic)"
+  },
+  "phoneMobileTitle": {
+    "message": "مجاني على Epic للجوال: $1"
+  },
+  "mobileInApp": {
+    "message": "في تطبيق Epic"
+  },
+  "launcherButton": {
+    "message": "Free Games Auto-Claimer: انقر للفتح، واسحب للتحريك"
+  },
+  "launcherThisPage": {
+    "message": "في هذه الصفحة"
+  },
+  "launcherFreeNow": {
+    "message": "مجاني الآن"
+  },
+  "launcherSeeAll": {
+    "message": "عرض الكل"
+  },
+  "launcherFreeLeft": {
+    "message": "مجاني على $1 · المتبقي $2"
+  },
+  "launcherFreeNoEnd": {
+    "message": "مجاني على $1 · النهاية غير معروفة"
+  },
+  "launcherCardLeft": {
+    "message": "مجاني · المتبقي $1"
+  },
+  "launcherCardNoEnd": {
+    "message": "مجاني · النهاية غير معروفة"
+  },
+  "launcherNothing": {
+    "message": "لا توجد ألعاب مجانية الآن."
+  },
+  "overlayOwned": {
+    "message": "أنت تملكها بالفعل على $1."
+  },
+  "overlayFreeNow": {
+    "message": "مجانية الآن على $1."
+  },
+  "overlayFreeNowUntil": {
+    "message": "مجانية الآن على $1، حتى $2."
+  },
+  "overlayClaimed": {
+    "message": "استلمتها الإضافة."
+  },
+  "overlayClaimedOn": {
+    "message": "استلمتها الإضافة في $1."
+  },
+  "overlayRecurring": {
+    "message": "وُزعت $1 مرة منذ بدأت متابعتها. هذه يمكنك انتظارها."
+  },
+  "overlayMissed": {
+    "message": "وُزعت مرة من قبل وفاتتك. قد تعود."
+  },
+  "overlayMissedOn": {
+    "message": "وُزعت مرة من قبل ($1) وفاتتك. قد تعود."
+  },
+  "icsCalendarName": {
+    "message": "ألعاب مجانية"
+  },
+  "icsEnding": {
+    "message": "آخر ساعة لاستلام $1"
+  },
+  "icsEndingSoon": {
+    "message": "بقيت 24 ساعة لاستلام $1"
+  },
+  "icsStarting": {
+    "message": "مجاني الآن: $1"
+  },
+  "icsCode": {
+    "message": "آخر يوم لاستبدال رمز $1"
+  },
+  "icsExported": {
+    "message": "التذكيرات في الملف: $1 — افتحه بتطبيق التقويم"
+  },
+  "icsNothing": {
+    "message": "لا شيء لإضافته إلى تقويمك الآن"
+  },
+  "import": {
+    "message": "استيراد"
+  },
+  "exported": {
+    "message": "تم تصدير $1 من الرموز و$2 من عمليات الاستلام."
+  },
+  "exportedCsv": {
+    "message": "تم تصدير $1 من الصفوف."
+  },
+  "importNotOurs": {
+    "message": "هذا الملف ليس تصديراً من هذه الإضافة."
+  },
+  "importNoNew": {
+    "message": "لا رموز جديدة؛ تم تطبيق الإعدادات."
+  },
+  "importFailed": {
+    "message": "فشل الاستيراد: $1"
+  },
+  "backupHint": {
+    "message": "تحتوي النسخة الاحتياطية كل ما لا يمكن إعادة بنائه تلقائياً: الألعاب المستلمة وسجلّها والرموز وقوائم الأمنيات والمجموعة والوسوم التي تم تعليمها والإعدادات. الاستعادة تدمج: لا يضيع شيء موجود هنا. لا يُحفظ تنبيه الهاتف لأن عنوانه سرّ."
+  },
+  "shortcutsTitle": {
+    "message": "اختصارات لوحة المفاتيح"
+  },
+  "shortcutsBody": {
+    "message": "1 2 3 تبدّل بين التبويبات. / ينقل إلى مربع البحث. Enter يفتح أول لعبة. Escape يمسح البحث."
+  },
+  "undo": {
+    "message": "تراجع"
+  },
+  "undoRemovedCode": {
+    "message": "تمت إزالة رمز $1."
+  },
+  "copy": {
+    "message": "نسخ"
+  },
+  "copied": {
+    "message": "تم النسخ"
+  },
+  "redeemOnGog": {
+    "message": "استبدال في GOG"
+  },
+  "openRedeemPage": {
+    "message": "فتح صفحة الاستبدال"
+  },
+  "redeemUnknownHint": {
+    "message": "لم تُقَس صفحة الاستبدال لهذا المتجر بعد. الصق الرمز في موقع المتجر."
+  },
+  "codesAddTitle": {
+    "message": "إضافة مفاتيح يدوياً"
+  },
+  "codesAddHint": {
+    "message": "الصق أي شيء: تُتجاهل العناوين والنقاط والأسطر الفارغة."
+  },
+  "codesAddPlaceholder": {
+    "message": "ABCDE-12345-FGHIJ"
+  },
+  "codesAddStore": {
+    "message": "المتجر لهذه المفاتيح"
+  },
+  "codesAddButton": {
+    "message": "إضافة"
+  },
+  "codesNoneFound": {
+    "message": "لم يُعثر على أي مفتاح في هذا النص."
+  },
+  "codesAdded": {
+    "message": "تمت إضافة $1 من المفاتيح."
+  },
+  "codesAllKnown": {
+    "message": "كل هذه المفاتيح كانت مدرجة بالفعل."
+  },
+  "remove": {
+    "message": "إزالة"
+  },
+  "untitledGame": {
+    "message": "لعبة بلا عنوان"
+  },
+  "deadlineBefore": {
+    "message": "استخدمه قبل $1"
+  },
+  "deadlineExpired": {
+    "message": "انتهت صلاحيته منذ $1"
+  },
+  "deadlineLastDay": {
+    "message": "آخر يوم: $1"
+  },
+  "deadlineDaysLeft": {
+    "message": "بقي $1 من الأيام، قبل $2"
+  },
+  "claimAllDone": {
+    "message": "تم: استلام $1، وبقي لك $2."
+  },
+  "footPaused": {
+    "message": "يستريح الاستلام بين الجولات حتى لا يبدأ من جديد في كل صفحة."
+  },
+  "footIdle": {
+    "message": "افتح متجراً: يبدأ الاستلام من تلقاء نفسه."
+  },
+  "diagnostics": {
+    "message": "التشخيص"
+  },
+  "verdictClaimed": {
+    "message": "تم الاستلام"
+  },
+  "verdictRedeemed": {
+    "message": "أُضيفت إلى GOG"
+  },
+  "verdictAlreadyRedeemed": {
+    "message": "الرمز مستخدم"
+  },
+  "verdictCodePending": {
+    "message": "رمز للاستبدال"
+  },
+  "verdictCodeCopied": {
+    "message": "تم نسخ الرمز"
+  },
+  "verdictNeedsLink": {
+    "message": "حساب يجب ربطه"
+  },
+  "verdictNeedsLogin": {
+    "message": "يلزم تسجيل الدخول"
+  },
+  "verdictChallenge": {
+    "message": "أكّد بنفسك"
+  },
+  "verdictSkipped": {
+    "message": "تم التخطي"
+  },
+  "verdictBadUrl": {
+    "message": "الصفحة غير موجودة"
+  },
+  "verdictFailed": {
+    "message": "فشل"
+  },
+  "verdictExpired": {
+    "message": "انتهى العرض"
+  },
+  "verdictUpcoming": {
+    "message": "لم يُفتح بعد"
+  },
+  "verdictUndetermined": {
+    "message": "غير واضح، تُرك كما هو"
+  },
+  "verdictQuota": {
+    "message": "بلغ حد المتجر"
+  },
+  "reasonAlreadyOwned": {
+    "message": "مملوكة"
+  },
+  "reasonAlreadyClaimed": {
+    "message": "تم استلامها سابقاً"
+  },
+  "reasonStop": {
+    "message": "تمت المقاطعة"
+  },
+  "notifyOneTitle": {
+    "message": "مجاني: $1"
+  },
+  "notifyDigestTitle": {
+    "message": "ألعاب مجانية بانتظارك: $1"
+  },
+  "notifyEndingTitle": {
+    "message": "ينتهي قريباً: $1"
+  },
+  "notifyEndingBody": {
+    "message": "المتبقي $1 لاستلامها."
+  },
+  "notifyOneStore": {
+    "message": "مجاني على $1"
+  },
+  "notifyOneStoreLeft": {
+    "message": "مجاني على $1 · المتبقي $2"
+  },
+  "notifyManyTitle": {
+    "message": "تم رصد ألعاب مجانية: $1"
+  },
+  "incidentOneTitle": {
+    "message": "هناك عطل ما"
+  },
+  "incidentManyTitle": {
+    "message": "مشكلات تحتاج إلى نظرة: $1"
+  },
+  "notifyActionClaim": {
+    "message": "استلام"
+  },
+  "notifyActionSnooze": {
+    "message": "لاحقاً"
+  },
+  "notifyActionJournal": {
+    "message": "فتح السجل"
+  },
+  "healthStalled": {
+    "message": "توقفت المراقبة في الخلفية عن العمل منذ $1."
+  },
+  "healthMuted": {
+    "message": "نظامك يحجب إشعارات هذه الإضافة."
+  },
+  "notifyManyBody": {
+    "message": "$1 و$2 أخرى"
+  },
+  "notifyClaimedOne": {
+    "message": "تم استلام اللعبة"
+  },
+  "notifyClaimedMany": {
+    "message": "الألعاب المستلمة: $1"
+  },
+  "notifyChallengeTitle": {
+    "message": "عرض واحد يحتاج إليك"
+  },
+  "notifyChallengeBody": {
+    "message": "تحدٍّ أمني يمنع الاستلام. تُرك التبويب مفتوحاً."
+  },
+  "keepableOnlyLabel": {
+    "message": "الألعاب التي فيها ما يُحتفظ به فقط"
+  },
+  "keepableOnlyHint": {
+    "message": "يتخطى الألعاب المجانية دائماً والهدايا الدائمة: لا شيء للاستلام"
+  },
+  "emergency": {
+    "message": "إيقاف طارئ"
+  },
+  "emergencyHint": {
+    "message": "يوقف كل نقرة وكل تبويب في الخلفية فوراً. لا يضيع شيء: يبقى الكتالوج ورموزك في مكانها."
+  },
+  "stopAll": {
+    "message": "إيقاف الكل"
+  },
+  "stoppedBanner": {
+    "message": "تم الإيقاف. لا تنقر الإضافة على أي شيء."
+  },
+  "resume": {
+    "message": "استئناف"
+  },
+  "waitingOnYou": {
+    "message": "بانتظارك"
+  },
+  "horizonUnknown": {
+    "message": "بلا تاريخ انتهاء"
+  },
+  "horizonToday": {
+    "message": "ينتهي اليوم"
+  },
+  "horizonWeek": {
+    "message": "هذا الأسبوع"
+  },
+  "horizonLater": {
+    "message": "لاحقاً"
+  },
+  "changedSome": {
+    "message": "$1 جديد منذ آخر نظرة لك"
+  },
+  "changedNone": {
+    "message": "لا جديد. آخر فحص $1."
+  },
+  "alreadyYours": {
+    "message": "ملكك على $1 منذ $2"
+  },
+  "dropUnsupported": {
+    "message": "افتحها بنفسك"
+  },
+  "dropUnknownStore": {
+    "message": "لم يُتعرّف على المتجر"
+  },
+  "dropDisabled": {
+    "message": "المتجر متوقف"
+  },
+  "dropBelow": {
+    "message": "دون الحد الذي حددته"
+  },
+  "dropNoWorth": {
+    "message": "السعر غير معروف"
+  },
+  "dropNothingToKeep": {
+    "message": "مجانية على أي حال، لا شيء للاستلام"
+  },
+  "dropAlreadyOwned": {
+    "message": "أصبحت ملكك"
+  },
+  "dropExtra": {
+    "message": "إضافة (DLC) أو محتوى داخل اللعبة"
+  },
+  "dropExcluded": {
+    "message": "العنوان في قائمة «لا أبداً» الخاصة بك"
+  },
+  "dropNoPage": {
+    "message": "لا توجد صفحة للفتح"
+  },
+  "neverThis": {
+    "message": "غير مهتم — لا تستلم هذه اللعبة أبداً"
+  },
+  "undoNever": {
+    "message": "لن تُستلم $1 بعد الآن."
+  },
+  "retryNow": {
+    "message": "إعادة المحاولة"
+  },
+  "copyReport": {
+    "message": "تقرير"
+  },
+  "reportCopied": {
+    "message": "تم النسخ"
+  },
+  "copyReportHint": {
+    "message": "انسخ تقريراً عن هذا الفشل: ما أظهرته الصفحة، للصقه في رسالة"
+  },
+  "autTitle": {
+    "message": "الاستقلالية"
+  },
+  "autOn": {
+    "message": "يستلم تلقائياً"
+  },
+  "autPartial": {
+    "message": "يستلم تلقائياً، مع قيود"
+  },
+  "autOff": {
+    "message": "لا يستلم تلقائياً"
+  },
+  "autWhyOff": {
+    "message": "الاستلام التلقائي متوقف."
+  },
+  "autWhyStopped": {
+    "message": "الإيقاف الطارئ مفعّل."
+  },
+  "autWhyClosed": {
+    "message": "يجب أن يبقى Chrome مفتوحاً: إذن العمل في الخلفية متوقف."
+  },
+  "autWhySessions": {
+    "message": "لم يتم تسجيل الدخول: $1."
+  },
+  "autWhyChallenges": {
+    "message": "طلب $1 تحققاً بشرياً. لا تحلّه الإضافة أبداً."
+  },
+  "autCounts": {
+    "message": "آخر $1 أيام: $2 بالمراقبة، و$3 بطلبك."
+  },
+  "skipNeedsBaseLabel": {
+    "message": "تخطَّ الإضافات (DLC) إذا لم أكن أملك اللعبة الأساسية"
+  },
+  "skipNeedsBaseHint": {
+    "message": "بلا محاولات ولا استعلامات ولا تنبيهات، ومخفية من القائمة. فقط بعد استيراد مكتبة Steam الخاصة بك."
+  },
+  "dropNeedsBase": {
+    "message": "تحتاج إلى اللعبة الأساسية"
+  },
+  "minScoreLabel": {
+    "message": "الحد الأدنى لتقييم Steam"
+  },
+  "minScoreValue": {
+    "message": "$1 % إيجابي"
+  },
+  "minScoreOff": {
+    "message": "بلا"
+  },
+  "minScoreHint": {
+    "message": "لا تُستلم اللعبة التي تقل عن هذا التقييم تلقائياً، لكنها تبقى في القائمة مع سببها ويمكن استلامها بنقرة واحدة. إن كان عدد المراجعات أقل من 20 فلا يُعتدّ بالتقييم."
+  },
+  "skipAdultLabel": {
+    "message": "تخطَّ المحتوى للبالغين"
+  },
+  "skipAdultHint": {
+    "message": "محتوى جنسي للبالغين فقط أو عري متكرر، كما تذكره صفحة Steam. لا تُتخطى أبداً لعبة لا تقول Steam عنها شيئاً."
+  },
+  "skipTagsLabel": {
+    "message": "وسوم يجب تجنبها"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "الوصول المبكر"
+  },
+  "tagPresetHorror": {
+    "message": "رعب"
+  },
+  "tagPresetGore": {
+    "message": "عنف دموي"
+  },
+  "tagPresetAnime": {
+    "message": "أنمي"
+  },
+  "tagPresetVisualNovel": {
+    "message": "رواية بصرية"
+  },
+  "tagPresetIdle": {
+    "message": "Idle / clicker"
+  },
+  "tagPresetGambling": {
+    "message": "القمار"
+  },
+  "dropLowScore": {
+    "message": "تقييم Steam دون حدك الأدنى"
+  },
+  "dropAdult": {
+    "message": "محتوى للبالغين"
+  },
+  "dropTag": {
+    "message": "وسم تتجنبه"
+  },
+  "claimAnywayTitle": {
+    "message": "استلمها على أي حال"
+  },
+  "welcomeTitle": {
+    "message": "أهلاً بك: ثلاث خطوات ثم يعمل من تلقاء نفسه"
+  },
+  "welcomeProgress": {
+    "message": "$1 من $2"
+  },
+  "welcomeStoresTitle": {
+    "message": "سجّل الدخول إلى متاجرك"
+  },
+  "welcomeStoresHint": {
+    "message": "يستلم بجلساتك أنت: لا يغادر شيء متصفحك. سجّل الدخول ثم افحص."
+  },
+  "welcomeTestTitle": {
+    "message": "اختبار دون استلام أي شيء"
+  },
+  "welcomeTestHint": {
+    "message": "يفتح صفحة لعبة مجانية في كل متجر ويبحث عن الزر الذي سينقر عليه. لا يُنقر شيء."
+  },
+  "welcomeTestResult": {
+    "message": "$1 من $2 متاجر جاهزة"
+  },
+  "welcomeTestAttention": {
+    "message": "للمراجعة: $1. راجع الإعدادات."
+  },
+  "welcomeTestNone": {
+    "message": "لا توجد لعبة مجانية للفتح الآن. حاول مجدداً عندما يعرض متجر واحدة."
+  },
+  "welcomeFirstTitle": {
+    "message": "استلم أول لعبة لك"
+  },
+  "welcomeFirstHint": {
+    "message": "يستلم ما هو مجاني الآن في المتاجر التي سجّلت الدخول إليها."
+  },
+  "welcomeFirstDone": {
+    "message": "في مكتبتك: $1"
+  },
+  "welcomeAllDone": {
+    "message": "كل شيء جاهز: تراقب الإضافة الآن من تلقاء نفسها."
+  },
+  "welcomeClose": {
+    "message": "تخطي الدليل"
+  },
+  "welcomeFinish": {
+    "message": "اكتمل كل شيء"
+  },
+  "tallyBestMonth": {
+    "message": "أفضل شهر: $1 بقيمة $2"
+  },
+  "tallyMainStore": {
+    "message": "غالباً $1"
+  },
+  "journalTitle": {
+    "message": "سجل المراقبة"
+  },
+  "journalSub": {
+    "message": "آخر 500 شيء فعلته المراقبة، محفوظة عبر إعادات التشغيل. يأخذ service worker معه وحدة التحكم عند توقفه، لذا هذا هو الأثر الوحيد الذي يبقى بعد الليل."
+  },
+  "journalInfo": {
+    "message": "معلومات"
+  },
+  "journalWarn": {
+    "message": "تحذيرات"
+  },
+  "journalError": {
+    "message": "أخطاء"
+  },
+  "journalLevelAll": {
+    "message": "الكل"
+  },
+  "journalLevelWarn": {
+    "message": "التحذيرات والأخطاء"
+  },
+  "journalLevelError": {
+    "message": "الأخطاء فقط"
+  },
+  "journalSearch": {
+    "message": "بحث"
+  },
+  "journalRefresh": {
+    "message": "تحديث"
+  },
+  "journalCopy": {
+    "message": "نسخ"
+  },
+  "journalCopied": {
+    "message": "تم النسخ"
+  },
+  "journalCopyFailed": {
+    "message": "تم رفض النسخ"
+  },
+  "journalDownload": {
+    "message": "تنزيل"
+  },
+  "journalClear": {
+    "message": "مسح"
+  },
+  "journalWhen": {
+    "message": "متى"
+  },
+  "journalLevel": {
+    "message": "المستوى"
+  },
+  "journalWhat": {
+    "message": "ماذا حدث"
+  },
+  "journalEmpty": {
+    "message": "لم يُسجَّل شيء بعد. تكتب المراقبة هنا عند كل استيقاظ."
+  },
+  "journalNoMatch": {
+    "message": "لا يوجد إدخال يطابق هذا المرشّح."
+  },
+  "journalNote": {
+    "message": "أرفق الملف الذي نزّلته بتقرير الخطأ: يُقرأ بترتيب وقوع الأحداث."
+  },
+  "historyTitle": {
+    "message": "المحفوظات"
+  },
+  "historySub": {
+    "message": "ما مرّ من عروض، استُلم أو فات. يُجمَّد عند انتهاء كل عرض، فيبقى بعد تنظيف الكتالوج."
+  },
+  "historyTaken": {
+    "message": "استُلمت"
+  },
+  "historyMissed": {
+    "message": "فاتت"
+  },
+  "historyUnknown": {
+    "message": "غير واضح"
+  },
+  "historySearch": {
+    "message": "ابحث عن عنوان"
+  },
+  "historyRefresh": {
+    "message": "تحديث"
+  },
+  "historyDownload": {
+    "message": "تنزيل CSV"
+  },
+  "historyGame": {
+    "message": "اللعبة"
+  },
+  "historyStore": {
+    "message": "المتجر"
+  },
+  "historyOutcome": {
+    "message": "النتيجة"
+  },
+  "historyRate": {
+    "message": "$1% من العروض المحكوم عليها انتهت في حسابك. الفائت: بقيمة $2."
+  },
+  "historyRateNone": {
+    "message": "لم ينتهِ شيء بعد. عد عندما يأخذ عرض مجراه كاملاً."
+  },
+  "historyEmpty": {
+    "message": "لم ينتهِ أي عرض منذ تثبيت هذا الإصدار."
+  },
+  "historyNoMatch": {
+    "message": "لا يوجد إدخال يطابق هذه المرشّحات."
+  },
+  "historyNote": {
+    "message": "للقراءة فقط. يُحتفظ بآخر 1000 عرض انتهى."
+  },
+  "historyRecurring": {
+    "message": "ما يعود"
+  },
+  "historyRecurringSub": {
+    "message": "عناوين رأتها هذه الإضافة معروضة أكثر من مرة. هذه يمكنك انتظارها بدل شرائها."
+  },
+  "historyTimes": {
+    "message": "المرات"
+  },
+  "historyLastSeen": {
+    "message": "آخر ظهور"
+  },
+  "openJournal": {
+    "message": "سجل المراقبة"
+  },
+  "navJournal": {
+    "message": "السجل"
+  },
+  "dashboardOpen": {
+    "message": "فتح بالحجم الكامل في تبويب"
+  },
+  "dashboardTitle": {
+    "message": "Free Games — لوحة المعلومات"
+  },
+  "openHistory": {
+    "message": "المحفوظات"
+  },
+  "canaryStreak": {
+    "message": "إخفاقات متتالية: $1"
+  },
+  "canaryAck": {
+    "message": "تمت المشاهدة"
+  },
+  "canaryHint": {
+    "message": "على الأرجح غيّر هذا المتجر صفحته. يُعاد الاستلام بفواصل متزايدة؛ وتذكر الرسالة أعلاه ما لم يجده المحرك."
+  },
+  "teachAsk": {
+    "message": "أي زر كان يجب النقر عليه؟"
+  },
+  "teachRefused": {
+    "message": "هذا النص يذكر مالاً. لا يمكن تعلّمه."
+  },
+  "teachLearned": {
+    "message": "تم التعلّم: $1."
+  },
+  "teachForget": {
+    "message": "انسَ"
+  },
+  "syncCodesLabel": {
+    "message": "نسخ احتياطي لرموزي المعلّقة"
+  },
+  "syncCodesHint": {
+    "message": "ينسخها إلى حساب متصفحك لتعود عند إعادة التثبيت. لا يُنسخ شيء آخر."
+  },
+  "syncCodesState": {
+    "message": "رموز محفوظة احتياطياً: $1"
+  },
+  "syncCodesEmpty": {
+    "message": "لم يُحفظ شيء احتياطياً بعد."
+  },
+  "syncLibraryLabel": {
+    "message": "التعرّف على ألعابي المستلمة على أجهزتي الأخرى"
+  },
+  "syncLibraryHint": {
+    "message": "ينسخ اسم كل لعبة مستلمة ومتجرها إلى حساب متصفحك، حتى لا يعيد حاسوب آخر فتح ما استُلم بالفعل. فعّله على كل حاسوب؛ وإيقافه يحذف النسخة."
+  },
+  "syncLibraryState": {
+    "message": "ألعاب مشاركة مع أجهزتك الأخرى: $1"
+  },
+  "syncLibraryEmpty": {
+    "message": "لم يُشارك شيء بعد."
+  },
+  "syncUnavailable": {
+    "message": "لا يتوفر في هذا المتصفح تخزين للمزامنة."
+  },
+  "durationSeconds": {
+    "message": "$1 ث"
+  },
+  "sentinelTitle": {
+    "message": "المراقبة الاحتياطية"
+  },
+  "sentinelSub": {
+    "message": "فشل مصدر واحد أو أكثر من مصادر الاكتشاف ثلاث مرات متتالية. ما دام هذا التبويب مفتوحاً يعيد المحاولة وفق ساعة موثوقة — وهو ما لا تستطيعه المراقبة في الخلفية لأن المصدر ينام ساعات بعد ثلاثة إخفاقات. أغلق التبويب فيعود كل شيء إلى طبيعته."
+  },
+  "sentinelWhy": {
+    "message": "لماذا هذا التبويب مفتوح"
+  },
+  "sentinelJournal": {
+    "message": "ما تفعله المراقبة"
+  },
+  "sentinelNote": {
+    "message": "لا يصبح هذا أبداً الوضع الافتراضي. لا شيء هنا يوقف المراقبة العادية، وإغلاق التبويب — أو المتصفح كله — لا يترك شيئاً يحتاج إلى تنظيف."
+  },
+  "sentinelTryNow": {
+    "message": "إعادة المحاولة الآن"
+  },
+  "sentinelClose": {
+    "message": "إغلاق"
+  },
+  "sentinelTrying": {
+    "message": "جارٍ إعادة المحاولة…"
+  },
+  "sentinelNextTry": {
+    "message": "المحاولة التالية بعد $1"
+  },
+  "sentinelAttempts": {
+    "message": "محاولات منذ الفتح: $1"
+  },
+  "sentinelRecovered": {
+    "message": "عاد $1 للعمل. المراقبة العادية تكفي مجدداً — يمكنك إغلاق هذا التبويب."
+  },
+  "sentinelNothingFailing": {
+    "message": "لا يفشل أي مصدر. لا شيء يُفرض ولا شيء يُطلب."
+  },
+  "sentinelStillFailing": {
+    "message": "إخفاقات متتالية: $1"
+  },
+  "sentinelBack": {
+    "message": "عاد للعمل"
+  },
+  "sentinelLastSuccess": {
+    "message": "آخر نجاح: $1"
+  },
+  "sentinelNeverSucceeded": {
+    "message": "لم ينجح بعد قط."
+  },
+  "openSentinel": {
+    "message": "المراقبة الاحتياطية"
+  },
+  "sentinelBanner": {
+    "message": "$1 يفشل باستمرار"
+  },
+  "sentinelBannerHint": {
+    "message": "بعد ثلاثة إخفاقات ينام المصدر ساعات. يعيد التبويب الاحتياطي المحاولة وأنت تتابع."
+  },
+  "openCollection": {
+    "message": "مجموعتي"
+  },
+  "collectionTitle": {
+    "message": "مجموعتي"
+  },
+  "collectionSub": {
+    "message": "كل ما تملكه على Steam وGOG وEpic، مقروءاً بجلستك أنت وللقراءة فقط، إضافةً إلى ما استلمته الإضافة. لا يغادر شيء متصفحك، ولا يُقرأ شيء حتى تطلب."
+  },
+  "collectionTitles": {
+    "message": "العناوين"
+  },
+  "collectionDuplicates": {
+    "message": "في عدة متاجر"
+  },
+  "collectionClaimed": {
+    "message": "استلمتها الإضافة"
+  },
+  "collectionSearch": {
+    "message": "ابحث عن لعبة"
+  },
+  "collectionAllStores": {
+    "message": "كل المتاجر"
+  },
+  "collectionKindLabel": {
+    "message": "النوع"
+  },
+  "collectionKindGames": {
+    "message": "الألعاب"
+  },
+  "collectionKindDlc": {
+    "message": "DLC"
+  },
+  "collectionKindAll": {
+    "message": "الكل"
+  },
+  "collectionSortLabel": {
+    "message": "الترتيب"
+  },
+  "collectionSortTitle": {
+    "message": "حسب العنوان"
+  },
+  "collectionSortSince": {
+    "message": "الأحدث أولاً"
+  },
+  "collectionSortStores": {
+    "message": "في أكبر عدد من المتاجر"
+  },
+  "collectionDuplicatesOnly": {
+    "message": "المكرّرات فقط"
+  },
+  "collectionImportAll": {
+    "message": "استيراد الكل"
+  },
+  "collectionImport": {
+    "message": "استيراد"
+  },
+  "collectionReimport": {
+    "message": "استيراد مجدداً"
+  },
+  "collectionImporting": {
+    "message": "جارٍ الاستيراد…"
+  },
+  "collectionBusy": {
+    "message": "هناك استيراد قيد التنفيذ."
+  },
+  "collectionCopyReport": {
+    "message": "نسخ التقرير"
+  },
+  "collectionReportCopied": {
+    "message": "تم النسخ"
+  },
+  "collectionCopyFailed": {
+    "message": "تم رفض النسخ"
+  },
+  "collectionSignIn": {
+    "message": "تسجيل الدخول"
+  },
+  "collectionNever": {
+    "message": "لم يُستورد قط"
+  },
+  "collectionStateOk": {
+    "message": "تم استيراد $1"
+  },
+  "collectionStateLoggedOut": {
+    "message": "لم تسجّل الدخول: سجّل الدخول ثم استورد مجدداً."
+  },
+  "collectionStateShape": {
+    "message": "استجابة غير متوقعة: انسخ التقرير وأرسله، فسيقول ما الذي تغيّر."
+  },
+  "collectionStateError": {
+    "message": "فشل: $1"
+  },
+  "collectionStateStale": {
+    "message": "انقطع الاستيراد: استورد مجدداً."
+  },
+  "collectionKept": {
+    "message": "لا تزال القائمة من $1 معروضة."
+  },
+  "collectionAmazonState": {
+    "message": "فقط ما استلمته الإضافة: مكتبة Amazon نفسها لم تُقرأ بعد."
+  },
+  "collectionColTitle": {
+    "message": "اللعبة"
+  },
+  "collectionColStores": {
+    "message": "المتاجر"
+  },
+  "collectionColSince": {
+    "message": "منذ"
+  },
+  "collectionEmpty": {
+    "message": "لا شيء بعد: استورد متجراً من الأعلى."
+  },
+  "collectionNoMatch": {
+    "message": "لا توجد لعبة مطابقة."
+  },
+  "collectionNote": {
+    "message": "Steam: الألعاب التي تملكها وأسماؤها العلنية. GOG: قائمة ألعاب حسابك. Epic: سجل طلباتك بما فيها الألعاب المجانية (تظهر الإضافة DLC هناك كأنها لعبة). العنوان الموجود في متجرين تتم مطابقته بالاسم: هذا تلميح لا دليل، ولا شيء يستخدمه لاتخاذ قرار الاستلام. أما ما يقول المتجر إنك تملكه فيمنع إعادة فتح عرضه: بالمعرّف الدقيق، لا بالاسم أبداً."
+  },
+  "mirrorRead": {
+    "message": "قراءة وقت اللعب على Steam"
+  },
+  "mirrorReading": {
+    "message": "جارٍ قراءة وقت لعبك على Steam..."
+  },
+  "mirrorDenied": {
+    "message": "تم رفض الإذن. لم يُقرأ شيء."
+  },
+  "mirrorDone": {
+    "message": "تمت قراءة $1 من الألعاب."
+  },
+  "mirrorFailed": {
+    "message": "تعذّرت القراءة: $1"
+  },
+  "bridgeSend": {
+    "message": "إرسال إلى الجسر المحلي"
+  },
+  "bridgeSending": {
+    "message": "جارٍ الإرسال إلى الجسر المحلي..."
+  },
+  "bridgeDenied": {
+    "message": "تم رفض الإذن. لم يُرسل شيء."
+  },
+  "bridgeDone": {
+    "message": "كُتب في $1"
+  },
+  "bridgeFailed": {
+    "message": "تعذّر الوصول إلى الجسر: $1"
+  },
+  "backlogColStatus": {
+    "message": "قائمة الانتظار"
+  },
+  "backlogFilterLabel": {
+    "message": "التصفية حسب حالة قائمة الانتظار"
+  },
+  "backlogAll": {
+    "message": "أي حالة"
+  },
+  "backlogUntouched": {
+    "message": "غير محدد"
+  },
+  "backlogToTry": {
+    "message": "للتجربة"
+  },
+  "backlogPlaying": {
+    "message": "ألعبها"
+  },
+  "backlogDone": {
+    "message": "أنهيتها"
+  },
+  "backlogDropped": {
+    "message": "تركتها"
+  },
+  "backlogSurprise": {
+    "message": "اختر لي واحدة"
+  },
+  "backlogNothingToTry": {
+    "message": "لم يُعلَّم شيء للتجربة بعد."
+  },
+  "backlogPicked": {
+    "message": "الليلة: $1"
+  },
+  "collectionUntitled": {
+    "message": "بلا عنوان (#$1)"
+  },
+  "collectionClaimedTag": {
+    "message": "استلمتها الإضافة"
+  },
+  "collectionLaunch": {
+    "message": "تشغيل في Steam"
+  },
+  "steamAutoLabel": {
+    "message": "Steam أيضاً"
+  },
+  "steamAutoHint": {
+    "message": "متوقف افتراضياً: اتفاقية Steam تمنع ذلك"
+  },
+  "steamAutoWarn": {
+    "message": "تمنع اتفاقية المشترك في Steam (القسم 4.C) النصوص البرمجية التي تتفاعل مع Steam، ويمكن لـ Valve إغلاق الحساب بسبب ذلك دون إشعار (4.D). لا تضيف الإضافة إلا العروض التي تصنّفها Steam نفسها مجانية للاحتفاظ بها، واحداً في كل دورة وببطء، لكن الخطر يبقى كاملاً ويشمل حساب Steam بأكمله."
+  },
+  "steamAutoAccept": {
+    "message": "فعّل على أي حال"
+  },
+  "steamAutoCancel": {
+    "message": "إلغاء"
+  },
+  "storeSteamAuto": {
+    "message": "تلقائي، على مسؤوليتك"
+  },
+  "sessionsCheck": {
+    "message": "فحص الجلسات"
+  },
+  "sessionsChecking": {
+    "message": "جارٍ الفحص..."
+  },
+  "sessionsChecked": {
+    "message": "تم الفحص $1"
+  },
+  "sessionsNever": {
+    "message": "لم يُفحص قط"
+  },
+  "sessionIn": {
+    "message": "مسجّل الدخول"
+  },
+  "sessionOut": {
+    "message": "مسجّل الخروج"
+  },
+  "sessionUnknown": {
+    "message": "غير معروف"
+  },
+  "sessionNever": {
+    "message": "لم يُفحص بعد"
+  },
+  "sessionSignIn": {
+    "message": "تسجيل الدخول"
+  },
+  "densityLabel": {
+    "message": "الكثافة"
+  },
+  "densityCosy": {
+    "message": "مريحة"
+  },
+  "densityCompact": {
+    "message": "مضغوطة"
+  },
+  "dryRunButton": {
+    "message": "اختبار الاستلام"
+  },
+  "dryRunRunning": {
+    "message": "جارٍ الاختبار..."
+  },
+  "dryRunHint": {
+    "message": "يفتح في الخلفية صفحة لعبة مجانية من كل متجر ويتحقق من أن الإضافة تجد الزر الصحيح هناك. لا يُنقر شيء."
+  },
+  "dryRunWhen": {
+    "message": "اختُبر $1"
+  },
+  "dryRunNever": {
+    "message": "لم يُختبر قط"
+  },
+  "dryRunStopped": {
+    "message": "الإيقاف الطارئ مفعّل: لم يُفتح شيء."
+  },
+  "dryRunNoStore": {
+    "message": "لا متجر للاختبار: لا يُستلم تلقائياً أي من المتاجر التي تتابعها."
+  },
+  "dryStateReady": {
+    "message": "تم العثور على الزر"
+  },
+  "dryStateOwned": {
+    "message": "تم التعرّف على الصفحة"
+  },
+  "dryStateLogin": {
+    "message": "يلزم تسجيل الدخول"
+  },
+  "dryStateChallenge": {
+    "message": "فحص الروبوت"
+  },
+  "dryStateNoButton": {
+    "message": "لا يوجد زر"
+  },
+  "dryStateRefused": {
+    "message": "مرفوض"
+  },
+  "dryStateWrongPage": {
+    "message": "صفحة خاطئة"
+  },
+  "dryStateNothing": {
+    "message": "لا شيء للاختبار"
+  },
+  "dryStateError": {
+    "message": "فشل الاختبار"
+  },
+  "dryStateRunning": {
+    "message": "جارٍ الاختبار..."
+  },
+  "dryTextReady": {
+    "message": "كان سيُنقر على «$1» في $2."
+  },
+  "dryTextOwned": {
+    "message": "$1 موجودة بالفعل في مكتبتك، وتقول الصفحة ذلك كما هو متوقع."
+  },
+  "dryTextLogin": {
+    "message": "سجّل الدخول إلى هذا المتجر ثم أعد الاختبار."
+  },
+  "dryTextChallenge": {
+    "message": "يعرض المتجر فحصاً أمنياً: افتحه مرة بنفسك."
+  },
+  "dryTextNoButton": {
+    "message": "لا يوجد زر معروف في صفحة $1. على الأرجح غيّر المتجر صفحته."
+  },
+  "dryTextRefused": {
+    "message": "سترفض الفحوصات الأمنية الزر «$1»."
+  },
+  "dryTextWrongPage": {
+    "message": "رابط $1 لا يؤدي إلى صفحة المتجر."
+  },
+  "dryTextNothing": {
+    "message": "لا توجد لعبة مجانية في هذا المتجر الآن."
+  },
+  "dryTextError": {
+    "message": "لم يكتمل الاختبار: $1"
+  },
+  "dryErrorNoAnswer": {
+    "message": "لم تردّ الصفحة."
+  },
+  "dryErrorLoad": {
+    "message": "لم تكتمل الصفحة في التحميل."
+  },
+  "dryErrorSteamAge": {
+    "message": "يسأل Steam عن عمرك. افتح الصفحة مرة بنفسك."
+  },
+  "dryErrorEngineAbsent": {
+    "message": "لم تبدأ الإضافة في الصفحة."
+  },
+  "dryErrorEngineSilent": {
+    "message": "لم تردّ الإضافة في الصفحة."
+  },
+  "drySeen": {
+    "message": "الأزرار المرصودة: $1"
+  },
+  "justNow": {
+    "message": "الآن"
+  },
+  "recapLabel": {
+    "message": "ملخص مساء الخميس"
+  },
+  "recapHint": {
+    "message": "مرة في الأسبوع، بعد ألعاب Epic الجديدة: ما استُلم وما بقي لك وما فات"
+  },
+  "phoneRecapLabel": {
+    "message": "وملخص مساء الخميس أيضاً"
+  },
+  "recapTitle": {
+    "message": "أسبوعك من الألعاب المجانية"
+  },
+  "recapTitleOne": {
+    "message": "أسبوعك: تم استلام لعبة واحدة"
+  },
+  "recapTitleMany": {
+    "message": "أسبوعك: الألعاب المستلمة: $1"
+  },
+  "recapClaimed": {
+    "message": "المستلم: $1"
+  },
+  "recapClaimedWorth": {
+    "message": "المستلم: $1 (بقيمة $2)"
+  },
+  "recapManual": {
+    "message": "لتستلمها بنفسك: $1"
+  },
+  "recapMissed": {
+    "message": "الفائت: $1"
+  },
+  "recapNext": {
+    "message": "قريباً: $1"
+  },
+  "wishGogTitle": {
+    "message": "في قائمة أمنياتك على GOG: احذفها من هناك، وإلا ستعود عند الاستيراد التالي"
+  },
+  "cmdOpenPopup": {
+    "message": "فتح الإضافة"
+  },
+  "cmdOpenDashboard": {
+    "message": "فتح لوحة المعلومات"
+  },
+  "cmdCheckNow": {
+    "message": "البحث عن ألعاب مجانية"
+  },
+  "shortcutsHint": {
+    "message": "تعمل من أي صفحة في المتصفح. يجري الفحص في الخلفية: تصل الألعاب الجديدة كإشعارات."
+  },
+  "shortcutsEdit": {
+    "message": "تغيير الاختصارات"
+  },
+  "shortcutNone": {
+    "message": "غير محدد"
+  },
+  "shortcutsCount": {
+    "message": "المفعّل: $1"
+  },
+  "phoneServiceLabel": {
+    "message": "الخدمة"
+  },
+  "phoneUrlLabelDiscord": {
+    "message": "عنوان webhook في Discord"
+  },
+  "phoneTokenLabelTelegram": {
+    "message": "رمز البوت (من @BotFather)"
+  },
+  "phoneChatLabel": {
+    "message": "الدردشة: معرّفك الرقمي أو @القناة"
+  },
+  "phoneSecretHintDiscord": {
+    "message": "إعدادات القناة، التكاملات، Webhooks، Webhook جديد، نسخ URL. كل من يعرف العنوان يستطيع النشر في القناة: أبقِه سرياً. لا يُرسل أي رمز استبدال أبداً."
+  },
+  "phoneSecretHintTelegram": {
+    "message": "أنشئ بوتاً عبر @BotFather، وأرسل إليه رسالة واحدة، ثم أدخل معرّفك (يعطيه @userinfobot). يبقى الرمز في هذا المتصفح. لا يُرسل أي رمز استبدال أبداً."
+  },
+  "phoneInvalidDiscord": {
+    "message": "عنوان غير صالح: يجب أن يكون https://discord.com/api/webhooks/…"
+  },
+  "phoneInvalidTelegram": {
+    "message": "يلزم رمز البوت والدردشة معاً"
+  },
+  "phoneSentTo": {
+    "message": "تم إرسال الاختبار: انظر $1"
+  },
+  "chartTitle": {
+    "message": "الألعاب المستلمة شهراً بشهر"
+  },
+  "chartTable": {
+    "message": "عرض كجدول"
+  },
+  "chartOne": {
+    "message": "لعبة واحدة"
+  },
+  "chartMany": {
+    "message": "$1 من الألعاب"
+  },
+  "chartWorth": {
+    "message": "بقيمة $1"
+  },
+  "chartMonth": {
+    "message": "الشهر"
+  },
+  "chartGames": {
+    "message": "الألعاب"
+  },
+  "chartValue": {
+    "message": "القيمة"
+  },
+  "codeRemindTitleOne": {
+    "message": "رمز $1 يُستخدم $2"
+  },
+  "codeRemindTitleMany": {
+    "message": "رموز يُنصح باستخدامها قريباً: $1"
+  },
+  "codeRemindToday": {
+    "message": "اليوم"
+  },
+  "codeRemindTomorrow": {
+    "message": "قبل الغد"
+  },
+  "codeRemindDays": {
+    "message": "خلال $1 من الأيام"
+  },
+  "codeRemindLine": {
+    "message": "$1: استبدله في $2 قبل $3"
+  },
+  "codeRemindWhere": {
+    "message": "الرمز موجود في تبويب الرموز."
+  },
+  "codeRemindWhereMany": {
+    "message": "الرموز موجودة في تبويب الرموز."
+  },
+  "shortcutsInPopup": {
+    "message": "في النافذة المنبثقة:"
+  },
+  "importRestoredAll": {
+    "message": "تمت الاستعادة: $1 من الألعاب المستلمة، و$2 من الرموز، وأُضيفت $3 من الأمنيات. أما الباقي فكان هنا بالفعل."
+  },
+  "weekendsTitle": {
+    "message": "مجاني للتجربة نهاية هذا الأسبوع"
+  },
+  "weekendsOpen": {
+    "message": "فتح $1 على Steam"
+  },
+  "weekendsPrice": {
+    "message": "ثم $1"
+  },
+  "weekendsPriceDiscount": {
+    "message": "-$1% · $2"
+  },
+  "weekendsUntil": {
+    "message": "حتى $1"
+  },
+  "weekendsLabel": {
+    "message": "عطلات Steam المجانية"
+  },
+  "weekendsToggleHint": {
+    "message": "ألعاب تلعبها مجاناً لبضعة أيام. لا شيء للاحتفاظ به: تعرضها الإضافة ولا تستلمها."
+  },
+  "heroLabel": {
+    "message": "ما تم توفيره منذ البداية"
+  },
+  "heroGamesOne": {
+    "message": "تم استلام لعبة واحدة"
+  },
+  "heroGamesMany": {
+    "message": "الألعاب المستلمة: $1"
+  },
+  "heroGamesPriced": {
+    "message": "الألعاب المستلمة: $1، منها $2 بسعر معروف"
+  },
+  "heroThisMonth": {
+    "message": "+$1 هذا الشهر"
+  },
+  "autoBackupLabel": {
+    "message": "نسخ احتياطي أسبوعي تلقائي"
+  },
+  "autoBackupHint": {
+    "message": "يُحفظ في التنزيلات/free-games-claimer، ويُبقى على آخر 4 نسخ. يطلب من Chrome الوصول إلى التنزيلات."
+  },
+  "autoBackupState": {
+    "message": "آخر نسخة: $1 · ملفات محفوظة: $2"
+  },
+  "autoBackupNone": {
+    "message": "لا توجد نسخة احتياطية بعد."
+  },
+  "autoBackupFailed": {
+    "message": "فشلت المحاولة الأخيرة: $1. ستُعاد المحاولة بعد بضع ساعات."
+  },
+  "autoBackupDone": {
+    "message": "تم حفظ النسخة الاحتياطية: $1"
+  },
+  "autoBackupRunning": {
+    "message": "النسخة الاحتياطية الأولى…"
+  },
+  "autoBackupShow": {
+    "message": "إظهار الملف"
+  },
+  "steamScore1": {
+    "message": "سلبية للغاية"
+  },
+  "steamScore2": {
+    "message": "سلبية جداً"
+  },
+  "steamScore3": {
+    "message": "سلبية"
+  },
+  "steamScore4": {
+    "message": "سلبية في الغالب"
+  },
+  "steamScore5": {
+    "message": "متباينة"
+  },
+  "steamScore6": {
+    "message": "إيجابية في الغالب"
+  },
+  "steamScore7": {
+    "message": "إيجابية"
+  },
+  "steamScore8": {
+    "message": "إيجابية جداً"
+  },
+  "steamScore9": {
+    "message": "إيجابية للغاية"
+  },
+  "ratingShort": {
+    "message": "$1% إيجابية"
+  },
+  "ratingLong": {
+    "message": "$1 · $2%"
+  },
+  "ratingTitle": {
+    "message": "مراجعات Steam بكل اللغات: $1 — $2% من $3 مراجعة إيجابية"
+  },
+  "ratingLine": {
+    "message": "Steam: $1 ($2%)"
+  },
+  "ratingsLabel": {
+    "message": "تقييمات Steam"
+  },
+  "ratingsHint": {
+    "message": "ما يراه لاعبو Steam، بجانب كل لعبة مجانية وفي إشعارها، مع درجة «فخ أم صفقة جيدة؟» (من A إلى D) وأسبابها. تُقرأ من store.steampowered.com دون ملفات تعريف الارتباط."
+  },
+  "ctxWishMenu": {
+    "message": "أخبرني عندما تصبح هذه اللعبة مجانية"
+  },
+  "ctxWishAdded": {
+    "message": "تمت الإضافة إلى قائمة أمنياتك: $1"
+  },
+  "ctxWishAlready": {
+    "message": "موجودة بالفعل في قائمة أمنياتك: $1"
+  },
+  "ctxWishBody": {
+    "message": "ستُخطَر فور أن تصبح مجانية، في أي متجر تتابعه."
+  },
+  "ctxWishFreeNow": {
+    "message": "هي مجانية الآن على $1!"
+  },
+  "ctxWishFailTitle": {
+    "message": "لم يُعثر على اسم اللعبة"
+  },
+  "ctxWishFail": {
+    "message": "تعذّرت قراءة اسم اللعبة في هذه الصفحة. أضفها من النافذة المنبثقة."
+  },
+  "shareButton": {
+    "message": "نسخ القائمة"
+  },
+  "shareButtonTitle": {
+    "message": "انسخ الألعاب المعروضة مع روابطها للصقها في Discord أو WhatsApp أو أي مكان"
+  },
+  "shareHeader": {
+    "message": "ألعاب مجانية للاستلام — $1"
+  },
+  "shareUntil": {
+    "message": "حتى $1"
+  },
+  "shareNoEnd": {
+    "message": "بلا تاريخ انتهاء"
+  },
+  "shareUpcoming": {
+    "message": "قريباً:"
+  },
+  "shareFrom": {
+    "message": "من $1"
+  },
+  "shareWeekends": {
+    "message": "مجاني للتجربة نهاية هذا الأسبوع على Steam:"
+  },
+  "verdictNeedsBase": {
+    "message": "تتطلب اللعبة الأساسية"
+  },
+  "historyChipAll": {
+    "message": "الكل"
+  },
+  "historyRecurringNone": {
+    "message": "لم يعد أي عنوان بعد."
+  },
+  "vacationLabel": {
+    "message": "وضع الإجازة"
+  },
+  "vacationHint": {
+    "message": "يكتم الإشعارات والتنبيهات والهاتف؛ ويستمر الاستلام. عند عودتك تخبرك رسالة واحدة بما حدث."
+  },
+  "vacationDays": {
+    "message": "$1 من الأيام"
+  },
+  "vacationGo": {
+    "message": "ابدأ"
+  },
+  "vacationExtend": {
+    "message": "تمديد"
+  },
+  "vacationOn": {
+    "message": "في إجازة حتى $1: يستمر الاستلام بصمت."
+  },
+  "vacationBack": {
+    "message": "لقد عدت"
+  },
+  "vacationBackTitle": {
+    "message": "مرحباً بعودتك!"
+  },
+  "vacationBackTitleOne": {
+    "message": "مرحباً بعودتك: تم استلام لعبة واحدة أثناء غيابك"
+  },
+  "vacationBackTitleMany": {
+    "message": "مرحباً بعودتك: الألعاب المستلمة أثناء غيابك: $1"
+  },
+  "vacationBackNothing": {
+    "message": "لم يفتك شيء: لم يأتِ ولم يذهب أي عرض أثناء غيابك."
+  },
+  "omniDefault": {
+    "message": "ابحث عن «%s» في Free Games"
+  },
+  "omniFree": {
+    "message": "$1 — مجانية على $2 حتى $3"
+  },
+  "omniFreeNoEnd": {
+    "message": "$1 — مجانية على $2 الآن"
+  },
+  "omniSoon": {
+    "message": "$1 — مجانية على $2 من $3"
+  },
+  "omniClaimed": {
+    "message": "$1 — استُلمت على $2 في $3"
+  },
+  "omniClaimedNoDate": {
+    "message": "$1 — استُلمت على $2"
+  },
+  "omniOwned": {
+    "message": "$1 — موجودة بالفعل في مكتبتك على $2"
+  },
+  "omniWished": {
+    "message": "$1 — في قائمة أمنياتك: ستُخطَر"
+  },
+  "omniAlsoYours": {
+    "message": "أصبحت ملكك"
+  },
+  "relayTitle": {
+    "message": "الترحيل عبر الهاتف"
+  },
+  "relayIntro": {
+    "message": "يخبر تطبيق Android والإضافة أحدهما الآخر بما يستلمانه: أيهما كان مفعّلاً يستلم اللعبة، والآخر لا يعيد المحاولة. تشفير تام من طرف إلى طرف عبر ntfy — دون خادم من عندنا."
+  },
+  "relayPair": {
+    "message": "اقتران هاتفي"
+  },
+  "relayScanHint": {
+    "message": "في التطبيق: الإعدادات ← الترحيل مع الحاسوب ← مسح. لا توجد كاميرا صالحة؟ انسخ الرمز والصقه في التطبيق."
+  },
+  "relayQrLabel": {
+    "message": "رمز QR للاقتران"
+  },
+  "relayCopy": {
+    "message": "نسخ الرمز"
+  },
+  "relayCopied": {
+    "message": "تم نسخ الرمز. الصقه في التطبيق ثم احتفظ به لنفسك."
+  },
+  "relayDone": {
+    "message": "تم"
+  },
+  "relayShowAgain": {
+    "message": "إظهار رمز QR مجدداً"
+  },
+  "relayUnpair": {
+    "message": "إلغاء الاقتران"
+  },
+  "relayUnpairConfirm": {
+    "message": "انقر مجدداً لإلغاء الاقتران"
+  },
+  "relayUnpaired": {
+    "message": "تم إلغاء الاقتران. ألغِه في التطبيق أيضاً: لم يعد يسمع من هذا الحاسوب."
+  },
+  "relaySecretHint": {
+    "message": "الرمز هو مفتاح الترحيل: لا تشاركه. لا يُزامَن أبداً ولا يُدرج في نسخة احتياطية."
+  },
+  "relayPairedOn": {
+    "message": "تم الاقتران في $1."
+  },
+  "relaySeen": {
+    "message": "آخر رد من الهاتف: $1."
+  },
+  "relayNeverSeen": {
+    "message": "لم يرد الهاتف بعد: امسح الرمز في التطبيق."
+  },
+  "relayLastError": {
+    "message": "آخر مشكلة: $1."
+  },
+  "relayDenied": {
+    "message": "دون الوصول إلى ntfy.sh لا يمكن للترحيل أن يعمل."
+  },
+  "relayOnSay": {
+    "message": "مقترن"
+  },
+  "relayOffSay": {
+    "message": "متوقف"
+  },
+  "relayConfirmed": {
+    "message": "تم اقتران الهاتف: صارا يتحدثان معاً."
+  },
+  "guardHeading": {
+    "message": "أصبحت ملكك"
+  },
+  "guardIntro": {
+    "message": "الشراء هنا سيُنتج نسخة مكررة. لا تعرف الإضافة إلا ما استلمته وما استلمه الهاتف وما استوردته «مجموعتي»."
+  },
+  "guardClaimedOn": {
+    "message": "على $1 — استُلمت على $2"
+  },
+  "guardClaimedByPhone": {
+    "message": "على $1 — استلمها الهاتف على $2"
+  },
+  "guardOwnedSince": {
+    "message": "على $1 — في مكتبتك منذ $2"
+  },
+  "guardOwned": {
+    "message": "على $1 — في مكتبتك"
+  },
+  "guardSitesTitle": {
+    "message": "فحص التكرار."
+  },
+  "guardSitesHint": {
+    "message": "في صفحات ألعاب Epic وGOG وSteam تنبّه لافتة إلى أن اللعبة المدفوعة أصبحت ملكك في مكان آخر. وكذلك في هذه المتاجر:"
+  },
+  "guardDenied": {
+    "message": "دون الوصول إلى هذا المتجر لا يستطيع الفحص قراءة صفحاته."
+  },
+  "guardOn": {
+    "message": "$1: صفحات الألعاب تنبّه الآن إلى التكرار."
+  },
+  "timecodeLabel": {
+    "message": "أقرب انتهاء"
+  },
+  "timecodeDays": {
+    "message": "$1 ي"
+  },
+  "stampClaimed": {
+    "message": "تم الاستلام"
+  },
+  "phoneChallengeHere": {
+    "message": "انقر لإنهائها على الهاتف."
+  },
+  "phoneLastChanceTitle": {
+    "message": "الفرصة الأخيرة: $1"
+  },
+  "scanButton": {
+    "message": "هذه الصفحة"
+  },
+  "scanButtonTitle": {
+    "message": "الألعاب المذكورة في الصفحة المفتوحة وما تملكه منها"
+  },
+  "scanTitle": {
+    "message": "في هذه الصفحة"
+  },
+  "scanNone": {
+    "message": "لم يُتعرّف على أي لعبة في هذه الصفحة."
+  },
+  "scanBlocked": {
+    "message": "لا يمكن قراءة هذه الصفحة: إنها صفحة للمتصفح أو لمتجر الإضافات."
+  },
+  "scanFree": {
+    "message": "مجاني الآن"
+  },
+  "scanWished": {
+    "message": "في الأمنيات"
+  },
+  "scanUnknown": {
+    "message": "ليست ملكك"
+  },
+  "scanOwned": {
+    "message": "أصبحت ملكك"
+  },
+  "scanWish": {
+    "message": "أمنية"
+  },
+  "scanOpen": {
+    "message": "الصفحة"
+  },
+  "scanClaim": {
+    "message": "استلام"
+  },
+  "scanFromText": {
+    "message": "مذكورة في النص"
+  },
+  "dlcTitle": {
+    "message": "إضافات DLC مجانية لألعاب Steam الخاصة بك"
+  },
+  "dlcHint": {
+    "message": "وُجدت في «مجموعتي». لا تضيفها Steam إلا من تطبيقها: في الصفحة، «تنزيل»."
+  },
+  "dlcFor": {
+    "message": "للعبة $1"
+  },
+  "dlcOpen": {
+    "message": "فتح"
+  },
+  "dlcOpenTitle": {
+    "message": "صفحة Steam: «تنزيل» يضيفها عبر تطبيق Steam"
+  },
+  "dlcHide": {
+    "message": "إخفاء"
+  },
+  "dlcFoundOne": {
+    "message": "إضافة DLC مجانية للعبة $1"
+  },
+  "dlcFoundMany": {
+    "message": "إضافات DLC مجانية لألعاب Steam الخاصة بك: $1"
+  },
+  "dlcFoundBody": {
+    "message": "$1 -- في النافذة المنبثقة، «إضافات DLC مجانية لألعاب Steam الخاصة بك»."
+  },
+  "dlcLabel": {
+    "message": "إضافات DLC مجانية لألعابي على Steam"
+  },
+  "dlcToggleHint": {
+    "message": "بحث رفيق بين ألعاب Steam في «مجموعتي»؛ تضيفها Steam من تطبيقها."
+  },
+  "yearButton": {
+    "message": "عامي كصورة"
+  },
+  "yearPick": {
+    "message": "السنة"
+  },
+  "yearTitle": {
+    "message": "$1 الخاص بي"
+  },
+  "yearSubtitle": {
+    "message": "في الألعاب المجانية"
+  },
+  "yearValueLabel": {
+    "message": "قيمة ما استُلم"
+  },
+  "yearGamesOne": {
+    "message": "لعبة واحدة"
+  },
+  "yearGamesMany": {
+    "message": "$1 من الألعاب"
+  },
+  "yearTop": {
+    "message": "الأغلى"
+  },
+  "yearBestMonth": {
+    "message": "أفضل شهر: $1، $2 من الألعاب"
+  },
+  "yearBestRated": {
+    "message": "الأعلى تقييماً: $1، $2 % على Steam"
+  },
+  "yearPhone": {
+    "message": "استلمها الهاتف: $1"
+  },
+  "yearFooter": {
+    "message": "استُلمت بواسطة Free Games Auto-Claimer"
+  },
+  "yearDownload": {
+    "message": "تنزيل"
+  },
+  "yearCopy": {
+    "message": "نسخ الصورة"
+  },
+  "yearCopied": {
+    "message": "تم نسخ الصورة"
+  },
+  "yearCopyFailed": {
+    "message": "تعذّر النسخ: نزّلها بدلاً من ذلك"
+  },
+  "yearEmpty": {
+    "message": "لم تُستلم أي لعبة في تلك السنة."
+  },
+  "wishesTitle": {
+    "message": "أمنياتك"
+  },
+  "oddsHint": {
+    "message": "فرص أن تصبح مجانية: تقدير مبني على ما رأته الإضافة والناشر وصفحة Steam. وليس وعداً."
+  },
+  "oddsHigh": {
+    "message": "فرص جيدة"
+  },
+  "oddsMedium": {
+    "message": "بعض الفرص"
+  },
+  "oddsLow": {
+    "message": "فرص ضئيلة"
+  },
+  "oddsUnknown": {
+    "message": "غير معروف"
+  },
+  "oddsF2p": {
+    "message": "مجانية بالفعل"
+  },
+  "oddsGivenBefore": {
+    "message": "وُزعت سابقاً $1 مرة"
+  },
+  "oddsGivenBeforeOn": {
+    "message": "وُزعت سابقاً $1 مرة، آخرها في $2 بتاريخ $3"
+  },
+  "oddsPublisherGave": {
+    "message": "وزّع $1 سابقاً $2 من الألعاب"
+  },
+  "oddsUnreleased": {
+    "message": "لم تصدر بعد"
+  },
+  "oddsRecent": {
+    "message": "صدرت منذ أقل من سنة"
+  },
+  "oddsOld": {
+    "message": "صدرت منذ $1 سنة"
+  },
+  "oddsExpensive": {
+    "message": "سعر القائمة مرتفع ($1)"
+  },
+  "oddsCheap": {
+    "message": "سعر القائمة معتدل ($1)"
+  },
+  "oddsFreeToPlay": {
+    "message": "هي مجانية اللعب بالفعل"
+  },
+  "wishRemove": {
+    "message": "إزالة من الأمنيات"
+  },
+  "wishesMore": {
+    "message": "+ $1 أخرى، في لوحة المعلومات"
+  },
+  "oddsPending": {
+    "message": "لم تُقرأ صفحة Steam بعد"
+  },
+  "oddsNotOnSteam": {
+    "message": "لم تُوجد على Steam بهذا الاسم"
+  },
+  "backlogNotForMe": {
+    "message": "ليست لي"
+  },
+  "tonightTitle": {
+    "message": "الليلة ألعب…"
+  },
+  "tonightHint": {
+    "message": "لعبة واحدة من كومة ألعابك التي لم تُشغّل، بحسب الوقت المتاح لك: تُختار بتقييم Steam والصيغة التي يمنحها لها لاعبو Steam، وبحسب Steam Deck إن طلبت."
+  },
+  "tonightTimeLabel": {
+    "message": "الليلة لدي"
+  },
+  "tonightHour": {
+    "message": "ساعة واحدة"
+  },
+  "tonightEvening": {
+    "message": "أمسية"
+  },
+  "tonightWeekend": {
+    "message": "عطلة نهاية الأسبوع"
+  },
+  "tonightAny": {
+    "message": "أي مدة"
+  },
+  "tonightDeckOnly": {
+    "message": "على Steam Deck"
+  },
+  "tonightKicker": {
+    "message": "الليلة"
+  },
+  "tonightLaunch": {
+    "message": "تشغيل في Steam"
+  },
+  "tonightOpen": {
+    "message": "عرض الصفحة"
+  },
+  "tonightPlaying": {
+    "message": "أنا ألعبها"
+  },
+  "tonightPlayingTitle": {
+    "message": "تُعلَّم «ألعبها» في «مجموعتي»."
+  },
+  "tonightAnother": {
+    "message": "أخرى"
+  },
+  "tonightOther": {
+    "message": "اختيار لعبة أخرى"
+  },
+  "tonightNotForMe": {
+    "message": "ليست لي"
+  },
+  "tonightNotForMeTitle": {
+    "message": "لن تُقترح مجدداً. يمكن التراجع في «مجموعتي»."
+  },
+  "tonightStarted": {
+    "message": "استمتع! هي «ألعبها» في «مجموعتي»."
+  },
+  "tonightDropped": {
+    "message": "لن تُقترح «$1» مجدداً."
+  },
+  "tonightWrapped": {
+    "message": "شاهدتها كلها: نبدأ من جديد."
+  },
+  "tonightEmptyFilter": {
+    "message": "لا شيء في كومتك يناسب: جرّب وقتاً آخر، أو دون Steam Deck أو اللعب الجماعي."
+  },
+  "tonightReading": {
+    "message": "ستُقرأ صفحتها على Steam في الجولة التالية: التقييم والصيغة وSteam Deck."
+  },
+  "tonightToTry": {
+    "message": "وضعتها «للتجربة»"
+  },
+  "tonightNever": {
+    "message": "لم تُشغَّل قط، بحسب Steam"
+  },
+  "tonightShort": {
+    "message": "قصيرة، بحسب لاعبي Steam"
+  },
+  "tonightSessions": {
+    "message": "جلسات قصيرة"
+  },
+  "tonightLong": {
+    "message": "رحلة طويلة"
+  },
+  "tonightRating": {
+    "message": "$1% إيجابية على Steam"
+  },
+  "tonightDeckVerified": {
+    "message": "موثّقة على Steam Deck"
+  },
+  "tonightDeckPlayable": {
+    "message": "قابلة للعب على Steam Deck"
+  },
+  "tonightLabel": {
+    "message": "الليلة ألعب…"
+  },
+  "tonightToggleHint": {
+    "message": "يقرأ دون ملفات تعريف الارتباط التقييم والصيغة وحالة Steam Deck لألعاب كومتك."
+  },
+  "stampOwned": {
+    "message": "أصبحت ملكك"
+  },
+  "stampSkipped": {
+    "message": "تم التخطي"
+  },
+  "stampFailed": {
+    "message": "فشل"
+  },
+  "stampWaiting": {
+    "message": "بالانتظار"
+  },
+  "stampMissed": {
+    "message": "فاتت"
+  },
+  "stampUnknown": {
+    "message": "غير متأكد"
+  },
+  "tonightCoopOnly": {
+    "message": "مع الآخرين"
+  },
+  "tonightCoop": {
+    "message": "قابلة للعب مع الآخرين"
+  },
+  "notifySecondChanceTitle": {
+    "message": "فرصة ثانية: $1"
+  },
+  "notifySecondChanceLine": {
+    "message": "لم تحصل عليها في $1 ($2)."
+  },
+  "tagSecondChance": {
+    "message": "فرصة ثانية"
+  },
+  "tagForYou": {
+    "message": "لك"
+  },
+  "tasteLine": {
+    "message": "قريبة من ذوقك: $1."
+  },
+  "tasteLineBare": {
+    "message": "قريبة من ذوقك."
+  },
+  "tonightTaste": {
+    "message": "لعبة من نوعك: $1"
+  },
+  "tonightTasteBare": {
+    "message": "لعبة من نوعك"
+  },
+  "tasteLabel": {
+    "message": "ذوقك"
+  },
+  "tasteHint": {
+    "message": "يرصد العروض الشبيهة بالألعاب التي تحبها (الأكثر لعباً وما أنهيته وما أجّلته)، اعتماداً على وسوم لاعبي Steam. يُقرأ دون ملفات تعريف الارتباط: أرقام الألعاب فقط."
+  },
+  "tgBtnGame": {
+    "message": "عرض اللعبة"
+  },
+  "tgBtnRedeem": {
+    "message": "استبدال الرمز"
+  },
+  "tgBtnOpen": {
+    "message": "فتح الصفحة"
+  },
+  "tasteQuietLabel": {
+    "message": "الهدوء الذكي"
+  },
+  "tasteQuietHint": {
+    "message": "اللعبة الجديدة التي لا تناسب ذوقك تنتظر الملخص اليومي بدل أن تُصدر إشعاراً. أمنياتك وفرصك الثانية وما يناسب ذوقك تُصدر إشعاراً فوراً؛ وعند الشك يُصدر إشعاراً. يتطلب «ذوقك»."
+  },
+  "sessionAutoLabel": {
+    "message": "فحص تسجيلات الدخول تلقائياً"
+  },
+  "sessionAutoHint": {
+    "message": "كل 4 ساعات، في الخلفية. بالنسبة إلى Steam وEpic تُفتح صفحة الحساب لحظات في نافذة مصغّرة: لا يُنقر شيء."
+  },
+  "engNotifyLearned": {
+    "message": "تم تعلّم «$1» على $2: ستُعاد محاولة الاستلام."
+  },
+  "notifyTeachTitle": {
+    "message": "أرِني الزر"
+  },
+  "notifyTeachBody": {
+    "message": "لم أتعرّف على الزر: الصفحة مفتوحة. انقر عليه مرة واحدة، أو قل إنك تملك اللعبة بالفعل. لن أسأل مجدداً."
+  },
+  "teachBanner": {
+    "message": "Free Games Claimer: لم أتعرّف على الزر الذي يستلم اللعبة. انقر عليه مرة وسأتذكره — أو أخبرني أنك تملكها بالفعل أو أنها لم تعد مجانية."
+  },
+  "verdictTeach": {
+    "message": "زر يجب أن تريني إياه"
+  },
+  "teachAnswerOwned": {
+    "message": "أملكها بالفعل"
+  },
+  "teachAnswerGone": {
+    "message": "لم تعد مجانية"
+  },
+  "verdictOwned": {
+    "message": "أصبحت ملكك"
+  },
+  "verdictGone": {
+    "message": "لم يبقَ ما يُستلم"
+  },
+  "bargainGradeA": {
+    "message": "صفقة حقيقية"
+  },
+  "bargainGradeB": {
+    "message": "صفقة جيدة"
+  },
+  "bargainGradeC": {
+    "message": "تمعّن جيداً"
+  },
+  "bargainGradeD": {
+    "message": "ليست صفقة حقيقية"
+  },
+  "bargainGradeNone": {
+    "message": "غير مقيّمة"
+  },
+  "bargainTitle": {
+    "message": "فخ أم صفقة جيدة؟ $1: $2"
+  },
+  "bargainLine": {
+    "message": "الحكم $1: $2. $3"
+  },
+  "bargainFreeForever": {
+    "message": "مجانية دائماً على أي حال: لا مكسب."
+  },
+  "bargainDemo": {
+    "message": "نسخة تجريبية أو اختبار، وليست اللعبة الكاملة."
+  },
+  "bargainNotAGame": {
+    "message": "ليست لعبة (موسيقى أو فيديو أو إعلان)."
+  },
+  "bargainRatedHigh": {
+    "message": "تقييمها مرتفع جداً على Steam ($1% من $2 مراجعة)."
+  },
+  "bargainRatedGood": {
+    "message": "تقييمها جيد على Steam ($1% من $2 مراجعة)."
+  },
+  "bargainRatedMixed": {
+    "message": "مراجعات متباينة على Steam ($1% من $2 مراجعة)."
+  },
+  "bargainRatedLow": {
+    "message": "تقييمها ضعيف على Steam ($1% من $2 مراجعة)."
+  },
+  "bargainFewReviews": {
+    "message": "لا يوجد على Steam سوى $1 مراجعة: التقييم غير موثوق."
+  },
+  "bargainValueConfirmed": {
+    "message": "القيمة مؤكدة: $1."
+  },
+  "bargainValueSmall": {
+    "message": "قيمة صغيرة: $1."
+  },
+  "bargainValueUnconfirmed": {
+    "message": "القيمة يذكرها موقع طرف ثالث ($1)، وغير مؤكدة."
+  },
+  "bargainInflated": {
+    "message": "قيمة مضخّمة: المعلن $1، لكنها $2 على Steam."
+  },
+  "bargainNeedsBase": {
+    "message": "تتطلب «$1» وأنت لا تملكها."
+  },
+  "bargainNeedsBaseBare": {
+    "message": "تتطلب اللعبة الأساسية وأنت لا تملكها."
+  },
+  "bargainNeedsBaseUnknown": {
+    "message": "تتطلب اللعبة الأساسية؛ لم تُستورد مكتبة Steam الخاصة بك فلا يمكن التحقق."
+  },
+  "bargainBaseOwned": {
+    "message": "أنت تملك اللعبة الأساسية."
+  },
+  "bargainExtra": {
+    "message": "محتوى مرتبط بلعبة وليس لعبة."
+  },
+  "bargainNoData": {
+    "message": "المعلومات غير كافية للحكم."
+  },
+  "heroVerified": {
+    "message": "مؤكدة: $1"
+  },
+  "heroUnverified": {
+    "message": "بانتظار التأكيد: $1"
+  },
+  "heroTrimmed": {
+    "message": "مُستبعدة (مضخّمة): $1"
+  },
+  "heroExcluded": {
+    "message": "$1 مجانية على أي حال، لم تُحتسب"
+  },
+  "heroVerifiedTitle": {
+    "message": "مؤكدة: السعر من المتجر نفسه أو تمت مقارنته بسعر Steam. بانتظار التأكيد: يذكره موقع طرف ثالث دون دليل. مُستبعدة: مقدار ما تتجاوزه القيمة المضخّمة لسعر Steam."
+  },
+  "botHelp": {
+    "message": "أستجيب لـ: status · games · claim all · pause 3 (وضع الإجازة، بالأيام) · resume · why <اللعبة> · tonight · stop. لا أعطي أبداً رموز استبدال أو رموز وصول أو كلمات مرور."
+  },
+  "botUnknown": {
+    "message": "لم أفهم. اكتب «help» لعرض القائمة."
+  },
+  "botStale": {
+    "message": "كنت متوقفاً عندما كتبت (كان ذلك قبل $1). لا أنفّذ أمراً بهذا القِدم: أرسله مجدداً إن كان لا يزال مهماً."
+  },
+  "botSlowDown": {
+    "message": "أوامر كثيرة في ساعة واحدة: آخذ استراحة."
+  },
+  "botError": {
+    "message": "لم أستطع تنفيذ ذلك. التفاصيل في سجل الإضافة."
+  },
+  "botStatusGames": {
+    "message": "ألعاب مجانية الآن: $1، منها $2 أستطيع استلامها بنفسي."
+  },
+  "botStatusNone": {
+    "message": "لا شيء مجاني الآن في المتاجر التي أتابعها."
+  },
+  "botStatusLast": {
+    "message": "آخر فحص: قبل $1."
+  },
+  "botStatusNever": {
+    "message": "لم تعمل المراقبة بعد."
+  },
+  "botStatusStopped": {
+    "message": "الإيقاف الطارئ مفعّل: لا أستلم شيئاً. اكتب «resume» للمتابعة."
+  },
+  "botStatusAuto": {
+    "message": "الاستلام التلقائي متوقف في الإعدادات."
+  },
+  "botStatusVacation": {
+    "message": "وضع الإجازة حتى $1: أبقى صامتاً وأواصل الاستلام."
+  },
+  "botStatusIncidents": {
+    "message": "حوادث مفتوحة: $1 — افتح لوحة المعلومات لرؤيتها."
+  },
+  "botGamesHeader": {
+    "message": "مجاني الآن:"
+  },
+  "botGameLine": {
+    "message": "• $1 — $2 — المتبقي $3"
+  },
+  "botGamesMore": {
+    "message": "… و$1 أخرى."
+  },
+  "botClaimStart": {
+    "message": "بدء استلام $1 من الألعاب…"
+  },
+  "botClaimNothing": {
+    "message": "لا شيء أستطيع استلامه بنفسي الآن."
+  },
+  "botClaimStopped": {
+    "message": "الإيقاف الطارئ مفعّل: لم يُستلم شيء. اكتب «resume» للمتابعة."
+  },
+  "botClaimDone": {
+    "message": "تم: استُلم $1، وبقي $2 لإعادة المحاولة."
+  },
+  "botPauseBad": {
+    "message": "كم يوماً؟ مثلاً «pause 3» (من 1 إلى 60)."
+  },
+  "botPauseDone": {
+    "message": "وضع الإجازة لمدة $1 من الأيام، حتى $2. أبقى صامتاً لكنني أواصل الاستلام. اكتب «resume» للعودة مبكراً."
+  },
+  "botResumeDone": {
+    "message": "عاد كل شيء إلى طبيعته: انتهى وضع الإجازة."
+  },
+  "botResumeStop": {
+    "message": "تم الاستئناف: أُلغي الإيقاف الطارئ."
+  },
+  "botResumeNothing": {
+    "message": "لا شيء للاستئناف: لا إجازة ولا إيقاف طارئ."
+  },
+  "botStopDone": {
+    "message": "إيقاف طارئ: لا استلام بعد الآن، وأُغلقت التبويبات المُدارة. اكتب «resume» للمتابعة."
+  },
+  "botWhyAsk": {
+    "message": "أي لعبة؟ مثلاً «why Hades»."
+  },
+  "botWhyNone": {
+    "message": "لا أرى عرضاً حالياً يشبه «$1»."
+  },
+  "botWhyOwned": {
+    "message": "«$1» موجودة بالفعل في مكتبتك ($2، على $3)."
+  },
+  "botWhyHeader": {
+    "message": "«$1» ($2):"
+  },
+  "botWhyEnds": {
+    "message": "ينتهي بعد $1."
+  },
+  "botWhyDrop": {
+    "message": "لا أستلمها بنفسي: $1."
+  },
+  "botWhyVerdict": {
+    "message": "آخر محاولة: $1."
+  },
+  "botWhyBackoff": {
+    "message": "سأعيد المحاولة بعد $1."
+  },
+  "botWhyWaiting": {
+    "message": "هي في قائمة الانتظار: سأستلمها في الجولة التالية."
+  },
+  "botTonight": {
+    "message": "الليلة: $1"
+  },
+  "botTonightNone": {
+    "message": "لا شيء في كومتك يناسب (استورد «مجموعتي» لأعرفها)."
+  },
+  "phoneBotLabel": {
+    "message": "البوت يرد على رسائلي"
+  },
+  "phoneBotHint": {
+    "message": "اكتب «help» للبوت. يقرأ رسائلك كل دقيقة ما دام الحاسوب يعمل والمتصفح مفتوحاً، ولا يرد إلا عليك أنت، في محادثة خاصة. لا تستخدمه في مجموعة."
+  },
+  "phoneBotListening": {
+    "message": "البوت يستمع · آخر قراءة $1"
+  },
+  "phoneBotWaiting": {
+    "message": "سيبدأ البوت الاستماع خلال دقيقة."
+  },
+  "phoneBotFailed": {
+    "message": "لا يستطيع البوت القراءة ($1) · $2"
+  },
+  "phoneBotGroup": {
+    "message": "لا يرد البوت إلا في محادثة خاصة: استخدم رقمك أنت، لا رقم مجموعة أو قناة."
+  },
+  "ledgerTitle": {
+    "message": "السجل الدفتري"
+  },
+  "ledgerHint": {
+    "message": "سجل لما استلمته الإضافة: يحمل كل سطر بصمة (SHA-256) السطر الذي قبله، فيظهر أي تعديل أو حذف لسطر. إنه سجلّي أنا، وليس إيصالاً موقّعاً من متجر: لا يثبت شيئاً لطرف ثالث. دوّن بصمة الرأس في مكان آخر لكشف حذف الأسطر الأخيرة أيضاً."
+  },
+  "ledgerCount": {
+    "message": "$1 من الأسطر · بصمة الرأس $2"
+  },
+  "ledgerEmpty": {
+    "message": "السجل الدفتري فارغ: يمتلئ مع كل لعبة تُستلم."
+  },
+  "ledgerVerify": {
+    "message": "التحقق من السلسلة"
+  },
+  "ledgerOk": {
+    "message": "السلسلة سليمة: $1 من الأسطر، بصمة الرأس $2."
+  },
+  "ledgerBad": {
+    "message": "السلسلة مكسورة عند السطر $1: $2."
+  },
+  "ledgerReasonHash": {
+    "message": "عُدّل هذا السطر"
+  },
+  "ledgerReasonPrev": {
+    "message": "حُذف سطر أو أُضيف أو نُقل قبله"
+  },
+  "ledgerReasonN": {
+    "message": "الترقيم معطوب"
+  },
+  "ledgerReasonHead": {
+    "message": "لم تعد بصمة الرأس هي المعلنة"
+  },
+  "ledgerExport": {
+    "message": "تصدير السجل الدفتري"
+  },
+  "ledgerCheckFile": {
+    "message": "فحص ملف"
+  },
+  "ledgerFileOk": {
+    "message": "الملف سليم: $1 من الأسطر، بصمة الرأس $2."
+  },
+  "ledgerFileInLive": {
+    "message": "هذه البصمة موجودة في السجل الحالي: لم تُعَد كتابة أي شيء منذ ذلك الحين."
+  },
+  "ledgerFileNotInLive": {
+    "message": "هذه البصمة غير موجودة في السجل الحالي: أُعيدت كتابته، أو أن هذا الملف من سجل آخر."
+  },
+  "ledgerFileBad": {
+    "message": "ملف غير قابل للقراءة أو سلسلة مكسورة ($1)."
+  },
+  "libWatchLabel": {
+    "message": "راقب مكتبتي (مرة في الشهر)"
+  },
+  "libWatchHint": {
+    "message": "يعيد قراءة مجموعة Steam وGOG وEpic التي استوردتها بالفعل (بجلستك) ويخبرك إن لم تعد لعبة استلمتها فيها: سحب من المتجر أو استرداد أو عنوان مختلف، ولا أستطيع القول أيها. قراءتان بينهما يوم قبل أي تنبيه."
+  },
+  "libWatchState": {
+    "message": "آخر قراءة: $1 · التالية: $2"
+  },
+  "libWatchNever": {
+    "message": "لم تُقرأ بعد."
+  },
+  "libWatchNeedsImport": {
+    "message": "استورد مجموعتك أولاً («مجموعتي»): تعيد المراقبة قراءة ما استوردته بالفعل."
+  },
+  "libWatchPending": {
+    "message": "للتأكيد عند القراءة التالية: $1"
+  },
+  "libWatchLost": {
+    "message": "اختفت من مكتبتك: $1"
+  },
+  "libWatchTitleOne": {
+    "message": "لعبة استلمتها اختفت من مكتبتك"
+  },
+  "libWatchTitleMany": {
+    "message": "اختفت $1 ألعاب استلمتها من مكتبتك"
+  },
+  "libWatchLine": {
+    "message": "«$1» ($2)، استُلمت في $3"
+  },
+  "libWatchMore": {
+    "message": "… و$1 أخرى."
+  },
+  "libWatchWhy": {
+    "message": "إزالة من المتجر أو استرداد للمبلغ أو عنوان مختلف: افتح مكتبتك للتحقق."
+  },
+  "homeLabel": {
+    "message": "المنزل: Home Assistant"
+  },
+  "homeHint": {
+    "message": "يُرسَل كل لعبة جديدة وكل لعبة استُلمت وحالة «ألعاب بانتظار الاستلام» إلى Home Assistant لديك، لإضاءة مصباح أو تحديث مستشعر أو إعلان صوتي."
+  },
+  "homeUrlLabel": {
+    "message": "عنوان webhook"
+  },
+  "homeTest": {
+    "message": "إرسال اختبار"
+  },
+  "homeSent": {
+    "message": "أُرسل الاختبار: تحقق من سجل تتبع الأتمتة في Home Assistant"
+  },
+  "homeFailed": {
+    "message": "لم يُرسَل الاختبار: $1"
+  },
+  "homeDenied": {
+    "message": "رُفض الإذن: يبقى المنزل متوقفاً"
+  },
+  "homeInvalid": {
+    "message": "عنوان غير صالح: يجب أن يكون بالشكل http(s)://host:8123/api/webhook/id (http في الشبكة المحلية فقط)"
+  },
+  "homeLastOk": {
+    "message": "نجح آخر إرسال: $1"
+  },
+  "homeLastFailed": {
+    "message": "فشل آخر إرسال، $1: $2"
+  },
+  "homeSecretHint": {
+    "message": "عنوان webhook هو السر: اختر معرّفاً طويلاً. لا يُرسَل أبداً أي رمز استبدال ولا أي تفصيل من حسابك. أمثلة على الأتمتة: docs/home-assistant.md في المستودع."
+  },
+  "seasonsLabel": {
+    "message": "المواسم الكبرى: لعبة كل يوم"
+  },
+  "seasonsHint": {
+    "message": "خلال أسبوعي العطاء في نهاية العام، توزّع Epic لعبة كل يوم في الوقت نفسه. في هذين الأسبوعين تفحص المراقبة المتجر عند كل افتتاح، لا أيام الخميس فقط. يمكن تغيير التواريخ؛ ويتم تجاهل السنة."
+  },
+  "seasonsFrom": {
+    "message": "من"
+  },
+  "seasonsUntil": {
+    "message": "إلى"
+  },
+  "seasonsOn": {
+    "message": "الموسم جارٍ: يُفحص Epic كل يوم عند 11:00 بتوقيت نيويورك، حتى $1."
+  },
+  "seasonsSoon": {
+    "message": "الموسم القادم: من $1. حتى ذلك الحين لا يتغير شيء."
+  },
+  "reportIssue": {
+    "message": "أبلِغ"
+  },
+  "reportIssueHint": {
+    "message": "يفتح issue على GitHub مملوءاً مسبقاً بهذا التقرير. تقرؤه أولاً: لا يُرسَل شيء حتى تنقر على «Submit new issue»، والـ issue علني."
+  },
+  "hotteTitle": {
+    "message": "كيس الهدايا"
+  },
+  "hotteHint": {
+    "message": "تتحول الرموز المكررة إلى مخزون للإهداء. يُخرج «إهداء» الرمز من قائمة الاستبدال (فلا تستبدله الإضافة بنفسها) ويحفظه هنا مع رمز QR يمكن لصديق مسحه. الرمز يعمل لأي شخص يملكه: يبقى الكيس على هذا الحاسوب ولا يدخل أبداً في نسخة احتياطية ولا إشعار ولا ترحيل."
+  },
+  "hotteEmpty": {
+    "message": "الكيس فارغ. الرمز الذي لا تنوي استبداله يُوضَع هنا عبر «إهداء»."
+  },
+  "hotteGive": {
+    "message": "إهداء"
+  },
+  "hotteGiveHint": {
+    "message": "أخرج هذا الرمز من قائمة الاستبدال وضعه في الكيس لإهدائه"
+  },
+  "hotteDuplicate": {
+    "message": "على الأرجح هي لك بالفعل: اللعبة في سجلك أو مجموعتك في هذا المتجر."
+  },
+  "hotteShelved": {
+    "message": "«$1» في الكيس"
+  },
+  "hotteQrShow": {
+    "message": "رمز QR"
+  },
+  "hotteQrHide": {
+    "message": "إخفاء QR"
+  },
+  "hotteGiven": {
+    "message": "أُهدي"
+  },
+  "hotteNotGiven": {
+    "message": "للإهداء"
+  },
+  "hotteGivenOn": {
+    "message": "أُهدي في $1"
+  },
+  "hotteTakeBack": {
+    "message": "استرجاع"
+  },
+  "hotteTakeBackHint": {
+    "message": "أعد هذا الرمز إلى قائمة الاستبدال"
+  },
+  "preflightOneTitle": {
+    "message": "قبل توزيع Epic: شيء واحد للتحقق منه"
+  },
+  "preflightManyTitle": {
+    "message": "قبل توزيع Epic: $1 أشياء للتحقق منها"
+  },
+  "preflightSession": {
+    "message": "$1: لم تعد مسجّل الدخول. سجّل الدخول من جديد قبل التوزيع."
+  },
+  "preflightRelay": {
+    "message": "لم يُسمع من هاتفك على الترحيل منذ أكثر من 12 ساعة."
+  },
+  "preflightPhone": {
+    "message": "فشل آخر إرسال لتنبيه الهاتف: لن ينبّهك."
+  },
+  "preflightSetting": {
+    "message": "تحقق قبل توزيع Epic"
+  },
+  "preflightSettingHint": {
+    "message": "قبل الافتتاح بساعتين يفحص الجلسات والترحيل وتنبيه الهاتف، ولا يقول شيئاً إذا كان كل شيء سليماً."
+  },
+  "breatheLabel": {
+    "message": "التنفّس: تجنّب ساعات التحدّيات"
+  },
+  "breatheHint": {
+    "message": "عندما يمكن لعملية استلام أن تنتظر (العرض ينتهي بعد أكثر من يوم)، تنقلها الإضافة، بحد أقصى اثنتا عشرة ساعة، إلى ساعة وضع فيها المتجر أمامك تحدّيات أقل، بحسب ما لاحظته الإضافة بنفسها. لا استنتاج دون بيانات كافية؛ ولا أبداً لما طلبته بنفسك؛ ولا أبداً بعد نهاية العرض. ولا يُتجاوَز أي تحدٍّ أبداً."
+  },
+  "shieldHeadingWarn": {
+    "message": "تحذير: قد لا تكون هذه الصفحة ما تدّعيه"
+  },
+  "shieldHeadingDanger": {
+    "message": "صفحة مشبوهة: لا تُدخل أي كلمة مرور"
+  },
+  "shieldReasonTypo": {
+    "message": "العنوان $1 يقلّد عنوان $2 دون أن يكون هو."
+  },
+  "shieldReasonBrandInName": {
+    "message": "العنوان $1 يعيد استخدام اسم $2: ليس موقعه."
+  },
+  "shieldReasonSameName": {
+    "message": "العنوان $1 يحمل الاسم نفسه الذي يحمله $2 لكن تحت إضافة أخرى."
+  },
+  "shieldReasonFakeLogin": {
+    "message": "تطلب كلمة مرور وهي تقدّم نفسها على أنها $1."
+  },
+  "shieldReasonLure": {
+    "message": "تَعِد بهدايا مجانية (بطاقات وV-Bucks ومولّدات مفاتيح): وهذه علامة الاحتيال."
+  },
+  "shieldOfficial": {
+    "message": "المواقع الرسمية: $1."
+  },
+  "shieldLabel": {
+    "message": "درع الاحتيال"
+  },
+  "shieldHint": {
+    "message": "ينبّه عندما تنتحل صفحة صفة Epic أو Steam أو GOG: عنوان يقلّد العنوان الحقيقي، صفحة دخول مزيفة، وعود بالهدايا. يُحسب على جهازك ولا يُرسَل شيء. يطلب الوصول إلى كل المواقع؛ ويُزال عند إلغاء التحديد."
+  },
+  "shieldOn": {
+    "message": "الدرع الآن يراقب الصفحات التي تفتحها."
+  },
+  "shieldDenied": {
+    "message": "دون الوصول إلى المواقع لا يستطيع الدرع قراءة الصفحات. يبقى زر «هذه الصفحة» متاحاً."
+  },
+  "wishPricesLabel": {
+    "message": "أسعار الأمنيات"
+  },
+  "wishPricesHint": {
+    "message": "أفضل سعر حالي وأدنى سعر شوهد على الإطلاق لكل أمنية، مع المتجر. يُرسَل عنوان (أو معرّف Steam) كل أمنية إلى IsThereAnyDeal أو CheapShark. متوقف افتراضياً."
+  },
+  "itadKeyLabel": {
+    "message": "مفتاح IsThereAnyDeal (اختياري، شخصي)"
+  },
+  "itadKeyPlaceholder": {
+    "message": "الصق مفتاحك"
+  },
+  "itadKeyStored": {
+    "message": "حُفظ المفتاح (مخفي): الصق آخر لاستبداله"
+  },
+  "itadSave": {
+    "message": "حفظ"
+  },
+  "itadTest": {
+    "message": "جرّب المفتاح"
+  },
+  "itadClear": {
+    "message": "احذف المفتاح"
+  },
+  "itadCreate": {
+    "message": "أنشئ مفتاحاً"
+  },
+  "pricesRefresh": {
+    "message": "تحديث الأسعار"
+  },
+  "itadHelp": {
+    "message": "مع مفتاح تكون الأسعار من IsThereAnyDeal، باليورو (البلد المختار)، كما في التطبيق. دون مفتاح: CheapShark، الدولارات تُقرأ على أنها يورو بسعر الصرف اليوم (≈). المفتاح مجاني (isthereanydeal.com/apps/my/، للاستخدام الشخصي). يبقى على هذا الحاسوب: لا يدخل أبداً في نسخة احتياطية ولا يُرسَل إلى أي جهة سوى IsThereAnyDeal."
+  },
+  "itadSaved": {
+    "message": "حُفظ المفتاح."
+  },
+  "itadCleared": {
+    "message": "حُذف المفتاح."
+  },
+  "itadBadKey": {
+    "message": "شكل هذا المفتاح غير صحيح (حروف وأرقام وشرطات)."
+  },
+  "itadNoKey": {
+    "message": "لا يوجد مفتاح محفوظ."
+  },
+  "itadOk": {
+    "message": "المفتاح يعمل."
+  },
+  "itadRefused": {
+    "message": "IsThereAnyDeal يرفض هذا المفتاح."
+  },
+  "itadBusy": {
+    "message": "IsThereAnyDeal يطلب التمهّل: حاول مجدداً بعد بضع دقائق."
+  },
+  "itadNet": {
+    "message": "تعذّر الوصول إلى IsThereAnyDeal."
+  },
+  "itadUnexpected": {
+    "message": "ردّ غير متوقع من IsThereAnyDeal."
+  },
+  "priceSourceItad": {
+    "message": "مصدر الأسعار: IsThereAnyDeal (يورو)."
+  },
+  "priceSourceShark": {
+    "message": "مصدر الأسعار: CheapShark (الدولارات تُقرأ على أنها يورو بسعر الصرف اليوم)."
+  },
+  "priceKeyRefused": {
+    "message": "IsThereAnyDeal يرفض المفتاح المحفوظ: يتولى CheapShark الأمر."
+  },
+  "priceBest": {
+    "message": "أفضل سعر: $1 في $2"
+  },
+  "priceLow": {
+    "message": "الأدنى: $1"
+  },
+  "priceVia": {
+    "message": "السعر: $1"
+  },
+  "priceOpenDeal": {
+    "message": "عرض الصفقة"
+  },
+  "priceCredit": {
+    "message": "الأسعار مقدَّمة من $1."
+  },
+  "foldsCollapseAll": {
+    "message": "طيّ الكل"
+  },
+  "foldsExpandAll": {
+    "message": "توسيع الكل"
+  },
+  "horizonFold": {
+    "message": "طيّ مجموعة «$1»"
+  },
+  "horizonUnfold": {
+    "message": "توسيع مجموعة «$1»"
+  },
+  "diffHead": {
+    "message": "منذ آخر نجاح في هذا المتجر ($1):"
+  },
+  "diffWhere": {
+    "message": "الصفحة ليست في المكان نفسه: $1 ← $2"
+  },
+  "diffTitle": {
+    "message": "تغيّر عنوان الصفحة: «$1» ← «$2»"
+  },
+  "diffGone": {
+    "message": "جملة اختفت: «$1»"
+  },
+  "diffNew": {
+    "message": "جملة جديدة: «$1»"
+  },
+  "diffSame": {
+    "message": "لا فرق ظاهراً مع صفحة آخر نجاح: العطل على الأرجح في مكان آخر."
+  },
+  "diffRecovered": {
+    "message": "جاء نجاح بعد هذا الفشل: المتجر يعمل، وهذا العرض وحده هو العالق."
+  },
+  "passportToggle": {
+    "message": "جواز السفر"
+  },
+  "passportToggleHint": {
+    "message": "كل ما تعرفه الإضافة عن هذه اللعبة"
+  },
+  "passportOffered": {
+    "message": "معروضة من $1 إلى $2."
+  },
+  "passportSeen": {
+    "message": "شوهدت أول مرة في $1."
+  },
+  "passportEnded": {
+    "message": "انتهى العرض في $1."
+  },
+  "passportWorth": {
+    "message": "قيمتها $1."
+  },
+  "passportWorthStore": {
+    "message": "قيمتها $1، والسعر مقروء من المتجر."
+  },
+  "passportWorthAggregator": {
+    "message": "قيمتها $1، تقدير من متتبّع أسعار."
+  },
+  "passportTaken": {
+    "message": "أُضيفت إلى حسابك في $1."
+  },
+  "passportMissed": {
+    "message": "انتهى العرض دون أن تصل اللعبة إلى حسابك."
+  },
+  "passportUnknown": {
+    "message": "انتهى العرض ولا شيء يدل على وجود اللعبة في حسابك."
+  },
+  "passportVerdict": {
+    "message": "آخر حالة: $1."
+  },
+  "passportLedger": {
+    "message": "القيد رقم $1 في السجل الدفتري (البصمة $2…)."
+  },
+  "passportBacklog": {
+    "message": "في قائمة انتظارك: $1."
+  },
+  "passportNote": {
+    "message": "ملاحظتك: «$1»"
+  }
+}

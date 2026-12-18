@@ -1,0 +1,3464 @@
+{
+  "appName": {
+    "message": "Free Games Auto-Claimer"
+  },
+  "appDesc": {
+    "message": "Nájde bezplatné hry v Epic Games Store, GOG, Amazon Luna a Steam a získa ich za vás."
+  },
+  "workingLabel": {
+    "message": "Kontrola"
+  },
+  "tabsLabel": {
+    "message": "Zobrazenia"
+  },
+  "tabGames": {
+    "message": "Hry"
+  },
+  "tabCodes": {
+    "message": "Kódy"
+  },
+  "tabSettings": {
+    "message": "Nastavenia"
+  },
+  "searchPlaceholder": {
+    "message": "Hľadať podľa názvu alebo obchodu"
+  },
+  "sortLabel": {
+    "message": "Zoradiť podľa"
+  },
+  "sortEnding": {
+    "message": "Čoskoro sa končia"
+  },
+  "sortAdded": {
+    "message": "Najnovšie"
+  },
+  "sortWorth": {
+    "message": "Najhodnotnejšie"
+  },
+  "sortStore": {
+    "message": "Podľa obchodu"
+  },
+  "chipAll": {
+    "message": "Všetky"
+  },
+  "chipsLabel": {
+    "message": "Filtrovať podľa obchodu"
+  },
+  "freeNow": {
+    "message": "Zadarmo teraz"
+  },
+  "claimAll": {
+    "message": "Získať všetko"
+  },
+  "comingUp": {
+    "message": "Už čoskoro"
+  },
+  "alreadyClaimed": {
+    "message": "Už získané"
+  },
+  "resetLog": {
+    "message": "Začať odznova"
+  },
+  "resetLogHint": {
+    "message": "Vymaže tento zoznam. Znova sa zostaví pri vašej ďalšej návšteve každého obchodu: hry, ktoré už máte, sa vrátia ako „už získané“, nie ako zlyhania."
+  },
+  "undoResetLog": {
+    "message": "Zoznam bol vymazaný. Znova sa zostaví pri ďalšej návšteve obchodu."
+  },
+  "codesToRedeem": {
+    "message": "Kódy na uplatnenie"
+  },
+  "statusNeverRan": {
+    "message": "Sledovanie ešte nebežalo."
+  },
+  "statusChecked": {
+    "message": "Skontrolované $1"
+  },
+  "statusNext": {
+    "message": "ďalšie $1"
+  },
+  "ago": {
+    "message": "pred $1"
+  },
+  "inFuture": {
+    "message": "o $1"
+  },
+  "durationDaysHours": {
+    "message": "$1 d $2 h"
+  },
+  "durationHoursMinutes": {
+    "message": "$1 h $2"
+  },
+  "durationMinutes": {
+    "message": "$1 min"
+  },
+  "never": {
+    "message": "nikdy"
+  },
+  "checkNow": {
+    "message": "Skontrolovať teraz"
+  },
+  "checking": {
+    "message": "Kontrolujem..."
+  },
+  "emptyGames": {
+    "message": "Nič zadarmo sa nenašlo. Sledovanie beží samo a ozve sa vám."
+  },
+  "emptyGamesFiltered": {
+    "message": "Tomuto hľadaniu nezodpovedá žiadna ponuka."
+  },
+  "emptyCodes": {
+    "message": "Nič na uplatnenie. Kódy GOG a Microsoft získané v Lune sa objavia tu aj s termínom platnosti."
+  },
+  "emptyLog": {
+    "message": "Zatiaľ nič nezískané."
+  },
+  "emptySources": {
+    "message": "Zatiaľ nebol dopytovaný žiadny zdroj."
+  },
+  "noEndDate": {
+    "message": "bez dátumu konca"
+  },
+  "alreadyOwned": {
+    "message": "vlastníte"
+  },
+  "openOfferTitle": {
+    "message": "Otvoriť stránku ponuky"
+  },
+  "pinTitle": {
+    "message": "Ponechať navrchu"
+  },
+  "unpinTitle": {
+    "message": "Prestať ponechávať navrchu"
+  },
+  "wishTitle": {
+    "message": "Sledovať túto hru"
+  },
+  "unwishTitle": {
+    "message": "Prestať sledovať túto hru"
+  },
+  "wishSteamTitle": {
+    "message": "Je vo vašom zozname želaní v Steame: odstráňte ju tam, inak sa pri ďalšom importe vráti"
+  },
+  "claimThisTitle": {
+    "message": "Získať túto hneď"
+  },
+  "snoozeTitle": {
+    "message": "Odložiť na chvíľu"
+  },
+  "snoozedFor": {
+    "message": "pozastavené $1"
+  },
+  "alsoFreeOn": {
+    "message": "aj na $1"
+  },
+  "approxFrom": {
+    "message": "Prepočítané z $1 podľa kurzu ECB $2"
+  },
+  "upcomingUnannounced": {
+    "message": "Názov ešte nebol oznámený"
+  },
+  "mysteryGame": {
+    "message": "Tajomná hra $1"
+  },
+  "upcomingOpen": {
+    "message": "Otvoriť $1 v obchode"
+  },
+  "summary": {
+    "message": "Súhrn"
+  },
+  "foldTallyCount": {
+    "message": "Získané: $1"
+  },
+  "tallyNone": {
+    "message": "Zatiaľ nič nezískané."
+  },
+  "tallyOne": {
+    "message": "Získaná $1 hra"
+  },
+  "tallyMany": {
+    "message": "Získaných hier: $1"
+  },
+  "tallyValued": {
+    "message": ", z toho $1 so známou cenou: $2"
+  },
+  "foldTallyAlready": {
+    "message": "Už vaše: $1"
+  },
+  "tallyNoneTaken": {
+    "message": "Rozšírenie zatiaľ nič nezískalo"
+  },
+  "tallyAlready": {
+    "message": " · už vaše: $1"
+  },
+  "claimForMe": {
+    "message": "Získavať bezo mňa"
+  },
+  "foldClaimOn": {
+    "message": "autonómne"
+  },
+  "foldClaimOff": {
+    "message": "ručne"
+  },
+  "autonomousLabel": {
+    "message": "Získavať bezo mňa"
+  },
+  "autonomousHint": {
+    "message": "Otvorí kartu na pozadí a ponuku získa"
+  },
+  "minWorthLabel": {
+    "message": "Získavať len od"
+  },
+  "noThreshold": {
+    "message": "bez limitu"
+  },
+  "includeDlcLabel": {
+    "message": "Zahrnúť obsah do hier"
+  },
+  "includeDlcHint": {
+    "message": "Skiny, predmety a mena z agregátorov. DLC ponúkané Steamom, Epicom a GOG sa získavajú vždy."
+  },
+  "tagDlc": {
+    "message": "DLC"
+  },
+  "filtersPreview": {
+    "message": "Z $1 otvorených ponúk: $2 sa dá získať bez vás, $3 musíte vybaviť sami."
+  },
+  "filtersPreviewNone": {
+    "message": "Momentálne nie je otvorená žiadna ponuka."
+  },
+  "stores": {
+    "message": "Obchody"
+  },
+  "foldStoresCount": {
+    "message": "Sledované: $1"
+  },
+  "moreStores": {
+    "message": "Ďalšie obchody"
+  },
+  "moreStoresCount": {
+    "message": "Zapnuté: $1"
+  },
+  "moreStoresHint": {
+    "message": "Sledované a hlásené, no nikdy za vás nezískavané: pre tieto obchody neexistuje modul na získavanie."
+  },
+  "storeReady": {
+    "message": "pripravené"
+  },
+  "storeReadyCount": {
+    "message": "pripravené, získané: $1"
+  },
+  "storePaused": {
+    "message": "pozastavené $1"
+  },
+  "storeAutoOff": {
+    "message": "auto vypnuté"
+  },
+  "storeDetectOnly": {
+    "message": "len zisťovanie"
+  },
+  "storeOff": {
+    "message": "vypnuté"
+  },
+  "watch": {
+    "message": "Sledovanie na pozadí"
+  },
+  "foldSourcesCount": {
+    "message": "Zdrojov: $1"
+  },
+  "floorLabel": {
+    "message": "Minimum kontrol za deň"
+  },
+  "backgroundLabel": {
+    "message": "Sledovať aj po zatvorení prehliadača"
+  },
+  "backgroundGranted": {
+    "message": "Sledovanie pokračuje aj po zatvorení posledného okna, kým je počítač zapnutý."
+  },
+  "backgroundOffered": {
+    "message": "Sledovanie beží, iba kým je prehliadač otvorený. Zaškrtnite políčko vyššie, aby pokračovalo."
+  },
+  "backgroundUnsupported": {
+    "message": "Sledovanie beží, iba kým je prehliadač otvorený. Tento prehliadač to zmeniť neumožňuje."
+  },
+  "predictionTitle": {
+    "message": "Najbližších 24 hodín"
+  },
+  "predictionLearning": {
+    "message": "Ešte sa učí: potrebuje niekoľko ponúk od každého zdroja."
+  },
+  "predictionPeak": {
+    "message": "špička okolo $1"
+  },
+  "predictionNothing": {
+    "message": "do zajtra sa nič nečaká"
+  },
+  "predictionBandTitle": {
+    "message": "Najbližších 24 hodín. Čím jasnejší pruh, tým častejšie tento zdroj v danej hodine ponúka hry."
+  },
+  "now": {
+    "message": "teraz"
+  },
+  "plus24h": {
+    "message": "+24 h"
+  },
+  "notifications": {
+    "message": "Upozornenia"
+  },
+  "notifyModeLabel": {
+    "message": "Informovať ma"
+  },
+  "notifyEvery": {
+    "message": "O každej ponuke"
+  },
+  "notifyDigest": {
+    "message": "Jeden denný súhrn"
+  },
+  "notifyOff": {
+    "message": "Nikdy"
+  },
+  "quietLabel": {
+    "message": "Tiché hodiny"
+  },
+  "quietHint": {
+    "message": "Zadržané, nie zahodené: prídu neskôr"
+  },
+  "quietFrom": {
+    "message": "Od"
+  },
+  "quietTo": {
+    "message": "do"
+  },
+  "reminderLabel": {
+    "message": "Pripomenúť pred koncom ponuky, hodín:"
+  },
+  "reminderOff": {
+    "message": "vypnuté"
+  },
+  "onPagesIOpen": {
+    "message": "Na stránkach, ktoré otvorím"
+  },
+  "epicAutoLabel": {
+    "message": "Epic: týždenná rotácia"
+  },
+  "lunaAutoLabel": {
+    "message": "Luna: získať na stránke"
+  },
+  "lunaDlcLabel": {
+    "message": "Luna: obsah do hier"
+  },
+  "openEpic": {
+    "message": "Otvoriť Epic"
+  },
+  "openLuna": {
+    "message": "Otvoriť Lunu"
+  },
+  "appearance": {
+    "message": "Vzhľad"
+  },
+  "themeLabel": {
+    "message": "Motív"
+  },
+  "themeSystem": {
+    "message": "Systémový"
+  },
+  "themeDark": {
+    "message": "Tmavý"
+  },
+  "themeLight": {
+    "message": "Svetlý"
+  },
+  "languageLabel": {
+    "message": "Jazyk"
+  },
+  "languageAuto": {
+    "message": "Jazyk prehliadača"
+  },
+  "countryLabel": {
+    "message": "Krajina obchodu"
+  },
+  "countryHint": {
+    "message": "Epic ukazuje ceny a dátumy pre túto krajinu. GOG a GamerPower neprijímajú parameter krajiny, takže toto nastavenie ich nemení. Zobrazená mena sleduje tento výber."
+  },
+  "hideOwnedLabel": {
+    "message": "Skryť hry, ktoré už mám"
+  },
+  "backup": {
+    "message": "Záloha"
+  },
+  "exportJson": {
+    "message": "Exportovať JSON"
+  },
+  "exportCsv": {
+    "message": "Exportovať CSV"
+  },
+  "exportIcs": {
+    "message": "Kalendár (.ics)"
+  },
+  "exportIcsHint": {
+    "message": "Konce ponúk, pripravované ponuky a kódy na uplatnenie pre kalendár vo vašom telefóne. Exportujte znova, aby ste videli neskoršie ponuky: už importované pripomienky sa aktualizujú, nezdvojujú."
+  },
+  "phoneLabel": {
+    "message": "Upozornenia na telefón (ntfy, Discord, Telegram)"
+  },
+  "phoneHint": {
+    "message": "Poruchy, captchy, hry, na ktoré čakáte, a štvrtkový súhrn, odoslané cez ntfy, do kanála Discord alebo na Telegram."
+  },
+  "phoneUrlLabel": {
+    "message": "Adresa témy"
+  },
+  "phoneNewTopic": {
+    "message": "Nová téma"
+  },
+  "phoneCopy": {
+    "message": "Kopírovať"
+  },
+  "phoneCopied": {
+    "message": "Adresa skopírovaná: vložte ju do aplikácie ntfy"
+  },
+  "phoneTest": {
+    "message": "Odoslať test"
+  },
+  "phoneWishedLabel": {
+    "message": "Aj hry zo zoznamu želaní"
+  },
+  "phoneTokenLabel": {
+    "message": "Prístupový token (súkromný server)"
+  },
+  "phoneSecretHint": {
+    "message": "Na ntfy.sh si vaše upozornenia môže prečítať každý, kto pozná názov témy: nech je dlhý a tajný. Žiadny kód na uplatnenie sa nikdy neodosiela."
+  },
+  "phoneInvalid": {
+    "message": "Neplatná adresa: použite https://server/téma"
+  },
+  "phoneDenied": {
+    "message": "Povolenie zamietnuté: upozornenia zostanú vypnuté"
+  },
+  "storeHostDenied": {
+    "message": "Povolenie zamietnuté: tento obchod zostane vypnutý"
+  },
+  "phoneSent": {
+    "message": "Test odoslaný: skontrolujte telefón"
+  },
+  "phoneFailed": {
+    "message": "Test sa neodoslal: $1"
+  },
+  "phoneLastOk": {
+    "message": "Naposledy odoslané: $1"
+  },
+  "phoneLastFailed": {
+    "message": "Posledné odoslanie zlyhalo, $1: $2"
+  },
+  "phoneIncidentTitle": {
+    "message": "Free Games vás potrebuje"
+  },
+  "phoneKindSelector": {
+    "message": "$1 zmenil svoju stránku: rozšírenie nenachádza tlačidlo"
+  },
+  "phoneKindSource": {
+    "message": "Zdroj $1 už nejaký čas zlyháva"
+  },
+  "phoneKindSession": {
+    "message": "$1: ste odhlásený, prihláste sa znova v prehliadači"
+  },
+  "phoneKindStalled": {
+    "message": "Sledovanie sa zastavilo: otvorte prehliadač na počítači"
+  },
+  "phoneKindMuted": {
+    "message": "Váš počítač blokuje upozornenia rozšírenia"
+  },
+  "phoneWishedTitle": {
+    "message": "Hra, na ktorú čakáte, je zadarmo: $1"
+  },
+  "phoneTestTitle": {
+    "message": "Free Games: test prijatý"
+  },
+  "phoneTestBody": {
+    "message": "Upozornenia rozšírenia budú prichádzať sem."
+  },
+  "deckVerified": {
+    "message": "Overené pre Steam Deck"
+  },
+  "deckPlayable": {
+    "message": "Hrateľné na Steam Deck"
+  },
+  "deckVerifiedShort": {
+    "message": "Deck ✓"
+  },
+  "deckPlayableShort": {
+    "message": "Deck ~"
+  },
+  "deckFilterLabel": {
+    "message": "Steam Deck"
+  },
+  "deckFilterAll": {
+    "message": "Steam Deck: všetky"
+  },
+  "deckFilterPlayable": {
+    "message": "Hrateľné na Decku"
+  },
+  "deckFilterVerified": {
+    "message": "Overené pre Deck"
+  },
+  "updateTitle": {
+    "message": "Aktualizácie"
+  },
+  "updateVersion": {
+    "message": "Verzia $1, načítaná z vášho priečinka."
+  },
+  "updateNow": {
+    "message": "Aktualizovať teraz"
+  },
+  "updateHint": {
+    "message": "Stiahne najnovšiu verziu z GitHubu do vášho priečinka a potom rozšírenie znova načíta — bez čakania na hodinovú aktualizáciu. Vyžaduje pomocníka nainštalovaného príkazom tools\\maj-auto.ps1 -Installer."
+  },
+  "updateWorking": {
+    "message": "Aktualizujem…"
+  },
+  "updateDenied": {
+    "message": "Povolenie zamietnuté: tlačidlo musí komunikovať s pomocníkom nainštalovaným v tomto počítači."
+  },
+  "updateNoHost": {
+    "message": "Pomocník nie je nainštalovaný. V priečinku rozšírenia spustite: $1"
+  },
+  "updateWrongId": {
+    "message": "Pomocník toto rozšírenie nepozná. V priečinku rozšírenia spustite: $1"
+  },
+  "updateNoGit": {
+    "message": "Git nie je v tomto počítači nainštalovaný."
+  },
+  "updateNotRepo": {
+    "message": "Priečinok rozšírenia nie je klon Gitu."
+  },
+  "updateModified": {
+    "message": "Nič sa neurobilo: súbory v priečinku boli upravené ručne. Ostávajú tak, ako sú."
+  },
+  "updateBranch": {
+    "message": "Nič sa neurobilo: priečinok nie je na hlavnej vetve."
+  },
+  "updateDiverged": {
+    "message": "Nič sa neurobilo: história priečinka sa líši od GitHubu. Denník aktualizácií hovorí, čo spustiť."
+  },
+  "updateNetwork": {
+    "message": "GitHub je nedostupný. Skúste to neskôr."
+  },
+  "updateBusyHost": {
+    "message": "Iná aktualizácia už beží."
+  },
+  "updateFailed": {
+    "message": "Aktualizácia zlyhala: $1"
+  },
+  "updateReloading": {
+    "message": "Verzia $1 je tu: rozšírenie sa reštartuje."
+  },
+  "updateAfterClaim": {
+    "message": "Verzia $1 je tu. Rozšírenie sa reštartuje po dokončení aktuálneho získavania."
+  },
+  "updatePulled": {
+    "message": "Súbory aktualizované, rovnaká verzia ($1): nie je čo znova načítať."
+  },
+  "updateUpToDate": {
+    "message": "Už je aktuálne ($1)."
+  },
+  "updatedTitle": {
+    "message": "Free Games Auto-Claimer bol aktualizovaný"
+  },
+  "updatedBody": {
+    "message": "Teraz beží verzia $1."
+  },
+  "engReady": {
+    "message": "Pripravené"
+  },
+  "engSearching": {
+    "message": "Hľadám…"
+  },
+  "engAutoWeeklyRunning": {
+    "message": "Týždenná rotácia: získavam…"
+  },
+  "engUrlNotFound": {
+    "message": "Adresa sa nenašla: $1"
+  },
+  "engEpicClaiming": {
+    "message": "Epic: získavam…"
+  },
+  "engEpicPurchaseWaiting": {
+    "message": "Epic: okno objednávky je otvorené, čakám…"
+  },
+  "engEpicPurchaseStuck": {
+    "message": "Epic: okno objednávky zostalo otvorené"
+  },
+  "engEpicWrongPage": {
+    "message": "Stránka sa nenašla: vráťte sa na /free-games"
+  },
+  "engEpicNotLoggedIn": {
+    "message": "Nie ste prihlásený do Epicu"
+  },
+  "engCaptcha": {
+    "message": "Zistená captcha alebo dvojstupňové overenie"
+  },
+  "engEpicPageNotLoaded": {
+    "message": "Stránka Epicu sa nenačítala"
+  },
+  "engEpicAllClaimed": {
+    "message": "Všetky bezplatné hry tohto týždňa sú už získané"
+  },
+  "engEpicWorking": {
+    "message": "Epic: $1…"
+  },
+  "engEpicUnconfirmed": {
+    "message": "Epic: nepotvrdené ($1)"
+  },
+  "engEpicClaimed": {
+    "message": "Epic: získané $1"
+  },
+  "engEpicFailed": {
+    "message": "Epic: zlyhalo ($1) — $2"
+  },
+  "engEpicTally": {
+    "message": "Epic: získané $1 z $2"
+  },
+  "engEpicFindingCard": {
+    "message": "Epic: hľadám „$1“…"
+  },
+  "engRepeatedFailure": {
+    "message": "Opäť zlyhalo: $1"
+  },
+  "engNoFreeGameHere": {
+    "message": "Tu nie je žiadna bezplatná hra"
+  },
+  "engGogChecking": {
+    "message": "GOG: kontrolujem…"
+  },
+  "engGogNotLoggedIn": {
+    "message": "Nie ste prihlásený do GOG"
+  },
+  "engGogNoGiveaway": {
+    "message": "Nebeží tu žiadna súťaž"
+  },
+  "engAlreadyClaimed": {
+    "message": "Už získané"
+  },
+  "engGogClaimed": {
+    "message": "GOG: získané $1"
+  },
+  "engGogFailed": {
+    "message": "GOG: zlyhalo ($1)"
+  },
+  "engLunaSummary": {
+    "message": "Luna: získané $1, kódov: $2, vynechané $3, zlyhané $4"
+  },
+  "engLunaRemaining": {
+    "message": "Luna: zostáva ponúk: $1…"
+  },
+  "engLunaClaimed": {
+    "message": "Luna: získané $1"
+  },
+  "engLunaGogCode": {
+    "message": "Luna: kód GOG prijatý pre $1"
+  },
+  "engLunaCodeCopied": {
+    "message": "Luna: kód $1 skopírovaný ($2)"
+  },
+  "engLunaLinkNeeded": {
+    "message": "Luna: prepojte svoj účet $1 ($2)"
+  },
+  "engLunaFailed": {
+    "message": "Luna: zlyhalo ($1)"
+  },
+  "engLunaEmergency": {
+    "message": "Luna: núdzové zastavenie je zapnuté"
+  },
+  "engLunaPageDone": {
+    "message": "Luna: stránka je už spracovaná, nie je čo robiť"
+  },
+  "engLunaPlatformSkipped": {
+    "message": "Luna: platforma $1 vynechaná"
+  },
+  "engLunaPageUnreadable": {
+    "message": "Luna: stránku sa nepodarilo prečítať ($1)"
+  },
+  "engLunaUnexpectedLabel": {
+    "message": "Luna: neočakávaný text tlačidla ($1)"
+  },
+  "engLunaCodeReceived": {
+    "message": "Luna: kód prijatý pre $1"
+  },
+  "engLunaAlreadyClaimed": {
+    "message": "Luna: už získané ($1)"
+  },
+  "engLunaButtonMissing": {
+    "message": "Luna: tlačidlo sa nenašlo ($1)"
+  },
+  "engLunaClickRefused": {
+    "message": "Luna: kliknutie zamietnuté ($1)"
+  },
+  "engLunaWorkingOn": {
+    "message": "Luna: $1 ($2)…"
+  },
+  "engLunaNoOffer": {
+    "message": "Luna: nenašla sa žiadna ponuka"
+  },
+  "engLunaNothingNew": {
+    "message": "Luna: nič nové na získanie"
+  },
+  "engLunaWorking": {
+    "message": "Luna: $1…"
+  },
+  "engLunaPagesToDo": {
+    "message": "Luna: zostáva stránok: $1…"
+  },
+  "engLunaRelogin": {
+    "message": "Luna: prihláste sa znova do Amazonu"
+  },
+  "engLunaChecking": {
+    "message": "Luna: kontrolujem…"
+  },
+  "engLunaOldDomain": {
+    "message": "Stará doména: prejdite na luna.amazon.*"
+  },
+  "engAmazonNotLoggedIn": {
+    "message": "Nie ste prihlásený do Amazonu"
+  },
+  "engGoTo": {
+    "message": "Prejdite na $1"
+  },
+  "engLunaAutoChecking": {
+    "message": "Luna: automatická kontrola…"
+  },
+  "engGogManualCodes": {
+    "message": "GOG: kódov na ručné zadanie: $1 (karta Kódy vo vyskakovacom okne)"
+  },
+  "engGogNoPendingCode": {
+    "message": "GOG: nečaká žiadny kód"
+  },
+  "engGogRedeeming": {
+    "message": "GOG: uplatňujem kód pre $1…"
+  },
+  "engGogLoginNeeded": {
+    "message": "GOG: vyžaduje sa prihlásenie"
+  },
+  "engGogSubmitUnknown": {
+    "message": "GOG: nerozpoznané tlačidlo odoslania"
+  },
+  "engGogClickRefused": {
+    "message": "GOG: kliknutie zamietnuté"
+  },
+  "engGogAdded": {
+    "message": "GOG: pridané $1"
+  },
+  "engGogCodeUsed": {
+    "message": "GOG: kód už bol použitý ($1)"
+  },
+  "engGogCaptcha": {
+    "message": "GOG: vyriešte captchu ručne"
+  },
+  "engGogUnconfirmed": {
+    "message": "GOG: uplatnenie nepotvrdené ($1)"
+  },
+  "engGogError": {
+    "message": "GOG: $1"
+  },
+  "engGogAutoRedeem": {
+    "message": "GOG: uplatňujem kódy automaticky…"
+  },
+  "engUnsupportedDomain": {
+    "message": "Stránka nie je podporovaná"
+  },
+  "engError": {
+    "message": "Chyba: $1"
+  },
+  "engNotifyEpicWaitingClick": {
+    "message": "Okno Epicu čaká na kliknutie na „$1“. Dokončite to na karte."
+  },
+  "engNotifyPaymentCheck": {
+    "message": "Bezpečnostná kontrola pri platbe: konajte prosím sami."
+  },
+  "engNotifyEpicFound": {
+    "message": "Nájdených bezplatných hier: $1 — $2."
+  },
+  "engNotifyEpicAutoOff": {
+    "message": "Nových bezplatných hier: $1. Automatické získavanie je vypnuté: otvorte tlačidlo rozšírenia na stránke a kliknite na „Získať všetko“."
+  },
+  "engNotifyEpicRelogin": {
+    "message": "Vyšli nové bezplatné hry, ale musíte sa znova prihlásiť do Epicu."
+  },
+  "engNotifyUrlNotFound": {
+    "message": "Adresa pre „$1“ sa nenašla. Získajte túto hru ručne zo stránky bezplatných hier."
+  },
+  "engNotifyPurchaseWaiting": {
+    "message": "Okno objednávky Epicu čaká na potvrdenie už $1 s. Pozrite sa naň, ak zostane visieť."
+  },
+  "engNotifyPurchaseStuck": {
+    "message": "Okno objednávky Epicu zostalo otvorené: dokončite ho ručne."
+  },
+  "engNotifyEpicLogin": {
+    "message": "Vyžaduje sa prihlásenie do Epicu: prihláste sa a potom znova spustite získavanie."
+  },
+  "engNotifyCaptcha": {
+    "message": "Zistená captcha alebo dvojstupňové overenie: teraz ste na rade vy."
+  },
+  "engNotifyEpicUnconfirmed": {
+    "message": "Získanie „$1“ nebolo potvrdené: v prípade potreby ho dokončite ručne."
+  },
+  "engNotifyEpicFailed": {
+    "message": "Zlyhalo pre „$1“: $2"
+  },
+  "engNotifyEpicCannotClaim": {
+    "message": "Hru „$1“ sa nepodarilo získať automaticky: získajte ju ručne na jej stránke."
+  },
+  "engNotifyGogLogin": {
+    "message": "Vyžaduje sa prihlásenie do GOG."
+  },
+  "engNotifySecurityCheck": {
+    "message": "Zistená bezpečnostná kontrola: konajte prosím sami."
+  },
+  "engNotifyGogCodesOpen": {
+    "message": "Kódov GOG na uplatnenie: $1 — otvorí sa gog.com/redeem a ak ste prihlásený do GOG, uplatnenie prebehne automaticky."
+  },
+  "engNotifyGogCodesOpenShort": {
+    "message": "Kódov GOG na uplatnenie: $1 — otvorí sa gog.com/redeem."
+  },
+  "engNotifyLunaCode": {
+    "message": "Kód $1 pre „$2“: $3."
+  },
+  "engNotifyCopied": {
+    "message": "Skopírované do schránky."
+  },
+  "engNotifyDeadline": {
+    "message": "Použite ho do $1."
+  },
+  "engNotifyPasteAt": {
+    "message": "Vložte ho na $1."
+  },
+  "engNotifyPasteOnSite": {
+    "message": "Vložte ho na webovej stránke $1."
+  },
+  "engNotifyLunaLink": {
+    "message": "„$1“: najprv prepojte svoj účet $2 v nastaveniach Luny, potom to skúste znova."
+  },
+  "engNotifyAmazonRelogin": {
+    "message": "Amazon vás žiada o opätovné prihlásenie: prihláste sa a získavanie sa obnoví."
+  },
+  "engNotifyLunaOldDomain": {
+    "message": "Stará doména. Prejdite na luna.amazon.com$1 (alebo na vašu miestnu verziu, napr. luna.amazon.co.uk)."
+  },
+  "engNotifyAmazonLogin": {
+    "message": "Vyžaduje sa prihlásenie do Amazonu: prihláste sa v Lune a získavanie sa začne pri ďalšom načítaní stránky."
+  },
+  "engNotifyAmazonCaptcha": {
+    "message": "Zistená captcha Amazonu alebo dvojstupňové overenie: teraz ste na rade vy."
+  },
+  "engNotifyGogReopen": {
+    "message": "Prihláste sa do GOG a potom znova otvorte gog.com/redeem: čaká kódov: $1."
+  },
+  "engNotifyGogAdded": {
+    "message": "„$1“ bola pridaná do vašej knižnice GOG."
+  },
+  "engNotifyGogCaptcha": {
+    "message": "Captcha GOG: vyriešte ju a potom znova otvorte gog.com/redeem, aby ste to skúsili znova."
+  },
+  "engNotifyGogManual": {
+    "message": "Kód pre „$1“ sa nepodarilo uplatniť automaticky: $2 (skopírované do schránky). Zadajte ho na gog.com/redeem."
+  },
+  "phoneMobileLabel": {
+    "message": "Aj bezplatné mobilné hry Epicu (získavajú sa v aplikácii Epic)"
+  },
+  "phoneMobileTitle": {
+    "message": "Zadarmo v Epic Mobile: $1"
+  },
+  "mobileInApp": {
+    "message": "v aplikácii Epic"
+  },
+  "launcherButton": {
+    "message": "Free Games Auto-Claimer: kliknutím otvoríte, presunutím posuniete"
+  },
+  "launcherThisPage": {
+    "message": "Na tejto stránke"
+  },
+  "launcherFreeNow": {
+    "message": "Zadarmo teraz"
+  },
+  "launcherSeeAll": {
+    "message": "Zobraziť všetko"
+  },
+  "launcherFreeLeft": {
+    "message": "Zadarmo v $1 · zostáva $2"
+  },
+  "launcherFreeNoEnd": {
+    "message": "Zadarmo v $1 · koniec neznámy"
+  },
+  "launcherCardLeft": {
+    "message": "Zadarmo · zostáva $1"
+  },
+  "launcherCardNoEnd": {
+    "message": "Zadarmo · koniec neznámy"
+  },
+  "launcherNothing": {
+    "message": "Momentálne nie sú žiadne bezplatné hry."
+  },
+  "overlayOwned": {
+    "message": "Už ju vlastníte v $1."
+  },
+  "overlayFreeNow": {
+    "message": "Teraz zadarmo v $1."
+  },
+  "overlayFreeNowUntil": {
+    "message": "Teraz zadarmo v $1, do $2."
+  },
+  "overlayClaimed": {
+    "message": "Získané rozšírením."
+  },
+  "overlayClaimedOn": {
+    "message": "Získané rozšírením $1."
+  },
+  "overlayRecurring": {
+    "message": "Rozdávaná $1-krát, odkedy ste ju začali sledovať. Na túto môžete počkať."
+  },
+  "overlayMissed": {
+    "message": "Už raz sa rozdávala a premeškali ste ju. Môže sa vrátiť."
+  },
+  "overlayMissedOn": {
+    "message": "Už raz sa rozdávala ($1) a premeškali ste ju. Môže sa vrátiť."
+  },
+  "icsCalendarName": {
+    "message": "Bezplatné hry"
+  },
+  "icsEnding": {
+    "message": "Posledná hodina na získanie $1"
+  },
+  "icsEndingSoon": {
+    "message": "Zostáva 24 hodín na získanie $1"
+  },
+  "icsStarting": {
+    "message": "Zadarmo teraz: $1"
+  },
+  "icsCode": {
+    "message": "Posledný deň na uplatnenie kódu pre $1"
+  },
+  "icsExported": {
+    "message": "Pripomienok v súbore: $1 — otvorte ho vo svojom kalendári"
+  },
+  "icsNothing": {
+    "message": "Momentálne nie je čo dať do kalendára"
+  },
+  "import": {
+    "message": "Importovať"
+  },
+  "exported": {
+    "message": "Exportované kódy: $1 a získania: $2."
+  },
+  "exportedCsv": {
+    "message": "Exportované riadky: $1."
+  },
+  "importNotOurs": {
+    "message": "Tento súbor nie je exportom tohto rozšírenia."
+  },
+  "importNoNew": {
+    "message": "Žiadny nový kód; nastavenia boli použité."
+  },
+  "importFailed": {
+    "message": "Import zlyhal: $1"
+  },
+  "backupHint": {
+    "message": "Záloha obsahuje všetko, čo sa samo nezostaví: získané hry, ich históriu, kódy, zoznamy želaní, zbierku, naučené štítky, nastavenia. Obnovenie zlučuje: nič, čo tu už je, sa nestratí. Upozornenie na telefón sa neukladá, pretože jeho adresa je tajná."
+  },
+  "shortcutsTitle": {
+    "message": "Klávesové skratky"
+  },
+  "shortcutsBody": {
+    "message": "1 2 3 prepínajú karty. / prejde na pole vyhľadávania. Enter otvorí prvú hru. Escape vymaže vyhľadávanie."
+  },
+  "undo": {
+    "message": "Vrátiť späť"
+  },
+  "undoRemovedCode": {
+    "message": "Kód pre $1 bol odstránený."
+  },
+  "copy": {
+    "message": "Kopírovať"
+  },
+  "copied": {
+    "message": "Skopírované"
+  },
+  "redeemOnGog": {
+    "message": "Uplatniť v GOG"
+  },
+  "openRedeemPage": {
+    "message": "Otvoriť stránku na uplatnenie"
+  },
+  "redeemUnknownHint": {
+    "message": "Pre tento obchod sa stránka na uplatnenie ešte nezmerala. Vložte kód na webovej stránke obchodu."
+  },
+  "codesAddTitle": {
+    "message": "Pridať kľúče ručne"
+  },
+  "codesAddHint": {
+    "message": "Vložte čokoľvek: názvy, odrážky a prázdne riadky sa ignorujú."
+  },
+  "codesAddPlaceholder": {
+    "message": "ABCDE-12345-FGHIJ"
+  },
+  "codesAddStore": {
+    "message": "Obchod pre tieto kľúče"
+  },
+  "codesAddButton": {
+    "message": "Pridať"
+  },
+  "codesNoneFound": {
+    "message": "V tomto texte sa nenašiel žiadny kľúč."
+  },
+  "codesAdded": {
+    "message": "Pridané kľúče: $1."
+  },
+  "codesAllKnown": {
+    "message": "Každý z týchto kľúčov už bol v zozname."
+  },
+  "remove": {
+    "message": "Odstrániť"
+  },
+  "untitledGame": {
+    "message": "Hra bez názvu"
+  },
+  "deadlineBefore": {
+    "message": "Použite do $1"
+  },
+  "deadlineExpired": {
+    "message": "Vypršalo $1"
+  },
+  "deadlineLastDay": {
+    "message": "Posledný deň: $1"
+  },
+  "deadlineDaysLeft": {
+    "message": "Zostáva dní: $1, do $2"
+  },
+  "claimAllDone": {
+    "message": "Hotovo: získané $1, pre vás zostáva $2."
+  },
+  "footPaused": {
+    "message": "Získavanie oddychuje medzi prechodmi, aby sa nespúšťalo na každej stránke."
+  },
+  "footIdle": {
+    "message": "Otvorte obchod: získavanie sa začne samo."
+  },
+  "diagnostics": {
+    "message": "Diagnostika"
+  },
+  "verdictClaimed": {
+    "message": "získané"
+  },
+  "verdictRedeemed": {
+    "message": "pridané do GOG"
+  },
+  "verdictAlreadyRedeemed": {
+    "message": "kód už použitý"
+  },
+  "verdictCodePending": {
+    "message": "kód na uplatnenie"
+  },
+  "verdictCodeCopied": {
+    "message": "kód skopírovaný"
+  },
+  "verdictNeedsLink": {
+    "message": "účet na prepojenie"
+  },
+  "verdictNeedsLogin": {
+    "message": "treba sa prihlásiť"
+  },
+  "verdictChallenge": {
+    "message": "potvrďte sami"
+  },
+  "verdictSkipped": {
+    "message": "vynechané"
+  },
+  "verdictBadUrl": {
+    "message": "stránka sa nenašla"
+  },
+  "verdictFailed": {
+    "message": "zlyhalo"
+  },
+  "verdictExpired": {
+    "message": "ponuka sa skončila"
+  },
+  "verdictUpcoming": {
+    "message": "ešte nie je otvorená"
+  },
+  "verdictUndetermined": {
+    "message": "nejasné, nechané tak"
+  },
+  "verdictQuota": {
+    "message": "dosiahnutý limit obchodu"
+  },
+  "reasonAlreadyOwned": {
+    "message": "už vlastníte"
+  },
+  "reasonAlreadyClaimed": {
+    "message": "už získané"
+  },
+  "reasonStop": {
+    "message": "prerušené"
+  },
+  "notifyOneTitle": {
+    "message": "Zadarmo: $1"
+  },
+  "notifyDigestTitle": {
+    "message": "Čaká bezplatných hier: $1"
+  },
+  "notifyEndingTitle": {
+    "message": "Čoskoro sa končí: $1"
+  },
+  "notifyEndingBody": {
+    "message": "Zostáva $1 na získanie."
+  },
+  "notifyOneStore": {
+    "message": "Zadarmo v $1"
+  },
+  "notifyOneStoreLeft": {
+    "message": "Zadarmo v $1 · zostáva $2"
+  },
+  "notifyManyTitle": {
+    "message": "Spozorované bezplatné hry: $1"
+  },
+  "incidentOneTitle": {
+    "message": "Niečo sa pokazilo"
+  },
+  "incidentManyTitle": {
+    "message": "Problémov na preverenie: $1"
+  },
+  "notifyActionClaim": {
+    "message": "Získať"
+  },
+  "notifyActionSnooze": {
+    "message": "Neskôr"
+  },
+  "notifyActionJournal": {
+    "message": "Otvoriť denník"
+  },
+  "healthStalled": {
+    "message": "Sledovanie na pozadí prestalo bežať $1."
+  },
+  "healthMuted": {
+    "message": "Váš systém blokuje upozornenia tohto rozšírenia."
+  },
+  "notifyManyBody": {
+    "message": "$1 a ďalších $2"
+  },
+  "notifyClaimedOne": {
+    "message": "Hra získaná"
+  },
+  "notifyClaimedMany": {
+    "message": "Získané hry: $1"
+  },
+  "notifyChallengeTitle": {
+    "message": "Jedna ponuka vás potrebuje"
+  },
+  "notifyChallengeBody": {
+    "message": "Bezpečnostná výzva blokuje získanie. Karta zostala otvorená."
+  },
+  "keepableOnlyLabel": {
+    "message": "Len hry, ktoré si môžete nechať"
+  },
+  "keepableOnlyHint": {
+    "message": "Vynecháva hry zadarmo a trvalé darčeky: nie je čo získavať"
+  },
+  "emergency": {
+    "message": "Núdzové zastavenie"
+  },
+  "emergencyHint": {
+    "message": "Okamžite zastaví každé kliknutie a každú kartu na pozadí. Nič sa nestratí: katalóg a vaše kódy zostanú na mieste."
+  },
+  "stopAll": {
+    "message": "Zastaviť všetko"
+  },
+  "stoppedBanner": {
+    "message": "Zastavené. Rozšírenie na nič neklikne."
+  },
+  "resume": {
+    "message": "Obnoviť"
+  },
+  "waitingOnYou": {
+    "message": "Čaká na vás"
+  },
+  "horizonUnknown": {
+    "message": "Bez dátumu konca"
+  },
+  "horizonToday": {
+    "message": "Končí dnes"
+  },
+  "horizonWeek": {
+    "message": "Tento týždeň"
+  },
+  "horizonLater": {
+    "message": "Neskôr"
+  },
+  "changedSome": {
+    "message": "Nové od vášho posledného pohľadu: $1"
+  },
+  "changedNone": {
+    "message": "Nič nové. Skontrolované $1."
+  },
+  "alreadyYours": {
+    "message": "vaša v $1 od $2"
+  },
+  "dropUnsupported": {
+    "message": "otvorte si ju sami"
+  },
+  "dropUnknownStore": {
+    "message": "obchod nebol rozpoznaný"
+  },
+  "dropDisabled": {
+    "message": "obchod je vypnutý"
+  },
+  "dropBelow": {
+    "message": "pod vaším limitom"
+  },
+  "dropNoWorth": {
+    "message": "cena neznáma"
+  },
+  "dropNothingToKeep": {
+    "message": "aj tak zadarmo, nie je čo získavať"
+  },
+  "dropAlreadyOwned": {
+    "message": "už vaša"
+  },
+  "dropExtra": {
+    "message": "DLC alebo herný obsah"
+  },
+  "dropExcluded": {
+    "message": "názov je na vašom zozname „nikdy“"
+  },
+  "dropNoPage": {
+    "message": "žiadna stránka na otvorenie"
+  },
+  "neverThis": {
+    "message": "Nezaujíma ma — túto hru nikdy nezískavať"
+  },
+  "undoNever": {
+    "message": "$1 sa už nebude získavať."
+  },
+  "retryNow": {
+    "message": "Skúsiť znova"
+  },
+  "copyReport": {
+    "message": "Hlásenie"
+  },
+  "reportCopied": {
+    "message": "Skopírované"
+  },
+  "copyReportHint": {
+    "message": "Skopírovať hlásenie o tomto zlyhaní: čo stránka ukázala, na vloženie do správy"
+  },
+  "autTitle": {
+    "message": "Autonómia"
+  },
+  "autOn": {
+    "message": "Získava samo"
+  },
+  "autPartial": {
+    "message": "Získava samo, s brzdami"
+  },
+  "autOff": {
+    "message": "Samo nezískava"
+  },
+  "autWhyOff": {
+    "message": "Automatické získavanie je vypnuté."
+  },
+  "autWhyStopped": {
+    "message": "Núdzové zastavenie je zapnuté."
+  },
+  "autWhyClosed": {
+    "message": "Chrome musí zostať otvorený: povolenie na prácu na pozadí je vypnuté."
+  },
+  "autWhySessions": {
+    "message": "Odhlásený: $1."
+  },
+  "autWhyChallenges": {
+    "message": "$1 vyžiadal ľudskú kontrolu. Rozšírenie ju nikdy nerieši."
+  },
+  "autCounts": {
+    "message": "Posledných $1 dní: $2 sledovaním, $3 na vašu žiadosť."
+  },
+  "skipNeedsBaseLabel": {
+    "message": "Vynechať DLC, keď nevlastním základnú hru"
+  },
+  "skipNeedsBaseHint": {
+    "message": "Bez pokusov, bez vyhľadávania, bez upozornení, skryté zo zoznamu. Až po importe vašej knižnice Steam."
+  },
+  "dropNeedsBase": {
+    "message": "Vyžaduje základnú hru"
+  },
+  "minScoreLabel": {
+    "message": "Minimálne hodnotenie Steam"
+  },
+  "minScoreValue": {
+    "message": "$1 % pozitívnych"
+  },
+  "minScoreOff": {
+    "message": "žiadne"
+  },
+  "minScoreHint": {
+    "message": "Hra s hodnotením pod touto hranicou sa nezískava sama, ale zostáva v zozname s dôvodom a dá sa získať jedným ťuknutím. Pri menej než 20 recenziách sa hodnotenie nepočíta."
+  },
+  "skipAdultLabel": {
+    "message": "Vynechať obsah pre dospelých"
+  },
+  "skipAdultHint": {
+    "message": "Sexuálny obsah len pre dospelých alebo častú nahotu, podľa údajov na stránke Steam. Hra, o ktorej Steam nič nehovorí, sa nikdy nevynecháva."
+  },
+  "skipTagsLabel": {
+    "message": "Štítky, ktorým sa vyhnúť"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "Predčasný prístup"
+  },
+  "tagPresetHorror": {
+    "message": "Horor"
+  },
+  "tagPresetGore": {
+    "message": "Gore"
+  },
+  "tagPresetAnime": {
+    "message": "Anime"
+  },
+  "tagPresetVisualNovel": {
+    "message": "Vizuálny román"
+  },
+  "tagPresetIdle": {
+    "message": "Idle / clicker"
+  },
+  "tagPresetGambling": {
+    "message": "Hazard"
+  },
+  "dropLowScore": {
+    "message": "Hodnotenie Steam pod vaším minimom"
+  },
+  "dropAdult": {
+    "message": "Obsah pre dospelých"
+  },
+  "dropTag": {
+    "message": "Štítok, ktorému sa vyhýbate"
+  },
+  "claimAnywayTitle": {
+    "message": "Získať aj tak"
+  },
+  "welcomeTitle": {
+    "message": "Vitajte: tri kroky a beží to samo"
+  },
+  "welcomeProgress": {
+    "message": "$1 z $2"
+  },
+  "welcomeStoresTitle": {
+    "message": "Prihláste sa do svojich obchodov"
+  },
+  "welcomeStoresHint": {
+    "message": "Získava s vašimi vlastnými reláciami: nič neopúšťa váš prehliadač. Prihláste sa a potom skontrolujte."
+  },
+  "welcomeTestTitle": {
+    "message": "Test bez získavania"
+  },
+  "welcomeTestHint": {
+    "message": "Otvorí stránku bezplatnej hry pre každý obchod a hľadá tlačidlo, na ktoré by kliklo. Nič sa neklikne."
+  },
+  "welcomeTestResult": {
+    "message": "Pripravených obchodov: $1 z $2"
+  },
+  "welcomeTestAttention": {
+    "message": "Treba sa pozrieť: $1. Pozrite si Nastavenia."
+  },
+  "welcomeTestNone": {
+    "message": "Momentálne nie je bezplatná hra na otvorenie. Skúste to, keď niektorý obchod nejakú ponúkne."
+  },
+  "welcomeFirstTitle": {
+    "message": "Získajte svoju prvú hru"
+  },
+  "welcomeFirstHint": {
+    "message": "Získa to, čo je teraz zadarmo v obchodoch, do ktorých ste prihlásený."
+  },
+  "welcomeFirstDone": {
+    "message": "Vo vašej knižnici: $1"
+  },
+  "welcomeAllDone": {
+    "message": "Všetko je pripravené: rozšírenie teraz sleduje samo."
+  },
+  "welcomeClose": {
+    "message": "Preskočiť sprievodcu"
+  },
+  "welcomeFinish": {
+    "message": "Všetko hotové"
+  },
+  "tallyBestMonth": {
+    "message": "najlepší mesiac: $1 s $2"
+  },
+  "tallyMainStore": {
+    "message": "väčšinou $1"
+  },
+  "journalTitle": {
+    "message": "Denník sledovania"
+  },
+  "journalSub": {
+    "message": "Posledných 500 vecí, ktoré sledovanie urobilo, uchovaných aj po reštartoch. Service worker si so sebou odnáša konzolu, keď sa zastaví, takže toto je jediná stopa, ktorá prežije noc."
+  },
+  "journalInfo": {
+    "message": "info"
+  },
+  "journalWarn": {
+    "message": "varovania"
+  },
+  "journalError": {
+    "message": "chyby"
+  },
+  "journalLevelAll": {
+    "message": "Všetko"
+  },
+  "journalLevelWarn": {
+    "message": "Varovania a chyby"
+  },
+  "journalLevelError": {
+    "message": "Len chyby"
+  },
+  "journalSearch": {
+    "message": "Hľadať"
+  },
+  "journalRefresh": {
+    "message": "Obnoviť"
+  },
+  "journalCopy": {
+    "message": "Kopírovať"
+  },
+  "journalCopied": {
+    "message": "Skopírované"
+  },
+  "journalCopyFailed": {
+    "message": "Kopírovanie zamietnuté"
+  },
+  "journalDownload": {
+    "message": "Stiahnuť"
+  },
+  "journalClear": {
+    "message": "Vymazať"
+  },
+  "journalWhen": {
+    "message": "Kedy"
+  },
+  "journalLevel": {
+    "message": "Úroveň"
+  },
+  "journalWhat": {
+    "message": "Čo sa stalo"
+  },
+  "journalEmpty": {
+    "message": "Zatiaľ nič nezaznamenané. Sledovanie sem zapisuje pri každom prebudení."
+  },
+  "journalNoMatch": {
+    "message": "Tomuto filtru nezodpovedá žiadny záznam."
+  },
+  "journalNote": {
+    "message": "Priložte stiahnutý súbor k hláseniu chyby: číta sa v poradí, v akom sa veci diali."
+  },
+  "historyTitle": {
+    "message": "História"
+  },
+  "historySub": {
+    "message": "Čo prešlo okolo, získané alebo zmeškané. Zmrazené v okamihu skončenia každej ponuky, takže prežije čistenie katalógu."
+  },
+  "historyTaken": {
+    "message": "získané"
+  },
+  "historyMissed": {
+    "message": "zmeškané"
+  },
+  "historyUnknown": {
+    "message": "nejasné"
+  },
+  "historySearch": {
+    "message": "Hľadať názov"
+  },
+  "historyRefresh": {
+    "message": "Obnoviť"
+  },
+  "historyDownload": {
+    "message": "Stiahnuť CSV"
+  },
+  "historyGame": {
+    "message": "Hra"
+  },
+  "historyStore": {
+    "message": "Obchod"
+  },
+  "historyOutcome": {
+    "message": "Výsledok"
+  },
+  "historyRate": {
+    "message": "$1 % posúdených ponúk skončilo na vašom účte. Zmeškané: v hodnote $2."
+  },
+  "historyRateNone": {
+    "message": "Zatiaľ sa nič neskončilo. Vráťte sa, keď niektorá ponuka dobehne."
+  },
+  "historyEmpty": {
+    "message": "Od nainštalovania tejto verzie sa neskončila žiadna ponuka."
+  },
+  "historyNoMatch": {
+    "message": "Týmto filtrom nezodpovedá žiadny záznam."
+  },
+  "historyNote": {
+    "message": "Len na čítanie. Uchováva sa posledných 1000 skončených ponúk."
+  },
+  "historyRecurring": {
+    "message": "Čo sa vracia"
+  },
+  "historyRecurringSub": {
+    "message": "Názvy, ktoré toto rozšírenie videlo ponúkané viac ako raz. Na tieto môžete počkať namiesto kupovania."
+  },
+  "historyTimes": {
+    "message": "Počet"
+  },
+  "historyLastSeen": {
+    "message": "Naposledy videné"
+  },
+  "openJournal": {
+    "message": "Denník sledovania"
+  },
+  "navJournal": {
+    "message": "Denník"
+  },
+  "dashboardOpen": {
+    "message": "Otvoriť v plnej veľkosti, na karte"
+  },
+  "dashboardTitle": {
+    "message": "Free Games — prehľad"
+  },
+  "openHistory": {
+    "message": "História"
+  },
+  "canaryStreak": {
+    "message": "Zlyhaní za sebou: $1"
+  },
+  "canaryAck": {
+    "message": "Videné"
+  },
+  "canaryHint": {
+    "message": "Tento obchod pravdepodobne zmenil svoju stránku. Získavanie sa opakuje s rastúcou pauzou; správa vyššie uvádza, čo nástroj nenašiel."
+  },
+  "teachAsk": {
+    "message": "Na ktoré tlačidlo sa malo kliknúť?"
+  },
+  "teachRefused": {
+    "message": "Tento text spomína peniaze. Nedá sa naučiť."
+  },
+  "teachLearned": {
+    "message": "Naučené: $1."
+  },
+  "teachForget": {
+    "message": "zabudnúť"
+  },
+  "syncCodesLabel": {
+    "message": "Zálohovať moje čakajúce kódy"
+  },
+  "syncCodesHint": {
+    "message": "Skopíruje ich do účtu vášho prehliadača, aby sa po preinštalovaní vrátili. Nič iné sa nekopíruje."
+  },
+  "syncCodesState": {
+    "message": "Zálohované kódy: $1"
+  },
+  "syncCodesEmpty": {
+    "message": "Zatiaľ nič nezálohované."
+  },
+  "syncLibraryLabel": {
+    "message": "Rozpoznávať moje získané hry na mojich ďalších počítačoch"
+  },
+  "syncLibraryHint": {
+    "message": "Skopíruje názov a obchod každej získanej hry do účtu vášho prehliadača, aby iný počítač znova neotváral to, čo už je získané. Zapnite to na každom počítači; vypnutie kópiu odstráni."
+  },
+  "syncLibraryState": {
+    "message": "Hier zdieľaných s vašimi ďalšími počítačmi: $1"
+  },
+  "syncLibraryEmpty": {
+    "message": "Zatiaľ nič nezdieľané."
+  },
+  "syncUnavailable": {
+    "message": "Tento prehliadač nemá k dispozícii úložisko synchronizácie."
+  },
+  "durationSeconds": {
+    "message": "$1 s"
+  },
+  "sentinelTitle": {
+    "message": "Záložné sledovanie"
+  },
+  "sentinelSub": {
+    "message": "Jeden alebo viac zdrojov vyhľadávania trikrát po sebe zlyhalo. Kým je táto karta otvorená, opakuje ich na spoľahlivých hodinách — čo sledovanie na pozadí nedokáže, lebo po troch zlyhaniach sa zdroj uspí na hodiny. Zatvorte kartu a všetko sa vráti do normálu."
+  },
+  "sentinelWhy": {
+    "message": "Prečo je táto karta otvorená"
+  },
+  "sentinelJournal": {
+    "message": "Čo robí sledovanie"
+  },
+  "sentinelNote": {
+    "message": "Toto sa nikdy nestane predvoleným režimom. Nič tu nepozastavuje bežné sledovanie a zatvorenie karty — alebo celého prehliadača — nezanechá nič, čo by bolo treba upratať."
+  },
+  "sentinelTryNow": {
+    "message": "Skúsiť teraz"
+  },
+  "sentinelClose": {
+    "message": "Zavrieť"
+  },
+  "sentinelTrying": {
+    "message": "Opakujem…"
+  },
+  "sentinelNextTry": {
+    "message": "Ďalší pokus o $1"
+  },
+  "sentinelAttempts": {
+    "message": "Pokusov od otvorenia: $1"
+  },
+  "sentinelRecovered": {
+    "message": "$1 opäť funguje. Bežné sledovanie opäť stačí — túto kartu môžete zavrieť."
+  },
+  "sentinelNothingFailing": {
+    "message": "Nezlyháva žiadny zdroj. Nie je čo vynucovať a nič sa nevyžaduje."
+  },
+  "sentinelStillFailing": {
+    "message": "Zlyhaní za sebou: $1"
+  },
+  "sentinelBack": {
+    "message": "opäť funguje"
+  },
+  "sentinelLastSuccess": {
+    "message": "Posledný úspech: $1"
+  },
+  "sentinelNeverSucceeded": {
+    "message": "Zatiaľ nikdy neuspel."
+  },
+  "openSentinel": {
+    "message": "Záložné sledovanie"
+  },
+  "sentinelBanner": {
+    "message": "$1 opakovane zlyháva"
+  },
+  "sentinelBannerHint": {
+    "message": "Po troch zlyhaniach sa zdroj uspí na hodiny. Záložná karta ho opakuje, kým sa pozeráte."
+  },
+  "openCollection": {
+    "message": "Moja zbierka"
+  },
+  "collectionTitle": {
+    "message": "Moja zbierka"
+  },
+  "collectionSub": {
+    "message": "Všetko, čo vlastníte v Steame, GOG a Epicu, čítané vašou vlastnou reláciou a len na čítanie, plus to, čo získalo rozšírenie. Nič neopúšťa váš prehliadač a nič sa nečíta, kým o to nepožiadate."
+  },
+  "collectionTitles": {
+    "message": "Názvy"
+  },
+  "collectionDuplicates": {
+    "message": "Vo viacerých obchodoch"
+  },
+  "collectionClaimed": {
+    "message": "Získané rozšírením"
+  },
+  "collectionSearch": {
+    "message": "Hľadať hru"
+  },
+  "collectionAllStores": {
+    "message": "Všetky obchody"
+  },
+  "collectionKindLabel": {
+    "message": "Druh"
+  },
+  "collectionKindGames": {
+    "message": "Hry"
+  },
+  "collectionKindDlc": {
+    "message": "DLC"
+  },
+  "collectionKindAll": {
+    "message": "Všetko"
+  },
+  "collectionSortLabel": {
+    "message": "Poradie"
+  },
+  "collectionSortTitle": {
+    "message": "Podľa názvu"
+  },
+  "collectionSortSince": {
+    "message": "Najnovšie najprv"
+  },
+  "collectionSortStores": {
+    "message": "V najviac obchodoch"
+  },
+  "collectionDuplicatesOnly": {
+    "message": "Len duplikáty"
+  },
+  "collectionImportAll": {
+    "message": "Importovať všetko"
+  },
+  "collectionImport": {
+    "message": "Importovať"
+  },
+  "collectionReimport": {
+    "message": "Importovať znova"
+  },
+  "collectionImporting": {
+    "message": "Importujem…"
+  },
+  "collectionBusy": {
+    "message": "Import už beží."
+  },
+  "collectionCopyReport": {
+    "message": "Skopírovať hlásenie"
+  },
+  "collectionReportCopied": {
+    "message": "Skopírované"
+  },
+  "collectionCopyFailed": {
+    "message": "Kopírovanie zamietnuté"
+  },
+  "collectionSignIn": {
+    "message": "Prihlásiť sa"
+  },
+  "collectionNever": {
+    "message": "Nikdy neimportované"
+  },
+  "collectionStateOk": {
+    "message": "Importované $1"
+  },
+  "collectionStateLoggedOut": {
+    "message": "Nie ste prihlásený: prihláste sa a potom importujte znova."
+  },
+  "collectionStateShape": {
+    "message": "Neočakávaná odpoveď: skopírujte hlásenie a pošlite ho, povie, čo sa zmenilo."
+  },
+  "collectionStateError": {
+    "message": "Zlyhalo: $1"
+  },
+  "collectionStateStale": {
+    "message": "Import bol prerušený: importujte znova."
+  },
+  "collectionKept": {
+    "message": "Stále sa zobrazuje zoznam z $1."
+  },
+  "collectionAmazonState": {
+    "message": "Len to, čo získalo rozšírenie: vlastná knižnica Amazonu sa zatiaľ nečíta."
+  },
+  "collectionColTitle": {
+    "message": "Hra"
+  },
+  "collectionColStores": {
+    "message": "Obchody"
+  },
+  "collectionColSince": {
+    "message": "Od"
+  },
+  "collectionEmpty": {
+    "message": "Zatiaľ nič: importujte obchod vyššie."
+  },
+  "collectionNoMatch": {
+    "message": "Žiadna hra nezodpovedá."
+  },
+  "collectionNote": {
+    "message": "Steam: vlastnené hry a ich verejné názvy. GOG: zoznam hier vášho účtu. Epic: história vašich objednávok vrátane bezplatných hier (DLC tam vyzerá ako hra). Názov nájdený v dvoch obchodoch sa páruje podľa mena: je to náznak, nie dôkaz, a nič ho nepoužíva na rozhodnutie o získaní. To, čo obchod hovorí, že vlastníte, však bráni opätovnému otvoreniu jeho ponuky: podľa presného identifikátora, nikdy podľa názvu."
+  },
+  "mirrorRead": {
+    "message": "Prečítať odohraný čas v Steame"
+  },
+  "mirrorReading": {
+    "message": "Čítam váš odohraný čas v Steame..."
+  },
+  "mirrorDenied": {
+    "message": "Povolenie zamietnuté. Nič sa neprečítalo."
+  },
+  "mirrorDone": {
+    "message": "Prečítaných hier: $1."
+  },
+  "mirrorFailed": {
+    "message": "Nepodarilo sa prečítať: $1"
+  },
+  "bridgeSend": {
+    "message": "Odoslať na lokálny most"
+  },
+  "bridgeSending": {
+    "message": "Odosielam na lokálny most..."
+  },
+  "bridgeDenied": {
+    "message": "Povolenie zamietnuté. Nič sa neodoslalo."
+  },
+  "bridgeDone": {
+    "message": "Zapísané do $1"
+  },
+  "bridgeFailed": {
+    "message": "Most je nedostupný: $1"
+  },
+  "backlogColStatus": {
+    "message": "Backlog"
+  },
+  "backlogFilterLabel": {
+    "message": "Filtrovať podľa stavu backlogu"
+  },
+  "backlogAll": {
+    "message": "Ľubovoľný stav"
+  },
+  "backlogUntouched": {
+    "message": "Nenastavené"
+  },
+  "backlogToTry": {
+    "message": "Vyskúšať"
+  },
+  "backlogPlaying": {
+    "message": "Hrám"
+  },
+  "backlogDone": {
+    "message": "Dohrané"
+  },
+  "backlogDropped": {
+    "message": "Zahodené"
+  },
+  "backlogSurprise": {
+    "message": "Vyberte za mňa"
+  },
+  "backlogNothingToTry": {
+    "message": "Zatiaľ nič nie je označené na vyskúšanie."
+  },
+  "backlogPicked": {
+    "message": "Dnes večer: $1"
+  },
+  "collectionUntitled": {
+    "message": "Bez názvu (#$1)"
+  },
+  "collectionClaimedTag": {
+    "message": "získané rozšírením"
+  },
+  "collectionLaunch": {
+    "message": "Spustiť v Steame"
+  },
+  "steamAutoLabel": {
+    "message": "Aj Steam"
+  },
+  "steamAutoHint": {
+    "message": "Predvolene vypnuté: zmluva Steamu to zakazuje"
+  },
+  "steamAutoWarn": {
+    "message": "Predplatiteľská zmluva Steamu (oddiel 4.C) zakazuje skripty, ktoré komunikujú so Steamom, a Valve môže za to účet zrušiť bez upozornenia (4.D). Rozšírenie pridáva len ponuky, ktoré Steam sám označuje ako zadarmo navždy, jednu za cyklus a pomaly, no riziko zostáva úplné a týka sa celého vášho účtu Steam."
+  },
+  "steamAutoAccept": {
+    "message": "Aj tak zapnúť"
+  },
+  "steamAutoCancel": {
+    "message": "Zrušiť"
+  },
+  "storeSteamAuto": {
+    "message": "automaticky, na vlastné riziko"
+  },
+  "sessionsCheck": {
+    "message": "Skontrolovať relácie"
+  },
+  "sessionsChecking": {
+    "message": "Kontrolujem..."
+  },
+  "sessionsChecked": {
+    "message": "skontrolované $1"
+  },
+  "sessionsNever": {
+    "message": "nikdy nekontrolované"
+  },
+  "sessionIn": {
+    "message": "prihlásený"
+  },
+  "sessionOut": {
+    "message": "odhlásený"
+  },
+  "sessionUnknown": {
+    "message": "neznáme"
+  },
+  "sessionNever": {
+    "message": "ešte nekontrolované"
+  },
+  "sessionSignIn": {
+    "message": "Prihlásiť sa"
+  },
+  "densityLabel": {
+    "message": "Hustota"
+  },
+  "densityCosy": {
+    "message": "Pohodlná"
+  },
+  "densityCompact": {
+    "message": "Kompaktná"
+  },
+  "dryRunButton": {
+    "message": "Otestovať získavanie"
+  },
+  "dryRunRunning": {
+    "message": "Testujem..."
+  },
+  "dryRunHint": {
+    "message": "Otvorí na pozadí stránku bezplatnej hry z každého obchodu a skontroluje, že tam rozšírenie nájde správne tlačidlo. Nič sa neklikne."
+  },
+  "dryRunWhen": {
+    "message": "testované $1"
+  },
+  "dryRunNever": {
+    "message": "nikdy netestované"
+  },
+  "dryRunStopped": {
+    "message": "Núdzové zastavenie je zapnuté: nič sa neotvorilo."
+  },
+  "dryRunNoStore": {
+    "message": "Žiadny obchod na testovanie: žiadny z obchodov, ktoré sledujete, sa nezískava automaticky."
+  },
+  "dryStateReady": {
+    "message": "tlačidlo nájdené"
+  },
+  "dryStateOwned": {
+    "message": "stránka rozpoznaná"
+  },
+  "dryStateLogin": {
+    "message": "treba sa prihlásiť"
+  },
+  "dryStateChallenge": {
+    "message": "kontrola robota"
+  },
+  "dryStateNoButton": {
+    "message": "žiadne tlačidlo"
+  },
+  "dryStateRefused": {
+    "message": "zamietnuté"
+  },
+  "dryStateWrongPage": {
+    "message": "zlá stránka"
+  },
+  "dryStateNothing": {
+    "message": "nič na testovanie"
+  },
+  "dryStateError": {
+    "message": "test zlyhal"
+  },
+  "dryStateRunning": {
+    "message": "testujem..."
+  },
+  "dryTextReady": {
+    "message": "V $2 by sa kliklo na „$1“."
+  },
+  "dryTextOwned": {
+    "message": "$1 už máte vo svojej knižnici a stránka to hovorí, ako sa čakalo."
+  },
+  "dryTextLogin": {
+    "message": "Prihláste sa do tohto obchodu a potom spustite test znova."
+  },
+  "dryTextChallenge": {
+    "message": "Obchod zobrazuje bezpečnostnú kontrolu: otvorte ho raz sami."
+  },
+  "dryTextNoButton": {
+    "message": "Na stránke $1 nie je známe tlačidlo. Obchod pravdepodobne zmenil svoju stránku."
+  },
+  "dryTextRefused": {
+    "message": "Tlačidlo „$1“ by bezpečnostné kontroly odmietli."
+  },
+  "dryTextWrongPage": {
+    "message": "Odkaz $1 nevedie na stránku obchodu."
+  },
+  "dryTextNothing": {
+    "message": "V tomto obchode momentálne nie je žiadna bezplatná hra."
+  },
+  "dryTextError": {
+    "message": "Test sa nedokončil: $1"
+  },
+  "dryErrorNoAnswer": {
+    "message": "stránka neodpovedala."
+  },
+  "dryErrorLoad": {
+    "message": "stránka sa nenačítala do konca."
+  },
+  "dryErrorSteamAge": {
+    "message": "Steam žiada váš vek. Otvorte stránku raz sami."
+  },
+  "dryErrorEngineAbsent": {
+    "message": "rozšírenie sa na stránke nespustilo."
+  },
+  "dryErrorEngineSilent": {
+    "message": "rozšírenie na stránke neodpovedalo."
+  },
+  "drySeen": {
+    "message": "Videné tlačidlá: $1"
+  },
+  "justNow": {
+    "message": "práve teraz"
+  },
+  "recapLabel": {
+    "message": "Štvrtkový večerný súhrn"
+  },
+  "recapHint": {
+    "message": "Raz týždenne, po nových hrách Epicu: čo sa získalo, čo zostáva pre vás, čo sa zmeškalo"
+  },
+  "phoneRecapLabel": {
+    "message": "Aj štvrtkový večerný súhrn"
+  },
+  "recapTitle": {
+    "message": "Váš týždeň bezplatných hier"
+  },
+  "recapTitleOne": {
+    "message": "Váš týždeň: získaná 1 hra"
+  },
+  "recapTitleMany": {
+    "message": "Váš týždeň: získané hry: $1"
+  },
+  "recapClaimed": {
+    "message": "Získané: $1"
+  },
+  "recapClaimedWorth": {
+    "message": "Získané: $1 (v hodnote $2)"
+  },
+  "recapManual": {
+    "message": "Pre vás na získanie: $1"
+  },
+  "recapMissed": {
+    "message": "Zmeškané: $1"
+  },
+  "recapNext": {
+    "message": "Už čoskoro: $1"
+  },
+  "wishGogTitle": {
+    "message": "Je vo vašom zozname želaní na GOG: odstráňte ju tam, inak sa pri ďalšom importe vráti"
+  },
+  "cmdOpenPopup": {
+    "message": "Otvoriť rozšírenie"
+  },
+  "cmdOpenDashboard": {
+    "message": "Otvoriť prehľad"
+  },
+  "cmdCheckNow": {
+    "message": "Skontrolovať bezplatné hry"
+  },
+  "shortcutsHint": {
+    "message": "Fungujú na ktorejkoľvek stránke prehliadača. Kontrola beží na pozadí: nové hry prídu ako upozornenia."
+  },
+  "shortcutsEdit": {
+    "message": "Zmeniť skratky"
+  },
+  "shortcutNone": {
+    "message": "nenastavené"
+  },
+  "shortcutsCount": {
+    "message": "Aktívnych: $1"
+  },
+  "phoneServiceLabel": {
+    "message": "Služba"
+  },
+  "phoneUrlLabelDiscord": {
+    "message": "Adresa webhooku Discordu"
+  },
+  "phoneTokenLabelTelegram": {
+    "message": "Token bota (od @BotFather)"
+  },
+  "phoneChatLabel": {
+    "message": "Chat: vaše číselné ID alebo @kanál"
+  },
+  "phoneSecretHintDiscord": {
+    "message": "Nastavenia kanála, Integrácie, Webhooky, Nový webhook, Kopírovať URL. Ktokoľvek, kto pozná adresu, môže písať do kanála: udržte ju v tajnosti. Žiadny kód na uplatnenie sa nikdy neodosiela."
+  },
+  "phoneSecretHintTelegram": {
+    "message": "Vytvorte bota cez @BotFather, pošlite mu jednu správu a potom zadajte svoje ID (poskytne ho @userinfobot). Token zostáva v tomto prehliadači. Žiadny kód na uplatnenie sa nikdy neodosiela."
+  },
+  "phoneInvalidDiscord": {
+    "message": "Neplatná adresa: musí byť https://discord.com/api/webhooks/…"
+  },
+  "phoneInvalidTelegram": {
+    "message": "Potrebný je token bota aj chat"
+  },
+  "phoneSentTo": {
+    "message": "Test odoslaný: pozrite $1"
+  },
+  "chartTitle": {
+    "message": "Získané hry po mesiacoch"
+  },
+  "chartTable": {
+    "message": "Zobraziť ako tabuľku"
+  },
+  "chartOne": {
+    "message": "1 hra"
+  },
+  "chartMany": {
+    "message": "Hier: $1"
+  },
+  "chartWorth": {
+    "message": "v hodnote $1"
+  },
+  "chartMonth": {
+    "message": "Mesiac"
+  },
+  "chartGames": {
+    "message": "Hry"
+  },
+  "chartValue": {
+    "message": "Hodnota"
+  },
+  "codeRemindTitleOne": {
+    "message": "Kód $1 na použitie $2"
+  },
+  "codeRemindTitleMany": {
+    "message": "Kódov na čoskoro použitie: $1"
+  },
+  "codeRemindToday": {
+    "message": "dnes"
+  },
+  "codeRemindTomorrow": {
+    "message": "do zajtra"
+  },
+  "codeRemindDays": {
+    "message": "do $1 dní"
+  },
+  "codeRemindLine": {
+    "message": "$1: uplatnite v $2 do $3"
+  },
+  "codeRemindWhere": {
+    "message": "Kód je na karte Kódy."
+  },
+  "codeRemindWhereMany": {
+    "message": "Kódy sú na karte Kódy."
+  },
+  "shortcutsInPopup": {
+    "message": "Vo vyskakovacom okne:"
+  },
+  "importRestoredAll": {
+    "message": "Obnovené: získaných hier $1, kódov $2, pridaných želaní $3. Zvyšok tu už bol."
+  },
+  "weekendsTitle": {
+    "message": "Zadarmo na vyskúšanie cez víkend"
+  },
+  "weekendsOpen": {
+    "message": "Otvoriť $1 v Steame"
+  },
+  "weekendsPrice": {
+    "message": "potom $1"
+  },
+  "weekendsPriceDiscount": {
+    "message": "-$1 % · $2"
+  },
+  "weekendsUntil": {
+    "message": "do $1"
+  },
+  "weekendsLabel": {
+    "message": "Bezplatné víkendy Steamu"
+  },
+  "weekendsToggleHint": {
+    "message": "Hry, ktoré si môžete niekoľko dní zahrať zadarmo. Nie je čo si nechať: rozšírenie ich ukazuje, nezískava ich."
+  },
+  "heroLabel": {
+    "message": "Ušetrené od začiatku"
+  },
+  "heroGamesOne": {
+    "message": "Získaná 1 hra"
+  },
+  "heroGamesMany": {
+    "message": "Získané hry: $1"
+  },
+  "heroGamesPriced": {
+    "message": "Získané hry: $1, so známou cenou: $2"
+  },
+  "heroThisMonth": {
+    "message": "+$1 tento mesiac"
+  },
+  "autoBackupLabel": {
+    "message": "Automatická týždenná záloha"
+  },
+  "autoBackupHint": {
+    "message": "Uložená do Stiahnuté/free-games-claimer, ponechajú sa posledné 4. Žiada Chrome o prístup k sťahovaniu."
+  },
+  "autoBackupState": {
+    "message": "Posledná záloha: $1 · uchovaných súborov: $2"
+  },
+  "autoBackupNone": {
+    "message": "Zatiaľ žiadna záloha."
+  },
+  "autoBackupFailed": {
+    "message": "Posledný pokus zlyhal: $1. Opakuje sa o niekoľko hodín."
+  },
+  "autoBackupDone": {
+    "message": "Záloha uložená: $1"
+  },
+  "autoBackupRunning": {
+    "message": "Prvá záloha…"
+  },
+  "autoBackupShow": {
+    "message": "Zobraziť súbor"
+  },
+  "steamScore1": {
+    "message": "Drvivo negatívne"
+  },
+  "steamScore2": {
+    "message": "Veľmi negatívne"
+  },
+  "steamScore3": {
+    "message": "Negatívne"
+  },
+  "steamScore4": {
+    "message": "Prevažne negatívne"
+  },
+  "steamScore5": {
+    "message": "Zmiešané"
+  },
+  "steamScore6": {
+    "message": "Prevažne pozitívne"
+  },
+  "steamScore7": {
+    "message": "Pozitívne"
+  },
+  "steamScore8": {
+    "message": "Veľmi pozitívne"
+  },
+  "steamScore9": {
+    "message": "Drvivo pozitívne"
+  },
+  "ratingShort": {
+    "message": "$1 % pozitívnych"
+  },
+  "ratingLong": {
+    "message": "$1 · $2 %"
+  },
+  "ratingTitle": {
+    "message": "Recenzie Steamu, všetky jazyky: $1 — $2 % z $3 recenzií je pozitívnych"
+  },
+  "ratingLine": {
+    "message": "Steam: $1 ($2 %)"
+  },
+  "ratingsLabel": {
+    "message": "Hodnotenia Steamu"
+  },
+  "ratingsHint": {
+    "message": "Čo si myslia hráči Steamu, vedľa každej bezplatnej hry a v jej upozornení, so známkou „pasca alebo dobrá ponuka?“ (A až D) a jej dôvodmi. Číta sa zo store.steampowered.com, bez cookies."
+  },
+  "ctxWishMenu": {
+    "message": "Upozorniť ma, keď bude táto hra zadarmo"
+  },
+  "ctxWishAdded": {
+    "message": "Pridané do vášho zoznamu želaní: $1"
+  },
+  "ctxWishAlready": {
+    "message": "Už je vo vašom zozname želaní: $1"
+  },
+  "ctxWishBody": {
+    "message": "Upozorníme vás hneď, ako bude zadarmo, v ktoromkoľvek obchode, ktorý sledujete."
+  },
+  "ctxWishFreeNow": {
+    "message": "Teraz je zadarmo v $1!"
+  },
+  "ctxWishFailTitle": {
+    "message": "Názov hry sa nenašiel"
+  },
+  "ctxWishFail": {
+    "message": "Názov hry sa na tejto stránke nepodarilo prečítať. Pridajte ju z vyskakovacieho okna."
+  },
+  "shareButton": {
+    "message": "Kopírovať zoznam"
+  },
+  "shareButtonTitle": {
+    "message": "Skopírovať zobrazené hry s ich odkazmi, na vloženie do Discordu, WhatsAppu alebo kamkoľvek"
+  },
+  "shareHeader": {
+    "message": "Bezplatné hry na získanie — $1"
+  },
+  "shareUntil": {
+    "message": "do $1"
+  },
+  "shareNoEnd": {
+    "message": "bez dátumu konca"
+  },
+  "shareUpcoming": {
+    "message": "Už čoskoro:"
+  },
+  "shareFrom": {
+    "message": "od $1"
+  },
+  "shareWeekends": {
+    "message": "Zadarmo na vyskúšanie cez víkend v Steame:"
+  },
+  "verdictNeedsBase": {
+    "message": "vyžaduje sa základná hra"
+  },
+  "historyChipAll": {
+    "message": "Všetky"
+  },
+  "historyRecurringNone": {
+    "message": "Zatiaľ sa nevrátil žiadny názov."
+  },
+  "vacationLabel": {
+    "message": "Režim dovolenky"
+  },
+  "vacationHint": {
+    "message": "Stlmí upozornenia, výstrahy a telefón; získavanie pokračuje. Keď sa vrátite, jedna správa povie, čo sa stalo."
+  },
+  "vacationDays": {
+    "message": "Dní: $1"
+  },
+  "vacationGo": {
+    "message": "Spustiť"
+  },
+  "vacationExtend": {
+    "message": "Predĺžiť"
+  },
+  "vacationOn": {
+    "message": "Na dovolenke do $1: získavanie pokračuje potichu."
+  },
+  "vacationBack": {
+    "message": "Som späť"
+  },
+  "vacationBackTitle": {
+    "message": "Vitajte späť!"
+  },
+  "vacationBackTitleOne": {
+    "message": "Vitajte späť: počas vašej neprítomnosti bola získaná 1 hra"
+  },
+  "vacationBackTitleMany": {
+    "message": "Vitajte späť: počas vašej neprítomnosti získané hry: $1"
+  },
+  "vacationBackNothing": {
+    "message": "Nič ste nezmeškali: počas vašej neprítomnosti neprišla ani neodišla žiadna ponuka."
+  },
+  "omniDefault": {
+    "message": "Hľadať „%s“ vo Free Games"
+  },
+  "omniFree": {
+    "message": "$1 — zadarmo v $2 do $3"
+  },
+  "omniFreeNoEnd": {
+    "message": "$1 — zadarmo v $2 teraz"
+  },
+  "omniSoon": {
+    "message": "$1 — zadarmo v $2 od $3"
+  },
+  "omniClaimed": {
+    "message": "$1 — získané v $2 dňa $3"
+  },
+  "omniClaimedNoDate": {
+    "message": "$1 — získané v $2"
+  },
+  "omniOwned": {
+    "message": "$1 — už vo vašej knižnici $2"
+  },
+  "omniWished": {
+    "message": "$1 — na vašom zozname želaní: dostanete upozornenie"
+  },
+  "omniAlsoYours": {
+    "message": "už vaša"
+  },
+  "relayTitle": {
+    "message": "Prepojenie s telefónom"
+  },
+  "relayIntro": {
+    "message": "Aplikácia pre Android a rozšírenie si navzájom hovoria, čo získavajú: ktoré je zapnuté, to hru získa, druhé ju už nikdy nezopakuje. Koncové šifrovanie cez ntfy — bez nášho servera."
+  },
+  "relayPair": {
+    "message": "Spárovať môj telefón"
+  },
+  "relayScanHint": {
+    "message": "V aplikácii: Nastavenia → Prepojenie s PC → Skenovať. Nemáte použiteľnú kameru? Skopírujte kód a vložte ho do aplikácie."
+  },
+  "relayQrLabel": {
+    "message": "QR kód na spárovanie"
+  },
+  "relayCopy": {
+    "message": "Skopírovať kód"
+  },
+  "relayCopied": {
+    "message": "Kód skopírovaný. Vložte ho do aplikácie a nikomu ho neukazujte."
+  },
+  "relayDone": {
+    "message": "Hotovo"
+  },
+  "relayShowAgain": {
+    "message": "Zobraziť QR kód znova"
+  },
+  "relayUnpair": {
+    "message": "Zrušiť párovanie"
+  },
+  "relayUnpairConfirm": {
+    "message": "Kliknite znova na zrušenie párovania"
+  },
+  "relayUnpaired": {
+    "message": "Párovanie zrušené. Zrušte ho aj v aplikácii: už nepočuje tento počítač."
+  },
+  "relaySecretHint": {
+    "message": "Kód je kľúčom k prepojeniu: nezdieľajte ho. Nikdy sa nesynchronizuje ani nie je súčasťou zálohy."
+  },
+  "relayPairedOn": {
+    "message": "Spárované $1."
+  },
+  "relaySeen": {
+    "message": "Telefón sa naposledy ozval $1."
+  },
+  "relayNeverSeen": {
+    "message": "Telefón sa ešte neozval: naskenujte kód v aplikácii."
+  },
+  "relayLastError": {
+    "message": "Posledný problém: $1."
+  },
+  "relayDenied": {
+    "message": "Bez prístupu k ntfy.sh prepojenie nemôže fungovať."
+  },
+  "relayOnSay": {
+    "message": "spárované"
+  },
+  "relayOffSay": {
+    "message": "vypnuté"
+  },
+  "relayConfirmed": {
+    "message": "Telefón spárovaný: teraz spolu komunikujú."
+  },
+  "guardHeading": {
+    "message": "Už vaša"
+  },
+  "guardIntro": {
+    "message": "Kúpou tu by vznikol duplikát. Rozšírenie vie len to, čo získalo, čo získal telefón a čo naimportovala Moja zbierka."
+  },
+  "guardClaimedOn": {
+    "message": "v $1 — získané v $2"
+  },
+  "guardClaimedByPhone": {
+    "message": "v $1 — získané telefónom v $2"
+  },
+  "guardOwnedSince": {
+    "message": "v $1 — vo vašej knižnici od $2"
+  },
+  "guardOwned": {
+    "message": "v $1 — vo vašej knižnici"
+  },
+  "guardSitesTitle": {
+    "message": "Kontrola duplikátov."
+  },
+  "guardSitesHint": {
+    "message": "Na stránkach hier Epicu, GOG a Steamu banner upozorní, keď je platená hra už vaša inde. Aj v týchto obchodoch:"
+  },
+  "guardDenied": {
+    "message": "Bez prístupu k tomuto obchodu kontrola nemôže čítať jeho stránky."
+  },
+  "guardOn": {
+    "message": "$1: stránky hier teraz upozorňujú na duplikáty."
+  },
+  "timecodeLabel": {
+    "message": "Najbližší koniec"
+  },
+  "timecodeDays": {
+    "message": "$1 d"
+  },
+  "stampClaimed": {
+    "message": "Získané"
+  },
+  "phoneChallengeHere": {
+    "message": "Ťuknite na dokončenie v telefóne."
+  },
+  "phoneLastChanceTitle": {
+    "message": "Posledná šanca: $1"
+  },
+  "scanButton": {
+    "message": "Táto stránka"
+  },
+  "scanButtonTitle": {
+    "message": "Hry spomenuté na otvorenej stránke a čo z nich máte"
+  },
+  "scanTitle": {
+    "message": "Na tejto stránke"
+  },
+  "scanNone": {
+    "message": "Na tejto stránke sa nerozpoznala žiadna hra."
+  },
+  "scanBlocked": {
+    "message": "Túto stránku nemožno prečítať: ide o stránku prehliadača alebo obchodu s rozšíreniami."
+  },
+  "scanFree": {
+    "message": "Zadarmo teraz"
+  },
+  "scanWished": {
+    "message": "Na zozname želaní"
+  },
+  "scanUnknown": {
+    "message": "Nie vaša"
+  },
+  "scanOwned": {
+    "message": "Už vaša"
+  },
+  "scanWish": {
+    "message": "Želať si"
+  },
+  "scanOpen": {
+    "message": "Stránka"
+  },
+  "scanClaim": {
+    "message": "Získať"
+  },
+  "scanFromText": {
+    "message": "spomenuté v texte"
+  },
+  "dlcTitle": {
+    "message": "Bezplatné DLC pre vaše hry zo Steamu"
+  },
+  "dlcHint": {
+    "message": "Nájdené v Mojej zbierke. Steam ich pridáva len zo svojej aplikácie: na stránke „Stiahnuť“."
+  },
+  "dlcFor": {
+    "message": "pre $1"
+  },
+  "dlcOpen": {
+    "message": "Otvoriť"
+  },
+  "dlcOpenTitle": {
+    "message": "Stránka Steamu: „Stiahnuť“ ho pridá cez aplikáciu Steam"
+  },
+  "dlcHide": {
+    "message": "Skryť"
+  },
+  "dlcFoundOne": {
+    "message": "Bezplatné DLC pre $1"
+  },
+  "dlcFoundMany": {
+    "message": "Bezplatných DLC pre vaše hry zo Steamu: $1"
+  },
+  "dlcFoundBody": {
+    "message": "$1 -- vo vyskakovacom okne, „Bezplatné DLC pre vaše hry zo Steamu“."
+  },
+  "dlcLabel": {
+    "message": "Bezplatné DLC pre moje hry zo Steamu"
+  },
+  "dlcToggleHint": {
+    "message": "Opatrne sa hľadá medzi hrami Steamu v Mojej zbierke; Steam ich pridáva zo svojej aplikácie."
+  },
+  "yearButton": {
+    "message": "Môj rok ako obrázok"
+  },
+  "yearPick": {
+    "message": "Rok"
+  },
+  "yearTitle": {
+    "message": "Môj $1"
+  },
+  "yearSubtitle": {
+    "message": "v bezplatných hrách"
+  },
+  "yearValueLabel": {
+    "message": "Hodnota získaného"
+  },
+  "yearGamesOne": {
+    "message": "1 hra"
+  },
+  "yearGamesMany": {
+    "message": "Hier: $1"
+  },
+  "yearTop": {
+    "message": "Najdrahšie"
+  },
+  "yearBestMonth": {
+    "message": "Najlepší mesiac: $1, hier: $2"
+  },
+  "yearBestRated": {
+    "message": "Najlepšie hodnotená: $1, $2 % v Steame"
+  },
+  "yearPhone": {
+    "message": "Telefónom získané: $1"
+  },
+  "yearFooter": {
+    "message": "Získané pomocou Free Games Auto-Claimer"
+  },
+  "yearDownload": {
+    "message": "Stiahnuť"
+  },
+  "yearCopy": {
+    "message": "Kopírovať obrázok"
+  },
+  "yearCopied": {
+    "message": "Obrázok skopírovaný"
+  },
+  "yearCopyFailed": {
+    "message": "Nedá sa skopírovať: stiahnite ho"
+  },
+  "yearEmpty": {
+    "message": "V tom roku nebola získaná žiadna hra."
+  },
+  "wishesTitle": {
+    "message": "Vaše želania"
+  },
+  "oddsHint": {
+    "message": "Šanca, že bude zadarmo: odhad podľa toho, čo rozšírenie videlo, vydavateľa a stránky Steamu. Nie je to sľub."
+  },
+  "oddsHigh": {
+    "message": "Dobré šance"
+  },
+  "oddsMedium": {
+    "message": "Určité šance"
+  },
+  "oddsLow": {
+    "message": "Malé šance"
+  },
+  "oddsUnknown": {
+    "message": "Neznáme"
+  },
+  "oddsF2p": {
+    "message": "Už zadarmo"
+  },
+  "oddsGivenBefore": {
+    "message": "už rozdávaná: $1-krát"
+  },
+  "oddsGivenBeforeOn": {
+    "message": "už rozdávaná: $1-krát, naposledy v $2 dňa $3"
+  },
+  "oddsPublisherGave": {
+    "message": "$1 už rozdal hier: $2"
+  },
+  "oddsUnreleased": {
+    "message": "ešte nevyšla"
+  },
+  "oddsRecent": {
+    "message": "vyšla pred menej ako rokom"
+  },
+  "oddsOld": {
+    "message": "vyšla pred $1 rokmi"
+  },
+  "oddsExpensive": {
+    "message": "vysoká cenníková cena ($1)"
+  },
+  "oddsCheap": {
+    "message": "skromná cenníková cena ($1)"
+  },
+  "oddsFreeToPlay": {
+    "message": "už je zadarmo na hranie"
+  },
+  "wishRemove": {
+    "message": "Odstrániť zo želaní"
+  },
+  "wishesMore": {
+    "message": "+ ďalších $1, v prehľade"
+  },
+  "oddsPending": {
+    "message": "Stránka Steamu ešte nebola prečítaná"
+  },
+  "oddsNotOnSteam": {
+    "message": "pod týmto názvom sa v Steame nenašla"
+  },
+  "backlogNotForMe": {
+    "message": "Nie pre mňa"
+  },
+  "tonightTitle": {
+    "message": "Dnes večer hrám…"
+  },
+  "tonightHint": {
+    "message": "Jedna hra z vašej kôpky nespustených, na čas, ktorý máte: vybraná podľa hodnotenia Steamu, formátu, ktorý jej dávajú hráči Steamu, a ak si o to povediete, podľa Steam Decku."
+  },
+  "tonightTimeLabel": {
+    "message": "Dnes večer mám"
+  },
+  "tonightHour": {
+    "message": "1 hodinu"
+  },
+  "tonightEvening": {
+    "message": "Večer"
+  },
+  "tonightWeekend": {
+    "message": "Víkend"
+  },
+  "tonightAny": {
+    "message": "Hocičo"
+  },
+  "tonightDeckOnly": {
+    "message": "Na Steam Decku"
+  },
+  "tonightKicker": {
+    "message": "Dnes večer"
+  },
+  "tonightLaunch": {
+    "message": "Spustiť v Steame"
+  },
+  "tonightOpen": {
+    "message": "Zobraziť stránku"
+  },
+  "tonightPlaying": {
+    "message": "Hrám ju"
+  },
+  "tonightPlayingTitle": {
+    "message": "Označí ju ako „Hrám“ v Mojej zbierke."
+  },
+  "tonightAnother": {
+    "message": "Inú"
+  },
+  "tonightOther": {
+    "message": "Vybrať inú hru"
+  },
+  "tonightNotForMe": {
+    "message": "Nie pre mňa"
+  },
+  "tonightNotForMeTitle": {
+    "message": "Už sa nenavrhne. Dá sa vrátiť v Mojej zbierke."
+  },
+  "tonightStarted": {
+    "message": "Veľa zábavy! Je označená „Hrám“ v Mojej zbierke."
+  },
+  "tonightDropped": {
+    "message": "„$1“ sa už nenavrhne."
+  },
+  "tonightWrapped": {
+    "message": "Videli ste ich všetky: začíname odznova."
+  },
+  "tonightEmptyFilter": {
+    "message": "Vo vašej kôpke nič nevyhovuje: skúste iný čas alebo bez Steam Decku či multiplayeru."
+  },
+  "tonightReading": {
+    "message": "Jej stránka v Steame sa prečíta pri ďalšom prechode: hodnotenie, formát, Steam Deck."
+  },
+  "tonightToTry": {
+    "message": "Označili ste ju „vyskúšať“"
+  },
+  "tonightNever": {
+    "message": "Nikdy nespustená, hovorí Steam"
+  },
+  "tonightShort": {
+    "message": "Krátka, hovoria hráči Steamu"
+  },
+  "tonightSessions": {
+    "message": "Krátke sedenia"
+  },
+  "tonightLong": {
+    "message": "Dlhá jazda"
+  },
+  "tonightRating": {
+    "message": "$1 % pozitívnych v Steame"
+  },
+  "tonightDeckVerified": {
+    "message": "Overené pre Steam Deck"
+  },
+  "tonightDeckPlayable": {
+    "message": "Hrateľné na Steam Deck"
+  },
+  "tonightLabel": {
+    "message": "Dnes večer hrám…"
+  },
+  "tonightToggleHint": {
+    "message": "Bez cookies číta hodnotenie, formát a stav Steam Decku hier z vašej kôpky."
+  },
+  "stampOwned": {
+    "message": "Už vaša"
+  },
+  "stampSkipped": {
+    "message": "Vynechané"
+  },
+  "stampFailed": {
+    "message": "Zlyhalo"
+  },
+  "stampWaiting": {
+    "message": "Čaká"
+  },
+  "stampMissed": {
+    "message": "Zmeškané"
+  },
+  "stampUnknown": {
+    "message": "Neistá"
+  },
+  "tonightCoopOnly": {
+    "message": "S ostatnými"
+  },
+  "tonightCoop": {
+    "message": "Hrateľné s ostatnými"
+  },
+  "notifySecondChanceTitle": {
+    "message": "Druhá šanca: $1"
+  },
+  "notifySecondChanceLine": {
+    "message": "Nezískali ste ju v $1 ($2)."
+  },
+  "tagSecondChance": {
+    "message": "2. šanca"
+  },
+  "tagForYou": {
+    "message": "Pre vás"
+  },
+  "tasteLine": {
+    "message": "Blízko vášmu vkusu: $1."
+  },
+  "tasteLineBare": {
+    "message": "Blízko vášmu vkusu."
+  },
+  "tonightTaste": {
+    "message": "Hra podľa vášho vkusu: $1"
+  },
+  "tonightTasteBare": {
+    "message": "Hra podľa vášho vkusu"
+  },
+  "tasteLabel": {
+    "message": "Váš vkus"
+  },
+  "tasteHint": {
+    "message": "Nachádza ponuky podobné hrám, ktoré máte radi (najviac hrané, dohrané, odložené), podľa štítkov hráčov Steamu. Číta sa bez cookies: len čísla hier."
+  },
+  "tgBtnGame": {
+    "message": "Zobraziť hru"
+  },
+  "tgBtnRedeem": {
+    "message": "Uplatniť kód"
+  },
+  "tgBtnOpen": {
+    "message": "Otvoriť stránku"
+  },
+  "tasteQuietLabel": {
+    "message": "Múdre ticho"
+  },
+  "tasteQuietHint": {
+    "message": "Nová hra, ktorá nezodpovedá vášmu vkusu, počká na denný súhrn namiesto zvonenia. Vaše želania, druhé šance a to, čo zodpovedá vášmu vkusu, zvonia hneď; pri pochybnostiach zvoní. Vyžaduje „Váš vkus“."
+  },
+  "sessionAutoLabel": {
+    "message": "Kontrolovať prihlásenia automaticky"
+  },
+  "sessionAutoHint": {
+    "message": "Každé 4 h, na pozadí. Pre Steam a Epic sa stránka účtu nakrátko otvorí v minimalizovanom okne: nič sa neklikne."
+  },
+  "engNotifyLearned": {
+    "message": "„$1“ sa naučilo v $2: získanie sa zopakuje."
+  },
+  "notifyTeachTitle": {
+    "message": "Ukážte mi tlačidlo"
+  },
+  "notifyTeachBody": {
+    "message": "Tlačidlo som nerozpoznal: stránka je otvorená. Raz naň kliknite alebo povedzte, že hru už vlastníte. Znova sa nespýtam."
+  },
+  "teachBanner": {
+    "message": "Free Games Claimer: nerozpoznal som tlačidlo, ktoré hru získa. Raz naň kliknite a zapamätám si ho — alebo mi povedzte, že hru už vlastníte alebo že už nie je zadarmo."
+  },
+  "verdictTeach": {
+    "message": "tlačidlo na ukázanie"
+  },
+  "teachAnswerOwned": {
+    "message": "Už ju vlastním"
+  },
+  "teachAnswerGone": {
+    "message": "Už nie je zadarmo"
+  },
+  "verdictOwned": {
+    "message": "už vaša"
+  },
+  "verdictGone": {
+    "message": "nie je čo získať"
+  },
+  "bargainGradeA": {
+    "message": "Skutočná výhodná ponuka"
+  },
+  "bargainGradeB": {
+    "message": "Dobrá ponuka"
+  },
+  "bargainGradeC": {
+    "message": "Pozrite sa bližšie"
+  },
+  "bargainGradeD": {
+    "message": "Nie je to výhodná ponuka"
+  },
+  "bargainGradeNone": {
+    "message": "Bez hodnotenia"
+  },
+  "bargainTitle": {
+    "message": "Pasca alebo dobrá ponuka? $1: $2"
+  },
+  "bargainLine": {
+    "message": "Verdikt $1: $2. $3"
+  },
+  "bargainFreeForever": {
+    "message": "Aj tak zadarmo navždy: nič sa nezískava."
+  },
+  "bargainDemo": {
+    "message": "Demo alebo test, nie plná hra."
+  },
+  "bargainNotAGame": {
+    "message": "Nie je to hra (hudba, video alebo reklama)."
+  },
+  "bargainRatedHigh": {
+    "message": "Veľmi dobre hodnotená v Steame ($1 % z $2 recenzií)."
+  },
+  "bargainRatedGood": {
+    "message": "Dobre hodnotená v Steame ($1 % z $2 recenzií)."
+  },
+  "bargainRatedMixed": {
+    "message": "Zmiešané recenzie v Steame ($1 % z $2 recenzií)."
+  },
+  "bargainRatedLow": {
+    "message": "Zle hodnotená v Steame ($1 % z $2 recenzií)."
+  },
+  "bargainFewReviews": {
+    "message": "Len $1 recenzií v Steame: hodnotenie nie je spoľahlivé."
+  },
+  "bargainValueConfirmed": {
+    "message": "Hodnota potvrdená: $1."
+  },
+  "bargainValueSmall": {
+    "message": "Malá hodnota: $1."
+  },
+  "bargainValueUnconfirmed": {
+    "message": "Hodnotu uvádza stránka tretej strany ($1), nepotvrdené."
+  },
+  "bargainInflated": {
+    "message": "Nafúknutá hodnota: uvádza sa $1, ale v Steame $2."
+  },
+  "bargainNeedsBase": {
+    "message": "Vyžaduje „$1“, ktorú nevlastníte."
+  },
+  "bargainNeedsBaseBare": {
+    "message": "Vyžaduje základnú hru, ktorú nevlastníte."
+  },
+  "bargainNeedsBaseUnknown": {
+    "message": "Vyžaduje základnú hru; vaša knižnica Steam nie je importovaná, takže sa to nedá overiť."
+  },
+  "bargainBaseOwned": {
+    "message": "Základnú hru vlastníte."
+  },
+  "bargainExtra": {
+    "message": "Obsah viazaný na hru, nie hra."
+  },
+  "bargainNoData": {
+    "message": "Málo informácií na posúdenie."
+  },
+  "heroVerified": {
+    "message": "Overené: $1"
+  },
+  "heroUnverified": {
+    "message": "na potvrdenie: $1"
+  },
+  "heroTrimmed": {
+    "message": "odložené (nafúknuté): $1"
+  },
+  "heroExcluded": {
+    "message": "$1 aj tak zadarmo, nezapočítané"
+  },
+  "heroVerifiedTitle": {
+    "message": "Overené: cena pochádza z obchodu samotného alebo bola skontrolovaná s cenou v Steame. Na potvrdenie: uvádza stránka tretej strany, bez dôkazu. Odložené: o koľko nafúknutá hodnota prevyšuje cenu v Steame."
+  },
+  "botHelp": {
+    "message": "Odpovedám na: status · games · claim all · pause 3 (režim dovolenky, v dňoch) · resume · why <hra> · tonight · stop. Nikdy neprezrádzam kódy na uplatnenie, tokeny ani heslá."
+  },
+  "botUnknown": {
+    "message": "Nerozumel som. Napíšte „help“ pre zoznam."
+  },
+  "botStale": {
+    "message": "Bol som vypnutý, keď ste písali (bolo to pred $1). Tak starý príkaz nevykonávam: pošlite ho znova, ak na ňom ešte záleží."
+  },
+  "botSlowDown": {
+    "message": "Príliš veľa príkazov za hodinu: dávam si pauzu."
+  },
+  "botError": {
+    "message": "Nepodarilo sa mi to. Podrobnosti sú v denníku rozšírenia."
+  },
+  "botStatusGames": {
+    "message": "Bezplatných hier teraz: $1, z toho $2 môžem získať sám."
+  },
+  "botStatusNone": {
+    "message": "V obchodoch, ktoré sledujem, nie je teraz nič zadarmo."
+  },
+  "botStatusLast": {
+    "message": "Posledná kontrola: pred $1."
+  },
+  "botStatusNever": {
+    "message": "Sledovanie ešte nebežalo."
+  },
+  "botStatusStopped": {
+    "message": "Núdzové zastavenie je zapnuté: nič nezískavam. Napíšte „resume“ na pokračovanie."
+  },
+  "botStatusAuto": {
+    "message": "Automatické získavanie je vypnuté v nastaveniach."
+  },
+  "botStatusVacation": {
+    "message": "Režim dovolenky do $1: mlčím a ďalej získavam."
+  },
+  "botStatusIncidents": {
+    "message": "Otvorených incidentov: $1 — otvorte prehľad a pozrite si ich."
+  },
+  "botGamesHeader": {
+    "message": "Zadarmo teraz:"
+  },
+  "botGameLine": {
+    "message": "• $1 — $2 — zostáva $3"
+  },
+  "botGamesMore": {
+    "message": "… a ďalších $1."
+  },
+  "botClaimStart": {
+    "message": "Začínam získavať hier: $1…"
+  },
+  "botClaimNothing": {
+    "message": "Momentálne nič, čo by som mohol získať sám."
+  },
+  "botClaimStopped": {
+    "message": "Núdzové zastavenie je zapnuté: nič sa nezískalo. Napíšte „resume“ na pokračovanie."
+  },
+  "botClaimDone": {
+    "message": "Hotovo: získané $1, na opakovanie zostáva $2."
+  },
+  "botPauseBad": {
+    "message": "Koľko dní? Napríklad „pause 3“ (od 1 do 60)."
+  },
+  "botPauseDone": {
+    "message": "Režim dovolenky na $1 dní, do $2. Mlčím, ale ďalej získavam. Napíšte „resume“ pre skorší návrat."
+  },
+  "botResumeDone": {
+    "message": "Späť v normále: režim dovolenky skončil."
+  },
+  "botResumeStop": {
+    "message": "Obnovené: núdzové zastavenie je zrušené."
+  },
+  "botResumeNothing": {
+    "message": "Nie je čo obnoviť: žiadna dovolenka ani núdzové zastavenie."
+  },
+  "botStopDone": {
+    "message": "Núdzové zastavenie: už nič nezískavam, ovládané karty sú zatvorené. Napíšte „resume“ na pokračovanie."
+  },
+  "botWhyAsk": {
+    "message": "Ktorá hra? Napríklad „why Hades“."
+  },
+  "botWhyNone": {
+    "message": "Nevidím žiadnu aktuálnu ponuku, ktorá by sa podobala na „$1“."
+  },
+  "botWhyOwned": {
+    "message": "„$1“ už je vo vašej knižnici ($2, v $3)."
+  },
+  "botWhyHeader": {
+    "message": "„$1“ ($2):"
+  },
+  "botWhyEnds": {
+    "message": "Končí o $1."
+  },
+  "botWhyDrop": {
+    "message": "Sám ju nezískavam: $1."
+  },
+  "botWhyVerdict": {
+    "message": "Posledný pokus: $1."
+  },
+  "botWhyBackoff": {
+    "message": "Skúsim znova o $1."
+  },
+  "botWhyWaiting": {
+    "message": "Je vo fronte: získam ju pri ďalšom prechode."
+  },
+  "botTonight": {
+    "message": "Dnes večer: $1"
+  },
+  "botTonightNone": {
+    "message": "V kôpke nič nevyhovuje (importujte Moju zbierku, aby som ju poznal)."
+  },
+  "phoneBotLabel": {
+    "message": "Bot odpovedá na moje správy"
+  },
+  "phoneBotHint": {
+    "message": "Napíšte botovi „help“. Číta vaše správy každú minútu, kým je počítač zapnutý a prehliadač otvorený, a odpovedá len VÁM, v súkromnom chate. Nepoužívajte ho v skupine."
+  },
+  "phoneBotListening": {
+    "message": "Bot počúva · posledné čítanie $1"
+  },
+  "phoneBotWaiting": {
+    "message": "Bot začne počúvať do minúty."
+  },
+  "phoneBotFailed": {
+    "message": "Bot nemôže čítať ($1) · $2"
+  },
+  "phoneBotGroup": {
+    "message": "Bot odpovedá len v súkromnom chate: použite svoje číslo, nie číslo skupiny alebo kanála."
+  },
+  "ledgerTitle": {
+    "message": "Kniha získaní"
+  },
+  "ledgerHint": {
+    "message": "Záznam toho, čo rozšírenie získalo: každý riadok nesie odtlačok (SHA-256) predchádzajúceho, takže úprava alebo odstránenie riadka sa prejaví. Je to MOJ záznam, nie potvrdenka podpísaná obchodom: tretej strane nič nedokazuje. Odtlačok hlavy si poznačte inde, aby ste zachytili aj odstránenie posledných riadkov."
+  },
+  "ledgerCount": {
+    "message": "Riadkov: $1 · odtlačok hlavy $2"
+  },
+  "ledgerEmpty": {
+    "message": "Kniha získaní je prázdna: plní sa s každou získanou hrou."
+  },
+  "ledgerVerify": {
+    "message": "Overiť reťaz"
+  },
+  "ledgerOk": {
+    "message": "Reťaz je neporušená: riadkov $1, odtlačok hlavy $2."
+  },
+  "ledgerBad": {
+    "message": "Reťaz je prerušená na riadku $1: $2."
+  },
+  "ledgerReasonHash": {
+    "message": "tento riadok bol upravený"
+  },
+  "ledgerReasonPrev": {
+    "message": "pred ním bol riadok odstránený, pridaný alebo presunutý"
+  },
+  "ledgerReasonN": {
+    "message": "číslovanie je porušené"
+  },
+  "ledgerReasonHead": {
+    "message": "odtlačok hlavy už nie je ten oznámený"
+  },
+  "ledgerExport": {
+    "message": "Exportovať knihu získaní"
+  },
+  "ledgerCheckFile": {
+    "message": "Skontrolovať súbor"
+  },
+  "ledgerFileOk": {
+    "message": "Súbor je neporušený: riadkov $1, odtlačok hlavy $2."
+  },
+  "ledgerFileInLive": {
+    "message": "Tento odtlačok je v aktuálnej knihe: odvtedy sa nič neprepísalo."
+  },
+  "ledgerFileNotInLive": {
+    "message": "Tento odtlačok NIE JE v aktuálnej knihe: bola prepísaná, alebo tento súbor pochádza z inej knihy."
+  },
+  "ledgerFileBad": {
+    "message": "Súbor sa nedá prečítať alebo je reťaz prerušená ($1)."
+  },
+  "libWatchLabel": {
+    "message": "Sledovať moju knižnicu (raz za mesiac)"
+  },
+  "libWatchHint": {
+    "message": "Znova prečíta zbierku Steam, GOG a Epic, ktorú ste už importovali (vašou reláciou), a povie vám, ak získaná hra už v nej nie je: stiahnutie obchodom, vrátenie peňazí alebo iný názov, nedokážem povedať, ktoré. Dve čítania s odstupom dňa pred akýmkoľvek upozornením."
+  },
+  "libWatchState": {
+    "message": "Posledné čítanie: $1 · ďalšie: $2"
+  },
+  "libWatchNever": {
+    "message": "Zatiaľ neprečítané."
+  },
+  "libWatchNeedsImport": {
+    "message": "Najprv importujte svoju zbierku (Moja zbierka): sledovanie znova číta to, čo ste už importovali."
+  },
+  "libWatchPending": {
+    "message": "Na potvrdenie pri ďalšom čítaní: $1"
+  },
+  "libWatchLost": {
+    "message": "Zmizlo z vašej knižnice: $1"
+  },
+  "libWatchTitleOne": {
+    "message": "Hra, ktorú ste získali, zmizla z vašej knižnice"
+  },
+  "libWatchTitleMany": {
+    "message": "Získané hry zmizli z vašej knižnice: $1"
+  },
+  "libWatchLine": {
+    "message": "„$1“ ($2), získaná $3"
+  },
+  "libWatchMore": {
+    "message": "… a ďalšie: $1."
+  },
+  "libWatchWhy": {
+    "message": "Obchod hru odstránil, vrátenie peňazí alebo iný názov: otvorte knižnicu a skontrolujte to."
+  },
+  "homeLabel": {
+    "message": "Domov: Home Assistant"
+  },
+  "homeHint": {
+    "message": "Každá nová hra, každá získaná hra a stav „hry na získanie“ sa odošlú do vášho Home Assistant — pre svetlo, senzor alebo hlasové oznámenie."
+  },
+  "homeUrlLabel": {
+    "message": "Adresa webhooku"
+  },
+  "homeTest": {
+    "message": "Odoslať test"
+  },
+  "homeSent": {
+    "message": "Test odoslaný: skontrolujte stopu automatizácie v Home Assistant"
+  },
+  "homeFailed": {
+    "message": "Test sa neodoslal: $1"
+  },
+  "homeDenied": {
+    "message": "Povolenie zamietnuté: domov zostáva vypnutý"
+  },
+  "homeInvalid": {
+    "message": "Neplatná adresa: musí mať tvar http(s)://host:8123/api/webhook/id (http iba v miestnej sieti)"
+  },
+  "homeLastOk": {
+    "message": "Posledné odoslanie bolo úspešné: $1"
+  },
+  "homeLastFailed": {
+    "message": "Posledné odoslanie zlyhalo, $1: $2"
+  },
+  "homeSecretHint": {
+    "message": "Adresa webhooku je tajomstvo: zvoľte dlhý identifikátor. Nikdy sa neodošle žiadny kód na uplatnenie ani údaje o účte. Príklady automatizácií: docs/home-assistant.md v repozitári."
+  },
+  "seasonsLabel": {
+    "message": "Veľké sezóny: hra každý deň"
+  },
+  "seasonsHint": {
+    "message": "Počas dvoch týždňov koncoročného rozdávania Epic rozdáva hru každý deň v rovnakom čase. V týchto týždňoch sledovanie kontroluje obchod pri každom otvorení, nielen vo štvrtok. Dátumy sa dajú zmeniť; rok sa ignoruje."
+  },
+  "seasonsFrom": {
+    "message": "Od"
+  },
+  "seasonsUntil": {
+    "message": "Do"
+  },
+  "seasonsOn": {
+    "message": "Prebieha sezóna: Epic sa kontroluje každý deň o 11:00 newyorského času, do $1."
+  },
+  "seasonsSoon": {
+    "message": "Ďalšia sezóna: od $1. Dovtedy sa nič nemení."
+  },
+  "reportIssue": {
+    "message": "Nahlásiť"
+  },
+  "reportIssueHint": {
+    "message": "Otvoriť issue na GitHube, už vyplnené týmto hlásením. Prečítate si ho: nič sa neodošle, kým nekliknete na „Submit new issue“, a issue je verejné."
+  },
+  "hotteTitle": {
+    "message": "Darčekové vrece"
+  },
+  "hotteHint": {
+    "message": "Duplicitné kódy sa stanú zásobou na rozdávanie. „Darovať“ vyberie kód zo zoznamu na uplatnenie (rozšírenie ho teda samo neuplatní) a uloží ho sem spolu s QR kódom, ktorý môže kamarát naskenovať. Kód funguje pre každého, kto ho má: vrece zostáva v tomto počítači a nikdy sa nedostane do zálohy, upozornenia ani prepojenia."
+  },
+  "hotteEmpty": {
+    "message": "Vrece je prázdne. Kód, ktorý neplánujete uplatniť, sa sem dostane cez „Darovať“."
+  },
+  "hotteGive": {
+    "message": "Darovať"
+  },
+  "hotteGiveHint": {
+    "message": "Vybrať tento kód zo zoznamu na uplatnenie a vložiť ho do vreca na darovanie"
+  },
+  "hotteDuplicate": {
+    "message": "Pravdepodobne už vaša: hra je vo vašom zázname alebo zbierke v tomto obchode."
+  },
+  "hotteShelved": {
+    "message": "„$1“ je vo vreci"
+  },
+  "hotteQrShow": {
+    "message": "QR kód"
+  },
+  "hotteQrHide": {
+    "message": "Skryť QR"
+  },
+  "hotteGiven": {
+    "message": "Darované"
+  },
+  "hotteNotGiven": {
+    "message": "Na darovanie"
+  },
+  "hotteGivenOn": {
+    "message": "Darované $1"
+  },
+  "hotteTakeBack": {
+    "message": "Vziať späť"
+  },
+  "hotteTakeBackHint": {
+    "message": "Vrátiť tento kód do zoznamu na uplatnenie"
+  },
+  "preflightOneTitle": {
+    "message": "Pred rozdávaním Epic: 1 vec na kontrolu"
+  },
+  "preflightManyTitle": {
+    "message": "Pred rozdávaním Epic: vecí na kontrolu: $1"
+  },
+  "preflightSession": {
+    "message": "$1: už nie ste prihlásení. Prihláste sa znova pred rozdávaním."
+  },
+  "preflightRelay": {
+    "message": "Váš telefón sa cez prepojenie neozval už viac ako 12 h."
+  },
+  "preflightPhone": {
+    "message": "Upozornenie na telefón sa naposledy nepodarilo odoslať: nevaruje vás."
+  },
+  "preflightSetting": {
+    "message": "Kontrola pred rozdávaním Epic"
+  },
+  "preflightSettingHint": {
+    "message": "Dve hodiny pred otvorením skontroluje relácie, prepojenie a upozornenie na telefón; ak je všetko v poriadku, mlčí."
+  },
+  "breatheLabel": {
+    "message": "Dýchanie: vyhnúť sa hodinám s výzvami"
+  },
+  "breatheHint": {
+    "message": "Keď sa hra dá získať neskôr (ponuka trvá ešte viac ako deň), rozšírenie presunie získanie — najviac o dvanásť hodín — na hodinu, keď vám obchod kládol menej výziev, podľa vlastných pozorovaní rozšírenia. Bez dostatku údajov žiaden záver; nikdy pre to, o čo ste požiadali sami; nikdy za koniec ponuky. Výzva sa nikdy neobchádza."
+  },
+  "shieldHeadingWarn": {
+    "message": "Pozor: táto stránka nemusí byť tým, za čo sa vydáva"
+  },
+  "shieldHeadingDanger": {
+    "message": "Podozrivá stránka: nezadávajte žiadne heslo"
+  },
+  "shieldReasonTypo": {
+    "message": "Adresa $1 napodobňuje adresu $2, ale nie je ňou."
+  },
+  "shieldReasonBrandInName": {
+    "message": "Adresa $1 preberá názov $2: nie je to jeho stránka."
+  },
+  "shieldReasonSameName": {
+    "message": "Adresa $1 má rovnaký názov ako $2, ale pod iným rozšírením."
+  },
+  "shieldReasonFakeLogin": {
+    "message": "Pýta si heslo a pritom sa vydáva za $1."
+  },
+  "shieldReasonLure": {
+    "message": "Sľubuje darčeky zadarmo (karty, V-Bucks, generátory kľúčov): znak podvodov."
+  },
+  "shieldOfficial": {
+    "message": "Oficiálne stránky: $1."
+  },
+  "shieldLabel": {
+    "message": "Štít proti podvodom"
+  },
+  "shieldHint": {
+    "message": "Upozorní, keď sa stránka vydáva za Epic, Steam alebo GOG: adresa napodobňujúca skutočnú, falošná prihlasovacia stránka, sľuby darčekov. Vyhodnocuje sa vo vašom počítači, nič sa neodosiela. Žiada prístup ku všetkým stránkam; odstráni sa, keď zrušíte začiarknutie."
+  },
+  "shieldOn": {
+    "message": "Štít teraz sleduje stránky, ktoré otvárate."
+  },
+  "shieldDenied": {
+    "message": "Bez prístupu k stránkam štít nemôže čítať stránky. Tlačidlo „Táto stránka“ zostáva dostupné."
+  },
+  "wishPricesLabel": {
+    "message": "Ceny želaní"
+  },
+  "wishPricesHint": {
+    "message": "Najlepšia aktuálna cena a najnižšia kedy zaznamenaná pre každé želanie, s obchodom. Názov (alebo Steam id) každého želania sa odosiela do IsThereAnyDeal alebo CheapShark. Predvolene vypnuté."
+  },
+  "itadKeyLabel": {
+    "message": "Kľúč IsThereAnyDeal (voliteľný, osobný)"
+  },
+  "itadKeyPlaceholder": {
+    "message": "Vložte svoj kľúč"
+  },
+  "itadKeyStored": {
+    "message": "Kľúč uložený (skrytý): vložte iný, ak ho chcete nahradiť"
+  },
+  "itadSave": {
+    "message": "Uložiť"
+  },
+  "itadTest": {
+    "message": "Vyskúšať kľúč"
+  },
+  "itadClear": {
+    "message": "Vymazať kľúč"
+  },
+  "itadCreate": {
+    "message": "Vytvoriť kľúč"
+  },
+  "pricesRefresh": {
+    "message": "Obnoviť ceny"
+  },
+  "itadHelp": {
+    "message": "S kľúčom sú ceny z IsThereAnyDeal, v eurách (vybraná krajina), ako v aplikácii. Bez kľúča: CheapShark, doláre prečítané ako eurá podľa dnešného kurzu (≈). Kľúč je zadarmo (isthereanydeal.com/apps/my/, osobné použitie). Zostáva v tomto počítači: nikdy v zálohe a nikdy sa neposiela nikam inam ako do IsThereAnyDeal."
+  },
+  "itadSaved": {
+    "message": "Kľúč uložený."
+  },
+  "itadCleared": {
+    "message": "Kľúč vymazaný."
+  },
+  "itadBadKey": {
+    "message": "Tento kľúč má nesprávny tvar (písmená, číslice, pomlčky)."
+  },
+  "itadNoKey": {
+    "message": "Nie je uložený žiadny kľúč."
+  },
+  "itadOk": {
+    "message": "Kľúč funguje."
+  },
+  "itadRefused": {
+    "message": "IsThereAnyDeal tento kľúč odmieta."
+  },
+  "itadBusy": {
+    "message": "IsThereAnyDeal žiada spomaliť: skúste to znova o pár minút."
+  },
+  "itadNet": {
+    "message": "IsThereAnyDeal je nedostupný."
+  },
+  "itadUnexpected": {
+    "message": "Neočakávaná odpoveď od IsThereAnyDeal."
+  },
+  "priceSourceItad": {
+    "message": "Zdroj cien: IsThereAnyDeal (eurá)."
+  },
+  "priceSourceShark": {
+    "message": "Zdroj cien: CheapShark (doláre prečítané ako eurá podľa dnešného kurzu)."
+  },
+  "priceKeyRefused": {
+    "message": "IsThereAnyDeal odmieta uložený kľúč: preberá to CheapShark."
+  },
+  "priceBest": {
+    "message": "Najlepšia cena: $1 – $2"
+  },
+  "priceLow": {
+    "message": "najnižšia: $1"
+  },
+  "priceVia": {
+    "message": "Cena: $1"
+  },
+  "priceOpenDeal": {
+    "message": "Zobraziť ponuku"
+  },
+  "priceCredit": {
+    "message": "Ceny poskytuje $1."
+  },
+  "foldsCollapseAll": {
+    "message": "Zbaliť všetko"
+  },
+  "foldsExpandAll": {
+    "message": "Rozbaliť všetko"
+  },
+  "horizonFold": {
+    "message": "Zbaliť skupinu „$1“"
+  },
+  "horizonUnfold": {
+    "message": "Rozbaliť skupinu „$1“"
+  },
+  "diffHead": {
+    "message": "Od posledného úspechu v tomto obchode ($1):"
+  },
+  "diffWhere": {
+    "message": "Stránka nie je na rovnakom mieste: $1 → $2"
+  },
+  "diffTitle": {
+    "message": "Nadpis stránky sa zmenil: „$1“ → „$2“"
+  },
+  "diffGone": {
+    "message": "Veta zmizla: „$1“"
+  },
+  "diffNew": {
+    "message": "Nová veta: „$1“"
+  },
+  "diffSame": {
+    "message": "Žiaden viditeľný rozdiel oproti stránke posledného úspechu: chyba je pravdepodobne inde."
+  },
+  "diffRecovered": {
+    "message": "Po tomto zlyhaní nasledoval úspech: obchod funguje, zasekla sa len táto ponuka."
+  },
+  "passportToggle": {
+    "message": "Pas"
+  },
+  "passportToggleHint": {
+    "message": "Všetko, čo rozšírenie o tejto hre vie"
+  },
+  "passportOffered": {
+    "message": "Ponúkaná od $1 do $2."
+  },
+  "passportSeen": {
+    "message": "Prvýkrát zaznamenaná $1."
+  },
+  "passportEnded": {
+    "message": "Ponuka skončila $1."
+  },
+  "passportWorth": {
+    "message": "Hodnota $1."
+  },
+  "passportWorthStore": {
+    "message": "Hodnota $1, cena prečítaná v obchode."
+  },
+  "passportWorthAggregator": {
+    "message": "Hodnota $1, odhad zo sledovača cien."
+  },
+  "passportTaken": {
+    "message": "Pridaná do vášho účtu $1."
+  },
+  "passportMissed": {
+    "message": "Ponuka skončila bez toho, aby sa hra dostala na váš účet."
+  },
+  "passportUnknown": {
+    "message": "Ponuka skončila a nič nehovorí o tom, či je hra na vašom účte."
+  },
+  "passportVerdict": {
+    "message": "Posledný stav: $1."
+  },
+  "passportLedger": {
+    "message": "Záznam v knihe získaní č. $1 (odtlačok $2…)."
+  },
+  "passportBacklog": {
+    "message": "Vo vašom backlogu: $1."
+  },
+  "passportNote": {
+    "message": "Vaša poznámka: „$1“"
+  }
+}

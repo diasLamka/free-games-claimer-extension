@@ -60,6 +60,8 @@ test('le message existe dans toutes les langues, avec son numero', () => {
     it: 'Gioco misterioso 3', pt: 'Jogo misterioso 3', pl: 'Tajemnicza gra 3',
     ru: 'Загадочная игра 3', tr: 'Gizemli oyun 3', zh: '神秘游戏 3',
     es419: 'Juego misterioso 3', zhtw: '神秘遊戲 3',
+    uk: 'Таємнича гра 3', sk: 'Tajomná hra 3', sl: 'Skrivnostna igra 3',
+    vi: 'Trò chơi bí ẩn 3', ar: 'لعبة غامضة 3',
   });
   setLocale('fr');
   try { assert.equal(t('mysteryGame', ''), 'Jeu mystère '); } finally { setLocale(null); }
