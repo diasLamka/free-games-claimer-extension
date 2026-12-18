@@ -103,6 +103,11 @@ la page ouverte cite, et ce que vous en avez (`watch/page-scan.js`).
 en billet poinconne et perfore, le tampon « RECUPERE » de travers, la bande
 timecode de la prochaine fin d'offre (fin de `pages/brut.css`).
 
+**Les regles d'ecart** (2.128.0) : une note Steam minimale, le contenu adulte, des etiquettes a
+eviter -- coupees au depart, lues dans la fiche Steam du jeu (une requete, cinquante jeux). Un jeu ecarte
+reste dans la liste avec son motif et se prend d'un clic (« Recuperer quand meme ») ; jamais ecarte sur une
+ignorance (fiche absente, trop peu d'avis, panne de Steam) (`watch/steam-facts.js`, `watch/filters.js`).
+
 ## Le moteur est genere
 
 `content/free-games-claimer.js` **ne s'edite pas a la main**. Il est produit a
@@ -292,6 +297,7 @@ est declare `"type": "module"`.
 | `steam-weekends.js` | les week-ends gratuits de Steam : la page d'accueil designe, GetItems confirme et date -- montres, jamais reclames |
 | `full-backup.js` | la sauvegarde complete et sa restauration : ce qui ne se reconstruit pas, fusionne sans rien ecraser -- jamais le telephone |
 | `steam-ratings.js` | la note Steam des jeux offerts : le titre exact trouve par la recherche du magasin, puis le resume de ses evaluations, toutes langues -- relu une fois par semaine |
+| `steam-facts.js` | la fiche Steam d'un jeu pour les regles d'ecart (note minimale, contenu adulte, etiquettes a eviter) : une requete, cinquante jeux ; ne joue jamais sur une ignorance, et un jeu ecarte se prend d'un clic |
 | `covers.js` | les jaquettes de « Deja recupere » que ni le catalogue ni le registre ne connaissent : cherchees une fois sur Steam, au titre exact |
 | `omnibox.js` | la barre d'adresse : « fg » puis un titre -- gratuit, bientot, recupere, possede ou souhaite, en une suggestion par jeu |
 | `vacation.js` | le mode vacances : le depart, et le resume du retour -- les lignes du recap du jeudi, comptees depuis le depart |

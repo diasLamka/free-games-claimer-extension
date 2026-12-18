@@ -91,6 +91,8 @@ import {
   KEY_RATINGS, PER_RUN as RATINGS_PER_RUN, eligible as ratingEligible, needsRating, ratingFor, steamAppId, ratingLine, refreshRatings,
   tone as ratingTone,
 } from './watch/steam-ratings.js';
+import { KEY_FACTS, refreshFacts, lookup as factsLookup } from './watch/steam-facts.js';
+import { rulesActive } from './watch/filters.js';
 import {
   KEY_CHECKS, PER_RUN as CHECKS_PER_RUN, checkAppId, refreshChecks, collectionFacts, verdictFor, verdictLine,
 } from './watch/bargain.js';
@@ -421,6 +423,8 @@ async function startCycle(origine, options = {}) {
         fetch: (url, init) => fetch(url, init),
         // La note Steam d'un jeu annonce seul (2.78.0), cinq secondes au plus.
         rateOffer: (offer) => rateOne(offer),
+        // Les regles de gout (2.128.0) : les fiches Steam lues avant de choisir.
+        ruleFacts: (offers) => ruleFactsFor(offers),
         // Vos gouts (2.99.0) : de quoi un jeu annonce seul se rapproche de ce que vous aimez.
         tasteOffer: (offer) => tasteOne(offer),
         // Piege ou bonne affaire ? (2.103.0) : la ligne de verdict d'une annonce a un seul jeu.
@@ -776,6 +780,39 @@ function ensureRatings(offers, { limit = RATINGS_PER_RUN, timeoutMs } = {}) {
   return p;
 }
 
+/* ------------------------------------------- les regles de gout (2.128.0) */
+
+let factsChain = Promise.resolve();
+
+/**
+ * Les fiches Steam des offres, lues AVANT de choisir quoi reclamer, et la fonction que `judge` interroge. Rend null quand aucune
+ * regle n'est active (aucune requete) ou quand rien n'a pu etre lu : ne pas savoir n'ecarte personne.
+ *
+ * Les offres d'un autre magasin n'ont pas d'appid : leur note (recherche par le titre exact) le donne, et la meme requete
+ * lit alors leur fiche. Une ecriture a la fois, comme pour les notes.
+ */
+function ruleFactsFor(offers) {
+  const travail = async () => {
+    const raw = await readKeys(api, [KEYS.FILTERS, KEY_RATINGS, KEY_FACTS, KEY_COUNTRY]);
+    if (!rulesActive(raw[KEYS.FILTERS])) return null;
+    const pays = normaliseCountry(raw[KEY_COUNTRY]);
+    const open = (offers || []).filter((o) => o && ratingEligible(o));
+    /* Chercher un jeu par son titre sur Steam est ce que « notes Steam » regle : coupe, seules les offres qui portent deja leur appid
+       ont une fiche. */
+    const cherche = (await readSettings(api)).steamRatings !== false;
+    const notes = cherche
+      ? await refreshRatings(raw[KEY_RATINGS] || {}, open, { fetch: (u, i) => fetch(u, i), now: Date.now(), country: pays, limit: RATINGS_PER_RUN })
+      : { ratings: raw[KEY_RATINGS] || {}, got: 0 };
+    if (notes.got) await write(api, { [KEY_RATINGS]: notes.ratings });
+    const lues = await refreshFacts(raw[KEY_FACTS] || {}, open, notes.ratings, { fetch: (u, i) => fetch(u, i), now: Date.now(), country: pays });
+    if (lues.got) await write(api, { [KEY_FACTS]: lues.facts });
+    return factsLookup(lues.facts, notes.ratings);
+  };
+  const p = factsChain.then(travail, travail);
+  factsChain = p.catch(() => null);
+  return p;
+}
+
 /** La note d'une offre pour sa notification : relue, ou cherchee tout de suite. */
 async function rateOne(offer) {
   try {
@@ -876,7 +913,7 @@ let botBusy = false;
 /** Les donnees dont les reponses ont besoin, lues au moment de la premiere commande. */
 async function botContext() {
   const now = Date.now();
-  const raw = await readKeys(api, [KEYS.OFFERS, KEYS.FILTERS, KEYS.SETTINGS, KEYS.STATE, KEY_LIBRARY, KEY_COLLECTION_LOOKUP, KEY_INCIDENTS, KEY_STOP, KEY_PLAYTIME, KEY_ANNOTATIONS, KEY_TONIGHT, KEY_COVERS]);
+  const raw = await readKeys(api, [KEYS.OFFERS, KEYS.FILTERS, KEYS.SETTINGS, KEYS.STATE, KEY_LIBRARY, KEY_COLLECTION_LOOKUP, KEY_INCIDENTS, KEY_STOP, KEY_PLAYTIME, KEY_ANNOTATIONS, KEY_TONIGHT, KEY_COVERS, KEY_FACTS, KEY_RATINGS]);
   const settings = normaliseSettings(raw[KEYS.SETTINGS]);
   const library = raw[KEY_LIBRARY] || {};
   const suivis = settings.watchedStores || [];
@@ -894,6 +931,8 @@ async function botContext() {
       supportedStores: claimableStoresFor(settings, CLAIMABLE_STORES),
       owned: ownedKeys(library, normaliseTitle),
       ownedIds: ownedStoreKeys(raw[KEY_COLLECTION_LOOKUP] || null),
+      // Les regles de gout (2.128.0) : la reponse du bot ne promet pas ce que la veille ecarterait.
+      facts: factsLookup(raw[KEY_FACTS] || {}, raw[KEY_RATINGS] || {}),
     },
     lastCheck: (raw[KEYS.STATE] || {}).lastCycle || null,
     vacation: vacation && now >= vacation.from && now < vacation.until ? vacation : null,
@@ -909,7 +948,7 @@ async function botContext() {
 /** Ce que le bot peut FAIRE : les memes gestes que les boutons du popup, et rien d'autre. */
 async function botEffects(effect) {
   if (effect.kind === 'claim') {
-    const r = await claimAllNow({ chrome: api, claimableStores: CLAIMABLE_STORES, record, fetch: (u, i) => fetch(u, i) });
+    const r = await claimAllNow({ chrome: api, claimableStores: CLAIMABLE_STORES, record, fetch: (u, i) => fetch(u, i), ruleFacts: (offers) => ruleFactsFor(offers) });
     if (r && r.stopped) return { text: t('botClaimStopped') };
     return { text: t('botClaimDone', String((r && r.claimed) || 0), String((r && r.left) || 0)) };
   }
@@ -2015,7 +2054,7 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
   /* Reclamer tout, a la demande. Le plafond horaire tient toujours : c'est lui
      qui protege le compte, pas la modestie du cycle ordinaire. */
   if (msg.type === 'fgc-claim-all') {
-    claimAllNow({ chrome: api, claimableStores: CLAIMABLE_STORES, record, fetch: (u, i) => fetch(u, i) })
+    claimAllNow({ chrome: api, claimableStores: CLAIMABLE_STORES, record, fetch: (u, i) => fetch(u, i), ruleFacts: (offers) => ruleFactsFor(offers) })
       .then(sendResponse)
       .catch((e) => {
         record('error', 'reclamation groupee en echec', e);

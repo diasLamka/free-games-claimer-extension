@@ -39,7 +39,7 @@ export async function isStopped(chrome) {
   return raw[KEY_STOP] === true;
 }
 
-export async function claimAllNow({ chrome, now = Date.now(), claimableStores, record = () => {}, fetch: fetchImpl, claim }) {
+export async function claimAllNow({ chrome, now = Date.now(), claimableStores, record = () => {}, fetch: fetchImpl, claim, ruleFacts = null }) {
   if (await isStopped(chrome)) {
     record('warn', 'arret d\'urgence actif : aucune reclamation');
     return { claimed: 0, left: 0, claims: [], stopped: true };
@@ -82,6 +82,8 @@ export async function claimAllNow({ chrome, now = Date.now(), claimableStores, r
     forced: true,
     // Mais en bloc : ce que le registre dit pris ne rouvre pas d'onglet (2.114.1).
     trustKnownOwned: true,
+    // Les regles de gout s'appliquent au bloc comme au cycle : « tout recuperer » veut dire tout ce que mes reglages laissent prendre.
+    ruleFacts,
   });
 
   await writeCycle(chrome, { catalog, cadence, canary, breath });
@@ -281,6 +283,8 @@ export async function claimOneNow({
     breath: readBreath(raw[KEY_BREATH]),
     zone: localZone(),
     forced: true,
+    // Un clic sur CETTE offre : les regles de gout ne la retiennent pas (le motif reste affiche dans la liste).
+    ignoreRules: true,
   });
 
   /* Reinjecter dans le catalogue COMPLET : `claimWhatCanBe` n'a vu qu'une

@@ -1286,6 +1286,60 @@
   "dropNeedsBase": {
     "message": "Needs the base game"
   },
+  "minScoreLabel": {
+    "message": "Minimum Steam score"
+  },
+  "minScoreValue": {
+    "message": "$1 % positive"
+  },
+  "minScoreOff": {
+    "message": "none"
+  },
+  "minScoreHint": {
+    "message": "A game under this score is not claimed on its own, but stays in the list with its reason and can be claimed with one tap. Under 20 reviews the score counts for nothing."
+  },
+  "skipAdultLabel": {
+    "message": "Skip adult content"
+  },
+  "skipAdultHint": {
+    "message": "Adult-only sexual content or frequent nudity, as the Steam page lists it. A game Steam says nothing about is never skipped."
+  },
+  "skipTagsLabel": {
+    "message": "Tags to avoid"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "Early Access"
+  },
+  "tagPresetHorror": {
+    "message": "Horror"
+  },
+  "tagPresetGore": {
+    "message": "Gore"
+  },
+  "tagPresetAnime": {
+    "message": "Anime"
+  },
+  "tagPresetVisualNovel": {
+    "message": "Visual novel"
+  },
+  "tagPresetIdle": {
+    "message": "Idle / clicker"
+  },
+  "tagPresetGambling": {
+    "message": "Gambling"
+  },
+  "dropLowScore": {
+    "message": "Steam score under your minimum"
+  },
+  "dropAdult": {
+    "message": "Adult content"
+  },
+  "dropTag": {
+    "message": "Tag you avoid"
+  },
+  "claimAnywayTitle": {
+    "message": "Claim it anyway"
+  },
   "tallyBestMonth": {
     "message": "best month: $1 with $2"
   },

@@ -64,6 +64,18 @@ export const DEFAULT_FILTERS = Object.freeze({
    * -- ni essai, ni lecture, ni ligne, ni annonce --, et ne conclut JAMAIS d'une collection Steam absente (voir baseGameMissing).
    */
   skipNeedsBase: false,
+  /**
+   * Les regles de gout (2.128.0), lues dans la fiche Steam du jeu (watch/steam-facts.js). Toutes coupees au depart, comme tout
+   * reglage de ce module qui retire quelque chose, et aucune ne joue sans fiche : un jeu que Steam ne dit pas n'est jamais ecarte.
+   * Un jeu ecarte par l'une d'elles reste dans la liste, avec son motif, et se prend d'un clic (`judge` : `ignoreRules`).
+   *
+   * Note Steam minimale, en pourcentage d'avis positifs. 0 = aucune regle. Sous `MIN_REVIEWS` avis, la note ne dit rien.
+   */
+  minScore: 0,
+  /** Ecarter le contenu adulte : sexe reserve aux adultes, nudite ou sexe frequents (descripteurs 3 et 4 de Steam). */
+  skipAdult: false,
+  /** Les etiquettes de joueurs a eviter, par leur numero Steam : voir TAG_PRESETS. */
+  skipTags: [],
   /** Magasins autorises. null = tous ceux qu'on sait reclamer. */
   allowedStores: null,
   /** Titres a ne jamais reclamer. Comparaison sur le titre normalise. */
@@ -82,6 +94,9 @@ export const REASONS = Object.freeze({
   TITLE_EXCLUDED: 'titre exclu',
   NO_DESTINATION: 'aucune page a ouvrir',
   NEEDS_BASE: 'jeu de base manquant',
+  LOW_SCORE: 'note Steam sous le minimum',
+  ADULT: 'contenu adulte',
+  TAG_SKIPPED: 'etiquette a eviter',
 });
 
 /* ------------------------------------------------------------------ valeur */
@@ -291,6 +306,52 @@ export function baseGameMissing(offer, ownedIds) {
   return offer.verdict === 'needs_base_game';
 }
 
+/* ------------------------------------------------------ regles de gout */
+
+/** Moins d'avis que cela : la note Steam ne dit rien, le jeu n'est pas ecarte pour elle. */
+export const MIN_REVIEWS = 20;
+
+/** Les descripteurs de contenu « adulte » de Steam : sexe reserve aux adultes (3), nudite ou sexe frequents (4). */
+export const ADULT_DESCRIPTORS = Object.freeze([3, 4]);
+
+/**
+ * Les etiquettes qu'on propose d'eviter, par cle (le nom vient des tables de langue : `tagPreset` + cle) et numeros Steam.
+ * Les numeros sont ceux de `IStoreService/GetTagList`, relus le 2026-12-18. Une liste fermee : le reglage ne demande ni
+ * saisie ni liste de 446 noms, et chaque case dit ce qu'elle ecarte.
+ */
+export const TAG_PRESETS = Object.freeze([
+  { key: 'earlyAccess', ids: [493] },
+  { key: 'horror', ids: [1667] },
+  { key: 'gore', ids: [4345] },
+  { key: 'anime', ids: [4085] },
+  { key: 'visualNovel', ids: [3799] },
+  { key: 'idle', ids: [615955, 379975] },
+  { key: 'gambling', ids: [16250] },
+]);
+
+/** Une regle de gout est-elle active ? Sans elle, aucune fiche n'est a lire. */
+export function rulesActive(filters) {
+  const f = filters || {};
+  return (Number.isFinite(f.minScore) && f.minScore > 0) || f.skipAdult === true || (Array.isArray(f.skipTags) && f.skipTags.length > 0);
+}
+
+/**
+ * Ce que la fiche Steam d'un jeu dit contre lui, selon les regles : un motif, ou null.
+ *
+ * Une fiche absente (`null`) ne dit rien contre personne. Dans l'ordre : le contenu adulte, les etiquettes, la note -- le motif
+ * le plus net d'abord, pour que la puce dise ce qu'on comprend sans calcul.
+ */
+export function ruleVerdict(entry, filters) {
+  const f = { ...DEFAULT_FILTERS, ...(filters || {}) };
+  if (!entry || entry.none) return null;
+  if (f.skipAdult === true && (entry.desc || []).some((d) => ADULT_DESCRIPTORS.includes(d))) return REASONS.ADULT;
+  const tags = Array.isArray(f.skipTags) ? f.skipTags.map(Number).filter(Number.isInteger) : [];
+  if (tags.length && (entry.tags || []).some((id) => tags.includes(id))) return REASONS.TAG_SKIPPED;
+  if (Number.isFinite(f.minScore) && f.minScore > 0 && Number.isFinite(entry.percent)
+    && (entry.count || 0) >= MIN_REVIEWS && entry.percent < f.minScore) return REASONS.LOW_SCORE;
+  return null;
+}
+
 /* -------------------------------------------------------------- evaluation */
 
 /**
@@ -301,7 +362,7 @@ export function baseGameMissing(offer, ownedIds) {
  * ailleurs reste au catalogue et reste notifiee : elle n'est simplement pas
  * reclamee toute seule.
  */
-export function judge(offer, filters = {}, { supportedStores = [], owned = null, ownedIds = null } = {}) {
+export function judge(offer, filters = {}, { supportedStores = [], owned = null, ownedIds = null, facts = null, ignoreRules = false } = {}) {
   const f = { ...DEFAULT_FILTERS, ...filters };
   const deny = (reason) => ({ claimable: false, reason });
 
@@ -361,6 +422,13 @@ export function judge(offer, filters = {}, { supportedStores = [], owned = null,
   for (const excludedTitle of f.excludedTitles || []) {
     const reason = normaliseTitle(excludedTitle);
     if (reason && title.includes(reason)) return deny(REASONS.TITLE_EXCLUDED);
+  }
+
+  /* Les regles de gout : un ecart de PREFERENCE, pas un fait sur l'offre. Il porte `soft`, et un clic explicite (`ignoreRules`)
+     le passe -- le jeu reste dans la liste avec son motif, et l'utilisateur garde le dernier mot. Sans fiche, rien. */
+  if (!ignoreRules && typeof facts === 'function' && rulesActive(f)) {
+    const reason = ruleVerdict(facts(offer), f);
+    if (reason) return { claimable: false, reason, soft: true };
   }
 
   const worth = readWorth(offer.worth);

@@ -1286,6 +1286,60 @@
   "dropNeedsBase": {
     "message": "Necesita el juego base"
   },
+  "minScoreLabel": {
+    "message": "Valoración mínima en Steam"
+  },
+  "minScoreValue": {
+    "message": "$1 % positivas"
+  },
+  "minScoreOff": {
+    "message": "ninguna"
+  },
+  "minScoreHint": {
+    "message": "Un juego por debajo de esta valoración no se canjea solo, pero sigue en la lista con su motivo y se canjea con un toque. Con menos de 20 reseñas, la valoración no cuenta."
+  },
+  "skipAdultLabel": {
+    "message": "Omitir contenido para adultos"
+  },
+  "skipAdultHint": {
+    "message": "Contenido sexual solo para adultos o desnudez frecuente, según la ficha de Steam. Un juego del que Steam no dice nada nunca se omite."
+  },
+  "skipTagsLabel": {
+    "message": "Etiquetas que evitar"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "Acceso anticipado"
+  },
+  "tagPresetHorror": {
+    "message": "Terror"
+  },
+  "tagPresetGore": {
+    "message": "Gore"
+  },
+  "tagPresetAnime": {
+    "message": "Anime"
+  },
+  "tagPresetVisualNovel": {
+    "message": "Novela visual"
+  },
+  "tagPresetIdle": {
+    "message": "Idle / clicker"
+  },
+  "tagPresetGambling": {
+    "message": "Apuestas"
+  },
+  "dropLowScore": {
+    "message": "Valoración de Steam bajo tu mínimo"
+  },
+  "dropAdult": {
+    "message": "Contenido para adultos"
+  },
+  "dropTag": {
+    "message": "Etiqueta que evitas"
+  },
+  "claimAnywayTitle": {
+    "message": "Canjear de todos modos"
+  },
   "tallyBestMonth": {
     "message": "mejor mes: $1 con $2"
   },

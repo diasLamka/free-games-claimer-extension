@@ -1286,6 +1286,60 @@
   "dropNeedsBase": {
     "message": "Il faut le jeu de base"
   },
+  "minScoreLabel": {
+    "message": "Note Steam minimale"
+  },
+  "minScoreValue": {
+    "message": "$1 % positifs"
+  },
+  "minScoreOff": {
+    "message": "aucune"
+  },
+  "minScoreHint": {
+    "message": "Un jeu sous cette note n’est pas pris tout seul, mais reste dans la liste avec son motif et se prend d’un clic. Sous 20 avis, la note ne compte pas."
+  },
+  "skipAdultLabel": {
+    "message": "Écarter le contenu adulte"
+  },
+  "skipAdultHint": {
+    "message": "Contenu sexuel réservé aux adultes ou nudité fréquente, d’après la fiche Steam. Un jeu que Steam ne décrit pas n’est jamais écarté."
+  },
+  "skipTagsLabel": {
+    "message": "Étiquettes à éviter"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "Accès anticipé"
+  },
+  "tagPresetHorror": {
+    "message": "Horreur"
+  },
+  "tagPresetGore": {
+    "message": "Gore"
+  },
+  "tagPresetAnime": {
+    "message": "Anime"
+  },
+  "tagPresetVisualNovel": {
+    "message": "Visual novel"
+  },
+  "tagPresetIdle": {
+    "message": "Idle / clicker"
+  },
+  "tagPresetGambling": {
+    "message": "Jeux d’argent"
+  },
+  "dropLowScore": {
+    "message": "Note Steam sous ton minimum"
+  },
+  "dropAdult": {
+    "message": "Contenu adulte"
+  },
+  "dropTag": {
+    "message": "Étiquette à éviter"
+  },
+  "claimAnywayTitle": {
+    "message": "Récupérer quand même"
+  },
   "tallyBestMonth": {
     "message": "meilleur mois : $1 avec $2"
   },

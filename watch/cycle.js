@@ -42,7 +42,7 @@ import { TYPES as RELAY_TYPES, MAX_HELP_MS, ROLES as RELAY_ROLES, syncRelay, ann
 import { ownedStoreKeys } from './collection.js';
 import { refreshRates } from './rates.js';
 import { currencyFor } from './locale.js';
-import { split, baseGameMissing } from './filters.js';
+import { split, baseGameMissing, rulesActive } from './filters.js';
 import {
   MODES, decideAnnouncement, endingSoon, badgeCount, onlyWatched, inQuietHours, effectiveQuiet, lastChanceOffers,
 } from './notify-policy.js';
@@ -274,6 +274,8 @@ export async function runCycle({
   maxReclamations = MAX_CLAIMS_PER_CYCLE,
   /** Le geste de reclamation, remplacable en test (voir claimWhatCanBe). */
   claim = undefined,
+  /** Les regles de gout (2.128.0) : voir `ruleFacts` dans claimWhatCanBe. */
+  ruleFacts = null,
 }) {
   if (typeof now !== 'number') throw new TypeError('executerCycle : "maintenant" est obligatoire');
 
@@ -897,6 +899,7 @@ export async function runCycle({
         breathe: ctx.settings.breathe !== false,
         zone,
         ...(claim ? { claim } : {}),
+        ruleFacts,
         held: relais ? relais.held : null,
         onClaimStart: relais ? (offer) => announce({
           chrome, fetch: fetchImpl, ctx: relais.ctx, now: Date.now(), type: RELAY_TYPES.LOCK, record,
@@ -1058,7 +1061,7 @@ export function retryHelped(catalog, help, { now }) {
  * jeu deja reclame ne sert a rien, et chez certains magasins cela consomme un
  * quota.
  */
-export function claimCandidates(catalog, filters, { claimableStores, watchedStores, now, owned = null, ownedIds = null }) {
+export function claimCandidates(catalog, filters, { claimableStores, watchedStores, now, owned = null, ownedIds = null, facts = null, ignoreRules = false }) {
   const openList = Object.values(catalog || {}).filter((o) => {
     if (!o) return false;
     if (FINAL_VERDICTS.includes(o.verdict)) return false;
@@ -1119,6 +1122,8 @@ export function claimCandidates(catalog, filters, { claimableStores, watchedStor
     supportedStores: autorises,
     owned,
     ownedIds,
+    facts,
+    ignoreRules,
   });
   return { candidates: byUrgency(claimableCount, now), dropped };
 }
@@ -1187,6 +1192,12 @@ export async function claimWhatCanBe({
   breath = null,
   breathe = false,
   zone = 'UTC',
+  /* Les regles de gout (2.128.0) : la fiche Steam d'une offre (watch/steam-facts.js), rendue par une fonction que `judge` lit.
+     `ruleFacts` la prepare -- les fiches manquantes sont lues AVANT de choisir, sinon une offre arrivee a l'instant passerait
+     sans qu'aucune regle l'ait vue. Absente ou en panne : aucune regle ne joue (ne pas savoir n'ecarte personne). Un clic sur
+     UNE offre (`ignoreRules`) passe outre : c'est son choix, et le motif reste affiche. */
+  ruleFacts = null,
+  ignoreRules = false,
 }) {
   const next = { ...catalog };
   let breathNext = breath;
@@ -1213,8 +1224,12 @@ export async function claimWhatCanBe({
   const ownerMemo = new Map();
   const askOwner = ownerCheck || ((o) => accountOwns(o, { fetch: fetchImpl, collection, memo: ownerMemo, note: (t) => record('info', t) }));
 
+  let facts = null;
+  if (!ignoreRules && typeof ruleFacts === 'function' && rulesActive(filters)) {
+    try { facts = await ruleFacts(Object.values(next)); } catch (e) { facts = null; record('warn', 'regles de gout : fiches Steam illisibles, aucune regle ce cycle'); }
+  }
   const tri = claimCandidates(next, filters, {
-    claimableStores, watchedStores, now, owned, ownedIds,
+    claimableStores, watchedStores, now, owned, ownedIds, facts, ignoreRules,
   });
   const { dropped } = tri;
   let { candidates } = tri;

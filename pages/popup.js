@@ -19,8 +19,9 @@
 import { t, translateDocument, setLocale, intlLocale } from '../lib/i18n.js';
 import { STORE_LABELS, STORES, normaliseTitle, displayTitle as plainTitle, mysteryNumber, sizedImage } from '../watch/offer.js';
 import {
-  preview, judge, REASONS, readWorth, isExtraContent, baseGameMissing,
+  preview, judge, REASONS, readWorth, isExtraContent, baseGameMissing, TAG_PRESETS,
 } from '../watch/filters.js';
+import { KEY_FACTS, lookup as factsLookup } from '../watch/steam-facts.js';
 import { KEY_RATES, toBase, baseOf } from '../watch/rates.js';
 import { money, moneyInBase, worthLabel as worthLabelIn } from '../lib/money.js';
 import { KEY_COUNTRY, KEY_LANG, COUNTRIES, currencyFor, normaliseCountry, normaliseLang } from '../watch/locale.js';
@@ -216,6 +217,9 @@ const DROP_KEYS = {
   [REASONS.TITLE_EXCLUDED]: 'dropExcluded',
   [REASONS.NO_DESTINATION]: 'dropNoPage',
   [REASONS.NEEDS_BASE]: 'dropNeedsBase',
+  [REASONS.LOW_SCORE]: 'dropLowScore',
+  [REASONS.ADULT]: 'dropAdult',
+  [REASONS.TAG_SKIPPED]: 'dropTag',
 };
 
 const SOURCE_LABELS = { 'epic-api': 'Epic Games', 'epic-mobile': 'Epic Games (mobile)', fab: 'Fab (Epic)', gamerpower: 'GamerPower', gog: 'GOG', steam: 'Steam' };
@@ -270,6 +274,7 @@ const KEYS_READ = [
   KEY_WEEKENDS,
   KEY_AUTO_BACKUP,
   KEY_RATINGS,
+  KEY_FACTS,
   KEY_CHECKS,
   KEY_BOT,
   KEY_LEDGER,
@@ -992,14 +997,22 @@ function gameCard({ key, offer }, ctx) {
    * meme canari, meme registre, meme plafond horaire. Il n'apparait donc que
    * si l'offre est reellement reclamable -- un bouton qui ne ferait rien
    * apprendrait a s'en mefier. */
-  const claimable = judge(offer, filters, {
+  const verdictNow = judge(offer, filters, {
     supportedStores: claimableStoresFor(behaviour),
     ...ctx.judging,
+  });
+  /* Un jeu ecarte par une REGLE DE GOUT (note, contenu adulte, etiquette) garde son bouton : le motif est affiche, et le
+     dernier mot reste a celui qui clique (2.128.0). Les autres ecarts sont des faits -- le bouton ne ferait rien. */
+  const surDemande = !verdictNow.claimable && verdictNow.soft === true && judge(offer, filters, {
+    supportedStores: claimableStoresFor(behaviour),
+    ...ctx.judging,
+    ignoreRules: true,
   }).claimable;
+  const claimable = verdictNow.claimable || surDemande;
 
   if (claimable) {
     const takeIt = el('button', 'pin go', '▸');
-    takeIt.title = t('claimThisTitle');
+    takeIt.title = t(surDemande ? 'claimAnywayTitle' : 'claimThisTitle');
     takeIt.addEventListener('click', async (e) => {
       e.stopPropagation();
       takeIt.disabled = true;
@@ -1158,6 +1171,8 @@ function renderGames(all, behaviour) {
     judging: {
       owned: ownedKeys(library, normaliseTitle),
       ownedIds: ownedStoreKeys(get(all, KEY_COLLECTION, null)),
+      // Les regles de gout (2.128.0) : la fiche Steam que la veille a lue, pas une autre.
+      facts: factsLookup(get(all, KEY_FACTS, {}), get(all, KEY_RATINGS, {})),
     },
     fresh: markFresh(rows),
     // Ce que l'histoire de l'utilisateur sait de chaque titre (2.98.0) : la deuxieme chance s'en deduit.
@@ -3058,6 +3073,42 @@ function renderSyncLibrary(behaviour) {
 
 /* ----------------------------------------------------------------- filters */
 
+/* Les noms des etiquettes proposees, en TABLE : le build retrouve les cles ecrites en toutes lettres, pas celles qu'on fabriquerait. */
+const TAG_LABELS = Object.freeze({
+  earlyAccess: 'tagPresetEarlyAccess',
+  horror: 'tagPresetHorror',
+  gore: 'tagPresetGore',
+  anime: 'tagPresetAnime',
+  visualNovel: 'tagPresetVisualNovel',
+  idle: 'tagPresetIdle',
+  gambling: 'tagPresetGambling',
+});
+
+/* Les regles de gout (2.128.0) : une note minimale, le contenu adulte, des etiquettes a eviter. Les trois sont
+   coupees au depart ; un jeu ecarte reste dans la liste avec son motif et se prend d'un clic. */
+function renderTasteRules(filters) {
+  const score = Number.isFinite(filters.minScore) ? filters.minScore : 0;
+  document.getElementById('min-score').value = String(score);
+  document.getElementById('min-score-value').textContent = score > 0 ? t('minScoreValue', String(score)) : t('minScoreOff');
+  document.getElementById('skip-adult').checked = filters.skipAdult === true;
+  const grid = document.getElementById('tag-presets');
+  grid.textContent = '';
+  const chosen = new Set((Array.isArray(filters.skipTags) ? filters.skipTags : []).map(Number));
+  for (const preset of TAG_PRESETS) {
+    const label = el('label', 'check');
+    const box = el('input');
+    box.type = 'checkbox';
+    box.checked = preset.ids.every((id) => chosen.has(id));
+    box.addEventListener('change', async () => {
+      const now = new Set((get(await readAll(), KEY_FILTERS, {}).skipTags || []).map(Number));
+      for (const id of preset.ids) (box.checked ? now.add(id) : now.delete(id));
+      await writeFilters({ skipTags: [...now].sort((a, b) => a - b) });
+    });
+    label.append(box, el('span', 'box'), el('span', null, t(TAG_LABELS[preset.key])));
+    grid.append(label);
+  }
+}
+
 function renderFilters(all, behaviour) {
   const filters = get(all, KEY_FILTERS, {});
   const catalog = get(all, KEY_CATALOG, {});
@@ -3069,6 +3120,7 @@ function renderFilters(all, behaviour) {
   document.getElementById('include-dlc').checked = filters.claimExtraContent === true;
   document.getElementById('keepable-only').checked = filters.claimOnlyKeepable !== false;
   document.getElementById('skip-needs-base').checked = filters.skipNeedsBase === true;
+  renderTasteRules(filters);
   document.getElementById('autonomous').checked = behaviour.autonomousClaim !== false;
   document.getElementById('steam-auto').checked = behaviour.steamAutoClaim === true;
 
@@ -3082,6 +3134,7 @@ function renderFilters(all, behaviour) {
     supportedStores: claimableStoresFor(behaviour),
     owned: ownedKeys(get(all, KEY_LIBRARY, {}), normaliseTitle),
     ownedIds: ownedStoreKeys(get(all, KEY_COLLECTION, null)),
+    facts: factsLookup(get(all, KEY_FACTS, {}), get(all, KEY_RATINGS, {})),
   });
   document.getElementById('filters-preview').textContent = open.length
     ? t('filtersPreview', String(open.length), String(seen.claimableCount), String(seen.dropped))
@@ -3462,6 +3515,12 @@ document.getElementById('min-worth').addEventListener('change', (e) => writeFilt
 document.getElementById('include-dlc').addEventListener('change', (e) => writeFilters({ claimExtraContent: e.target.checked }));
 document.getElementById('keepable-only').addEventListener('change', (e) => writeFilters({ claimOnlyKeepable: e.target.checked }));
 document.getElementById('skip-needs-base').addEventListener('change', (e) => writeFilters({ skipNeedsBase: e.target.checked }));
+document.getElementById('min-score').addEventListener('input', (e) => {
+  const v = Number(e.target.value);
+  document.getElementById('min-score-value').textContent = v > 0 ? t('minScoreValue', String(v)) : t('minScoreOff');
+});
+document.getElementById('min-score').addEventListener('change', (e) => writeFilters({ minScore: Number(e.target.value) }));
+document.getElementById('skip-adult').addEventListener('change', (e) => writeFilters({ skipAdult: e.target.checked }));
 document.getElementById('autonomous').addEventListener('change', (e) => writeBehaviour({ autonomousClaim: e.target.checked }));
 
 /* --- Steam: never on a single click.

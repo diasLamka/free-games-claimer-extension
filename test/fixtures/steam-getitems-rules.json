@@ -1,0 +1,380 @@
+{
+ "_mesure": "IStoreBrowseService/GetItems/v1, data_request include_tag_count 20 + include_reviews, 2026-12-18 ; champs lus par watch/steam-facts.js seulement",
+ "response": {
+  "store_items": [
+   {
+    "id": 1145360,
+    "appid": 1145360,
+    "success": 1,
+    "visible": true,
+    "name": "Hades",
+    "reviews": {
+     "summary_filtered": {
+      "review_count": 289240,
+      "percent_positive": 97,
+      "review_score": 9,
+      "review_score_label": "Overwhelmingly Positive"
+     }
+    },
+    "tagids": [
+     42804,
+     3959,
+     1646,
+     16094,
+     492,
+     19,
+     1716,
+     4182,
+     1756,
+     1742,
+     1720,
+     122,
+     4711,
+     5851,
+     4026,
+     6815,
+     4231,
+     4166,
+     44868,
+     1759
+    ],
+    "tags": [
+     {
+      "tagid": 42804,
+      "weight": 1049
+     },
+     {
+      "tagid": 3959,
+      "weight": 766
+     },
+     {
+      "tagid": 1646,
+      "weight": 750
+     },
+     {
+      "tagid": 16094,
+      "weight": 732
+     },
+     {
+      "tagid": 492,
+      "weight": 732
+     },
+     {
+      "tagid": 19,
+      "weight": 636
+     },
+     {
+      "tagid": 1716,
+      "weight": 623
+     },
+     {
+      "tagid": 4182,
+      "weight": 578
+     },
+     {
+      "tagid": 1756,
+      "weight": 553
+     },
+     {
+      "tagid": 1742,
+      "weight": 547
+     },
+     {
+      "tagid": 1720,
+      "weight": 509
+     },
+     {
+      "tagid": 122,
+      "weight": 498
+     },
+     {
+      "tagid": 4711,
+      "weight": 462
+     },
+     {
+      "tagid": 5851,
+      "weight": 361
+     },
+     {
+      "tagid": 4026,
+      "weight": 330
+     },
+     {
+      "tagid": 6815,
+      "weight": 240
+     },
+     {
+      "tagid": 4231,
+      "weight": 233
+     },
+     {
+      "tagid": 4166,
+      "weight": 229
+     },
+     {
+      "tagid": 44868,
+      "weight": 81
+     },
+     {
+      "tagid": 1759,
+      "weight": 81
+     }
+    ]
+   },
+   {
+    "id": 1086940,
+    "appid": 1086940,
+    "success": 1,
+    "visible": true,
+    "name": "Baldur's Gate 3",
+    "content_descriptorids": [
+     1,
+     2,
+     5
+    ],
+    "reviews": {
+     "summary_filtered": {
+      "review_count": 771713,
+      "percent_positive": 96,
+      "review_score": 9,
+      "review_score_label": "Overwhelmingly Positive"
+     }
+    },
+    "tagids": [
+     122,
+     4747,
+     6426,
+     4325,
+     1742,
+     12095,
+     4474,
+     1684,
+     21,
+     4947,
+     3843,
+     3859,
+     6650,
+     9,
+     4182,
+     4508,
+     4155,
+     4604,
+     3993,
+     44868
+    ],
+    "tags": [
+     {
+      "tagid": 122,
+      "weight": 957
+     },
+     {
+      "tagid": 4747,
+      "weight": 723
+     },
+     {
+      "tagid": 6426,
+      "weight": 708
+     },
+     {
+      "tagid": 4325,
+      "weight": 698
+     },
+     {
+      "tagid": 1742,
+      "weight": 678
+     },
+     {
+      "tagid": 12095,
+      "weight": 570
+     },
+     {
+      "tagid": 4474,
+      "weight": 526
+     },
+     {
+      "tagid": 1684,
+      "weight": 526
+     },
+     {
+      "tagid": 21,
+      "weight": 493
+     },
+     {
+      "tagid": 4947,
+      "weight": 489
+     },
+     {
+      "tagid": 3843,
+      "weight": 450
+     },
+     {
+      "tagid": 3859,
+      "weight": 434
+     },
+     {
+      "tagid": 6650,
+      "weight": 405
+     },
+     {
+      "tagid": 9,
+      "weight": 392
+     },
+     {
+      "tagid": 4182,
+      "weight": 389
+     },
+     {
+      "tagid": 4508,
+      "weight": 364
+     },
+     {
+      "tagid": 4155,
+      "weight": 349
+     },
+     {
+      "tagid": 4604,
+      "weight": 312
+     },
+     {
+      "tagid": 3993,
+      "weight": 282
+     },
+     {
+      "tagid": 44868,
+      "weight": 245
+     }
+    ]
+   },
+   {
+    "id": 2358720,
+    "appid": 2358720,
+    "success": 1,
+    "visible": true,
+    "name": "Black Myth: Wukong",
+    "content_descriptorids": [
+     2,
+     5
+    ],
+    "reviews": {
+     "summary_filtered": {
+      "review_count": 886622,
+      "percent_positive": 96,
+      "review_score": 9,
+      "review_score_label": "Overwhelmingly Positive"
+     }
+    },
+    "tagids": [
+     16094,
+     4231,
+     19,
+     29482,
+     122,
+     3993,
+     1742,
+     4182,
+     4106,
+     4604,
+     4166,
+     21,
+     4191,
+     1684,
+     1646,
+     4026,
+     1697,
+     1621,
+     4667,
+     1695
+    ],
+    "tags": [
+     {
+      "tagid": 16094,
+      "weight": 1157
+     },
+     {
+      "tagid": 4231,
+      "weight": 952
+     },
+     {
+      "tagid": 19,
+      "weight": 883
+     },
+     {
+      "tagid": 29482,
+      "weight": 842
+     },
+     {
+      "tagid": 122,
+      "weight": 780
+     },
+     {
+      "tagid": 3993,
+      "weight": 671
+     },
+     {
+      "tagid": 1742,
+      "weight": 654
+     },
+     {
+      "tagid": 4182,
+      "weight": 640
+     },
+     {
+      "tagid": 4106,
+      "weight": 543
+     },
+     {
+      "tagid": 4604,
+      "weight": 511
+     },
+     {
+      "tagid": 4166,
+      "weight": 446
+     },
+     {
+      "tagid": 21,
+      "weight": 443
+     },
+     {
+      "tagid": 4191,
+      "weight": 379
+     },
+     {
+      "tagid": 1684,
+      "weight": 349
+     },
+     {
+      "tagid": 1646,
+      "weight": 317
+     },
+     {
+      "tagid": 4026,
+      "weight": 121
+     },
+     {
+      "tagid": 1697,
+      "weight": 114
+     },
+     {
+      "tagid": 1621,
+      "weight": 93
+     },
+     {
+      "tagid": 4667,
+      "weight": 64
+     },
+     {
+      "tagid": 1695,
+      "weight": 31
+     }
+    ]
+   },
+   {
+    "id": 99999999,
+    "appid": 0,
+    "success": 15,
+    "visible": false,
+    "name": ""
+   }
+  ]
+ }
+}

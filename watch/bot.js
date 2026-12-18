@@ -179,6 +179,10 @@ const DROP_KEYS = Object.freeze({
   [REASONS.EXTRA_CONTENT]: 'dropExtra',
   [REASONS.TITLE_EXCLUDED]: 'dropExcluded',
   [REASONS.NO_DESTINATION]: 'dropNoPage',
+  [REASONS.NEEDS_BASE]: 'dropNeedsBase',
+  [REASONS.LOW_SCORE]: 'dropLowScore',
+  [REASONS.ADULT]: 'dropAdult',
+  [REASONS.TAG_SKIPPED]: 'dropTag',
 });
 
 const shown = (o) => String(o.title || '').replace(/\s*\([^)]*\)\s*(key\s+)?giveaway\s*$/i, '').trim() || String(o.title || '');

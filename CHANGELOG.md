@@ -4,6 +4,20 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.128.0 -- 2026-12-18 (appli inchangee, 1.49.9)
+
+**Les regles d'ecart Steam : une note minimale, le contenu adulte, des etiquettes a eviter -- le jeu ecarte reste dans la liste, avec son motif, et se prend d'un clic**
+
+Demande : faire mieux que l'extension concurrente, qui saute les jeux Steam selon leur note, leurs etiquettes et leur contenu. Ici le jeu ecarte n'est jamais perdu en silence, et la regle s'applique a TOUT jeu dont Steam a une fiche (un jeu d'Epic ou de GOG compris), pas seulement aux jeux Steam.
+
+- **Mesure sur Steam le 2026-12-18** (capture dans `test/fixtures/steam-getitems-rules.json`) : une seule requete publique, sans cookie ni cle -- `IStoreBrowseService/GetItems` avec `include_tag_count` et `include_reviews` -- rend, pour cinquante jeux, la note (`reviews.summary_filtered.percent_positive` : Hades 97 % sur 289 240 avis), les descripteurs de contenu (`content_descriptorids` : Baldur's Gate 3 [1, 2, 5]) et les vingt etiquettes. Aucune nouvelle permission : `api.steampowered.com` est deja dans le manifeste.
+- **Trois regles, coupees au depart** (`watch/filters.js`) : `minScore` (0 a 95 %, au pas de 5), `skipAdult` (descripteurs 3 -- sexe reserve aux adultes -- et 4 -- nudite ou sexe frequents --, pas le « contenu mature » general ni « quelques scenes » : Baldur's Gate 3 et Black Myth: Wukong ne sont pas ecartes), `skipTags` (sept cases : acces anticipe, horreur, gore, anime, visual novel, idle/clicker, jeux d'argent, aux numeros de `GetTagList`).
+- **Jamais sur une ignorance** : une fiche absente, un jeu inconnu de Steam, une note sur moins de 20 avis (`MIN_REVIEWS`) ou sans pourcentage n'ecartent personne. Une panne de Steam non plus : le cycle reclame comme avant. Ecarter un jeu qu'on ne connait pas est la seule erreur qui coute.
+- **Ecarte mais a un clic** : `judge` rend `soft: true` pour un ecart de gout. Le popup garde alors le bouton, intitule « Recuperer quand meme », a cote du motif (« Note Steam sous ton minimum », « Contenu adulte », « Etiquette a eviter »). Un clic sur UNE offre (`claimOneNow`) passe outre (`ignoreRules`) ; « Tout recuperer » et le cycle respectent les regles, comme les reponses du bot Telegram. Un titre exclu ou un magasin decoche reste un fait : pas de bouton.
+- **Les fiches sont lues avant de choisir** (`ruleFacts`, `watch/steam-facts.js`) : une requete, cinquante jeux au plus, relue toutes les deux semaines ; aucune requete tant qu'aucune regle n'est active. Un jeu d'un autre magasin est rapproche de Steam par la recherche de sa note (titre exact), et ce reglage suit « notes Steam » : coupe, seuls les jeux qui portent deja leur appid ont une fiche.
+- **Pas de regle « IA generative »** : cette information n'est pas dans la reponse mesuree, et une regle ne s'ecrit pas sur ce qu'on n'a pas verifie.
+- Quatre langues (19 cles). Tests : `taste-rules.test.mjs` (36 : la capture lue, chaque regle et son seuil, jamais sur une ignorance, `soft`, `ignoreRules`, le cycle, « Tout recuperer », la lecture par lots et ses pannes). Verifie dans un vrai navigateur (`npm run preview`) : curseur, case, etiquettes, puce et bouton « Recuperer quand meme ».
+
 ## Appli 1.49.9 -- 2026-12-18 (extension inchangee, 2.127.0)
 
 **Les passages a heure fixe n'attendent plus la charge du telephone**

@@ -1286,6 +1286,60 @@
   "dropNeedsBase": {
     "message": "Braucht das Hauptspiel"
   },
+  "minScoreLabel": {
+    "message": "Mindestwertung auf Steam"
+  },
+  "minScoreValue": {
+    "message": "$1 % positiv"
+  },
+  "minScoreOff": {
+    "message": "keine"
+  },
+  "minScoreHint": {
+    "message": "Ein Spiel unter dieser Wertung wird nicht von selbst geholt, bleibt aber mit Begründung in der Liste und lässt sich mit einem Tipp holen. Unter 20 Bewertungen zählt die Wertung nicht."
+  },
+  "skipAdultLabel": {
+    "message": "Inhalte für Erwachsene auslassen"
+  },
+  "skipAdultHint": {
+    "message": "Sexuelle Inhalte nur für Erwachsene oder häufige Nacktheit, laut Steam-Seite. Ein Spiel, zu dem Steam nichts sagt, wird nie ausgelassen."
+  },
+  "skipTagsLabel": {
+    "message": "Tags, die du meiden willst"
+  },
+  "tagPresetEarlyAccess": {
+    "message": "Early Access"
+  },
+  "tagPresetHorror": {
+    "message": "Horror"
+  },
+  "tagPresetGore": {
+    "message": "Gore"
+  },
+  "tagPresetAnime": {
+    "message": "Anime"
+  },
+  "tagPresetVisualNovel": {
+    "message": "Visual Novel"
+  },
+  "tagPresetIdle": {
+    "message": "Idle / Clicker"
+  },
+  "tagPresetGambling": {
+    "message": "Glücksspiel"
+  },
+  "dropLowScore": {
+    "message": "Steam-Wertung unter deinem Minimum"
+  },
+  "dropAdult": {
+    "message": "Inhalt für Erwachsene"
+  },
+  "dropTag": {
+    "message": "Tag, den du meidest"
+  },
+  "claimAnywayTitle": {
+    "message": "Trotzdem holen"
+  },
   "tallyBestMonth": {
     "message": "bester Monat: $1 mit $2"
   },

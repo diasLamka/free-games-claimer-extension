@@ -1650,6 +1650,18 @@
           <span class="switch"></span>
           <span class="toggle-label"><span data-i18n="skipNeedsBaseLabel"></span><small data-i18n="skipNeedsBaseHint"></small></span>
         </label>
+        <label class="range">
+          <span class="range-label"><span data-i18n="minScoreLabel"></span> <b id="min-score-value"></b></span>
+          <input type="range" id="min-score" min="0" max="95" step="5" value="0">
+        </label>
+        <p class="hint" data-i18n="minScoreHint"></p>
+        <label class="toggle">
+          <input type="checkbox" id="skip-adult">
+          <span class="switch"></span>
+          <span class="toggle-label"><span data-i18n="skipAdultLabel"></span><small data-i18n="skipAdultHint"></small></span>
+        </label>
+        <p class="hint" data-i18n="skipTagsLabel"></p>
+        <div class="checks" id="tag-presets" role="group" data-i18n-attr="aria-label:skipTagsLabel"></div>
         <label class="toggle">
           <input type="checkbox" id="keepable-only">
           <span class="switch"></span>
