@@ -65,7 +65,10 @@ object Tonight {
     /** La forme des fiches : 2 avec la description (1.10.0), 4 avec les etiquettes (1.14.0). */
     const val INFO_VERSION = 4
     const val MAX_DESCRIPTION = 300
-    private val STEAM_LANGS = mapOf("fr" to "french", "en" to "english", "de" to "german", "es" to "spanish")
+    private val STEAM_LANGS = mapOf(
+        "fr" to "french", "en" to "english", "de" to "german", "es" to "spanish",
+        "it" to "italian", "pt" to "brazilian", "pl" to "polish", "ru" to "russian", "tr" to "turkish", "zh" to "schinese",
+    )
 
     /** La langue des descriptions Steam, d'apres celle du telephone. */
     fun steamLanguage(locale: java.util.Locale = java.util.Locale.getDefault()): String = STEAM_LANGS[locale.language] ?: "english"

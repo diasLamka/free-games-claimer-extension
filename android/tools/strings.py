@@ -694,22 +694,34 @@ def esc(s):
     s = s.replace('\n', '\\n')
     if s.startswith('@') or s.startswith('?'): s = '\\' + s
     return s
-for i, d in enumerate(['values', 'values-fr', 'values-de', 'values-es']):
+# Les six langues ajoutees en 1.52.0 (it, pt, pl, ru, tr, zh) vivent dans strings_more.py : traduction automatique, sans relecture par des natifs.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from strings_more import M, PM, DIRS as MORE_DIRS
+assert set(M) == set(S) - {'app_name'}, ('cles de strings_more.py != strings.py', set(M) ^ (set(S) - {'app_name'}))
+assert set(PM) == set(P), 'pluriels de strings_more.py != strings.py'
+ORDER = ('zero', 'one', 'two', 'few', 'other', 'many')
+for i, d in enumerate(['values', 'values-fr', 'values-de', 'values-es'] + list(MORE_DIRS)):
     os.makedirs(os.path.join(RES, d), exist_ok=True)
-    out = ['<?xml version="1.0" encoding="utf-8"?>', '<!-- Genere : une seule table pour les quatre langues, comme les _locales de l\'extension. -->', '<resources>']
+    out = ['<?xml version="1.0" encoding="utf-8"?>', '<!-- Genere : une seule table pour toutes les langues, comme les _locales de l\'extension. -->', '<resources>']
     for k, v in S.items():
         extra = ' translatable="false"' if k == 'app_name' and i == 0 else ''
         if k == 'app_name' and i > 0: continue
-        fmt = ' formatted="false"' if ('%' in v[i] and '$' not in v[i]) else ''
-        out.append(f'    <string name="{k}"{extra}{fmt}>{esc(v[i])}</string>')
+        text = v[i] if i < 4 else M[k][i - 4]
+        fmt = ' formatted="false"' if ('%' in text and '$' not in text) else ''
+        out.append(f'    <string name="{k}"{extra}{fmt}>{esc(text)}</string>')
     for k, v in P.items():
-        one, other = v[i]
+        if i < 4:
+            one, other = v[i]
+            forms = {'one': one, 'other': other}
+            if d == 'values-fr' or d == 'values-es':
+                forms['many'] = other
+        else:
+            forms = PM[k][i - 4]
         out.append(f'    <plurals name="{k}">')
-        out.append(f'        <item quantity="one">{esc(one)}</item>')
-        out.append(f'        <item quantity="other">{esc(other)}</item>')
-        if d == 'values-fr' or d == 'values-es':
-            out.append(f'        <item quantity="many">{esc(other)}</item>')
+        for q in ORDER:
+            if q in forms:
+                out.append(f'        <item quantity="{q}">{esc(forms[q])}</item>')
         out.append('    </plurals>')
     out.append('</resources>')
     open(os.path.join(RES, d, 'strings.xml'), 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')
-print(len(S), 'chaines,', len(P), 'pluriels')
+print(len(S), 'chaines,', len(P), 'pluriels,', 4 + len(MORE_DIRS), 'langues')

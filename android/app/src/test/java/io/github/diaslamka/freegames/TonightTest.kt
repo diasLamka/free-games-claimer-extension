@@ -89,7 +89,10 @@ class TonightTest {
         assertEquals("Un jeu \"culte\" & court", Tonight.cleanDescription("Un <b>jeu</b> &quot;culte&quot;  &amp; court"))
         assertTrue(Tonight.cleanDescription("mot ".repeat(200))!!.endsWith("mot…"))
         assertEquals("french", Tonight.steamLanguage(java.util.Locale.FRANCE))
-        assertEquals("english", Tonight.steamLanguage(java.util.Locale("pt")))
+        assertEquals("brazilian", Tonight.steamLanguage(java.util.Locale("pt", "PT")))
+        assertEquals("schinese", Tonight.steamLanguage(java.util.Locale("zh")))
+        assertEquals("russian", Tonight.steamLanguage(java.util.Locale("ru")))
+        assertEquals("english", Tonight.steamLanguage(java.util.Locale("nl")))
         assertNull(Tonight.readItem(parseJson("""{"success":2}"""), now))
     }
 

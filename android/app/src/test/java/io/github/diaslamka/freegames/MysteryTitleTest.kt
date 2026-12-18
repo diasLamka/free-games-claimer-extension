@@ -62,6 +62,18 @@ class MysteryTitleTest {
     @Config(qualifiers = "es")
     fun inSpanish() = assertEquals("Juego misterioso 3", UpcomingText.title(context, mystery))
 
+    @Test @Config(qualifiers = "it") fun inItalian() = assertEquals("Gioco misterioso 3", UpcomingText.title(context, mystery))
+
+    @Test @Config(qualifiers = "pt") fun inPortuguese() = assertEquals("Jogo misterioso 3", UpcomingText.title(context, mystery))
+
+    @Test @Config(qualifiers = "pl") fun inPolish() = assertEquals("Tajemnicza gra 3", UpcomingText.title(context, mystery))
+
+    @Test @Config(qualifiers = "ru") fun inRussian() = assertEquals("Загадочная игра 3", UpcomingText.title(context, mystery))
+
+    @Test @Config(qualifiers = "tr") fun inTurkish() = assertEquals("Gizemli oyun 3", UpcomingText.title(context, mystery))
+
+    @Test @Config(qualifiers = "zh") fun inChinese() = assertEquals("神秘游戏 3", UpcomingText.title(context, mystery))
+
     @Test
     @Config(qualifiers = "fr")
     fun anotherTitleKeepsItsName() {

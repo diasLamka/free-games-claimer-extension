@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Genere : une seule table pour les quatre langues, comme les _locales de l'extension. -->
+<!-- Genere : une seule table pour toutes les langues, comme les _locales de l'extension. -->
 <resources>
     <string name="app_name" translatable="false">Free Games Claimer</string>
     <string name="share_target">Check or wish for this game</string>

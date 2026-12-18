@@ -375,7 +375,7 @@ D'ou l'alarme filet periodique, et le rearmement en tete de cycle.
 manifest.json               Chrome / Edge
 manifest.firefox.json       Firefox
 background.js               service worker (module ES) : relais + veille
-_locales/                   textes de l'interface : fr, en, de, es (emplacement impose)
+_locales/                   textes de l'interface : fr, en, de, es, it, pt_BR, pl, ru, tr, zh_CN (emplacement impose)
 
 pages/                      les pages de l'extension, une paire .html / .js chacune
   popup                       le popup -- et, ouvert en grand, le tableau de bord (page d'options)

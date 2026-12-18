@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.52.0 -- 2026-12-18 (extension 2.130.0)
+
+**Six langues de plus : italien, portugais, polonais, russe, turc, chinois simplifie**
+
+Le portage de l'extension 2.130.0 : l'appli passe de quatre a dix langues, celle du telephone.
+
+- **666 textes et 8 pluriels dans six langues** (`values-it`, `values-pt`, `values-pl`, `values-ru`, `values-tr`, `values-zh`), tires de la meme table que les quatre premieres (`tools/strings_more.py`, lu par `tools/strings.py`). **Traduits a la machine, sans relecture par un natif** : c'est dit dans le README. `values-pt` sert le Bresil et le Portugal ; `values-zh` tout le chinois.
+- **Les pluriels suivent la grammaire** : le russe et le polonais ont quatre formes (`one`, `few`, `many`, `other` : 1 gra, 2 gry, 5 gier), l'italien et le portugais trois, le turc deux, le chinois une. `localeFilters` garde les dix langues dans l'APK.
+- **« Ce soir »** lit la fiche Steam dans la langue du telephone (`italian`, `brazilian`, `polish`, `russian`, `turkish`, `schinese`).
+- **Des libelles raccourcis apres un rendu a 360 dp** (`LanguagesScreenshotTest`, l'accueil d'une installation vide dans les six langues) : onglets russe « Забрать » / turc « Ayarlar » / polonais « Odbiór », titre de l'ecran russe « Раздачи » / turc « Ücretsiz », libelle « prochaine fin » du compte a rebours (sinon il mangeait le nom du jeu). Les cinq onglets tiennent en entier.
+- Tests : `TranslationsTest` (4 : memes cles, variables `%1$s`/`%d` et sauts de ligne intacts, formes de pluriel de chaque langue, pas de texte reste en anglais) ; `TabsFitTest` et `MysteryTitleTest` etendus aux six langues ; `TonightTest` (langue Steam).
+
 ## Extension 2.130.0 -- 2026-12-18 (appli 1.52.0)
 
 **Six langues de plus : italien, portugais (Bresil), polonais, russe, turc, chinois simplifie**

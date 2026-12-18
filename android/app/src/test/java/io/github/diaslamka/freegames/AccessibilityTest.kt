@@ -122,7 +122,7 @@ class AccessibilityTest {
     fun theToggleSpeaksTheAppLanguageAndSaysWhichSideIsOn() {
         var value by mutableStateOf(false)
         show { BrutToggle(value) { value = it } }
-        // « OUI » / « NON » etaient en dur : l'appli est livree en quatre langues.
+        // « OUI » / « NON » etaient en dur : l'appli est livree en dix langues.
         compose.onNodeWithText(str(R.string.toggle_off)).assertIsSelected()
         compose.onNodeWithText(str(R.string.toggle_on)).assertIsNotSelected()
         compose.onNodeWithText(str(R.string.toggle_on)).performClick()
