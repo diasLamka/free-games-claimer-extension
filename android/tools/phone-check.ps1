@@ -165,7 +165,9 @@ $idle = Sh dumpsys deviceidle whitelist | Select-String -SimpleMatch $Package
 if ($idle) { Say "optimisation de batterie : l'appli en est EXEMPTEE ($($idle[0].Line.Trim()))" } else { Say "optimisation de batterie : l'appli y est soumise (normal)" }
 
 Section 'planificateur (travaux de l appli)'
-$jobs = Sh dumpsys jobscheduler
+# D'abord le dump filtre sur l'appli (Android 9+), a defaut le dump entier.
+$jobs = Sh dumpsys jobscheduler $Package
+if (-not ($jobs | Select-String -SimpleMatch 'JOB #')) { $jobs = Sh dumpsys jobscheduler }
 $blocks = @(); $current = $null
 foreach ($l in $jobs) {
     if ($l -match '^\s*JOB #') {
@@ -178,7 +180,13 @@ if ($null -ne $current) { $blocks += , $current }
 # Pas de pipeline ici : il deroulerait chaque bloc en lignes.
 $ours = New-Object System.Collections.ArrayList
 foreach ($b in $blocks) { if ($b.Count -gt 0 -and $b[0].Contains($Package)) { [void]$ours.Add($b) } }
-if ($ours.Count -eq 0) { Say "aucun travail de l'appli dans le planificateur (la veille de fond n'est pas posee)." }
+if ($ours.Count -eq 0) {
+    # Pas de bloc reconnu : le format du dump change d'une version et d'une marque a l'autre. Les lignes brutes qui nomment l'appli
+    # valent mieux qu'un "rien" : c'est ce que le planificateur en dit vraiment.
+    $raw = @($jobs | Select-String -SimpleMatch $Package | ForEach-Object { $_.Line.Trim() } | Select-Object -First 30)
+    if ($raw.Count -eq 0) { Say "aucune ligne du planificateur ne nomme l'appli." }
+    else { Say "(format non reconnu : lignes brutes qui nomment l'appli)"; $raw | ForEach-Object { Say "  $_" } }
+}
 foreach ($b in $ours) {
     Say $b[0].Trim()
     $b | Select-String -Pattern 'Required constraints|Satisfied constraints|Unsatisfied constraints|Tracking|Enqueue time|Run time|Minimum latency|Backoff|Periodic|Standby bucket' |
@@ -203,14 +211,23 @@ Sh uiautomator dump $remoteXml | Out-Null
 Adb pull $remoteXml (Join-Path $Out 'ecran.xml') | Out-Null
 Sh rm -f $remotePng $remoteXml | Out-Null
 
-Section "ecran : pastilles-lettre (une jaquette absente s'affiche en une seule lettre)"
+Section "ecran : cases a lettre (une jaquette absente s'affiche en une seule lettre)"
 $xmlPath = Join-Path $Out 'ecran.xml'
 if (Test-Path $xmlPath) {
     try {
         $xml = [xml](Get-Content -Raw -Encoding UTF8 $xmlPath)
+        # La lettre d'une jaquette est dans l'arbre meme quand l'image la recouvre : une jaquette chargee ajoute un frere a cette lettre
+        # (la vue de l'image), une jaquette absente la laisse seule dans sa case.
         $letters = @($xml.SelectNodes('//node') | Where-Object { $_.text -cmatch '^[A-Z?]$' })
-        if ($letters.Count -eq 0) { Say "aucune pastille-lettre a l'ecran." }
-        foreach ($n in $letters) { Say ("  [{0}]  {1}" -f $n.text, $n.bounds) }
+        $without = @($letters | Where-Object { $_.ParentNode.ChildNodes.Count -le 1 })
+        Say ("{0} case(s) a lettre, dont {1} SANS jaquette." -f $letters.Count, $without.Count)
+        foreach ($n in $without) {
+            # Le titre du jeu : le texte le plus proche dans la meme ligne de l'arbre (le frere de la case, ou son voisin).
+            $row = $n.ParentNode.ParentNode
+            $name = @($row.ChildNodes | Where-Object { $_.text -and $_.text.Length -gt 3 } | ForEach-Object { $_.text }) -join ' | '
+            Say ("  SANS jaquette : [{0}] {1}   {2}" -f $n.text, $n.bounds, $name)
+        }
+        foreach ($n in ($letters | Where-Object { $_.ParentNode.ChildNodes.Count -gt 1 })) { Say ("  avec jaquette : [{0}] {1}" -f $n.text, $n.bounds) }
     } catch { Say "ecran.xml illisible : $($_.Exception.Message)" }
 } else {
     Say "pas de dump de l'ecran (certains ecrans le refusent) : regarde ecran.png."

@@ -8,6 +8,8 @@
     <string name="tab_claimed">Beute</string>
     <string name="tab_wishlist">Wunschliste</string>
     <string name="tab_settings">Einstellungen</string>
+    <string name="tab_wishlist_short">Wünsche</string>
+    <string name="tab_settings_short">Optionen</string>
     <string name="search">Suchen</string>
     <string name="search_hint">Spiel suchen</string>
     <string name="share_list">Liste teilen</string>

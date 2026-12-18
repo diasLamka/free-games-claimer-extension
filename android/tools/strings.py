@@ -11,6 +11,9 @@ S = {
  'tab_claimed': ('Loot', 'Butin', 'Beute', 'Botín'),
  'tab_wishlist': ('Wishlist', 'Souhaits', 'Wunschliste', 'Deseados'),
  'tab_settings': ('Settings', 'Réglages', 'Einstellungen', 'Ajustes'),
+ # Les noms des onglets du bas (360 dp, cinq cases) : ceux de l'allemand sont trop longs pour tenir, les autres sont les memes.
+ 'tab_wishlist_short': ('Wishlist', 'Souhaits', 'Wünsche', 'Deseados'),
+ 'tab_settings_short': ('Settings', 'Réglages', 'Optionen', 'Ajustes'),
  'search': ('Search', 'Chercher', 'Suchen', 'Buscar'),
  'search_hint': ('Search a game', 'Chercher un jeu', 'Spiel suchen', 'Buscar un juego'),
  'share_list': ('Share the list', 'Partager la liste', 'Liste teilen', 'Compartir la lista'),

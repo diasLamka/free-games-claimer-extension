@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.49.7 -- 2026-12-18 (extension inchangee, 2.127.0)
+
+**Retour du premier controle sur un vrai telephone (OPPO, Android 14) : la jaquette de Warhammer venait d'Amazon, trois noms d'onglets etaient coupes, et le diagnostic cachait un passage en retard**
+
+Ce que `android/tools/phone-check.ps1` et le diagnostic ont montre, sur le telephone de l'utilisateur :
+- **La jaquette de Warhammer 40,000: Space Marine - Master Crafted Edition venait d'Amazon Games, pas d'Epic** : la 1.49.6 ne cherchait la fiche Epic que pour un jeu d'Epic, et ne s'appliquait donc pas. Le nom de page devine chez Epic est maintenant essaye pour n'importe quel magasin (`Covers.refresh`), toujours verifie par le titre exact de la fiche : une fiche d'un autre jeu n'est jamais prise.
+- **Des noms coupes sur 360 dp** (releve dans la capture) : « SOUHAI... » et « REGLAG... » en bas, « // BIENTOT GRATUIT SUR EP... » en haut de section. Les onglets prennent maintenant une largeur proportionnelle a leur nom (plafonnee) et des marges plus serrees ; l'allemand a des noms courts (`Wuensche`, `Optionen` -- `tab_wishlist_short`, `tab_settings_short`) ; le titre de section rapetisse jusqu'a 10 sp avant de couper. `TabsFitTest` (8) mesure chaque nom a 360 dp dans les quatre langues, et le test echoue sans le correctif.
+- **« next run ... (in 0 min) » pour un passage en retard de 29 heures** : l'heure passee etait ramenee a zero. Le diagnostic dit maintenant `overdue by 29 h, waiting for its constraints` (DiagnosticTest).
+- Ce que le diagnostic montre aussi, sans rien changer dans l'appli : la veille de fond a pour contraintes **Wi-Fi seulement ET en charge seulement**, avec l'economiseur de batterie du telephone actif ; trois passages de fond en vingt-deux jours. Les passages dates (ouverture d'Epic, devoilement d'un jeu mystere) gardent les memes contraintes : ils attendent la charge sur Wi-Fi, comme la veille periodique. Reglage de l'utilisateur, a lui de le garder ou non.
+- L'outil `phone-check.ps1` : l'indicateur « case a lettre » distingue maintenant une jaquette absente d'une jaquette chargee (la lettre reste dans l'arbre sous l'image), et le planificateur d'Android est lu en lignes brutes quand son format n'est pas reconnu.
+- Tests : `TabsFitTest` (8), `CoversEpicTest` (9 : l'ancien refus d'un autre magasin devient son contraire), `DiagnosticTest` (+1). Suite complete : 658 tests, 0 echec.
+
 ## Appli 1.49.6 -- 2026-12-18 (extension inchangee, 2.127.0)
 
 **La veille de fond ne tourne plus sur batterie faible, et un jeu d'Epic sans jaquette en retrouve une**

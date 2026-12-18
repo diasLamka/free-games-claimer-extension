@@ -161,7 +161,8 @@ object Diagnostic {
             line(days.joinToString(", ") { (d, n) -> "${d.substring(5)} $n" })
         }
         env.work?.let { w ->
-            line("scheduler: ${w.state}" + (w.nextAt?.let { ", next run ${iso(it)} (in ${age(now, it)})" } ?: "") + ", attempts ${w.attempts}")
+            // « in 0 min » pour une heure deja passee cachait l'essentiel : un passage en retard attend ses contraintes (reseau, charge...).
+            line("scheduler: ${w.state}" + (w.nextAt?.let { ", next run ${iso(it)} (" + (if (it > now) "in ${age(now, it)}" else "overdue by ${age(it, now)}, waiting for its constraints") + ")" } ?: "") + ", attempts ${w.attempts}")
             line("scheduler constraints: network ${w.network}, charging ${yes(w.charging)}, battery not low ${yes(w.batteryNotLow)}")
             line("scheduler last stop: ${stopReasonName(w.stopReason)}")
         } ?: line("scheduler: no work found")

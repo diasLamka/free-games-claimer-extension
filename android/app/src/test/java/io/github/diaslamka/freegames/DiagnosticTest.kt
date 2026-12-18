@@ -188,6 +188,18 @@ class DiagnosticTest {
     }
 
     @Test
+    fun aPassThatIsOverdueSaysSoInsteadOfInZeroMinutes() {
+        // Le diagnostic d'un telephone, le 2026-12-18 : le passage prevu la veille a 03 h 27 attendait toujours (Wi-Fi + charge), et
+        // l'ancienne ligne disait « in 0 min ».
+        val work = Diagnostic.WorkStatus(
+            state = "ENQUEUED", nextAt = now - 29 * hour, attempts = 0, stopReason = Diagnostic.STOP_NOT_STOPPED, network = "UNMETERED", charging = true, batteryNotLow = true,
+        )
+        val t = Diagnostic.build(secretive, env.copy(work = work), now)
+        assertTrue(t, t.contains("overdue by 29 h, waiting for its constraints"))
+        assertTrue(t, !t.contains("(in 0 min)"))
+    }
+
+    @Test
     fun withoutACountOrAScheduleItSaysSoInsteadOfInventingAnything() {
         val t = Diagnostic.build(secretive, env, now)
         assertTrue(t, t.contains("background constraints: wifi only no, charging only no"))

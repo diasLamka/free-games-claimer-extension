@@ -231,13 +231,15 @@ fun SectionHeader(title: String, count: Int?, open: Boolean? = null, onToggle: (
             .then(if (onToggle != null) Modifier.heightIn(min = 48.dp).clickableNoRipple(onClick = onToggle) else Modifier),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
+        // Sur une ligne, quitte a rapetisser : « // BIENTOT GRATUIT SUR EP... » etait coupe sur un telephone de 360 dp (2026-12-18).
+        val style = MaterialTheme.typography.labelLarge
+        androidx.compose.foundation.text.BasicText(
             "// " + title.uppercase(),
-            style = MaterialTheme.typography.labelLarge,
-            color = b.base,
+            style = style.copy(color = b.base),
             modifier = Modifier.weight(1f).background(b.ink).padding(horizontal = 10.dp, vertical = 7.dp),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp),
         )
         if (count != null) {
             Text(

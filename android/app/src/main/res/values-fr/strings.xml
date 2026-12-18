@@ -8,6 +8,8 @@
     <string name="tab_claimed">Butin</string>
     <string name="tab_wishlist">Souhaits</string>
     <string name="tab_settings">Réglages</string>
+    <string name="tab_wishlist_short">Souhaits</string>
+    <string name="tab_settings_short">Réglages</string>
     <string name="search">Chercher</string>
     <string name="search_hint">Chercher un jeu</string>
     <string name="share_list">Partager la liste</string>

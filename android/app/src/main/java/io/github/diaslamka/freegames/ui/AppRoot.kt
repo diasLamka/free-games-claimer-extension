@@ -591,7 +591,7 @@ fun AdaptiveFrame(tab: Int, onTab: (Int) -> Unit, top: @Composable () -> Unit = 
         }
     } else {
         Scaffold(
-            bottomBar = { BrutTabs(tab, onTab) },
+            bottomBar = { BrutTabs(tab, onSelect = onTab) },
             containerColor = MaterialTheme.colorScheme.background,
         ) { padding ->
             Column(
@@ -612,8 +612,8 @@ private val TABS = listOf(
     // Le centre de recuperation (1.31.0) : le numero 4 pour les intents, mais la deuxieme place a l'ecran.
     Triple(Icons.Rounded.TaskAlt, R.string.tab_recovery, 4),
     Triple(Icons.Rounded.Inventory2, R.string.tab_claimed, 1),
-    Triple(Icons.Rounded.Star, R.string.tab_wishlist, 2),
-    Triple(Icons.Rounded.Settings, R.string.tab_settings, 3),
+    Triple(Icons.Rounded.Star, R.string.tab_wishlist_short, 2),
+    Triple(Icons.Rounded.Settings, R.string.tab_settings_short, 3),
 )
 
 /**
@@ -652,19 +652,22 @@ fun BrutRail(selected: Int, onSelect: (Int) -> Unit) {
  * d'accent et decalee vers le haut. Pas de pastille Material.
  */
 @Composable
-fun BrutTabs(selected: Int, onSelect: (Int) -> Unit) {
+fun BrutTabs(selected: Int, modifier: Modifier = Modifier, onSelect: (Int) -> Unit) {
     val b = io.github.diaslamka.freegames.ui.theme.LocalBrut.current
     val tabs = TABS
     androidx.compose.foundation.layout.Row(
-        Modifier.background(b.base).navigationBarsPadding()
+        modifier.background(b.base).navigationBarsPadding()
             .drawBehind { drawRect(androidx.compose.ui.graphics.Color.Black, size = androidx.compose.ui.geometry.Size(size.width, 3.dp.toPx())) }
-            .padding(start = 8.dp, end = 12.dp, top = 12.dp, bottom = 10.dp),
-        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+            .padding(start = 6.dp, end = 10.dp, top = 12.dp, bottom = 10.dp),
+        // Cinq cases sur 360 dp : chaque dp compte pour que les noms tiennent en entier (TabsFitTest).
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp),
     ) {
         tabs.forEach { (icon, label, i) ->
             val on = selected == i
+            val name = stringResource(label)
             androidx.compose.foundation.layout.Column(
-                Modifier.weight(1f).offset(y = if (on) (-4).dp else 0.dp)
+                // La largeur suit la longueur du nom : « JEUX » n'a pas besoin de la place de « SOUHAITS », qui la prend (TabsFitTest).
+                Modifier.weight((name.length + 2f).coerceAtMost(10f)).offset(y = if (on) (-4).dp else 0.dp)
                     .padding(end = 4.dp, bottom = 4.dp)
                     .brut(if (on) b.accent else androidx.compose.ui.graphics.Color.White, shadow = if (on) (if (b.dark) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color.Black) else null, offset = 4.dp)
                     .selectable(selected = on, role = Role.Tab) { onSelect(i) }
@@ -693,6 +696,6 @@ private fun TabLabel(text: String) {
         maxLines = 1,
         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         autoSize = if (min < style.fontSize) androidx.compose.foundation.text.TextAutoSize.StepBased(min, style.fontSize, 0.5.sp) else null,
-        modifier = Modifier.padding(horizontal = 3.dp),
+        modifier = Modifier.padding(horizontal = 1.dp),
     )
 }

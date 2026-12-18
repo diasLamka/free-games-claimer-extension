@@ -9,6 +9,8 @@
     <string name="tab_claimed">Loot</string>
     <string name="tab_wishlist">Wishlist</string>
     <string name="tab_settings">Settings</string>
+    <string name="tab_wishlist_short">Wishlist</string>
+    <string name="tab_settings_short">Settings</string>
     <string name="search">Search</string>
     <string name="search_hint">Search a game</string>
     <string name="share_list">Share the list</string>

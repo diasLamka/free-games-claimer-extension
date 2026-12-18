@@ -117,25 +117,31 @@ class CoversEpicTest {
     }
 
     @Test
-    fun aGuessedPageOfAnotherGameIsNotTaken() = runBlocking {
-        val other = """{"pages":[{"productName":"Warhammer 40,000: Space Marine 2","data":{"hero":{"backgroundImageUrl":"https://cdn2.unrealengine.com/other-2560x1440.jpg"}}}]}"""
-        val next = Covers.refresh(fetcher("content/products/warhammer-40000-space-marine-master-crafted-edition" to other), warhammerState(Stores.EPIC), now, "FR")
-        assertNull(next.getValue(io.github.diaslamka.freegames.model.Titles.normalise(warhammer)).url)
-    }
-
-    @Test
-    fun aGameOfAnotherStoreDoesNotGuessAnEpicPage() = runBlocking {
+    fun aGameFromAnotherStoreTakesTheEpicPageOfTheSameNameToo() = runBlocking {
+        // Le cas mesure le 2026-12-18 sur un telephone : « Master Crafted Edition » est une offre d'Amazon Games, pas d'Epic.
         val f = fetcher("content/products/warhammer-40000-space-marine-master-crafted-edition" to warhammerPage)
-        val next = Covers.refresh(f, warhammerState(Stores.GOG), now, "FR")
-        assertNull(next.getValue(io.github.diaslamka.freegames.model.Titles.normalise(warhammer)).url)
-        assertTrue(f.calls.none { it.contains("epicgames") })
+        for (store in listOf(Stores.AMAZON, Stores.GOG, Stores.STEAM)) {
+            val next = Covers.refresh(f, warhammerState(store), now, "FR")
+            assertEquals(store, "https://cdn2.unrealengine.com/egs-warhammer-s1-2560x1440-bd3f.jpg", next.getValue(io.github.diaslamka.freegames.model.Titles.normalise(warhammer)).url)
+        }
     }
 
     @Test
-    fun aGameFromAnotherStoreNeverAsksEpic() = runBlocking {
-        val steam = LibraryEntry(store = Stores.STEAM, id = "x", title = "Other Game", url = "https://store.epicgames.com/p/other-game", ts = now)
+    fun aGuessedPageOfAnotherGameIsNeverTakenWhateverTheStore() = runBlocking {
+        val other = """{"pages":[{"productName":"Warhammer 40,000: Space Marine 2","data":{"hero":{"backgroundImageUrl":"https://cdn2.unrealengine.com/other-2560x1440.jpg"}}}]}"""
+        for (store in listOf(Stores.AMAZON, Stores.EPIC)) {
+            val f = fetcher("content/products/warhammer-40000-space-marine-master-crafted-edition" to other)
+            val next = Covers.refresh(f, warhammerState(store), now, "FR")
+            assertNull(store, next.getValue(io.github.diaslamka.freegames.model.Titles.normalise(warhammer)).url)
+        }
+    }
+
+    @Test
+    fun anAddressOfAnotherStoresEntryIsNotTakenForAnEpicPage() = runBlocking {
+        // Un jeu Steam qui porte une adresse Epic (un lien partage) : l'adresse n'est pas la sienne, seul le titre peut en deviner une.
+        val steam = LibraryEntry(store = Stores.STEAM, id = "x", title = "Other Game", url = "https://store.epicgames.com/p/not-this-one", ts = now)
         val f = fetcher()
         Covers.refresh(f, AppState(library = mapOf("steam:x" to steam)), now, "FR")
-        assertTrue(f.calls.none { it.contains("epicgames") })
+        assertTrue(f.calls.none { it.contains("not-this-one") })
     }
 }
