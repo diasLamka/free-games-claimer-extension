@@ -28,13 +28,14 @@ test('un echec emporte l\'adresse sans parametres, le titre et le debut du texte
   assert.equal(envoyes[0].reasonText, 'delai depasse', 'le reste du message est intact');
 });
 
-test('les verdicts qui demandent un regard emportent la page, les autres non', () => {
-  for (const v of ['failed', 'challenge', 'needs_login', 'needs_teaching']) {
+test('les verdicts qui demandent un regard emportent la page, et les deux reussites aussi (2.131.0), les autres non', () => {
+  /* Les reussites la portent pour que l'echec suivant se lise contre elle (watch/failure-diff.js). */
+  for (const v of ['failed', 'challenge', 'needs_login', 'needs_teaching', 'claimed', 'redeemed']) {
     const { fgc, envoyes } = moteur();
     fgc.sendToPilot({ type: 'fgc-verdict', verdict: v, plateforme: 'GOG' });
     assert.ok(envoyes[0].page, v);
   }
-  for (const v of ['claimed', 'redeemed', 'already_redeemed', 'gone', 'owned']) {
+  for (const v of ['already_redeemed', 'gone', 'owned']) {
     const { fgc, envoyes } = moteur();
     fgc.sendToPilot({ type: 'fgc-verdict', verdict: v, plateforme: 'GOG' });
     assert.equal('page' in envoyes[0], false, v);

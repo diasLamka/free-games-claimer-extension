@@ -111,6 +111,19 @@ jeu (« Tout recuperer »). Chaque etape dit ou on en est, la premiere pas faite
 ferme quand on veut (« Passer le guide ») ou quand tout est fait (« C'est bon »). Un utilisateur qui a deja
 des jeux dans son registre ne le voit jamais.
 
+**Ce qui a change depuis la derniere reussite** (2.131.0) : l'extension garde, par magasin, la page de
+sa derniere reussite (adresse, titre, debut du texte -- nettoyes, en local, jamais dans une sauvegarde ni un
+relais). Quand une recuperation echoue, « Ce qui vous attend » la compare a la page de l'echec : l'endroit
+qui a change, le titre, une phrase disparue ou apparue (le nom du jeu, les chiffres et les prix sont
+ecartes de la comparaison). C'est une indication, pas un diagnostic -- « aucune difference visible » veut
+dire que le defaut est probablement ailleurs. Les memes lignes partent dans « Copier le rapport » et dans
+« Signaler » (`watch/failure-diff.js`).
+
+**Le passeport du jeu** (2.131.0) : dans Historique, la chevron au bout d'une ligne ouvre tout ce que l'extension
+sait de CE jeu -- la fenetre de l'offre, sa valeur (lue sur le magasin ou estimee), le jour ou il est entre
+dans le compte, le dernier etat, la ligne du carnet, la note Steam, le nombre de passages, le backlog et
+votre note. Un fait qu'on ne connait pas n'a pas de ligne (`watch/passport.js`).
+
 **Dix langues** (2.130.0) : en plus du francais, de l'anglais, de l'allemand et de l'espagnol, l'interface
 parle italien, portugais (Bresil), polonais, russe, turc et chinois simplifie. Le choix est dans
 Reglages > Apparence > Langue ; « Langue du navigateur » suit le navigateur. Ces six traductions sont faites
@@ -329,6 +342,8 @@ est declare `"type": "module"`.
 | `discord-format.js` | les alertes Discord en cartes : liseré, titre-lien, jaquette, Markdown neutralise, aucune mention |
 | `telegram-format.js` | les messages Telegram mis en page : icone du genre, logo du magasin, jaquette en photo, bouton pour le lien -- tout texte de magasin echappe |
 | `failure-report.js` | le rapport d'echec (ce que la page montrait, nettoye) et le lien qui ouvre un ticket GitHub deja rempli |
+| `failure-diff.js` | la page de la derniere reussite de chaque magasin, et ce qui a change entre elle et un echec (endroit, titre, phrases) -- en local, jamais sauvegardee |
+| `passport.js` | le passeport d'un jeu : les faits de l'offre, de la prise, du carnet, de la note et du backlog, recoupes pour une ligne de l'Historique |
 | `hotte.js` | la hotte : les codes en double rangees a part, a offrir par QR code -- jamais dans une sauvegarde ni une alerte |
 | `preflight.js` | le compte a rebours : deux heures avant l'ouverture d'Epic, ce qui cloche (session perdue, relais muet, alerte telephone en panne) -- silence quand tout va bien |
 | `breath.js` | le souffle : les heures ou chaque magasin pose des defis (statistiques locales), et le decalage des recuperations qui peuvent attendre -- jamais un captcha contourne |

@@ -15,10 +15,14 @@ import { installLinkLocalizer } from '../watch/localizer.js';
 import { STORE_LABELS } from '../watch/offer.js';
 import { KEY_OUTCOMES, OUTCOMES } from '../watch/outcomes.js';
 import { KEY_LIBRARY } from '../watch/library.js';
+import { KEY_LEDGER, readLedger } from '../watch/ledger.js';
+import { KEY_RATINGS, ratingLine } from '../watch/steam-ratings.js';
+import { KEY_ANNOTATIONS } from '../watch/annotations.js';
+import { BACKLOG_KEYS, FACT, VERDICT_KEYS, buildPassport } from '../watch/passport.js';
 import { KEY_RATES } from '../watch/rates.js';
 import { worthLabel, sumWorths } from '../lib/money.js';
 import { normaliseTitle, displayTitle } from '../watch/offer.js';
-import { recurrenceIndex, recurring } from '../watch/recurrence.js';
+import { recurrenceIndex, recurrenceFor, recurring } from '../watch/recurrence.js';
 import {
   filterHistory, groupByMonth, historyRows, summariseHistory,
 } from '../watch/history.js';
@@ -31,6 +35,12 @@ const KEY_UI = 'veille:ui';
 
 let rows = [];
 let library = {};
+/* Ce que le passeport d'un jeu recoupe, en plus de l'issue et du registre (2.131.0). */
+let ledger = null;
+let ratings = {};
+let annotations = {};
+/* Les passeports ouverts : une page redessinee (jaquette arrivee, rafraichir) ne les referme pas. */
+const OUVERTS = new Set();
 /* Les jaquettes trouvees sur Steam (2.83.0, comme « Deja recupere »). */
 let covers = {};
 /* Les filtres en puces : '' veut dire tout. */
@@ -147,6 +157,73 @@ function toCsv(liste) {
   return lignes.join('\r\n');
 }
 
+/* ------------------------------------------------------------ passeport */
+
+const passportId = (r) => `${r.store || '?'}|${r.id || r.title || '?'}|${r.ts || 0}`;
+
+/** Les lignes du passeport d'un jeu : chaque fait, dit dans la langue affichee. Un fait absent n'a pas de ligne. */
+function passportLines(r, times) {
+  const lignes = [];
+  const passeport = buildPassport({ row: r, library, ledger, ratings, annotations, times });
+  for (const f of passeport.facts) {
+    if (f.kind === FACT.OFFERED) {
+      if (f.from !== null && f.to !== null) lignes.push(t('passportOffered', whenText(f.from), whenText(f.to)));
+      else if (f.from !== null) lignes.push(t('passportSeen', whenText(f.from)));
+      else lignes.push(t('passportEnded', whenText(f.to)));
+    } else if (f.kind === FACT.WORTH) {
+      const montant = worthLabel(f.worth, rates, Date.now()).text;
+      lignes.push(t(f.source === 'store' ? 'passportWorthStore' : f.source === 'aggregator' ? 'passportWorthAggregator' : 'passportWorth', montant));
+    } else if (f.kind === FACT.OUTCOME) {
+      if (f.outcome === OUTCOMES.TAKEN) lignes.push(t('passportTaken', f.ts ? whenText(f.ts) : '—'));
+      else lignes.push(t(f.outcome === OUTCOMES.MISSED ? 'passportMissed' : 'passportUnknown'));
+    } else if (f.kind === FACT.VERDICT) {
+      lignes.push(t('passportVerdict', f.known ? t(VERDICT_KEYS[f.verdict]) : f.verdict));
+    } else if (f.kind === FACT.LEDGER) {
+      lignes.push(t('passportLedger', String(f.n), f.hash));
+    } else if (f.kind === FACT.RATING) {
+      lignes.push(ratingLine(f.rating));
+    } else if (f.kind === FACT.TIMES) {
+      lignes.push(t('overlayRecurring', String(f.count)));
+    } else if (f.kind === FACT.BACKLOG) {
+      lignes.push(t('passportBacklog', t(BACKLOG_KEYS[f.status])));
+    } else if (f.kind === FACT.NOTE) {
+      lignes.push(t('passportNote', f.note));
+    }
+  }
+  return lignes.filter(Boolean);
+}
+
+/** Ajoute a la ligne le bouton « Passeport » et, ouvert, le bloc dessous. Le bloc n'est construit qu'a l'ouverture. */
+function passportToggle(li, r, times) {
+  const id = passportId(r);
+  /* Une chevron, pas un mot : la ligne est deja serree, et le tampon recouvrirait la date. Le mot reste pour le lecteur
+     d'ecran (aria-label) et pour la souris (title). */
+  const bouton = el('button', 'passport-toggle', '\u25BE');
+  bouton.type = 'button';
+  bouton.title = t('passportToggleHint');
+  bouton.setAttribute('aria-label', `${t('passportToggle')} : ${t('passportToggleHint')}`);
+
+  const montrer = (ouvert) => {
+    const bloc = li.querySelector(':scope > .passport');
+    if (bloc) bloc.remove();
+    bouton.setAttribute('aria-expanded', String(ouvert));
+    li.classList.toggle('open', ouvert);
+    if (!ouvert) return;
+    const liste = el('ul', 'passport');
+    for (const ligne of passportLines(r, times)) liste.append(el('li', null, ligne));
+    li.append(liste);
+  };
+
+  bouton.addEventListener('click', () => {
+    const ouvert = !OUVERTS.has(id);
+    if (ouvert) OUVERTS.add(id); else OUVERTS.delete(id);
+    montrer(ouvert);
+  });
+  /* Le bouton avant le bloc : l'ordre du document est celui qu'on lit. */
+  li.append(bouton);
+  montrer(OUVERTS.has(id));
+}
+
 /* ------------------------------------------------------------------ rendu */
 
 function currentFilters() {
@@ -191,6 +268,13 @@ function render() {
   const liste = document.getElementById('list');
   const lot = document.createDocumentFragment();
   const aDemander = [];
+
+  /* Ce qui revient : calcule avant la liste, parce que le passeport de chaque jeu dit combien de fois il est passe. */
+  const index = recurrenceIndex({
+    outcomes: Object.fromEntries(rows.map((r, i) => [String(i), r])),
+    library,
+    normalise: normaliseTitle,
+  });
 
   for (const mois of groupByMonth(visibles)) {
     const bloc = el('section', 'month');
@@ -244,6 +328,10 @@ function render() {
       tampon.title = mots;
       tampon.setAttribute('aria-label', mots);
       li.append(tampon);
+
+      /* Le passeport (2.131.0) : tout ce qu'on sait de CE jeu, a la demande. */
+      const passages = r.title ? recurrenceFor(index, r.title, normaliseTitle) : null;
+      passportToggle(li, r, passages ? passages.count : 0);
       ul.append(li);
     }
     bloc.append(ul);
@@ -269,11 +357,6 @@ function render() {
   /* Ce qui revient : le seul tableau de la page qui parle d'AVENIR. Les autres
      racontent ce qui s'est passe ; celui-ci dit ce qu'on peut attendre plutot
      qu'acheter. */
-  const index = recurrenceIndex({
-    outcomes: Object.fromEntries(rows.map((r, i) => [String(i), r])),
-    library,
-    normalise: normaliseTitle,
-  });
   const cible = document.getElementById('recurring');
   const lotRevient = document.createDocumentFragment();
 
@@ -293,8 +376,11 @@ function render() {
 }
 
 async function load() {
-  const brut = await api.storage.local.get([KEY_OUTCOMES, KEY_LIBRARY, KEY_RATES, KEY_COVERS]);
+  const brut = await api.storage.local.get([KEY_OUTCOMES, KEY_LIBRARY, KEY_RATES, KEY_COVERS, KEY_LEDGER, KEY_RATINGS, KEY_ANNOTATIONS]);
   rates = brut[KEY_RATES] || null;
+  ledger = readLedger(brut[KEY_LEDGER]);
+  ratings = brut[KEY_RATINGS] || {};
+  annotations = brut[KEY_ANNOTATIONS] || {};
   covers = brut[KEY_COVERS] || {};
   rows = historyRows(brut[KEY_OUTCOMES]);
   /* Le registre entre ici, et pas seulement les issues : il n'est JAMAIS

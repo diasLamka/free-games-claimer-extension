@@ -3394,5 +3394,71 @@
   },
   "horizonUnfold": {
     "message": "“$1” grubunu genişlet"
+  },
+  "diffHead": {
+    "message": "Bu mağazadaki son başarıdan beri ($1):"
+  },
+  "diffWhere": {
+    "message": "Sayfa artık aynı yerde değil: $1 → $2"
+  },
+  "diffTitle": {
+    "message": "Sayfa başlığı değişti: “$1” → “$2”"
+  },
+  "diffGone": {
+    "message": "Cümle kayboldu: “$1”"
+  },
+  "diffNew": {
+    "message": "Yeni cümle: “$1”"
+  },
+  "diffSame": {
+    "message": "Son başarının sayfasıyla görünür bir fark yok: sorun büyük olasılıkla başka bir yerde."
+  },
+  "diffRecovered": {
+    "message": "Bu hatadan sonra bir başarı oldu: mağaza çalışıyor, yalnızca bu fırsat takıldı."
+  },
+  "passportToggle": {
+    "message": "Pasaport"
+  },
+  "passportToggleHint": {
+    "message": "Eklentinin bu oyun hakkında bildiği her şey"
+  },
+  "passportOffered": {
+    "message": "$1 – $2 arasında sunuldu."
+  },
+  "passportSeen": {
+    "message": "İlk kez $1 tarihinde görüldü."
+  },
+  "passportEnded": {
+    "message": "Fırsat $1 tarihinde sona erdi."
+  },
+  "passportWorth": {
+    "message": "Değer: $1."
+  },
+  "passportWorthStore": {
+    "message": "Değer: $1, fiyat mağazadan okundu."
+  },
+  "passportWorthAggregator": {
+    "message": "Değer: $1, bir fiyat karşılaştırıcısının tahmini."
+  },
+  "passportTaken": {
+    "message": "$1 tarihinde hesabınıza eklendi."
+  },
+  "passportMissed": {
+    "message": "Fırsat, oyun hesabınıza ulaşmadan sona erdi."
+  },
+  "passportUnknown": {
+    "message": "Fırsat sona erdi ve oyunun hesabınızda olup olmadığını hiçbir şey söylemiyor."
+  },
+  "passportVerdict": {
+    "message": "Son durum: $1."
+  },
+  "passportLedger": {
+    "message": "Defterin $1 numaralı satırı (parmak izi $2…)."
+  },
+  "passportBacklog": {
+    "message": "Birikmiş oyunlarınızda: $1."
+  },
+  "passportNote": {
+    "message": "Notunuz: “$1”"
   }
 }

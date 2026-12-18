@@ -94,6 +94,7 @@ import { GUARD_SITES, guardScriptId } from '../watch/owned-guard.js';
 import { readLibraryMirror } from '../watch/library-sync.js';
 import { failingSources, reasonText } from '../watch/sentinel.js';
 import { buildReport, issueUrl } from '../watch/failure-report.js';
+import { KEY_REFERENCES, diffLines, explainFailure, readReferences } from '../watch/failure-diff.js';
 import { autonomyReport, LEVEL as AUT_LEVEL, BLOCK as AUT_BLOCK, WINDOW_DAYS as AUT_DAYS } from '../watch/autonomy.js';
 import {
   KEY_SESSIONS, SESSION, PROBED_STORES, LOGIN_URLS, readSession, summarise, isStale,
@@ -289,6 +290,7 @@ const KEYS_READ = [
   KEY_TONIGHT,
   KEY_PLAYTIME,
   KEY_ANNOTATIONS,
+  KEY_REFERENCES,
   KEY_TASTE,
   KEY_PRICES, KEY_ITAD,
 ];
@@ -395,6 +397,24 @@ function since(instant, now = Date.now()) {
   // « il y a 0 min » se lisait partout juste apres un geste.
   if (d >= 0 && d < 60000) return t('justNow');
   return d >= 0 ? t('ago', readableDelay(d)) : t('inFuture', readableDelay(-d));
+}
+
+/* Ce que le differentiel d'echec dit sous une ligne de « Ce qui vous attend » : [classe, texte]. Rien tant qu'il n'y a rien
+   a comparer, et jamais plus de quelques lignes -- le rapport complet, lui, est dans « Copier le rapport ». */
+function diffRows(diff, reference) {
+  if (!diff || diff.state === 'none' || !reference) return [];
+  const rows = [['head', t('diffHead', since(reference.at))]];
+  if (diff.state === 'recovered') rows.push(['same', t('diffRecovered')]);
+  else if (diff.state === 'same') rows.push(['same', t('diffSame')]);
+  else {
+    for (const c of diff.changes.slice(0, 3)) {
+      if (c.kind === 'where') rows.push(['chg', t('diffWhere', c.before, c.after)]);
+      else if (c.kind === 'title') rows.push(['chg', t('diffTitle', c.before, c.after)]);
+      else if (c.kind === 'gone') rows.push(['chg', t('diffGone', c.text)]);
+      else if (c.kind === 'new') rows.push(['chg', t('diffNew', c.text)]);
+    }
+  }
+  return rows;
 }
 
 function shortDateTime(ms) {
@@ -1291,6 +1311,9 @@ function renderGames(all, behaviour) {
   laneSection.hidden = bloques.length === 0;
   document.getElementById('waiting-count').textContent = bloques.length || '';
 
+  /* Les pages de reussite gardees par magasin (2.131.0) : de quoi dire ce qui a change depuis. */
+  const references = readReferences(get(all, KEY_REFERENCES, {}));
+
   for (const { key, offer } of bloques) {
     const link = offer.url || offer.resolveUrl;
     const row = el(link ? 'button' : 'div', 'row');
@@ -1316,13 +1339,18 @@ function renderGames(all, behaviour) {
     });
     row.append(retry);
 
+    /* Ce qui a change depuis la derniere reussite du magasin (2.131.0) : une indication, pas un diagnostic. */
+    const reference = references[offer.store] || null;
+    const diff = offer.failure ? explainFailure(offer.failure, reference, { game: plainTitle(offer.title), now: Date.now() }) : null;
+    const extra = diff ? diffLines(diff, reference) : [];
+
     /* Le rapport d'echec (2.111.0) : ce que la page montrait, a coller dans un message. */
     if (offer.failure || offer.details) {
       const report = el('button', 'btn-sm', t('copyReport'));
       report.title = t('copyReportHint');
       report.addEventListener('click', async (e) => {
         e.stopPropagation();
-        try { await navigator.clipboard.writeText(buildReport(offer, { version: api.runtime.getManifest().version, now: Date.now() })); } catch { return; }
+        try { await navigator.clipboard.writeText(buildReport(offer, { version: api.runtime.getManifest().version, now: Date.now(), extra })); } catch { return; }
         report.textContent = t('reportCopied');
         setTimeout(() => { report.textContent = t('copyReport'); }, 2000);
       });
@@ -1334,11 +1362,17 @@ function renderGames(all, behaviour) {
       signaler.title = t('reportIssueHint');
       signaler.addEventListener('click', (e) => {
         e.stopPropagation();
-        api.tabs.create({ url: issueUrl(offer, { version: api.runtime.getManifest().version, now: Date.now() }), active: true });
+        api.tabs.create({ url: issueUrl(offer, { version: api.runtime.getManifest().version, now: Date.now(), extra }), active: true });
       });
       row.append(signaler);
     }
     lane.append(row);
+    const lines = diff ? diffRows(diff, reference) : [];
+    if (lines.length) {
+      const note = el('div', 'lane-diff');
+      for (const [className, text] of lines) note.append(el('div', className, text));
+      lane.append(note);
+    }
   }
 
   /* --- ce qui a change --- */

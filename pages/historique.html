@@ -244,6 +244,22 @@
   .store-tag.steam { --tag: var(--steam); }
   .store-tag.amazon { --tag: var(--amazon); }
   .meta .worth { font-variant-numeric: tabular-nums; }
+  /* Le passeport (2.131.0) : un bouton discret au bout de la ligne, et ses faits dessous, sur toute la largeur. */
+  .game { flex-wrap: wrap; }
+  .passport-toggle {
+    flex: none; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; font: 600 13px/1 var(--display);
+    border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--mute); cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .passport-toggle[aria-expanded="true"] { transform: rotate(180deg); }
+  .passport-toggle:hover, .passport-toggle[aria-expanded="true"] { color: var(--amber); border-color: var(--amber); }
+  .passport-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .passport-toggle { transition: none; } }
+  .passport {
+    flex: 0 0 100%; list-style: none; margin: 0; padding: 6px 0 4px 104px;
+    display: flex; flex-direction: column; gap: 3px; font-size: 12px; line-height: 1.45; color: var(--paper); overflow-wrap: anywhere;
+  }
+  .passport li::before { content: '\2022\00a0'; color: var(--amber); }
   table.recur { font-family: var(--body); font-size: 12.5px; }
   h2 { font: 600 13px/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; margin: 30px 0 6px; }
   .note { color: var(--mute); font-size: 11px; margin-top: 16px; max-width: 70ch; }

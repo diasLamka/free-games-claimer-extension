@@ -184,3 +184,33 @@ test('le signalement : le corps est une consigne, un espace a remplir, puis le r
   assert.ok(corps.includes('Ce que j\'ai observe :'));
   assert.ok(corps.endsWith('```text\nligne 1\nligne 2\n```'));
 });
+
+/* Ce qui a change depuis la derniere reussite (2.131.0) : le rapport et le ticket emportent la comparaison. */
+
+const withPage = () => ({
+  title: 'Hades', store: 'gog', verdict: 'failed',
+  failure: { at: 1000, verdict: 'failed', details: null, page: { url: 'https://www.gog.com/en/account', title: 'Orders', text: 'Rien ici.' } },
+});
+
+test('le rapport ajoute, a la fin, les lignes de la comparaison avec la derniere reussite', () => {
+  const extra = ['derniere reussite de ce magasin : 2026-12-15T10:00:00Z', 'ce qui a change depuis :', '  - phrase disparue : "Thank you"'];
+  const r = buildReport(withPage(), { version: '2.131.0', now: 5000, extra });
+  const lignes = r.split('\n');
+  assert.deepEqual(lignes.slice(-3), extra);
+  assert.ok(lignes.findIndex((l) => l.startsWith('texte de la page')) < lignes.indexOf(extra[0]));
+  // Sans lignes a ajouter, le rapport est celui d'avant, a l'octet pres.
+  assert.equal(buildReport(withPage(), { version: '2.131.0', now: 5000 }), buildReport(withPage(), { version: '2.131.0', now: 5000, extra: [] }));
+  assert.equal(buildReport(withPage(), { version: '2.131.0', now: 5000 }), buildReport(withPage(), { version: '2.131.0', now: 5000, extra: 'pas un tableau' }));
+});
+
+test('le ticket porte la comparaison, et la perd en dernier recours plutot que de depasser la limite', () => {
+  const extra = ['derniere reussite de ce magasin : 2026-12-15T10:00:00Z', '  - phrase disparue : "Thank you"'];
+  const url = issueUrl(withPage(), { version: '2.131.0', now: 5000, extra });
+  assert.ok(url.length <= MAX_ISSUE_URL);
+  assert.ok(decodeURIComponent(url).includes('phrase disparue'));
+
+  const enorme = ['x'.repeat(MAX_ISSUE_URL)];
+  const coupe = issueUrl(withPage(), { version: '2.131.0', now: 5000, extra: enorme });
+  assert.ok(coupe.length <= MAX_ISSUE_URL);
+  assert.ok(decodeURIComponent(coupe).includes('Echec de recuperation'), 'le titre du ticket reste');
+});

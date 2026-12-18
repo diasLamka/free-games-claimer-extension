@@ -33,6 +33,7 @@ import { KEY_COLLECTION } from './collection.js';
    sans que son issue ait ete figee, et l'information n'existe plus nulle part
    ailleurs. */
 import { KEY_OUTCOMES } from './outcomes.js';
+import { KEY_REFERENCES, noteReference } from './failure-diff.js';
 import { KEY_WISHLIST, KEY_STEAM_WISHLIST, KEY_GOG_WISHLIST } from './wishlist.js';
 import { KEY_PHONE } from './phone.js';
 import { KEY_HOME } from './homeassistant.js';
@@ -498,6 +499,18 @@ export async function writeCycle(chrome, { catalog, sources, state, stats, caden
   if (outcomes !== undefined) obj[KEY_OUTCOMES] = outcomes;
   if (breath !== undefined && breath !== null) obj[KEY_BREATH] = breath;
   return write(chrome, obj);
+}
+
+/**
+ * Garde la page de la derniere reussite d'un magasin (2.131.0), pour comparer un echec a venir (watch/failure-diff.js).
+ *
+ * Ecrit par le worker seul : lire-modifier-ecrire sur une seule cle, sans transaction. Une page inutilisable n'ecrit rien.
+ */
+export async function writeReference(chrome, store, page, now, game = '') {
+  const lu = await chrome.storage.local.get(KEY_REFERENCES);
+  const next = noteReference(lu && lu[KEY_REFERENCES], store, page, now, game);
+  if (next) await chrome.storage.local.set({ [KEY_REFERENCES]: next });
+  return Boolean(next);
 }
 
 /* ------------------------------------------------------ notifications */

@@ -3394,5 +3394,71 @@
   },
   "horizonUnfold": {
     "message": "Развернуть группу «$1»"
+  },
+  "diffHead": {
+    "message": "С последней удачи в этом магазине ($1):"
+  },
+  "diffWhere": {
+    "message": "Страница теперь в другом месте: $1 → $2"
+  },
+  "diffTitle": {
+    "message": "Заголовок страницы изменился: «$1» → «$2»"
+  },
+  "diffGone": {
+    "message": "Фраза исчезла: «$1»"
+  },
+  "diffNew": {
+    "message": "Новая фраза: «$1»"
+  },
+  "diffSame": {
+    "message": "Видимых отличий от страницы последней удачи нет: сбой, скорее всего, в другом месте."
+  },
+  "diffRecovered": {
+    "message": "После этого сбоя была удача: магазин работает, зависла только эта раздача."
+  },
+  "passportToggle": {
+    "message": "Паспорт"
+  },
+  "passportToggleHint": {
+    "message": "Всё, что расширение знает об этой игре"
+  },
+  "passportOffered": {
+    "message": "Раздавалась с $1 по $2."
+  },
+  "passportSeen": {
+    "message": "Впервые замечена $1."
+  },
+  "passportEnded": {
+    "message": "Раздача закончилась $1."
+  },
+  "passportWorth": {
+    "message": "Стоимость: $1."
+  },
+  "passportWorthStore": {
+    "message": "Стоимость: $1, цена считана в магазине."
+  },
+  "passportWorthAggregator": {
+    "message": "Стоимость: $1, оценка сервиса сравнения цен."
+  },
+  "passportTaken": {
+    "message": "Добавлена в ваш аккаунт $1."
+  },
+  "passportMissed": {
+    "message": "Раздача закончилась, а игра так и не попала в ваш аккаунт."
+  },
+  "passportUnknown": {
+    "message": "Раздача закончилась, и ничто не говорит, есть ли игра в вашем аккаунте."
+  },
+  "passportVerdict": {
+    "message": "Последний статус: $1."
+  },
+  "passportLedger": {
+    "message": "Запись № $1 в журнале (отпечаток $2…)."
+  },
+  "passportBacklog": {
+    "message": "В вашем бэклоге: $1."
+  },
+  "passportNote": {
+    "message": "Ваша заметка: «$1»"
   }
 }

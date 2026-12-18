@@ -1,7 +1,7 @@
 {
-  "fichier": "reference-v2.115.0.js",
-  "sha256": "168C2C2A6E826E14F5353C1B898B80F9DFCCEAC4BEE718C2067EA8CC417DE824",
-  "octets": 313823,
-  "version": "2.115.0",
-  "motif": "2.115.0 : une fiche Epic ordonnee que le flux ne liste pas se reclame sur son bouton gratuit (epicOffFeedState)"
+  "fichier": "reference-v2.131.0.js",
+  "sha256": "3840B159998ABCBFADEA9BE6247475878A03D9F576B42372A6F53D257E4DB53D",
+  "octets": 314337,
+  "version": "2.131.0",
+  "motif": "2.131.0 : l'echec se lit contre la derniere reussite du magasin -- le moteur joint l'extrait de page aux verdicts claimed et redeemed (PILOT_REFERENCE_VERDICTS)"
 }

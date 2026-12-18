@@ -830,6 +830,16 @@
      ceci, « connecte il y a 2 h » tombait sous la ligne d'Epic et avait l'air
      de decrire GOG -- l'inverse exact de ce que la ligne dit. */
   .row:has(+ .session) { border-bottom: 0; }
+  /* Ce qui a change depuis la derniere reussite, sous la ligne d'un echec (2.131.0). */
+  .row:has(+ .lane-diff) { border-bottom: 0; }
+  .lane-diff {
+    display: flex; flex-direction: column; gap: 2px; padding: 0 0 6px 2px;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+    color: var(--mute); font-size: 11px; line-height: 1.45; overflow-wrap: anywhere;
+  }
+  .lane-diff:last-child { border-bottom: 0; }
+  .lane-diff .head { font-weight: 600; }
+  .lane-diff .chg::before { content: '\2022\00a0'; color: var(--amber); }
   .session:last-child { border-bottom: 0; }
   .session { flex-wrap: wrap; }
   .session .why { flex: 1 1 100%; color: var(--mute); font-size: 11px; overflow-wrap: anywhere; }

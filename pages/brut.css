@@ -766,6 +766,11 @@ header.top #open-dashboard { grid-area: dash; }
 
 /* Les tampons de la page Historique (2.97.0) : un peu plus grands, la page l'est aussi. */
 .game .stamp { font-size: 10.5px; padding: 2px 7px; margin-right: 6px; }
+/* Le passeport d'un jeu (2.131.0) : une chevron carree, et ses faits sous un trait en pointilles. */
+.game .passport-toggle { width: 28px; height: 28px; padding: 0; border-radius: 0; box-shadow: 2px 2px 0 var(--shadow); font-size: 13px; }
+.game .passport-toggle[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); transform: rotate(180deg); }
+.game .passport { margin-top: 6px; border-top: 2px dashed currentColor; padding-top: 8px; font-family: var(--mono); color: var(--on-block); }
+.game .passport li::before { color: currentColor; }
 
 /* Deuxieme chance (2.98.0) : l'etiquette a l'encre d'accent, comme ce qu'on attendait. */
 .kind-tag.second-chance { background: var(--accent); color: #000; border-color: #000; }

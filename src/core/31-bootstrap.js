@@ -37,6 +37,10 @@
      parametres, le titre, six cents caracteres du texte principal. Le nettoyage (adresses electroniques, jetons) se fait chez
      celui qui le garde -- watch/failure-report.js pour l'extension. */
   var PILOT_FAILURE_VERDICTS = ['failed', 'challenge', 'needs_login', 'needs_teaching'];
+  /* ET CE QU'ELLE MONTRAIT QUAND CA MARCHAIT (2.131.0). Un echec se lit contre la derniere reussite du meme magasin : c'est
+     la comparaison des deux pages qui montre ce que le magasin a change (watch/failure-diff.js). On joint donc le meme extrait
+     aux deux verdicts de prise ; l'extension le nettoie avant de le garder, et le garde en local, hors de toute sauvegarde. */
+  var PILOT_REFERENCE_VERDICTS = ['claimed', 'redeemed'];
 
   function pageSnapshot() {
     try {
@@ -50,7 +54,8 @@
   }
 
   function sendToPilot(message) {
-    if (message && message.type === 'fgc-verdict' && !message.page && PILOT_FAILURE_VERDICTS.indexOf(message.verdict) !== -1) {
+    if (message && message.type === 'fgc-verdict' && !message.page
+        && (PILOT_FAILURE_VERDICTS.indexOf(message.verdict) !== -1 || PILOT_REFERENCE_VERDICTS.indexOf(message.verdict) !== -1)) {
       var snap = pageSnapshot();
       if (snap) message.page = snap;
     }

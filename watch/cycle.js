@@ -20,7 +20,7 @@ import { noteOutcomesFromCatalog } from './outcomes.js';
 import { NOTICE } from './notify-actions.js';
 import { markWished } from './wishlist.js';
 import { recurrenceIndex, markSecondChance } from './recurrence.js';
-import { STATES, STORES, STORE_LABELS, isExpired, byUrgency, normaliseTitle } from './offer.js';
+import { STATES, STORES, STORE_LABELS, isExpired, byUrgency, normaliseTitle, displayTitle } from './offer.js';
 import { claimableStoresFor, activeSourcesFor } from './sources/index.js';
 import { steamGate } from './steam-claim.js';
 import {
@@ -53,6 +53,7 @@ import { ratingLine } from './steam-ratings.js';
 import { deferredDue } from './taste.js';
 import { delayText } from './lookup.js';
 import { failureOf } from './failure-report.js';
+import { isSuccessVerdict } from './failure-diff.js';
 import {
   claimOffer,
   hasRoom,
@@ -75,6 +76,7 @@ import {
 import {
   readContext,
   writeCycle,
+  writeReference,
   withLease,
   checkSchema,
   SCHEMA,
@@ -1405,6 +1407,12 @@ export async function claimWhatCanBe({
     };
 
     record('info', `${offer.title} -> ${r.verdict}`, { details: r.details, attempts });
+
+    /* La page de la reussite, gardee pour lire un echec a venir contre elle (2.131.0). Une panne d'ecriture ne coute rien
+       d'autre que cette comparaison : elle ne fait jamais echouer la reclamation. */
+    if (isSuccessVerdict(r.verdict) && r.page) {
+      try { await writeReference(chrome, r.store || offer.store, r.page, Date.now(), displayTitle(offer.title)); } catch (e) { record('warn', 'page de reference non gardee', e); }
+    }
 
     /* Le canari lit ce verdict, il n'en provoque aucun.
      *

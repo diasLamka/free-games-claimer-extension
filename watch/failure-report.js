@@ -84,8 +84,11 @@ function iso(ms) {
   return Number.isFinite(ms) ? new Date(ms).toISOString().replace(/\.\d+Z$/, 'Z') : '?';
 }
 
-/** Le texte a coller dans un message : tout ce qu'il faut pour comprendre, rien d'autre. */
-export function buildReport(offer, { version, now } = {}) {
+/**
+ * Le texte a coller dans un message : tout ce qu'il faut pour comprendre, rien d'autre.
+ * `extra` : des lignes deja ecrites a ajouter a la fin -- ce qui a change depuis la derniere reussite (watch/failure-diff.js).
+ */
+export function buildReport(offer, { version, now, extra } = {}) {
   const o = offer || {};
   const f = o.failure || null;
   const lines = [
@@ -105,6 +108,7 @@ export function buildReport(offer, { version, now } = {}) {
   } else {
     lines.push('page : aucune page lue (l\'echec s\'est produit avant, ou hors d\'une page)');
   }
+  if (Array.isArray(extra)) for (const l of extra) if (typeof l === 'string' && l) lines.push(l);
   return lines.join('\n');
 }
 
@@ -153,17 +157,20 @@ function issueLink(title, body) {
  * Trop long, le lien perd d'abord le texte de la page (par moities), puis tout le bloc de la page : un lien qui ouvre un
  * formulaire a moitie rempli vaut mieux qu'un lien qui n'ouvre rien.
  */
-export function issueUrl(offer, { version, now } = {}) {
+export function issueUrl(offer, { version, now, extra } = {}) {
   const title = issueTitle(offer);
   const f = offer && offer.failure;
   let text = f && f.page ? f.page.text || '' : '';
   for (let i = 0; i < 10; i++) {
     const copy = f && f.page ? { ...offer, failure: { ...f, page: { ...f.page, text } } } : offer;
-    const url = issueLink(title, issueBody(buildReport(copy, { version, now })));
+    const url = issueLink(title, issueBody(buildReport(copy, { version, now, extra })));
     if (url.length <= MAX_ISSUE_URL) return url;
     if (!text) break;
     text = text.length > 40 ? text.slice(0, Math.floor(text.length / 2)).trim() : '';
   }
   const bare = { ...(offer || {}), failure: f ? { ...f, page: null } : null };
+  /* Toujours trop long : la comparaison avec la derniere reussite saute avant le reste du rapport. */
+  const complet = issueLink(title, issueBody(buildReport(bare, { version, now, extra })));
+  if (complet.length <= MAX_ISSUE_URL) return complet;
   return issueLink(title, issueBody(buildReport(bare, { version, now }))).slice(0, MAX_ISSUE_URL);
 }

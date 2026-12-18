@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.131.0 -- 2026-12-18 (appli inchangee, 1.52.0)
+
+**Ce qui a change depuis la derniere reussite, et le passeport du jeu**
+
+Le 2026-10-11, GOG a change la phrase de sa page de succes ; il avait fallu la deviner d'apres une capture envoyee a la main. L'extension savait que la recuperation avait echoue, pas ce qui avait change. Et ce qu'elle sait d'un jeu etait eparpille dans huit cles de stockage.
+
+- **La page de la derniere reussite, par magasin** (`veille:pages-reference`, `watch/failure-diff.js`) : le moteur joint desormais l'extrait de page aux verdicts `claimed` et `redeemed` comme il le faisait deja pour les echecs (`PILOT_REFERENCE_VERDICTS`, moteur fige : `reference-v2.131.0.js`) ; le cycle la garde apres nettoyage (adresses electroniques, codes, longs nombres, parametres d'adresse), une par magasin, douze au plus. Une erreur d'ecriture ne casse pas le cycle. **En local seulement** : ni sauvegarde, ni relais, ni alerte (un test le verifie).
+- **La comparaison** (`explainFailure`) : l'endroit de la page (hote + premier segment), le titre, une phrase disparue, une phrase apparue -- le nom du jeu, les chiffres et les prix sont retires avant de comparer, sinon chaque jeu differerait du precedent. Quatre etats : rien a comparer, une reussite est arrivee APRES l'echec (le magasin marche, c'est cette offre qui coince), aucune difference visible (le defaut est probablement ailleurs), ou les constats. **Une indication, pas un diagnostic** : c'est dit dans le texte.
+- **Dans le popup** : sous la ligne d'une offre bloquee de « Ce qui vous attend », « Depuis la derniere reussite sur ce magasin (il y a 4 j) : » et au plus trois constats. Les memes lignes (en ASCII) partent dans « Copier le rapport » et dans « Signaler » ; l'adresse du ticket les abandonne en dernier si elle devient trop longue (`buildReport`/`issueUrl`, parametre `extra`).
+- **Le passeport du jeu** (`watch/passport.js`) : sur chaque ligne de l'Historique, une chevron ouvre ce que l'extension sait de CE jeu -- fenetre de l'offre, valeur (et d'ou elle vient : magasin ou comparateur), jour de la prise (celui du registre, pas celui du figement), dernier etat en toutes lettres, ligne du carnet et debut de son empreinte, note Steam, nombre de passages, backlog, note personnelle. Le module rend des FAITS, pas des phrases ; un fait inconnu n'a pas de ligne. Un passeport ouvert reste ouvert quand la page se redessine.
+- 22 textes dans dix langues (les six dernieres, traduites a la machine sans relecture par un natif). Tests : `failure-diff.test.mjs` (19), `passport.test.mjs` (13), `failure-report.test.mjs` (+2), `failure-page.test.mjs` (les deux reussites portent la page, `already_redeemed`/`gone`/`owned` non).
+
 ## Appli 1.52.0 -- 2026-12-18 (extension 2.130.0)
 
 **Six langues de plus : italien, portugais, polonais, russe, turc, chinois simplifie**

@@ -3394,5 +3394,71 @@
   },
   "horizonUnfold": {
     "message": "展开“$1”分组"
+  },
+  "diffHead": {
+    "message": "自该商店上次成功以来（$1）："
+  },
+  "diffWhere": {
+    "message": "页面已不在原来的位置：$1 → $2"
+  },
+  "diffTitle": {
+    "message": "页面标题已更改：“$1” → “$2”"
+  },
+  "diffGone": {
+    "message": "消失的语句：“$1”"
+  },
+  "diffNew": {
+    "message": "新出现的语句：“$1”"
+  },
+  "diffSame": {
+    "message": "与上次成功的页面相比没有可见差异：问题很可能出在别处。"
+  },
+  "diffRecovered": {
+    "message": "此次失败之后曾有过成功：商店正常，只有这个优惠卡住了。"
+  },
+  "passportToggle": {
+    "message": "游戏护照"
+  },
+  "passportToggleHint": {
+    "message": "扩展对这款游戏所知道的一切"
+  },
+  "passportOffered": {
+    "message": "优惠时间：$1 至 $2。"
+  },
+  "passportSeen": {
+    "message": "首次发现于 $1。"
+  },
+  "passportEnded": {
+    "message": "优惠于 $1 结束。"
+  },
+  "passportWorth": {
+    "message": "价值：$1。"
+  },
+  "passportWorthStore": {
+    "message": "价值：$1，价格读取自商店。"
+  },
+  "passportWorthAggregator": {
+    "message": "价值：$1，来自比价工具的估算。"
+  },
+  "passportTaken": {
+    "message": "已于 $1 添加到你的账户。"
+  },
+  "passportMissed": {
+    "message": "优惠已结束，游戏没有进入你的账户。"
+  },
+  "passportUnknown": {
+    "message": "优惠已结束，无法确定游戏是否在你的账户中。"
+  },
+  "passportVerdict": {
+    "message": "最近状态：$1。"
+  },
+  "passportLedger": {
+    "message": "账本第 $1 行（指纹 $2…）。"
+  },
+  "passportBacklog": {
+    "message": "在你的待玩清单中：$1。"
+  },
+  "passportNote": {
+    "message": "你的备注：“$1”"
   }
 }

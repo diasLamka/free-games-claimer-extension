@@ -3394,5 +3394,71 @@
   },
   "horizonUnfold": {
     "message": "Espandi il gruppo «$1»"
+  },
+  "diffHead": {
+    "message": "Dall'ultimo successo su questo negozio ($1):"
+  },
+  "diffWhere": {
+    "message": "La pagina non è più nello stesso posto: $1 → $2"
+  },
+  "diffTitle": {
+    "message": "Il titolo della pagina è cambiato: «$1» → «$2»"
+  },
+  "diffGone": {
+    "message": "Frase scomparsa: «$1»"
+  },
+  "diffNew": {
+    "message": "Frase nuova: «$1»"
+  },
+  "diffSame": {
+    "message": "Nessuna differenza visibile con la pagina dell'ultimo successo: il difetto è probabilmente altrove."
+  },
+  "diffRecovered": {
+    "message": "C'è stato un successo dopo questo errore: il negozio funziona, solo questa offerta si blocca."
+  },
+  "passportToggle": {
+    "message": "Passaporto"
+  },
+  "passportToggleHint": {
+    "message": "Tutto ciò che l'estensione sa di questo gioco"
+  },
+  "passportOffered": {
+    "message": "Offerto dal $1 al $2."
+  },
+  "passportSeen": {
+    "message": "Visto per la prima volta il $1."
+  },
+  "passportEnded": {
+    "message": "Offerta terminata il $1."
+  },
+  "passportWorth": {
+    "message": "Valore: $1."
+  },
+  "passportWorthStore": {
+    "message": "Valore: $1, prezzo letto sul negozio."
+  },
+  "passportWorthAggregator": {
+    "message": "Valore: $1, stima di un comparatore di prezzi."
+  },
+  "passportTaken": {
+    "message": "Aggiunto al tuo account il $1."
+  },
+  "passportMissed": {
+    "message": "L'offerta è terminata senza che il gioco arrivasse sul tuo account."
+  },
+  "passportUnknown": {
+    "message": "L'offerta è terminata e nulla dice se il gioco è sul tuo account."
+  },
+  "passportVerdict": {
+    "message": "Ultimo stato: $1."
+  },
+  "passportLedger": {
+    "message": "Riga n. $1 del registro (impronta $2…)."
+  },
+  "passportBacklog": {
+    "message": "Nel tuo backlog: $1."
+  },
+  "passportNote": {
+    "message": "La tua nota: «$1»"
   }
 }
