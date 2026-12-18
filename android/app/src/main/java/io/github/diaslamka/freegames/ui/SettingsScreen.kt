@@ -181,6 +181,8 @@ fun SettingsScreen(
                         if (v) steamWarning = true else onSettings { it.copy(claimSteam = false) }
                     }
                 }
+                // Les regles d'ecart Steam (1.50.0) : une note minimale, le contenu adulte, des etiquettes a eviter.
+                TasteRulesGroup(s, onSettings)
                     },
         Entry(
             SECTION_WATCH, stringResource(R.string.section_watch), Icons.Rounded.Autorenew,
@@ -703,7 +705,7 @@ private fun AccountRow(store: String, state: AppState, now: Long, onLogin: (Stri
 }
 
 @Composable
-private fun Toggle(title: String, hint: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
+internal fun Toggle(title: String, hint: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
             Text(title.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black)
@@ -714,7 +716,7 @@ private fun Toggle(title: String, hint: String?, checked: Boolean, onChange: (Bo
 }
 
 @Composable
-private fun <T> Choice(title: String, options: List<Pair<T, String>>, selected: T, onPick: (T) -> Unit) {
+internal fun <T> Choice(title: String, options: List<Pair<T, String>>, selected: T, onPick: (T) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Text(title.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, modifier = Modifier.weight(1f))

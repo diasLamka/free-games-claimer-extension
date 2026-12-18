@@ -149,6 +149,7 @@ object Watcher {
 
         // Les notes Steam, puis « Tes gouts » (1.14.0), AVANT d'annoncer : la notification d'un jeu dit de quoi il se rapproche.
         refreshRatings(now)
+        refreshFacts(now)
         refreshChecks(now)
         refreshMedians(now)
         refreshTaste(now)
@@ -301,6 +302,27 @@ object Watcher {
             val all = st.ratings + found
             st.copy(ratings = if (all.size > 400) all.entries.sortedByDescending { it.value.at }.take(400).associate { it.toPair() } else all)
         }
+    }
+
+    /**
+     * Les fiches Steam des regles d'ecart (1.50.0) : une requete, cinquante jeux au plus, et seulement quand une regle est
+     * active -- sans regle, Steam n'entend rien de plus. L'appid d'un titre d'un autre magasin vient de la note
+     * qu'on vient de lire (reglage « notes Steam »).
+     */
+    suspend fun refreshFacts(now: Long) {
+        val s = Graph.store.value
+        if (!Facts.active(s.settings)) return
+        val todo = Facts.wanted(s, now)
+        if (todo.isEmpty()) return
+        val found = try {
+            Facts.fetch(Graph.http, todo, now, Countries.of(s.settings.country).code)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        } ?: return
+        if (found.isEmpty()) return
+        Graph.store.updateLater { st -> st.copy(facts = Facts.trimmed(st.facts + found)) }
     }
 
     /** Le temps de jeu typique des jeux de la pile (1.23.0), quatre au plus par passage. */

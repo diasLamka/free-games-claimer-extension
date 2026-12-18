@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.diaslamka.freegames.R
 import io.github.diaslamka.freegames.data.Fmt
+import io.github.diaslamka.freegames.data.Facts
 import io.github.diaslamka.freegames.data.Ratings
 import io.github.diaslamka.freegames.data.Rules
 import io.github.diaslamka.freegames.data.Taste
@@ -64,6 +65,8 @@ private class Look(val o: Offer, state: AppState, now: Long) {
     val urgent = o.end != null && o.end - now < 24 * 3_600_000L
     val secondChance = Rules.secondChance(o, state, now) != null
     val forYou = Taste.matchFor(state, Taste.appidOf(o, state)) != null
+    /** Ecartee par tes regles Steam (1.50.0), et pas deja prise : le motif se lit sur la carte. */
+    val skipped = claimed == null && !owned && Facts.skipReason(o, state) != null
 
     /** Le tampon : pris, deja a toi, ou l'issue du dernier essai. */
     val stamp: StampKind? = when {
@@ -100,6 +103,7 @@ private fun CoverTags(l: Look, compact: Boolean = false) {
         StoreChip(l.o.store)
         if (l.o.isExtra) Tag("DLC", Color.White, Color.Black)
         if (l.wished) Tag(if (compact) "★" else "★ " + stringResource(R.string.wished).uppercase(), b.accent, b.onAccent)
+        if (l.skipped) Tag(if (compact) "✕" else "✕ " + stringResource(R.string.tag_rules_skipped).uppercase(), Color.Black, Color.White)
         if (!compact) {
             // Deuxieme chance (1.12.0) : deja vu passer, jamais eu.
             if (l.secondChance) Tag(stringResource(R.string.tag_second_chance).uppercase(), Color.White, Color.Black, bordered = true)
@@ -151,6 +155,9 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
             // Le verdict seul sur la carte (1.49.2) : le detail technique (« bouton introuvable ») est dans Sante et le panneau de recuperation.
             // Piege ou bonne affaire ? (1.22.0) : rien a juger sur un jeu qu'on a deja.
             if (l.claimed == null && !l.owned) BargainRow(o, state)
+            if (l.skipped) skipText(o, state)?.let {
+                Text("✕ " + it, style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
             if (l.claimed?.ts != null) {
                 Text("> " + stringResource(R.string.claimed_on, Fmt.date(l.claimed.ts)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
             } else if (l.attempt?.verdict != null && l.attempt.verdict !in Verdicts.ACQUIRED) {
@@ -201,6 +208,7 @@ fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mod
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 StoreChip(o.store)
                 if (l.wished) Tag("★", b.accent, b.onAccent)
+                if (l.skipped) Tag("✕", Color.Black, Color.White)
                 LocalMoney.current.worth(o.worth)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Color.Black, textDecoration = TextDecoration.LineThrough, maxLines = 1) }
             }
             if (l.attempt?.verdict != null && l.claimed == null && l.attempt.verdict !in Verdicts.ACQUIRED) {

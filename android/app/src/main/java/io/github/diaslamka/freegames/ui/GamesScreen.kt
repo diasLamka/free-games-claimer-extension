@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.diaslamka.freegames.R
 import io.github.diaslamka.freegames.data.Accounts
+import io.github.diaslamka.freegames.data.Facts
 import io.github.diaslamka.freegames.data.Fmt
 import io.github.diaslamka.freegames.data.Money
 import io.github.diaslamka.freegames.data.Ratings
@@ -89,6 +90,8 @@ private val PC = setOf(Stores.EPIC, Stores.GOG, Stores.STEAM, Stores.AMAZON)
 private class GamesView(
     val pc: List<Offer>, val mobile: List<Offer>, val fab: List<Offer>, val others: List<Offer>, val soon: List<Upcoming>,
     val pending: List<Offer>, val needLogin: List<String>,
+    /** Ce que les regles d'ecart Steam (1.50.0) retiennent : propose avec « Recuperer quand meme ». */
+    val skipped: List<Offer> = emptyList(),
 )
 
 private fun gamesView(state: AppState, now: Long, filter: String?, query: String): GamesView {
@@ -108,7 +111,7 @@ private fun gamesView(state: AppState, now: Long, filter: String?, query: String
     val soon = state.upcoming.filter { it.start > now && (filter == null || filter == Stores.EPIC) && (q.isEmpty() || Titles.normalise(it.title).contains(q)) }
     val pending = Rules.pending(state, now)
     val needLogin = pending.map { it.store }.distinct().filter { state.accounts[it]?.status == Accounts.LOGGED_OUT }
-    return GamesView(pc, mobile, fab, others, soon, pending, needLogin)
+    return GamesView(pc, mobile, fab, others, soon, pending, needLogin, Facts.skipped(state, now).filter(::keep))
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -150,6 +153,7 @@ fun GamesScreen(
     val soon = view.soon
     val pending = view.pending
     val needLogin = view.needLogin
+    val skipped = view.skipped
 
     Column(Modifier.fillMaxSize().background(b.base)) {
         TopBlock(stringResource(R.string.tab_games)) {
@@ -200,6 +204,10 @@ fun GamesScreen(
                         stringResource(R.string.need_login, needLogin.joinToString(", ") { Stores.label(it) }),
                         b.ink, Modifier.padding(end = 22.dp), inverted = true,
                     ) { BrutButton(stringResource(R.string.accounts), onAccounts) }
+                }
+                // Les regles d'ecart Steam (1.50.0) : ce qu'elles retiennent, avec le motif et le geste pour le prendre quand meme.
+                if (skipped.isNotEmpty()) item("skipped", span = full) {
+                    SkippedBanner(skipped, state, claiming, onClaim = { onClaim(setOf(it.key)) })
                 }
                 item("filters", span = full) {
                     Row(Modifier.horizontalScroll(rememberScrollState()).padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

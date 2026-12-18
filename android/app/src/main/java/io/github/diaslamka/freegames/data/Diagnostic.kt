@@ -202,6 +202,8 @@ object Diagnostic {
         line("offers ${s.offers.size}, library ${s.library.size}, wishlist ${s.wishlist.size}, imported wishes ${s.importedWishes.size}, family ${s.family.size}, steam owned ${s.steamOwned.size}")
         // Les jaquettes (1.49.8), en comptes seulement : combien de jeux n'ont aucune image, combien la recherche attend, combien elle a deja essaye.
         Covers.stats(s, now).let { c -> line("covers: ${c.without} games without image, ${c.queued} to search, ${s.covers.size} searched (search v${Covers.LOGIC_V})") }
+        // Les regles d'ecart Steam (1.50.0), en comptes seulement : lesquelles sont posees, combien de fiches lues, combien d'offres ecartees.
+        if (Facts.active(s.settings)) line("rules: min ${s.settings.minScore}%, adult ${if (s.settings.skipAdult) "skipped" else "kept"}, ${s.settings.skipTags.size} tag(s) avoided, ${s.facts.size} facts read, ${Facts.skipped(s, now).size} offer(s) skipped now")
         val r = s.relay
         line("relay: " + if (r == null) "not paired" else "paired ${age(r.pairedAt, now)} ago, sync ${r.lastSync?.let { age(it, now) + " ago" } ?: "never"}, alive ${r.lastAlive?.let { age(it, now) + " ago" } ?: "never"}")
         env.perf?.let { p ->

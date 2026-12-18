@@ -130,11 +130,15 @@ object Rules {
         return o.url != null || o.resolveUrl != null
     }
 
-    /** Ce qu'il reste a prendre, maintenant. `force` ignore le recul (bouton « Recuperer »). */
+    /**
+     * Ce qu'il reste a prendre, maintenant. `force` ignore le recul ET les regles d'ecart Steam (1.50.0) : c'est le geste
+     * « Recuperer » ou « Recuperer quand meme » -- une decision de l'utilisateur, une fois.
+     */
     fun pending(s: AppState, now: Long, force: Set<String> = emptySet()): List<Offer> =
         s.offers.values
             .filter { it.isOpen(now) && claimable(it, s.settings) }
             .filter { claimedEntry(it, s.library) == null && !ownedOnSteam(it, s) && !inDeja(it, s) }
+            .filter { it.key in force || Facts.skipReason(it, s) == null }
             .filter { o ->
                 if (o.key in force) return@filter true
                 val a = s.attempts[o.key] ?: return@filter true

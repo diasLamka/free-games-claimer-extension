@@ -200,6 +200,10 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                 } else Scheduler.cancelDigest(context)
             }
             if (after.country != before.country || after.showMobile != before.showMobile || after.showFab != before.showFab) refresh()
+            // Une regle d'ecart Steam vient d'etre posee (1.50.0) : les fiches sont lues tout de suite, avant la prochaine recuperation.
+            if (after.minScore != before.minScore || after.skipAdult != before.skipAdult || after.skipTags != before.skipTags) {
+                scope.launch { runCatchingSuspend { io.github.diaslamka.freegames.data.Watcher.refreshFacts(System.currentTimeMillis()) } }
+            }
         }
     }
 
@@ -271,6 +275,8 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
         // Les passages dates deja poses (1.49.8) : remplaces une fois, pour ne plus attendre la charge.
         runCatching { Scheduler.refreshDated(context, Graph.store.value.upcoming) }
         if (stale) refresh(autoClaim) else {
+            // Les regles d'ecart Steam (1.50.0) : leurs fiches sont lues AVANT de recuperer (aucun reseau sans regle ni offre a lire).
+            runCatchingSuspend { io.github.diaslamka.freegames.data.Watcher.refreshFacts(System.currentTimeMillis()) }
             autoClaim()
             // Les jaquettes qui manquent (1.49.8) : le passage les cherche, mais il n'a pas lieu si le dernier date de moins de vingt minutes ;
             // une mise a jour de la recherche attendait alors le passage suivant. Rien a faire (donc aucun reseau) quand aucun jeu n'est a chercher.

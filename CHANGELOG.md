@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.50.0 -- 2026-12-18 (extension inchangee, 2.128.0)
+
+**Les regles d'ecart Steam sur le telephone : une note minimale, le contenu adulte, des etiquettes a eviter -- le jeu ecarte reste sur l'accueil, avec son motif, et se prend d'un geste**
+
+Le portage de l'extension 2.128.0 : memes regles, memes seuils, memes verdicts sur la meme capture de Steam (`test/fixtures/steam-getitems-rules.json`).
+
+- **Reglages > Recuperation > « Regles d'ecart Steam »** : la note minimale (aucune, ou 50 a 90 %), « Ecarter le contenu adulte » (descripteurs 3 et 4 de Steam, pas le « contenu mature » general), sept cases d'etiquettes a eviter (acces anticipe, horreur, gore, anime, visual novel, idle / clicker, jeux d'argent). Tout est coupe au depart.
+- **Jamais sur une ignorance** (`data/Facts.kt`) : une fiche absente, un jeu que Steam ne connait pas, une note sur moins de 20 avis, ou une panne de Steam n'ecartent personne ; la recuperation se fait comme avant. Pas de regle « IA generative » : l'information n'est pas dans la reponse de Steam.
+- **Une requete, cinquante jeux** (`IStoreBrowseService/GetItems`, sans cookie ni cle, comme « Tes gouts ») : lue pendant le passage, relue toutes les deux semaines, et aucune requete tant qu'aucune regle n'est active. Poser une regle lit les fiches tout de suite ; l'ouverture de l'appli les lit AVANT de recuperer. Un jeu d'un autre magasin est rapproche de Steam par la note qu'on a deja lue (reglage « notes Steam »).
+- **Ecarte mais a un geste** : `Rules.pending` ne rend plus le jeu ecarte (ni la recuperation a l'ouverture, ni celle du fond, ni « Recuperer maintenant », ni la Sante ne le comptent), sauf demande expresse (`force`). L'accueil le dit : une etiquette « Ecarte » sur la jaquette, le motif sur la grande carte, et en tete un bandeau « Ecartes par tes regles » -- trois jeux au plus, chacun avec son motif (« Note Steam 41 % (ton minimum : 75 %) », « Contenu adulte », « Etiquette a eviter : Horreur ») et « Recuperer quand meme ».
+- Quatre langues (21 textes). Tests : `FactsTest` (20 : la capture lue, chaque regle et son seuil, l'ordre adulte puis etiquette puis note, jamais sur une ignorance, `pending` avec et sans `force`, le rapprochement d'un titre d'un autre magasin, la lecture par lots et ses pannes, la memoire bornee) ; `RulesScreenshotTest` (le reglage, l'accueil, clair et sombre).
+
 ## Extension 2.128.0 -- 2026-12-18 (appli inchangee, 1.49.9)
 
 **Les regles d'ecart Steam : une note minimale, le contenu adulte, des etiquettes a eviter -- le jeu ecarte reste dans la liste, avec son motif, et se prend d'un clic**

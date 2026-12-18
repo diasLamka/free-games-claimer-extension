@@ -226,6 +226,20 @@ data class Rating(
     val appid: String? = null,
 )
 
+/**
+ * Ce que Steam dit d'un jeu pour les regles d'ecart (1.50.0) : la note, le contenu mature, les etiquettes des joueurs.
+ * `none` : Steam ne connait pas ce numero -- aucune regle ne s'applique alors.
+ */
+@Serializable
+data class Fact(
+    val at: Long,
+    val percent: Int? = null,
+    val count: Int = 0,
+    val desc: List<Int> = emptyList(),
+    val tags: List<Int> = emptyList(),
+    val none: Boolean = false,
+)
+
 /** Ce que la derniere lecture d'une source a donne. */
 @Serializable
 data class SourceStatus(val at: Long, val ok: Boolean, val count: Int = 0, val error: String? = null)
@@ -279,6 +293,14 @@ data class Settings(
     /** Garder une capture de la page de confirmation de chaque jeu recupere (1.34.0). */
     val keepProofs: Boolean = true,
     val steamRatings: Boolean = true,
+    /**
+     * Les regles d'ecart Steam (1.50.0), comme celles de l'extension (2.128.0) : une offre qui les enfreint n'est
+     * pas recuperee toute seule, et reste a un geste (« Recuperer quand meme »). Une note minimale (0 : aucune),
+     * le contenu adulte, des etiquettes de joueurs a eviter (leurs numeros Steam).
+     */
+    val minScore: Int = 0,
+    val skipAdult: Boolean = false,
+    val skipTags: List<Int> = emptyList(),
     /** « Ce soir je joue a... » (1.8.0) : les fiches Steam des jeux de la pile, lues sans cookie. */
     val tonight: Boolean = true,
     /**
@@ -380,6 +402,8 @@ data class AppState(
     /** Le controle du compte, par magasin (1.26.0) : la derniere lecture s'est-elle faite ? La page « Sante » le dit. */
     val oracle: Map<String, OracleNote> = emptyMap(),
     val ratings: Map<String, Rating> = emptyMap(),
+    /** Les fiches Steam des regles d'ecart (1.50.0), par appid. */
+    val facts: Map<String, Fact> = emptyMap(),
     /** « Piege ou bonne affaire ? » (1.22.0) : la fiche de prix Steam, par « app:<id> ». */
     val checks: Map<String, PriceCheck> = emptyMap(),
     val sources: Map<String, SourceStatus> = emptyMap(),
