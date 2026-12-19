@@ -1,8 +1,8 @@
 Base de comparaison du moteur, pour build/verify-rename.mjs.
 
 modules : 37
-sha256  : 997CA6A5B934A8D2972E002125468AC546CD8507AC348F02E2E33F82AE9E2F28
-motif   : mesure passive du total de commande Epic
+sha256  : BDBE6C8F8B60E6CE82867880F785910E816CC73DFAAEF567E99CC735CF9DE18A
+motif   : 2.136.0 : GOG, le bouton Ajouter a la bibliotheque encore present apres le clic est attendu jusqu'au delai avant stuck, et stuck/refused nomment les boutons visibles
 
 La table de renommage ne s'applique plus a cette base : elle est deja en
 anglais. verify-rename compare desormais src/core a cette copie a

@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.136.0 -- 2026-12-19 (appli inchangee, 1.52.0)
+
+**GOG : un bouton lent a repondre n'est plus declare « bloque » avant sa reponse**
+
+Le journal du 2026-12-18 (14:30 UTC) : `[GOG][WARN] Aucune etape de recuperation reconnue (stuck). Chemin : Go to giveaway > Ajouter a la bibliotheque. Boutons visibles : aucun`. Le navigateur adaptatif avait suivi « Go to giveaway », cliqué « Ajouter a la bibliotheque » -- puis conclu a l'echec 1,2 s plus tard.
+
+- **La cause** (`navRun`, `src/core/17-adaptive-nav.js`) : apres le clic, le moteur relit la page. Si le MEME bouton est encore la, `navWaitState` rendait aussitot l'etat « bouton a cliquer » -- il n'attendait que les etats flous --, `step()` reconnaissait un controle deja clique et rendait `stuck`. Or la requete de GOG n'a pas fini en 1,2 s : le bouton ne devient « dans la bibliotheque » qu'a sa reponse. Les 10 s de `verifyTimeoutMs` n'etaient donc jamais attendues dans ce cas-la.
+- **Le correctif** : tant que le meme bouton (meme libelle normalise) est la, on relit toutes les 0,4 s jusqu'au delai de verification (10 s) ; s'il devient « dans la bibliotheque », c'est une reussite (apprise comme avant), une fenetre a confirmer ou un defi, on les traite. Passe le delai, un bouton qui ne reagit jamais reste `stuck` -- un clic n'est toujours jamais rejoue.
+- **Le diagnostic** : « Boutons visibles : aucun » etait faux pour un `stuck` (seul `none` relevait les libelles) ; `stuck` et `refused` nomment maintenant les boutons visibles, et le journal dit quel bouton est reste tel quel apres le clic.
+- **Pas de changement d'etat visible ailleurs** : Epic, Luna, Steam n'utilisent pas ce navigateur. Temoin du moteur fige (`reference-v2.136.0.js`). Tests : `adaptive-nav.test.mjs` (22, dont un bouton qui met 150 ms a devenir « In library », et un bouton qui ne reagit jamais : bloque, apres avoir attendu le delai entier ; les deux echouent sur l'ancien moteur).
+- **A verifier de votre cote** : sur la page GOG, si le jeu est bien dans votre bibliotheque malgre le message du 18, c'etait ce cas ; sinon, le prochain journal dira quel bouton est reste.
+
 ## Extension 2.135.0 -- 2026-12-18 (appli inchangee, 1.52.0)
 
 **L'ukrainien, le slovaque, le slovene, le vietnamien et l'arabe -- la premiere langue qui s'ecrit de droite a gauche**

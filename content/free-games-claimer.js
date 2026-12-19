@@ -1,6 +1,6 @@
 /*
  * =============================================================================
- * FREE GAMES AUTO-CLAIMER -- v2.135.0
+ * FREE GAMES AUTO-CLAIMER -- v2.136.0
  * =============================================================================
  * FICHIER GENERE -- ne pas editer a la main.
  *
@@ -3683,13 +3683,16 @@
     return { state: 'unknown' };
   }
 
-  /* Attend que la page dise ce qu'elle est (le rendu est cote client). */
-  function navWaitState(memory, timeoutMs) {
+  /* Attend que la page dise ce qu'elle est (le rendu est cote client).
+     pending(st), facultatif (2.136.0) : un etat que l'appelant ne tient pas encore
+     pour une reponse -- apres un clic, le MEME bouton encore la ne dit rien : la
+     requete part, elle n'est pas finie. On relit jusqu'au delai. */
+  function navWaitState(memory, timeoutMs, pending) {
     var t0 = Date.now();
     return new Promise(function (resolve) {
       function poll() {
         var st = navClassify(memory);
-        if (st.state !== 'unknown' && st.state !== 'ended') { resolve(st); return; }
+        if (st.state !== 'unknown' && st.state !== 'ended' && !(pending && pending(st))) { resolve(st); return; }
         if (Date.now() - t0 >= timeoutMs) { resolve(st); return; }
         setTimeout(poll, NAV_POLL_MS);
       }
@@ -3753,6 +3756,10 @@
       navLastOutcome = outcome;
       var r = { outcome: outcome, trail: trail };
       if (extra) Object.keys(extra).forEach(function (k) { r[k] = extra[k]; });
+      // Un echec dit ce que la page montrait : sans cela le journal ecrivait "aucun" pour un "bloque".
+      if ((outcome === 'stuck' || outcome === 'refused') && !r.labels) {
+        try { r.labels = visibleActionLabels(8); } catch (e) { r.labels = []; }
+      }
       return Promise.resolve(r);
     }
 
@@ -3813,7 +3820,12 @@
       clickedClaim = true;
       return waitMs(1200).then(function () {
         // Le clic a-t-il fait ce qu'il devait ? On relit la page : jeu a vous, fenetre a confirmer, ou autre chose.
-        return navWaitState(memory, options.verifyTimeoutMs || 10000);
+        // Le MEME bouton, encore la 1,2 s apres le clic, n'est pas un echec : la requete de GOG peut ne pas etre
+        // finie (2.136.0 : le journal du 2026-12-18 disait "bloque" aussitot, avant la reponse). On attend
+        // qu'il change, jusqu'au delai ; passe le delai, c'est alors seulement un bouton qui ne reagit pas.
+        return navWaitState(memory, options.verifyTimeoutMs || 10000, function (now) {
+          return now.state === 'claim' && navSignature(now.el) === sig;
+        });
       }).then(function (after) {
         if (after.state === 'captcha') return done('captcha', { detail: after.detail });
         if (after.state === 'login') return done('login');
@@ -3946,6 +3958,7 @@
         default:
           // Rien de net, ou un clic sans effet : le diagnostic nomme ce que la page montrait.
           log(PLATFORM, 'warn', 'Aucune etape de recuperation reconnue (' + r.outcome + '). Chemin : ' + (route || 'aucun')
+            + (r.outcome === 'stuck' && r.text ? '. Le bouton "' + r.text + '" est reste tel quel apres le clic' : '')
             + '. Boutons visibles : ' + ((r.labels && r.labels.length) ? r.labels.join(' | ') : 'aucun'));
           updateUiState('error', uiText('engGogFailed', navTitle()));
       }

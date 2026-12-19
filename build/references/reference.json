@@ -1,7 +1,7 @@
 {
-  "fichier": "reference-v2.132.0.js",
-  "sha256": "B37838962942CBEF23F6518D06D598B4D7440416C198AE374B59BE0F439C7F00",
-  "octets": 325221,
-  "version": "2.132.0",
-  "motif": "mesure passive du total de commande Epic (lecture seule, aucun clic de plus)"
+  "fichier": "reference-v2.136.0.js",
+  "sha256": "651330D306AF14A99BEB569E5DE264713CBE19472C9FA76D369DD23C983B2F7C",
+  "octets": 326319,
+  "version": "2.136.0",
+  "motif": "GOG : on attend que le bouton Ajouter a la bibliotheque change avant de conclure bloque, et le diagnostic nomme les boutons visibles"
 }

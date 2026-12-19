@@ -301,7 +301,34 @@ test('un clic sans effet n\'est pas rejoue : une fois, puis "bloque"', async () 
   const r = await fgc.navRun('GOG', { verifyTimeoutMs: 100, stateTimeoutMs: 100 });
   assert.equal(r.outcome, 'stuck');
   assert.equal(clics(ajouter), 1);
+  assert.deepEqual([...r.labels], ['Add to library'], 'le diagnostic dit ce que la page montrait, pas "aucun"');
   assert.equal(fgc.navMemoryRead('GOG').claim['add to library'].ko, 1, 'l\'echec est retenu');
+});
+
+test('un bouton lent a repondre n\'est pas "bloque" : on attend qu\'il change, puis on constate', async () => {
+  // Le journal du 2026-12-18 : « Go to giveaway > Ajouter a la bibliotheque », puis « bloque »
+  // aussitot -- le meme bouton etait encore la 1,2 s apres le clic, la requete de GOG pas finie.
+  const { fgc, sandbox } = gog('/en/giveaway/claim');
+  const ajouter = ctrl({
+    text: 'Add to library', visible: 'Add to library', main: true, w: 300, h: 70, around: TIMER,
+    onClick: (b) => setTimeout(() => { b.textContent = 'In library'; b.innerText = 'In library'; }, 150),
+  });
+  page(sandbox, { elements: [ajouter], titre: 'Jeu' });
+  const r = await fgc.navRun('GOG', { verifyTimeoutMs: 3000, stateTimeoutMs: 100 });
+  assert.equal(r.outcome, 'claimed', 'la preuve est venue : le bouton dit "dans la bibliotheque"');
+  assert.equal(clics(ajouter), 1, 'un seul clic, jamais rejoue');
+  assert.equal(fgc.navMemoryRead('GOG').claim['add to library'].ok, 1, 'la reussite est retenue');
+});
+
+test('un bouton qui ne reagit jamais reste "bloque", apres avoir attendu le delai entier', async () => {
+  const { fgc, sandbox } = gog('/en/giveaway/claim');
+  const ajouter = ctrl({ text: 'Add to library', main: true, w: 300, h: 70, around: TIMER });
+  page(sandbox, { elements: [ajouter], titre: 'Jeu' });
+  const t0 = Date.now();
+  const r = await fgc.navRun('GOG', { verifyTimeoutMs: 250, stateTimeoutMs: 100 });
+  assert.equal(r.outcome, 'stuck');
+  assert.ok(Date.now() - t0 >= 240, 'on a attendu le delai de verification avant de conclure');
+  assert.equal(clics(ajouter), 1);
 });
 
 test('au plus trois changements de page : pas de ping-pong', async () => {

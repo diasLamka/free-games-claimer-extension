@@ -64,6 +64,7 @@
         default:
           // Rien de net, ou un clic sans effet : le diagnostic nomme ce que la page montrait.
           log(PLATFORM, 'warn', 'Aucune etape de recuperation reconnue (' + r.outcome + '). Chemin : ' + (route || 'aucun')
+            + (r.outcome === 'stuck' && r.text ? '. Le bouton "' + r.text + '" est reste tel quel apres le clic' : '')
             + '. Boutons visibles : ' + ((r.labels && r.labels.length) ? r.labels.join(' | ') : 'aucun'));
           updateUiState('error', uiText('engGogFailed', navTitle()));
       }
