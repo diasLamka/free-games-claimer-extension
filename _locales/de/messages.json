@@ -1304,6 +1304,12 @@
   "skipAdultHint": {
     "message": "Sexuelle Inhalte nur für Erwachsene oder häufige Nacktheit, laut Steam-Seite. Ein Spiel, zu dem Steam nichts sagt, wird nie ausgelassen."
   },
+  "skipAiLabel": {
+    "message": "Spiele mit generativer KI auslassen"
+  },
+  "skipAiHint": {
+    "message": "Steams Angabe zu KI-generierten Inhalten, von der Store-Seite des Spiels gelesen (eine Seite pro Spiel, höchstens einmal im Monat). Ein Spiel, dessen Seite sich nicht lesen lässt, wird nie ausgelassen."
+  },
   "skipTagsLabel": {
     "message": "Tags, die du meiden willst"
   },
@@ -1333,6 +1339,9 @@
   },
   "dropAdult": {
     "message": "Inhalt für Erwachsene"
+  },
+  "dropAi": {
+    "message": "Generative KI angegeben"
   },
   "dropTag": {
     "message": "Tag, den du meidest"

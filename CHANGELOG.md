@@ -4,6 +4,20 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.137.0 -- 2026-12-20 (appli inchangee, 1.53.0)
+
+**Une regle d'ecart de plus : les jeux qui declarent de l'IA generative -- mesuree avant d'etre ecrite**
+
+La 2.128.0 n'avait pas cette regle faute de mesure (la reponse groupee de Steam ne la porte pas). Mesure du 2026-12-20, sans cookie : ni `GetItems` (tous les `include_*`), ni `appdetails` ne portent la declaration ; elle n'existe que sur la PAGE du jeu, dans le bloc `game_area_content_descriptors`, sous un titre `AI Generated Content Disclosure` (le meme bloc que « Mature Content Description », jamais les deux titres a la fois chez les jeux mesures). Une fixture de cinq pages reelles reduites (`test/fixtures/steam-ai-pages.json` : ARC Raiders qui declare, Hades qui ne declare rien, Cyberpunk avec son bloc « mature », un controle d'age, un jeu inconnu) fige ce que la lecture doit rendre.
+
+- **Popup > Regles d'ecart > « Ecarter les jeux declarant de l'IA generative »** : coupee au depart. Cochee, un jeu dont la page declare de l'IA reste dans la liste avec son motif (« IA generative declaree ») et se prend d'un clic, comme les autres ecarts (« Recuperer quand meme »). Le bot dit le meme motif.
+- **Une page par jeu, pas plus que necessaire** (`refreshAi`, `watch/steam-facts.js`) : lue seulement quand la case est cochee, seulement pour un jeu dont la fiche Steam existe deja, une a une avec une pause de 0,4 s, **dix pages au plus par passage** (les suivantes au passage d'apres), sans cookie (`credentials: 'omit'` : jamais votre compte Steam). La declaration est gardee **trente jours** ; relire la note d'un jeu (tous les quinze jours) ne la perd pas.
+- **Jamais sur une ignorance** : une page qui n'est pas LUE -- controle d'age (les jeux 18+ renvoient vers `/agecheck/`), jeu que Steam ne connait pas (renvoi vers la vitrine), page vide, refus -- range « non lue » et n'ecarte personne ; elle se redemande au bout de trois jours. Seule une page lue qui porte le titre ecarte ; le bloc « contenu mature » n'est pas une declaration d'IA. Une panne de reseau, un 429 ou un 5xx de Steam arretent le passage sans rien ecrire.
+- **Rien ne change tant que la case n'est pas cochee** : aucune page lue, aucune requete de plus. La cle de sauvegarde `filters` porte `skipAi` (faux par defaut) ; aucun secret, aucune adresse personnelle.
+- **Trois textes dans les dix-sept langues** (`skipAiLabel`, `skipAiHint`, `dropAi`) ; les langues ajoutees depuis la 2.134.0 sont traduites a la machine, sans relecture par un natif.
+- Tests : `test/ai-rule.test.mjs` (25 : la lecture des cinq pages, la regle coupee, l'ordre des motifs, le cache et la reprise, la limite par passage, le 429, la panne a mi-chemin, le jeu sans fiche).
+- **A verifier de votre cote** : cocher la case sur un compte qui a des offres Steam ; si un jeu ecarte a tort apparait, le motif est ecrit sur sa carte et un clic le prend. L'appli Android recevra la meme regle ensuite.
+
 ## Appli 1.53.0 -- 2026-12-20 (extension 2.136.0)
 
 **Sept langues de plus : espagnol d'Amerique latine, chinois traditionnel, ukrainien, slovaque, slovene, vietnamien, arabe**

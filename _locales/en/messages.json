@@ -1304,6 +1304,12 @@
   "skipAdultHint": {
     "message": "Adult-only sexual content or frequent nudity, as the Steam page lists it. A game Steam says nothing about is never skipped."
   },
+  "skipAiLabel": {
+    "message": "Skip games that declare generative AI"
+  },
+  "skipAiHint": {
+    "message": "Steam's AI-content disclosure, read from the game's store page (one page per game, at most once a month). A game whose page cannot be read is never skipped."
+  },
   "skipTagsLabel": {
     "message": "Tags to avoid"
   },
@@ -1333,6 +1339,9 @@
   },
   "dropAdult": {
     "message": "Adult content"
+  },
+  "dropAi": {
+    "message": "Generative AI declared"
   },
   "dropTag": {
     "message": "Tag you avoid"

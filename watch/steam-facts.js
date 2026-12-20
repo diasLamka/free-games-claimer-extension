@@ -22,10 +22,16 @@
  * d'avis, n'est JAMAIS ecarte (voir filters.ruleVerdict, qui porte les seuils). Ecarter un jeu qu'on
  * ne connait pas est la seule erreur qui coute -- un jeu offert perdu ne revient pas.
  *
- * Il n'y a pas de regle « IA generative » : cette information n'est pas dans cette reponse, et
- * la regle ne s'ecrit pas sur ce qu'on n'a pas mesure.
+ * La regle « IA generative » (2.137.0) n'est PAS dans cette reponse : mesure du 2026-12-20, ni `GetItems` avec tous ses
+ * `include_*`, ni `appdetails` ne portent la declaration d'IA. Elle n'existe que sur la PAGE de la fiche, dans le bloc
+ * `<div id="game_area_content_descriptors">` sous un `<h2>AI Generated Content Disclosure</h2>` (le meme bloc que
+ * « Mature Content Description », jamais les deux titres a la fois chez les jeux mesures). Demandee avec `?l=english`, sans
+ * cookie : le titre est alors stable. Sans cookie d'age, une page 18+ renvoie vers `/agecheck/app/<id>/` et un appid inconnu
+ * vers la vitrine : dans ces deux cas la page n'est pas LUE (pas de `id="appHubAppName"`), la declaration est inconnue, et
+ * un jeu inconnu n'est jamais ecarte. Une page par jeu, donc lue a part (`refreshAi`), seulement quand la regle est active,
+ * trente jours de cache : une declaration bouge rarement.
  *
- * Module pur, sauf `refreshFacts`, qui recoit son `fetch`.
+ * Module pur, sauf `refreshFacts` et `refreshAi`, qui recoivent leur `fetch`.
  */
 import { steamAppId, ratingKey } from './steam-ratings.js';
 
@@ -109,10 +115,14 @@ export function needsFacts(facts, appid, now) {
   return now - e.at >= (e.none ? NONE_MS : FRESH_MS);
 }
 
-/** Range des fiches, et garde les MAX_ENTRIES plus recentes. */
+/** Range des fiches, et garde les MAX_ENTRIES plus recentes. Relire une fiche ne perd pas ce que la page a dit de l'IA. */
 export function storeFacts(facts, entries) {
   const out = { ...(facts && typeof facts === 'object' ? facts : {}) };
-  for (const [k, v] of entries) if (k && v) out[k] = v;
+  for (const [k, v] of entries) {
+    if (!k || !v) continue;
+    const avant = out[k];
+    out[k] = !v.none && avant && !avant.none && avant.aiAt !== undefined ? { ...v, ai: avant.ai, aiAt: avant.aiAt } : v;
+  }
   const cles = Object.keys(out);
   if (cles.length > MAX_ENTRIES) {
     cles.sort((a, b) => (out[b].at || 0) - (out[a].at || 0));
@@ -154,4 +164,85 @@ export async function refreshFacts(facts, offers, ratings, {
   } finally {
     if (minuterie) clearTimeout(minuterie);
   }
+}
+
+/* ------------------------------------------------- la declaration d'IA (2.137.0) */
+
+/** Une declaration lue vaut un mois ; une page qu'on n'a pas pu lire (age, jeu inconnu, panne) se redemande dans trois jours. */
+export const AI_FRESH_MS = 30 * DAY_MS;
+export const AI_RETRY_MS = 3 * DAY_MS;
+/** Pages lues par passage : une page pese 200 a 300 Ko, on ne les enchaine pas par dizaines. */
+export const AI_PER_RUN = 10;
+/** Au plus tant de ms par page, et une pause entre deux pages. */
+export const AI_TIMEOUT_MS = 8000;
+export const AI_PAUSE_MS = 400;
+
+export function aiPageUrl(appid) {
+  return `https://store.steampowered.com/app/${encodeURIComponent(appid)}/?l=english`;
+}
+
+/**
+ * Ce que dit une page de fiche : true (declaration d'IA), false (page lue, rien declare) ou null (page non lue : controle d'age,
+ * jeu inconnu, page vide). `url` est l'adresse finale apres redirection, quand le navigateur la donne.
+ */
+export function readAiDisclosure(html, url = '') {
+  if (typeof html !== 'string' || !html) return null;
+  if (/\/agecheck\//i.test(String(url || ''))) return null;
+  if (!/id="appHubAppName"/.test(html)) return null;
+  return /<h2[^>]*>\s*AI Generated Content Disclosure\s*<\/h2>/i.test(html);
+}
+
+/** Faut-il lire la page de cet appid ? La fiche doit exister : sans elle, rien ne dit que c'est un jeu. */
+export function needsAi(facts, appid, now) {
+  const e = facts ? facts[appid] : null;
+  if (!e || e.none || typeof e.at !== 'number') return false;
+  if (typeof e.aiAt !== 'number') return true;
+  return now - e.aiAt >= (e.ai === true || e.ai === false ? AI_FRESH_MS : AI_RETRY_MS);
+}
+
+/**
+ * Lit, une a une, les pages des jeux dont la declaration d'IA manque ou a vieilli (`AI_PER_RUN` au plus par appel), et la range sur
+ * leur fiche (`ai`, `aiAt`). Ne jette jamais : une page illisible garde `ai: null` -- donc personne n'est ecarte -- et se redemande
+ * plus tard. Une panne de reseau n'ecrit rien et arrete le passage.
+ */
+export async function refreshAi(facts, offers, ratings, {
+  fetch: fetchImpl = fetch, now = Date.now(), limit = AI_PER_RUN, timeoutMs = AI_TIMEOUT_MS, pauseMs = AI_PAUSE_MS,
+  sleep = (ms) => new Promise((fin) => setTimeout(fin, ms)),
+} = {}) {
+  const vus = new Set();
+  const aLire = [];
+  for (const o of offers || []) {
+    const appid = appIdOf(o, ratings);
+    if (!appid || vus.has(appid) || !needsAi(facts, appid, now)) continue;
+    vus.add(appid);
+    aLire.push(appid);
+  }
+  const out = { ...(facts && typeof facts === 'object' ? facts : {}) };
+  let got = 0;
+  let asked = 0;
+  let ecrit = 0;
+  for (const appid of aLire.slice(0, Math.max(0, limit))) {
+    if (asked) await sleep(pauseMs);
+    asked += 1;
+    const arret = typeof AbortController === 'function' ? new AbortController() : null;
+    const minuterie = arret ? setTimeout(() => arret.abort(), timeoutMs) : null;
+    try {
+      const r = await fetchImpl(aiPageUrl(appid), {
+        credentials: 'omit', headers: { Accept: 'text/html' }, signal: arret ? arret.signal : undefined,
+      });
+      /* Steam essouffle (429, 5xx) ou pas de reponse : on arrete sans rien ecrire. Un autre refus (404...) vaut « page non lue ». */
+      if (!r || r.status === 429 || r.status >= 500) break;
+      if (!r.ok) { out[appid] = { ...out[appid], ai: null, aiAt: now }; ecrit += 1; continue; }
+      const verdict = readAiDisclosure(await r.text(), r.url);
+      out[appid] = { ...out[appid], ai: verdict, aiAt: now };
+      ecrit += 1;
+      if (verdict !== null) got += 1;
+    } catch {
+      /* Pas de reseau : on n'ecrit rien et on arrete, le prochain passage reessaiera. */
+      break;
+    } finally {
+      if (minuterie) clearTimeout(minuterie);
+    }
+  }
+  return { facts: out, asked, got, changed: ecrit > 0 };
 }

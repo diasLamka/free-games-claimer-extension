@@ -1304,6 +1304,12 @@
   "skipAdultHint": {
     "message": "Treści seksualne tylko dla dorosłych lub częsta nagość, według strony Steam. Gra, o której Steam nic nie mówi, nie jest nigdy pomijana."
   },
+  "skipAiLabel": {
+    "message": "Pomijaj gry deklarujące generatywną AI"
+  },
+  "skipAiHint": {
+    "message": "Deklaracja treści generowanych przez AI ze Steam, odczytana ze strony gry (jedna strona na grę, najwyżej raz w miesiącu). Gra, której strony nie udało się odczytać, nie jest nigdy pomijana."
+  },
   "skipTagsLabel": {
     "message": "Tagi do unikania"
   },
@@ -1333,6 +1339,9 @@
   },
   "dropAdult": {
     "message": "Treści dla dorosłych"
+  },
+  "dropAi": {
+    "message": "Zadeklarowana generatywna AI"
   },
   "dropTag": {
     "message": "Tag, którego unikasz"

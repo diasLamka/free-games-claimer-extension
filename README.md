@@ -147,6 +147,8 @@ telephone ; l'arabe y passe de droite a gauche) : voir `android/README.md`.
 eviter -- coupees au depart, lues dans la fiche Steam du jeu (une requete, cinquante jeux). Un jeu ecarte
 reste dans la liste avec son motif et se prend d'un clic (« Recuperer quand meme ») ; jamais ecarte sur une
 ignorance (fiche absente, trop peu d'avis, panne de Steam) (`watch/steam-facts.js`, `watch/filters.js`).
+**Les jeux qui declarent de l'IA generative** (2.137.0) s'ecartent de la meme facon : la declaration n'est que
+sur la page du jeu, lue une page par jeu (dix par passage au plus, une fois par mois), et seulement si la case est cochee.
 
 ## Le moteur est genere
 
@@ -338,7 +340,7 @@ est declare `"type": "module"`.
 | `full-backup.js` | la sauvegarde complete et sa restauration : ce qui ne se reconstruit pas, fusionne sans rien ecraser -- jamais le telephone |
 | `steam-ratings.js` | la note Steam des jeux offerts : le titre exact trouve par la recherche du magasin, puis le resume de ses evaluations, toutes langues -- relu une fois par semaine |
 | `welcome.js` | le parcours d'accueil : qui le voit (jamais un utilisateur qui a deja des jeux) et ou il en est -- connexions, essai a blanc, premier jeu ; module pur, le popup branche les boutons sur les gestes existants |
-| `steam-facts.js` | la fiche Steam d'un jeu pour les regles d'ecart (note minimale, contenu adulte, etiquettes a eviter) : une requete, cinquante jeux ; ne joue jamais sur une ignorance, et un jeu ecarte se prend d'un clic |
+| `steam-facts.js` | la fiche Steam d'un jeu pour les regles d'ecart (note minimale, contenu adulte, IA generative declaree, etiquettes a eviter) : une requete pour cinquante jeux, une page par jeu pour l'IA ; ne joue jamais sur une ignorance, et un jeu ecarte se prend d'un clic |
 | `covers.js` | les jaquettes de « Deja recupere » que ni le catalogue ni le registre ne connaissent : cherchees une fois sur Steam, au titre exact |
 | `omnibox.js` | la barre d'adresse : « fg » puis un titre -- gratuit, bientot, recupere, possede ou souhaite, en une suggestion par jeu |
 | `vacation.js` | le mode vacances : le depart, et le resume du retour -- les lignes du recap du jeudi, comptees depuis le depart |

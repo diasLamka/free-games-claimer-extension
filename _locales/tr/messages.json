@@ -1304,6 +1304,12 @@
   "skipAdultHint": {
     "message": "Steam sayfasında belirtildiği gibi yalnızca yetişkinlere yönelik cinsel içerik veya sık çıplaklık. Steam'in hakkında bir şey söylemediği oyun asla atlanmaz."
   },
+  "skipAiLabel": {
+    "message": "Üretken yapay zekâ bildiren oyunları atla"
+  },
+  "skipAiHint": {
+    "message": "Steam'in yapay zekâ içeriği bildirimi, oyunun mağaza sayfasından okunur (oyun başına bir sayfa, ayda en fazla bir kez). Sayfası okunamayan oyun asla atlanmaz."
+  },
   "skipTagsLabel": {
     "message": "Kaçınılacak etiketler"
   },
@@ -1333,6 +1339,9 @@
   },
   "dropAdult": {
     "message": "Yetişkin içeriği"
+  },
+  "dropAi": {
+    "message": "Üretken yapay zekâ bildirildi"
   },
   "dropTag": {
     "message": "Kaçındığınız etiket"

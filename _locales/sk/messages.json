@@ -1304,6 +1304,12 @@
   "skipAdultHint": {
     "message": "Sexuálny obsah len pre dospelých alebo častú nahotu, podľa údajov na stránke Steam. Hra, o ktorej Steam nič nehovorí, sa nikdy nevynecháva."
   },
+  "skipAiLabel": {
+    "message": "Vynechať hry s deklarovanou generatívnou AI"
+  },
+  "skipAiHint": {
+    "message": "Vyhlásenie Steamu o obsahu vytvorenom AI, načítané zo stránky hry (jedna stránka na hru, najviac raz za mesiac). Hra, ktorej stránku sa nepodarilo načítať, sa nikdy nevynecháva."
+  },
   "skipTagsLabel": {
     "message": "Štítky, ktorým sa vyhnúť"
   },
@@ -1333,6 +1339,9 @@
   },
   "dropAdult": {
     "message": "Obsah pre dospelých"
+  },
+  "dropAi": {
+    "message": "Deklarovaná generatívna AI"
   },
   "dropTag": {
     "message": "Štítok, ktorému sa vyhýbate"

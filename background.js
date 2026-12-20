@@ -91,7 +91,7 @@ import {
   KEY_RATINGS, PER_RUN as RATINGS_PER_RUN, eligible as ratingEligible, needsRating, ratingFor, steamAppId, ratingLine, refreshRatings,
   tone as ratingTone,
 } from './watch/steam-ratings.js';
-import { KEY_FACTS, refreshFacts, lookup as factsLookup } from './watch/steam-facts.js';
+import { KEY_FACTS, refreshFacts, refreshAi, lookup as factsLookup } from './watch/steam-facts.js';
 import { rulesActive } from './watch/filters.js';
 import {
   KEY_CHECKS, PER_RUN as CHECKS_PER_RUN, checkAppId, refreshChecks, collectionFacts, verdictFor, verdictLine,
@@ -805,8 +805,14 @@ function ruleFactsFor(offers) {
       : { ratings: raw[KEY_RATINGS] || {}, got: 0 };
     if (notes.got) await write(api, { [KEY_RATINGS]: notes.ratings });
     const lues = await refreshFacts(raw[KEY_FACTS] || {}, open, notes.ratings, { fetch: (u, i) => fetch(u, i), now: Date.now(), country: pays });
-    if (lues.got) await write(api, { [KEY_FACTS]: lues.facts });
-    return factsLookup(lues.facts, notes.ratings);
+    let fiches = lues.facts;
+    if (lues.got) await write(api, { [KEY_FACTS]: fiches });
+    /* La declaration d'IA (2.137.0) n'est pas dans la reponse groupee : une page par jeu, seulement quand la regle est active. */
+    if (raw[KEYS.FILTERS] && raw[KEYS.FILTERS].skipAi === true) {
+      const ia = await refreshAi(fiches, open, notes.ratings, { fetch: (u, i) => fetch(u, i), now: Date.now() });
+      if (ia.changed) { fiches = ia.facts; await write(api, { [KEY_FACTS]: fiches }); }
+    }
+    return factsLookup(fiches, notes.ratings);
   };
   const p = factsChain.then(travail, travail);
   factsChain = p.catch(() => null);

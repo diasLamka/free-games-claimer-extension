@@ -1304,6 +1304,12 @@
   "skipAdultHint": {
     "message": "僅限成人的性內容或頻繁裸露，以 Steam 頁面標註為準。Steam 未作說明的遊戲絕不會被跳過。"
   },
+  "skipAiLabel": {
+    "message": "跳過聲明使用生成式 AI 的遊戲"
+  },
+  "skipAiHint": {
+    "message": "Steam 的 AI 生成內容聲明，讀取自遊戲商店頁面（每款遊戲一頁，每月最多一次）。頁面無法讀取的遊戲絕不會被跳過。"
+  },
   "skipTagsLabel": {
     "message": "要避開的標籤"
   },
@@ -1333,6 +1339,9 @@
   },
   "dropAdult": {
     "message": "成人內容"
+  },
+  "dropAi": {
+    "message": "已聲明生成式 AI"
   },
   "dropTag": {
     "message": "你要避開的標籤"

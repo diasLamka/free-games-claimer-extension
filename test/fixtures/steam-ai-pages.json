@@ -1,0 +1,25 @@
+{
+ "_mesure": "Pages de fiche Steam lues le 2026-12-20 sans cookie, avec ?l=english (curl). Chaque page est reduite a son titre, au nom du jeu et au bloc game_area_content_descriptors tels que Steam les rend ; le reste (200 a 300 Ko) est retire.",
+ "ai": {
+  "appid": "1808500",
+  "html": "<html><head><title>Save 50% on ARC Raiders on Steam</title></head><body><div id=\"appHubAppName\" class=\"apphub_AppName\" role=\"heading\" aria-level=\"1\">ARC Raiders</div>\n<div id=\"game_area_content_descriptors\" class=\"game_area_description\">\n\t\t\t<h2>AI Generated Content Disclosure</h2>\n\t\t\t<p>The developers describe how their game uses AI Generated Content like this:</p>\n\t\t\t<p><i>\n\t\t\t\t\tDuring the development process, we may use procedural- and AI-based tools to assist with content creation. In all such cases, the final product reflects the creativity and expression of our own development team.\t\t\t\t</i>\n\t\t\t</p>\n\t\t\t\t\t</div></body></html>"
+ },
+ "clean": {
+  "appid": "1145360",
+  "html": "<html><head><title>Save 75% on Hades on Steam</title></head><body><div id=\"appHubAppName\" class=\"apphub_AppName\" role=\"heading\" aria-level=\"1\">Hades</div></body></html>"
+ },
+ "mature": {
+  "appid": "1091500",
+  "html": "<html><head><title>Save 70% on Cyberpunk 2077 on Steam</title></head><body><div id=\"appHubAppName\" class=\"apphub_AppName\" role=\"heading\" aria-level=\"1\">Cyberpunk 2077</div>\n<div id=\"game_area_content_descriptors\" class=\"game_area_description\">\n\t\t\t<h2>Mature Content Description</h2>\n\t\t\t<p>The developers describe the content like this:</p>\n\t\t\t<p><i>\n\t\t\tCyberpunk 2077 contains strong language, intense violence, blood and gore, as well as nudity and sexual material.<br />\n\t\t\t\t</i>\n\t\t\t</p>\n\t\t</div></body></html>"
+ },
+ "agecheck": {
+  "appid": "1091500",
+  "url": "https://store.steampowered.com/agecheck/app/1091500/?l=english",
+  "html": "<html><head><title>Cyberpunk 2077</title></head><body><div class=\"agegate_birthday_desc\">Please enter your birth date to continue:</div></body></html>"
+ },
+ "storefront": {
+  "appid": "99999999",
+  "url": "https://store.steampowered.com/",
+  "html": "<html><head><title>Welcome to Steam</title></head><body><div class=\"home_page_content\"></div></body></html>"
+ }
+}

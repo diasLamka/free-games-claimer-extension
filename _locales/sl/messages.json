@@ -1304,6 +1304,12 @@
   "skipAdultHint": {
     "message": "Spolna vsebina samo za odrasle ali pogosta golota, kot jo navaja stran Steam. Igra, o kateri Steam ne pove nič, se nikoli ne preskoči."
   },
+  "skipAiLabel": {
+    "message": "Preskoči igre z navedeno generativno UI"
+  },
+  "skipAiHint": {
+    "message": "Steamova izjava o vsebini, ustvarjeni z UI, prebrana s strani igre (ena stran na igro, največ enkrat na mesec). Igra, katere strani ni mogoče prebrati, se nikoli ne preskoči."
+  },
   "skipTagsLabel": {
     "message": "Oznake, ki se jim želite izogniti"
   },
@@ -1333,6 +1339,9 @@
   },
   "dropAdult": {
     "message": "Vsebina za odrasle"
+  },
+  "dropAi": {
+    "message": "Navedena generativna UI"
   },
   "dropTag": {
     "message": "Oznaka, ki se ji izogibate"

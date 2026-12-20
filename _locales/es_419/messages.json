@@ -1304,6 +1304,12 @@
   "skipAdultHint": {
     "message": "Contenido sexual solo para adultos o desnudez frecuente, según la ficha de Steam. Un juego del que Steam no dice nada nunca se omite."
   },
+  "skipAiLabel": {
+    "message": "Omitir juegos que declaran IA generativa"
+  },
+  "skipAiHint": {
+    "message": "Declaración de IA generativa de Steam, leída en la página del juego (una página por juego, como mucho una vez al mes). Un juego cuya página no se puede leer nunca se omite."
+  },
   "skipTagsLabel": {
     "message": "Etiquetas que evitar"
   },
@@ -1333,6 +1339,9 @@
   },
   "dropAdult": {
     "message": "Contenido para adultos"
+  },
+  "dropAi": {
+    "message": "IA generativa declarada"
   },
   "dropTag": {
     "message": "Etiqueta que evitas"

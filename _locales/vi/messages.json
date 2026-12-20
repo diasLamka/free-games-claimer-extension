@@ -1304,6 +1304,12 @@
   "skipAdultHint": {
     "message": "Nội dung tình dục chỉ dành cho người lớn hoặc thường xuyên khỏa thân, theo như trang Steam liệt kê. Game mà Steam không nói gì thì không bao giờ bị bỏ qua."
   },
+  "skipAiLabel": {
+    "message": "Bỏ qua game khai báo dùng AI tạo sinh"
+  },
+  "skipAiHint": {
+    "message": "Khai báo nội dung do AI tạo ra của Steam, đọc từ trang cửa hàng của game (mỗi game một trang, tối đa mỗi tháng một lần). Game có trang không đọc được thì không bao giờ bị bỏ qua."
+  },
   "skipTagsLabel": {
     "message": "Thẻ cần tránh"
   },
@@ -1333,6 +1339,9 @@
   },
   "dropAdult": {
     "message": "Nội dung người lớn"
+  },
+  "dropAi": {
+    "message": "Đã khai báo AI tạo sinh"
   },
   "dropTag": {
     "message": "Thẻ bạn muốn tránh"

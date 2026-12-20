@@ -74,6 +74,11 @@ export const DEFAULT_FILTERS = Object.freeze({
   minScore: 0,
   /** Ecarter le contenu adulte : sexe reserve aux adultes, nudite ou sexe frequents (descripteurs 3 et 4 de Steam). */
   skipAdult: false,
+  /**
+   * Ecarter les jeux dont la fiche Steam declare de l'IA generative (2.137.0). Information absente de la reponse groupee de
+   * Steam : elle se lit sur la page de la fiche, une page par jeu (watch/steam-facts.js, `refreshAi`).
+   */
+  skipAi: false,
   /** Les etiquettes de joueurs a eviter, par leur numero Steam : voir TAG_PRESETS. */
   skipTags: [],
   /** Magasins autorises. null = tous ceux qu'on sait reclamer. */
@@ -97,6 +102,7 @@ export const REASONS = Object.freeze({
   LOW_SCORE: 'note Steam sous le minimum',
   ADULT: 'contenu adulte',
   TAG_SKIPPED: 'etiquette a eviter',
+  AI_DECLARED: 'ia generative declaree',
 });
 
 /* ------------------------------------------------------------------ valeur */
@@ -332,19 +338,21 @@ export const TAG_PRESETS = Object.freeze([
 /** Une regle de gout est-elle active ? Sans elle, aucune fiche n'est a lire. */
 export function rulesActive(filters) {
   const f = filters || {};
-  return (Number.isFinite(f.minScore) && f.minScore > 0) || f.skipAdult === true || (Array.isArray(f.skipTags) && f.skipTags.length > 0);
+  return (Number.isFinite(f.minScore) && f.minScore > 0) || f.skipAdult === true || f.skipAi === true || (Array.isArray(f.skipTags) && f.skipTags.length > 0);
 }
 
 /**
  * Ce que la fiche Steam d'un jeu dit contre lui, selon les regles : un motif, ou null.
  *
- * Une fiche absente (`null`) ne dit rien contre personne. Dans l'ordre : le contenu adulte, les etiquettes, la note -- le motif
+ * Une fiche absente (`null`) ne dit rien contre personne. Dans l'ordre : le contenu adulte, l'IA declaree, les etiquettes, la note -- le motif
  * le plus net d'abord, pour que la puce dise ce qu'on comprend sans calcul.
  */
 export function ruleVerdict(entry, filters) {
   const f = { ...DEFAULT_FILTERS, ...(filters || {}) };
   if (!entry || entry.none) return null;
   if (f.skipAdult === true && (entry.desc || []).some((d) => ADULT_DESCRIPTORS.includes(d))) return REASONS.ADULT;
+  /* `ai` vaut true (declaree), false (page lue, rien declare) ou null/absent (page non lue) : seul `true` ecarte. */
+  if (f.skipAi === true && entry.ai === true) return REASONS.AI_DECLARED;
   const tags = Array.isArray(f.skipTags) ? f.skipTags.map(Number).filter(Number.isInteger) : [];
   if (tags.length && (entry.tags || []).some((id) => tags.includes(id))) return REASONS.TAG_SKIPPED;
   if (Number.isFinite(f.minScore) && f.minScore > 0 && Number.isFinite(entry.percent)

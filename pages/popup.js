@@ -222,6 +222,7 @@ const DROP_KEYS = {
   [REASONS.LOW_SCORE]: 'dropLowScore',
   [REASONS.ADULT]: 'dropAdult',
   [REASONS.TAG_SKIPPED]: 'dropTag',
+  [REASONS.AI_DECLARED]: 'dropAi',
 };
 
 const SOURCE_LABELS = { 'epic-api': 'Epic Games', 'epic-mobile': 'Epic Games (mobile)', fab: 'Fab (Epic)', gamerpower: 'GamerPower', gog: 'GOG', steam: 'Steam' };
@@ -3210,13 +3211,14 @@ const TAG_LABELS = Object.freeze({
   gambling: 'tagPresetGambling',
 });
 
-/* Les regles de gout (2.128.0) : une note minimale, le contenu adulte, des etiquettes a eviter. Les trois sont
+/* Les regles de gout (2.128.0, IA generative en 2.137.0) : une note minimale, le contenu adulte, l'IA, des etiquettes a eviter. Toutes sont
    coupees au depart ; un jeu ecarte reste dans la liste avec son motif et se prend d'un clic. */
 function renderTasteRules(filters) {
   const score = Number.isFinite(filters.minScore) ? filters.minScore : 0;
   document.getElementById('min-score').value = String(score);
   document.getElementById('min-score-value').textContent = score > 0 ? t('minScoreValue', String(score)) : t('minScoreOff');
   document.getElementById('skip-adult').checked = filters.skipAdult === true;
+  document.getElementById('skip-ai').checked = filters.skipAi === true;
   const grid = document.getElementById('tag-presets');
   grid.textContent = '';
   const chosen = new Set((Array.isArray(filters.skipTags) ? filters.skipTags : []).map(Number));
@@ -3656,6 +3658,7 @@ document.getElementById('min-score').addEventListener('input', (e) => {
 });
 document.getElementById('min-score').addEventListener('change', (e) => writeFilters({ minScore: Number(e.target.value) }));
 document.getElementById('skip-adult').addEventListener('change', (e) => writeFilters({ skipAdult: e.target.checked }));
+document.getElementById('skip-ai').addEventListener('change', (e) => writeFilters({ skipAi: e.target.checked }));
 document.getElementById('autonomous').addEventListener('change', (e) => writeBehaviour({ autonomousClaim: e.target.checked }));
 
 /* --- Steam: never on a single click.
