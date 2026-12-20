@@ -101,4 +101,11 @@ class LanguagesScreenshotTest {
     @Test @Config(qualifiers = "zh-w360dp-h1500dp-xxhdpi") fun chinese() = home("L-zh")
     @Test @Config(qualifiers = "it-w360dp-h1500dp-xxhdpi") fun italian() = home("L-it")
     @Test @Config(qualifiers = "pt-w360dp-h1500dp-xxhdpi") fun portuguese() = home("L-pt")
+    @Test @Config(qualifiers = "b+es+419-w360dp-h1500dp-xxhdpi") fun latinAmericanSpanish() = home("L-es419")
+    @Test @Config(qualifiers = "b+zh+Hant-w360dp-h1500dp-xxhdpi") fun traditionalChinese() = home("L-zhtw")
+    @Test @Config(qualifiers = "uk-w360dp-h1500dp-xxhdpi") fun ukrainian() = home("L-uk")
+    @Test @Config(qualifiers = "sk-w360dp-h1500dp-xxhdpi") fun slovak() = home("L-sk")
+    @Test @Config(qualifiers = "sl-w360dp-h1500dp-xxhdpi") fun slovenian() = home("L-sl")
+    @Test @Config(qualifiers = "vi-w360dp-h1500dp-xxhdpi") fun vietnamese() = home("L-vi")
+    @Test @Config(qualifiers = "ar-w360dp-h1500dp-xxhdpi") fun arabic() = home("L-ar")
 }

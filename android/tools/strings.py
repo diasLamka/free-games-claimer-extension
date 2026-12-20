@@ -697,16 +697,21 @@ def esc(s):
 # Les six langues ajoutees en 1.52.0 (it, pt, pl, ru, tr, zh) vivent dans strings_more.py : traduction automatique, sans relecture par des natifs.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from strings_more import M, PM, DIRS as MORE_DIRS
+# Sept langues de plus en 1.53.0 (es_419, zh_TW derivees ; uk, sk, sl, vi, ar traduites) : strings_more2.py, meme regime.
+from strings_more2 import M2, PM2, DIRS as MORE2_DIRS
+assert set(M2) == set(S) - {'app_name'}, ('cles de strings_more2.py != strings.py', set(M2) ^ (set(S) - {'app_name'}))
+assert set(PM2) == set(P), 'pluriels de strings_more2.py != strings.py'
+N_MORE = len(MORE_DIRS)
 assert set(M) == set(S) - {'app_name'}, ('cles de strings_more.py != strings.py', set(M) ^ (set(S) - {'app_name'}))
 assert set(PM) == set(P), 'pluriels de strings_more.py != strings.py'
 ORDER = ('zero', 'one', 'two', 'few', 'other', 'many')
-for i, d in enumerate(['values', 'values-fr', 'values-de', 'values-es'] + list(MORE_DIRS)):
+for i, d in enumerate(['values', 'values-fr', 'values-de', 'values-es'] + list(MORE_DIRS) + list(MORE2_DIRS)):
     os.makedirs(os.path.join(RES, d), exist_ok=True)
     out = ['<?xml version="1.0" encoding="utf-8"?>', '<!-- Genere : une seule table pour toutes les langues, comme les _locales de l\'extension. -->', '<resources>']
     for k, v in S.items():
         extra = ' translatable="false"' if k == 'app_name' and i == 0 else ''
         if k == 'app_name' and i > 0: continue
-        text = v[i] if i < 4 else M[k][i - 4]
+        text = v[i] if i < 4 else (M[k][i - 4] if i < 4 + N_MORE else M2[k][i - 4 - N_MORE])
         fmt = ' formatted="false"' if ('%' in text and '$' not in text) else ''
         out.append(f'    <string name="{k}"{extra}{fmt}>{esc(text)}</string>')
     for k, v in P.items():
@@ -715,8 +720,10 @@ for i, d in enumerate(['values', 'values-fr', 'values-de', 'values-es'] + list(M
             forms = {'one': one, 'other': other}
             if d == 'values-fr' or d == 'values-es':
                 forms['many'] = other
-        else:
+        elif i < 4 + N_MORE:
             forms = PM[k][i - 4]
+        else:
+            forms = PM2[k][i - 4 - N_MORE]
         out.append(f'    <plurals name="{k}">')
         for q in ORDER:
             if q in forms:
@@ -724,4 +731,4 @@ for i, d in enumerate(['values', 'values-fr', 'values-de', 'values-es'] + list(M
         out.append('    </plurals>')
     out.append('</resources>')
     open(os.path.join(RES, d, 'strings.xml'), 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')
-print(len(S), 'chaines,', len(P), 'pluriels,', 4 + len(MORE_DIRS), 'langues')
+print(len(S), 'chaines,', len(P), 'pluriels,', 4 + len(MORE_DIRS) + len(MORE2_DIRS), 'langues')

@@ -68,10 +68,25 @@ object Tonight {
     private val STEAM_LANGS = mapOf(
         "fr" to "french", "en" to "english", "de" to "german", "es" to "spanish",
         "it" to "italian", "pt" to "brazilian", "pl" to "polish", "ru" to "russian", "tr" to "turkish", "zh" to "schinese",
+        "uk" to "ukrainian", "vi" to "vietnamese", "ar" to "arabic",
     )
 
-    /** La langue des descriptions Steam, d'apres celle du telephone. */
-    fun steamLanguage(locale: java.util.Locale = java.util.Locale.getDefault()): String = STEAM_LANGS[locale.language] ?: "english"
+    /** Les regions ou l'espagnol est celui d'Amerique latine (Steam : latam), comme es-419 d'Android. */
+    private val LATAM = setOf(
+        "419", "AR", "BO", "CL", "CO", "CR", "CU", "DO", "EC", "SV", "GT", "HN", "MX", "NI", "PA", "PY", "PE", "PR", "UY", "VE", "US",
+    )
+
+    /**
+     * La langue des descriptions Steam, d'apres celle du telephone. Le chinois traditionnel (Taiwan, Hong Kong, Macao ou
+     * ecriture Hant) devient tchinese, l'espagnol d'Amerique latine devient latam ; le slovaque et le slovene, que Steam
+     * ne propose pas, restent en anglais.
+     */
+    fun steamLanguage(locale: java.util.Locale = java.util.Locale.getDefault()): String {
+        val lang = locale.language
+        if (lang == "zh" && (locale.script == "Hant" || locale.country in setOf("TW", "HK", "MO"))) return "tchinese"
+        if (lang == "es" && locale.country in LATAM) return "latam"
+        return STEAM_LANGS[lang] ?: "english"
+    }
 
     /** L'en-tete d'une fiche Steam, deduit de son appid. */
     fun steamHeader(appid: String?): String? =

@@ -93,6 +93,20 @@ class TonightTest {
         assertEquals("schinese", Tonight.steamLanguage(java.util.Locale("zh")))
         assertEquals("russian", Tonight.steamLanguage(java.util.Locale("ru")))
         assertEquals("english", Tonight.steamLanguage(java.util.Locale("nl")))
+        assertEquals("ukrainian", Tonight.steamLanguage(java.util.Locale("uk")))
+        assertEquals("vietnamese", Tonight.steamLanguage(java.util.Locale("vi")))
+        assertEquals("arabic", Tonight.steamLanguage(java.util.Locale("ar", "EG")))
+        // Steam ne propose ni le slovaque ni le slovene : l'anglais.
+        assertEquals("english", Tonight.steamLanguage(java.util.Locale("sk")))
+        assertEquals("english", Tonight.steamLanguage(java.util.Locale("sl")))
+        // Le chinois traditionnel (Taiwan, Hong Kong, Macao, ecriture Hant) et l'espagnol d'Amerique latine ont leur langue Steam.
+        assertEquals("tchinese", Tonight.steamLanguage(java.util.Locale("zh", "TW")))
+        assertEquals("tchinese", Tonight.steamLanguage(java.util.Locale("zh", "HK")))
+        assertEquals("tchinese", Tonight.steamLanguage(java.util.Locale.Builder().setLanguage("zh").setScript("Hant").build()))
+        assertEquals("schinese", Tonight.steamLanguage(java.util.Locale("zh", "CN")))
+        assertEquals("latam", Tonight.steamLanguage(java.util.Locale("es", "MX")))
+        assertEquals("latam", Tonight.steamLanguage(java.util.Locale("es", "419")))
+        assertEquals("spanish", Tonight.steamLanguage(java.util.Locale("es", "ES")))
         assertNull(Tonight.readItem(parseJson("""{"success":2}"""), now))
     }
 

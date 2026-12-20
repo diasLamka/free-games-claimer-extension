@@ -4,6 +4,19 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.53.0 -- 2026-12-20 (extension 2.136.0)
+
+**Sept langues de plus : espagnol d'Amerique latine, chinois traditionnel, ukrainien, slovaque, slovene, vietnamien, arabe**
+
+Le portage de l'extension 2.134.0 et 2.135.0 : l'appli passe de dix a dix-sept langues, celle du telephone, comme l'extension.
+
+- **666 textes et 8 pluriels dans sept langues** (`values-b+es+419`, `values-b+zh+Hant`, `values-uk`, `values-sk`, `values-sl`, `values-vi`, `values-ar`), tires de la meme table que les dix premieres (`tools/strings_more2.py`, lu par `tools/strings.py`). **Traduits a la machine, sans relecture par un natif** : c'est dit dans le README. L'espagnol latino est tire de l'espagnol (celular, computadora, presionar, configuracion, video), le chinois traditionnel du chinois simplifie par OpenCC puis relu terme a terme (les mots de Taiwan : parametres, deconnexion, restauration, courriel). `localeFilters` garde les dix-sept langues dans l'APK.
+- **Les pluriels suivent la grammaire** : quatre formes en ukrainien et en slovaque (`one`, `few`, `many`, `other`), quatre en slovene (`one`, `two`, `few`, `other`), six en arabe (`zero` a `other`), une en vietnamien et en chinois.
+- **L'arabe s'ecrit de droite a gauche** : c'est la premiere langue de l'appli dans ce cas ; la mise en page de Compose suit le sens de la langue (`supportsRtl` etait deja la), les chiffres suivent la region du telephone (indo-arabes ou latins). Les noms d'onglets et le titre de section tiennent sur 360 dp dans les sept langues (`TabsFitTest`).
+- **Des libelles raccourcis apres un rendu a 360 dp** (`LanguagesScreenshotTest` etendu aux sept langues) : titre de l'ecran « Роздачі » (ukrainien), « Zadarmo » (slovaque), « Brezplačno » (slovene), « Miễn phí » (vietnamien), libelle « prochaine fin » du compte a rebours reduit a « Кінець », « Koniec », « Konec », « Kết thúc » (sinon il mangeait le nom du jeu), onglet vietnamien « Mong ước ». Les cinq onglets tiennent en entier dans chaque langue.
+- **« Ce soir »** lit la fiche Steam dans la langue du telephone : `latam` (espagnol d'Amerique latine : Mexique, Argentine, Colombie, es-419...), `tchinese` (zh-TW, zh-HK, zh-MO, ecriture Hant), `ukrainian`, `vietnamese`, `arabic` ; le slovaque et le slovene, que Steam ne propose pas, restent en anglais.
+- Tests : `TranslationsTest` (6 : memes cles, variables et sauts de ligne intacts, formes de pluriel de chaque langue, pas de texte reste en anglais, ecriture propre a chaque langue non latine, chinois traditionnel distinct du simplifie, espagnol latino sans « movil » ni « ordenador ») ; `TabsFitTest` et `MysteryTitleTest` etendus aux sept langues ; `TonightTest` (langue Steam, regions).
+
 ## Extension 2.136.0 -- 2026-12-19 (appli inchangee, 1.52.0)
 
 **GOG : un bouton lent a repondre n'est plus declare « bloque » avant sa reponse**

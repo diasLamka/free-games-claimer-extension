@@ -140,7 +140,8 @@ relecture par des natifs (le chinois traditionnel est tire du simplifie par Open
 Telegram/ntfy ne comprend que le francais et l'anglais, l'aide des autres langues garde donc ses mots anglais : une
 phrase qui sonne faux se corrige dans
 `_locales/<langue>/messages.json` (une langue = un fichier, memes cles que l'anglais ; `npm run check`
-refuse une cle manquante ou une variable $1 perdue).
+refuse une cle manquante ou une variable $1 perdue). **L'appli Android parle les memes dix-sept langues** (1.53.0, celle du
+telephone ; l'arabe y passe de droite a gauche) : voir `android/README.md`.
 
 **Les regles d'ecart** (2.128.0) : une note Steam minimale, le contenu adulte, des etiquettes a
 eviter -- coupees au depart, lues dans la fiche Steam du jeu (une requete, cinquante jeux). Un jeu ecarte

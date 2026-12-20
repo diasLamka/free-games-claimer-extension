@@ -25,7 +25,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Les cinq onglets du bas sur un telephone de 360 dp (un OPPO, le 2026-12-18) : « SOUHAI... » et « REGLAG... » etaient coupes.
- * Un nom d'onglet coupe ne se lit plus : chacun doit tenir en entier, dans les dix langues.
+ * Un nom d'onglet coupe ne se lit plus : chacun doit tenir en entier, dans les dix-sept langues (l'arabe se lit de droite a gauche).
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -67,7 +67,16 @@ class TabsFitTest {
     @Test @Config(qualifiers = "ru-xxxhdpi") fun russianTabsFit() = checkAllFit(1f)
     @Test @Config(qualifiers = "tr-xxxhdpi") fun turkishTabsFit() = checkAllFit(1f)
     @Test @Config(qualifiers = "zh-xxxhdpi") fun chineseTabsFit() = checkAllFit(1f)
+    @Test @Config(qualifiers = "b+es+419-xxxhdpi") fun latinAmericanSpanishTabsFit() = checkAllFit(1f)
+    @Test @Config(qualifiers = "b+zh+Hant-xxxhdpi") fun traditionalChineseTabsFit() = checkAllFit(1f)
+    @Test @Config(qualifiers = "uk-xxxhdpi") fun ukrainianTabsFit() = checkAllFit(1f)
+    @Test @Config(qualifiers = "sk-xxxhdpi") fun slovakTabsFit() = checkAllFit(1f)
+    @Test @Config(qualifiers = "sl-xxxhdpi") fun slovenianTabsFit() = checkAllFit(1f)
+    @Test @Config(qualifiers = "vi-xxxhdpi") fun vietnameseTabsFit() = checkAllFit(1f)
+    @Test @Config(qualifiers = "ar-xxxhdpi") fun arabicTabsFit() = checkAllFit(1f)
     @Test @Config(qualifiers = "fr-xxxhdpi") fun frenchTabsFitWithALargerFont() = checkAllFit(1.15f)
+    @Test @Config(qualifiers = "uk-xxxhdpi") fun ukrainianTabsFitWithALargerFont() = checkAllFit(1.15f)
+    @Test @Config(qualifiers = "vi-xxxhdpi") fun vietnameseTabsFitWithALargerFont() = checkAllFit(1.15f)
 
     /** « // BIENTOT GRATUIT SUR EPIC », avec son compteur et son [+], sur 360 dp : le titre de la section doit se lire en entier. */
     private fun checkSectionHeaderFits() {
@@ -95,4 +104,11 @@ class TabsFitTest {
     @Test @Config(qualifiers = "ru-xxxhdpi") fun russianSectionHeaderFits() = checkSectionHeaderFits()
     @Test @Config(qualifiers = "tr-xxxhdpi") fun turkishSectionHeaderFits() = checkSectionHeaderFits()
     @Test @Config(qualifiers = "zh-xxxhdpi") fun chineseSectionHeaderFits() = checkSectionHeaderFits()
+    @Test @Config(qualifiers = "b+es+419-xxxhdpi") fun latinAmericanSpanishSectionHeaderFits() = checkSectionHeaderFits()
+    @Test @Config(qualifiers = "b+zh+Hant-xxxhdpi") fun traditionalChineseSectionHeaderFits() = checkSectionHeaderFits()
+    @Test @Config(qualifiers = "uk-xxxhdpi") fun ukrainianSectionHeaderFits() = checkSectionHeaderFits()
+    @Test @Config(qualifiers = "sk-xxxhdpi") fun slovakSectionHeaderFits() = checkSectionHeaderFits()
+    @Test @Config(qualifiers = "sl-xxxhdpi") fun slovenianSectionHeaderFits() = checkSectionHeaderFits()
+    @Test @Config(qualifiers = "vi-xxxhdpi") fun vietnameseSectionHeaderFits() = checkSectionHeaderFits()
+    @Test @Config(qualifiers = "ar-xxxhdpi") fun arabicSectionHeaderFits() = checkSectionHeaderFits()
 }

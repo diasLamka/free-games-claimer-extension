@@ -62,8 +62,8 @@ android {
         applicationId = "io.github.diaslamka.freegames"
         minSdk = 26
         targetSdk = 36
-        versionCode = 73
-        versionName = "1.52.0"
+        versionCode = 74
+        versionName = "1.53.0"
         buildConfigField("String", "ENGINE_VERSION", "\"$engineVersion\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -103,7 +103,10 @@ android {
     }
 
     androidResources {
-        localeFilters += listOf("en", "fr", "de", "es", "it", "pt", "pl", "ru", "tr", "zh")
+        localeFilters += listOf(
+            "en", "fr", "de", "es", "it", "pt", "pl", "ru", "tr", "zh",
+            "b+es+419", "b+zh+Hant", "uk", "sk", "sl", "vi", "ar",
+        )
     }
 
     testOptions {
