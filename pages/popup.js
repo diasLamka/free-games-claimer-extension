@@ -87,7 +87,7 @@ import {
 import { KEY_TAUGHT, SURFACES, wouldAccept } from '../watch/teaching.js';
 import { KEY_SYNC_CODES } from '../watch/backup.js';
 import {
-  KEY_RELAY, DEFAULT_SERVER as RELAY_SERVER, readRelay, newSecret, newDeviceId, pairingCode, relayContext, maybeAlive, syncRelay,
+  KEY_RELAY, DEFAULT_SERVER as RELAY_SERVER, readRelay, newSecret, newDeviceId, pairingCode, relayContext, maybeAlive, shareSync, syncRelay,
 } from '../watch/relay.js';
 import qrcodegen from './vendor/qrcodegen.js';
 import { GUARD_SITES, guardScriptId } from '../watch/owned-guard.js';
@@ -4218,6 +4218,7 @@ function renderRelay(all) {
   foldSay('fold-relay', t(r ? 'relayOnSay' : 'relayOffSay'));
   relayWatch(Boolean(r && relayShowing));
   if (!r) return;
+  document.getElementById('relay-share').checked = r.share === true;
   if (relayShowing) drawRelayQr(pairingCode(r.secret, r.server));
   const lignes = [];
   if (r.pairedAt) lignes.push(t('relayPairedOn', shortDateTime(r.pairedAt)));
@@ -4278,6 +4279,18 @@ document.getElementById('relay-pair').addEventListener('click', async () => {
   relaySay('');
   renderRelay(await readAll());
   relayHello();
+});
+
+/* Le partage des souhaits et des marques (2.138.0) : coupe au depart, a cocher a part de l'association. Coche, un premier
+   envoi part tout de suite ; decoche, plus rien ne part ni n'est integre (le registre des heures reste, il ne dit rien). */
+document.getElementById('relay-share').addEventListener('change', async (e) => {
+  const on = e.target.checked;
+  const raw = (await api.storage.local.get(KEY_RELAY))[KEY_RELAY];
+  if (!readRelay(raw)) return;
+  await api.storage.local.set({ [KEY_RELAY]: { ...raw, share: on } });
+  if (on) {
+    try { await shareSync({ chrome: api, fetch: (u, i) => fetch(u, i), ctx: await relayContext(api), now: Date.now() }); } catch { /* le cycle suivant le fera */ }
+  }
 });
 
 document.getElementById('relay-copy').addEventListener('click', async () => {

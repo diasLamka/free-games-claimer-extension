@@ -2354,6 +2354,12 @@
   "relayIntro": {
     "message": "La app de Android y la extensión se dicen lo que consiguen: el que está encendido se queda el juego y el otro no lo reintenta. Cifrado de extremo a extremo, por ntfy — ningún servidor nuestro."
   },
+  "relayShareLabel": {
+    "message": "Compartir deseos y marcas de juego con el otro dispositivo"
+  },
+  "relayShareHint": {
+    "message": "Tus deseos escritos a mano y tus marcas de juego (Por probar, Jugando, Terminado, Abandonado, No es para mí) te acompañan entre la computadora y el celular, cifrados de extremo a extremo. Las notas y las listas importadas se quedan donde están. Actívalo también en la app: un dispositivo que lo tenga desactivado no envía nada e ignora lo que llega."
+  },
   "relayPair": {
     "message": "Vincular mi teléfono"
   },

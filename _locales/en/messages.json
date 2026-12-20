@@ -2354,6 +2354,12 @@
   "relayIntro": {
     "message": "The Android app and the extension tell each other what they claim: whichever is on takes the game, the other never retries it. End-to-end encrypted, through ntfy — no server of ours."
   },
+  "relayShareLabel": {
+    "message": "Share wishes and game marks with the other device"
+  },
+  "relayShareHint": {
+    "message": "Your hand-typed wishes and your game marks (To try, Playing, Finished, Dropped, Not for me) follow you between the PC and the phone, end-to-end encrypted. Notes and imported lists stay where they are. Turn it on in the app too: a device with it off sends nothing and ignores what arrives."
+  },
   "relayPair": {
     "message": "Pair my phone"
   },

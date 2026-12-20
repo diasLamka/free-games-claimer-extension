@@ -1,0 +1,698 @@
+{
+ "_note": "Vecteurs communs de la bibliotheque commune (2.138.0) : l'extension (test/shared-library.test.mjs) et l'appli (SharedLibraryTest.kt) rejouent les memes scenarios. Les instants sont NOW + rang.",
+ "now": 1790000000000,
+ "reconcile": [
+  {
+   "name": "premier passage : chaque element est vu maintenant, un instant par element (souhaits dans l'ordre de la liste, puis marques par cle)",
+   "shared": null,
+   "wishes": [
+    {
+     "title": "Hollow Knight: Silksong",
+     "key": "hollow knight silksong"
+    },
+    {
+     "title": "Hades II",
+     "key": "hades ii"
+    }
+   ],
+   "annotations": {
+    "steam:1145360": {
+     "status": "playing",
+     "note": "x"
+    },
+    "epic:foo": {
+     "status": "none",
+     "note": "y"
+    },
+    "gog:bar": {
+     "status": "toTry"
+    }
+   },
+   "now": 1790000000000,
+   "changed": 4,
+   "expect": {
+    "wishes": {
+     "hollow knight silksong": {
+      "t": "Hollow Knight: Silksong",
+      "at": 1790000000000
+     },
+     "hades ii": {
+      "t": "Hades II",
+      "at": 1790000000001
+     }
+    },
+    "marks": {
+     "gog:bar": {
+      "s": "toTry",
+      "at": 1790000000002
+     },
+     "steam:1145360": {
+      "s": "playing",
+      "at": 1790000000003
+     }
+    }
+   }
+  },
+  {
+   "name": "deuxieme passage, rien n'a bouge : rien ne change",
+   "shared": {
+    "wishes": {
+     "hollow knight silksong": {
+      "t": "Hollow Knight: Silksong",
+      "at": 1790000000000
+     },
+     "hades ii": {
+      "t": "Hades II",
+      "at": 1790000000001
+     }
+    },
+    "marks": {
+     "gog:bar": {
+      "s": "toTry",
+      "at": 1790000000002
+     },
+     "steam:1145360": {
+      "s": "playing",
+      "at": 1790000000003
+     }
+    }
+   },
+   "wishes": [
+    {
+     "title": "Hades II",
+     "key": "hades ii"
+    },
+    {
+     "title": "Hollow Knight: Silksong",
+     "key": "hollow knight silksong"
+    }
+   ],
+   "annotations": {
+    "steam:1145360": {
+     "status": "playing",
+     "note": "autre"
+    },
+    "gog:bar": {
+     "status": "toTry"
+    }
+   },
+   "now": 1790000001000,
+   "changed": 0,
+   "expect": {
+    "wishes": {
+     "hollow knight silksong": {
+      "t": "Hollow Knight: Silksong",
+      "at": 1790000000000
+     },
+     "hades ii": {
+      "t": "Hades II",
+      "at": 1790000000001
+     }
+    },
+    "marks": {
+     "gog:bar": {
+      "s": "toTry",
+      "at": 1790000000002
+     },
+     "steam:1145360": {
+      "s": "playing",
+      "at": 1790000000003
+     }
+    }
+   }
+  },
+  {
+   "name": "un souhait retire devient une pierre tombale, un etat change prend l'heure du passage, une marque retiree devient « none »",
+   "shared": {
+    "wishes": {
+     "hollow knight silksong": {
+      "t": "Hollow Knight: Silksong",
+      "at": 1790000000000
+     },
+     "hades ii": {
+      "t": "Hades II",
+      "at": 1790000000001
+     }
+    },
+    "marks": {
+     "gog:bar": {
+      "s": "toTry",
+      "at": 1790000000002
+     },
+     "steam:1145360": {
+      "s": "playing",
+      "at": 1790000000003
+     }
+    }
+   },
+   "wishes": [
+    {
+     "title": "Hades II",
+     "key": "hades ii"
+    }
+   ],
+   "annotations": {
+    "steam:1145360": {
+     "status": "done"
+    }
+   },
+   "now": 1790000001000,
+   "changed": 3,
+   "expect": {
+    "wishes": {
+     "hollow knight silksong": {
+      "t": "Hollow Knight: Silksong",
+      "at": 1790000001000,
+      "del": 1
+     },
+     "hades ii": {
+      "t": "Hades II",
+      "at": 1790000000001
+     }
+    },
+    "marks": {
+     "gog:bar": {
+      "s": "none",
+      "at": 1790000001002
+     },
+     "steam:1145360": {
+      "s": "done",
+      "at": 1790000001001
+     }
+    }
+   }
+  },
+  {
+   "name": "un souhait retire puis saisi de nouveau revit avec l'heure du passage",
+   "shared": {
+    "wishes": {
+     "hades ii": {
+      "t": "Hades II",
+      "at": 1790000000000,
+      "del": 1
+     }
+    },
+    "marks": {}
+   },
+   "wishes": [
+    {
+     "title": "Hades II",
+     "key": "hades ii"
+    }
+   ],
+   "annotations": {},
+   "now": 1790000000500,
+   "changed": 1,
+   "expect": {
+    "wishes": {
+     "hades ii": {
+      "t": "Hades II",
+      "at": 1790000000500
+     }
+    },
+    "marks": {}
+   }
+  },
+  {
+   "name": "une pierre tombale de plus de trente jours s'oublie",
+   "shared": {
+    "wishes": {
+     "hades ii": {
+      "t": "Hades II",
+      "at": 1787321600000,
+      "del": 1
+     },
+     "vieux": {
+      "t": "Vieux",
+      "at": 1787494400000,
+      "del": 1
+     }
+    },
+    "marks": {
+     "epic:x": {
+      "s": "none",
+      "at": 1787321600000
+     },
+     "epic:y": {
+      "s": "none",
+      "at": 1787494400000
+     }
+    }
+   },
+   "wishes": [],
+   "annotations": {},
+   "now": 1790000000000,
+   "changed": 0,
+   "expect": {
+    "wishes": {
+     "vieux": {
+      "t": "Vieux",
+      "at": 1787494400000,
+      "del": 1
+     }
+    },
+    "marks": {
+     "epic:y": {
+      "s": "none",
+      "at": 1787494400000
+     }
+    }
+   }
+  }
+ ],
+ "apply": [
+  {
+   "name": "un appareil vide recoit tout : les souhaits en tete de liste dans l'ordre d'arrivee, les marques",
+   "shared": null,
+   "wishes": [],
+   "annotations": {},
+   "libs": [
+    {
+     "w": [
+      [
+       "Hollow Knight: Silksong",
+       1789999995000
+      ],
+      [
+       "Hades II",
+       1789999996000
+      ]
+     ],
+     "m": [
+      [
+       "steam:1145360",
+       "playing",
+       1789999997000
+      ],
+      [
+       "gog:bar",
+       "toTry",
+       1789999998000
+      ]
+     ]
+    }
+   ],
+   "expect": {
+    "wishTitles": [
+     "Hades II",
+     "Hollow Knight: Silksong"
+    ],
+    "annotations": {
+     "steam:1145360": {
+      "status": "playing",
+      "note": ""
+     },
+     "gog:bar": {
+      "status": "toTry",
+      "note": ""
+     }
+    },
+    "added": 2,
+    "removed": 0,
+    "marksSet": 2,
+    "shared": {
+     "wishes": {
+      "hollow knight silksong": {
+       "t": "Hollow Knight: Silksong",
+       "at": 1789999995000
+      },
+      "hades ii": {
+       "t": "Hades II",
+       "at": 1789999996000
+      }
+     },
+     "marks": {
+      "steam:1145360": {
+       "s": "playing",
+       "at": 1789999997000
+      },
+      "gog:bar": {
+       "s": "toTry",
+       "at": 1789999998000
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "le plus recent gagne : un retrait plus ancien que ce qu'on sait est ignore, un plus recent s'applique",
+   "shared": {
+    "wishes": {
+     "hades ii": {
+      "t": "Hades II",
+      "at": 1789999999000
+     }
+    },
+    "marks": {}
+   },
+   "wishes": [
+    {
+     "title": "Hades II",
+     "key": "hades ii"
+    }
+   ],
+   "annotations": {},
+   "libs": [
+    {
+     "w": [
+      [
+       "Hades II",
+       1789999995000,
+       1
+      ]
+     ],
+     "m": []
+    },
+    {
+     "w": [
+      [
+       "hades ii",
+       1789999999500,
+       1
+      ]
+     ],
+     "m": []
+    }
+   ],
+   "expect": {
+    "wishTitles": [],
+    "annotations": {},
+    "added": 0,
+    "removed": 1,
+    "marksSet": 0,
+    "shared": {
+     "wishes": {
+      "hades ii": {
+       "t": "hades ii",
+       "at": 1789999999500,
+       "del": 1
+      }
+     },
+     "marks": {}
+    }
+   }
+  },
+  {
+   "name": "un ajout plus ancien que le retrait connu est ignore",
+   "shared": {
+    "wishes": {
+     "hades ii": {
+      "t": "Hades II",
+      "at": 1789999999000,
+      "del": 1
+     }
+    },
+    "marks": {}
+   },
+   "wishes": [],
+   "annotations": {},
+   "libs": [
+    {
+     "w": [
+      [
+       "Hades II",
+       1789999998000
+      ]
+     ],
+     "m": []
+    }
+   ],
+   "expect": {
+    "wishTitles": [],
+    "annotations": {},
+    "added": 0,
+    "removed": 0,
+    "marksSet": 0,
+    "shared": {
+     "wishes": {
+      "hades ii": {
+       "t": "Hades II",
+       "at": 1789999999000,
+       "del": 1
+      }
+     },
+     "marks": {}
+    }
+   }
+  },
+  {
+   "name": "un instant dans le futur est ramene a maintenant plus cinq minutes",
+   "shared": null,
+   "wishes": [],
+   "annotations": {},
+   "libs": [
+    {
+     "w": [
+      [
+       "Hades II",
+       1790003600000
+      ]
+     ],
+     "m": [
+      [
+       "steam:7",
+       "done",
+       1790003600000
+      ]
+     ]
+    }
+   ],
+   "expect": {
+    "wishTitles": [
+     "Hades II"
+    ],
+    "annotations": {
+     "steam:7": {
+      "status": "done",
+      "note": ""
+     }
+    },
+    "added": 1,
+    "removed": 0,
+    "marksSet": 1,
+    "shared": {
+     "wishes": {
+      "hades ii": {
+       "t": "Hades II",
+       "at": 1790000300000
+      }
+     },
+     "marks": {
+      "steam:7": {
+       "s": "done",
+       "at": 1790000300000
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "une note n'est jamais touchee : l'etat change, la note reste, meme quand l'etat redevient « none »",
+   "shared": {
+    "wishes": {},
+    "marks": {
+     "steam:1": {
+      "s": "toTry",
+      "at": 1789999991000
+     },
+     "steam:2": {
+      "s": "playing",
+      "at": 1789999991000
+     }
+    }
+   },
+   "wishes": [],
+   "annotations": {
+    "steam:1": {
+     "status": "toTry",
+     "note": "a garder"
+    },
+    "steam:2": {
+     "status": "playing",
+     "note": "aussi"
+    }
+   },
+   "libs": [
+    {
+     "w": [],
+     "m": [
+      [
+       "steam:1",
+       "done",
+       1789999999900
+      ],
+      [
+       "steam:2",
+       "none",
+       1789999999900
+      ]
+     ]
+    }
+   ],
+   "expect": {
+    "wishTitles": [],
+    "annotations": {
+     "steam:1": {
+      "status": "done",
+      "note": "a garder"
+     },
+     "steam:2": {
+      "status": "none",
+      "note": "aussi"
+     }
+    },
+    "added": 0,
+    "removed": 0,
+    "marksSet": 2,
+    "shared": {
+     "wishes": {},
+     "marks": {
+      "steam:1": {
+       "s": "done",
+       "at": 1789999999900
+      },
+      "steam:2": {
+       "s": "none",
+       "at": 1789999999900
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "un etat « none » sans note retire l'entree",
+   "shared": {
+    "wishes": {},
+    "marks": {
+     "steam:3": {
+      "s": "toTry",
+      "at": 1789999991000
+     }
+    }
+   },
+   "wishes": [],
+   "annotations": {
+    "steam:3": {
+     "status": "toTry",
+     "note": ""
+    }
+   },
+   "libs": [
+    {
+     "w": [],
+     "m": [
+      [
+       "steam:3",
+       "none",
+       1789999999900
+      ]
+     ]
+    }
+   ],
+   "expect": {
+    "wishTitles": [],
+    "annotations": {},
+    "added": 0,
+    "removed": 0,
+    "marksSet": 1,
+    "shared": {
+     "wishes": {},
+     "marks": {
+      "steam:3": {
+       "s": "none",
+       "at": 1789999999900
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "ce qui est mal forme est ignore, le reste passe",
+   "shared": null,
+   "wishes": [],
+   "annotations": {},
+   "libs": [
+    {
+     "w": [
+      [
+       "",
+       1789999999900
+      ],
+      [
+       7,
+       1789999999900
+      ],
+      [
+       "Titre sans heure"
+      ],
+      [
+       "Hades II",
+       "hier"
+      ],
+      "pas un tableau",
+      [
+       "Bon souhait",
+       1789999999900
+      ]
+     ],
+     "m": [
+      [
+       "pas de deux points",
+       "done",
+       1789999999900
+      ],
+      [
+       "steam:1",
+       "inconnu",
+       1789999999900
+      ],
+      [
+       "steam:2",
+       "done",
+       "hier"
+      ],
+      [
+       "steam:3",
+       "done",
+       1789999999900
+      ],
+      "x"
+     ]
+    },
+    null,
+    {
+     "w": "non",
+     "m": 5
+    }
+   ],
+   "expect": {
+    "wishTitles": [
+     "Bon souhait"
+    ],
+    "annotations": {
+     "steam:3": {
+      "status": "done",
+      "note": ""
+     }
+    },
+    "added": 1,
+    "removed": 0,
+    "marksSet": 1,
+    "shared": {
+     "wishes": {
+      "bon souhait": {
+       "t": "Bon souhait",
+       "at": 1789999999900
+      }
+     },
+     "marks": {
+      "steam:3": {
+       "s": "done",
+       "at": 1789999999900
+      }
+     }
+    }
+   }
+  }
+ ]
+}

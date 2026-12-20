@@ -2354,6 +2354,12 @@
   "relayIntro": {
     "message": "Android uygulaması ve eklenti birbirine ne aldıklarını söyler: hangisi açıksa oyunu o alır, diğeri asla yeniden denemez. Uçtan uca şifreli, ntfy üzerinden — bizim sunucumuz yok."
   },
+  "relayShareLabel": {
+    "message": "İstekleri ve oyun işaretlerini diğer cihazla paylaş"
+  },
+  "relayShareHint": {
+    "message": "Elle yazdığın istekler ve oyun işaretlerin (Denenecek, Oynanıyor, Bitirildi, Bırakıldı, Bana göre değil) bilgisayar ile telefon arasında uçtan uca şifreli olarak seninle gelir. Notlar ve içe aktarılan listeler olduğu yerde kalır. Uygulamada da aç: kapalı olan cihaz hiçbir şey göndermez ve gelenleri yok sayar."
+  },
   "relayPair": {
     "message": "Telefonumu eşleştir"
   },

@@ -30,6 +30,9 @@
 
 import { KEY_LIBRARY, enrich, libraryKey, makeEntry, mergeEntry } from './library.js';
 import { normaliseTitle } from './offer.js';
+import { KEY_WISHLIST } from './wishlist.js';
+import { KEY_ANNOTATIONS } from './annotations.js';
+import { KEY_SHARED, applyIncoming, markSent, pending, readShared, reconcile } from './shared-library.js';
 
 /** L'etat du relais. Ecrit par le popup (association) et le worker (lecture). */
 export const KEY_RELAY = 'veille:relais';
@@ -39,7 +42,8 @@ export const CODE_PREFIX = 'FGC1-';
 export const ENVELOPE_PREFIX = 'fgc1.';
 export const VERSION = 1;
 
-export const TYPES = Object.freeze({ CLAIMED: 'claimed', LOCK: 'lock', ALIVE: 'alive', HELP: 'help' });
+/* `lib` (2.138.0) : les souhaits et les marques, quand le partage est coche des deux cotes (watch/shared-library.js). */
+export const TYPES = Object.freeze({ CLAIMED: 'claimed', LOCK: 'lock', ALIVE: 'alive', HELP: 'help', LIB: 'lib' });
 export const ROLES = Object.freeze({ PC: 'pc', PHONE: 'phone' });
 
 /** Un verrou plus long que ceci est ignore : une reclamation dure cinq minutes au plus. */
@@ -360,6 +364,8 @@ export function readRelay(raw) {
     pairedAt: typeof raw.pairedAt === 'number' ? raw.pairedAt : null,
     since: typeof raw.since === 'string' && /^[A-Za-z0-9]{1,32}$/.test(raw.since) ? raw.since : null,
     lastAlive: typeof raw.lastAlive === 'number' ? raw.lastAlive : null,
+    /* Le partage des souhaits et des marques : coupe au depart, a cocher a part (2.138.0). */
+    share: raw.share === true,
     lastSync: typeof raw.lastSync === 'number' ? raw.lastSync : null,
     lastError: typeof raw.lastError === 'string' ? raw.lastError.slice(0, 200) : null,
     peer: raw.peer && typeof raw.peer === 'object' ? raw.peer : null,
@@ -496,7 +502,22 @@ export async function syncRelay({ chrome, fetch: fetchImpl, now, record = () => 
   await patchRelay(chrome, {
     since: p.last, lastSync: now, lastError: null, locks: r.state.locks, peer: r.state.peer || cfg.peer, help: r.state.help,
   });
-  return { held: heldKeys(r.state, now), library, ctx, help: r.helped.map((k) => ({ key: k, ...r.state.help[k] })) };
+  /* Les souhaits et les marques de l'autre (2.138.0), seulement si CE cote a coche le partage. Une panne ici n'arrete rien. */
+  let shared = null;
+  if (cfg.share) {
+    const libs = ouverts.filter((m) => m && m.type === TYPES.LIB && m.v === VERSION && m.dev !== cfg.dev && typeof m.ts === 'number'
+      && now - m.ts <= MAX_AGE_MS && m.ts - now <= 5 * 60 * 1000 && m.lib && typeof m.lib === 'object').map((m) => m.lib);
+    if (libs.length) {
+      try {
+        shared = await applyIncoming({ chrome, libs, now, normalise: normaliseTitle });
+        const n = shared.addedWishes + shared.removedWishes + shared.marksSet;
+        if (n) record('info', `relais : ${shared.addedWishes} souhait(s) ajoute(s), ${shared.removedWishes} retire(s), ${shared.marksSet} marque(s) venus de l'autre appareil`);
+      } catch (e) {
+        record('warn', `relais : souhaits et marques de l'autre appareil non integres -- ${(e && e.message) || e}`);
+      }
+    }
+  }
+  return { held: heldKeys(r.state, now), library, ctx, help: r.helped.map((k) => ({ key: k, ...r.state.help[k] })), shared };
 }
 
 /** Publie un message du relais ; une panne est notee, jamais propagee. */
@@ -528,4 +549,39 @@ export async function maybeAlive({ chrome, fetch: fetchImpl, ctx, now, library, 
   if (r.ok) await patchRelay(chrome, { lastAlive: now });
   else record('warn', `relais : signe de vie refuse (${r.status || r.note || '?'})`);
   return r.ok;
+}
+
+/**
+ * Envoie les souhaits et les marques qui ont change (2.138.0), si le partage est coche. Reconcilie d'abord ce que l'appareil
+ * a MAINTENANT avec le registre des heures, puis envoie par paquets (huit au plus par passage : le reste part au suivant). Un
+ * paquet refuse arrete l'envoi SANS avancer le repere : il repartira. Rend { sent, left } ou null sans partage.
+ */
+export async function shareSync({ chrome, fetch: fetchImpl, ctx, now, record = () => {} }) {
+  if (!ctx || !ctx.cfg.share) return null;
+  try {
+    const raw = await chrome.storage.local.get([KEY_WISHLIST, KEY_ANNOTATIONS, KEY_SHARED]);
+    const r = reconcile(raw[KEY_SHARED], { wishes: raw[KEY_WISHLIST], annotations: raw[KEY_ANNOTATIONS] }, now);
+    const p = pending(r.shared);
+    let sent = 0;
+    let last = readShared(r.shared).sentAt;
+    for (const b of p.batches) {
+      const m = { ...message({ type: TYPES.LIB, dev: ctx.cfg.dev, role: ROLES.PC, now, games: [] }), lib: b.lib };
+      const envelope = await seal(m, ctx);
+      if (envelope.length > MAX_ENVELOPE) { record('warn', 'relais : un paquet de souhaits et de marques est trop gros, abandonne'); break; }
+      const pub = await publish({ fetch: fetchImpl, server: ctx.cfg.server, topic: ctx.topic, envelope });
+      if (!pub.ok) {
+        record('warn', `relais : envoi des souhaits et des marques refuse (${pub.status || pub.note || '?'})`);
+        await patchRelay(chrome, { lastError: `envoi ${pub.status || pub.note || '?'}` });
+        break;
+      }
+      sent++;
+      last = b.last;
+    }
+    const complete = p.complete && sent === p.batches.length;
+    await chrome.storage.local.set({ [KEY_SHARED]: markSent(r.shared, last, complete, now) });
+    return { sent, left: p.batches.length - sent };
+  } catch (e) {
+    record('warn', `relais : envoi des souhaits et des marques impossible -- ${(e && e.message) || e}`);
+    return null;
+  }
 }

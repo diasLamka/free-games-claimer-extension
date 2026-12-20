@@ -150,6 +150,11 @@ ignorance (fiche absente, trop peu d'avis, panne de Steam) (`watch/steam-facts.j
 **Les jeux qui declarent de l'IA generative** (2.137.0) s'ecartent de la meme facon : la declaration n'est que
 sur la page du jeu, lue une page par jeu (dix par passage au plus, une fois par mois), et seulement si la case est cochee.
 
+**Les souhaits et les marques suivent d'un appareil a l'autre** (2.138.0) : une fois le telephone associe, une case a part
+(coupee au depart, a cocher des deux cotes) fait voyager vos souhaits saisis a la main et vos marques de jeu (a essayer, en
+cours, fini, abandonne, pas pour moi), chiffres de bout en bout par le relais. Le dernier qui a modifie gagne, un souhait retire
+ne revient pas ; les notes et les listes importees restent ou elles sont (`watch/shared-library.js`).
+
 ## Le moteur est genere
 
 `content/free-games-claimer.js` **ne s'edite pas a la main**. Il est produit a

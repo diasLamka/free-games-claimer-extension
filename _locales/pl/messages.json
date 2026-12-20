@@ -2354,6 +2354,12 @@
   "relayIntro": {
     "message": "Aplikacja na Androida i rozszerzenie mówią sobie nawzajem, co odbierają: ta, która jest włączona, bierze grę, druga nigdy nie próbuje ponownie. Szyfrowanie end-to-end, przez ntfy — bez naszego serwera."
   },
+  "relayShareLabel": {
+    "message": "Udostępniaj życzenia i oznaczenia gier drugiemu urządzeniu"
+  },
+  "relayShareHint": {
+    "message": "Twoje ręcznie wpisane życzenia i oznaczenia gier (Do wypróbowania, W trakcie gry, Ukończone, Porzucone, Nie dla mnie) podążają za tobą między komputerem a telefonem, szyfrowane end-to-end. Notatki i zaimportowane listy zostają tam, gdzie są. Włącz to także w aplikacji: urządzenie z wyłączoną opcją niczego nie wysyła i ignoruje to, co przychodzi."
+  },
   "relayPair": {
     "message": "Sparuj mój telefon"
   },

@@ -2354,6 +2354,12 @@
   "relayIntro": {
     "message": "L'appli Android et l'extension se disent ce qu'elles récupèrent : celui qui est allumé prend le jeu, l'autre ne le retente pas. Chiffré de bout en bout, par ntfy — aucun serveur à nous."
   },
+  "relayShareLabel": {
+    "message": "Partager souhaits et marques avec l’autre appareil"
+  },
+  "relayShareHint": {
+    "message": "Vos souhaits saisis à la main et vos marques de jeu (À essayer, En cours, Fini, Abandonné, Pas pour moi) vous suivent entre le PC et le téléphone, chiffrés de bout en bout. Les notes et les listes importées restent où elles sont. À activer aussi dans l’appli : un appareil qui l’a coupé n’envoie rien et ignore ce qui arrive."
+  },
   "relayPair": {
     "message": "Associer mon téléphone"
   },

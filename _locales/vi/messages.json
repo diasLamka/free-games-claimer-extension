@@ -2354,6 +2354,12 @@
   "relayIntro": {
     "message": "Ứng dụng Android và tiện ích báo cho nhau biết mình nhận gì: bên nào đang bật sẽ nhận trò, bên kia không thử lại. Mã hóa đầu cuối, qua ntfy — không có máy chủ của chúng tôi."
   },
+  "relayShareLabel": {
+    "message": "Chia sẻ mong muốn và dấu game với thiết bị kia"
+  },
+  "relayShareHint": {
+    "message": "Mong muốn bạn tự nhập và dấu game (Muốn thử, Đang chơi, Đã xong, Đã bỏ, Không dành cho tôi) đi theo bạn giữa máy tính và điện thoại, mã hóa đầu cuối. Ghi chú và danh sách nhập vào vẫn ở nguyên chỗ. Hãy bật cả trong ứng dụng: thiết bị đang tắt sẽ không gửi gì và bỏ qua những gì nhận được."
+  },
   "relayPair": {
     "message": "Ghép nối điện thoại của tôi"
   },

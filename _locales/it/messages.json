@@ -2354,6 +2354,12 @@
   "relayIntro": {
     "message": "L'app Android e l'estensione si dicono a vicenda cosa riscattano: quella accesa prende il gioco, l'altra non lo ritenta mai. Cifrato end-to-end, tramite ntfy: nessun nostro server."
   },
+  "relayShareLabel": {
+    "message": "Condividi desideri e segni dei giochi con l’altro dispositivo"
+  },
+  "relayShareHint": {
+    "message": "I tuoi desideri scritti a mano e i segni sui giochi (Da provare, In corso, Finito, Abbandonato, Non fa per me) ti seguono tra PC e telefono, cifrati end-to-end. Le note e le liste importate restano dove sono. Attivalo anche nell’app: un dispositivo che lo ha disattivato non invia nulla e ignora ciò che arriva."
+  },
   "relayPair": {
     "message": "Abbina il mio telefono"
   },

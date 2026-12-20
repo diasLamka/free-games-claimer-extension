@@ -2354,6 +2354,12 @@
   "relayIntro": {
     "message": "Aplikácia pre Android a rozšírenie si navzájom hovoria, čo získavajú: ktoré je zapnuté, to hru získa, druhé ju už nikdy nezopakuje. Koncové šifrovanie cez ntfy — bez nášho servera."
   },
+  "relayShareLabel": {
+    "message": "Zdieľať priania a značky hier s druhým zariadením"
+  },
+  "relayShareHint": {
+    "message": "Vaše ručne zadané priania a značky hier (Vyskúšať, Hrám, Dohrané, Zahodené, Nie pre mňa) vás sprevádzajú medzi počítačom a telefónom, s koncovým šifrovaním. Poznámky a importované zoznamy zostávajú, kde sú. Zapnite to aj v aplikácii: zariadenie s vypnutou voľbou nič neodosiela a ignoruje, čo prichádza."
+  },
   "relayPair": {
     "message": "Spárovať môj telefón"
   },

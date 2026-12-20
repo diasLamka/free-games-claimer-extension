@@ -65,7 +65,47 @@ Un message chiffre pour un autre sujet ne s'ouvre pas ici. Le clair :
   propre session -- rien n'est resolu a distance. Le PC qui la recoit efface
   le recul de ces offres : il les tente a son cycle suivant.
 
+- `lib` (2.138.0 / appli 1.55.0) : les souhaits et les marques de jeu, quand
+  le partage est coche (voir plus bas). Le clair porte un champ `lib` :
+
+      "lib": { "w": [ ["Hades II", 1790000000000], ["Vieux jeu", 1790000000100, 1] ],
+               "m": [ ["steam:1145360", "playing", 1790000000200] ] }
+
+  `w` : un souhait, `[titre tel que saisi, instant, 1 si retire]` ; `m` : une
+  marque, `[cle, etat, instant]` (la cle `magasin:identifiant` des annotations ;
+  l'etat : `toTry`, `playing`, `done`, `dropped`, `notForMe`, ou `none`).
+  `games` reste vide.
+
 Un type inconnu est ignore : un appareil plus ancien ne casse pas.
+
+## Le partage des souhaits et des marques (2.138.0)
+
+Les souhaits saisis a la main et les marques de jeu suivent l'utilisateur entre
+le PC et le telephone. **Coupe au depart, a cocher a part** des deux cotes (le
+reglage `share` du relais, « Partager souhaits et marques avec l'autre
+appareil ») : l'association existait avant ce partage, et la lier a une donnee
+que personne n'avait accepte de partager changerait la promesse. Un appareil
+dont la case est decochee n'envoie rien et ignore les messages `lib`.
+
+- **Ce qui voyage** : le titre d'un souhait (tel que saisi), la cle et l'etat
+  d'une marque. **Jamais** une note (texte libre : elle reste sur l'appareil),
+  ni une liste importee de Steam ou de GOG (ce sont les comptes de CET appareil).
+- **La fusion** : le dernier qui a parle gagne, element par element. Les
+  donnees n'ont pas d'heure de modification, donc chaque appareil tient un
+  registre (`veille:partage`, local, jamais dans une sauvegarde) de l'heure a
+  laquelle il a vu chaque element changer ; au passage de la veille il le met au
+  niveau de ce qu'il a MAINTENANT (un souhait absent qui y figurait vivant est un
+  retrait, un etat different est un changement). Un retrait est une pierre
+  tombale (`1` en troisieme champ), gardee trente jours, sans quoi l'appareil
+  qui n'a pas vu le retrait renverrait le souhait. Un instant plus avance que
+  maintenant + 5 minutes est ramene a cette valeur.
+- **L'envoi** : ce qui est plus recent que le dernier repere envoye, du plus
+  ancien au plus recent, par paquets dont le clair tient sous 2 800 octets (huit
+  paquets au plus par passage ; le reste part au suivant). Un paquet refuse
+  n'avance pas le repere. Toutes les six heures, apres un envoi complet, tout
+  repart : c'est ce qui rattrape un appareil reste eteint plus de douze heures.
+- **Le vecteur commun** : `test/fixtures/partage.json`, rejoue par
+  `test/shared-library.test.mjs` et par `SharedLibraryTest.kt`.
 
 ## Le lien de l'appli
 
@@ -112,3 +152,5 @@ secret des deux cotes ; l'autre appareil cesse d'etre lu.
 
 Le nom du sujet, l'heure et la taille des messages, l'adresse IP de chaque
 appareil. Pas les titres, pas les magasins, pas les dates : tout est chiffre.
+Le partage des souhaits ne change rien a cette liste : les titres de souhaits
+voyagent dans le corps chiffre, jamais autrement.

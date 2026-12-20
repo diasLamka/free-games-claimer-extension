@@ -2354,6 +2354,12 @@
   "relayIntro": {
     "message": "O app Android e a extensão contam um ao outro o que resgatam: o que estiver ligado pega o jogo, e o outro nunca tenta de novo. Criptografado de ponta a ponta, via ntfy — nenhum servidor nosso."
   },
+  "relayShareLabel": {
+    "message": "Compartilhar desejos e marcas de jogos com o outro dispositivo"
+  },
+  "relayShareHint": {
+    "message": "Seus desejos digitados à mão e suas marcas de jogos (Para experimentar, Jogando, Terminado, Abandonado, Não é para mim) acompanham você entre o PC e o celular, criptografados de ponta a ponta. As notas e as listas importadas ficam onde estão. Ative também no app: um dispositivo com a opção desligada não envia nada e ignora o que chega."
+  },
   "relayPair": {
     "message": "Parear meu celular"
   },

@@ -4,6 +4,21 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.138.0 -- 2026-12-20 (appli inchangee, 1.54.0)
+
+**La bibliotheque commune PC / telephone : vos souhaits et vos marques de jeu vous suivent d'un appareil a l'autre**
+
+Le relais ne portait que les jeux obtenus. Un souhait saisi sur le PC n'existait pas sur le telephone, et un jeu marque « fini » ici restait « a essayer » la-bas. Un nouveau type de message, `lib`, les fait voyager -- dans l'enveloppe chiffree de bout en bout, comme le reste.
+
+- **Popup > Relais avec le telephone > « Partager souhaits et marques avec l'autre appareil »** : COUPE au depart, a cocher a part de l'association -- elle existait avant ce partage, et la lier a une donnee que personne n'avait accepte de partager aurait change la promesse. Un appareil dont la case est decochee n'envoie rien et ignore ce qui arrive. Cocher envoie tout de suite un premier lot.
+- **Ce qui voyage** : le titre des souhaits saisis a la main, et la cle et l'etat de chaque marque (a essayer, en cours, fini, abandonne, pas pour moi). **Jamais une note** (texte libre, elle reste sur l'appareil), jamais une liste importee de Steam ou de GOG (ce sont les comptes de CET appareil).
+- **Le dernier qui a modifie gagne, element par element** (`watch/shared-library.js`). Les donnees n'ont pas d'heure de modification : chaque appareil tient un petit registre local (`veille:partage`, jamais dans une sauvegarde) de l'heure a laquelle il a vu chaque element changer, mis au niveau de la realite a chaque passage de la veille. Un souhait retire laisse une pierre tombale de trente jours : sans elle, l'appareil qui n'a pas vu le retrait renverrait le souhait et le ressusciterait. Un instant plus avance que cinq minutes dans le futur (horloge de l'autre appareil) est ramene a cette borne.
+- **Par paquets, sans rien perdre** : ce qui a change depuis le dernier envoi part du plus ancien au plus recent, par messages dont le clair tient sous 2 800 octets (huit au plus par passage, le reste au suivant) ; un envoi refuse n'avance pas le repere et repart. Toutes les six heures, apres un envoi complet, tout repart : ntfy.sh ne garde les messages que douze heures, et c'est ce qui rattrape un appareil reste eteint.
+- **Le protocole** est decrit dans `docs/specs/2026-09-26-relais-design.md` ; le vecteur commun des deux cotes est `test/fixtures/partage.json`. Un appareil plus ancien ignore le type `lib` (un type inconnu est ignore).
+- **Deux textes dans les dix-sept langues** (`relayShareLabel`, `relayShareHint`), traduits a la machine pour les langues ajoutees depuis la 2.130.0, sans relecture par un natif.
+- Tests : `test/shared-library.test.mjs` (30 : les vecteurs communs, l'idempotence, un instant par element, les paquets, le repere, le renvoi toutes les six heures, deux appareils qui se parlent a travers un faux ntfy -- ajout, retrait qui ne revient pas, case decochee, note qui ne voyage pas, paquet refuse, message de soi-meme, trop vieux ou de l'avenir).
+- **Cote appli** : le meme partage suivra dans la 1.55.0 ; d'ici la, la case reste sans effet sur le telephone (il ignore le type `lib`).
+
 ## Appli 1.54.0 -- 2026-12-20 (extension 2.137.0)
 
 **La regle « IA generative » sur le telephone : les jeux dont la page Steam declare de l'IA restent sur l'accueil, avec leur motif, et se prennent d'un geste**

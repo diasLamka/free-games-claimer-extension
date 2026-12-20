@@ -2354,6 +2354,12 @@
   "relayIntro": {
     "message": "Aplikacija za Android in razširitev drug drugemu povesta, kaj prevzemata: kdor je vklopljen, igro prevzame, drugi je ne poskuša več. Šifrirano od konca do konca, prek ntfy — brez našega strežnika."
   },
+  "relayShareLabel": {
+    "message": "Deli želje in oznake iger z drugo napravo"
+  },
+  "relayShareHint": {
+    "message": "Vaše ročno vnesene želje in oznake iger (Za preizkus, Igram, Dokončano, Opuščeno, Ni zame) vas spremljajo med računalnikom in telefonom, s šifriranjem od konca do konca. Opombe in uvožene sezname ostanejo tam, kjer so. Vklopite to tudi v aplikaciji: naprava z izklopljeno možnostjo ničesar ne pošilja in prezre, kar prispe."
+  },
   "relayPair": {
     "message": "Seznani moj telefon"
   },

@@ -2354,6 +2354,12 @@
   "relayIntro": {
     "message": "Die Android-App und die Erweiterung sagen sich gegenseitig, was sie holen: Wer an ist, nimmt das Spiel, der andere versucht es nicht erneut. Ende-zu-Ende-verschlüsselt, über ntfy — kein Server von uns."
   },
+  "relayShareLabel": {
+    "message": "Wünsche und Spielmarkierungen mit dem anderen Gerät teilen"
+  },
+  "relayShareHint": {
+    "message": "Deine von Hand eingegebenen Wünsche und deine Spielmarkierungen (Zum Ausprobieren, Wird gespielt, Durchgespielt, Abgebrochen, Nichts für mich) folgen dir zwischen PC und Handy, Ende-zu-Ende-verschlüsselt. Notizen und importierte Listen bleiben, wo sie sind. Schalte es auch in der App ein: Ein Gerät, bei dem es aus ist, sendet nichts und ignoriert, was ankommt."
+  },
   "relayPair": {
     "message": "Mein Handy koppeln"
   },

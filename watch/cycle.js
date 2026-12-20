@@ -39,7 +39,7 @@ import { isNetworkFailure } from './net.js';
 import { ownedKeys, ownedKeyFor } from './library.js';
 import { KEY_DEJA, VIA as DEJA_VIA, readDeja, remember as rememberDeja, dejaKeys } from './deja.js';
 import { accountOwns } from './owned-check.js';
-import { TYPES as RELAY_TYPES, MAX_HELP_MS, ROLES as RELAY_ROLES, syncRelay, announce, maybeAlive, appLink } from './relay.js';
+import { TYPES as RELAY_TYPES, MAX_HELP_MS, ROLES as RELAY_ROLES, syncRelay, announce, maybeAlive, shareSync, appLink } from './relay.js';
 import { ownedStoreKeys } from './collection.js';
 import { refreshRates } from './rates.js';
 import { currencyFor } from './locale.js';
@@ -917,6 +917,7 @@ export async function runCycle({
       if (relais) {
         try {
           await maybeAlive({ chrome, fetch: fetchImpl, ctx: relais.ctx, now, library, record });
+          await shareSync({ chrome, fetch: fetchImpl, ctx: relais.ctx, now, record });
         } catch (e) {
           record('warn', `relais : ${(e && e.message) || e}`);
         }
