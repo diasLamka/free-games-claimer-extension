@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.54.0 -- 2026-12-20 (extension 2.137.0)
+
+**La regle « IA generative » sur le telephone : les jeux dont la page Steam declare de l'IA restent sur l'accueil, avec leur motif, et se prennent d'un geste**
+
+Le portage de l'extension 2.137.0, sur les memes pages mesurees (`test/fixtures/steam-ai-pages.json`).
+
+- **Reglages > Recuperation > Regles d'ecart Steam > « Ecarter les jeux declarant de l'IA generative »** : coupe au depart. Un jeu ecarte reste sur l'accueil avec son motif (« IA generative declaree ») et « Recuperer quand meme » le prend, comme les autres ecarts.
+- **Une page par jeu, pas plus que necessaire** (`Facts.fetchAi`, `Watcher.refreshAi`) : la declaration n'est pas dans la reponse groupee de Steam, elle se lit sur la page du jeu (`?l=english`, sans cookie). Seulement quand la case est cochee, seulement pour un jeu dont la fiche existe deja, une a une avec une pause de 0,4 s, **dix pages au plus par passage**, la declaration gardee trente jours (relire la note d'un jeu ne la perd pas). Cocher la case lance une lecture tout de suite.
+- **Jamais sur une ignorance** : un controle d'age (jeux 18+), un jeu inconnu de Steam, une page vide ou refusee rangent « non lue » et n'ecartent personne ; la page se redemande au bout de trois jours. Le bloc « contenu mature » n'est pas une declaration d'IA. Un 429, un 5xx ou une panne de reseau arretent le passage sans rien ecrire de plus.
+- **Trois textes dans les dix-sept langues**, traduits a la machine sans relecture par un natif. La ligne `rules:` du diagnostic dit si la regle est active (jamais un nom de jeu).
+- Tests : `AiRuleTest` (la lecture des cinq pages, l'ordre adulte > IA > etiquette > note, le cache et la reprise, la limite par passage, le 429, la panne a mi-chemin, la fiche qui survit a la relecture) ; `FactsTest`, `TranslationsTest` et `DiagnosticTest` a jour.
+
 ## Extension 2.137.0 -- 2026-12-20 (appli inchangee, 1.53.0)
 
 **Une regle d'ecart de plus : les jeux qui declarent de l'IA generative -- mesuree avant d'etre ecrite**

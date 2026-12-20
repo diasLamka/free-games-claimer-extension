@@ -27,7 +27,9 @@ import java.net.URLEncoder
  *
  * Rien n'est devine : un jeu dont Steam ne dit rien, ou dont la note repose sur trop peu d'avis, n'est JAMAIS
  * ecarte. Ecarter un jeu qu'on ne connait pas est la seule erreur qui coute -- un jeu offert perdu ne revient pas.
- * Il n'y a pas de regle « IA generative » : cette information n'est pas dans la reponse.
+ * La regle « IA generative » (1.54.0, extension 2.137.0) n'est PAS dans cette reponse : la declaration n'existe que sur la
+ * PAGE du jeu (`<h2>AI Generated Content Disclosure</h2>` dans `game_area_content_descriptors`, mesure du 2026-12-20, voir
+ * test/fixtures/steam-ai-pages.json). Elle se lit donc a part, une page par jeu, seulement quand la case est cochee.
  */
 object Facts {
     private const val DAY_MS = 24 * 3_600_000L
@@ -41,6 +43,12 @@ object Facts {
     const val LOT = 50
     /** Sous ce nombre d'avis, un pourcentage ne veut rien dire : la note minimale n'ecarte pas. */
     const val MIN_REVIEWS = 20
+    /** Une declaration lue vaut un mois ; une page non lue (age, jeu inconnu, panne) se redemande dans trois jours. */
+    const val AI_FRESH_MS = 30 * DAY_MS
+    const val AI_RETRY_MS = 3 * DAY_MS
+    /** Pages lues par passage, une a une, avec une pause : une page pese 200 a 300 Ko. */
+    const val AI_PER_RUN = 10
+    const val AI_PAUSE_MS = 400L
     /** Les descripteurs de contenu de Steam : 3 = sexe reserve aux adultes, 4 = nudite ou sexe frequents. */
     val ADULT_DESCRIPTORS = setOf(3, 4)
 
@@ -58,10 +66,10 @@ object Facts {
     )
 
     /** Pourquoi une offre est ecartee. Le texte vit dans les ressources, ici seulement le motif. */
-    enum class Reason { LOW_SCORE, ADULT, TAG }
+    enum class Reason { LOW_SCORE, ADULT, AI, TAG }
 
     /** Une regle de gout est-elle active ? Sans elle, aucune fiche n'est a lire. */
-    fun active(st: Settings): Boolean = st.minScore > 0 || st.skipAdult || st.skipTags.isNotEmpty()
+    fun active(st: Settings): Boolean = st.minScore > 0 || st.skipAdult || st.skipAi || st.skipTags.isNotEmpty()
 
     /** Une case est cochee quand tous ses numeros sont dans la liste. */
     fun isOn(st: Settings, p: Preset): Boolean = p.ids.all { it in st.skipTags }
@@ -71,10 +79,12 @@ object Facts {
 
     /* ------------------------------------------------------------- le verdict */
 
-    /** Le motif d'ecart de cette fiche sous ces reglages, ou null. Dans l'ordre de l'extension : adulte, etiquette, note. */
+    /** Le motif d'ecart de cette fiche sous ces reglages, ou null. Dans l'ordre de l'extension : adulte, IA, etiquette, note. */
     fun verdict(f: Fact?, st: Settings): Reason? {
         if (f == null || f.none) return null
         if (st.skipAdult && f.desc.any { it in ADULT_DESCRIPTORS }) return Reason.ADULT
+        // `ai` : true (declaree), false (page lue, rien declare), null (page non lue) -- seul true ecarte.
+        if (st.skipAi && f.ai == true) return Reason.AI
         if (st.skipTags.isNotEmpty() && f.tags.any { it in st.skipTags }) return Reason.TAG
         val p = f.percent
         if (st.minScore > 0 && p != null && f.count >= MIN_REVIEWS && p < st.minScore) return Reason.LOW_SCORE
@@ -168,6 +178,68 @@ object Facts {
         val items = runCatching { parseJson(r.body)["response"]["store_items"].arr }.getOrNull() ?: return null
         return items.mapNotNull { readItem(it, now) }.filter { it.first in ids }.toMap()
     }
+
+    /* ------------------------------------------------- la declaration d'IA (1.54.0) */
+
+    fun aiUrl(appid: String): String = "https://store.steampowered.com/app/" + URLEncoder.encode(appid, "UTF-8") + "/?l=english"
+
+    private val APP_NAME = Regex("id=\"appHubAppName\"")
+    private val AI_TITLE = Regex("""<h2[^>]*>\s*AI Generated Content Disclosure\s*</h2>""", RegexOption.IGNORE_CASE)
+
+    /**
+     * Ce que dit une page de fiche : true (declaration d'IA), false (page lue, rien declare) ou null (page non lue : controle
+     * d'age, jeu inconnu, page vide). `finalUrl` est l'adresse apres redirection.
+     */
+    fun readAi(html: String?, finalUrl: String?): Boolean? {
+        if (html.isNullOrEmpty()) return null
+        if (finalUrl != null && finalUrl.contains("/agecheck/", ignoreCase = true)) return null
+        if (!APP_NAME.containsMatchIn(html)) return null
+        return AI_TITLE.containsMatchIn(html)
+    }
+
+    /** Faut-il lire la page de cet appid ? La fiche doit exister : sans elle, rien ne dit que c'est un jeu. */
+    fun needsAi(facts: Map<String, Fact>, appid: String, now: Long): Boolean {
+        val f = facts[appid] ?: return false
+        if (f.none) return false
+        val at = f.aiAt ?: return true
+        return now - at >= (if (f.ai != null) AI_FRESH_MS else AI_RETRY_MS)
+    }
+
+    /** Les offres en cours dont la page est a lire : leurs appid, dix au plus, sans doublon. */
+    fun wantedAi(s: AppState, now: Long): List<String> =
+        s.offers.values.filter { it.isOpen(now) && Rules.claimable(it, s.settings) }
+            .mapNotNull { appId(it, s.ratings) }.distinct()
+            .filter { needsAi(s.facts, it, now) }.take(AI_PER_RUN)
+
+    /**
+     * Lit, une a une, les pages de ces jeux (sans cookie) et rend les fiches avec leur declaration. Une page non lue range `null`
+     * (donc n'ecarte personne) ; Steam essouffle (429, 5xx) ou pas de reseau : on arrete, sans rien ecrire de plus.
+     */
+    suspend fun fetchAi(
+        fetcher: Fetcher, facts: Map<String, Fact>, appids: List<String>, now: Long,
+        pause: suspend (Long) -> Unit = { kotlinx.coroutines.delay(it) },
+    ): Map<String, Fact> {
+        val out = LinkedHashMap<String, Fact>()
+        for ((i, appid) in appids.filter { Regex("^\\d+$").matches(it) }.distinct().take(AI_PER_RUN).withIndex()) {
+            val base = facts[appid]?.takeIf { !it.none } ?: continue
+            if (i > 0) pause(AI_PAUSE_MS)
+            val r = runCatchingSuspend { fetcher.get(aiUrl(appid), accept = "text/html") }.getOrNull() ?: break
+            if (r.code == 429 || r.code >= 500) break
+            out[appid] = base.copy(ai = if (r.ok) readAi(r.body, r.finalUrl) else null, aiAt = now)
+        }
+        return out
+    }
+
+    /** Range des fiches lues : relire la note d'un jeu ne perd pas ce que sa page a dit de l'IA. */
+    fun stored(old: Map<String, Fact>, found: Map<String, Fact>): Map<String, Fact> =
+        old + found.mapValues { (k, v) ->
+            val avant = old[k]
+            if (!v.none && avant != null && !avant.none && avant.aiAt != null) v.copy(ai = avant.ai, aiAt = avant.aiAt) else v
+        }
+
+    /** Range des declarations d'IA lues sur les pages, sur les fiches deja la : rien d'autre n'est touche. */
+    fun storedAi(old: Map<String, Fact>, found: Map<String, Fact>): Map<String, Fact> =
+        old + found.mapNotNull { (k, v) -> old[k]?.takeIf { !it.none }?.copy(ai = v.ai, aiAt = v.aiAt)?.let { k to it } }
 
     /** Range des fiches et garde les MAX_ENTRIES plus recentes. */
     fun trimmed(facts: Map<String, Fact>): Map<String, Fact> =

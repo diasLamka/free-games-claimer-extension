@@ -220,6 +220,8 @@
     <string name="rules_min_off">Brez</string>
     <string name="rules_adult">Preskoči vsebino za odrasle</string>
     <string name="rules_adult_hint">Spolna vsebina samo za odrasle ali pogosta golota, kot jo navaja stran Steam.</string>
+    <string name="rules_ai">Preskoči igre z navedeno generativno UI</string>
+    <string name="rules_ai_hint">Steamova izjava o vsebini, ustvarjeni z UI, prebrana s strani igre (ena stran na igro, enkrat na mesec).</string>
     <string name="rules_tags">Oznake, ki se jim želite izogniti</string>
     <string name="rules_tag_early_access">Predčasni dostop</string>
     <string name="rules_tag_horror">Grozljivke</string>
@@ -233,6 +235,7 @@
     <string name="rules_claim_anyway">Vseeno prevzemi</string>
     <string name="rules_drop_score">Ocena Steam %1$d %% (vaš minimum: %2$d %%)</string>
     <string name="rules_drop_adult">Vsebina za odrasle</string>
+    <string name="rules_drop_ai">Navedena generativna UI</string>
     <string name="rules_drop_tag">Oznaka, ki se ji izogibate: %1$s</string>
     <string name="tag_rules_skipped">Preskočeno</string>
     <string name="set_ratings">Ocena Steam in ocena »past ali dobra ponudba?«</string>

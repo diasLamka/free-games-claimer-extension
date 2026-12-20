@@ -220,6 +220,8 @@
     <string name="rules_min_off">Aucune</string>
     <string name="rules_adult">Écarter le contenu adulte</string>
     <string name="rules_adult_hint">Contenu sexuel réservé aux adultes ou nudité fréquente, d’après la fiche Steam.</string>
+    <string name="rules_ai">Écarter les jeux déclarant de l’IA générative</string>
+    <string name="rules_ai_hint">Déclaration d’IA générative de Steam, lue sur la page du jeu (une page par jeu, une fois par mois).</string>
     <string name="rules_tags">Étiquettes à éviter</string>
     <string name="rules_tag_early_access">Accès anticipé</string>
     <string name="rules_tag_horror">Horreur</string>
@@ -233,6 +235,7 @@
     <string name="rules_claim_anyway">Récupérer quand même</string>
     <string name="rules_drop_score">Note Steam %1$d %% (ton minimum : %2$d %%)</string>
     <string name="rules_drop_adult">Contenu adulte</string>
+    <string name="rules_drop_ai">IA générative déclarée</string>
     <string name="rules_drop_tag">Étiquette à éviter : %1$s</string>
     <string name="tag_rules_skipped">Écarté</string>
     <string name="set_ratings">Note Steam et « piège ou bonne affaire ? »</string>

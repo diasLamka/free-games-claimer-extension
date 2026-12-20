@@ -210,10 +210,12 @@ class DiagnosticTest {
     @Test
     fun rulesAreCountedOnlyWhenOneIsSetAndNeverNamed() {
         assertFalse(Diagnostic.build(secretive, env, now).contains("rules:"))
-        val avec = secretive.copy(settings = secretive.settings.copy(minScore = 75, skipAdult = true, skipTags = listOf(493, 1667)))
+        val avec = secretive.copy(settings = secretive.settings.copy(minScore = 75, skipAdult = true, skipAi = true, skipTags = listOf(493, 1667)))
         val t = Diagnostic.build(avec, env, now)
-        assertTrue(t, Regex("rules: min 75%, adult skipped, 2 tag\\(s\\) avoided, \\d+ facts read, \\d+ offer\\(s\\) skipped now").containsMatchIn(t))
+        assertTrue(t, Regex("rules: min 75%, adult skipped, AI skipped, 2 tag\\(s\\) avoided, \\d+ facts read, \\d+ offer\\(s\\) skipped now").containsMatchIn(t))
         assertFalse(t, t.contains("Livre Prive"))
+        val sans = Diagnostic.build(secretive.copy(settings = secretive.settings.copy(skipAi = false, minScore = 75)), env, now)
+        assertTrue(sans, sans.contains("adult kept, AI kept,"))
     }
 
     @Test

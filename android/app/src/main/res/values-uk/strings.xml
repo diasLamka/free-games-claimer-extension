@@ -220,6 +220,8 @@
     <string name="rules_min_off">Немає</string>
     <string name="rules_adult">Пропускати вміст для дорослих</string>
     <string name="rules_adult_hint">Сексуальний вміст лише для дорослих або часта оголеність — так, як вказано на сторінці Steam.</string>
+    <string name="rules_ai">Пропускати ігри із заявленим генеративним ШІ</string>
+    <string name="rules_ai_hint">Заява Steam про вміст, створений ШІ, прочитана зі сторінки гри (одна сторінка на гру, раз на місяць).</string>
     <string name="rules_tags">Теги, яких слід уникати</string>
     <string name="rules_tag_early_access">Ранній доступ</string>
     <string name="rules_tag_horror">Жахи</string>
@@ -233,6 +235,7 @@
     <string name="rules_claim_anyway">Усе одно забрати</string>
     <string name="rules_drop_score">Оцінка Steam %1$d %% (ваш мінімум: %2$d %%)</string>
     <string name="rules_drop_adult">Вміст для дорослих</string>
+    <string name="rules_drop_ai">Заявлено генеративний ШІ</string>
     <string name="rules_drop_tag">Тег, якого ви уникаєте: %1$s</string>
     <string name="tag_rules_skipped">Пропущено</string>
     <string name="set_ratings">Оцінка Steam і позначка «пастка чи вигідна пропозиція?»</string>

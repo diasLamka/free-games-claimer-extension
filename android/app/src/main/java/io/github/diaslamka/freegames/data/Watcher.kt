@@ -310,8 +310,13 @@ object Watcher {
      * qu'on vient de lire (reglage « notes Steam »).
      */
     suspend fun refreshFacts(now: Long) {
+        if (!Facts.active(Graph.store.value.settings)) return
+        readFacts(now)
+        refreshAi(now)
+    }
+
+    private suspend fun readFacts(now: Long) {
         val s = Graph.store.value
-        if (!Facts.active(s.settings)) return
         val todo = Facts.wanted(s, now)
         if (todo.isEmpty()) return
         val found = try {
@@ -322,7 +327,27 @@ object Watcher {
             null
         } ?: return
         if (found.isEmpty()) return
-        Graph.store.updateLater { st -> st.copy(facts = Facts.trimmed(st.facts + found)) }
+        Graph.store.updateLater { st -> st.copy(facts = Facts.trimmed(Facts.stored(st.facts, found))) }
+    }
+
+    /**
+     * La declaration d'IA generative (1.54.0), seulement quand la case est cochee : une page par jeu, dix au plus par passage,
+     * sans cookie, trente jours de cache. Rien n'est lu sans la regle, et une page non lue n'ecarte personne.
+     */
+    suspend fun refreshAi(now: Long) {
+        val s = Graph.store.value
+        if (!s.settings.skipAi) return
+        val todo = Facts.wantedAi(s, now)
+        if (todo.isEmpty()) return
+        val found = try {
+            Facts.fetchAi(Graph.http, s.facts, todo, now)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            return
+        }
+        if (found.isEmpty()) return
+        Graph.store.updateLater { st -> st.copy(facts = Facts.storedAi(st.facts, found)) }
     }
 
     /** Le temps de jeu typique des jeux de la pile (1.23.0), quatre au plus par passage. */

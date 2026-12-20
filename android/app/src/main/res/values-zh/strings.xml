@@ -220,6 +220,8 @@
     <string name="rules_min_off">无</string>
     <string name="rules_adult">跳过成人内容</string>
     <string name="rules_adult_hint">仅限成人的性内容或频繁裸露，以 Steam 页面标注为准。</string>
+    <string name="rules_ai">跳过声明使用生成式 AI 的游戏</string>
+    <string name="rules_ai_hint">Steam 的 AI 生成内容声明，读取自游戏商店页面（每款游戏一页，每月一次）。</string>
     <string name="rules_tags">要避开的标签</string>
     <string name="rules_tag_early_access">抢先体验</string>
     <string name="rules_tag_horror">恐怖</string>
@@ -233,6 +235,7 @@
     <string name="rules_claim_anyway">仍然领取</string>
     <string name="rules_drop_score">Steam 评分 %1$d %%（你的最低要求：%2$d %%）</string>
     <string name="rules_drop_adult">成人内容</string>
+    <string name="rules_drop_ai">已声明生成式 AI</string>
     <string name="rules_drop_tag">你要避开的标签：%1$s</string>
     <string name="tag_rules_skipped">已跳过</string>
     <string name="set_ratings">Steam 评分和“陷阱还是好价？”评级</string>

@@ -220,6 +220,8 @@
     <string name="rules_min_off">Brak</string>
     <string name="rules_adult">Pomijaj treści dla dorosłych</string>
     <string name="rules_adult_hint">Treści seksualne tylko dla dorosłych lub częsta nagość, według strony Steam.</string>
+    <string name="rules_ai">Pomijaj gry deklarujące generatywną AI</string>
+    <string name="rules_ai_hint">Deklaracja treści generowanych przez AI ze Steam, odczytana ze strony gry (jedna strona na grę, raz w miesiącu).</string>
     <string name="rules_tags">Tagi do unikania</string>
     <string name="rules_tag_early_access">Wczesny dostęp</string>
     <string name="rules_tag_horror">Horror</string>
@@ -233,6 +235,7 @@
     <string name="rules_claim_anyway">Odbierz mimo to</string>
     <string name="rules_drop_score">Ocena na Steam %1$d %% (Twoje minimum: %2$d %%)</string>
     <string name="rules_drop_adult">Treści dla dorosłych</string>
+    <string name="rules_drop_ai">Zadeklarowana generatywna AI</string>
     <string name="rules_drop_tag">Tag, którego unikasz: %1$s</string>
     <string name="tag_rules_skipped">Pominięta</string>
     <string name="set_ratings">Ocena na Steam i werdykt „pułapka czy dobra okazja?”</string>

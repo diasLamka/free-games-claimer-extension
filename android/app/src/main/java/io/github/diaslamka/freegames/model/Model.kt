@@ -238,6 +238,9 @@ data class Fact(
     val desc: List<Int> = emptyList(),
     val tags: List<Int> = emptyList(),
     val none: Boolean = false,
+    /** La declaration d'IA generative de la PAGE du jeu (1.54.0) : true, false, ou null (page non lue / pas encore lue). */
+    val ai: Boolean? = null,
+    val aiAt: Long? = null,
 )
 
 /** Ce que la derniere lecture d'une source a donne. */
@@ -300,6 +303,8 @@ data class Settings(
      */
     val minScore: Int = 0,
     val skipAdult: Boolean = false,
+    /** Ecarter les jeux dont la page Steam declare de l'IA generative (1.54.0, comme l'extension 2.137.0). */
+    val skipAi: Boolean = false,
     val skipTags: List<Int> = emptyList(),
     /** « Ce soir je joue a... » (1.8.0) : les fiches Steam des jeux de la pile, lues sans cookie. */
     val tonight: Boolean = true,

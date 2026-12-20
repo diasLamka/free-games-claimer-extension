@@ -60,21 +60,23 @@ class RulesScreenshotTest {
         keepable = true, end = now + 3 * 86_400_000L, firstSeen = now, lastSeen = now,
     )
 
-    private val reglages = Settings(minScore = 75, skipAdult = true, skipTags = listOf(493, 1667), claimSteam = true)
+    private val reglages = Settings(minScore = 75, skipAdult = true, skipAi = true, skipTags = listOf(493, 1667), claimSteam = true)
 
     private val state: AppState by lazy {
         val hades = steam("1145360", "Hades")
         val bof = steam("222", "Navet Simulator")
         val nu = steam("333", "Soiree Privee")
         val horreur = steam("444", "Couloir Sombre")
+        val ia = steam("1808500", "ARC Raiders")
         AppState(
-            offers = listOf(hades, bof, nu, horreur).associateBy { it.key },
+            offers = listOf(hades, bof, nu, horreur, ia).associateBy { it.key },
             settings = reglages,
             facts = mapOf(
                 "1145360" to Fact(now, 97, 289_240),
                 "222" to Fact(now, 41, 3_200),
                 "333" to Fact(now, 88, 900, desc = listOf(3)),
                 "444" to Fact(now, 90, 1_500, tags = listOf(1667, 122)),
+                "1808500" to Fact(now, 80, 12_000, ai = true, aiAt = now),
             ),
         )
     }

@@ -220,6 +220,8 @@
     <string name="rules_min_off">Keine</string>
     <string name="rules_adult">Inhalte für Erwachsene auslassen</string>
     <string name="rules_adult_hint">Sexuelle Inhalte nur für Erwachsene oder häufige Nacktheit, laut Steam-Seite.</string>
+    <string name="rules_ai">Spiele mit generativer KI auslassen</string>
+    <string name="rules_ai_hint">Steams Angabe zu KI-generierten Inhalten, von der Store-Seite des Spiels gelesen (eine Seite pro Spiel, einmal im Monat).</string>
     <string name="rules_tags">Tags, die du meiden willst</string>
     <string name="rules_tag_early_access">Early Access</string>
     <string name="rules_tag_horror">Horror</string>
@@ -233,6 +235,7 @@
     <string name="rules_claim_anyway">Trotzdem holen</string>
     <string name="rules_drop_score">Steam-Wertung %1$d %% (dein Minimum: %2$d %%)</string>
     <string name="rules_drop_adult">Inhalt für Erwachsene</string>
+    <string name="rules_drop_ai">Generative KI angegeben</string>
     <string name="rules_drop_tag">Tag, den du meidest: %1$s</string>
     <string name="tag_rules_skipped">Ausgelassen</string>
     <string name="set_ratings">Steam-Bewertung und „Falle oder Schnäppchen?“</string>

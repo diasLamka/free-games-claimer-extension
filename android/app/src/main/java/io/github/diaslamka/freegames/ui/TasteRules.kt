@@ -62,6 +62,7 @@ internal fun skipText(o: Offer, s: AppState): String? {
         null -> null
         Facts.Reason.LOW_SCORE -> stringResource(R.string.rules_drop_score, f?.percent ?: 0, st.minScore)
         Facts.Reason.ADULT -> stringResource(R.string.rules_drop_adult)
+        Facts.Reason.AI -> stringResource(R.string.rules_drop_ai)
         Facts.Reason.TAG -> stringResource(
             R.string.rules_drop_tag,
             Facts.skippedPreset(f, st)?.let { presetLabel(it.key) } ?: ("#" + f?.tags?.firstOrNull { it in st.skipTags }),
@@ -69,7 +70,7 @@ internal fun skipText(o: Offer, s: AppState): String? {
     }
 }
 
-/** Reglages > Recuperation : la note minimale, le contenu adulte, les etiquettes a eviter. */
+/** Reglages > Recuperation : la note minimale, le contenu adulte, l'IA generative declaree, les etiquettes a eviter. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TasteRulesGroup(s: Settings, onSettings: ((Settings) -> Settings) -> Unit) {
@@ -82,6 +83,7 @@ fun TasteRulesGroup(s: Settings, onSettings: ((Settings) -> Settings) -> Unit) {
             s.minScore,
         ) { v -> onSettings { it.copy(minScore = v) } }
         Toggle(stringResource(R.string.rules_adult), stringResource(R.string.rules_adult_hint), s.skipAdult) { v -> onSettings { it.copy(skipAdult = v) } }
+        Toggle(stringResource(R.string.rules_ai), stringResource(R.string.rules_ai_hint), s.skipAi) { v -> onSettings { it.copy(skipAi = v) } }
         Text(stringResource(R.string.rules_tags).uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, modifier = Modifier.padding(top = 4.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Facts.PRESETS.forEach { p ->

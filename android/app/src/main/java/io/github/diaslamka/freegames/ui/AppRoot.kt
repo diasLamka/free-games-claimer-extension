@@ -201,7 +201,7 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
             }
             if (after.country != before.country || after.showMobile != before.showMobile || after.showFab != before.showFab) refresh()
             // Une regle d'ecart Steam vient d'etre posee (1.50.0) : les fiches sont lues tout de suite, avant la prochaine recuperation.
-            if (after.minScore != before.minScore || after.skipAdult != before.skipAdult || after.skipTags != before.skipTags) {
+            if (after.minScore != before.minScore || after.skipAdult != before.skipAdult || after.skipAi != before.skipAi || after.skipTags != before.skipTags) {
                 scope.launch { runCatchingSuspend { io.github.diaslamka.freegames.data.Watcher.refreshFacts(System.currentTimeMillis()) } }
             }
         }

@@ -220,6 +220,8 @@
     <string name="rules_min_off">Yok</string>
     <string name="rules_adult">Yetişkin içeriğini atla</string>
     <string name="rules_adult_hint">Steam sayfasında belirtildiği gibi yalnızca yetişkinlere yönelik cinsel içerik veya sık çıplaklık.</string>
+    <string name="rules_ai">Üretken yapay zekâ bildiren oyunları atla</string>
+    <string name="rules_ai_hint">Steam\'in yapay zekâ içeriği bildirimi, oyunun mağaza sayfasından okunur (oyun başına bir sayfa, ayda bir kez).</string>
     <string name="rules_tags">Kaçınılacak etiketler</string>
     <string name="rules_tag_early_access">Erken Erişim</string>
     <string name="rules_tag_horror">Korku</string>
@@ -233,6 +235,7 @@
     <string name="rules_claim_anyway">Yine de al</string>
     <string name="rules_drop_score">Steam puanı %%%1$d (en düşük: %%%2$d)</string>
     <string name="rules_drop_adult">Yetişkin içeriği</string>
+    <string name="rules_drop_ai">Üretken yapay zekâ bildirildi</string>
     <string name="rules_drop_tag">Kaçındığınız etiket: %1$s</string>
     <string name="tag_rules_skipped">Atlandı</string>
     <string name="set_ratings">Steam puanı ve “tuzak mı iyi fırsat mı?” notu</string>

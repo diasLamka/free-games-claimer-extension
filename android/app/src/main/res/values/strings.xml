@@ -221,6 +221,8 @@
     <string name="rules_min_off">None</string>
     <string name="rules_adult">Skip adult content</string>
     <string name="rules_adult_hint">Adult-only sexual content or frequent nudity, as the Steam page lists it.</string>
+    <string name="rules_ai">Skip games that declare generative AI</string>
+    <string name="rules_ai_hint">Steam\'s AI-content disclosure, read from the game\'s store page (one page per game, once a month).</string>
     <string name="rules_tags">Tags to avoid</string>
     <string name="rules_tag_early_access">Early Access</string>
     <string name="rules_tag_horror">Horror</string>
@@ -234,6 +236,7 @@
     <string name="rules_claim_anyway">Claim anyway</string>
     <string name="rules_drop_score">Steam rating %1$d %% (your minimum: %2$d %%)</string>
     <string name="rules_drop_adult">Adult content</string>
+    <string name="rules_drop_ai">Generative AI declared</string>
     <string name="rules_drop_tag">Tag you avoid: %1$s</string>
     <string name="tag_rules_skipped">Skipped</string>
     <string name="set_ratings">Steam rating and “trap or good deal?” grade</string>

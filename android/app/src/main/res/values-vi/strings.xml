@@ -220,6 +220,8 @@
     <string name="rules_min_off">Không có</string>
     <string name="rules_adult">Bỏ qua nội dung người lớn</string>
     <string name="rules_adult_hint">Nội dung tình dục chỉ dành cho người lớn hoặc thường xuyên có ảnh khỏa thân, như trang Steam liệt kê.</string>
+    <string name="rules_ai">Bỏ qua game khai báo dùng AI tạo sinh</string>
+    <string name="rules_ai_hint">Khai báo nội dung do AI tạo ra của Steam, đọc từ trang cửa hàng của game (mỗi game một trang, mỗi tháng một lần).</string>
     <string name="rules_tags">Thẻ cần tránh</string>
     <string name="rules_tag_early_access">Truy cập sớm</string>
     <string name="rules_tag_horror">Kinh dị</string>
@@ -233,6 +235,7 @@
     <string name="rules_claim_anyway">Vẫn nhận</string>
     <string name="rules_drop_score">Đánh giá Steam %1$d %% (mức tối thiểu của bạn: %2$d %%)</string>
     <string name="rules_drop_adult">Nội dung người lớn</string>
+    <string name="rules_drop_ai">Đã khai báo AI tạo sinh</string>
     <string name="rules_drop_tag">Thẻ bạn tránh: %1$s</string>
     <string name="tag_rules_skipped">Đã bỏ qua</string>
     <string name="set_ratings">Điểm Steam và nhãn “cái bẫy hay ưu đãi tốt?”</string>

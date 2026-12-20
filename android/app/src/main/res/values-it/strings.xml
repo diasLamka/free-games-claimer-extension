@@ -220,6 +220,8 @@
     <string name="rules_min_off">Nessuno</string>
     <string name="rules_adult">Salta i contenuti per adulti</string>
     <string name="rules_adult_hint">Contenuti sessuali solo per adulti o nudità frequente, come indicato dalla pagina Steam.</string>
+    <string name="rules_ai">Salta i giochi che dichiarano IA generativa</string>
+    <string name="rules_ai_hint">Dichiarazione di IA generativa di Steam, letta dalla pagina del gioco (una pagina per gioco, una volta al mese).</string>
     <string name="rules_tags">Tag da evitare</string>
     <string name="rules_tag_early_access">Accesso anticipato</string>
     <string name="rules_tag_horror">Horror</string>
@@ -233,6 +235,7 @@
     <string name="rules_claim_anyway">Riscatta comunque</string>
     <string name="rules_drop_score">Voto Steam %1$d %% (il tuo minimo: %2$d %%)</string>
     <string name="rules_drop_adult">Contenuti per adulti</string>
+    <string name="rules_drop_ai">IA generativa dichiarata</string>
     <string name="rules_drop_tag">Tag che eviti: %1$s</string>
     <string name="tag_rules_skipped">Saltato</string>
     <string name="set_ratings">Voto Steam e giudizio «trappola o buon affare?»</string>

@@ -220,6 +220,8 @@
     <string name="rules_min_off">Нет</string>
     <string name="rules_adult">Пропускать контент для взрослых</string>
     <string name="rules_adult_hint">Сексуальный контент только для взрослых или частая нагота — как указано на странице Steam.</string>
+    <string name="rules_ai">Пропускать игры с заявленным генеративным ИИ</string>
+    <string name="rules_ai_hint">Заявление Steam о контенте, созданном ИИ, прочитанное со страницы игры (одна страница на игру, раз в месяц).</string>
     <string name="rules_tags">Теги, которых нужно избегать</string>
     <string name="rules_tag_early_access">Ранний доступ</string>
     <string name="rules_tag_horror">Хоррор</string>
@@ -233,6 +235,7 @@
     <string name="rules_claim_anyway">Всё равно забрать</string>
     <string name="rules_drop_score">Оценка Steam %1$d %% (ваш минимум: %2$d %%)</string>
     <string name="rules_drop_adult">Контент для взрослых</string>
+    <string name="rules_drop_ai">Заявлен генеративный ИИ</string>
     <string name="rules_drop_tag">Тег, которого вы избегаете: %1$s</string>
     <string name="tag_rules_skipped">Пропущено</string>
     <string name="set_ratings">Оценка Steam и вердикт «ловушка или выгодно?»</string>

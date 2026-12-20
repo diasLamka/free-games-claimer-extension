@@ -220,6 +220,8 @@
     <string name="rules_min_off">Žiadne</string>
     <string name="rules_adult">Preskakovať obsah pre dospelých</string>
     <string name="rules_adult_hint">Sexuálny obsah iba pre dospelých alebo časté nahé scény, ako ich uvádza stránka Steamu.</string>
+    <string name="rules_ai">Vynechať hry s deklarovanou generatívnou AI</string>
+    <string name="rules_ai_hint">Vyhlásenie Steamu o obsahu vytvorenom AI, načítané zo stránky hry (jedna stránka na hru, raz za mesiac).</string>
     <string name="rules_tags">Značky, ktorým sa vyhnúť</string>
     <string name="rules_tag_early_access">Predčasný prístup</string>
     <string name="rules_tag_horror">Horor</string>
@@ -233,6 +235,7 @@
     <string name="rules_claim_anyway">Aj tak získať</string>
     <string name="rules_drop_score">Hodnotenie Steamu %1$d %% (vaše minimum: %2$d %%)</string>
     <string name="rules_drop_adult">Obsah pre dospelých</string>
+    <string name="rules_drop_ai">Deklarovaná generatívna AI</string>
     <string name="rules_drop_tag">Značka, ktorej sa vyhýbate: %1$s</string>
     <string name="tag_rules_skipped">Preskočené</string>
     <string name="set_ratings">Hodnotenie Steamu a známka „pasca alebo dobrá ponuka?“</string>

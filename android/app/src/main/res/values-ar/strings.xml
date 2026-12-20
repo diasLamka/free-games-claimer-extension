@@ -220,6 +220,8 @@
     <string name="rules_min_off">بلا</string>
     <string name="rules_adult">تخطي المحتوى للبالغين</string>
     <string name="rules_adult_hint">محتوى جنسي للبالغين فقط أو عري متكرر، كما تذكره صفحة Steam.</string>
+    <string name="rules_ai">تخطي الألعاب التي تصرّح باستخدام الذكاء الاصطناعي التوليدي</string>
+    <string name="rules_ai_hint">إفصاح Steam عن المحتوى المُولَّد بالذكاء الاصطناعي، يُقرأ من صفحة اللعبة في المتجر (صفحة واحدة لكل لعبة، مرة في الشهر).</string>
     <string name="rules_tags">وسوم يجب تجنبها</string>
     <string name="rules_tag_early_access">الوصول المبكر</string>
     <string name="rules_tag_horror">رعب</string>
@@ -233,6 +235,7 @@
     <string name="rules_claim_anyway">استلم رغم ذلك</string>
     <string name="rules_drop_score">تقييم Steam %1$d %% (حدك الأدنى: %2$d %%)</string>
     <string name="rules_drop_adult">محتوى للبالغين</string>
+    <string name="rules_drop_ai">تم التصريح بالذكاء الاصطناعي التوليدي</string>
     <string name="rules_drop_tag">وسم تتجنبه: %1$s</string>
     <string name="tag_rules_skipped">تم التخطي</string>
     <string name="set_ratings">تقييم Steam ودرجة «فخّ أم صفقة جيدة؟»</string>
