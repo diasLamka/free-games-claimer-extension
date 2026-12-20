@@ -153,7 +153,8 @@ sur la page du jeu, lue une page par jeu (dix par passage au plus, une fois par 
 **Les souhaits et les marques suivent d'un appareil a l'autre** (2.138.0) : une fois le telephone associe, une case a part
 (coupee au depart, a cocher des deux cotes) fait voyager vos souhaits saisis a la main et vos marques de jeu (a essayer, en
 cours, fini, abandonne, pas pour moi), chiffres de bout en bout par le relais. Le dernier qui a modifie gagne, un souhait retire
-ne revient pas ; les notes et les listes importees restent ou elles sont (`watch/shared-library.js`).
+ne revient pas ; les notes et les listes importees restent ou elles sont (`watch/shared-library.js`). L'appli a la meme
+case depuis la 1.55.0 (Reglages > Relais PC).
 
 ## Le moteur est genere
 

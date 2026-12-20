@@ -376,6 +376,31 @@ data class RelayState(
     val locks: Map<String, Long> = emptyMap(),
     /** Les demandes d'aide de l'autre appareil (1.4.0), par « magasin|titre normalise ». */
     val help: Map<String, HelpRequest> = emptyMap(),
+    /**
+     * Le partage des souhaits et des marques (1.55.0) : COUPE au depart, a cocher a part de l'association. Decoche, ce
+     * telephone n'envoie rien et ignore les messages `lib` (voir data/SharedLibrary.kt).
+     */
+    val share: Boolean = false,
+)
+
+/** Un souhait vu par le registre des heures du partage : son titre, quand il a change, et s'il est retire (pierre tombale). */
+@Serializable
+data class SharedWish(val t: String, val at: Long, val del: Boolean = false)
+
+/** Une marque vue par le registre des heures du partage : son etat (`none` : retiree) et quand il a change. */
+@Serializable
+data class SharedMark(val s: String, val at: Long)
+
+/**
+ * Le registre des heures du partage (1.55.0) : pour chaque souhait et chaque marque, l'heure a laquelle CET appareil
+ * l'a vu changer. Local : jamais dans une sauvegarde ni dans l'export. `sentAt` : jusqu'ou c'est parti vers l'autre appareil.
+ */
+@Serializable
+data class SharedLib(
+    val wishes: Map<String, SharedWish> = emptyMap(),
+    val marks: Map<String, SharedMark> = emptyMap(),
+    val sentAt: Long = 0,
+    val fullAt: Long = 0,
 )
 
 /**
@@ -425,6 +450,8 @@ data class AppState(
     val accounts: Map<String, AccountState> = emptyMap(),
     val importedAt: Long? = null,
     val relay: RelayState? = null,
+    /** Le registre des heures du partage des souhaits et des marques (1.55.0). */
+    val shared: SharedLib = SharedLib(),
     /** Les offres pour lesquelles l'alarme de derniere chance a sonne (1.5.0). */
     val alarmed: Map<String, Long> = emptyMap(),
     /** « Plus tard » (1.12.0) : offre -> heure du rappel. L'etat, pas l'alarme : Android efface les alarmes au redemarrage. */

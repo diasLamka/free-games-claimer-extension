@@ -4,6 +4,17 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.55.0 -- 2026-12-20 (extension 2.138.0)
+
+**Tes souhaits et tes marques de jeu suivent d'un appareil a l'autre : le portage de l'extension 2.138.0 sur le telephone**
+
+- **Reglages > Relais PC > « Partager souhaits et marques avec le PC »** : COUPE au depart, a cocher a part de l'association, et des DEUX cotes (la case de l'extension est dans le popup, sous « Relais avec le telephone »). Decochee, le telephone n'envoie rien et ignore ce qui arrive. Cochee, il relit les douze dernieres heures du relais (le PC a pu parler avant) puis envoie.
+- **Ce qui voyage** : le titre des souhaits saisis a la main, la cle et l'etat de chaque marque (a essayer, en cours, fini, abandonne, pas pour moi). **Jamais une note**, jamais une liste importee de Steam ou de GOG, aucun cookie ni code. Le tout dans un message chiffre de type `lib` (AES-256-GCM, comme le reste du relais).
+- **Le dernier qui a modifie gagne, element par element** (`data/SharedLibrary.kt`) : le telephone tient un petit registre local des heures (`AppState.shared`, jamais dans une sauvegarde) mis au niveau de ce qu'il a MAINTENANT a chaque passage ; un souhait retire devient une pierre tombale gardee trente jours, une heure venue de l'avenir est ramenee a maintenant plus cinq minutes, une note n'est jamais touchee (l'etat change, la note reste). Au premier partage, ce que chaque appareil a deja est considere comme actuel : les listes se rejoignent (l'union), puis les retraits et les changements suivent.
+- **Par paquets, sans rien perdre** : huit messages au plus par passage (clair sous 2 800 octets, le chiffre tient sous la limite de 4 000 de ntfy), un paquet refuse arrete l'envoi sans avancer le repere, et un envoi complet repart toutes les six heures (ntfy ne garde les messages que douze heures : c'est ce qui rattrape un appareil reste eteint). L'envoi suit le signe de vie, a chaque passage de la veille.
+- **Deux textes dans les dix-sept langues** (`relay_share`, `relay_share_hint`), traduits a la machine pour les langues ajoutees depuis la 1.52.0, sans relecture par un natif.
+- Tests : `SharedLibraryTest` (les scenarios communs `test/fixtures/partage.json` rejoues a l'identique : la reconciliation et la reception ; le partage coupe n'applique et n'estampille rien ; un retrait venu de l'autre appareil retire aussi la fiche du souhait ; une note n'est jamais touchee ; ni note ni liste importee dans le message ; les messages mal formes, du mauvais appareil, trop vieux ou de l'avenir ignores ; les paquets, leur taille sous la limite ntfy, les egalites d'instants, le rythme des six heures).
+
 ## Extension 2.138.0 -- 2026-12-20 (appli inchangee, 1.54.0)
 
 **La bibliotheque commune PC / telephone : vos souhaits et vos marques de jeu vous suivent d'un appareil a l'autre**
@@ -17,7 +28,7 @@ Le relais ne portait que les jeux obtenus. Un souhait saisi sur le PC n'existait
 - **Le protocole** est decrit dans `docs/specs/2026-09-26-relais-design.md` ; le vecteur commun des deux cotes est `test/fixtures/partage.json`. Un appareil plus ancien ignore le type `lib` (un type inconnu est ignore).
 - **Deux textes dans les dix-sept langues** (`relayShareLabel`, `relayShareHint`), traduits a la machine pour les langues ajoutees depuis la 2.130.0, sans relecture par un natif.
 - Tests : `test/shared-library.test.mjs` (30 : les vecteurs communs, l'idempotence, un instant par element, les paquets, le repere, le renvoi toutes les six heures, deux appareils qui se parlent a travers un faux ntfy -- ajout, retrait qui ne revient pas, case decochee, note qui ne voyage pas, paquet refuse, message de soi-meme, trop vieux ou de l'avenir).
-- **Cote appli** : le meme partage suivra dans la 1.55.0 ; d'ici la, la case reste sans effet sur le telephone (il ignore le type `lib`).
+- **Cote appli** : le meme partage est dans l'appli 1.55.0 ; avec une appli plus ancienne, la case reste sans effet sur le telephone (il ignore le type `lib`).
 
 ## Appli 1.54.0 -- 2026-12-20 (extension 2.137.0)
 

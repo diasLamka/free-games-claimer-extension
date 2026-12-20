@@ -399,6 +399,8 @@
     <string name="relay_bad_code">Das ist kein Kopplungscode (er beginnt mit FGC1-).</string>
     <string name="relay_not_stored">Das Kopplungsgeheimnis konnte nicht sicher gespeichert werden. Erneut versuchen oder neu starten.</string>
     <string name="relay_scan_failed">Der Scanner ist nicht verfügbar: Code stattdessen einfügen.</string>
+    <string name="relay_share">Wünsche und Spielmarkierungen mit dem PC teilen</string>
+    <string name="relay_share_hint">Deine von Hand eingegebenen Wünsche und deine Spielmarkierungen (Zum Ausprobieren, Wird gespielt, Durchgespielt, Abgebrochen, Nichts für mich) folgen dir zwischen Handy und PC, Ende-zu-Ende-verschlüsselt. Notizen und importierte Listen bleiben, wo sie sind. Schalte es auch in der Erweiterung ein: Ein Gerät, bei dem es aus ist, sendet nichts und ignoriert, was ankommt.</string>
     <string name="section_about">Über die App</string>
     <string name="section_privacy">Datenschutz</string>
     <string name="privacy_1">Shop-Sitzungen bleiben auf diesem Handy und gehen nur an ihren Shop.</string>

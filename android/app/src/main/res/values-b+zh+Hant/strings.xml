@@ -399,6 +399,8 @@
     <string name="relay_bad_code">這不是配對碼（應以 FGC1- 開頭）。</string>
     <string name="relay_not_stored">無法安全儲存配對金鑰。請重試或重啟。</string>
     <string name="relay_scan_failed">掃描器不可用：請改為貼上程式碼。</string>
+    <string name="relay_share">與電腦共享願望和遊戲標記</string>
+    <string name="relay_share_hint">你手動輸入的願望和遊戲標記（想試玩、正在玩、已通關、已放棄、不適合我）會在手機和電腦之間同步，端對端加密。筆記和匯入的清單留在原處。請在擴充功能中也開啟：關閉此項的裝置不會傳送任何內容，也會忽略收到的內容。</string>
     <string name="section_about">關於</string>
     <string name="section_privacy">隱私</string>
     <string name="privacy_1">商店會話留在這部手機上，只傳送給各自的商店。</string>

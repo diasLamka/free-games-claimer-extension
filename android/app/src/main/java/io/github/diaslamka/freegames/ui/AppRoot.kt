@@ -530,6 +530,16 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                         }
                     },
                     onRelayUnpair = { scope.launch { RelayLink.unpair(context) } },
+                    onRelayShare = { on ->
+                        scope.launch {
+                            // Coche : on relit les douze dernieres heures (le PC a pu parler avant), puis on envoie.
+                            Graph.store.update { s -> s.copy(relay = s.relay?.copy(share = on, since = if (on) null else s.relay.since)) }
+                            if (on) {
+                                runCatchingSuspend { RelayLink.sync(context, System.currentTimeMillis()) }
+                                runCatchingSuspend { RelayLink.share(context, System.currentTimeMillis()) }
+                            }
+                        }
+                    },
                     family = FamilyActions(
                         onAdd = { name -> scope.launch { Graph.store.update { Family.add(it, name, System.currentTimeMillis()) } } },
                         onRemove = { id ->

@@ -399,6 +399,8 @@
     <string name="relay_bad_code">Isso não é um código de pareamento (começa com FGC1-).</string>
     <string name="relay_not_stored">Não foi possível guardar o segredo do pareamento com segurança. Tente de novo ou reinicie.</string>
     <string name="relay_scan_failed">O leitor não está disponível: cole o código.</string>
+    <string name="relay_share">Compartilhar desejos e marcas de jogos com o PC</string>
+    <string name="relay_share_hint">Seus desejos digitados à mão e suas marcas de jogos (Para experimentar, Jogando, Terminado, Abandonado, Não é para mim) acompanham você entre o celular e o PC, criptografados de ponta a ponta. As notas e as listas importadas ficam onde estão. Ative também na extensão: um dispositivo com a opção desligada não envia nada e ignora o que chega.</string>
     <string name="section_about">Sobre</string>
     <string name="section_privacy">Privacidade</string>
     <string name="privacy_1">As sessões das lojas ficam neste celular e só vão para a própria loja.</string>

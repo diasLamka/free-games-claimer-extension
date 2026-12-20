@@ -399,6 +399,8 @@
     <string name="relay_bad_code">Non è un codice di abbinamento (inizia con FGC1-).</string>
     <string name="relay_not_stored">Impossibile salvare in sicurezza il segreto di abbinamento. Riprova o riavvia.</string>
     <string name="relay_scan_failed">Lo scanner non è disponibile: incolla il codice.</string>
+    <string name="relay_share">Condividi desideri e segni dei giochi con il PC</string>
+    <string name="relay_share_hint">I tuoi desideri scritti a mano e i segni sui giochi (Da provare, In corso, Finito, Abbandonato, Non fa per me) ti seguono tra telefono e PC, cifrati end-to-end. Le note e le liste importate restano dove sono. Attivalo anche nell’estensione: un dispositivo che lo ha disattivato non invia nulla e ignora ciò che arriva.</string>
     <string name="section_about">Informazioni</string>
     <string name="section_privacy">Privacy</string>
     <string name="privacy_1">Le sessioni dei negozi restano su questo telefono e vanno solo al loro negozio.</string>

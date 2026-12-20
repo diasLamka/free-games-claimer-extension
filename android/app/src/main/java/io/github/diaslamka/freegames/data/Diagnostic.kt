@@ -205,7 +205,7 @@ object Diagnostic {
         // Les regles d'ecart Steam (1.50.0), en comptes seulement : lesquelles sont posees, combien de fiches lues, combien d'offres ecartees.
         if (Facts.active(s.settings)) line("rules: min ${s.settings.minScore}%, adult ${if (s.settings.skipAdult) "skipped" else "kept"}, AI ${if (s.settings.skipAi) "skipped" else "kept"}, ${s.settings.skipTags.size} tag(s) avoided, ${s.facts.size} facts read, ${Facts.skipped(s, now).size} offer(s) skipped now")
         val r = s.relay
-        line("relay: " + if (r == null) "not paired" else "paired ${age(r.pairedAt, now)} ago, sync ${r.lastSync?.let { age(it, now) + " ago" } ?: "never"}, alive ${r.lastAlive?.let { age(it, now) + " ago" } ?: "never"}")
+        line("relay: " + if (r == null) "not paired" else "paired ${age(r.pairedAt, now)} ago, sync ${r.lastSync?.let { age(it, now) + " ago" } ?: "never"}, alive ${r.lastAlive?.let { age(it, now) + " ago" } ?: "never"}, sharing ${if (r.share) "on" else "off"}")
         env.perf?.let { p ->
             line()
             line("== performance")

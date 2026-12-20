@@ -112,6 +112,7 @@ fun SettingsScreen(
     onRelayCode: (String) -> Unit = {},
     onRelaySync: () -> Unit = {},
     onRelayUnpair: () -> Unit = {},
+    onRelayShare: (Boolean) -> Unit = {},
     family: FamilyActions = FamilyActions(),
     familySupported: Boolean = io.github.diaslamka.freegames.data.Family.supported(),
     /** Les sections ouvertes au depart (captures d'ecran, tests) ; sinon toutes pliees. */
@@ -254,7 +255,7 @@ fun SettingsScreen(
             SECTION_RELAY, stringResource(R.string.section_relay), Icons.Rounded.Devices,
             summary = stringResource(if (state.relay != null) R.string.hub_paired else R.string.hub_not_paired), badge = null, alert = false,
         ) {
-            RelayGroup(state, now, onRelayScan, onRelayCode, onRelaySync, onRelayUnpair)
+            RelayGroup(state, now, onRelayScan, onRelayCode, onRelaySync, onRelayUnpair, onRelayShare)
         },
         Entry(
             SECTION_FAMILY, stringResource(R.string.section_family), Icons.Rounded.Groups,
@@ -583,6 +584,7 @@ private fun RelayGroup(
     onCode: (String) -> Unit,
     onSync: () -> Unit,
     onUnpair: () -> Unit,
+    onShare: (Boolean) -> Unit,
 ) {
     var pasting by remember { mutableStateOf(false) }
     var code by remember { mutableStateOf("") }
@@ -606,6 +608,7 @@ private fun RelayGroup(
             )
             Text("> " + stringResource(R.string.relay_paired_on, Fmt.date(r.pairedAt)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
             r.lastError?.let { Text("> " + stringResource(R.string.relay_error, it), style = MaterialTheme.typography.bodySmall, color = Color.Black) }
+            Toggle(stringResource(R.string.relay_share), stringResource(R.string.relay_share_hint), r.share, onShare)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 6.dp)) {
                 BrutButton(stringResource(R.string.relay_sync), onSync, primary = false)
                 BrutButton(stringResource(if (confirm) R.string.relay_unpair_confirm else R.string.relay_unpair), {

@@ -53,6 +53,9 @@ object Relay {
     const val ALIVE = "alive"
     const val HELP = "help"
 
+    /** Les souhaits et les marques (1.55.0) : voir SharedLibrary. */
+    const val LIB = SharedLibrary.LIB
+
     /** Une demande d'aide vaut un jour au plus. */
     const val MAX_HELP_MS = 24 * 3_600_000L
 

@@ -399,6 +399,8 @@
     <string name="relay_bad_code">Ce n\'est pas un code d\'association (il commence par FGC1-).</string>
     <string name="relay_not_stored">Impossible de garder le secret d’association en sécurité. Réessaie ou redémarre.</string>
     <string name="relay_scan_failed">Le lecteur est indisponible : colle le code à la place.</string>
+    <string name="relay_share">Partager souhaits et marques avec le PC</string>
+    <string name="relay_share_hint">Tes souhaits saisis à la main et tes marques de jeu (À essayer, En cours, Fini, Abandonné, Pas pour moi) te suivent entre le téléphone et le PC, chiffrés de bout en bout. Les notes et les listes importées restent où elles sont. À activer aussi dans l’extension : un appareil qui l’a coupé n’envoie rien et ignore ce qui arrive.</string>
     <string name="section_about">À propos</string>
     <string name="section_privacy">Confidentialité</string>
     <string name="privacy_1">Les sessions des magasins restent sur ce téléphone et ne vont qu’à leur magasin.</string>

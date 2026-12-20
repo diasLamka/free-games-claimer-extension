@@ -399,6 +399,8 @@
     <string name="relay_bad_code">Eso no es un código de vinculación (empieza por FGC1-).</string>
     <string name="relay_not_stored">No se pudo guardar el secreto de vinculación. Reintenta o reinicia.</string>
     <string name="relay_scan_failed">El lector no está disponible: pega el código.</string>
+    <string name="relay_share">Compartir deseos y marcas de juego con el PC</string>
+    <string name="relay_share_hint">Tus deseos escritos a mano y tus marcas de juego (Por probar, Jugando, Terminado, Abandonado, No es para mí) te acompañan entre el móvil y el PC, cifrados de extremo a extremo. Las notas y las listas importadas se quedan donde están. Actívalo también en la extensión: un dispositivo que lo tenga desactivado no envía nada e ignora lo que llega.</string>
     <string name="section_about">Acerca de</string>
     <string name="section_privacy">Privacidad</string>
     <string name="privacy_1">Las sesiones de tiendas se quedan en este móvil y solo van a su tienda.</string>

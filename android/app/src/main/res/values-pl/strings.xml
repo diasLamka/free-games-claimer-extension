@@ -399,6 +399,8 @@
     <string name="relay_bad_code">To nie jest kod parowania (zaczyna się od FGC1-).</string>
     <string name="relay_not_stored">Nie udało się bezpiecznie zapisać sekretu parowania. Spróbuj ponownie lub uruchom ponownie.</string>
     <string name="relay_scan_failed">Skaner jest niedostępny: wklej kod.</string>
+    <string name="relay_share">Udostępniaj życzenia i oznaczenia gier komputerowi</string>
+    <string name="relay_share_hint">Twoje ręcznie wpisane życzenia i oznaczenia gier (Do wypróbowania, W trakcie gry, Ukończone, Porzucone, Nie dla mnie) podążają za tobą między telefonem a komputerem, szyfrowane end-to-end. Notatki i zaimportowane listy zostają tam, gdzie są. Włącz to także w rozszerzeniu: urządzenie z wyłączoną opcją niczego nie wysyła i ignoruje to, co przychodzi.</string>
     <string name="section_about">O aplikacji</string>
     <string name="section_privacy">Prywatność</string>
     <string name="privacy_1">Sesje sklepów zostają na tym telefonie i trafiają tylko do własnego sklepu.</string>

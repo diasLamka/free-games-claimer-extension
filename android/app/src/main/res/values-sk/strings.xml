@@ -399,6 +399,8 @@
     <string name="relay_bad_code">Toto nie je párovací kód (začína na FGC1-).</string>
     <string name="relay_not_stored">Párovacie tajomstvo sa nepodarilo bezpečne uložiť. Skúste znova alebo reštartujte.</string>
     <string name="relay_scan_failed">Skener nie je dostupný: vložte kód.</string>
+    <string name="relay_share">Zdieľať priania a značky hier s počítačom</string>
+    <string name="relay_share_hint">Vaše ručne zadané priania a značky hier (Vyskúšať, Hrám, Dohrané, Zahodené, Nie pre mňa) vás sprevádzajú medzi telefónom a počítačom, s koncovým šifrovaním. Poznámky a importované zoznamy zostávajú, kde sú. Zapnite to aj v rozšírení: zariadenie s vypnutou voľbou nič neodosiela a ignoruje, čo prichádza.</string>
     <string name="section_about">O aplikácii</string>
     <string name="section_privacy">Súkromie</string>
     <string name="privacy_1">Relácie obchodov zostávajú v tomto telefóne a odchádzajú len do svojho obchodu.</string>

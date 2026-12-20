@@ -399,6 +399,8 @@
     <string name="relay_bad_code">Đây không phải mã ghép đôi (mã bắt đầu bằng FGC1-).</string>
     <string name="relay_not_stored">Không thể lưu bí mật ghép đôi một cách an toàn. Hãy thử lại hoặc khởi động lại.</string>
     <string name="relay_scan_failed">Trình quét không khả dụng: hãy dán mã.</string>
+    <string name="relay_share">Chia sẻ mong muốn và dấu game với máy tính</string>
+    <string name="relay_share_hint">Mong muốn bạn tự nhập và dấu game (Muốn thử, Đang chơi, Đã xong, Đã bỏ, Không dành cho tôi) đi theo bạn giữa điện thoại và máy tính, mã hóa đầu cuối. Ghi chú và danh sách nhập vào vẫn ở nguyên chỗ. Hãy bật cả trong tiện ích mở rộng: thiết bị đang tắt sẽ không gửi gì và bỏ qua những gì nhận được.</string>
     <string name="section_about">Giới thiệu</string>
     <string name="section_privacy">Quyền riêng tư</string>
     <string name="privacy_1">Phiên đăng nhập cửa hàng ở lại trên điện thoại này và chỉ được gửi đến đúng cửa hàng của nó.</string>

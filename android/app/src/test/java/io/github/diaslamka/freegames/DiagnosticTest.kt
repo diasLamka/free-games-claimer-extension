@@ -90,6 +90,15 @@ class DiagnosticTest {
     }
 
     @Test
+    fun theSharingOfWishesAndMarksIsSaidAsOnOrOffAndNothingMore() {
+        assertTrue(text, text.contains("sharing off"))
+        val on = Diagnostic.build(secretive.copy(relay = secretive.relay!!.copy(share = true)), env, now)
+        assertTrue(on, on.contains("sharing on"))
+        // Ni titre, ni marque, ni heure du registre : un etat et rien d'autre.
+        assertFalse(on, on.contains("Mon Souhait Prive"))
+    }
+
+    @Test
     fun aStateThatWasRestoredOrResetIsSaid() {
         val restored = Diagnostic.build(secretive, env.copy(stateOrigin = StateStore.Origin.COPY), now)
         assertTrue(restored, restored.contains("state file: unreadable, restored from the previous copy"))

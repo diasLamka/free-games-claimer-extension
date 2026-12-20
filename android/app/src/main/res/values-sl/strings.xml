@@ -399,6 +399,8 @@
     <string name="relay_bad_code">To ni koda za seznanitev (se začne s FGC1-).</string>
     <string name="relay_not_stored">Skrivnosti seznanitve ni bilo mogoče varno shraniti. Poskusite znova ali znova zaženite.</string>
     <string name="relay_scan_failed">Optični bralnik ni na voljo: prilepite kodo.</string>
+    <string name="relay_share">Deli želje in oznake iger z računalnikom</string>
+    <string name="relay_share_hint">Vaše ročno vnesene želje in oznake iger (Za preizkus, Igram, Dokončano, Opuščeno, Ni zame) vas spremljajo med telefonom in računalnikom, s šifriranjem od konca do konca. Opombe in uvožene sezname ostanejo tam, kjer so. Vklopite to tudi v razširitvi: naprava z izklopljeno možnostjo ničesar ne pošilja in prezre, kar prispe.</string>
     <string name="section_about">O aplikaciji</string>
     <string name="section_privacy">Zasebnost</string>
     <string name="privacy_1">Seje trgovin ostanejo v tem telefonu in gredo samo v svojo trgovino.</string>

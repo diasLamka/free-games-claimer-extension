@@ -399,6 +399,8 @@
     <string name="relay_bad_code">Bu bir eşleştirme kodu değil (FGC1- ile başlar).</string>
     <string name="relay_not_stored">Eşleştirme sırrı güvenle saklanamadı. Yeniden deneyin veya yeniden başlatın.</string>
     <string name="relay_scan_failed">Tarayıcı kullanılamıyor: kodu yapıştırın.</string>
+    <string name="relay_share">İstekleri ve oyun işaretlerini bilgisayarla paylaş</string>
+    <string name="relay_share_hint">Elle yazdığın istekler ve oyun işaretlerin (Denenecek, Oynanıyor, Bitirildi, Bırakıldı, Bana göre değil) telefon ile bilgisayar arasında uçtan uca şifreli olarak seninle gelir. Notlar ve içe aktarılan listeler olduğu yerde kalır. Uzantıda da aç: kapalı olan cihaz hiçbir şey göndermez ve gelenleri yok sayar.</string>
     <string name="section_about">Hakkında</string>
     <string name="section_privacy">Gizlilik</string>
     <string name="privacy_1">Mağaza oturumları bu telefonda kalır ve yalnızca kendi mağazasına gider.</string>

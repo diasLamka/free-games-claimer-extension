@@ -195,6 +195,7 @@ object Watcher {
         // de 90 secondes. Deux passages de plus, sous des noms a eux : voir Scheduler.afterOpening.
         mysteryReveals(after.upcoming, now).forEach { Scheduler.afterOpening(context, it) }
         runCatchingSuspend { RelayLink.alive(context, System.currentTimeMillis()) }
+        runCatchingSuspend { RelayLink.share(context, System.currentTimeMillis()) }
         // La sentinelle (1.27.0) : la veille vient de tourner, son alarme est repoussee.
         io.github.diaslamka.freegames.notify.Watchdog.arm(context, Graph.store.value, System.currentTimeMillis())
         val errors = results.flatMap { r -> r.errors.map { "${r.name} : $it" } }

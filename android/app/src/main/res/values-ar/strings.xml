@@ -399,6 +399,8 @@
     <string name="relay_bad_code">هذا ليس رمز إقران (يبدأ بـ FGC1-).</string>
     <string name="relay_not_stored">تعذّر حفظ سرّ الإقران بأمان. حاول مجدداً أو أعد التشغيل.</string>
     <string name="relay_scan_failed">الماسح غير متاح: الصق الرمز بدلاً من ذلك.</string>
+    <string name="relay_share">شارك الأمنيات وعلامات الألعاب مع الحاسوب</string>
+    <string name="relay_share_hint">أمنياتك التي كتبتها بنفسك وعلامات ألعابك (للتجربة، ألعبها، أنهيتها، تركتها، ليست لي) تتبعك بين الهاتف والحاسوب، بتشفير من طرف إلى طرف. تبقى الملاحظات والقوائم المستوردة حيث هي. فعّل هذا في الإضافة أيضاً: الجهاز الذي أوقفه لا يرسل شيئاً ويتجاهل ما يصله.</string>
     <string name="section_about">حول التطبيق</string>
     <string name="section_privacy">الخصوصية</string>
     <string name="privacy_1">تبقى جلسات المتاجر على هذا الهاتف ولا تذهب إلا إلى متجرها.</string>

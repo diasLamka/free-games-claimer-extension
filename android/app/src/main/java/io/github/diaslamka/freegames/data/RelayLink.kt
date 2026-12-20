@@ -52,7 +52,8 @@ object RelayLink {
 
     suspend fun unpair(context: Context) {
         withContext(Dispatchers.IO) { RelaySecret.clear(context) }
-        Graph.store.update { it.copy(relay = null) }
+        // Le repere d'envoi des souhaits et des marques repart de zero : un autre PC (ou le meme, refait) recevra tout.
+        Graph.store.update { it.copy(relay = null, shared = it.shared.copy(sentAt = 0, fullAt = 0)) }
     }
 
     private suspend fun publish(c: Ctx, msg: JsonObject): Boolean = withContext(Dispatchers.IO) {
@@ -92,7 +93,9 @@ object RelayLink {
         val after = Graph.store.update { s ->
             val (next, n) = Relay.apply(s, messages, now)
             added = n
-            next.copy(relay = next.relay?.copy(since = last, lastSync = now, lastError = null))
+            // Les souhaits et les marques de l'autre appareil (1.55.0), seulement si le partage est coche ici.
+            val (merged, _) = SharedLibrary.applyTo(next, SharedLibrary.libsOf(messages, s.relay?.dev.orEmpty(), now), now)
+            merged.copy(relay = merged.relay?.copy(since = last, lastSync = now, lastError = null))
         }
         // Le PC demande de l'aide (1.4.0) : l'humain est appele, une fois par demande.
         val fresh = Relay.openHelp(after, now).filter { !it.second.notified }
@@ -117,6 +120,34 @@ object RelayLink {
         val ok = publish(c, m)
         Graph.store.update { st -> st.copy(relay = st.relay?.copy(lastAlive = if (ok) now else st.relay.lastAlive, lastError = if (ok) st.relay.lastError else "envoi impossible")) }
         return ok
+    }
+
+    /**
+     * Envoie les souhaits et les marques qui ont change (1.55.0), si le partage est coche. Reconcilie d'abord ce que le telephone
+     * a MAINTENANT avec le registre des heures, puis envoie par paquets (huit au plus par passage : le reste part au suivant).
+     * Un paquet refuse arrete l'envoi SANS avancer le repere : il repartira. Rend le nombre de paquets partis.
+     */
+    suspend fun share(context: Context, now: Long): Int {
+        val c = ctx(context) ?: return 0
+        val relay = Graph.store.value.relay ?: return 0
+        if (!relay.share) return 0
+        val st = Graph.store.update { s -> SharedLibrary.reconciled(s, now) }
+        val p = SharedLibrary.pending(st.shared)
+        var sent = 0
+        var last = st.shared.sentAt
+        for (b in p.batches) {
+            val m = JsonObject(Relay.message(Relay.LIB, relay.dev, now, emptyList()) + (SharedLibrary.LIB to b.lib))
+            if (Relay.seal(m.toString(), c.key, c.topic).length > Relay.MAX_ENVELOPE) break
+            if (!publish(c, m)) {
+                Graph.store.update { s -> s.copy(relay = s.relay?.copy(lastError = "envoi impossible")) }
+                break
+            }
+            sent++
+            last = b.last
+        }
+        val complete = p.complete && sent == p.batches.size
+        Graph.store.update { s -> s.copy(shared = SharedLibrary.markSent(s.shared, last, complete, now)) }
+        return sent
     }
 
     suspend fun lock(context: Context, o: Offer, now: Long) {
