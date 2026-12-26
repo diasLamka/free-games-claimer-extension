@@ -55,6 +55,7 @@
 
   // Le numero de l'ordre en cours : tout verdict le renvoie tel quel.
   var pilotOrderId = null;
+  var pilotTeachMode;
 
   function sendToPilot(message) {
     if (message && message.type === 'fgc-verdict' && pilotOrderId) message.orderId = pilotOrderId;
@@ -216,6 +217,9 @@
   function runClaimOrder(budgetMs, force, teachMode, orderId) {
     var platform = platformNameForHost(location.hostname);
     pilotOrderId = orderId || null;
+    pilotTeachMode = teachMode;
+    pilotOutcome = null;
+    epicCtaClicked = false;
     enginePiloted = true;
     var startKey = pilotKey(platform, location.href);
     var onList = platform === 'Amazon Luna' && isLunaClaimsListPage(location.pathname);
@@ -235,21 +239,40 @@
       var forced = getHistory(platform)[startKey];
       if (forced && forced.status !== 'code_missing') removeHistoryEntry(platform, startKey);
     }
-    var before = historyFingerprint(platform);
-    var debut = Date.now();
+    var before;
+    var debut;
     var moduleDoneAt = 0;
 
-    // Deux arrets nets, avant meme d'essayer : inutile de cliquer sur une page
-    // deconnectee, et un defi de securite demande un humain.
-    if (isLikelyLoggedOut()) {
-      sendToPilot({ type: 'fgc-verdict', verdict: 'needs_login', plateforme: platform });
-      return;
-    }
-    if (detectSecurityChallenge()) {
-      sendToPilot({ type: 'fgc-verdict', verdict: 'challenge', plateforme: platform });
-      return;
+    /* Deux arrets nets, avant meme d'essayer : inutile de cliquer sur une page
+       deconnectee, et un defi demande un humain. Mais une page qui finit de
+       s'installer montre parfois l'un ou l'autre : relu a 2 s, puis 5 s de plus
+       pour un controle qui passe seul. */
+    function blocker() {
+      return isLikelyLoggedOut() ? 'needs_login' : detectSecurityChallenge() ? 'challenge' : null;
     }
 
+    function confirmBlocker() {
+      setTimeout(function () {
+        var still = blocker();
+        if (!still) { start(); return; }
+        if (still === 'needs_login') { block(still); return; }
+        setTimeout(function () {
+          var last = blocker();
+          if (last) block(last); else start();
+        }, 5000);
+      }, 2000);
+    }
+
+    function block(verdict) {
+      sendToPilot({ type: 'fgc-verdict', verdict: verdict, plateforme: platform,
+        reasonText: verdict === 'needs_login' ? 'session : connexion demandee' : 'session : defi de securite' });
+    }
+
+    if (blocker()) confirmBlocker(); else start();
+
+    function start() {
+    before = historyFingerprint(platform);
+    debut = Date.now();
     var markDone = function () { moduleDoneAt = Date.now(); };
     Promise.resolve(dispatch()).then(markDone, markDone);
 
@@ -267,6 +290,14 @@
          "deja recupere" dit sur une page qui demande un humain, c'est exactement
          ce qui cachait le captcha. Une entree NOUVELLE, elle, est un fait. */
       if (!found && settled && !detectSecurityChallenge()) found = standingEntry(platform, location.href);
+      // Rien de pris, ni maintenant ni avant : le module dit lui-meme pourquoi il n'a rien ecrit.
+      if (!found && settled && pilotOutcome && !detectSecurityChallenge()) {
+        clearInterval(timer);
+        var why = pilotOutcome;
+        var shown = why.teach ? (pageOffersNothing() ? goneVerdict(platform) : teachRequest(platform, why.reason, teachMode)) : null;
+        sendToPilot(shown || { type: 'fgc-verdict', verdict: why.verdict, reasonText: why.reason, plateforme: platform });
+        return;
+      }
       if (found) {
         clearInterval(timer);
         // Un echec de bouton que l'utilisateur peut reparer d'un clic : on le demande.
@@ -299,7 +330,7 @@
         clearInterval(timer);
         sendToPilot(pageOffersNothing() ? goneVerdict(platform)
           : (teachRequest(platform, PILOT_EMPTY_REASON, teachMode)
-            || { type: 'fgc-verdict', verdict: 'failed', reasonText: PILOT_EMPTY_REASON, plateforme: platform }));
+            || { type: 'fgc-verdict', verdict: 'failed', reasonText: PILOT_EMPTY_REASON + ' (etape : module ' + platform + ')', plateforme: platform }));
         return;
       }
       if (Date.now() - debut > budgetMs) {
@@ -307,6 +338,7 @@
         sendToPilot({ type: 'fgc-verdict', verdict: 'failed', reasonText: 'delai depasse', plateforme: platform });
       }
     }, PILOT_POLL_MS);
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -505,16 +537,18 @@
     enginePiloted = true;
     log('CORE', 'info', 'Onglet pilote par la veille : le moteur attend un ordre.');
     listenForOrders();
-    sendToPilot({ type: 'fgc-pret', url: location.href });
+    var resumedOrder = navOrderPending();
+    var resumes = !!resumedOrder && resumedOrder.platform === platformNameForHost(location.hostname);
+    // resume : cette page reprend l'ordre d'elle-meme, il ne faut pas le lui redonner.
+    sendToPilot({ type: 'fgc-pret', url: location.href, resume: resumes });
     /* Une reclamation qui a change de page (2.100.0) : l'ordre a ete ecrit avant
        de partir, et personne ne le renverra a CETTE page -- l'onglet est le meme,
        le verdict attendu aussi. On le reprend ici, avec ce qui reste du budget. */
     // Une demande "montrez-moi le bouton" en cours : la page suivante continue d'ecouter vos clics.
     if (teachState()) startDemoLearning();
-    var resumedOrder = navOrderPending();
-    if (resumedOrder && resumedOrder.platform === platformNameForHost(location.hostname)) {
+    if (resumes) {
       log('CORE', 'info', 'Reprise de la reclamation apres changement de page (etape ' + resumedOrder.hops + ').');
-      runClaimOrder(Math.max(30000, resumedOrder.deadline - Date.now()), resumedOrder.force === true, undefined, resumedOrder.orderId);
+      runClaimOrder(Math.max(30000, resumedOrder.deadline - Date.now()), resumedOrder.force === true, resumedOrder.teach, resumedOrder.orderId);
     }
   }
 

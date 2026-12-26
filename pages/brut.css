@@ -311,6 +311,8 @@ button.primary:hover:not(:disabled) { background: var(--accent); }
   color: #FFFFFF;
 }
 .left.hot, .left.warm { background: #000000; color: var(--accent); }
+/* Moins d'une heure : la pastille s'inverse. */
+.left.hot.final { background: var(--accent); color: var(--on-accent); border: 2px solid #000000; }
 .left.unknown { background: #FFFFFF; color: #000; border: 2px dashed #000; }
 .game.fresh::before { background: var(--accent); width: 5px; left: -3px; outline: 2px solid #000; }
 .horizon { font-family: var(--mono); font-weight: 700; color: var(--txt); }
@@ -595,15 +597,15 @@ a.link:hover { background: var(--accent); color: #000; }
 .timecode[hidden] { display: none; }
 .tc-label { font-family: var(--mono); font-weight: 700; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; flex: none; }
 .tc-digits { font-family: var(--display); font-size: 20px; color: var(--accent); letter-spacing: .02em; font-variant-numeric: tabular-nums; flex: none; }
-.timecode.hot .tc-digits { animation: tc-blink 1s steps(2, start) infinite; }
+/* L'urgence est un etat fixe, inverse : plus rien ne clignote. */
+.timecode.hot { background: var(--accent); color: var(--on-accent); border-color: #000000; box-shadow: 4px 4px 0 var(--txt); }
+.timecode.hot .tc-digits { color: var(--on-accent); }
 .tc-title { font-family: var(--mono); font-size: 10.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Le nom du jeu en entier (2.125.0) : il passe sur sa propre ligne, sous « Prochaine fin » et les chiffres, et se coupe aux
    mots plutot qu'en « Letter Qu... ». Dans le tableau de bord, assez large, il reste sur la meme ligne. */
 .timecode { flex-wrap: wrap; row-gap: 3px; }
 .tc-title { flex: 1 1 100%; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; font-size: 11px; line-height: 1.3; }
 :root[data-vue="onglet"] .tc-title { flex: 1 1 14em; }
-@keyframes tc-blink { 50% { color: #FFFFFF; } }
-@media (prefers-reduced-motion: reduce) { .timecode.hot .tc-digits { animation: none; } }
 :root[data-vue="onglet"] .timecode { margin-top: 14px; }
 :root[data-vue="onglet"] .tc-digits { font-size: 28px; }
 
@@ -776,3 +778,9 @@ header.top #open-dashboard { grid-area: dash; }
 .kind-tag.second-chance { background: var(--accent); color: #000; border-color: #000; }
 /* « Pour vous » : l'inverse de « 2e chance », noir et jaune, pour ne pas se confondre. */
 .kind-tag.for-you { background: #000; color: var(--accent); border-color: #000; }
+
+/* Le tampon qui tombe sur une carte (pages/tampon.js). */
+.game .stamp.slam { position: absolute; inset-inline-end: 14px; top: 30%; margin: 0; font-size: 15px; background: var(--block); z-index: 1; pointer-events: none; }
+/* Un chiffre ne bascule que s'il fait une boite. */
+#free-count, #claimed-count, #n-games { display: inline-block; }
+#free-count:empty, #claimed-count:empty, #n-games:empty { display: none; }

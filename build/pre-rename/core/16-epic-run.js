@@ -52,6 +52,7 @@
     if (isEpicNotFoundPage(location.pathname)) {
       log(PLATFORM, 'warn', 'Page /not-found : aucune reclamation possible ici. Rendez-vous sur ' + epicStoreUrl('/free-games') + '.');
       updateUiState('error', uiText('engEpicWrongPage'));
+      noteOutcome('failed', 'page', 'page introuvable (/not-found)');
       return Promise.resolve();
     }
 
@@ -59,6 +60,7 @@
       log(PLATFORM, 'warn', 'Aucune session active detectee. Connectez-vous manuellement puis relancez.');
       notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicLogin'));
       updateUiState('error', uiText('engEpicNotLoggedIn'));
+      noteOutcome('needs_login', 'session', 'connexion a Epic demandee');
       return Promise.resolve();
     }
 
@@ -67,6 +69,7 @@
       log(PLATFORM, 'warn', 'Defi de securite detecte (' + challenge.type + ') avant meme le chargement de la page. Arret.', challenge.detail);
       notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyCaptcha'));
       updateUiState('error', uiText('engCaptcha'));
+      noteOutcome('challenge', 'session', 'defi de securite');
       return Promise.resolve();
     }
 
@@ -75,6 +78,7 @@
     }, { label: 'chargement de la page Epic Games Store' }).catch(function (e) {
       log(PLATFORM, 'error', 'La page principale ne s\'est pas chargee a temps.', e);
       updateUiState('error', uiText('engEpicPageNotLoaded'));
+      noteOutcome('failed', 'chargement', 'la page n\'a pas fini de charger');
       return Promise.reject('STOP');
     }).then(function () {
       return fetchCurrentEpicFreebies().catch(function (e) {
@@ -126,6 +130,7 @@
         var unclaimed = freebies.filter(function (g) {
           if (alreadyHandled(PLATFORM, epicHistoryKeyForSlug(g.slug))) return false;
           if (isEpicSlugBlocked(PLATFORM, g.slug)) {
+            if (g.slug === currentSlug) noteOutcome('failed', 'fiche', 'adresse recemment introuvable');
             log(PLATFORM, 'warn', '"' + g.title + '" ignore : son URL (' + g.url + ') a recemment mene a une page introuvable. Reclamez-le manuellement.');
             return false;
           }
@@ -188,6 +193,8 @@
                 successCount++;
                 log(PLATFORM, 'info', 'OK Recupere avec succes : ' + game.title + ' (' + result + ')');
               }).catch(function (err) {
+                // Sur la fiche d'un AUTRE jeu, cet echec ne concerne pas la cible.
+                if (!currentSlug) noteOutcome('failed', 'recuperation', (epicCtaClicked ? 'clic fait, achat non confirme : ' : '') + err.message);
                 log(PLATFORM, 'error', 'ECHEC de la recuperation pour "' + game.title + '" : ' + err.message + '. Aucune entree "claimed" enregistree.');
               }).then(function () {
                 // Le clic a ete traite ici (navigation SPA, pas de rechargement) :
@@ -201,6 +208,7 @@
             if (redirectCount >= CONFIG.epicMaxRedirectsPerSlug) {
               log(PLATFORM, 'error', 'Trop de redirections deja tentees pour "' + game.title + '" (' + redirectCount + ') sans succes. Abandon automatique : reclamez-le manuellement via ' + game.url + '.');
               notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicCannotClaim', game.title));
+              if (!currentSlug) noteOutcome('failed', 'navigation', 'trop de redirections sans atteindre la fiche');
               updateUiState('error', uiText('engRepeatedFailure', game.title));
               return processNext(index + 1);
             }
@@ -216,6 +224,7 @@
       var cards = findEpicFreeNowCards();
 
       if (cards.length === 0) {
+        noteOutcome('failed', 'fiche', 'aucun jeu gratuit reconnu sur la page', true);
         log(PLATFORM, 'info', 'Aucun jeu gratuit detecte (ni via l\'API, ni via le DOM). Verifiez que vous etes bien sur ' + epicStoreUrl('/free-games') + ' et que vous etes connecte.');
         updateUiState('ok', uiText('engNoFreeGameHere'));
         return;
@@ -258,6 +267,7 @@
           successCount2++;
           log(PLATFORM, 'info', 'OK Recupere avec succes : ' + title);
         }).catch(function (err) {
+          if (!extractEpicSlug(location.href)) noteOutcome('failed', 'recuperation', (epicCtaClicked ? 'clic fait, achat non confirme : ' : '') + err.message);
           log(PLATFORM, 'error', 'ECHEC de la recuperation pour "' + title + '" : ' + err.message);
         }).then(function () {
           return randomDelay(CONFIG.claimDelayMin, CONFIG.claimDelayMax);
@@ -286,6 +296,7 @@
         if (result !== 'ALREADY_OWNED' && isEpicGameUnownedOnCurrentPage()) {
           log(PLATFORM, 'warn', 'Verification : "' + game.title + '" affiche encore le bouton d\'achat. Rien enregistre, nouvelle tentative au prochain passage.');
           notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicUnconfirmed', game.title));
+          noteOutcome('failed', 'verification', 'clic fait, achat non confirme');
           updateUiState('error', uiText('engEpicUnconfirmed', game.title));
           return;
         }
@@ -294,6 +305,8 @@
         log(PLATFORM, 'info', 'OK Recupere avec succes : ' + game.title + ' (' + result + ')');
       });
     }).catch(function (err) {
+      if (epicCtaClicked) noteOutcome('failed', 'recuperation', 'clic fait, achat non confirme (' + err.message + ')');
+      else noteOutcome('failed', 'recuperation', err.message, true);
       updateUiState('error', uiText('engEpicFailed', game.title, err.message));
       log(PLATFORM, 'error', 'ECHEC de la recuperation pour "' + game.title + '" : ' + err.message + '. Aucune entree "claimed" enregistree.');
       notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicFailed', game.title, err.message));
@@ -334,6 +347,7 @@
         var labels = visibleActionLabels(8);
         log(PLATFORM, 'warn', '"' + title + '" : la fiche ' + (state === 'paid' ? 'annonce une depense' : 'ne montre aucun bouton gratuit reconnu')
           + ' -- rien n\'est clique. Boutons visibles : ' + (labels.length ? labels.join(' | ') : 'aucun'));
+        noteOutcome('failed', 'fiche', state === 'paid' ? 'elle annonce une depense, rien n\'est clique' : 'aucun bouton gratuit reconnu', true);
         updateUiState('error', uiText('engEpicFailed', title, state === 'paid' ? 'jeu payant' : 'bouton gratuit introuvable'));
         return;
       }

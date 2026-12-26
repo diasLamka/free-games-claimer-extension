@@ -584,6 +584,9 @@
   /* --------------------------------------------------------------- reprise */
 
   function navOrderSave(order) {
+    // La page suivante reprend aussi "ne pas demander de montrer le bouton".
+    if (order.orderId === undefined && pilotOrderId) order.orderId = pilotOrderId;
+    order.teach = pilotTeachMode;
     try { sessionStorage.setItem(NAV_ORDER_KEY, JSON.stringify(order)); } catch (e) {}
   }
 
@@ -635,7 +638,7 @@
     function done(outcome, extra) {
       navOrderClear();
       navLastOutcome = outcome;
-      var r = { outcome: outcome, trail: trail };
+      var r = { outcome: outcome, trail: trail, clicked: clickedClaim };
       if (extra) Object.keys(extra).forEach(function (k) { r[k] = extra[k]; });
       // Un echec dit ce que la page montrait : sans cela le journal ecrivait "aucun" pour un "bloque".
       if ((outcome === 'stuck' || outcome === 'refused') && !r.labels) {
@@ -749,7 +752,7 @@
       var fromPath = location.pathname + location.search;
       navOrderSave({
         platform: platform, hops: hops + 1, trail: trail.slice(), lastGoto: navText(st.el), lastGotoFp: gotoDesc.fp, title: carriedTitle || navTitle(),
-        force: !!options.force, orderId: pilotOrderId, deadline: Date.now() + (options.budgetMs || 5 * 60 * 1000)
+        force: !!options.force, deadline: Date.now() + (options.budgetMs || 5 * 60 * 1000)
       });
       // Un lien vers une autre page se SUIT dans cet onglet (jamais dans un nouveau) ;
       // un bouton se clique, et la page peut changer sans se recharger.

@@ -37,6 +37,8 @@
       saveHistoryEntry: saveHistoryEntry,
       rememberHistoryTitles: rememberHistoryTitles,
       recordLunaFailure: recordLunaFailure,
+      isLikelyLoggedOut: isLikelyLoggedOut,
+      navOrderSave: navOrderSave,
       lunaOfferDone: lunaOfferDone,
       lunaCardKey: lunaCardKey,
       standingEntry: standingEntry,

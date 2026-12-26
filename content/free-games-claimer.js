@@ -929,8 +929,19 @@
   }
 
   function isLikelyLoggedOut() {
-    var loginPatterns = [/^sign in$/i, /^se connecter$/i, /^log in$/i, /^connexion$/i, /^connectez-vous$/i];
-    return !!findActionElement(document, loginPatterns, { mustBeEnabled: false });
+    var loginPatterns = [/^sign in$/i, /^se connecter$/i, /^log in$/i, /^connexion$/i, /^connectez-vous$/i,
+      /^s['\u2019]identifier$/i, /^identifiez-vous$/i, /^anmelden$/i, /^einloggen$/i, /^iniciar sesi[o\u00f3]n$/i,
+      /^identif[i\u00ed]cate$/i, /^accedi$/i, /^fazer login$/i, /^iniciar sess[a\u00e3]o$/i, /^zaloguj( si[e\u0119])?$/i,
+      /^\u0432\u043e\u0439\u0442\u0438$/i, /^\u0443\u0432\u0456\u0439\u0442\u0438$/i, /^gir[i\u0130]\u015f yap$/i, /^oturum a[c\u00e7]$/i];
+    var found = findActionElement(document, loginPatterns, { mustBeEnabled: false });
+    if (!found) return false;
+    // Un lien d'en-tete ne suffit pas quand un compte est affiche.
+    return !(found.closest && found.closest('header, nav') && accountShown());
+  }
+
+  function accountShown() {
+    return !!document.querySelector('[data-a-target="user-avatar"], [data-a-target="account-menu"], '
+      + 'egs-navigation[isloggedin="true"], [class*="menu-account__user" i]');
   }
 
   // Un cadre de captcha n'est un DEFI que s'il est reellement affiche : Epic,
@@ -1048,6 +1059,16 @@
     history[gameKey] = entry;
     ownHistoryWrites[platform + '|' + gameKey] = true;
     GM_setValue('FGC_history_' + platform, JSON.stringify(history));
+  }
+
+  /* LA DERNIERE ISSUE d'un module qui finit sans entree d'historique : verdict,
+     etape, motif. Le mode pilote la rend a la veille ; hors pilotage personne ne
+     la lit, et rien n'entre dans l'historique. La premiere notee reste. */
+  var pilotOutcome = null;
+
+  function noteOutcome(verdict, step, reason, teach) {
+    if (pilotOutcome) return;
+    pilotOutcome = { verdict: verdict, reason: step + ' : ' + String(reason || '').slice(0, 160), teach: !!teach };
   }
 
   // Ce que CET onglet a ecrit : l'historique, lui, est partage avec tous les autres.
@@ -2411,6 +2432,9 @@
     return epicCtaState(true) === 'unowned';
   }
 
+  // Le bouton d'acquisition a-t-il ete clique ? Un echec ensuite n'est pas un bouton a montrer.
+  var epicCtaClicked = false;
+
   function claimEpicGame(startEl, title, PLATFORM) {
     // Les modales de fin d'achat vont arriver : on (re)lance la veille.
     startEpicPostPurchaseModalWatcher();
@@ -2503,7 +2527,7 @@
       var desc = navDescribe(btn);
 
       log(PLATFORM, 'info', 'Clic sur "' + text + '"' + (adaptive ? ' (libelle inconnu, retenu pour son sens)' : '') + (direct ? ' (parcours direct bibliotheque).' : ' (parcours panier).'));
-      robustClick(btn);
+      if (robustClick(btn)) epicCtaClicked = true;
 
       return (direct ? claimEpicDirect(PLATFORM) : claimEpicViaCart(PLATFORM)).then(function () {
         // Ce libelle a pris le jeu : il pese plus la prochaine fois.
@@ -2832,6 +2856,7 @@
     if (isEpicNotFoundPage(location.pathname)) {
       log(PLATFORM, 'warn', 'Page /not-found : aucune reclamation possible ici. Rendez-vous sur ' + epicStoreUrl('/free-games') + '.');
       updateUiState('error', uiText('engEpicWrongPage'));
+      noteOutcome('failed', 'page', 'page introuvable (/not-found)');
       return Promise.resolve();
     }
 
@@ -2839,6 +2864,7 @@
       log(PLATFORM, 'warn', 'Aucune session active detectee. Connectez-vous manuellement puis relancez.');
       notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicLogin'));
       updateUiState('error', uiText('engEpicNotLoggedIn'));
+      noteOutcome('needs_login', 'session', 'connexion a Epic demandee');
       return Promise.resolve();
     }
 
@@ -2847,6 +2873,7 @@
       log(PLATFORM, 'warn', 'Defi de securite detecte (' + challenge.type + ') avant meme le chargement de la page. Arret.', challenge.detail);
       notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyCaptcha'));
       updateUiState('error', uiText('engCaptcha'));
+      noteOutcome('challenge', 'session', 'defi de securite');
       return Promise.resolve();
     }
 
@@ -2855,6 +2882,7 @@
     }, { label: 'chargement de la page Epic Games Store' }).catch(function (e) {
       log(PLATFORM, 'error', 'La page principale ne s\'est pas chargee a temps.', e);
       updateUiState('error', uiText('engEpicPageNotLoaded'));
+      noteOutcome('failed', 'chargement', 'la page n\'a pas fini de charger');
       return Promise.reject('STOP');
     }).then(function () {
       return fetchCurrentEpicFreebies().catch(function (e) {
@@ -2906,6 +2934,7 @@
         var unclaimed = freebies.filter(function (g) {
           if (alreadyHandled(PLATFORM, epicHistoryKeyForSlug(g.slug))) return false;
           if (isEpicSlugBlocked(PLATFORM, g.slug)) {
+            if (g.slug === currentSlug) noteOutcome('failed', 'fiche', 'adresse recemment introuvable');
             log(PLATFORM, 'warn', '"' + g.title + '" ignore : son URL (' + g.url + ') a recemment mene a une page introuvable. Reclamez-le manuellement.');
             return false;
           }
@@ -2968,6 +2997,8 @@
                 successCount++;
                 log(PLATFORM, 'info', 'OK Recupere avec succes : ' + game.title + ' (' + result + ')');
               }).catch(function (err) {
+                // Sur la fiche d'un AUTRE jeu, cet echec ne concerne pas la cible.
+                if (!currentSlug) noteOutcome('failed', 'recuperation', (epicCtaClicked ? 'clic fait, achat non confirme : ' : '') + err.message);
                 log(PLATFORM, 'error', 'ECHEC de la recuperation pour "' + game.title + '" : ' + err.message + '. Aucune entree "claimed" enregistree.');
               }).then(function () {
                 // Le clic a ete traite ici (navigation SPA, pas de rechargement) :
@@ -2981,6 +3012,7 @@
             if (redirectCount >= CONFIG.epicMaxRedirectsPerSlug) {
               log(PLATFORM, 'error', 'Trop de redirections deja tentees pour "' + game.title + '" (' + redirectCount + ') sans succes. Abandon automatique : reclamez-le manuellement via ' + game.url + '.');
               notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicCannotClaim', game.title));
+              if (!currentSlug) noteOutcome('failed', 'navigation', 'trop de redirections sans atteindre la fiche');
               updateUiState('error', uiText('engRepeatedFailure', game.title));
               return processNext(index + 1);
             }
@@ -2996,6 +3028,7 @@
       var cards = findEpicFreeNowCards();
 
       if (cards.length === 0) {
+        noteOutcome('failed', 'fiche', 'aucun jeu gratuit reconnu sur la page', true);
         log(PLATFORM, 'info', 'Aucun jeu gratuit detecte (ni via l\'API, ni via le DOM). Verifiez que vous etes bien sur ' + epicStoreUrl('/free-games') + ' et que vous etes connecte.');
         updateUiState('ok', uiText('engNoFreeGameHere'));
         return;
@@ -3038,6 +3071,7 @@
           successCount2++;
           log(PLATFORM, 'info', 'OK Recupere avec succes : ' + title);
         }).catch(function (err) {
+          if (!extractEpicSlug(location.href)) noteOutcome('failed', 'recuperation', (epicCtaClicked ? 'clic fait, achat non confirme : ' : '') + err.message);
           log(PLATFORM, 'error', 'ECHEC de la recuperation pour "' + title + '" : ' + err.message);
         }).then(function () {
           return randomDelay(CONFIG.claimDelayMin, CONFIG.claimDelayMax);
@@ -3066,6 +3100,7 @@
         if (result !== 'ALREADY_OWNED' && isEpicGameUnownedOnCurrentPage()) {
           log(PLATFORM, 'warn', 'Verification : "' + game.title + '" affiche encore le bouton d\'achat. Rien enregistre, nouvelle tentative au prochain passage.');
           notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicUnconfirmed', game.title));
+          noteOutcome('failed', 'verification', 'clic fait, achat non confirme');
           updateUiState('error', uiText('engEpicUnconfirmed', game.title));
           return;
         }
@@ -3074,6 +3109,8 @@
         log(PLATFORM, 'info', 'OK Recupere avec succes : ' + game.title + ' (' + result + ')');
       });
     }).catch(function (err) {
+      if (epicCtaClicked) noteOutcome('failed', 'recuperation', 'clic fait, achat non confirme (' + err.message + ')');
+      else noteOutcome('failed', 'recuperation', err.message, true);
       updateUiState('error', uiText('engEpicFailed', game.title, err.message));
       log(PLATFORM, 'error', 'ECHEC de la recuperation pour "' + game.title + '" : ' + err.message + '. Aucune entree "claimed" enregistree.');
       notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicFailed', game.title, err.message));
@@ -3114,6 +3151,7 @@
         var labels = visibleActionLabels(8);
         log(PLATFORM, 'warn', '"' + title + '" : la fiche ' + (state === 'paid' ? 'annonce une depense' : 'ne montre aucun bouton gratuit reconnu')
           + ' -- rien n\'est clique. Boutons visibles : ' + (labels.length ? labels.join(' | ') : 'aucun'));
+        noteOutcome('failed', 'fiche', state === 'paid' ? 'elle annonce une depense, rien n\'est clique' : 'aucun bouton gratuit reconnu', true);
         updateUiState('error', uiText('engEpicFailed', title, state === 'paid' ? 'jeu payant' : 'bouton gratuit introuvable'));
         return;
       }
@@ -3707,6 +3745,9 @@
   /* --------------------------------------------------------------- reprise */
 
   function navOrderSave(order) {
+    // La page suivante reprend aussi "ne pas demander de montrer le bouton".
+    if (order.orderId === undefined && pilotOrderId) order.orderId = pilotOrderId;
+    order.teach = pilotTeachMode;
     try { sessionStorage.setItem(NAV_ORDER_KEY, JSON.stringify(order)); } catch (e) {}
   }
 
@@ -3758,7 +3799,7 @@
     function done(outcome, extra) {
       navOrderClear();
       navLastOutcome = outcome;
-      var r = { outcome: outcome, trail: trail };
+      var r = { outcome: outcome, trail: trail, clicked: clickedClaim };
       if (extra) Object.keys(extra).forEach(function (k) { r[k] = extra[k]; });
       // Un echec dit ce que la page montrait : sans cela le journal ecrivait "aucun" pour un "bloque".
       if ((outcome === 'stuck' || outcome === 'refused') && !r.labels) {
@@ -3872,7 +3913,7 @@
       var fromPath = location.pathname + location.search;
       navOrderSave({
         platform: platform, hops: hops + 1, trail: trail.slice(), lastGoto: navText(st.el), lastGotoFp: gotoDesc.fp, title: carriedTitle || navTitle(),
-        force: !!options.force, orderId: pilotOrderId, deadline: Date.now() + (options.budgetMs || 5 * 60 * 1000)
+        force: !!options.force, deadline: Date.now() + (options.budgetMs || 5 * 60 * 1000)
       });
       // Un lien vers une autre page se SUIT dans cet onglet (jamais dans un nouveau) ;
       // un bouton se clique, et la page peut changer sans se recharger.
@@ -3910,6 +3951,7 @@
       log(PLATFORM, 'warn', 'Session GOG non detectee.');
       notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogLogin'));
       updateUiState('error', uiText('engGogNotLoggedIn'));
+      noteOutcome('needs_login', 'session', 'connexion a GOG demandee');
       return Promise.resolve();
     }
 
@@ -3918,6 +3960,7 @@
       log(PLATFORM, 'warn', 'Defi de securite detecte (' + challenge.type + ').', challenge.detail);
       notifyUser('Free Games Claimer -- GOG', uiText('engNotifySecurityCheck'));
       updateUiState('error', uiText('engCaptcha'));
+      noteOutcome('challenge', 'session', 'defi de securite');
       return Promise.resolve();
     }
 
@@ -3950,16 +3993,24 @@
           updateUiState('ok', uiText('engGogNoGiveaway'));
           return;
         case 'login':
+          noteOutcome('needs_login', 'navigation', 'connexion a GOG demandee');
           log(PLATFORM, 'warn', 'Session GOG non detectee.');
           notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogLogin'));
           updateUiState('error', uiText('engGogNotLoggedIn'));
           return;
         case 'captcha':
+          noteOutcome('challenge', 'navigation', 'defi de securite');
           log(PLATFORM, 'warn', 'Defi de securite detecte (' + (r.detail || 'captcha') + ').');
           notifyUser('Free Games Claimer -- GOG', uiText('engNotifySecurityCheck'));
           updateUiState('error', uiText('engCaptcha'));
           return;
         default:
+          if (r.outcome === 'stopped') noteOutcome('failed', 'arret', 'arret d\'urgence');
+          else if (r.clicked && r.outcome !== 'refused') noteOutcome('failed', 'navigation', 'clic fait, achat non confirme');
+          else {
+            noteOutcome('failed', 'navigation', (r.outcome === 'refused' ? 'clic refuse' : r.outcome === 'stuck' ? 'bloque' : 'rien de reconnu')
+              + (r.text ? ' sur "' + r.text + '"' : ''), true);
+          }
           // Rien de net, ou un clic sans effet : le diagnostic nomme ce que la page montrait.
           log(PLATFORM, 'warn', 'Aucune etape de recuperation reconnue (' + r.outcome + '). Chemin : ' + (route || 'aucun')
             + (r.outcome === 'stuck' && r.text ? '. Le bouton "' + r.text + '" est reste tel quel apres le clic' : '')
@@ -3967,6 +4018,7 @@
           updateUiState('error', uiText('engGogFailed', navTitle()));
       }
     }).catch(function (err) {
+      noteOutcome('failed', 'navigation', 'exception : ' + ((err && err.message) || err));
       log(PLATFORM, 'error', 'ECHEC GOG : ' + ((err && err.message) || err));
       updateUiState('error', uiText('engGogFailed', navTitle()));
     });
@@ -4835,7 +4887,7 @@
       return;
     }
 
-    var attempts = recordLunaFailure(offerId, 'Aucun resultat identifiable apres le clic (' + outcome.type + ')', title);
+    var attempts = recordLunaFailure(offerId, 'clic fait, achat non confirme (' + outcome.type + ')', title);
     bumpLunaBatch('failed');
     log(PLATFORM, 'error', 'ECHEC pour "' + title + '" (' + label + ') : aucun resultat identifiable apres le clic (essai ' + attempts + '/' + CONFIG.lunaMaxAttemptsPerOffer + ').');
     updateUiState('error', uiText('engLunaFailed', title));
@@ -4849,6 +4901,7 @@
     if (emergencyStopped()) {
       log(PLATFORM, 'error', 'Arret d\'urgence actif : la serie Luna s\'arrete ici (la file est conservee).');
       updateUiState('error', uiText('engLunaEmergency'));
+      noteOutcome('failed', 'arret', 'arret d\'urgence');
       return Promise.resolve();
     }
 
@@ -5018,6 +5071,7 @@
       if (!root && !offers.length) {
         log(PLATFORM, 'info', 'Aucune carte d\'offre trouvee sur la liste (structure differente ou chargement trop long).');
         updateUiState('ok', uiText('engLunaNoOffer'));
+        noteOutcome('failed', 'liste', 'aucune carte d\'offre trouvee', true);
         return;
       }
       log(PLATFORM, 'info', offers.length + ' carte(s) FGWP detectee(s).');
@@ -5079,6 +5133,7 @@
         if (emergencyStopped()) {
           log(PLATFORM, 'error', 'Arret d\'urgence actif : ' + (internal.length - index) + ' offre(s) directe(s) non traitee(s).');
           updateUiState('error', uiText('engLunaEmergency'));
+          noteOutcome('failed', 'arret', 'arret d\'urgence');
           return Promise.resolve();
         }
         var o = internal[index];
@@ -5115,7 +5170,8 @@
           log(PLATFORM, 'info', 'OK Reclame : ' + o.title);
         }).catch(function (err) {
           if (err && err.message === 'MANUAL_LOGIN_REQUIRED') throw err;
-          recordLunaFailure(o.id, 'confirmation non detectee apres le clic direct', o.knownTitle);
+          unconfirmed++;
+          recordLunaFailure(o.id, 'clic fait, achat non confirme (carte)', o.knownTitle);
           bumpLunaBatch('failed');
           log(PLATFORM, 'warn', 'Confirmation non detectee pour "' + o.title + '" apres le clic direct.');
         }).then(function () {
@@ -5124,11 +5180,12 @@
       }
 
       var taken = getLunaBatch().claimed || 0;
+      var unconfirmed = 0;
       return claimInternal(0).then(function () {
         if (internal.length) {
           var missed = internal.length - ((getLunaBatch().claimed || 0) - taken);
           lunaListResult = missed > 0
-            ? { verdict: 'failed', reason: missed + ' carte(s) non prise(s) sur ' + internal.length }
+            ? { verdict: 'failed', reason: (unconfirmed === missed ? 'clic fait, achat non confirme : ' : '') + missed + ' carte(s) non prise(s) sur ' + internal.length }
             : { verdict: 'claimed', reason: 'Amazon Games' };
         }
         // Pilote : les fiches sont des offres a part, et changer de page perdrait l'ordre.
@@ -5173,6 +5230,7 @@
         log(PLATFORM, 'warn', 'Amazon demande une reconnexion : arret, aucune manipulation d\'identifiants. La serie reprendra au prochain chargement de /claims apres connexion.');
         notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyAmazonRelogin'));
         updateUiState('error', uiText('engLunaRelogin'));
+        noteOutcome('needs_login', 'connexion', 'Amazon redemande le mot de passe');
         return;
       }
       throw err;
@@ -5188,6 +5246,7 @@
       log(PLATFORM, 'warn', 'gaming.amazon.com est l\'ancien domaine Prime Gaming, retire depuis le passage a Amazon Luna.');
       notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyLunaOldDomain', CONFIG.lunaClaimsPath));
       updateUiState('error', uiText('engLunaOldDomain'));
+      noteOutcome('failed', 'page', 'ancien domaine gaming.amazon.com');
       return Promise.resolve();
     }
 
@@ -5195,6 +5254,7 @@
       log(PLATFORM, 'warn', 'Session Amazon/Luna non detectee (bouton "Se connecter" visible).');
       notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyAmazonLogin'));
       updateUiState('error', uiText('engAmazonNotLoggedIn'));
+      noteOutcome('needs_login', 'session', 'connexion a Amazon demandee');
       return Promise.resolve();
     }
 
@@ -5206,12 +5266,14 @@
       log(PLATFORM, 'warn', 'Defi de securite detecte (' + challenge.type + ').', challenge.detail);
       notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyAmazonCaptcha'));
       updateUiState('error', uiText('engCaptcha'));
+      noteOutcome('challenge', 'session', 'defi de securite');
       return Promise.resolve();
     }
 
     if (isLunaOfferDetailPage(location.pathname)) return runLunaDetailPage(PLATFORM);
     if (isLunaClaimsListPage(location.pathname)) return runLunaListPage(PLATFORM);
 
+    noteOutcome('failed', 'page', 'hors du parcours de reclamation (' + location.pathname + ')');
     log(PLATFORM, 'info', 'Page actuelle (' + location.pathname + ') hors du parcours de reclamation. Rendez-vous sur ' + CONFIG.lunaClaimsPath + '.');
     updateUiState('ok', uiText('engGoTo', CONFIG.lunaClaimsPath));
     return Promise.resolve();
@@ -5605,11 +5667,13 @@
       // Rendue pour le mode pilote, qui doit savoir quand le module a fini.
       return Promise.resolve(result).catch(function (err) {
         // 'STOP' est un arret volontaire deja journalise par le module.
-        if (err === 'STOP') return;
+        if (err === 'STOP') { noteOutcome('failed', 'arret', 'arret d\'urgence'); return; }
+        noteOutcome('failed', 'module', 'exception : ' + ((err && err.message) || err));
         log('CORE', 'error', 'Erreur non interceptee dans un module.', err);
         updateUiState('error', uiText('engError', err && err.message));
       });
     } catch (err) {
+      noteOutcome('failed', 'module', 'exception : ' + ((err && err.message) || err));
       log('CORE', 'error', 'Erreur non interceptee dans le dispatcher principal.', err);
       updateUiState('error', uiText('engError', err.message));
     }
@@ -5806,6 +5870,7 @@
 
   // Le numero de l'ordre en cours : tout verdict le renvoie tel quel.
   var pilotOrderId = null;
+  var pilotTeachMode;
 
   function sendToPilot(message) {
     if (message && message.type === 'fgc-verdict' && pilotOrderId) message.orderId = pilotOrderId;
@@ -5967,6 +6032,9 @@
   function runClaimOrder(budgetMs, force, teachMode, orderId) {
     var platform = platformNameForHost(location.hostname);
     pilotOrderId = orderId || null;
+    pilotTeachMode = teachMode;
+    pilotOutcome = null;
+    epicCtaClicked = false;
     enginePiloted = true;
     var startKey = pilotKey(platform, location.href);
     var onList = platform === 'Amazon Luna' && isLunaClaimsListPage(location.pathname);
@@ -5986,21 +6054,40 @@
       var forced = getHistory(platform)[startKey];
       if (forced && forced.status !== 'code_missing') removeHistoryEntry(platform, startKey);
     }
-    var before = historyFingerprint(platform);
-    var debut = Date.now();
+    var before;
+    var debut;
     var moduleDoneAt = 0;
 
-    // Deux arrets nets, avant meme d'essayer : inutile de cliquer sur une page
-    // deconnectee, et un defi de securite demande un humain.
-    if (isLikelyLoggedOut()) {
-      sendToPilot({ type: 'fgc-verdict', verdict: 'needs_login', plateforme: platform });
-      return;
-    }
-    if (detectSecurityChallenge()) {
-      sendToPilot({ type: 'fgc-verdict', verdict: 'challenge', plateforme: platform });
-      return;
+    /* Deux arrets nets, avant meme d'essayer : inutile de cliquer sur une page
+       deconnectee, et un defi demande un humain. Mais une page qui finit de
+       s'installer montre parfois l'un ou l'autre : relu a 2 s, puis 5 s de plus
+       pour un controle qui passe seul. */
+    function blocker() {
+      return isLikelyLoggedOut() ? 'needs_login' : detectSecurityChallenge() ? 'challenge' : null;
     }
 
+    function confirmBlocker() {
+      setTimeout(function () {
+        var still = blocker();
+        if (!still) { start(); return; }
+        if (still === 'needs_login') { block(still); return; }
+        setTimeout(function () {
+          var last = blocker();
+          if (last) block(last); else start();
+        }, 5000);
+      }, 2000);
+    }
+
+    function block(verdict) {
+      sendToPilot({ type: 'fgc-verdict', verdict: verdict, plateforme: platform,
+        reasonText: verdict === 'needs_login' ? 'session : connexion demandee' : 'session : defi de securite' });
+    }
+
+    if (blocker()) confirmBlocker(); else start();
+
+    function start() {
+    before = historyFingerprint(platform);
+    debut = Date.now();
     var markDone = function () { moduleDoneAt = Date.now(); };
     Promise.resolve(dispatch()).then(markDone, markDone);
 
@@ -6018,6 +6105,14 @@
          "deja recupere" dit sur une page qui demande un humain, c'est exactement
          ce qui cachait le captcha. Une entree NOUVELLE, elle, est un fait. */
       if (!found && settled && !detectSecurityChallenge()) found = standingEntry(platform, location.href);
+      // Rien de pris, ni maintenant ni avant : le module dit lui-meme pourquoi il n'a rien ecrit.
+      if (!found && settled && pilotOutcome && !detectSecurityChallenge()) {
+        clearInterval(timer);
+        var why = pilotOutcome;
+        var shown = why.teach ? (pageOffersNothing() ? goneVerdict(platform) : teachRequest(platform, why.reason, teachMode)) : null;
+        sendToPilot(shown || { type: 'fgc-verdict', verdict: why.verdict, reasonText: why.reason, plateforme: platform });
+        return;
+      }
       if (found) {
         clearInterval(timer);
         // Un echec de bouton que l'utilisateur peut reparer d'un clic : on le demande.
@@ -6050,7 +6145,7 @@
         clearInterval(timer);
         sendToPilot(pageOffersNothing() ? goneVerdict(platform)
           : (teachRequest(platform, PILOT_EMPTY_REASON, teachMode)
-            || { type: 'fgc-verdict', verdict: 'failed', reasonText: PILOT_EMPTY_REASON, plateforme: platform }));
+            || { type: 'fgc-verdict', verdict: 'failed', reasonText: PILOT_EMPTY_REASON + ' (etape : module ' + platform + ')', plateforme: platform }));
         return;
       }
       if (Date.now() - debut > budgetMs) {
@@ -6058,6 +6153,7 @@
         sendToPilot({ type: 'fgc-verdict', verdict: 'failed', reasonText: 'delai depasse', plateforme: platform });
       }
     }, PILOT_POLL_MS);
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -6256,16 +6352,18 @@
     enginePiloted = true;
     log('CORE', 'info', 'Onglet pilote par la veille : le moteur attend un ordre.');
     listenForOrders();
-    sendToPilot({ type: 'fgc-pret', url: location.href });
+    var resumedOrder = navOrderPending();
+    var resumes = !!resumedOrder && resumedOrder.platform === platformNameForHost(location.hostname);
+    // resume : cette page reprend l'ordre d'elle-meme, il ne faut pas le lui redonner.
+    sendToPilot({ type: 'fgc-pret', url: location.href, resume: resumes });
     /* Une reclamation qui a change de page (2.100.0) : l'ordre a ete ecrit avant
        de partir, et personne ne le renverra a CETTE page -- l'onglet est le meme,
        le verdict attendu aussi. On le reprend ici, avec ce qui reste du budget. */
     // Une demande "montrez-moi le bouton" en cours : la page suivante continue d'ecouter vos clics.
     if (teachState()) startDemoLearning();
-    var resumedOrder = navOrderPending();
-    if (resumedOrder && resumedOrder.platform === platformNameForHost(location.hostname)) {
+    if (resumes) {
       log('CORE', 'info', 'Reprise de la reclamation apres changement de page (etape ' + resumedOrder.hops + ').');
-      runClaimOrder(Math.max(30000, resumedOrder.deadline - Date.now()), resumedOrder.force === true, undefined, resumedOrder.orderId);
+      runClaimOrder(Math.max(30000, resumedOrder.deadline - Date.now()), resumedOrder.force === true, resumedOrder.teach, resumedOrder.orderId);
     }
   }
 
@@ -6345,6 +6443,8 @@
       saveHistoryEntry: saveHistoryEntry,
       rememberHistoryTitles: rememberHistoryTitles,
       recordLunaFailure: recordLunaFailure,
+      isLikelyLoggedOut: isLikelyLoggedOut,
+      navOrderSave: navOrderSave,
       lunaOfferDone: lunaOfferDone,
       lunaCardKey: lunaCardKey,
       standingEntry: standingEntry,

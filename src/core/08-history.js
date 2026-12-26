@@ -28,6 +28,16 @@
     GM_setValue('FGC_history_' + platform, JSON.stringify(history));
   }
 
+  /* LA DERNIERE ISSUE d'un module qui finit sans entree d'historique : verdict,
+     etape, motif. Le mode pilote la rend a la veille ; hors pilotage personne ne
+     la lit, et rien n'entre dans l'historique. La premiere notee reste. */
+  var pilotOutcome = null;
+
+  function noteOutcome(verdict, step, reason, teach) {
+    if (pilotOutcome) return;
+    pilotOutcome = { verdict: verdict, reason: step + ' : ' + String(reason || '').slice(0, 160), teach: !!teach };
+  }
+
   // Ce que CET onglet a ecrit : l'historique, lui, est partage avec tous les autres.
   var ownHistoryWrites = {};
 

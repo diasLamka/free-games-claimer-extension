@@ -91,7 +91,7 @@ const HUMAN_VERDICTS = Object.freeze(['needs_login', 'needs_link', 'challenge'])
  * change sa page. Une injection qui echoue ne dit rien du magasin : le script
  * n'est jamais arrive jusqu'a lui.
  */
-const NOT_STORE = /pas fini de charger|ne s'est pas annonce|d'atterrissage illisible|ordre non transmis|hors ligne|network|failed to fetch|injection impossible|showing error page|frame with id|no tab with id|cannot access|net::err_|paquet steam inconnu|controle d'age|redirection n'a pas abouti/i;
+const NOT_STORE = /pas fini de charger|ne s'est pas annonce|d'atterrissage illisible|ordre non transmis|hors ligne|network|failed to fetch|injection impossible|showing error page|frame with id|no tab with id|cannot access|net::err_|paquet steam inconnu|controle d'age|redirection n'a pas abouti|clic fait, achat non confirme|arret d'urgence/i;
 
 /**
  * Ce qu'un verdict dit de l'etat des selecteurs du magasin.

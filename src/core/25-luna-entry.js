@@ -14,6 +14,7 @@
         log(PLATFORM, 'warn', 'Amazon demande une reconnexion : arret, aucune manipulation d\'identifiants. La serie reprendra au prochain chargement de /claims apres connexion.');
         notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyAmazonRelogin'));
         updateUiState('error', uiText('engLunaRelogin'));
+        noteOutcome('needs_login', 'connexion', 'Amazon redemande le mot de passe');
         return;
       }
       throw err;
@@ -29,6 +30,7 @@
       log(PLATFORM, 'warn', 'gaming.amazon.com est l\'ancien domaine Prime Gaming, retire depuis le passage a Amazon Luna.');
       notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyLunaOldDomain', CONFIG.lunaClaimsPath));
       updateUiState('error', uiText('engLunaOldDomain'));
+      noteOutcome('failed', 'page', 'ancien domaine gaming.amazon.com');
       return Promise.resolve();
     }
 
@@ -36,6 +38,7 @@
       log(PLATFORM, 'warn', 'Session Amazon/Luna non detectee (bouton "Se connecter" visible).');
       notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyAmazonLogin'));
       updateUiState('error', uiText('engAmazonNotLoggedIn'));
+      noteOutcome('needs_login', 'session', 'connexion a Amazon demandee');
       return Promise.resolve();
     }
 
@@ -47,12 +50,14 @@
       log(PLATFORM, 'warn', 'Defi de securite detecte (' + challenge.type + ').', challenge.detail);
       notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyAmazonCaptcha'));
       updateUiState('error', uiText('engCaptcha'));
+      noteOutcome('challenge', 'session', 'defi de securite');
       return Promise.resolve();
     }
 
     if (isLunaOfferDetailPage(location.pathname)) return runLunaDetailPage(PLATFORM);
     if (isLunaClaimsListPage(location.pathname)) return runLunaListPage(PLATFORM);
 
+    noteOutcome('failed', 'page', 'hors du parcours de reclamation (' + location.pathname + ')');
     log(PLATFORM, 'info', 'Page actuelle (' + location.pathname + ') hors du parcours de reclamation. Rendez-vous sur ' + CONFIG.lunaClaimsPath + '.');
     updateUiState('ok', uiText('engGoTo', CONFIG.lunaClaimsPath));
     return Promise.resolve();

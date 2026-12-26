@@ -1,3 +1,6 @@
+  // Le bouton d'acquisition a-t-il ete clique ? Un echec ensuite n'est pas un bouton a montrer.
+  var epicCtaClicked = false;
+
   function claimEpicGame(startEl, title, PLATFORM) {
     // Les modales de fin d'achat vont arriver : on (re)lance la veille.
     startEpicPostPurchaseModalWatcher();
@@ -90,7 +93,7 @@
       var desc = navDescribe(btn);
 
       log(PLATFORM, 'info', 'Clic sur "' + text + '"' + (adaptive ? ' (libelle inconnu, retenu pour son sens)' : '') + (direct ? ' (parcours direct bibliotheque).' : ' (parcours panier).'));
-      robustClick(btn);
+      if (robustClick(btn)) epicCtaClicked = true;
 
       return (direct ? claimEpicDirect(PLATFORM) : claimEpicViaCart(PLATFORM)).then(function () {
         // Ce libelle a pris le jeu : il pese plus la prochaine fois.

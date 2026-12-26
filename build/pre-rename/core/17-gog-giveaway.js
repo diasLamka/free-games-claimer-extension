@@ -12,6 +12,7 @@
       log(PLATFORM, 'warn', 'Session GOG non detectee.');
       notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogLogin'));
       updateUiState('error', uiText('engGogNotLoggedIn'));
+      noteOutcome('needs_login', 'session', 'connexion a GOG demandee');
       return Promise.resolve();
     }
 
@@ -20,6 +21,7 @@
       log(PLATFORM, 'warn', 'Defi de securite detecte (' + challenge.type + ').', challenge.detail);
       notifyUser('Free Games Claimer -- GOG', uiText('engNotifySecurityCheck'));
       updateUiState('error', uiText('engCaptcha'));
+      noteOutcome('challenge', 'session', 'defi de securite');
       return Promise.resolve();
     }
 
@@ -52,16 +54,24 @@
           updateUiState('ok', uiText('engGogNoGiveaway'));
           return;
         case 'login':
+          noteOutcome('needs_login', 'navigation', 'connexion a GOG demandee');
           log(PLATFORM, 'warn', 'Session GOG non detectee.');
           notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogLogin'));
           updateUiState('error', uiText('engGogNotLoggedIn'));
           return;
         case 'captcha':
+          noteOutcome('challenge', 'navigation', 'defi de securite');
           log(PLATFORM, 'warn', 'Defi de securite detecte (' + (r.detail || 'captcha') + ').');
           notifyUser('Free Games Claimer -- GOG', uiText('engNotifySecurityCheck'));
           updateUiState('error', uiText('engCaptcha'));
           return;
         default:
+          if (r.outcome === 'stopped') noteOutcome('failed', 'arret', 'arret d\'urgence');
+          else if (r.clicked && r.outcome !== 'refused') noteOutcome('failed', 'navigation', 'clic fait, achat non confirme');
+          else {
+            noteOutcome('failed', 'navigation', (r.outcome === 'refused' ? 'clic refuse' : r.outcome === 'stuck' ? 'bloque' : 'rien de reconnu')
+              + (r.text ? ' sur "' + r.text + '"' : ''), true);
+          }
           // Rien de net, ou un clic sans effet : le diagnostic nomme ce que la page montrait.
           log(PLATFORM, 'warn', 'Aucune etape de recuperation reconnue (' + r.outcome + '). Chemin : ' + (route || 'aucun')
             + (r.outcome === 'stuck' && r.text ? '. Le bouton "' + r.text + '" est reste tel quel apres le clic' : '')
@@ -69,6 +79,7 @@
           updateUiState('error', uiText('engGogFailed', navTitle()));
       }
     }).catch(function (err) {
+      noteOutcome('failed', 'navigation', 'exception : ' + ((err && err.message) || err));
       log(PLATFORM, 'error', 'ECHEC GOG : ' + ((err && err.message) || err));
       updateUiState('error', uiText('engGogFailed', navTitle()));
     });

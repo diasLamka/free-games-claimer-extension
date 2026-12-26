@@ -4,6 +4,20 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.140.0 -- 2026-12-26 (appli 1.57.0)
+
+**Un echec dit toujours pourquoi, et un jeu recupere recoit son tampon**
+
+- **Plus de « le module a termine sans rien noter »** : Epic, GOG et Luna disent ce qui les a arretes et a quelle etape (session, page introuvable, chargement, fiche payante, clic refuse, liste sans carte, ancien domaine Amazon...). Le motif part au journal de la veille, rien de plus n'entre dans l'historique.
+- **« Clic fait, achat non confirme »** : le bouton etait le bon, c'est la confirmation qui manque. L'extension ne demande plus de le lui montrer, et le canari n'accuse plus le magasin d'avoir change.
+- **Amazon redemande le mot de passe** : « connexion demandee », et plus un echec retente pour rien. « S'identifier », « Identifiez-vous » et leurs equivalents dans une dizaine de langues sont reconnus ; un lien d'en-tete ne suffit pas quand un compte est affiche.
+- **Une page qui finit de s'installer n'est plus prise pour une page deconnectee** : connexion et controle de securite sont relus a deux secondes, puis cinq de plus pour un controle qui passe seul.
+- **« Le moteur ne s'est pas annonce »** : une page dont le chargement traine d'un rien (une iframe en retard de 200 ms) s'annoncait avant que personne n'ecoute, et l'offre echouait au bout de trente secondes. L'annonce est gardee.
+- **Une page qui se recharge juste apres avoir recu l'ordre** le recoit de nouveau : deux fois au plus, dans les quinze premieres secondes, jamais a la fiche d'un autre jeu, jamais a un moteur qui reprend lui-meme sa navigation.
+- **Popup : plus rien ne clignote.** L'urgence se lit dans une couleur inversee, fixe ; le compte a rebours n'affiche les secondes que sous une heure, et ne se reveille qu'a la minute au-dela.
+- **Le tampon** : quand un jeu devient recupere sous vos yeux, le tampon s'abat sur sa carte, qui encaisse le choc, et les compteurs basculent. Une fois, sur l'evenement ; rien si les animations sont reduites, rien si la liste est repliee (`pages/tampon.js`).
+- Tests : `test/motif-echec.test.mjs`, `test/popup-mouvement.test.mjs` ; page lente, page muette et page rechargee rejouees dans Chromium, sur de faux magasins. Les nouveaux motifs GOG et Luna n'ont pas tous ete vus un par un.
+
 ## Appli 1.56.0 -- 2026-12-26 (extension 2.139.0)
 
 **Tes codes Luna s'affichent enfin sur le telephone, et un verdict est toujours celui du bon jeu**

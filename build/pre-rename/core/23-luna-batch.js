@@ -153,7 +153,7 @@
       return;
     }
 
-    var attempts = recordLunaFailure(offerId, 'Aucun resultat identifiable apres le clic (' + outcome.type + ')', title);
+    var attempts = recordLunaFailure(offerId, 'clic fait, achat non confirme (' + outcome.type + ')', title);
     bumpLunaBatch('failed');
     log(PLATFORM, 'error', 'ECHEC pour "' + title + '" (' + label + ') : aucun resultat identifiable apres le clic (essai ' + attempts + '/' + CONFIG.lunaMaxAttemptsPerOffer + ').');
     updateUiState('error', uiText('engLunaFailed', title));

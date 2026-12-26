@@ -232,7 +232,16 @@ const waitKey = (tabId, type) => `${tabId}:${type}`;
  * normal -- page qui ne charge pas, content script non injecte -- et
  * l'orchestrateur doit pouvoir le traiter comme un verdict, pas comme un bug.
  */
+/* « fgc-pret » part au `load` de la page, qui peut preceder le statut « complete »
+   de l'onglet : arrive avant que personne ne l'attende, il est garde. */
+const early = new Map();
+
 export function awaitVerdict(tabId, type, timeoutMs, accept = null) {
+  const garde = early.get(waitKey(tabId, type));
+  if (garde !== undefined) {
+    early.delete(waitKey(tabId, type));
+    return Promise.resolve(garde);
+  }
   return new Promise((resolve) => {
     const key = waitKey(tabId, type);
     const timer = setTimeout(() => {
@@ -250,6 +259,7 @@ const fermeturesVoulues = new Set();
 
 /** A appeler juste avant chrome.tabs.remove sur un onglet pilote. */
 export function expectClosure(tabId) {
+  early.delete(waitKey(Number(tabId), 'fgc-pret'));
   fermeturesVoulues.add(Number(tabId));
 }
 
@@ -268,6 +278,7 @@ export function expectClosure(tabId) {
  */
 export function tabVanished(tabId) {
   const id = Number(tabId);
+  early.delete(waitKey(id, 'fgc-pret'));
 
   // Fermeture que nous avons demandee : rien a signaler.
   if (fermeturesVoulues.delete(id)) return 0;
@@ -287,13 +298,50 @@ export function tabVanished(tabId) {
 export function reportVerdict(tabId, type, message) {
   const key = waitKey(tabId, type);
   const waiting = waiters.get(key);
-  if (!waiting) return false;
+  if (!waiting) {
+    if (type === 'fgc-pret' && !orderLost(tabId, message)) early.set(key, message);
+    return false;
+  }
   // Le verdict d'un autre ordre : on continue d'attendre le notre.
   if (waiting.accept && !waiting.accept(message)) return false;
   clearTimeout(waiting.timer);
   waiters.delete(key);
   waiting.resolve(message);
   return true;
+}
+
+/* ------------------------------------------------------- ordre perdu en route */
+
+/** Au-dela, un achat a pu etre clique : l'ordre n'est plus jamais redonne. */
+export const RESEND_WINDOW_MS = 15 * 1000;
+const RESEND_MAX = 2;
+
+const resends = new Map();
+
+/* La meme fiche : meme magasin et meme fin d'adresse (« /p/jeu » puis « /fr/p/jeu »). */
+function samePage(a, b) {
+  try {
+    const [x, y] = [new URL(a), new URL(b)];
+    const last = (u) => u.pathname.split('/').filter(Boolean).pop() || '';
+    return x.hostname === y.hostname && last(x) === last(y);
+  } catch { return false; }
+}
+
+/**
+ * La page s'est rechargee juste apres avoir recu l'ordre : il est parti avec
+ * elle. On le redonne tel quel, deux fois au plus -- jamais a la fiche d'un
+ * autre jeu, ni a un moteur qui reprend lui-meme sa navigation.
+ */
+export function orderLost(tabId, ready, now = Date.now()) {
+  const r = resends.get(Number(tabId));
+  if (!r || !ready || ready.resume || r.left <= 0 || now > r.until || !samePage(r.url, ready.url)) return false;
+  r.left -= 1;
+  r.send();
+  return true;
+}
+
+export function armResend(tabId, url, send, now = Date.now()) {
+  resends.set(Number(tabId), { url, send, left: RESEND_MAX, until: now + RESEND_WINDOW_MS });
 }
 
 /* -------------------------------------------------------- onglets pilotes */
@@ -627,10 +675,12 @@ export async function claimOffer(offer, {
 
     const promesseVerdict = awaitVerdict(tabId, 'fgc-verdict', budgetMs,
       (m) => !m || !m.orderId || m.orderId === orderId);
+    const order = {
+      type: 'fgc-reclame', budgetMs, orderId, force: force === true, ...(teach === false ? { teach: false } : {}),
+    };
+    armResend(tabId, ready.url, () => { Promise.resolve(chrome.tabs.sendMessage(tabId, order)).catch(() => {}); });
     try {
-      await chrome.tabs.sendMessage(tabId, {
-        type: 'fgc-reclame', budgetMs, orderId, force: force === true, ...(teach === false ? { teach: false } : {}),
-      });
+      await chrome.tabs.sendMessage(tabId, order);
     } catch (e) {
       return { verdict: VERDICTS.FAILURE, details: `ordre non transmis : ${(e && e.message) || e}`, resolvedUrl, store };
     }
@@ -655,6 +705,7 @@ export async function claimOffer(offer, {
     };
   } finally {
     if (tabId !== null) {
+      resends.delete(Number(tabId));
       await releaseTab(chrome, tabId, windowId, { leaveOpen, offerKey: offer.catalogKey || null, now });
       driving.delete(Number(tabId));
     }

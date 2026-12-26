@@ -6,6 +6,7 @@
     if (emergencyStopped()) {
       log(PLATFORM, 'error', 'Arret d\'urgence actif : la serie Luna s\'arrete ici (la file est conservee).');
       updateUiState('error', uiText('engLunaEmergency'));
+      noteOutcome('failed', 'arret', 'arret d\'urgence');
       return Promise.resolve();
     }
 
@@ -175,6 +176,7 @@
       if (!root && !offers.length) {
         log(PLATFORM, 'info', 'Aucune carte d\'offre trouvee sur la liste (structure differente ou chargement trop long).');
         updateUiState('ok', uiText('engLunaNoOffer'));
+        noteOutcome('failed', 'liste', 'aucune carte d\'offre trouvee', true);
         return;
       }
       log(PLATFORM, 'info', offers.length + ' carte(s) FGWP detectee(s).');
@@ -236,6 +238,7 @@
         if (emergencyStopped()) {
           log(PLATFORM, 'error', 'Arret d\'urgence actif : ' + (internal.length - index) + ' offre(s) directe(s) non traitee(s).');
           updateUiState('error', uiText('engLunaEmergency'));
+          noteOutcome('failed', 'arret', 'arret d\'urgence');
           return Promise.resolve();
         }
         var o = internal[index];
@@ -272,7 +275,8 @@
           log(PLATFORM, 'info', 'OK Reclame : ' + o.title);
         }).catch(function (err) {
           if (err && err.message === 'MANUAL_LOGIN_REQUIRED') throw err;
-          recordLunaFailure(o.id, 'confirmation non detectee apres le clic direct', o.knownTitle);
+          unconfirmed++;
+          recordLunaFailure(o.id, 'clic fait, achat non confirme (carte)', o.knownTitle);
           bumpLunaBatch('failed');
           log(PLATFORM, 'warn', 'Confirmation non detectee pour "' + o.title + '" apres le clic direct.');
         }).then(function () {
@@ -281,11 +285,12 @@
       }
 
       var taken = getLunaBatch().claimed || 0;
+      var unconfirmed = 0;
       return claimInternal(0).then(function () {
         if (internal.length) {
           var missed = internal.length - ((getLunaBatch().claimed || 0) - taken);
           lunaListResult = missed > 0
-            ? { verdict: 'failed', reason: missed + ' carte(s) non prise(s) sur ' + internal.length }
+            ? { verdict: 'failed', reason: (unconfirmed === missed ? 'clic fait, achat non confirme : ' : '') + missed + ' carte(s) non prise(s) sur ' + internal.length }
             : { verdict: 'claimed', reason: 'Amazon Games' };
         }
         // Pilote : les fiches sont des offres a part, et changer de page perdrait l'ordre.

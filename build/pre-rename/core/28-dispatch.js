@@ -20,11 +20,13 @@
       // Rendue pour le mode pilote, qui doit savoir quand le module a fini.
       return Promise.resolve(result).catch(function (err) {
         // 'STOP' est un arret volontaire deja journalise par le module.
-        if (err === 'STOP') return;
+        if (err === 'STOP') { noteOutcome('failed', 'arret', 'arret d\'urgence'); return; }
+        noteOutcome('failed', 'module', 'exception : ' + ((err && err.message) || err));
         log('CORE', 'error', 'Erreur non interceptee dans un module.', err);
         updateUiState('error', uiText('engError', err && err.message));
       });
     } catch (err) {
+      noteOutcome('failed', 'module', 'exception : ' + ((err && err.message) || err));
       log('CORE', 'error', 'Erreur non interceptee dans le dispatcher principal.', err);
       updateUiState('error', uiText('engError', err.message));
     }

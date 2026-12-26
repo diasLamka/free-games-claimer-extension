@@ -624,14 +624,6 @@
   .left.hot  { color: var(--rose);  background: color-mix(in srgb, var(--rose) 18%, transparent); font-weight: 600; }
   .left.unknown { color: var(--amber); background: none; border: 1px dashed color-mix(in srgb, var(--amber) 55%, transparent); }
 
-  /* Under an hour, the chip breathes. One accessory, on the one card that
-     deserves it. */
-  .left.hot.final { animation: breathe 1.9s ease-in-out infinite; }
-  @keyframes breathe {
-    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--rose) 45%, transparent); }
-    50%      { box-shadow: 0 0 0 4px color-mix(in srgb, var(--rose) 0%, transparent); }
-  }
-
   /* Separateur d'echeance : une ligne de reperes dans une liste de quarante
      offres. Discret par construction -- il structure, il ne se lit pas. */
   .horizon {
@@ -1358,7 +1350,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ticket, .pane.enter, .left.hot.final { animation: none; }
+    .ticket, .pane.enter { animation: none; }
     * { transition: none !important; }
     /* The indicator stays visible but stops running: a half-filled bar says
        "working" without moving. */

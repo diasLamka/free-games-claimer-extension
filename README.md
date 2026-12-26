@@ -161,6 +161,10 @@ un numero d'ordre, et une liste d'offres fusionnee a chaque ecriture au lieu d'e
 `watch/storage.js`). L'arret d'urgence est relu avant chaque jeu d'une serie. Un jeu Luna a code sans code affiche n'est
 pas declare pris : sa fiche est relue.
 
+**Un motif a chaque echec** (2.140.0) : le moteur pilote dit ce qui l'a arrete et a quelle etape (`noteOutcome`,
+`src/core/08-history.js`), distingue « clic fait, achat non confirme » d'un bouton introuvable, relit une page avant de la
+dire deconnectee, et recoit de nouveau un ordre perdu dans un rechargement (`orderLost`, `watch/claim.js`).
+
 ## Le moteur est genere
 
 `content/free-games-claimer.js` **ne s'edite pas a la main**. Il est produit a

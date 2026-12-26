@@ -94,6 +94,7 @@ import { GUARD_SITES, guardScriptId } from '../watch/owned-guard.js';
 import { readLibraryMirror } from '../watch/library-sync.js';
 import { failingSources, reasonText } from '../watch/sentinel.js';
 import { buildReport, issueUrl } from '../watch/failure-report.js';
+import { calm, flipChanged, playStamp, wonCards } from './tampon.js';
 import { KEY_REFERENCES, diffLines, explainFailure, readReferences } from '../watch/failure-diff.js';
 import { autonomyReport, LEVEL as AUT_LEVEL, BLOCK as AUT_BLOCK, WINDOW_DAYS as AUT_DAYS } from '../watch/autonomy.js';
 import {
@@ -861,6 +862,7 @@ function gameCard({ key, offer }, ctx) {
   const link = offer.url || offer.resolveUrl;
 
   const card = el(link ? 'button' : 'div', 'game');
+  card.dataset.key = key;
   if (fresh.has(key)) card.classList.add('fresh');
   /* Le ticket (2.88.0) : deux encoches et une perforation entre la jaquette
      et le reste -- la carte d'un jeu offert est un billet, comme l'icone. */
@@ -1131,20 +1133,31 @@ function gameCard({ key, offer }, ctx) {
 let timecodeEnd = null;
 let timecodeTimer = null;
 
+/* Au-dela d'une heure, pas de secondes : la minuterie ne se reveille alors qu'a la minute. */
 function timecodeText(ms) {
   const s = Math.max(0, Math.floor(ms / 1000));
-  const d = Math.floor(s / 86400);
-  const hms = [Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60]
-    .map((v) => String(v).padStart(2, '0')).join(':');
-  return d ? `${t('timecodeDays', String(d))} ${hms}` : hms;
+  if (s >= 3600) {
+    const d = Math.floor(s / 86400);
+    const hm = t('durationHoursMinutes', String(Math.floor((s % 86400) / 3600)), String(Math.floor((s % 3600) / 60)).padStart(2, '0'));
+    return d ? `${t('timecodeDays', String(d))} ${hm}` : hm;
+  }
+  return ['00', Math.floor(s / 60), s % 60].map((v) => String(v).padStart(2, '0')).join(':');
+}
+
+/** Dans combien de temps le texte changera : la seconde sous une heure, sinon la minute suivante. */
+function timecodeWait(ms) {
+  return ms < 3600000 ? (ms % 1000) + 1 : (ms % 60000) + 1;
 }
 
 function tickTimecode() {
+  clearTimeout(timecodeTimer);
+  timecodeTimer = null;
   const n = document.getElementById('timecode-digits');
   if (!n || timecodeEnd === null) return;
   const reste = timecodeEnd - Date.now();
   if (reste <= 0) { document.getElementById('timecode').hidden = true; return; }
   n.textContent = timecodeText(reste);
+  timecodeTimer = setTimeout(tickTimecode, timecodeWait(reste));
 }
 
 function renderTimecode(offers, now) {
@@ -1160,7 +1173,6 @@ function renderTimecode(offers, now) {
   box.title = titre;
   box.classList.toggle('hot', prochaine.end - now < DAY_MS);
   tickTimecode();
-  if (!timecodeTimer) timecodeTimer = setInterval(tickTimecode, 1000);
 }
 
 /* ------------------------------------------------------------------ liste */
@@ -3364,12 +3376,16 @@ let ratesCache = null;
    faire avant toute lecture de stockage. */
 let localeCache = { country: normaliseCountry(null), lang: normaliseLang(null, null) };
 
+/* Pendant que le tampon tombe, le redessin attend. */
+let scene = null;
+
 async function load() {
   return withWorking(render);
 }
 
 async function render() {
   const all = await readAll();
+  if (scene) { await scene; return render(); }
 
   ui = { ...DEFAULT_UI, ...get(all, KEY_UI, {}) };
   applyFolds();
@@ -3413,6 +3429,17 @@ async function render() {
 
   document.getElementById('version').textContent = `v${api.runtime.getManifest().version}`;
 
+  /* Une offre prise depuis le rendu precedent : sa carte recoit le tampon avant de partir. */
+  const prises = calm() || document.visibilityState !== 'visible' ? []
+    : wonCards([...document.querySelectorAll('#games .game[data-key]')], get(all, KEY_CATALOG, {}));
+  let chiffres = [];
+  if (prises.length) {
+    chiffres = ['free-count', 'n-games', 'claimed-count'].map((id) => document.getElementById(id)).map((n) => [n, n.textContent]);
+    scene = playStamp(prises, t('stampClaimed'));
+    await scene;
+    scene = null;
+  }
+
   renderStatus(all);
   renderWelcome(all, behaviourCache);
   renderGames(all, behaviourCache);
@@ -3423,6 +3450,7 @@ async function render() {
   renderWishes(all);
   renderWishPrices(all);
   renderLog(all);
+  flipChanged(chiffres);
   renderCodes(get(all, KEY_CODES, []), all);
   renderHotte(all);
   renderTally(all);

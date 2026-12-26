@@ -1,6 +1,17 @@
   function isLikelyLoggedOut() {
-    var loginPatterns = [/^sign in$/i, /^se connecter$/i, /^log in$/i, /^connexion$/i, /^connectez-vous$/i];
-    return !!findActionElement(document, loginPatterns, { mustBeEnabled: false });
+    var loginPatterns = [/^sign in$/i, /^se connecter$/i, /^log in$/i, /^connexion$/i, /^connectez-vous$/i,
+      /^s['\u2019]identifier$/i, /^identifiez-vous$/i, /^anmelden$/i, /^einloggen$/i, /^iniciar sesi[o\u00f3]n$/i,
+      /^identif[i\u00ed]cate$/i, /^accedi$/i, /^fazer login$/i, /^iniciar sess[a\u00e3]o$/i, /^zaloguj( si[e\u0119])?$/i,
+      /^\u0432\u043e\u0439\u0442\u0438$/i, /^\u0443\u0432\u0456\u0439\u0442\u0438$/i, /^gir[i\u0130]\u015f yap$/i, /^oturum a[c\u00e7]$/i];
+    var found = findActionElement(document, loginPatterns, { mustBeEnabled: false });
+    if (!found) return false;
+    // Un lien d'en-tete ne suffit pas quand un compte est affiche.
+    return !(found.closest && found.closest('header, nav') && accountShown());
+  }
+
+  function accountShown() {
+    return !!document.querySelector('[data-a-target="user-avatar"], [data-a-target="account-menu"], '
+      + 'egs-navigation[isloggedin="true"], [class*="menu-account__user" i]');
   }
 
   // Un cadre de captcha n'est un DEFI que s'il est reellement affiche : Epic,
