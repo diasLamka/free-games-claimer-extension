@@ -329,27 +329,33 @@
   }
   .status b { color: var(--paper); font-weight: 600; }
 
-  /* Not a spinner: the same fuse that runs along a card, but travelling. */
-  .working {
-    height: 2px;
-    background: var(--rail);
-    overflow: hidden;
-    position: relative;
-  }
+  /* Not a spinner: hazard tape, moving one notch at a time, only while something is really being waited for (2.142.0).
+     17px is one stripe pair across: 12px measured along the diagonal. */
+  .working { height: 8px; overflow: hidden; position: relative; }
   .working[hidden] { display: none; }
-  .working::after {
+  .replaced { display: none; }
+  .working::after, .roll-cell.wait .roll-state::after {
     content: "";
     position: absolute;
-    inset: 0;
-    width: 38%;
-    border-radius: 2px;
-    background: linear-gradient(90deg, transparent, var(--amber), transparent);
-    animation: fuse-run 1.05s cubic-bezier(.55, .1, .45, .9) infinite;
+    inset: 0 -17px 0 0;
+    background: repeating-linear-gradient(-45deg, var(--accent) 0 6px, #000 6px 12px);
+    animation: fuse-run .48s steps(4) infinite;
   }
   @keyframes fuse-run {
-    from { transform: translateX(-100%); }
-    to   { transform: translateX(300%); }
+    from { transform: translateX(-16.97px); }
+    to   { transform: none; }
   }
+
+  /* The roll call (2.142.0): one cell per source being asked, turned by its real answer. */
+  .roll { padding: 10px var(--pad); border-bottom: 1px solid var(--line); }
+  .roll[hidden] { display: none; }
+  .roll-head { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .roll-cells { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
+  .roll-cell { border: 2px solid var(--line); color: var(--paper); text-align: center; min-width: 0; }
+  .roll-name { display: block; font-size: 8.5px; letter-spacing: -.2px; font-weight: 700; line-height: 17px; overflow: hidden; white-space: nowrap; text-transform: uppercase; }
+  .roll-state { display: block; position: relative; overflow: hidden; height: 20px; line-height: 20px; font-family: "Archivo Black", sans-serif; font-size: 13px; }
+  .roll-cell.ok { background: var(--accent); color: #000; border-color: #000; box-shadow: 0 0 0 1px var(--line); }
+  .roll-cell.ko { background: var(--line); color: var(--base); }
 
   /* --------------------------------------------------------------- tabs */
   .tabs { display: flex; padding: 0 var(--pad); border-bottom: 1px solid var(--line); position: sticky; top: 46px; background: var(--ink); z-index: 2; }
@@ -1223,9 +1229,20 @@
   .onboard .step.done:not(.current) strong { color: var(--mute); }
   /* Une etape faite se resume : son titre et son etat, plus l'explication. */
   .onboard .step.done p:not(.verdict) { display: none; }
+  /* Une seule etape ouverte a la fois (2.142.0) : une popup ne depasse pas 600 px, et les trois titres doivent se voir ensemble. */
+  .onboard .step-title { appearance: none; background: none; border: 0; box-shadow: none; padding: 0; margin: 0; font: inherit; color: inherit; text-align: start; width: 100%; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; min-height: 20px; }
+  .onboard .step-title::after { content: "+"; font: 700 14px/18px var(--mono); }
+  .onboard .step.open .step-title::after { content: "\2212"; }
+  .onboard .step:not(.open) .step-body { display: none; }
+
+  /* Tant que le guide est la, la popup ne montre que lui et les jeux gratuits : tout le reste est vide a ce moment-la, et le
+     poussait sous le bord. « Passer le guide » rend la page entiere. */
+  :root[data-guide] #pane-games > :not(.onboard, #scan-section, #free-section) { display: none; }
+  :root[data-guide][data-tab="games"] footer { display: none; }
   .onboard .step p { margin: 2px 0 6px; color: var(--mute); font-size: 11px; line-height: 1.45; }
   .onboard .step .btns { display: flex; gap: 6px; flex-wrap: wrap; }
   .onboard .step .store-row { display: flex; align-items: center; gap: 6px; margin: 2px 0; font-size: 11px; }
+  .onboard .step .store-row button { margin-inline-start: auto; flex: none; }
   .onboard .step .store-row .who.out { color: var(--rose); }
   .onboard .step .store-row .who.ok { color: var(--jade); }
   .onboard .step .verdict { margin: 3px 0 6px; font-size: 11px; font-family: var(--mono); }
@@ -1352,14 +1369,8 @@
   @media (prefers-reduced-motion: reduce) {
     .ticket, .pane.enter { animation: none; }
     * { transition: none !important; }
-    /* The indicator stays visible but stops running: a half-filled bar says
-       "working" without moving. */
-    .working::after {
-      animation: none;
-      transform: none;
-      width: 45%;
-      background: var(--amber);
-    }
+    /* The tape stays visible but stops running: it says "working" without moving. */
+    .working::after, .roll-cell.wait .roll-state::after { animation: none; transform: none; }
   }
 </style>
 <link rel="stylesheet" href="brut.css">
@@ -1378,6 +1389,13 @@
     </button>
   </header>
 
+  <!-- Une version plus recente est publiee (2.142.0) : dossier charge a la main seulement. -->
+  <div class="stopped update" id="update-banner" hidden>
+    <span id="update-banner-say" role="status"></span>
+    <button class="btn-sm" id="update-banner-now" data-i18n="updateNow"></button>
+    <button class="btn-sm" id="update-banner-later" data-i18n="notifyActionSnooze"></button>
+  </div>
+
   <div class="stopped" id="stopped-banner" hidden>
     <span data-i18n="stoppedBanner"></span>
     <button id="resume" data-i18n="resume"></button>
@@ -1393,6 +1411,10 @@
 
   <p class="status" id="status"></p>
   <div class="working" id="working" role="status" data-i18n-attr="aria-label:workingLabel" hidden></div>
+  <div class="roll" id="roll" hidden>
+    <p class="roll-head"><span id="roll-say" role="status"></span><span id="roll-count" aria-hidden="true"></span></p>
+    <div class="roll-cells" id="roll-cells"></div>
+  </div>
 
   <nav class="tabs" role="tablist" data-i18n-attr="aria-label:tabsLabel">
     <button class="tab" role="tab" id="tab-games" aria-controls="pane-games" aria-selected="true"><span data-i18n="tabGames"></span><span class="n" id="n-games"></span></button>
@@ -1484,7 +1506,7 @@
       </details>
     </section>
 
-    <section>
+    <section id="free-section">
       <details class="fold" id="fold-free">
       <summary><h2><span data-i18n="freeNow"></span><span class="count" id="free-count"></span></h2></summary>
       <p class="changed" id="changed" hidden></p>

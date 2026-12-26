@@ -6,6 +6,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 import { welcome, welcomeFlags, STEPS } from '../watch/welcome.js';
 import { SESSION } from '../watch/session.js';
@@ -114,4 +115,20 @@ test('des donnees abimees ne font jamais jeter le parcours', () => {
   assert.doesNotThrow(() => welcome({ ui: null, sessions: null, behaviour: null, dryRun: { at: T, results: 'x' }, library: null }));
   assert.doesNotThrow(() => welcome({ ui: {}, sessions: { epic: 'x' }, dryRun: { at: T, results: { epic: null } }, library: { a: null, b: null, c: pris('X') } }));
   assert.doesNotThrow(() => welcomeFlags({}, { a: null }));
+});
+
+/* Une popup Chrome ne depasse pas 600 px. Le guide de la premiere mise en route en demandait 1 039 (2.142.0). */
+test('la premiere mise en route tient sur une page : une etape ouverte, et rien d\'autre autour', () => {
+  const lire = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  const html = lire('pages/popup.html');
+  const js = lire('pages/popup.js');
+  assert.match(html, /\.onboard \.step:not\(\.open\) \.step-body \{ display: none; \}/);
+  assert.match(html, /:root\[data-guide\] #pane-games > :not\(\.onboard, #scan-section, #free-section\) \{ display: none; \}/);
+  assert.match(html, /<section id="free-section">/);
+  assert.match(html, /:root\[data-guide\]\[data-tab="games"\] footer \{ display: none; \}/);
+  assert.match(js, /toggleAttribute\('data-guide', w\.visible && !w\.complete && !EN_ONGLET\)/, 'fini, ou en grand : la page entiere');
+  assert.match(js, /setAttribute\('aria-expanded', String\(open\)\)/);
+  assert.match(js, /setAttribute\('aria-label', t\('welcomeClose'\)\)/, 'la croix dit ce qu\'elle fait');
+  const verdicts = js.slice(js.indexOf('function welcomeStep('), js.indexOf('function openWelcomeStep('));
+  assert.match(verdicts, /side\.append\(\.\.\.verdicts, body\)/, 'le resultat d\'une etape reste lisible une fois repliee');
 });

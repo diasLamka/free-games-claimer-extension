@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "Version $1 läuft jetzt."
   },
+  "rollAsking": {
+    "message": "Die Shops werden gefragt"
+  },
+  "rollAnswered": {
+    "message": "$1 von $2 haben geantwortet"
+  },
+  "rollOthers": {
+    "message": "Andere"
+  },
+  "updateAvailable": {
+    "message": "Version $1 verfügbar."
+  },
+  "updateAvailableBody": {
+    "message": "Sie haben $1, und der Ordner hat sich nicht selbst aktualisiert. Zum Aktualisieren klicken."
+  },
   "engReady": {
     "message": "Bereit"
   },

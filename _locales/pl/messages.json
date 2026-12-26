@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "Działa teraz wersja $1."
   },
+  "rollAsking": {
+    "message": "Pytamy sklepy"
+  },
+  "rollAnswered": {
+    "message": "Odpowiedzi: $1 z $2"
+  },
+  "rollOthers": {
+    "message": "Inne"
+  },
+  "updateAvailable": {
+    "message": "Dostępna wersja $1."
+  },
+  "updateAvailableBody": {
+    "message": "Masz wersję $1, a jej folder nie zaktualizował się sam. Kliknij, aby zaktualizować."
+  },
   "engReady": {
     "message": "Gotowe"
   },

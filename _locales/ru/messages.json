@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "Теперь работает версия $1."
   },
+  "rollAsking": {
+    "message": "Опрашиваем магазины"
+  },
+  "rollAnswered": {
+    "message": "Ответили: $1 из $2"
+  },
+  "rollOthers": {
+    "message": "Другие"
+  },
+  "updateAvailable": {
+    "message": "Доступна версия $1."
+  },
+  "updateAvailableBody": {
+    "message": "У вас $1, и папка не обновилась сама. Нажмите, чтобы обновить."
+  },
   "engReady": {
     "message": "Готово"
   },

@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "الإصدار $1 قيد التشغيل الآن."
   },
+  "rollAsking": {
+    "message": "جارٍ سؤال المتاجر"
+  },
+  "rollAnswered": {
+    "message": "أجاب $1 من $2"
+  },
+  "rollOthers": {
+    "message": "أخرى"
+  },
+  "updateAvailable": {
+    "message": "الإصدار $1 متاح."
+  },
+  "updateAvailableBody": {
+    "message": "لديك الإصدار $1 ولم يتحدّث مجلده تلقائيًا. انقر للتحديث."
+  },
   "engReady": {
     "message": "جاهز"
   },

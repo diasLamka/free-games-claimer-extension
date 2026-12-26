@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "版本 $1 正在執行。"
   },
+  "rollAsking": {
+    "message": "正在詢問各商店"
+  },
+  "rollAnswered": {
+    "message": "$2 家中有 $1 家已回應"
+  },
+  "rollOthers": {
+    "message": "其他"
+  },
+  "updateAvailable": {
+    "message": "有新版本 $1。"
+  },
+  "updateAvailableBody": {
+    "message": "你的版本是 $1，其資料夾沒有自動更新。點擊即可更新。"
+  },
   "engReady": {
     "message": "就緒"
   },

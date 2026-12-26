@@ -481,7 +481,7 @@ developpeur -> *Charger l'extension non empaquetee* -> choisir ce dossier.
 
 ### Mise a jour automatique d'une installation depuis les sources
 
-Chargee depuis un dossier, l'extension ne se met pas a jour seule. Deux pieces
+Chargee depuis un dossier, l'extension ne se met pas a jour seule. Trois pieces
 s'en chargent (2.53.0) :
 
 1. **Le dossier suit GitHub.** Une fois, dans PowerShell, depuis ce dossier :
@@ -518,6 +518,11 @@ s'en chargent (2.53.0) :
    elle attend alors la fin. Une notification dit la nouvelle version. Cela ne
    concerne que l'installation depuis un dossier : une version du Web Store se
    met a jour par le Store.
+
+3. **Et si le dossier ne suit plus, elle le dit.** (2.142.0) Deux fois par jour
+   au plus, elle lit la version publiee sur GitHub, sans cookie. Plus recente
+   que la sienne : un bandeau en haut du popup, puis une notification si le
+   dossier n'a pas suivi tout seul au bout de trois heures.
 
 Un dossier clone avant la reecriture de l'historique (septembre 2026) ne peut
 pas avancer : `git fetch` puis `git reset --hard origin/main`, une fois, si

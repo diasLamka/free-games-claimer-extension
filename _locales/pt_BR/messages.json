@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "A versão $1 está em execução."
   },
+  "rollAsking": {
+    "message": "Perguntando às lojas"
+  },
+  "rollAnswered": {
+    "message": "$1 de $2 responderam"
+  },
+  "rollOthers": {
+    "message": "Outras"
+  },
+  "updateAvailable": {
+    "message": "Versão $1 disponível."
+  },
+  "updateAvailableBody": {
+    "message": "Você tem a $1, e a pasta não se atualizou sozinha. Clique para atualizar."
+  },
   "engReady": {
     "message": "Pronto"
   },

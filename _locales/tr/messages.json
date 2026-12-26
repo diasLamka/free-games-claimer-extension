@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "$1 sürümü çalışıyor."
   },
+  "rollAsking": {
+    "message": "Mağazalara soruluyor"
+  },
+  "rollAnswered": {
+    "message": "$2 mağazadan $1 yanıt"
+  },
+  "rollOthers": {
+    "message": "Diğer"
+  },
+  "updateAvailable": {
+    "message": "$1 sürümü hazır."
+  },
+  "updateAvailableBody": {
+    "message": "Sizdeki sürüm $1 ve klasörü kendiliğinden güncellenmedi. Güncellemek için tıklayın."
+  },
   "engReady": {
     "message": "Hazır"
   },

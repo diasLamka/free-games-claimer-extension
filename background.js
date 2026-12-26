@@ -72,7 +72,8 @@ import { KEY_PHONE, PRIORITY, phoneTarget, pushToPhone } from './watch/phone.js'
 import { EVENTS as HOME_EVENTS, KEY_HOME, homeEvent, homeTarget, pushHome } from './watch/homeassistant.js';
 import { currentLocale, intlLocale, keysWith, setLocale, t } from './lib/i18n.js';
 import { composeEngineText, engineTemplates, engineTitle } from './watch/engine-text.js';
-import { ALARM_DISK, DISK_PERIOD_MIN, checkDisk, requestUpdate, updatedNotice } from './watch/self-update.js';
+import { ALARM_DISK, DISK_PERIOD_MIN, LATEST_ON_OPEN_MS, checkDisk, checkLatest, requestUpdate, updatedNotice } from './watch/self-update.js';
+import { rollCaller } from './watch/roll-call.js';
 import { badgeState, effectiveQuiet, inQuietHours, onVacation, readVacation } from './watch/notify-policy.js';
 import { runReturnSummary, planVacation } from './watch/vacation.js';
 import { runRecap } from './watch/recap.js';
@@ -415,9 +416,11 @@ async function startCycle(origine, options = {}) {
 
   const stopKeepalive = startKeepalive();
 
+  const roll = rollCaller({ chrome: api });
   cycleRunning = (async () => {
     try {
       const result = await runCycle({
+        roll,
         chrome: api,
         now,
         sources: SOURCES,
@@ -478,6 +481,7 @@ async function startCycle(origine, options = {}) {
       await write(api, { [KEYS.STATE]: { ...(await readState(api)), lastError: String((e && e.message) || e) } });
       return { erreur: String((e && e.message) || e) };
     } finally {
+      roll.close();
       stopKeepalive();
       cycleRunning = null;
     }
@@ -1410,7 +1414,10 @@ api.alarms.onAlarm.addListener((alarme) => {
   }
   if (alarme.name === ALARM_DISK) {
     checkDisk({ chrome: api, fetch: (u, i) => fetch(u, i), cycleBusy: !!cycleRunning || claimsBusy(), record })
-      .catch((e) => record('warn', 'lecture du dossier de l\'extension impossible', e));
+      .catch((e) => record('warn', 'lecture du dossier de l\'extension impossible', e))
+      // Le dossier d'abord : s'il a suivi, l'extension redemarre et il n'y a rien a annoncer.
+      .then((d) => (d && d.reload ? null : checkLatest({ chrome: api, fetch: (u, i) => fetch(u, i), now: Date.now(), notify: tellLatest })))
+      .catch((e) => record('warn', 'lecture de la version publiee impossible', e));
     return;
   }
   if (alarme.name === ALARM_MAIN) {
@@ -1577,6 +1584,19 @@ async function armerDisque() {
   const alarme = await api.alarms.get(ALARM_DISK);
   if (dev && !alarme) await api.alarms.create(ALARM_DISK, { periodInMinutes: DISK_PERIOD_MIN });
   if (!dev && alarme) await api.alarms.clear(ALARM_DISK);
+}
+
+/* Une version publiee que le dossier n'a pas prise (2.142.0) : la notification mene au tableau de bord, ou est le bouton. */
+async function tellLatest(version) {
+  await langue;
+  const settings = await readSettings(api);
+  const now = Date.now();
+  if (settings.notifyMode === 'off' || inQuietHours(effectiveQuiet(settings), now) || onVacation(settings.vacation, now)) return false;
+  await showNotice({
+    id: 'fgc-version-publiee', title: t('updateAvailable', version),
+    message: t('updateAvailableBody', api.runtime.getManifest().version), url: api.runtime.getURL('pages/popup.html?vue=onglet'),
+  });
+  return true;
 }
 
 /* Apres un rechargement vers une version plus recente : le dire, une fois. */
@@ -2277,6 +2297,15 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
         : null;
       sendResponse({ ...r, disk, running: api.runtime.getManifest().version });
     })().catch((e) => sendResponse({ ok: false, etat: 'echec', detail: String((e && e.message) || e) }));
+    return true;
+  }
+
+  /* Le popup s'ouvre, ou replie l'annonce : relire la version publiee si elle date, sans notifier -- il la montre. */
+  if (msg.type === 'fgc-latest') {
+    checkLatest({
+      chrome: api, fetch: (u, i) => fetch(u, i), now: Date.now(), maxAgeMs: LATEST_ON_OPEN_MS,
+      later: typeof msg.later === 'string' ? msg.later.slice(0, 20) : null,
+    }).then(sendResponse).catch(() => sendResponse(null));
     return true;
   }
 

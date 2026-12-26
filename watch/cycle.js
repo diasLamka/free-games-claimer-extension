@@ -282,6 +282,8 @@ export async function runCycle({
   claim = undefined,
   /** Les regles de gout (2.128.0) : voir `ruleFacts` dans claimWhatCanBe. */
   ruleFacts = null,
+  /** L'appel des magasins (2.142.0), pour le popup ouvert : voir watch/roll-call.js. Un temoin, jamais attendu. */
+  roll = null,
 }) {
   if (typeof now !== 'number') throw new TypeError('executerCycle : "maintenant" est obligatoire');
 
@@ -415,6 +417,7 @@ export async function runCycle({
     // Les echecs de ce cycle, pour juger ensemble s'il s'agit d'une coupure reseau (2.99.4).
     const echecs = [];
 
+    if (roll) roll.open(toQuery);
     for (const name of toQuery) {
       const source = sources[name];
       let state = sourceStates[name] || {};
@@ -447,6 +450,7 @@ export async function runCycle({
       }
 
       const failure = r.errors && r.errors.length > 0 && r.offers.length === 0;
+      if (roll) roll.answer(name, !failure);
 
       if (failure) {
         // Une coupure reseau n'est pas une panne de la source : la compter
@@ -546,6 +550,9 @@ export async function runCycle({
         expired: integration.expired.length,
       });
     }
+
+    // Tout le monde a repondu : ce qui suit (les recuperations) a son propre temoin.
+    if (roll) roll.close();
 
     /* Plusieurs sources ont echoue ENSEMBLE, toutes de la meme facon reseau
        (« Failed to fetch », un delai depasse) : c'est le reseau, pas elles.

@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import {
   ALARM_DISK, compareVersions, diskVersion, reloadDecision, launcherMatches, tabsBusy, checkDisk, updatedNotice,
   NATIVE_UPDATE, INSTALL_COMMAND, readUpdateReply, requestUpdate, updateMessage,
+  KEY_LATEST, LATEST_URL, checkLatest, latestDue, latestNoticeDue, newerPublished,
 } from '../watch/self-update.js';
 import { messageAllowed } from '../watch/messaging.js';
 
@@ -280,7 +281,9 @@ test('fgc-maj ne vient que d\'une page de l\'extension, et le worker y repond av
 
 test('le popup demande la permission avant tout await, et ne montre la section qu\'a un dossier', () => {
   const js = lire('pages/popup.js');
-  const clic = js.slice(js.indexOf("getElementById('update-now').addEventListener"));
+  assert.match(js, /'update-now'\)\.addEventListener\('click', \(e\) => runUpdate\(/, 'rien entre le clic et la demande');
+  assert.match(js, /'update-banner-now'\)\.addEventListener\('click', \(e\) => runUpdate\(/);
+  const clic = js.slice(js.indexOf('async function runUpdate('));
   const premier = clic.indexOf('await ');
   assert.ok(premier > 0 && clic.slice(premier).startsWith('await api.permissions.request'), 'Firefox refuse une demande apres un await');
   assert.match(js, /installType !== 'development'\) return;\s*\n\s*document\.getElementById\('update-section'\)\.hidden = false/);
@@ -308,4 +311,97 @@ test('la sonnette de GitHub : seulement sur main, secret facultatif, jamais bloq
   assert.match(etape, /if \[ -z "\$MAJ_NTFY" \]; then .*exit 0; fi/);
   assert.match(etape, /\|\| echo "ntfy injoignable/);
   assert.match(ci, /permissions:\s*\n\s*contents: read/, 'le workflow reste en lecture seule');
+});
+
+/* ------------------------------------------------- la version publiee (2.142.0) */
+
+const H = 3600 * 1000;
+const T0 = Date.UTC(2026, 11, 26, 10);
+
+function faux({ installType = 'development', running = '2.142.0', publiee = '2.143.0', state = {} } = {}) {
+  const data = { [KEY_LATEST]: state };
+  const demandes = [];
+  return {
+    data, demandes,
+    chrome: {
+      management: { getSelf: async () => ({ installType }) },
+      runtime: { getManifest: () => ({ version: running }) },
+      storage: { local: { get: async (k) => ({ [k]: data[k] }), set: async (o) => { Object.assign(data, JSON.parse(JSON.stringify(o))); } } },
+    },
+    fetch: async (url, init) => {
+      demandes.push({ url, init });
+      if (publiee instanceof Error) throw publiee;
+      return { ok: true, text: async () => JSON.stringify({ version: publiee }) };
+    },
+  };
+}
+
+test('la version publiee : deux lectures par jour au plus, anonymes, une heure apres un echec', async () => {
+  const f = faux();
+  const lire2 = (now, extra = {}) => checkLatest({ chrome: f.chrome, fetch: f.fetch, now, ...extra });
+  const s = await lire2(T0);
+  assert.equal(newerPublished(s, '2.142.0'), '2.143.0');
+  assert.equal(f.demandes[0].url, LATEST_URL);
+  assert.equal(f.demandes[0].init.credentials, 'omit');
+  await lire2(T0 + 11 * H);
+  assert.equal(f.demandes.length, 1);
+  await lire2(T0 + 7 * H, { maxAgeMs: 6 * H });
+  assert.equal(f.demandes.length, 2, 'popup ouvert : six heures suffisent');
+
+  const coupe = faux({ publiee: new Error('Failed to fetch'), state: { version: '2.143.0', since: T0 - H, checkedAt: T0 - 13 * H } });
+  const garde = await checkLatest({ chrome: coupe.chrome, fetch: coupe.fetch, now: T0 });
+  assert.equal(garde.version, '2.143.0', 'un reseau absent n\'efface pas ce qu\'on savait');
+  assert.equal(latestDue(garde, T0 + H / 2), false);
+  assert.equal(latestDue(garde, T0 + H), true);
+  assert.equal(latestDue({ checkedAt: T0 + 9 * H, triedAt: T0 + 9 * H }, T0), true, 'une horloge reculee ne bloque rien');
+});
+
+test('la notification attend que le dossier ait eu sa chance, puis se rappelle tous les trois jours', async () => {
+  const f = faux();
+  const dites = [];
+  let calme = false;
+  const tour = (now) => checkLatest({ chrome: f.chrome, fetch: f.fetch, now, notify: async (v) => { if (calme) return false; dites.push([v, now]); return true; } });
+  await tour(T0);
+  await tour(T0 + 2 * H);
+  assert.deepEqual(dites, [], 'la tache horaire va peut-etre la prendre');
+  calme = true;
+  await tour(T0 + 3 * H);
+  calme = false;
+  await tour(T0 + 4 * H);
+  assert.deepEqual(dites, [['2.143.0', T0 + 4 * H]], 'heures calmes : dite plus tard, pas perdue');
+  await tour(T0 + 48 * H);
+  assert.equal(dites.length, 1);
+  await tour(T0 + 77 * H);
+  assert.equal(dites.length, 2);
+  await checkLatest({ chrome: f.chrome, fetch: f.fetch, now: T0 + 78 * H, later: '2.143.0' });
+  assert.equal(latestNoticeDue(f.data[KEY_LATEST], '2.142.0', T0 + 400 * H), false, '« Plus tard » vaut aussi pour elle');
+});
+
+test('« Plus tard » ecrit pendant la lecture du reseau n\'est pas efface', async () => {
+  const f = faux();
+  const lente = async (url, init) => {
+    f.data[KEY_LATEST] = { ...f.data[KEY_LATEST], later: '2.143.0' };
+    return f.fetch(url, init);
+  };
+  const s = await checkLatest({ chrome: f.chrome, fetch: lente, now: T0 });
+  assert.equal(s.later, '2.143.0');
+  assert.equal(s.version, '2.143.0');
+});
+
+test('ni le Web Store, ni une version egale, plus ancienne ou illisible n\'annoncent rien', async () => {
+  const store = faux({ installType: 'normal' });
+  assert.equal(await checkLatest({ chrome: store.chrome, fetch: store.fetch, now: T0 }), null);
+  assert.equal(store.demandes.length, 0, 'aucune requete');
+  for (const publiee of ['2.142.0', '2.141.9', 'pas une version', null]) {
+    const f = faux({ publiee });
+    assert.equal(newerPublished(await checkLatest({ chrome: f.chrome, fetch: f.fetch, now: T0 }), '2.142.0'), null, String(publiee));
+  }
+});
+
+test('l\'annonce : reservee aux pages, apres le disque, et dite dans SECURITY.md', () => {
+  assert.equal(messageAllowed('fgc-latest', 'page'), true);
+  assert.equal(messageAllowed('fgc-latest', 'content'), false);
+  assert.match(lire('background.js'), /d && d\.reload \? null : checkLatest\(/);
+  assert.match(lire('SECURITY.md'), /raw\.githubusercontent\.com/);
+  assert.ok(!MANIFEST.host_permissions.some((h) => h.includes('github')), 'aucune permission nouvelle');
 });

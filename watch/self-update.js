@@ -216,3 +216,74 @@ export function updateMessage(r, { disk = null, id = '', running = '' } = {}) {
   if (e === 'mis-a-jour') return ['updatePulled', r.apres || running];
   return ['updateUpToDate', running || r.apres];
 }
+
+/* ------------------------------------------------- la version publiee (2.142.0)
+ *
+ * Tout ce qui precede suppose que le dossier se met a jour. Quand la tache de Windows est coupee, qu'un fichier a ete modifie
+ * ou que le relais n'a jamais ete installe, l'extension restait des semaines en arriere sans un mot. Elle lit donc, deux fois
+ * par jour au plus, le manifest.json PUBLIE, et le dit : un bandeau en haut du popup, puis une notification si le dossier n'a
+ * pas suivi de lui-meme. Sans cookie, sans rien dire d'elle, et jamais pour une version du Web Store.
+ */
+
+export const LATEST_URL = 'https://raw.githubusercontent.com/diasLamka/free-games-claimer-extension/main/manifest.json';
+export const KEY_LATEST = 'fgcVersionPubliee';
+
+const HOUR = 3600 * 1000;
+export const LATEST_EVERY_MS = 12 * HOUR;
+/** Popup ouvert : quelqu'un regarde, on relit plus volontiers. */
+export const LATEST_ON_OPEN_MS = 6 * HOUR;
+/** Apres une tentative, reussie ou non, au moins ce delai. */
+export const LATEST_RETRY_MS = HOUR;
+/** La tache de Windows passe toutes les heures : ce qu'elle a deja eu trois occasions de prendre merite une notification. */
+export const NOTICE_AFTER_MS = 3 * HOUR;
+export const NOTICE_AGAIN_MS = 3 * 24 * HOUR;
+
+/** La version publiee si elle est plus recente que celle qui tourne, sinon null. */
+export function newerPublished(state, running) {
+  const v = state && state.version;
+  return compareVersions(v, running) === 1 ? v : null;
+}
+
+/** Faut-il en parler en notification ? Une fois, puis un rappel tous les trois jours ; jamais apres « Plus tard ». */
+export function latestNoticeDue(state, running, now) {
+  const v = newerPublished(state, running);
+  if (!v || state.later === v || now - (state.since || now) < NOTICE_AFTER_MS) return false;
+  return state.toldVersion !== v || now - (state.toldAt || 0) >= NOTICE_AGAIN_MS;
+}
+
+export function latestDue(state, now, maxAgeMs = LATEST_EVERY_MS) {
+  const depuis = (ts) => (typeof ts === 'number' && ts <= now ? now - ts : Infinity);
+  return depuis(state && state.checkedAt) >= maxAgeMs && depuis(state && state.triedAt) >= LATEST_RETRY_MS;
+}
+
+/**
+ * Relire la version publiee si c'est l'heure, et prevenir s'il le faut. `later` : la version dont on replie le bandeau.
+ * `notify(version)` rend faux quand ce n'est pas le moment (heures calmes) : on redemandera au prochain reveil.
+ */
+export async function checkLatest({ chrome, fetch, now, maxAgeMs = LATEST_EVERY_MS, later = null, notify = null }) {
+  let installType = null;
+  try { installType = (await chrome.management.getSelf()).installType; } catch { installType = null; }
+  if (installType !== 'development') return null;
+  const running = chrome.runtime.getManifest().version;
+  const zone = chrome.storage.local;
+  const read = async () => (await zone.get(KEY_LATEST))[KEY_LATEST] || {};
+
+  let state = await read();
+  const before = JSON.stringify(state);
+  if (latestDue(state, now, maxAgeMs)) {
+    const version = await diskVersion({
+      fetch: (url, init) => fetch(url, { ...init, credentials: 'omit', signal: AbortSignal.timeout(15000) }), url: LATEST_URL,
+    });
+    // Relu apres le reseau : un « Plus tard » a pu etre ecrit pendant l'attente.
+    state = { ...(await read()), triedAt: now };
+    if (compareVersions(version, version) === 0) {
+      state = { ...state, checkedAt: now, version, since: state.version === version ? state.since : now };
+    }
+  }
+  if (later) state = { ...state, later };
+  if (notify && latestNoticeDue(state, running, now) && await notify(state.version) !== false) {
+    state = { ...state, toldVersion: state.version, toldAt: now };
+  }
+  if (JSON.stringify(state) !== before) await zone.set({ [KEY_LATEST]: state });
+  return state;
+}

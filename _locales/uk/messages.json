@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "Тепер працює версія $1."
   },
+  "rollAsking": {
+    "message": "Опитуємо магазини"
+  },
+  "rollAnswered": {
+    "message": "Відповіли: $1 із $2"
+  },
+  "rollOthers": {
+    "message": "Інші"
+  },
+  "updateAvailable": {
+    "message": "Доступна версія $1."
+  },
+  "updateAvailableBody": {
+    "message": "У вас $1, і тека не оновилася сама. Натисніть, щоб оновити."
+  },
   "engReady": {
     "message": "Готово"
   },

@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "La versión $1 ya está en marcha."
   },
+  "rollAsking": {
+    "message": "Preguntando a las tiendas"
+  },
+  "rollAnswered": {
+    "message": "$1 de $2 respondieron"
+  },
+  "rollOthers": {
+    "message": "Otras"
+  },
+  "updateAvailable": {
+    "message": "Versión $1 disponible."
+  },
+  "updateAvailableBody": {
+    "message": "Tienes la $1 y su carpeta no se actualizó sola. Haz clic para actualizar."
+  },
   "engReady": {
     "message": "Listo"
   },

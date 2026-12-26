@@ -87,6 +87,8 @@ export const UI_COMMANDS = Object.freeze([
      la machine, par le relais que l'utilisateur a installe : reservee aux
      pages, comme la passerelle. */
   'fgc-maj',
+  /* La version publiee (2.142.0) : la relire, ou replier son annonce. Reservee aux pages. */
+  'fgc-latest',
   /* L'essai a blanc (2.64.0). Il ouvre des pages de magasin avec la session
      de l'utilisateur, sans rien y cliquer : reserve aux pages, comme la
      sonde de session. */

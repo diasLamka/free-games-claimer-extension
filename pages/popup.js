@@ -62,7 +62,9 @@ import {
 import { KEY_SEASONS, readSeasons, seasonStatus } from '../watch/schedule/seasons.js';
 import { KEY_HOTTE, readHotte, shelve, setGiven, takeOut, qrText, ownedForCodes, duplicateCodes } from '../watch/hotte.js';
 import { assessPage, officialDomains, shieldLines, LEVELS as SHIELD_LEVELS, BRANDS as SHIELD_BRANDS, SHIELD_SCRIPT_ID, SHIELD_ORIGINS } from '../watch/shield.js';
-import { updateMessage } from '../watch/self-update.js';
+import { KEY_LATEST, newerPublished, updateMessage } from '../watch/self-update.js';
+import { KEY_ROLL, ROLL_STALE_MS, readRoll, rollView } from '../watch/roll-call.js';
+import { paintRoll } from './appel.js';
 import { DASHBOARD_PAGE, isDashboard } from '../lib/dashboard.js';
 import { ALL, byStore, storeChips } from '../lib/store-chips.js';
 import { barHeight, labelledMonths, monthlySeries, worthDrawing } from '../lib/month-chart.js';
@@ -374,6 +376,27 @@ function hideWorking() {
 async function withWorking(job, { immediate = false } = {}) {
   showWorking(immediate);
   try { return await job(); } finally { hideWorking(); }
+}
+
+/* L'appel des magasins (2.142.0) : montre tant qu'un cycle interroge, puis le compte, le temps de le lire. Il dit plus que la
+   bande de travail, et prend sa place. Un cycle parti sans le popup s'y voit aussi : c'est le meme. */
+let rollTimer = null;
+const ROLL_READ_MS = 1600;
+
+async function showRoll() {
+  const host = document.getElementById('roll');
+  const view = rollView(await readRoll(api), Date.now());
+  clearTimeout(rollTimer);
+  // L'appel prend la place de la bande de travail et de la ligne d'etat : la page ne grandit presque pas.
+  const replace = (on) => { for (const id of ['working', 'status']) document.getElementById(id).classList.toggle('replaced', on); };
+  const hide = () => { host.hidden = true; replace(false); };
+  if (!view || (!view.active && host.hidden)) { hide(); return; }
+  document.getElementById('roll-say').textContent = view.active ? t('rollAsking') : t('rollAnswered', String(view.ok), String(view.total));
+  document.getElementById('roll-count').textContent = `${view.said}/${view.total}`;
+  paintRoll(document.getElementById('roll-cells'), view, { t });
+  host.hidden = false;
+  replace(true);
+  rollTimer = view.active ? setTimeout(showRoll, ROLL_STALE_MS + 1000) : setTimeout(hide, ROLL_READ_MS);
 }
 
 /* ------------------------------------------------------------------ formats */
@@ -1182,7 +1205,21 @@ function renderTimecode(offers, now) {
 function welcomeStep(step, n, current) {
   const li = el('li', `step${step.done ? ' done' : ''}${current ? ' current' : ''}`);
   li.append(el('span', 'mark', step.done ? '\u2713' : String(n)));
-  const body = el('div');
+  const side = el('div');
+  const body = el('div', 'step-body');
+  body.id = `welcome-${step.id}`;
+  /* Dans la popup, un titre ouvre son etape et ferme les autres. Le tableau de bord a la place : tout y reste ouvert. */
+  const title = (cle) => {
+    if (EN_ONGLET) return el('strong', null, t(cle));
+    const b = el('button', 'step-title');
+    b.append(el('strong', null, t(cle)));
+    b.setAttribute('aria-controls', body.id);
+    b.addEventListener('click', () => { welcomeOpen = welcomeOpen === step.id ? null : step.id; openWelcomeStep(); });
+    return b;
+  };
+  li.dataset.step = step.id;
+  // Ce qu'une etape a donne reste lisible, meme repliee.
+  const verdicts = [];
   const buttons = el('div', 'btns');
   const bouton = (cle, action, disabled = false) => {
     const b = el('button', 'btn-sm', t(cle));
@@ -1192,7 +1229,8 @@ function welcomeStep(step, n, current) {
   };
 
   if (step.id === WELCOME_STEPS.STORES) {
-    body.append(el('strong', null, t('welcomeStoresTitle')), el('p', null, t('welcomeStoresHint')));
+    side.append(title('welcomeStoresTitle'));
+    body.append(el('p', null, t('welcomeStoresHint')));
     for (const r of step.rows) {
       const row = el('div', 'store-row');
       const ok = r.status === SESSION.OK;
@@ -1209,29 +1247,44 @@ function welcomeStep(step, n, current) {
     }
     buttons.append(bouton('sessionsCheck', runSessionProbe));
   } else if (step.id === WELCOME_STEPS.TEST) {
-    body.append(el('strong', null, t('welcomeTestTitle')), el('p', null, t('welcomeTestHint')));
+    side.append(title('welcomeTestTitle'));
+    body.append(el('p', null, t('welcomeTestHint')));
     if (step.done) {
-      body.append(el('p', 'verdict', step.total
+      verdicts.push(el('p', 'verdict', step.total
         ? t('welcomeTestResult', String(step.ready.length), String(step.total))
         : t('welcomeTestNone')));
       if (step.attention.length) {
-        body.append(el('p', 'verdict', t('welcomeTestAttention', step.attention.map((s) => STORE_LABELS[s] || s).join(', '))));
+        verdicts.push(el('p', 'verdict', t('welcomeTestAttention', step.attention.map((s) => STORE_LABELS[s] || s).join(', '))));
       }
     }
     buttons.append(step.running
       ? bouton('dryRunRunning', runDryRun, true)
       : bouton('dryRunButton', runDryRun));
   } else {
-    body.append(el('strong', null, t('welcomeFirstTitle')));
-    if (step.done) body.append(el('p', 'verdict', t('welcomeFirstDone', step.title || '\u2014')));
+    side.append(title('welcomeFirstTitle'));
+    if (step.done) verdicts.push(el('p', 'verdict', t('welcomeFirstDone', step.title || '\u2014')));
     else {
       body.append(el('p', null, t('welcomeFirstHint')));
       buttons.append(bouton('claimAll', runClaimAll));
     }
   }
   body.append(buttons);
-  li.append(body);
+  side.append(...verdicts, body);
+  li.append(side);
   return li;
+}
+
+/* L'etape ouverte : celle a faire, ou celle que l'utilisateur vient de choisir. Quand le parcours avance, il reprend la main. */
+let welcomeOpen = null;
+let welcomeCurrent = null;
+
+function openWelcomeStep() {
+  for (const li of document.querySelectorAll('#welcome .step')) {
+    const open = EN_ONGLET || li.dataset.step === welcomeOpen;
+    li.classList.toggle('open', open);
+    const b = li.querySelector('.step-title');
+    if (b) b.setAttribute('aria-expanded', String(open));
+  }
 }
 
 function renderWelcome(all, behaviour) {
@@ -1246,7 +1299,10 @@ function renderWelcome(all, behaviour) {
   });
   host.hidden = !w.visible;
   host.textContent = '';
+  // Le parcours fini, la page revient entiere : il ne reste que son dernier mot.
+  document.documentElement.toggleAttribute('data-guide', w.visible && !w.complete && !EN_ONGLET);
   if (!w.visible) return;
+  if (w.current !== welcomeCurrent) { welcomeCurrent = w.current; welcomeOpen = w.current; }
 
   const head = el('div', 'head');
   head.append(el('h3', null, t('welcomeTitle')), el('span', 'count', t('welcomeProgress', String(w.done), String(w.total))));
@@ -1255,11 +1311,20 @@ function renderWelcome(all, behaviour) {
   w.steps.forEach((step, i) => liste.append(welcomeStep(step, i + 1, w.current === step.id)));
   host.append(liste);
   if (w.complete) host.append(el('p', 'verdict', t('welcomeAllDone')));
-  const pied = el('div', 'foot');
-  const fermer = el('button', 'btn-sm', t(w.complete ? 'welcomeFinish' : 'welcomeClose'));
+  /* « Passer le guide » : une croix dans l'en-tete de la popup, ou une ligne de plus ferait defiler ; un bouton ailleurs. */
+  const croix = !w.complete && !EN_ONGLET;
+  const fermer = el('button', croix ? 'icon-button' : 'btn-sm', croix ? '\u2715' : t(w.complete ? 'welcomeFinish' : 'welcomeClose'));
   fermer.addEventListener('click', () => writeUi({ onboarded: true }));
-  pied.append(fermer);
-  host.append(pied);
+  if (croix) {
+    fermer.title = t('welcomeClose');
+    fermer.setAttribute('aria-label', t('welcomeClose'));
+    head.append(fermer);
+  } else {
+    const pied = el('div', 'foot');
+    pied.append(fermer);
+    host.append(pied);
+  }
+  openWelcomeStep();
 }
 
 function renderGames(all, behaviour) {
@@ -3550,6 +3615,7 @@ let currentTab = 'games';
 
 function showTab(name) {
   currentTab = name;
+  document.documentElement.dataset.tab = name;
   // Le tableau de bord en colonnes montre les trois volets a la fois.
   const colonnes = enColonnes();
   for (const n of TAB_NAMES) {
@@ -4629,15 +4695,36 @@ function updateSay(text) { document.getElementById('update-state').textContent =
   try { moi = api.management && api.management.getSelf ? await api.management.getSelf() : null; } catch { moi = null; }
   if (!moi || moi.installType !== 'development') return;
   document.getElementById('update-section').hidden = false;
-  document.getElementById('update-version').textContent = t('updateVersion', api.runtime.getManifest().version);
+  showLatest((await api.storage.local.get(KEY_LATEST))[KEY_LATEST]);
+  // Le worker relit la version publiee si la derniere lecture date ; sa reponse arrive par le stockage.
+  tell('fgc-latest');
 })();
 
-document.getElementById('update-now').addEventListener('click', async () => {
+/* La version publiee (2.142.0) : le bandeau, sauf « Plus tard » ; la section des Reglages, elle, le dit toujours. */
+function showLatest(state) {
+  const running = api.runtime.getManifest().version;
+  const version = newerPublished(state, running);
+  document.getElementById('update-version').textContent = [t('updateVersion', running), version && t('updateAvailable', version)].filter(Boolean).join(' ');
+  document.getElementById('update-banner').hidden = !version || state.later === version;
+  document.getElementById('update-banner-say').textContent = version ? t('updateAvailable', version) : '';
+}
+
+document.getElementById('update-banner-later').addEventListener('click', async () => {
+  const state = (await api.storage.local.get(KEY_LATEST))[KEY_LATEST];
+  document.getElementById('update-banner').hidden = true;
+  if (state && state.version) tell('fgc-latest', { later: state.version });
+});
+
+document.getElementById('update-now').addEventListener('click', (e) => runUpdate(e.currentTarget, updateSay));
+document.getElementById('update-banner-now').addEventListener('click', (e) => runUpdate(e.currentTarget, (text) => {
+  document.getElementById('update-banner-say').textContent = text;
+}));
+
+async function runUpdate(bouton, updateSay) {
   // Firefox : la demande de permission doit partir avant tout await.
   let accorde = false;
   try { accorde = await api.permissions.request({ permissions: ['nativeMessaging'] }); } catch { accorde = false; }
   if (!accorde) { updateSay(t('updateDenied')); return; }
-  const bouton = document.getElementById('update-now');
   bouton.disabled = true;
   updateSay(t('updateWorking'));
   const r = await tell('fgc-maj');
@@ -4646,7 +4733,7 @@ document.getElementById('update-now').addEventListener('click', async () => {
     disk: r && r.disk, id: api.runtime.id, running: api.runtime.getManifest().version,
   });
   updateSay(t(cle, ...subs));
-});
+}
 
 /* --- backup */
 
@@ -5057,7 +5144,9 @@ function scheduleRefresh() {
 }
 
 api.storage.onChanged.addListener((changes, area) => {
+  if (changes[KEY_ROLL]) showRoll();
   if (area !== 'local') return;
+  if (changes[KEY_LATEST] && !document.getElementById('update-section').hidden) showLatest(changes[KEY_LATEST].newValue);
   const cles = Object.keys(changes);
   if (cles.some((k) => WATCHED_KEYS.has(k))) scheduleRefresh();
   /* Le tableau de bord reste ouvert des heures, et le popup peut changer la
@@ -5272,3 +5361,4 @@ showTab('games');
    meme phrase au demarrage l'affichait deux fois (corrige en 2.77.0). */
 fillCountries();
 load();
+showRoll();

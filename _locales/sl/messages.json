@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "Zdaj teče različica $1."
   },
+  "rollAsking": {
+    "message": "Sprašujemo trgovine"
+  },
+  "rollAnswered": {
+    "message": "Odgovori: $1 od $2"
+  },
+  "rollOthers": {
+    "message": "Drugo"
+  },
+  "updateAvailable": {
+    "message": "Na voljo je različica $1."
+  },
+  "updateAvailableBody": {
+    "message": "Imate različico $1, njena mapa pa se ni posodobila sama. Kliknite za posodobitev."
+  },
   "engReady": {
     "message": "Pripravljeno"
   },

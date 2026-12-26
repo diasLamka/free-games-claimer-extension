@@ -4,6 +4,16 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.142.0 -- 2026-12-26
+
+**L'appel des magasins arrive sur PC, une nouvelle version ne passe plus inapercue, et la premiere mise en route tient sur une page**
+
+- **La premiere mise en route se voit d'un coup** : la page faisait 1 039 px en francais, pour 600 px au plus dans une popup, et la troisieme etape passait sous le bord. Une etape est ouverte a la fois, les trois titres restent visibles, et un clic en ouvre une autre. Tant que le guide est la, la popup ne montre que lui et les jeux gratuits ; la croix (« Passer le guide ») rend la page entiere. Mesure a 600 px dans les dix-sept langues, meme pendant une verification. Le tableau de bord, qui a la place, garde tout ouvert.
+- **Pendant une verification**, le popup montre une case par source interrogee, qui bascule sur OK ou KO a sa vraie reponse, puis le compte. Un cycle parti tout seul s'y voit aussi. La bande de travail qui glissait en boucle devient une bande de chantier, par crans, et seulement pendant une attente.
+- **Une version plus recente est publiee** : un bandeau en haut du popup (« Mettre a jour maintenant » ou « Plus tard »), et une notification si le dossier n'a pas suivi tout seul au bout de trois heures, avec un rappel tous les trois jours. Jusqu'ici, une tache Windows coupee ou un fichier modifie laissait l'extension en arriere sans un mot.
+- Seulement pour une extension chargee depuis un dossier. La lecture est anonyme, deux fois par jour au plus (quatre si vous ouvrez le popup), et ne demande aucune permission nouvelle : voir SECURITY.md.
+- Tests : `test/roll-call.test.mjs` (dont un vrai cycle), `test/self-update.test.mjs`, `test/welcome.test.mjs`, et des captures du popup en francais, en allemand et en arabe.
+
 ## Appli 1.59.0 -- 2026-12-26
 
 **Chaque magasin repond sous tes yeux, et une mise a jour ne passe plus inapercue**

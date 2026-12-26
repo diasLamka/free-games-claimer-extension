@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "Version $1 is now running."
   },
+  "rollAsking": {
+    "message": "Asking the stores"
+  },
+  "rollAnswered": {
+    "message": "$1 of $2 answered"
+  },
+  "rollOthers": {
+    "message": "Others"
+  },
+  "updateAvailable": {
+    "message": "Version $1 available."
+  },
+  "updateAvailableBody": {
+    "message": "You have $1, and its folder did not update by itself. Click to update."
+  },
   "engReady": {
     "message": "Ready"
   },

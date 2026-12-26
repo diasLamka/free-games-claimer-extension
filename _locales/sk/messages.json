@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "Teraz beží verzia $1."
   },
+  "rollAsking": {
+    "message": "Pýtame sa obchodov"
+  },
+  "rollAnswered": {
+    "message": "Odpovede: $1 z $2"
+  },
+  "rollOthers": {
+    "message": "Iné"
+  },
+  "updateAvailable": {
+    "message": "Dostupná verzia $1."
+  },
+  "updateAvailableBody": {
+    "message": "Máte verziu $1 a jej priečinok sa neaktualizoval sám. Kliknutím aktualizujte."
+  },
   "engReady": {
     "message": "Pripravené"
   },

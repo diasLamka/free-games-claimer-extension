@@ -386,7 +386,7 @@ function citeeQuelquePart(cle, sources) {
   return sources.some((src) => mot.test(src));
 }
 
-const citees = clesCitees(['pages/popup.html', 'pages/popup.js', 'pages/journal.html', 'pages/journal.js',
+const citees = clesCitees(['pages/popup.html', 'pages/popup.js', 'pages/appel.js', 'pages/journal.html', 'pages/journal.js',
   'pages/sentinel.html', 'pages/sentinel.js', 'background.js', 'watch/cycle.js',
   /* Le tour d'inspection compose ses propres titres de notification depuis la
      2.28.0. Sans lui dans cette liste, ses cles passaient pour orphelines et
@@ -437,7 +437,7 @@ const MSG_MANIFESTE = new Set(['appName', 'appDesc']);
    en prose, et « ended » dans « that is how ALREADY_OWNED ended up... » faisait
    passer une cle morte pour vivante. Le HTML garde ses commentaires -- ce qu'on
    y cherche vit dans les attributs. */
-const SOURCES_I18N = ['pages/popup.html', 'pages/popup.js', 'pages/journal.html', 'pages/journal.js',
+const SOURCES_I18N = ['pages/popup.html', 'pages/popup.js', 'pages/appel.js', 'pages/journal.html', 'pages/journal.js',
   'pages/sentinel.html', 'pages/sentinel.js', 'background.js', 'watch/cycle.js',
   /* Le tour d'inspection compose ses propres titres de notification depuis la
      2.28.0. Sans lui dans cette liste, ses cles passaient pour orphelines et

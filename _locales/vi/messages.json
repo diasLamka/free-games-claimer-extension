@@ -566,6 +566,21 @@
   "updatedBody": {
     "message": "Hiện đang chạy phiên bản $1."
   },
+  "rollAsking": {
+    "message": "Đang hỏi các cửa hàng"
+  },
+  "rollAnswered": {
+    "message": "$1 trên $2 đã trả lời"
+  },
+  "rollOthers": {
+    "message": "Khác"
+  },
+  "updateAvailable": {
+    "message": "Đã có phiên bản $1."
+  },
+  "updateAvailableBody": {
+    "message": "Bạn đang dùng $1 và thư mục không tự cập nhật. Nhấp để cập nhật."
+  },
   "engReady": {
     "message": "Sẵn sàng"
   },
