@@ -171,12 +171,8 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 LocalMoney.current.worth(o.worth)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Color.Black, textDecoration = TextDecoration.LineThrough) }
-                Tag(stringResource(R.string.free).uppercase(), b.accent, b.onAccent, bordered = true)
                 Spacer(Modifier.weight(1f))
                 TimeLeft(o, now, l.urgent)
-            }
-            if (o.end != null) {
-                Text("> " + stringResource(R.string.until, Fmt.dateTime(o.end)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
             }
             // Le verdict seul sur la carte (1.49.2) : le detail technique (« bouton introuvable ») est dans Sante et le panneau de recuperation.
             // Piege ou bonne affaire ? (1.22.0) : rien a juger sur un jeu qu'on a deja.

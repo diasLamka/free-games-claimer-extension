@@ -631,13 +631,14 @@
     <string name="whats_new_text">• Veille plus fiable : plusieurs bugs corrigés.\n• « Se connecter » ouvre directement le bon magasin.</string>
     <string name="hidden_one">Masqué : %1$s</string>
     <string name="hidden_restore">Réafficher (%1$d)</string>
-    <string name="today_line">Aujourd’hui : %1$d pris, %2$d pour toi</string>
     <string name="verdict_steam_wait">Steam : réessaie dans 20 minutes</string>
     <string name="set_notify_price">Souhait au plus bas prix</string>
     <string name="notif_price_low">%1$s au plus bas</string>
     <string name="notif_price_low_text">%1$s (−%2$d %%)</string>
     <string name="notif_refund">%1$s est offert maintenant</string>
     <string name="notif_refund_text">Dans ta bibliothèque depuis %1$d j, avant la gratuité : un remboursement est peut-être possible.</string>
+    <string name="need_you">À toi de jouer : %1$d</string>
+    <string name="all_taken">Tout est pris</string>
     <string name="update_section">Mise à jour</string>
     <string name="update_install">Mettre à jour (%1$s)</string>
     <string name="update_downloading">Téléchargement… %1$d %%</string>

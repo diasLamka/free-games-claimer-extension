@@ -105,6 +105,8 @@ private fun gradeFill(grade: String?): Color {
 fun BargainRow(o: Offer, state: AppState, modifier: Modifier = Modifier) {
     if (!state.settings.steamRatings) return
     val v = remember(o, state.ratings, state.checks, state.owned) { Bargain.verdictFor(o, state) }
+    // « ? Non evaluee » n'apprend rien : pas de ligne.
+    if (v.grade == null) return
     var open by remember { mutableStateOf(false) }
     Row(
         modifier.clickable { open = true },

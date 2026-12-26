@@ -631,13 +631,14 @@
     <string name="whats_new_text">• Monitoramento mais confiável: vários erros corrigidos.\n• “Entrar” abre a loja certa.</string>
     <string name="hidden_one">Oculto: %1$s</string>
     <string name="hidden_restore">Mostrar ocultos (%1$d)</string>
-    <string name="today_line">Hoje: %1$d resgatados, %2$d para você</string>
     <string name="verdict_steam_wait">Steam: tente em 20 minutos</string>
     <string name="set_notify_price">Desejo no menor preço</string>
     <string name="notif_price_low">%1$s no menor preço</string>
     <string name="notif_price_low_text">%1$s (−%2$d%%)</string>
     <string name="notif_refund">%1$s está grátis agora</string>
     <string name="notif_refund_text">Na sua biblioteca há %1$d dias, antes da oferta: talvez dê para pedir reembolso.</string>
+    <string name="need_you">Sua vez: %1$d</string>
+    <string name="all_taken">Tudo resgatado</string>
     <string name="update_section">Atualização</string>
     <string name="update_install">Atualizar para %1$s</string>
     <string name="update_downloading">Baixando… %1$d %%</string>

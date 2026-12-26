@@ -631,13 +631,14 @@
     <string name="whats_new_text">• Проверки надёжнее: исправлено несколько ошибок.\n• «Войти» открывает нужный магазин.</string>
     <string name="hidden_one">Скрыто: %1$s</string>
     <string name="hidden_restore">Показать скрытые (%1$d)</string>
-    <string name="today_line">Сегодня: получено %1$d, за вами %2$d</string>
     <string name="verdict_steam_wait">Steam: повторите через 20 минут</string>
     <string name="set_notify_price">Желаемое по минимальной цене</string>
     <string name="notif_price_low">%1$s по минимальной цене</string>
     <string name="notif_price_low_text">%1$s (−%2$d %%)</string>
     <string name="notif_refund">%1$s сейчас бесплатно</string>
     <string name="notif_refund_text">В библиотеке уже %1$d дн., до раздачи: возможно, удастся вернуть деньги.</string>
+    <string name="need_you">Ваш ход: %1$d</string>
+    <string name="all_taken">Всё получено</string>
     <string name="update_section">Обновление</string>
     <string name="update_install">Обновить до %1$s</string>
     <string name="update_downloading">Загрузка… %1$d %%</string>

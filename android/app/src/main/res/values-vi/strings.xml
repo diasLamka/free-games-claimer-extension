@@ -631,13 +631,14 @@
     <string name="whats_new_text">• Theo dõi đáng tin hơn: đã sửa nhiều lỗi.\n• “Đăng nhập” mở đúng cửa hàng.</string>
     <string name="hidden_one">Đã ẩn: %1$s</string>
     <string name="hidden_restore">Hiện mục ẩn (%1$d)</string>
-    <string name="today_line">Hôm nay: nhận %1$d, %2$d chờ bạn</string>
     <string name="verdict_steam_wait">Steam: thử lại sau 20 phút</string>
     <string name="set_notify_price">Mong muốn ở giá thấp nhất</string>
     <string name="notif_price_low">%1$s giá thấp nhất</string>
     <string name="notif_price_low_text">%1$s (−%2$d%%)</string>
     <string name="notif_refund">%1$s hiện đang miễn phí</string>
     <string name="notif_refund_text">Đã trong thư viện %1$d ngày, trước khi miễn phí: có thể được hoàn tiền.</string>
+    <string name="need_you">Đến lượt bạn: %1$d</string>
+    <string name="all_taken">Đã nhận hết</string>
     <string name="update_section">Cập nhật</string>
     <string name="update_install">Cập nhật lên %1$s</string>
     <string name="update_downloading">Đang tải… %1$d %%</string>

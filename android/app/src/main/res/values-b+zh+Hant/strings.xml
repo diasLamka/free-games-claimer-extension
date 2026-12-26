@@ -631,13 +631,14 @@
     <string name="whats_new_text">• 監控更可靠：修正了若干問題。\n• 「登入」直接開啟對應商店。</string>
     <string name="hidden_one">已隱藏：%1$s</string>
     <string name="hidden_restore">顯示已隱藏（%1$d）</string>
-    <string name="today_line">今天：已領 %1$d，待你處理 %2$d</string>
     <string name="verdict_steam_wait">Steam：請 20 分鐘後重試</string>
     <string name="set_notify_price">願望達到史低價</string>
     <string name="notif_price_low">%1$s 降至史低</string>
     <string name="notif_price_low_text">%1$s（−%2$d%%）</string>
     <string name="notif_refund">%1$s 現在免費了</string>
     <string name="notif_refund_text">在限免前 %1$d 天已入庫：或許可以退款。</string>
+    <string name="need_you">待你處理：%1$d</string>
+    <string name="all_taken">已全部領取</string>
     <string name="update_section">更新</string>
     <string name="update_install">更新到 %1$s</string>
     <string name="update_downloading">正在下載… %1$d %%</string>

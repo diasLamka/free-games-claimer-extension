@@ -1188,7 +1188,7 @@ function tickTimecode() {
 function renderTimecode(offers, now) {
   const box = document.getElementById('timecode');
   if (!box) return;
-  const prochaine = offers.filter((o) => typeof o.end === 'number' && o.end > now && o.end - now < 8 * DAY_MS)
+  const prochaine = offers.filter((o) => typeof o.end === 'number' && o.end > now && o.end - now < DAY_MS)
     .sort((a, b) => a.end - b.end)[0];
   box.hidden = !prochaine;
   if (!prochaine) { timecodeEnd = null; return; }

@@ -631,13 +631,14 @@
     <string name="whats_new_text">• مراقبة أوثق: أُصلحت عدة أخطاء.\n• «تسجيل الدخول» يفتح المتجر الصحيح.</string>
     <string name="hidden_one">مخفي: %1$s</string>
     <string name="hidden_restore">إظهار المخفي (%1$d)</string>
-    <string name="today_line">اليوم: استُلم %1$d، وبانتظارك %2$d</string>
     <string name="verdict_steam_wait">Steam: أعد المحاولة بعد 20 دقيقة</string>
     <string name="set_notify_price">أمنية بأدنى سعر</string>
     <string name="notif_price_low">%1$s بأدنى سعر</string>
     <string name="notif_price_low_text">%1$s (−%2$d%%)</string>
     <string name="notif_refund">%1$s مجانية الآن</string>
     <string name="notif_refund_text">في مكتبتك منذ %1$d يوم، قبل العرض المجاني: قد يمكنك استرداد المبلغ.</string>
+    <string name="need_you">دورك: %1$d</string>
+    <string name="all_taken">تم استلام الكل</string>
     <string name="update_section">تحديث</string>
     <string name="update_install">التحديث إلى %1$s</string>
     <string name="update_downloading">جارٍ التنزيل… %1$d %%</string>

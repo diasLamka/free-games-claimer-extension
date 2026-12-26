@@ -631,13 +631,14 @@
     <string name="whats_new_text">• Spoľahlivejšie sledovanie: opravené viaceré chyby.\n• „Prihlásiť“ otvorí správny obchod.</string>
     <string name="hidden_one">Skryté: %1$s</string>
     <string name="hidden_restore">Zobraziť skryté (%1$d)</string>
-    <string name="today_line">Dnes: %1$d získané, %2$d na teba</string>
     <string name="verdict_steam_wait">Steam: skús o 20 minút</string>
     <string name="set_notify_price">Želanie za najnižšiu cenu</string>
     <string name="notif_price_low">%1$s na historickom minime</string>
     <string name="notif_price_low_text">%1$s (−%2$d %%)</string>
     <string name="notif_refund">%1$s je teraz zadarmo</string>
     <string name="notif_refund_text">V knižnici %1$d dní, ešte pred akciou: možno sa dá vrátiť.</string>
+    <string name="need_you">Si na rade: %1$d</string>
+    <string name="all_taken">Všetko získané</string>
     <string name="update_section">Aktualizácia</string>
     <string name="update_install">Aktualizovať na %1$s</string>
     <string name="update_downloading">Sťahovanie… %1$d %%</string>

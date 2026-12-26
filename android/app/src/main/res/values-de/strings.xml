@@ -631,13 +631,14 @@
     <string name="whats_new_text">• Zuverlässigere Überwachung: mehrere Fehler behoben.\n• „Anmelden“ öffnet direkt den richtigen Shop.</string>
     <string name="hidden_one">Ausgeblendet: %1$s</string>
     <string name="hidden_restore">Wieder anzeigen (%1$d)</string>
-    <string name="today_line">Heute: %1$d geholt, %2$d für dich</string>
     <string name="verdict_steam_wait">Steam: in 20 Minuten erneut versuchen</string>
     <string name="set_notify_price">Wunsch zum Tiefstpreis</string>
     <string name="notif_price_low">%1$s zum Tiefstpreis</string>
     <string name="notif_price_low_text">%1$s (−%2$d %%)</string>
     <string name="notif_refund">%1$s ist jetzt gratis</string>
     <string name="notif_refund_text">Seit %1$d Tagen in deiner Bibliothek, vor der Aktion: vielleicht gibt es eine Erstattung.</string>
+    <string name="need_you">Du bist dran: %1$d</string>
+    <string name="all_taken">Alles geholt</string>
     <string name="update_section">Update</string>
     <string name="update_install">Auf %1$s aktualisieren</string>
     <string name="update_downloading">Lade herunter… %1$d %%</string>

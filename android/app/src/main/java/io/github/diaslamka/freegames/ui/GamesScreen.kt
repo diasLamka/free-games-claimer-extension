@@ -187,8 +187,6 @@ fun GamesScreen(
         justHidden = o.shownTitle
         onHidden(hiddenNow + o.key)
     }
-    val midnight = remember(now) { java.util.Calendar.getInstance().apply { timeInMillis = now; set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0) }.timeInMillis }
-    val claimedToday = state.library.values.count { (it.ts ?: 0) >= midnight }
     val needYou = remember(state, now) { io.github.diaslamka.freegames.data.Recovery.plan(state, now).needsYou.size }
     // Les billets deja la descendent du meme pas que celui qui sort ; rien si le telephone coupe les animations.
     val moves = remember { android.animation.ValueAnimator.areAnimatorsEnabled() }
@@ -237,17 +235,15 @@ fun GamesScreen(
                 if (io.github.diaslamka.freegames.data.Welcome.visible(state)) item("welcome", span = full) {
                     WelcomeCard(state, now, claiming, onLogin = onLogin, onClaim = { onClaim(emptySet()) }, onClose = onWelcomeClose)
                 }
-                // Le grand chiffre n'a de sens qu'une fois un jeu recupere : un « 0,00 EUR, 0 jeu » ne dit rien (1.32.0).
-                if (state.library.isNotEmpty()) item("hero", span = full) {
-                    val cur = Countries.of(state.settings.country).currency
-                    // En devise de base quand un taux sert (1.47.0) : plus de « 123 $ » parce que GamerPower ecrit en dollars.
-                    val total = io.github.diaslamka.freegames.data.Rates.showTotal(state.library.values.map { it.worth }, state.rates, cur, System.currentTimeMillis())
-                    ValueStrip(total ?: Money.format(0.0, cur), state.library.size, stringResource(R.string.hero_caption),
-                        if (claimedToday > 0 || needYou > 0) stringResource(R.string.today_line, claimedToday, needYou) else null, onRecovery)
-                }
-                val next = pc.filter { it.end != null && it.end > now && it.end - now < 8 * 86_400_000L && Rules.claimedEntry(it, state.library) == null }.minByOrNull { it.end!! }
-                if (next != null) item("timecode", span = full) {
-                    Timecode(next.end!!, next.shownTitle, stringResource(R.string.timecode_label), { d -> context.getString(R.string.timecode_days, d.toInt()) }, { h -> context.getString(R.string.left_hours, h).uppercase() })
+                // Une seule ligne d'etat (1.63.0), la plus utile : ce qui attend un geste, sinon ce qui finit dans la journee, sinon
+                // « tout est pris ». La valeur recuperee vit dans Butin : quatre blocs passaient avant le premier jeu.
+                val urgent = pc.filter { it.end != null && it.end > now && it.end - now < 86_400_000L && Rules.claimedEntry(it, state.library) == null }.minByOrNull { it.end!! }
+                if (needYou > 0) item("need", span = full) {
+                    StatusBand("> " + stringResource(R.string.need_you, needYou), onRecovery)
+                } else if (urgent != null) item("timecode", span = full) {
+                    Timecode(urgent.end!!, urgent.shownTitle, stringResource(R.string.timecode_label), { d -> context.getString(R.string.timecode_days, d.toInt()) }, { h -> context.getString(R.string.left_hours, h).uppercase() })
+                } else if (pc.isNotEmpty() && pending.isEmpty() && state.lastCheck != null) item("all-taken", span = full) {
+                    StatusBand("\u2713 " + stringResource(R.string.all_taken) + " \u00b7 " + Fmt.ago(context, state.lastCheck, now), null)
                 }
                 // Plus aucun bouton de recuperation sur l'accueil (1.26.0) : l'appli recupere a l'ouverture et en fond ;
                 // « Recuperer maintenant » vit dans Reglages > Recuperation, et dans la notification.
@@ -452,28 +448,15 @@ private fun CompactRow(o: Offer, now: Long, hint: String, onOpen: (String) -> Un
     }
 }
 
-/** La valeur recuperee en une ligne (1.61.0) : le grand bloc poussait le premier jeu hors de l'ecran. Le detail est dans Butin. */
+/** La ligne d'etat de l'accueil : un bandeau mince, qui mene ou il faut quand il y a un geste a faire. */
 @Composable
-private fun ValueStrip(value: String, count: Int, caption: String, today: String?, onToday: () -> Unit) {
+private fun StatusBand(text: String, onClick: (() -> Unit)?) {
     val b = LocalBrut.current
-    val fill = if (b.dark) b.accent else Color.Black
-    val ink = if (b.dark) Color.Black else b.accent
-    val plain = if (b.dark) Color.Black else Color.White
-    val games = pluralStringResource(R.plurals.games_count, count, count)
-    Column(
-        Modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp).brut(fill, shadow = if (b.dark) Color.White else b.accent, offset = 5.dp)
-            // Le resume du jour mene a Recup, ou est ce qui attend un geste.
-            .then(if (today != null) Modifier.clickableNoRipple { onToday() } else Modifier)
-            .padding(horizontal = 12.dp, vertical = 6.dp)
-            .clearAndSetSemantics { contentDescription = listOfNotNull("$caption : $value, $games", today).joinToString(". ") },
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            BasicText(
-                value, maxLines = 1, style = MaterialTheme.typography.titleLarge.copy(fontFamily = Display, color = ink),
-                autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = 24.sp), modifier = Modifier.weight(1f).flipOnGrowth(count),
-            )
-            Text(games.uppercase(), style = MaterialTheme.typography.labelLarge, color = plain)
-        }
-        if (today != null) Text("> $today", style = MaterialTheme.typography.labelSmall, color = plain)
-    }
+    Text(
+        text.uppercase(), style = MaterialTheme.typography.labelLarge, color = if (b.dark) Color.Black else b.accent,
+        modifier = Modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp)
+            .brut(if (b.dark) b.accent else Color.Black, shadow = if (b.dark) Color.White else b.accent, offset = 5.dp)
+            .then(if (onClick != null) Modifier.clickableNoRipple { onClick() } else Modifier)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+    )
 }
