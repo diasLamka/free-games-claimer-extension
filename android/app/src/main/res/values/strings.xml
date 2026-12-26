@@ -638,7 +638,7 @@
     <string name="notif_update_done">Updated to %1$s</string>
     <string name="notif_update_done_text">The app is up to date.</string>
     <string name="whats_new">What’s new?</string>
-    <string name="whats_new_text">• Searching: each store answers before your eyes.\n• A new game slides out of its slot, and a claim punches its real steps.\n• App updates are announced here and in a notification.</string>
+    <string name="whats_new_text">• Claim a game straight from the home screen, or all of them at once.\n• First setup now fits on one screen.</string>
     <string name="update_section">Update</string>
     <string name="update_install">Update to %1$s</string>
     <string name="update_downloading">Downloading… %1$d %%</string>

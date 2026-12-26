@@ -747,13 +747,16 @@ fun BrutTabs(selected: Int, modifier: Modifier = Modifier, updateWaiting: Boolea
 @Composable
 private fun TabLabel(text: String) {
     val style = MaterialTheme.typography.labelSmall
-    val min = with(androidx.compose.ui.platform.LocalDensity.current) { 10.dp.toSp() }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    // En grande police, les noms retrecissent un peu plus : a 10 dp, « REGLAGES » mordait sur la case voisine.
+    val min = with(density) { (if (density.fontScale > 1.3f) 7.5f else 10f).dp.toSp() }
     androidx.compose.foundation.text.BasicText(
         text.uppercase(),
         style = style.copy(color = androidx.compose.ui.graphics.Color.Black),
         maxLines = 1,
         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         autoSize = if (min < style.fontSize) androidx.compose.foundation.text.TextAutoSize.StepBased(min, style.fontSize, 0.5.sp) else null,
-        modifier = Modifier.padding(horizontal = 1.dp),
+        // La bordure des cases fait 3 dp : en grande police, le nom s'en tient a l'ecart.
+        modifier = Modifier.padding(horizontal = if (density.fontScale > 1.3f) 3.dp else 1.dp),
     )
 }

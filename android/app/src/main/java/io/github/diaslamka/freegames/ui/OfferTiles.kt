@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.ViewAgenda
@@ -126,7 +127,7 @@ private fun CoverTags(l: Look, compact: Boolean = false) {
 
 /** La grande tuile : la jaquette en 16/9, le titre, la valeur et le temps qui reste. Un toucher ouvre le magasin. */
 @Composable
-fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
+fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier, onClaim: (() -> Unit)? = null, claiming: Boolean = false) {
     val context = LocalContext.current
     val b = LocalBrut.current
     val l = Look(o, state, now)
@@ -176,6 +177,8 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
                 Text("! " + verdictText(l.attempt.verdict, null), style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (l.retryAt != null) Text("> " + stringResource(R.string.rec_next_retry, Fmt.left(context, l.retryAt, now)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
             }
+            // Prendre le jeu d'ou on le voit (1.60.0) : il fallait aller dans Recup ou les Reglages.
+            if (onClaim != null) BrutButton(stringResource(R.string.rec_claim), onClaim, Modifier.fillMaxWidth().padding(top = 4.dp), enabled = !claiming, icon = Icons.Rounded.Download)
         }
     }
 }
@@ -184,7 +187,7 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
 
 /** La tuile de la grille : la jaquette, le titre sur deux lignes, le temps qui reste. Beaucoup de jeux d'un coup d'oeil. */
 @Composable
-fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
+fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier, onClaim: (() -> Unit)? = null, claiming: Boolean = false) {
     val b = LocalBrut.current
     val l = Look(o, state, now)
     val coup = rememberStrike(o.key, l.stamp == StampKind.CLAIMED)
@@ -199,6 +202,7 @@ fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
         Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.heightIn(min = 40.dp))
             TimeLeft(o, now, l.urgent)
+            if (onClaim != null) BrutButton(stringResource(R.string.rec_claim), onClaim, Modifier.fillMaxWidth(), enabled = !claiming)
         }
     }
 }
@@ -207,7 +211,7 @@ fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
 
 /** La ligne de la liste : une petite jaquette, le titre, la valeur et le temps qui reste. Le plus compact. */
 @Composable
-fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
+fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier, onClaim: (() -> Unit)? = null, claiming: Boolean = false) {
     val context = LocalContext.current
     val b = LocalBrut.current
     val l = Look(o, state, now)
@@ -235,6 +239,10 @@ fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mod
             }
         }
         TimeLeft(o, now, l.urgent)
+        if (onClaim != null) {
+            Spacer(Modifier.width(8.dp))
+            SquareButton(Icons.Rounded.Download, stringResource(R.string.rec_claim) + " " + o.shownTitle, onClaim, enabled = !claiming)
+        }
     }
 }
 

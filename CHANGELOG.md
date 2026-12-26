@@ -4,6 +4,18 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.60.0 -- 2026-12-26
+
+**Prendre un jeu d'ou on le voit, et une premiere mise en route qui tient sur une page**
+
+- **Un bouton « Recuperer » sur chaque jeu prenable** de l'accueil, dans les trois affichages, et « Tout recuperer (n) » des deux jeux. Jusqu'ici il fallait passer par Recup ou par les Reglages : l'accueil montrait les jeux sans permettre de les prendre.
+- **La carte de bienvenue tient sur un ecran** : une etape ouverte a la fois, les trois titres visibles, une croix pour passer le guide.
+- **Grande police** : les noms de la barre du bas ne se chevauchent plus.
+- **Reglages** : « Sauvegarde et donnees de l'appli » n'est plus coupe.
+- **Souhaits** : l'etiquette des chances passe sous le texte, qui n'est plus ecrase en une colonne etroite.
+- **Sante** : la source « gamerpower » s'appelle « Divers », comme ailleurs.
+- Tests : `WelcomeFitTest`, `ClaimFromHomeTest`, `TabsFitTest` en grande police, captures. Pas encore vu sur un vrai telephone.
+
 ## Extension 2.142.0 -- 2026-12-26
 
 **L'appel des magasins arrive sur PC, une nouvelle version ne passe plus inapercue, et la premiere mise en route tient sur une page**

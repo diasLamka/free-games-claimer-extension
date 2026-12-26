@@ -637,7 +637,7 @@
     <string name="notif_update_done">%1$s sürümüne güncellendi</string>
     <string name="notif_update_done_text">Uygulama güncel.</string>
     <string name="whats_new">Neler yeni?</string>
-    <string name="whats_new_text">• Arama: her mağaza gözünün önünde yanıt verir.\n• Yeni oyun yuvasından çıkar, alma işlemi gerçek adımlarını deler.\n• Güncellemeler burada ve bildirimle duyurulur.</string>
+    <string name="whats_new_text">• Bir oyunu doğrudan ana ekrandan al, ya da hepsini birden.\n• İlk kurulum artık tek ekrana sığıyor.</string>
     <string name="update_section">Güncelleme</string>
     <string name="update_install">%1$s sürümüne güncelle</string>
     <string name="update_downloading">İndiriliyor… %%%1$d</string>

@@ -637,7 +637,7 @@
     <string name="notif_update_done">Оновлено до %1$s</string>
     <string name="notif_update_done_text">Застосунок оновлено.</string>
     <string name="whats_new">Що нового?</string>
-    <string name="whats_new_text">• Пошук: кожен магазин відповідає на ваших очах.\n• Нова гра виїжджає зі щілини, а отримання пробиває свої справжні кроки.\n• Про оновлення повідомляється тут і в сповіщенні.</string>
+    <string name="whats_new_text">• Забирайте гру прямо з головного екрана або всі одразу.\n• Перше налаштування вміщується на одному екрані.</string>
     <string name="update_section">Оновлення</string>
     <string name="update_install">Оновити до %1$s</string>
     <string name="update_downloading">Завантаження… %1$d %%</string>

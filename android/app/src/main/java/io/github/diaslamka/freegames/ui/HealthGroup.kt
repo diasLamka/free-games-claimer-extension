@@ -70,7 +70,7 @@ fun HealthGroup(state: AppState, now: Long, notificationsAllowed: Boolean = true
         )
         Text(
             if (overview.sourcesDown.isEmpty()) stringResource(R.string.health_sources_ok)
-            else stringResource(R.string.health_sources_down, overview.sourcesDown.joinToString(", ")),
+            else stringResource(R.string.health_sources_down, overview.sourcesDown.map { rollLabel(it) }.joinToString(", ")),
             style = MaterialTheme.typography.bodySmall, color = Color.Black,
         )
         // La sentinelle (1.27.0) : la veille ne tourne plus -- Android la bride sans doute en arriere-plan.

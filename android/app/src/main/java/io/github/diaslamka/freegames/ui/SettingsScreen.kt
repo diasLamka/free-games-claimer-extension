@@ -671,7 +671,7 @@ private fun HubRow(e: Entry, onOpen: () -> Unit) {
             Icon(e.icon, null, tint = Color.Black, modifier = Modifier.size(22.dp))
         }
         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-            Text(e.title, style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(e.title, style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(e.summary, style = MaterialTheme.typography.bodySmall, color = MutedInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (e.alert) Tag("!", Color.Black, Color.White)

@@ -637,7 +637,7 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Tìm kiếm: từng cửa hàng trả lời ngay trước mắt bạn.\n• Trò chơi mới trượt ra khỏi khe, và mỗi lần nhận sẽ bấm lỗ các bước thật.\n• Bản cập nhật được báo tại đây và trong thông báo.</string>
+    <string name="whats_new_text">• Nhận trò chơi ngay từ màn hình chính, hoặc nhận tất cả cùng lúc.\n• Thiết lập lần đầu giờ vừa trên một màn hình.</string>
     <string name="update_section">Cập nhật</string>
     <string name="update_install">Cập nhật lên %1$s</string>
     <string name="update_downloading">Đang tải… %1$d %%</string>

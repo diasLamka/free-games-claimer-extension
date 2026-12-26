@@ -1,5 +1,6 @@
 package io.github.diaslamka.freegames.ui
 
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -163,6 +164,8 @@ fun GamesScreen(
         events.offers(state.offers.keys)
         events.failures(state.attempts.filterValues(::failedTry).mapValues { it.value.lastAt })
     }
+    // « takeable » : ce qu'un appui sur la tuile peut prendre (un essai rate compris).
+    val takeable = remember(state, now) { Rules.pending(state, now, force = state.offers.keys, anyDelay = true).mapTo(mutableSetOf()) { it.key } }
     val pull = rememberPullToRefreshState()
     // Les billets deja la descendent du meme pas que celui qui sort ; rien si le telephone coupe les animations.
     val moves = remember { android.animation.ValueAnimator.areAnimatorsEnabled() }
@@ -262,6 +265,11 @@ fun GamesScreen(
                     }
                 }
                 item("free-h", span = full) { SectionHeader(stringResource(R.string.section_free), pc.size) }
+                // Deux jeux prenables ou plus : tout d'un coup, sans quitter l'accueil (1.60.0).
+                val ready = pc.count { o -> pending.any { it.key == o.key } }
+                if (ready >= 2) item("claim-all", span = full) {
+                    BrutButton(stringResource(R.string.rec_claim_all) + " ($ready)", { onClaim(emptySet()) }, Modifier.fillMaxWidth(), enabled = !claiming, icon = Icons.Rounded.Download)
+                }
                 if (pc.isEmpty()) item("free-empty", span = full) {
                     Text(
                         stringResource(if (state.lastCheck == null) R.string.first_check else R.string.nothing_free),
@@ -270,13 +278,15 @@ fun GamesScreen(
                 }
                 itemsIndexed(pc, key = { _, o -> "o:" + o.key }) { i, o ->
                     val place = if (moves) Modifier.animateItem(fadeInSpec = null, placementSpec = PaperSpec, fadeOutSpec = null) else Modifier
+                    val take: (() -> Unit)? = if (o.key in takeable) ({ onClaim(setOf(o.key)) }) else null
                     when (tiles) {
-                        Tiles.GRID -> OfferTile(o, state, now, onOpen, place)
-                        Tiles.LIST -> OfferRow(o, state, now, onOpen, place)
+                        Tiles.GRID -> OfferTile(o, state, now, onOpen, place, take, claiming)
+                        Tiles.LIST -> OfferRow(o, state, now, onOpen, place, take, claiming)
                         // L'asymetrie voulue : en colonne unique, une carte sur deux decalee de l'autre cote ; en grille, les colonnes font l'asymetrie.
                         else -> OfferCard(
                             o, state, now, onOpen,
                             modifier = place.then(if (cols > 1) Modifier else if (i % 2 == 0) Modifier.padding(end = 20.dp) else Modifier.padding(start = 20.dp)),
+                            onClaim = take, claiming = claiming,
                         )
                     }
                 }

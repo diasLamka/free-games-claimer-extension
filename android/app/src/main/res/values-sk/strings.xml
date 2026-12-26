@@ -637,7 +637,7 @@
     <string name="notif_update_done">Aktualizované na %1$s</string>
     <string name="notif_update_done_text">Aplikácia je aktuálna.</string>
     <string name="whats_new">Čo je nové?</string>
-    <string name="whats_new_text">• Hľadanie: každý obchod odpovie pred tvojimi očami.\n• Nová hra vyjde zo štrbiny a získanie preštikne svoje skutočné kroky.\n• Aktualizácie sa oznamujú tu aj v upozornení.</string>
+    <string name="whats_new_text">• Získaj hru priamo z úvodnej obrazovky, alebo všetky naraz.\n• Prvé nastavenie sa zmestí na jednu obrazovku.</string>
     <string name="update_section">Aktualizácia</string>
     <string name="update_install">Aktualizovať na %1$s</string>
     <string name="update_downloading">Sťahovanie… %1$d %%</string>

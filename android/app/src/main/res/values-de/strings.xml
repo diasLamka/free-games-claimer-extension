@@ -637,7 +637,7 @@
     <string name="notif_update_done">Auf %1$s aktualisiert</string>
     <string name="notif_update_done_text">Die App ist aktuell.</string>
     <string name="whats_new">Was ist neu?</string>
-    <string name="whats_new_text">• Suchen: jeder Shop antwortet vor deinen Augen.\n• Ein neues Spiel gleitet aus seinem Schlitz, ein Abruf locht seine echten Schritte.\n• App-Updates werden hier und als Benachrichtigung angekündigt.</string>
+    <string name="whats_new_text">• Hol ein Spiel direkt von der Startseite – oder alle auf einmal.\n• Die Ersteinrichtung passt jetzt auf einen Bildschirm.</string>
     <string name="update_section">Update</string>
     <string name="update_install">Auf %1$s aktualisieren</string>
     <string name="update_downloading">Lade herunter… %1$d %%</string>

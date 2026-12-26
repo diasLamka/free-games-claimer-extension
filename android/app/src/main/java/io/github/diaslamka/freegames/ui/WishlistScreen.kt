@@ -161,8 +161,8 @@ fun WishlistScreen(
                             Column(Modifier.weight(1f)) {
                                 Text(Titles.display(t.title).uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 OddsReasons(e)
+                                OddsBadge(e.level, Modifier.padding(top = 6.dp))
                             }
-                            OddsBadge(e.level)
                         }
                     }
                 }

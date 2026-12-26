@@ -58,6 +58,8 @@ class TabsFitTest {
     }
 
     @Test @Config(qualifiers = "fr-xxxhdpi") fun frenchTabsFit() = checkAllFit(1f)
+    @Test @Config(qualifiers = "fr-xxxhdpi") fun frenchTabsFitBigFont() = checkAllFit(2f)
+    @Test @Config(qualifiers = "de-xxxhdpi") fun germanTabsFitBigFont() = checkAllFit(2f)
     @Test @Config(qualifiers = "en-xxxhdpi") fun englishTabsFit() = checkAllFit(1f)
     @Test @Config(qualifiers = "de-xxxhdpi") fun germanTabsFit() = checkAllFit(1f)
     @Test @Config(qualifiers = "es-xxxhdpi") fun spanishTabsFit() = checkAllFit(1f)

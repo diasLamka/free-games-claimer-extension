@@ -100,7 +100,7 @@ internal fun RollCallView(answers: Map<String, RollCall.Answer>, modifier: Modif
 
 /** Le nom d'une case : court, tel qu'il s'ecrit deja sur les pastilles de l'accueil. */
 @Composable
-private fun rollLabel(source: String): String = when (source) {
+internal fun rollLabel(source: String): String = when (source) {
     EpicSource.NAME -> "EPIC"
     GogSource.NAME -> "GOG"
     SteamSource.NAME -> "STEAM"

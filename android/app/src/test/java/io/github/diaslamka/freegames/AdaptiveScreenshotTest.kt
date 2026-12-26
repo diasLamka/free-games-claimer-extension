@@ -89,7 +89,7 @@ class AdaptiveScreenshotTest {
                 offers = offers,
                 upcoming = results[0].upcoming,
                 library = listOfNotNull(
-                    first?.let { "epic:${it.storeId}" to LibraryEntry(Stores.EPIC, it.storeId!!, it.shownTitle, it.url, it.worth, it.image, now - 3_600_000) },
+                    first?.takeIf { it.storeId != null }?.let { "epic:${it.storeId}" to LibraryEntry(Stores.EPIC, it.storeId!!, it.shownTitle, it.url, it.worth, it.image, now - 3_600_000) },
                     "epic:hades" to LibraryEntry(Stores.EPIC, "hades", "Hades", null, "24,99 €", null, now - 40L * 86_400_000),
                     "gog:x" to LibraryEntry(Stores.GOG, "x", "Tyrian 2000", null, "5,99 €", null, now - 75L * 86_400_000, via = "extension"),
                     "amazon:y" to LibraryEntry(Stores.AMAZON, "y", "Fallout 76", null, "39,99 €", null, now - 80L * 86_400_000, via = "extension"),

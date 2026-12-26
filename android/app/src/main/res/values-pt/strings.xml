@@ -637,7 +637,7 @@
     <string name="notif_update_done">Atualizado para %1$s</string>
     <string name="notif_update_done_text">O app está atualizado.</string>
     <string name="whats_new">O que há de novo?</string>
-    <string name="whats_new_text">• Buscar: cada loja responde diante dos seus olhos.\n• Um jogo novo sai da sua fenda e o resgate perfura as etapas reais.\n• As atualizações são anunciadas aqui e em uma notificação.</string>
+    <string name="whats_new_text">• Resgate um jogo direto da tela inicial, ou todos de uma vez.\n• A primeira configuração cabe em uma tela.</string>
     <string name="update_section">Atualização</string>
     <string name="update_install">Atualizar para %1$s</string>
     <string name="update_downloading">Baixando… %1$d %%</string>

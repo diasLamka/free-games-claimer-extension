@@ -637,7 +637,7 @@
     <string name="notif_update_done">Posodobljeno na %1$s</string>
     <string name="notif_update_done_text">Aplikacija je posodobljena.</string>
     <string name="whats_new">Kaj je novega?</string>
-    <string name="whats_new_text">• Iskanje: vsaka trgovina odgovori pred tvojimi očmi.\n• Nova igra zdrsne iz reže, prevzem pa preluknja svoje prave korake.\n• Posodobitve so napovedane tukaj in v obvestilu.</string>
+    <string name="whats_new_text">• Prevzemi igro kar z začetnega zaslona ali vse hkrati.\n• Prva nastavitev se prilega enemu zaslonu.</string>
     <string name="update_section">Posodobitev</string>
     <string name="update_install">Posodobi na %1$s</string>
     <string name="update_downloading">Prenašanje … %1$d %%</string>

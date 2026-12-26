@@ -637,7 +637,7 @@
     <string name="notif_update_done">已更新到 %1$s</string>
     <string name="notif_update_done_text">应用已是最新版本。</string>
     <string name="whats_new">有什么新内容？</string>
-    <string name="whats_new_text">• 搜索：每家商店都在你眼前回应。\n• 新游戏从出票口滑出，领取会在真实步骤上打孔。\n• 应用更新会在此处和通知中提示。</string>
+    <string name="whats_new_text">• 直接在首页领取游戏，或一次领取全部。\n• 首次设置现在一屏即可看完。</string>
     <string name="update_section">更新</string>
     <string name="update_install">更新到 %1$s</string>
     <string name="update_downloading">正在下载… %1$d %%</string>
