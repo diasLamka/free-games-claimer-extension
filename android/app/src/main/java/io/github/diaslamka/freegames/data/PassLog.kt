@@ -24,6 +24,31 @@ object PassLog {
     private const val MAX_ERRORS = 3
     private const val MAX_ERROR_CHARS = 160
 
+    const val STEP_SOURCES = "sources"
+    const val STEP_SESSIONS = "sessions"
+    const val STEP_ENRICH = "enrich"
+    const val STEP_CLAIM = "claim"
+
+    /** Le chronometre d'un passage : entrer dans une etape ferme la precedente. Une etape coupee garde le temps passe. */
+    class Steps(private val clock: () -> Long = System::currentTimeMillis) {
+        private val done = LinkedHashMap<String, Long>()
+        private var current: String? = null
+        private var since = 0L
+
+        fun enter(name: String) {
+            val now = clock()
+            current?.let { done[it] = (done[it] ?: 0L) + (now - since) }
+            current = name
+            since = now
+        }
+
+        /** Les durees a ce jour, l'etape en cours comprise jusqu'a `now`. */
+        fun durations(now: Long): Map<String, Long> {
+            val name = current ?: return done.toMap()
+            return done + (name to (done[name] ?: 0L) + (now - since))
+        }
+    }
+
     /** Le plus recent d'abord, trente au plus. */
     fun add(log: List<PassRecord>, r: PassRecord): List<PassRecord> = (listOf(r) + log).take(MAX)
 
@@ -73,20 +98,26 @@ object PassLog {
         clock: () -> Long = System::currentTimeMillis,
         /** Appele avec chaque passage note : Watcher y met une ligne dans le journal Android (tag FGC). */
         onRecord: (PassRecord) -> Unit = {},
-        block: suspend () -> Watcher.Summary,
+        block: suspend (Steps) -> Watcher.Summary,
     ): Watcher.Summary {
         val start = clock()
-        fun record(outcome: String, summary: Watcher.Summary? = null, errors: List<String> = emptyList()) = PassRecord(
-            at = start, ms = clock() - start, reason = reason, outcome = outcome,
-            offers = summary?.offers ?: 0, fresh = summary?.fresh ?: 0, screenOff = screenOff,
-            errors = errors.take(MAX_ERRORS).map { it.take(MAX_ERROR_CHARS) },
-        )
+        // La meme horloge n'est lue que si une etape est marquee : un passage sans etape n'en paie rien.
+        val steps = Steps(clock)
+        fun record(outcome: String, summary: Watcher.Summary? = null, errors: List<String> = emptyList()): PassRecord {
+            val end = clock()
+            return PassRecord(
+                at = start, ms = end - start, reason = reason, outcome = outcome,
+                offers = summary?.offers ?: 0, fresh = summary?.fresh ?: 0, screenOff = screenOff,
+                errors = errors.take(MAX_ERRORS).map { it.take(MAX_ERROR_CHARS) },
+                steps = steps.durations(end),
+            )
+        }
         suspend fun write(r: PassRecord) {
             note(store, r)
             onRecord(r)
         }
         try {
-            val summary = block()
+            val summary = block(steps)
             write(record(if (summary.errors.isEmpty()) OK else ERRORS, summary, summary.errors))
             return summary
         } catch (e: CancellationException) {
@@ -99,10 +130,20 @@ object PassLog {
     }
 
     /** Les jeux obtenus par la recuperation de fond d'un passage : rattaches au passage le plus recent depuis `startedAt`. */
-    suspend fun noteClaimed(store: StateStore, startedAt: Long, claimed: Int) {
+    suspend fun noteClaimed(store: StateStore, startedAt: Long, claimed: Int) = noteClaim(store, startedAt, claimed, null)
+
+    /** La recuperation de fond d'un passage : ses jeux obtenus (s'il y en a) et le temps qu'elle a pris (s'il est connu). */
+    suspend fun noteClaim(store: StateStore, startedAt: Long, claimed: Int, ms: Long?) {
         store.update { s ->
             val i = s.watchLog.indexOfFirst { (it.reason == "fond" || it.reason == "test") && it.at >= startedAt }
-            if (i < 0) s else s.copy(watchLog = s.watchLog.toMutableList().also { it[i] = it[i].copy(claimed = claimed) })
+            if (i < 0) s else s.copy(
+                watchLog = s.watchLog.toMutableList().also {
+                    var r = it[i]
+                    if (claimed > 0) r = r.copy(claimed = claimed)
+                    if (ms != null) r = r.copy(steps = r.steps + (STEP_CLAIM to ms))
+                    it[i] = r
+                },
+            )
         }
     }
 

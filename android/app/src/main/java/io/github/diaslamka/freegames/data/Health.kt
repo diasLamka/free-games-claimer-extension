@@ -56,7 +56,7 @@ object Health {
     /** Les verdicts qui disent « ca n'a pas marche » (et non « c'est fait » ou « rien a faire »). */
     val PROBLEMS = setOf(
         Verdicts.FAILURE, Verdicts.CHALLENGE, Verdicts.LOGIN, Verdicts.TEACH, Verdicts.LINK_ACCOUNT,
-        Verdicts.NEEDS_BASE, Verdicts.UNDETERMINED, Verdicts.BAD_URL,
+        Verdicts.NEEDS_BASE, Verdicts.UNDETERMINED, Verdicts.BAD_URL, Verdicts.CODE_MISSING,
     )
 
     /** Un echec plus ancien n'apprend plus rien. */

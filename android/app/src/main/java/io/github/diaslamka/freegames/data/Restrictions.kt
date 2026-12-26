@@ -11,7 +11,7 @@ import android.os.Build
  */
 object Restrictions {
     /** Un arret du processus, tel que le systeme l'a note (ApplicationExitInfo, Android 11 et plus). */
-    data class Exit(val at: Long, val reason: Int, val importance: Int)
+    data class Exit(val at: Long, val reason: Int, val importance: Int, val description: String? = null)
 
     data class Snapshot(
         val exits: List<Exit> = emptyList(),
@@ -102,7 +102,7 @@ object Restrictions {
             runCatching {
                 am.getHistoricalProcessExitReasons(context.packageName, 0, 30)
                     .filter { it.processName == context.packageName }
-                    .map { Exit(it.timestamp, it.reason, it.importance) }
+                    .map { Exit(it.timestamp, it.reason, it.importance, it.description) }
             }.getOrDefault(emptyList())
         } else emptyList()
         val bucket = if (sdk >= 28) runCatching { context.getSystemService(UsageStatsManager::class.java)?.appStandbyBucket }.getOrNull() else null

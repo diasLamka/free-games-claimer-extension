@@ -164,6 +164,7 @@
     <string name="verdict_out_of_scope">不是應用程式能領取的商店 — 請自己開啟</string>
     <string name="verdict_failed">失敗，將重試</string>
     <string name="verdict_code">待兌換的程式碼</string>
+    <string name="verdict_code_missing">未顯示兌換碼</string>
     <string name="verdict_skipped">已跳過</string>
     <string name="from_date">自 %1$s 起</string>
     <string name="claimed_empty">還沒有。領取的遊戲會出現在這裡。</string>
@@ -247,6 +248,13 @@
     <string name="clear_sessions_text">清除應用程式中儲存的所有商店會話。之後領取需要重新登入。</string>
     <string name="clear">清除</string>
     <string name="cancel">取消</string>
+    <string name="codes_title">待兌換的代碼</string>
+    <string name="codes_redeem">兌換</string>
+    <string name="codes_done">已完成</string>
+    <string name="codes_done_confirm">你已兌換此代碼了嗎？它會從清單中移除，遊戲會加入你的遊戲庫。</string>
+    <string name="codes_before">請在 %1$s 前使用</string>
+    <string name="notif_code_title">有一組代碼等你兌換</string>
+    <string name="notif_code_text">%1$s（%2$s）：開啟應用程式進行兌換。</string>
     <string name="about_line">應用程式 %1$s · 擴充功能 v%2$s 的領取引擎</string>
     <string name="steam_warning_title">在 Steam 上自動領取？</string>
     <string name="steam_warning_text">Steam 訂戶協議（4.C）禁止指令碼和機器人，Valve 可能不經通知就限制帳號。應用程式會故意放慢（每次執行一款遊戲，間隔 20 分鐘，每天最多 6 款），先檢查 DLC 的基礎遊戲，並且只使用免費許可表單。風險由你自己承擔。</string>

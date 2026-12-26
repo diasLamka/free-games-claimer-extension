@@ -164,6 +164,7 @@
     <string name="verdict_out_of_scope">Trgovina, kjer aplikacija ne more prevzemati — odprite jo</string>
     <string name="verdict_failed">Ni uspelo, poskusilo se bo znova</string>
     <string name="verdict_code">Koda za unovčenje</string>
+    <string name="verdict_code_missing">Koda ni prikazana</string>
     <string name="verdict_skipped">Preskočeno</string>
     <string name="from_date">Od %1$s</string>
     <string name="claimed_empty">Zaenkrat nič. Prevzete igre bodo tu.</string>
@@ -247,6 +248,13 @@
     <string name="clear_sessions_text">Izbriše vse seje trgovin, shranjene v aplikaciji. Za prevzemanje bo potrebna nova prijava.</string>
     <string name="clear">Izbriši</string>
     <string name="cancel">Prekliči</string>
+    <string name="codes_title">Tvoje kode za unovčenje</string>
+    <string name="codes_redeem">Unovči</string>
+    <string name="codes_done">Opravljeno</string>
+    <string name="codes_done_confirm">Si unovčil to kodo? Izginila bo s seznama, igra pa bo šla v tvojo knjižnico.</string>
+    <string name="codes_before">Uporabi do %1$s</string>
+    <string name="notif_code_title">Čaka te koda</string>
+    <string name="notif_code_text">%1$s (%2$s): odpri aplikacijo in jo unovči.</string>
     <string name="about_line">Aplikacija %1$s · prevzemni mehanizem razširitve v%2$s</string>
     <string name="steam_warning_title">Samodejno prevzemati na Steamu?</string>
     <string name="steam_warning_text">Naročniška pogodba Steama (4.C) prepoveduje skripte in bote, Valve pa lahko račun omeji brez opozorila. Aplikacija namenoma deluje počasi (ena igra na zagon, z razmikom 20 minut, največ 6 na dan), najprej preveri osnovno igro za DLC in uporablja le obrazec brezplačne licence. Tveganje je vaše.</string>

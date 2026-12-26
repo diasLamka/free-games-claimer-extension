@@ -36,12 +36,12 @@ object FailureReport {
 
     private fun tidy(value: String?, max: Int): String = value.orEmpty()
         .replace(SPACES, " ").trim()
-        .replace(EMAIL, "[email]").replace(CODE, "[code]").replace(LONG_DIGITS, "[nombre]").replace(LONG_TOKEN, "[jeton]")
+        .replace(EMAIL, "[email]").replace(CODE, "[code]").let(Codes::redact).replace(LONG_DIGITS, "[nombre]").replace(LONG_TOKEN, "[jeton]")
         .take(max).trim()
 
     private fun tidySegment(segment: String): String {
         val s = try { java.net.URLDecoder.decode(segment, "UTF-8") } catch (_: Exception) { segment }
-        return s.replace(EMAIL, "[email]").replace(CODE, "[code]").replace(LONG_DIGITS, "[nombre]").replace(LONG_TOKEN, "[jeton]")
+        return s.replace(EMAIL, "[email]").replace(CODE, "[code]").let(Codes::redact).replace(LONG_DIGITS, "[nombre]").replace(LONG_TOKEN, "[jeton]")
     }
 
     /** L'adresse sans parametres ni ancre, ou null si ce n'est pas une adresse web. */
@@ -62,7 +62,7 @@ object FailureReport {
         val url = bareUrl(page["url"].str)
         return Failure(
             at = now, verdict = verdict!!,
-            details = details?.takeIf { it.isNotEmpty() }?.take(MAX_DETAILS),
+            details = details?.takeIf { it.isNotEmpty() }?.let(Codes::redact)?.take(MAX_DETAILS),
             url = url,
             title = if (url != null) tidy(page["title"].str, MAX_TITLE).ifEmpty { null } else null,
             text = if (url != null) tidy(page["text"].str, MAX_TEXT).ifEmpty { null } else null,

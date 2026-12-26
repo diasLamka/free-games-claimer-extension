@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.asImageBitmap
 import io.github.diaslamka.freegames.BuildConfig
 import io.github.diaslamka.freegames.data.Autonomy
+import io.github.diaslamka.freegames.data.Codes
 import io.github.diaslamka.freegames.data.FailureReport
 import io.github.diaslamka.freegames.data.Restrictions
 import io.github.diaslamka.freegames.data.Proofs
@@ -64,7 +65,11 @@ fun RecoveryScreen(
     android: Restrictions.Snapshot? = null,
     /** Ouvrir les reglages, la ou se coupe et s'allume la recuperation ecran eteint (1.38.0). */
     onSettings: () -> Unit = {},
+    /** « C'est fait » sur un code : il a ete echange. */
+    onCodeDone: (Codes.Pending) -> Unit = {},
 ) {
+    val codes = remember(state) { Codes.all(state) }
+    var doneCode by remember { mutableStateOf<Codes.Pending?>(null) }
     val plan = remember(state, now) { Recovery.plan(state, now) }
     val autonomy = remember(state, android, now) { Autonomy.report(state, android, now) }
     var simulating by remember { mutableStateOf(false) }
@@ -83,6 +88,13 @@ fun RecoveryScreen(
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             item("status") { StatusBlock(plan, claiming, now, onClaimAll = { onClaim(emptySet()) }, onSimulate = { simulating = true }) }
+            // Les codes d'abord : un jeu deja obtenu qui se perd si personne ne l'echange.
+            if (codes.isNotEmpty()) {
+                item("codes-h") { SectionHeader(stringResource(R.string.codes_title), codes.size) }
+                items(codes, key = { "c:" + it.member.orEmpty() + it.code }) { p ->
+                    CodeCard(p, state.family.firstOrNull { it.id == p.member }?.name, onOpen, onDone = { doneCode = p })
+                }
+            }
             item("autonomy") { AutonomyCard(autonomy, onSettings, onAccounts) }
 
             if (plan.ready.isNotEmpty()) {
@@ -153,6 +165,52 @@ fun RecoveryScreen(
     if (simulating) SimulationDialog(Recovery.simulate(state, now), now, onDismiss = { simulating = false })
     proofOf?.let { ProofDialog(it, onOpen, onDismiss = { proofOf = null }) }
     reportOf?.let { ReportDialog(it, now, onDismiss = { reportOf = null }) }
+    doneCode?.let { p ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { doneCode = null },
+            title = { Text(p.title) },
+            text = { Text(stringResource(R.string.codes_done_confirm)) },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { doneCode = null }) { Text(stringResource(R.string.cancel)) } },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { doneCode = null; onCodeDone(p) }) { Text(stringResource(R.string.codes_done)) } },
+        )
+    }
+}
+
+/** Le code au presse-papiers, marque sensible : Android 13 n'en montre pas l'apercu. */
+private fun copyCode(context: android.content.Context, code: String) {
+    val clip = android.content.ClipData.newPlainText("code", code)
+    if (android.os.Build.VERSION.SDK_INT >= 33) {
+        clip.description.extras = android.os.PersistableBundle().apply { putBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE, true) }
+    }
+    runCatching { context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(clip) }
+}
+
+/** Un code a echanger : le jeu, le magasin, le code en clair, sa date limite et les trois gestes. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun CodeCard(p: Codes.Pending, who: String?, onOpen: (String) -> Unit, onDone: () -> Unit) {
+    val b = LocalBrut.current
+    val context = LocalContext.current
+    var copied by remember(p.code) { mutableStateOf(false) }
+    Column(
+        Modifier.fillMaxWidth().padding(end = 5.dp, bottom = 9.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(p.title, style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(listOfNotNull(Codes.storeLabel(p.store), who).joinToString(" / "), style = MaterialTheme.typography.bodySmall, color = MutedInk)
+        // Un code se lit de gauche a droite, meme dans une interface arabe.
+        Text(
+            p.code,
+            style = MaterialTheme.typography.titleLarge.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace, textDirection = androidx.compose.ui.text.style.TextDirection.Ltr),
+            color = Color.Black,
+        )
+        p.deadline?.let { Text(stringResource(R.string.codes_before, it), style = MaterialTheme.typography.bodySmall, color = Color.Black) }
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            BrutButton(stringResource(if (copied) R.string.rec_report_copied else R.string.rec_report_copy), { copyCode(context, p.code); copied = true })
+            Codes.redeemUrl(p.store)?.let { url -> BrutButton(stringResource(R.string.codes_redeem), { onOpen(url) }, primary = false) }
+            BrutButton(stringResource(R.string.codes_done), onDone, primary = false)
+        }
+    }
 }
 
 /** L'autonomie (1.38.0) : le telephone recupere-t-il seul, et qu'est-ce qui le freine ? Court : un titre, des freins, un compte. */

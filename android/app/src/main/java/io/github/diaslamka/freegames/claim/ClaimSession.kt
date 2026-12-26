@@ -18,6 +18,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import io.github.diaslamka.freegames.data.Accounts
 import io.github.diaslamka.freegames.data.Bargain
+import io.github.diaslamka.freegames.data.Codes
 import io.github.diaslamka.freegames.data.Family
 import io.github.diaslamka.freegames.data.Graph
 import io.github.diaslamka.freegames.data.LunaList
@@ -132,6 +133,10 @@ class ClaimSession(
 
     /** Ce que la page montrait au dernier verdict d'echec (1.37.0) : joint par le moteur, remis a zero pour chaque offre. */
     private var lastPage: kotlinx.serialization.json.JsonObject? = null
+    /** L'ordre dont on attend le verdict ; null tant qu'aucun n'est parti : rien d'une page precedente ne remplit l'attente. */
+    private var orderId: String? = null
+    /** Ce que la page n'a pas pu charger (cadre principal), pour ne pas prendre une panne reseau pour un site tiers. */
+    @Volatile private var loadError: String? = null
     internal var pageLoad: CompletableDeferred<String>? = null
     internal var userDone: CompletableDeferred<Boolean>? = null
     private var mainProxy: JavaScriptReplyProxy? = null
@@ -222,10 +227,19 @@ class ClaimSession(
                 }
                 pageLoad?.complete(url)
             }
+
+            override fun onReceivedError(view: WebView, request: WebResourceRequest, error: android.webkit.WebResourceError) {
+                if (request.isForMainFrame) loadError = error.description?.toString()?.take(80) ?: "erreur reseau"
+            }
+
+            override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, errorResponse: android.webkit.WebResourceResponse) {
+                if (request.isForMainFrame) loadError = "HTTP ${errorResponse.statusCode}"
+            }
         }
         webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(m: ConsoleMessage): Boolean {
-                if (m.message().contains("[FGC]")) log(m.message().take(300))
+                // Le moteur ecrit le code obtenu dans sa console : il ne passe pas au journal du telephone.
+                if (m.message().contains("[FGC]")) log(Codes.redact(m.message()).take(300))
                 return true
             }
         }
@@ -285,7 +299,17 @@ class ClaimSession(
             "fgc-suis-je-pilote" -> reply(buildJsonObject { put("piloted", isMainFrame && piloting) })
             "fgc-storage-get" -> reply(storageGet(msg["keys"]))
             "fgc-storage-set" -> msg["items"].obj?.let { items ->
-                scope.launch { Graph.store.update { if (member != null) Family.engineWrite(it, member, items) else it.copy(engine = it.engine + items) } }
+                scope.launch {
+                    var arrived = emptyList<Codes.Pending>()
+                    Graph.store.update {
+                        if (Codes.KEY in items) {
+                            val before = if (member != null) Family.member(it, member)?.engine else it.engine
+                            arrived = Codes.arrived(before?.get(Codes.KEY), items[Codes.KEY])
+                        }
+                        if (member != null) Family.engineWrite(it, member, items) else it.copy(engine = it.engine + items)
+                    }
+                    arrived.forEach { Notifier.codeArrived(context, it, memberName) }
+                }
             }
             "fgc-storage-remove" -> {
                 val keys = msg["keys"].arr?.mapNotNull { it.str }.orEmpty().toSet()
@@ -295,12 +319,14 @@ class ClaimSession(
                 mainProxy = proxy
                 ready?.complete(msg["url"].str.orEmpty())
             }
-            "fgc-verdict" -> if (isMainFrame && piloting) verdict?.complete(msg ?: JsonNull)
+            "fgc-verdict" -> if (isMainFrame && piloting && acceptsVerdict(msg, orderId)) verdict?.complete(msg ?: JsonNull)
             "fgc-liste" -> if (isMainFrame && piloting) lunaList?.complete(msg ?: JsonNull)
             // Le moteur a appris le bouton d'un clic de l'utilisateur : on reessaie ce jeu.
             "fgc-appris" -> if (isMainFrame && piloting) userDone?.complete(true)
             "fgc-fetch" -> scope.launch { reply(fetchFor(msg["url"].str)) }
-            else -> log("moteur : ${msg["type"].str} ${msg["title"].str.orEmpty()} ${msg["text"].str.orEmpty()}".take(200))
+            // Le presse-papiers du moteur ne porte que des codes : ni journal, ni copie d'office (l'ecran a son bouton).
+            "fgc-clipboard" -> {}
+            else -> log(Codes.redact("moteur : ${msg["type"].str} ${msg["title"].str.orEmpty()} ${msg["text"].str.orEmpty()}").take(200))
         }
     }
 
@@ -582,7 +608,9 @@ class ClaimSession(
         if (member == null) Graph.store.update { s -> s.copy(deja = Rules.remember(s.deja, o, now)) }
     }
 
-    private suspend fun record(o: Offer, verdictName: String, details: String?, count: Boolean = true, confirmed: Boolean = false) {
+    private suspend fun record(o: Offer, verdictName: String, reason: String?, count: Boolean = true, confirmed: Boolean = false) {
+        // Un motif du moteur peut citer le code obtenu : il ne s'ecrit jamais.
+        val details = reason?.let(Codes::redact)
         val now = System.currentTimeMillis()
         _ui.value = _ui.value.copy(outcomes = _ui.value.outcomes + Outcome(o.key, o.shownTitle, o.store, verdictName, details))
         if (member != null) {
@@ -610,7 +638,8 @@ class ClaimSession(
         }
         Graph.store.update { s ->
             val att = (if (count) Rules.afterVerdict(s.attempts[o.key], verdictName, details, now, unattended = headless, confirmed = confirmed) else s.attempts[o.key])
-                ?.let { if (count) it.copy(failure = failure) else it }
+                // Le verdict d'avant a ete garde (compte a lier) : son rapport aussi.
+                ?.let { if (count && it.verdict == verdictName) it.copy(failure = failure) else it }
             var lib = s.library
             var accounts = s.accounts
             if (verdictName in Verdicts.ACQUIRED) {
@@ -637,6 +666,7 @@ class ClaimSession(
     }
 
     private suspend fun load(url: String, timeoutMs: Long = LOAD_WAIT_MS): String? {
+        loadError = null
         val d = CompletableDeferred<String>()
         pageLoad = d
         withContext(Dispatchers.Main) { webView.loadUrl(url) }
@@ -663,21 +693,19 @@ class ClaimSession(
             return Verdicts.FAILURE to "WebView trop ancienne : mettez a jour « Android System WebView »"
         }
         piloting = true
+        orderId = null
         ready = CompletableDeferred()
         verdict = CompletableDeferred()
         _ui.value = _ui.value.copy(step = STEP_OPEN)
-        load(target)
+        val loaded = load(target) != null
         _ui.value = _ui.value.copy(step = STEP_WAIT)
         val pret = withTimeoutOrNull(READY_WAIT_MS) { ready!!.await() }
-        if (pret == null) {
-            val landed = currentUrl
-            val store = Titles.storeFromUrl(landed)
-            if (o.url == null && (store == null || store !in Stores.ENGINE)) return Verdicts.OUT_OF_SCOPE to (landed ?: "?")
-            return Verdicts.FAILURE to "le moteur ne s'est pas annonce"
-        }
+        if (pret == null) return unannounced(o.url != null, currentUrl, loaded, loadError)
         _ui.value = _ui.value.copy(step = STEP_CLAIM)
         val budget = if (headless) HEADLESS_BUDGET_MS else BUDGET_MS
-        val order = buildJsonObject { put("push", buildJsonObject { put("type", "fgc-reclame"); put("budgetMs", budget); put("force", forced)
+        val id = java.util.UUID.randomUUID().toString().take(8)
+        orderId = id
+        val order = buildJsonObject { put("push", buildJsonObject { put("type", "fgc-reclame"); put("orderId", id); put("budgetMs", budget); put("force", forced)
             // Devant l'ecran : demander tout de suite -- UNE fois par offre (1.24.0), sauf si c'est toi qui as touche
             // « Recuperer » sur elle ; en fond : jamais (personne pour cliquer).
             val dejaDemande = Rules.alreadyAsked(Graph.store.value.attempts[o.key]) && o.key !in targeted
@@ -784,6 +812,31 @@ class ClaimSession(
         const val HEADLESS_BUDGET_MS = 4 * 60_000L
         /** Apres trois minutes, le fond n'entame plus de jeu : le reste passe au tour suivant. */
         const val HEADLESS_START_WINDOW_MS = 3 * 60_000L
+
+        /**
+         * Ce verdict est-il celui de l'ordre en cours ? Le moteur renvoie l'`orderId` qu'il a recu : un autre vient d'une page
+         * precedente, on continue d'attendre. Absent : un vieux moteur, accepte. Aucun ordre parti : rien n'est attendu.
+         */
+        internal fun acceptsVerdict(message: JsonElement?, expected: String?): Boolean {
+            if (expected == null) return false
+            val given = message["orderId"].str
+            return given == null || given == expected
+        }
+
+        /**
+         * Le moteur ne s'est pas annonce. « Hors perimetre » est definitif : seulement pour un vrai site tiers charge
+         * normalement. Une page non chargee, ou restee chez GamerPower (le lien n'a pas mene au magasin), se retente.
+         */
+        internal fun unannounced(direct: Boolean, landed: String?, loaded: Boolean, error: String?): Pair<String, String?> {
+            val silent = Verdicts.FAILURE to "le moteur ne s'est pas annonce"
+            if (direct) return silent
+            if (error != null) return Verdicts.FAILURE to "page non chargee : $error"
+            val host = Titles.webUrl(landed)?.let { Titles.hostOf(it) }
+            if (!loaded || host == null) return Verdicts.FAILURE to "page non chargee"
+            if (host == "gamerpower.com" || host.endsWith(".gamerpower.com")) return Verdicts.FAILURE to "reste sur gamerpower.com : le lien n'a pas mene au magasin"
+            if (Titles.storeFromUrl(landed) in Stores.ENGINE) return silent
+            return Verdicts.OUT_OF_SCOPE to landed
+        }
 
         /** Les pages ou le moteur est injecte : celles de l'extension (manifest.json). */
         val ORIGINS = setOf(

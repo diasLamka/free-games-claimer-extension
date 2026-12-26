@@ -104,7 +104,7 @@ object Recovery {
         if (Rules.ownedOnSteam(o, s)) return Why.OWNED_STEAM
         if (Rules.inDeja(o, s)) return Why.MARKED_OWNED
         val a = s.attempts[o.key]
-        if (a?.verdict in Verdicts.FINAL) return Why.FINISHED
+        if (a?.verdict in Verdicts.FINAL || a?.verdict in Verdicts.WAITING_CODE) return Why.FINISHED
         if (a != null && a.count >= Verdicts.MAX_ATTEMPTS) return Why.GAVE_UP
         return null
     }

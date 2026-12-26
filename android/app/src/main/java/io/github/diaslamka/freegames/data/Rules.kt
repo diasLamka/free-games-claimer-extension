@@ -17,6 +17,8 @@ object Verdicts {
     const val ALREADY_REDEEMED = "already_redeemed"
     const val CODE_PENDING = "code_pending_gog"
     const val CODE_COPIED = "code_copied"
+    /** Luna dit « reussi » mais n'affiche pas le code : ni pris, ni echec de selecteur ; le moteur relira la fiche sans recliquer. */
+    const val CODE_MISSING = "code_missing"
     const val LINK_ACCOUNT = "needs_link"
     const val SKIPPED = "skipped"
     const val BAD_URL = "bad_url"
@@ -42,6 +44,15 @@ object Verdicts {
      * le recul ordinaire et l'abandon au cinquieme essai.
      */
     val HUMAN = setOf(LOGIN, LINK_ACCOUNT, CHALLENGE)
+
+    /** Le code est obtenu et attend d'etre echange : ni un echec, ni a retenter (la page dirait seulement « deja pris »). */
+    val WAITING_CODE = setOf(CODE_PENDING, CODE_COPIED)
+
+    /** Un motif qui ne dit rien : il n'ecrase pas un motif utile. */
+    private val GENERIC = Regex("sans rien noter|aucun verdict|ne s'est pas annonce", RegexOption.IGNORE_CASE)
+
+    fun isGeneric(verdict: String, details: String?): Boolean =
+        (verdict == FAILURE || verdict == UNDETERMINED) && (details.isNullOrBlank() || GENERIC.containsMatchIn(details))
 
     const val ASK_WAIT_MS = 24 * 3_600_000L
     const val GONE_CONFIRM_MS = 2 * 3_600_000L
@@ -142,7 +153,7 @@ object Rules {
             .filter { o ->
                 if (o.key in force) return@filter true
                 val a = s.attempts[o.key] ?: return@filter true
-                if (a.verdict in Verdicts.FINAL) return@filter false
+                if (a.verdict in Verdicts.FINAL || a.verdict in Verdicts.WAITING_CODE) return@filter false
                 if (a.count >= Verdicts.MAX_ATTEMPTS) return@filter false
                 a.nextAt == null || a.nextAt <= now
             }
@@ -153,7 +164,11 @@ object Rules {
 
     /** Ce que devient l'essai d'une offre apres un verdict. */
     fun afterVerdict(prev: Attempt?, verdict: String, details: String?, now: Long, unattended: Boolean = false, confirmed: Boolean = false): Attempt {
-        val count = (prev?.count ?: 0) + if (verdict in Verdicts.HUMAN) 0 else 1
+        // Un compte a lier attend encore : un motif generique (le moteur se tait un jour) ne doit ni effacer la consigne ni compter un essai.
+        if (prev != null && prev.verdict == Verdicts.LINK_ACCOUNT && prev.nextAt != null && now < prev.nextAt && Verdicts.isGeneric(verdict, details)) {
+            return prev.copy(lastAt = now)
+        }
+        val count = (prev?.count ?: 0) + if (verdict in Verdicts.HUMAN || verdict in Verdicts.WAITING_CODE) 0 else 1
         val asks = (prev?.asks ?: 0) + if (verdict == Verdicts.TEACH) 1 else 0
         // « Rien a prendre » : un premier constat se reverifie, le second -- espace de GONE_CONFIRM_MS -- clot l'offre.
         val gone = verdict == Verdicts.GONE
@@ -161,7 +176,9 @@ object Rules {
         // `confirmed` : TU l'as dit sur le panneau (« plus offert ») -- un seul constat suffit alors.
         val goneConfirmed = gone && (confirmed || (prev?.goneAt != null && now - prev.goneAt >= Verdicts.GONE_CONFIRM_MS))
         val next = when {
-            verdict in Verdicts.FINAL -> null
+            verdict in Verdicts.FINAL || verdict in Verdicts.WAITING_CODE -> null
+            // Lier un compte se fait a la main, ailleurs : le fond ne revient qu'au bout d'un jour, le bouton passe toujours.
+            verdict == Verdicts.LINK_ACCOUNT -> now + Verdicts.ASK_WAIT_MS
             goneConfirmed -> null
             // La journee entiere pour repondre, puis le recul ordinaire : la question ne revient pas.
             verdict == Verdicts.TEACH -> now + Verdicts.ASK_WAIT_MS

@@ -164,6 +164,7 @@
     <string name="verdict_out_of_scope">No es una tienda que la app sepa usar — ábrela</string>
     <string name="verdict_failed">Fallo, se reintentará</string>
     <string name="verdict_code">Código por canjear</string>
+    <string name="verdict_code_missing">Código no mostrado</string>
     <string name="verdict_skipped">Omitido</string>
     <string name="from_date">Desde el %1$s</string>
     <string name="claimed_empty">Nada todavía. Los juegos reclamados llegan aquí.</string>
@@ -247,6 +248,13 @@
     <string name="clear_sessions_text">Borra todas las sesiones de tienda guardadas en la app. Habrá que volver a iniciar sesión.</string>
     <string name="clear">Borrar</string>
     <string name="cancel">Cancelar</string>
+    <string name="codes_title">Tus códigos por canjear</string>
+    <string name="codes_redeem">Canjear</string>
+    <string name="codes_done">Ya está</string>
+    <string name="codes_done_confirm">¿Has canjeado este código? Saldrá de la lista y el juego pasará a tu biblioteca.</string>
+    <string name="codes_before">Canjear antes del %1$s</string>
+    <string name="notif_code_title">Te espera un código</string>
+    <string name="notif_code_text">%1$s (%2$s): abre la app para canjearlo.</string>
     <string name="about_line">App %1$s · motor de la extensión v%2$s</string>
     <string name="steam_warning_title">¿Conseguir en Steam automáticamente?</string>
     <string name="steam_warning_text">El acuerdo de suscriptor de Steam (4.C) prohíbe scripts y bots, y Valve puede restringir la cuenta sin aviso. La app va despacio a propósito (un juego por pasada, 20 minutos de separación, 6 al día como máximo), comprueba antes el juego base de un DLC y solo usa el formulario de licencia gratuita. El riesgo es tuyo.</string>

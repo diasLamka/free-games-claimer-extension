@@ -165,6 +165,7 @@
     <string name="verdict_out_of_scope">Not a store the app can claim on — open it</string>
     <string name="verdict_failed">Failed, will retry</string>
     <string name="verdict_code">Code to redeem</string>
+    <string name="verdict_code_missing">Code not shown</string>
     <string name="verdict_skipped">Skipped</string>
     <string name="from_date">From %1$s</string>
     <string name="claimed_empty">Nothing yet. Claimed games land here.</string>
@@ -248,6 +249,13 @@
     <string name="clear_sessions_text">Erases every store session saved in the app. Claims will need a new sign-in.</string>
     <string name="clear">Erase</string>
     <string name="cancel">Cancel</string>
+    <string name="codes_title">Your codes to redeem</string>
+    <string name="codes_redeem">Redeem</string>
+    <string name="codes_done">Done</string>
+    <string name="codes_done_confirm">Did you redeem this code? It will leave the list and the game will join your library.</string>
+    <string name="codes_before">Redeem before %1$s</string>
+    <string name="notif_code_title">A code is waiting for you</string>
+    <string name="notif_code_text">%1$s (%2$s): open the app to redeem it.</string>
     <string name="about_line">App %1$s · claiming engine of extension v%2$s</string>
     <string name="steam_warning_title">Claim on Steam automatically?</string>
     <string name="steam_warning_text">The Steam Subscriber Agreement (4.C) forbids scripts and bots, and Valve may restrict the account without notice. The app goes slowly on purpose (one game per run, 20 minutes apart, 6 a day at most), checks the base game of a DLC first and only uses the free licence form. The risk is yours.</string>

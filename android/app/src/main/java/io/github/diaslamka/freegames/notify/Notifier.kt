@@ -461,6 +461,26 @@ object Notifier {
         }
     }
 
+    /** Un code d'echange est arrive (ou finit bientot) : le jeu et le magasin, jamais le code. Un appui ouvre l'ecran Recup. */
+    fun codeArrived(context: Context, p: io.github.diaslamka.freegames.data.Codes.Pending, who: String? = null) =
+        code(context, p, context.getString(R.string.notif_code_title), context.getString(R.string.notif_code_text, p.title, io.github.diaslamka.freegames.data.Codes.storeLabel(p.store)), who)
+
+    fun codeEnding(context: Context, p: io.github.diaslamka.freegames.data.Codes.Pending, who: String? = null) =
+        code(context, p, context.getString(R.string.codes_before, p.deadline.orEmpty()), context.getString(R.string.notif_code_text, p.title, io.github.diaslamka.freegames.data.Codes.storeLabel(p.store)), who)
+
+    private fun code(context: Context, p: io.github.diaslamka.freegames.data.Codes.Pending, title: String, text: String, who: String?) {
+        val id = io.github.diaslamka.freegames.data.Codes.reminderKey(p).hashCode()
+        val b = NotificationCompat.Builder(context, CH_ACCOUNT)
+            .setSmallIcon(R.drawable.ic_stat_ticket)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setAutoCancel(true)
+            .setContentIntent(openApp(context, id, tab = 4))
+        if (who != null) b.setSubText(context.getString(R.string.family_for, who))
+        post(context, id, b.build())
+    }
+
     fun login(context: Context, store: String, who: String? = null) {
         val base = 3000 + store.hashCode() % 100 + (who?.let { 200 + (it.hashCode() and 0x3f) * 4 } ?: 0)
         val b = NotificationCompat.Builder(context, CH_ACCOUNT)

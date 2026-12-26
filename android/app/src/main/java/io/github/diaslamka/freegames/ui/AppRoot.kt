@@ -414,6 +414,7 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                     onAccounts = { tab = 3 },
                     android = remember { runCatching { io.github.diaslamka.freegames.data.Restrictions.read(context) }.getOrNull() },
                     onSettings = { tab = 3 },
+                    onCodeDone = { p -> scope.launch { Graph.store.update { io.github.diaslamka.freegames.data.Codes.done(it, p, System.currentTimeMillis()) } } },
                     onClearProofs = {
                         scope.launch(kotlinx.coroutines.Dispatchers.IO) {
                             io.github.diaslamka.freegames.data.Proofs.clear(io.github.diaslamka.freegames.data.Proofs.dir(context))

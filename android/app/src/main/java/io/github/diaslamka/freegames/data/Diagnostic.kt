@@ -29,6 +29,8 @@ object Diagnostic {
         val perf: Perf? = null,
         /** Ce que le planificateur d'Android dit de la veille de fond (1.49.3). */
         val work: WorkStatus? = null,
+        /** L'economiseur de batterie est-il allume au moment du partage ? */
+        val powerSave: Boolean? = null,
     )
 
     /**
@@ -43,6 +45,8 @@ object Diagnostic {
         val network: String = "CONNECTED",
         val charging: Boolean = false,
         val batteryNotLow: Boolean = false,
+        /** Android 14 : pourquoi le systeme n'a pas encore lance le travail (JobScheduler.getPendingJobReason). */
+        val pendingReason: Int? = null,
     )
 
     const val STOP_NOT_STOPPED = -256
@@ -69,6 +73,37 @@ object Diagnostic {
         else -> "code $code"
     }
 
+    /** Les raisons d'attente de JobScheduler (Android 14+), en noms. */
+    fun pendingReasonName(code: Int): String = when (code) {
+        -1 -> "executing"
+        -2 -> "unknown job"
+        0 -> "undefined"
+        1 -> "app"
+        2 -> "app standby"
+        3 -> "background restriction"
+        4 -> "constraint: battery not low"
+        5 -> "constraint: charging"
+        6 -> "constraint: connectivity"
+        7 -> "constraint: content trigger"
+        8 -> "constraint: device idle"
+        9 -> "constraint: minimum latency"
+        10 -> "constraint: prefetch"
+        11 -> "constraint: storage not low"
+        12 -> "device state"
+        13 -> "scheduler optimisation"
+        14 -> "quota"
+        15 -> "user"
+        16 -> "constraint: deadline"
+        else -> "code $code"
+    }
+
+    private const val MAX_EXIT_DESCRIPTION = 60
+    private val PACKAGE = Regex("\\b[a-zA-Z][\\w]*(\\.[\\w]+){2,}\\b")
+
+    /** La description d'un arret vient du systeme : courte, sur une ligne, et sans nom de paquet (il peut nommer une autre appli). */
+    private fun exitDescription(value: String?): String? =
+        value?.replace(Regex("\\s+"), " ")?.replace(PACKAGE, "[app]")?.trim()?.take(MAX_EXIT_DESCRIPTION)?.takeIf { it.isNotEmpty() }
+
     /**
      * Ce que l'appli coute, mesure sur ce telephone (1.49.0) : des durees et des tailles, jamais un contenu. C'est ce qui dit si le
      * fichier d'etat ou le demarrage meritent d'etre travailles, au lieu de le supposer.
@@ -91,6 +126,7 @@ object Diagnostic {
         restrictions = Restrictions.read(context),
         perf = Perf(Graph.store.stats, Startup.appInitMs, Startup.firstFrameMs, Startup.processAgeMs),
         work = work,
+        powerSave = runCatching { context.getSystemService(PowerManager::class.java)?.isPowerSaveMode }.getOrNull(),
     )
 
     private fun iso(t: Long): String = java.time.Instant.ofEpochMilli(t).truncatedTo(java.time.temporal.ChronoUnit.SECONDS).toString()
@@ -119,10 +155,14 @@ object Diagnostic {
         line("android: Android ${env.androidRelease} (API ${env.sdk}), ${env.device}")
         line("notifications: ${if (env.notificationsAllowed) "on" else "off"}")
         line("battery optimisation: " + when (env.ignoringBatteryOptimizations) { true -> "exempt"; false -> "restricted"; null -> "unknown" })
+        env.powerSave?.let { line("battery saver: ${if (it) "on" else "off"}") }
         env.updateSilence?.let { line("update install: $it") }
         env.restrictions?.let { r ->
             line("standby bucket: ${Restrictions.bucketName(r.bucket)}" + (r.bucket?.let { " ($it)" } ?: ""))
             line("background restricted: " + when (r.backgroundRestricted) { true -> "yes"; false -> "no"; null -> "unknown" })
+            r.exits.maxByOrNull { it.at }?.let { e ->
+                line("last process stop: ${iso(e.at)} ${Restrictions.reasonName(e.reason)}" + (exitDescription(e.description)?.let { " - $it" } ?: ""))
+            }
             val week = r.exits.filter { now - it.at <= Restrictions.WEEK_MS }
             line("process exits (last 7 d, ${week.size}):")
             if (week.isEmpty()) line("- none")
@@ -165,6 +205,7 @@ object Diagnostic {
             line("scheduler: ${w.state}" + (w.nextAt?.let { ", next run ${iso(it)} (" + (if (it > now) "in ${age(now, it)}" else "overdue by ${age(it, now)}, waiting for its constraints") + ")" } ?: "") + ", attempts ${w.attempts}")
             line("scheduler constraints: network ${w.network}, charging ${yes(w.charging)}, battery not low ${yes(w.batteryNotLow)}")
             line("scheduler last stop: ${stopReasonName(w.stopReason)}")
+            w.pendingReason?.let { line("scheduler waiting for: ${pendingReasonName(it)}") }
         } ?: line("scheduler: no work found")
         line("passes (newest first, ${s.watchLog.size}):")
         if (s.watchLog.isEmpty()) line("- none recorded")
@@ -172,6 +213,7 @@ object Diagnostic {
             val extras = buildList {
                 if (r.screenOff) add("screen off")
                 r.claimed?.let { add("claimed $it") }
+                if (r.steps.isNotEmpty()) add("steps " + r.steps.entries.joinToString(" ") { (k, v) -> "$k=$v" })
                 if (r.errors.isNotEmpty()) add("errors: " + r.errors.joinToString(" | "))
             }
             line("- ${iso(r.at)} ${r.reason} ${r.outcome} ${r.offers} offers ${r.fresh} new ${r.ms} ms" + extras.joinToString("") { ", $it" })
@@ -195,10 +237,12 @@ object Diagnostic {
         line("tracked: ${s.attempts.size}, failures shown: ${failures.size}")
         for ((key, a) in failures) {
             val o = s.offers[key]
-            line("- ${o?.store ?: key.substringBefore(':')} ${o?.shownTitle ?: "?"}: ${a.verdict} x${a.count}, ${age(a.lastAt, now)} ago" + (a.details?.let { " - ${it.take(100)}" } ?: ""))
+            line("- ${o?.store ?: key.substringBefore(':')} ${o?.shownTitle ?: "?"}: ${a.verdict} x${a.count}, ${age(a.lastAt, now)} ago" + (a.details?.let { " - ${Codes.redact(it).take(100)}" } ?: ""))
         }
         line()
         line("== counts")
+        // Un nombre, jamais le code ni le jeu.
+        line("codes waiting: ${Codes.all(s).size}")
         line("offers ${s.offers.size}, library ${s.library.size}, wishlist ${s.wishlist.size}, imported wishes ${s.importedWishes.size}, family ${s.family.size}, steam owned ${s.steamOwned.size}")
         // Les jaquettes (1.49.8), en comptes seulement : combien de jeux n'ont aucune image, combien la recherche attend, combien elle a deja essaye.
         Covers.stats(s, now).let { c -> line("covers: ${c.without} games without image, ${c.queued} to search, ${s.covers.size} searched (search v${Covers.LOGIC_V})") }

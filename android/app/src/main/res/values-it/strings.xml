@@ -164,6 +164,7 @@
     <string name="verdict_out_of_scope">Non è un negozio su cui l\'app può riscattare — aprilo</string>
     <string name="verdict_failed">Fallito, riproverà</string>
     <string name="verdict_code">Codice da riscattare</string>
+    <string name="verdict_code_missing">Codice non mostrato</string>
     <string name="verdict_skipped">Saltato</string>
     <string name="from_date">Dal %1$s</string>
     <string name="claimed_empty">Ancora nulla. I giochi riscattati compaiono qui.</string>
@@ -247,6 +248,13 @@
     <string name="clear_sessions_text">Cancella ogni sessione dei negozi salvata nell\'app. I riscatti richiederanno un nuovo accesso.</string>
     <string name="clear">Cancella</string>
     <string name="cancel">Annulla</string>
+    <string name="codes_title">I tuoi codici da riscattare</string>
+    <string name="codes_redeem">Riscatta</string>
+    <string name="codes_done">Fatto</string>
+    <string name="codes_done_confirm">Hai riscattato questo codice? Uscirà dalla lista e il gioco entrerà nella tua libreria.</string>
+    <string name="codes_before">Da usare entro il %1$s</string>
+    <string name="notif_code_title">Un codice ti aspetta</string>
+    <string name="notif_code_text">%1$s (%2$s): apri l\'app per riscattarlo.</string>
     <string name="about_line">App %1$s · motore di riscatto dell\'estensione v%2$s</string>
     <string name="steam_warning_title">Riscattare su Steam automaticamente?</string>
     <string name="steam_warning_text">Il Contratto di abbonamento Steam (4.C) vieta script e bot, e Valve può limitare l\'account senza preavviso. L\'app va piano di proposito (un gioco per esecuzione, a 20 minuti di distanza, 6 al giorno al massimo), controlla prima il gioco base di un DLC e usa solo il modulo di licenza gratuita. Il rischio è tuo.</string>

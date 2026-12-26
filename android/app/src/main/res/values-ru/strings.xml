@@ -164,6 +164,7 @@
     <string name="verdict_out_of_scope">Не магазин, где приложение может забирать — откройте сами</string>
     <string name="verdict_failed">Не удалось, будет повтор</string>
     <string name="verdict_code">Код для активации</string>
+    <string name="verdict_code_missing">Код не показан</string>
     <string name="verdict_skipped">Пропущено</string>
     <string name="from_date">С %1$s</string>
     <string name="claimed_empty">Пока ничего. Забранные игры появятся здесь.</string>
@@ -247,6 +248,13 @@
     <string name="clear_sessions_text">Стирает все сессии магазинов, сохранённые в приложении. Для получения игр потребуется новый вход.</string>
     <string name="clear">Стереть</string>
     <string name="cancel">Отмена</string>
+    <string name="codes_title">Ваши коды для активации</string>
+    <string name="codes_redeem">Активировать</string>
+    <string name="codes_done">Готово</string>
+    <string name="codes_done_confirm">Вы активировали этот код? Он исчезнет из списка, а игра попадёт в вашу библиотеку.</string>
+    <string name="codes_before">Использовать до %1$s</string>
+    <string name="notif_code_title">Вас ждёт код</string>
+    <string name="notif_code_text">%1$s (%2$s): откройте приложение, чтобы активировать.</string>
     <string name="about_line">Приложение %1$s · движок получения расширения v%2$s</string>
     <string name="steam_warning_title">Забирать в Steam автоматически?</string>
     <string name="steam_warning_text">Соглашение подписчика Steam (4.C) запрещает скрипты и ботов, и Valve может ограничить аккаунт без предупреждения. Приложение работает медленно намеренно (одна игра за запуск, с интервалом 20 минут, не более 6 в день), сначала проверяет базовую игру DLC и использует только форму бесплатной лицензии. Риск на вас.</string>

@@ -31,8 +31,17 @@ class WatchWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
         return try {
             Watcher.check(applicationContext, if (test) "test" else "fond")
             // Ecran eteint (reglage coupe par defaut) : ce qui reste a prendre, sur place. Le journal ne garde que les recuperations faites.
-            val won = BackgroundClaim.run(applicationContext, startedAt)
-            if (won > 0) PassLog.noteClaimed(Graph.store, startedAt, won)
+            val claimStart = System.currentTimeMillis()
+            var won = 0
+            try {
+                won = BackgroundClaim.run(applicationContext, startedAt)
+            } finally {
+                // Meme coupee par le systeme, la recuperation dit le temps qu'elle a pris. Sous la seconde, elle n'a rien fait.
+                val ms = System.currentTimeMillis() - claimStart
+                if (won > 0 || ms >= 1_000) kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
+                    PassLog.noteClaim(Graph.store, startedAt, won, ms)
+                }
+            }
             if (test) announceTest(startedAt)
             if (BackgroundClaim.more(System.currentTimeMillis())) Scheduler.soon(applicationContext)
             // Une mise a jour de l'appli existe-t-elle ? APRES les recuperations : installer relance l'appli, et ne doit couper aucune page en route.
@@ -212,10 +221,23 @@ object Scheduler {
             nextAt = info.nextScheduleTimeMillis.takeIf { it != Long.MAX_VALUE && it > 0 },
             attempts = info.runAttemptCount,
             stopReason = info.stopReason,
+            pendingReason = pendingReason(context, info.id.toString()),
             network = c.requiredNetworkType.name,
             charging = c.requiresCharging(),
             batteryNotLow = c.requiresBatteryNotLow(),
         )
+    }
+
+    /** Pourquoi le systeme n'a pas encore lance ce travail (Android 14) : le travail de WorkManager qui porte son identifiant. */
+    private fun pendingReason(context: Context, workId: String): Int? {
+        if (android.os.Build.VERSION.SDK_INT < 34) return null
+        return runCatching {
+            val all = context.getSystemService(android.app.job.JobScheduler::class.java) ?: return null
+            // WorkManager range ses travaux dans un espace a lui ; les versions d'avant, dans celui de l'appli.
+            listOf(all.forNamespace("androidx.work.systemjobscheduler"), all).firstNotNullOfOrNull { js ->
+                js.allPendingJobs.firstOrNull { it.extras.getString("EXTRA_WORK_SPEC_ID") == workId }?.let { js.getPendingJobReason(it.id) }
+            }
+        }.getOrNull()
     }
 
     /** Il reste des jeux apres un passage de fond : on revient dans un quart d'heure. */

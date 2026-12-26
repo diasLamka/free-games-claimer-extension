@@ -30,6 +30,21 @@ class PassLogTest {
     private fun rec(at: Long) = PassRecord(at = at, ms = 1, reason = "fond", outcome = PassLog.OK)
 
     @Test
+    fun eachStepKeepsItsDurationEvenWhenThePassIsCut() = runBlocking {
+        val s = store()
+        var t = 0L
+        PassLog.track(s, "fond", clock = { t.also { t += 100 } }) {
+            it.enter(PassLog.STEP_SOURCES)
+            it.enter(PassLog.STEP_SESSIONS)
+            Watcher.Summary(offers = 0, fresh = 0, errors = emptyList())
+        }
+        assertEquals(mapOf("sources" to 100L, "sessions" to 100L), s.value.watchLog.single().steps)
+        PassLog.noteClaim(s, 0, 0, 7_000)
+        assertEquals(7_000L, s.value.watchLog.single().steps["claim"])
+        assertEquals(null, s.value.watchLog.single().claimed)
+    }
+
+    @Test
     fun theNewestPassComesFirstAndOnlyThirtyAreKept() {
         var log = emptyList<PassRecord>()
         for (i in 1..45) log = PassLog.add(log, rec(i.toLong()))

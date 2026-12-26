@@ -167,10 +167,12 @@ if ($idle) { Say "optimisation de batterie : l'appli en est EXEMPTEE ($($idle[0]
 Section 'planificateur (travaux de l appli)'
 # D'abord le dump filtre sur l'appli (Android 9+), a defaut le dump entier.
 $jobs = Sh dumpsys jobscheduler $Package
-if (-not ($jobs | Select-String -SimpleMatch 'JOB #')) { $jobs = Sh dumpsys jobscheduler }
+# Un travail s'ecrit "JOB #u0a12/3:" jusqu'a Android 13, "JOB <espace de noms>:#u0a12/3:" a partir d'Android 14.
+$jobLine = '^\s*JOB\s+\S+:\s'
+if (-not ($jobs | Select-String -Pattern $jobLine)) { $jobs = Sh dumpsys jobscheduler }
 $blocks = @(); $current = $null
 foreach ($l in $jobs) {
-    if ($l -match '^\s*JOB #') {
+    if ($l -match $jobLine) {
         if ($null -ne $current) { $blocks += , $current }
         $current = New-Object System.Collections.Generic.List[string]
     }

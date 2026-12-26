@@ -164,6 +164,7 @@
     <string name="verdict_out_of_scope">Un site que l\'appli ne sait pas utiliser — à ouvrir</string>
     <string name="verdict_failed">Échec, nouvel essai plus tard</string>
     <string name="verdict_code">Code à échanger</string>
+    <string name="verdict_code_missing">Code non affiché</string>
     <string name="verdict_skipped">Ignoré</string>
     <string name="from_date">À partir du %1$s</string>
     <string name="claimed_empty">Rien pour l’instant. Les jeux récupérés arrivent ici.</string>
@@ -247,6 +248,13 @@
     <string name="clear_sessions_text">Efface toutes les sessions de magasin gardées dans l\'appli. Il faudra se reconnecter pour récupérer.</string>
     <string name="clear">Effacer</string>
     <string name="cancel">Annuler</string>
+    <string name="codes_title">Tes codes à échanger</string>
+    <string name="codes_redeem">Échanger</string>
+    <string name="codes_done">C\'est fait</string>
+    <string name="codes_done_confirm">Tu as échangé ce code ? Il quittera la liste et le jeu rejoindra ta bibliothèque.</string>
+    <string name="codes_before">À utiliser avant le %1$s</string>
+    <string name="notif_code_title">Un code t\'attend</string>
+    <string name="notif_code_text">%1$s (%2$s) : ouvre l\'appli pour l\'échanger.</string>
     <string name="about_line">Appli %1$s · moteur de récupération de l\'extension v%2$s</string>
     <string name="steam_warning_title">Récupérer sur Steam automatiquement ?</string>
     <string name="steam_warning_text">Le contrat d\'abonné Steam (4.C) interdit scripts et robots, et Valve peut restreindre le compte sans préavis. L\'appli va lentement exprès (un jeu par passage, 20 minutes d\'écart, 6 par jour au plus), vérifie d\'abord le jeu de base d\'un DLC et n\'utilise que le formulaire de licence gratuite. Le risque est le tien.</string>

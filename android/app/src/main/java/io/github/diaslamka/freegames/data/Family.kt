@@ -111,7 +111,8 @@ object Family {
      * compte principal lui ferait sauter des jeux qu'il n'a pas.
      */
     fun engineFor(s: AppState, m: Member): Map<String, JsonElement> =
-        s.engine.filterKeys { !it.startsWith("FGC_history_") } + m.engine
+        // Ni ses essais, ni ses codes : un code obtenu sur un compte ne s'echange pas sur un autre.
+        s.engine.filterKeys { !it.startsWith("FGC_history_") && it != Codes.KEY } + m.engine
 
     fun engineWrite(s: AppState, id: String, items: Map<String, JsonElement>): AppState =
         change(s, id) { it.copy(engine = it.engine + items) }

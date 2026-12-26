@@ -164,6 +164,7 @@
     <string name="verdict_out_of_scope">不是应用能领取的商店 — 请自己打开</string>
     <string name="verdict_failed">失败，将重试</string>
     <string name="verdict_code">待兑换的代码</string>
+    <string name="verdict_code_missing">未显示兑换码</string>
     <string name="verdict_skipped">已跳过</string>
     <string name="from_date">自 %1$s 起</string>
     <string name="claimed_empty">还没有。领取的游戏会出现在这里。</string>
@@ -247,6 +248,13 @@
     <string name="clear_sessions_text">清除应用中保存的所有商店会话。之后领取需要重新登录。</string>
     <string name="clear">清除</string>
     <string name="cancel">取消</string>
+    <string name="codes_title">待兑换的代码</string>
+    <string name="codes_redeem">兑换</string>
+    <string name="codes_done">已完成</string>
+    <string name="codes_done_confirm">你已兑换此代码了吗？它将从列表中移除，游戏会加入你的游戏库。</string>
+    <string name="codes_before">请在 %1$s 前使用</string>
+    <string name="notif_code_title">有一个代码等你兑换</string>
+    <string name="notif_code_text">%1$s（%2$s）：打开应用进行兑换。</string>
     <string name="about_line">应用 %1$s · 扩展 v%2$s 的领取引擎</string>
     <string name="steam_warning_title">在 Steam 上自动领取？</string>
     <string name="steam_warning_text">Steam 订户协议（4.C）禁止脚本和机器人，Valve 可能不经通知就限制账号。应用会故意放慢（每次运行一款游戏，间隔 20 分钟，每天最多 6 款），先检查 DLC 的基础游戏，并且只使用免费许可表单。风险由你自己承担。</string>

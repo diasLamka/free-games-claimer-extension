@@ -214,4 +214,41 @@ class RulesTest {
         assertTrue(!out.contains("SECRET"))
         assertNull(BackupIO.import(AppState(), "{\"hello\":1}", now))
     }
+
+    @Test
+    fun aCodeThatWaitsIsNeverRetriedAlone() {
+        val o = offer(Stores.AMAZON, "luna1", "Jeu a code")
+        for (v in listOf(Verdicts.CODE_PENDING, Verdicts.CODE_COPIED)) {
+            val a = Rules.afterVerdict(null, v, null, now)
+            assertEquals("ce n'est pas un echec", 0, a.count)
+            val s = AppState(offers = mapOf(o.key to o), attempts = mapOf(o.key to a))
+            assertTrue(Rules.pending(s, now + 30 * 86_400_000L / 30).isEmpty())
+            assertEquals("le geste manuel passe", 1, Rules.pending(s, now, force = setOf(o.key)).size)
+        }
+    }
+
+    @Test
+    fun anAccountToLinkWaitsADayAndItsReasonSurvivesAGenericFailure() {
+        val link = Rules.afterVerdict(null, Verdicts.LINK_ACCOUNT, "Lie ton compte GOG", now)
+        assertEquals(now + 24 * 3_600_000L, link.nextAt)
+        val generic = Rules.afterVerdict(link, Verdicts.FAILURE, "le module a termine sans rien noter", now + 3_600_000)
+        assertEquals(Verdicts.LINK_ACCOUNT, generic.verdict)
+        assertEquals("Lie ton compte GOG", generic.details)
+        assertEquals(link.nextAt, generic.nextAt)
+        assertEquals(link.count, generic.count)
+        assertEquals("un motif precis remplace", Verdicts.FAILURE, Rules.afterVerdict(link, Verdicts.FAILURE, "bouton introuvable", now + 3_600_000).verdict)
+        assertEquals("un succes remplace", Verdicts.CLAIMED, Rules.afterVerdict(link, Verdicts.CLAIMED, null, now + 3_600_000).verdict)
+        assertEquals("passe le delai, l'echec se compte", Verdicts.FAILURE, Rules.afterVerdict(link, Verdicts.FAILURE, "le module a termine sans rien noter", now + 25 * 3_600_000).verdict)
+    }
+
+    @Test
+    fun aCodeThatDidNotShowIsRetriedWithTheOrdinaryBackoff() {
+        val v = Verdicts.CODE_MISSING
+        assertEquals("code_missing", v)
+        assertFalse(v in Verdicts.ACQUIRED || v in Verdicts.FINAL || v in Verdicts.HUMAN || v in Verdicts.WAITING_CODE)
+        val a = Rules.afterVerdict(null, v, null, now)
+        assertEquals(1, a.count)
+        assertEquals(now + 15 * 60_000, a.nextAt)
+        assertFalse("pas de page jointe", io.github.diaslamka.freegames.data.FailureReport.isFailure(v))
+    }
 }

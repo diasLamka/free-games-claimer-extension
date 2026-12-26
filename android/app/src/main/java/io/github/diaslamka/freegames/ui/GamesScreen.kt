@@ -327,6 +327,7 @@ fun verdictText(verdict: String, details: String?): String {
         Verdicts.OUT_OF_SCOPE -> stringResource(R.string.verdict_out_of_scope)
         Verdicts.FAILURE -> stringResource(R.string.verdict_failed)
         Verdicts.CODE_PENDING, Verdicts.CODE_COPIED -> stringResource(R.string.verdict_code)
+        Verdicts.CODE_MISSING -> stringResource(R.string.verdict_code_missing)
         Verdicts.SKIPPED -> stringResource(R.string.verdict_skipped)
         else -> verdict
     }

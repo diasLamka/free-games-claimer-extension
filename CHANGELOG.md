@@ -4,6 +4,35 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.56.0 -- 2026-12-26 (extension 2.139.0)
+
+**Tes codes Luna s'affichent enfin sur le telephone, et un verdict est toujours celui du bon jeu**
+
+- **Recup > « Tes codes a echanger »** : un jeu Luna livre par un code (GOG surtout) etait bien pris, mais aucun ecran de l'appli ne montrait le code. Il s'affiche maintenant avec trois boutons : copier (marque sensible, Android 13 n'en montre pas l'apercu), ouvrir la page d'echange, « C'est fait » (avec confirmation : le jeu rejoint la bibliotheque). Une notification previent quand un code arrive -- **sans le code dedans** -- et une autre deux jours avant la date limite, quand Luna la donne.
+- **Un code est un secret** : il ne va ni au journal du telephone, ni au diagnostic (un nombre seulement), ni aux rapports d'echec, ni au relais, ni aux sauvegardes. Au passage, deux fuites fermees : la console du moteur l'ecrivait en clair dans le journal d'Android, et un proche heritait de la liste du compte principal.
+- **Le verdict du bon jeu** : chaque ordre porte un numero que le moteur renvoie ; celui d'une page precedente est ignore.
+- **Un code en attente n'est plus retente tout seul** et ne compte plus comme un echec. Un compte a lier attend vingt-quatre heures (le bouton passe toujours), et sa consigne n'est plus ecrasee par un motif vague.
+- **GamerPower en panne, ou page non chargee** : l'offre est retentee, elle n'est plus classee « hors perimetre » pour toujours.
+- **Le diagnostic dit ou passe le temps** : duree de chaque etape d'un passage (sources, sessions, enrichissement, recuperation), dernier arret du processus, economiseur de batterie, et sur Android 14 la raison pour laquelle le systeme retient le travail. `tools/phone-check.ps1` reconnait les travaux d'Android 14 : il disait a tort qu'aucun n'etait pose.
+- Huit textes dans les dix-sept langues, traduits a la machine pour les langues ajoutees depuis la 1.52.0, sans relecture par un natif.
+- Tests : `CodesTest` (lecture toleree, date limite, « C'est fait », un proche garde ses codes, le code ne sort jamais de l'etat), `ClaimOrderTest`, et des cas dans `RulesTest`, `DiagnosticTest`, `PassLogTest`. Pas encore essaye sur un vrai telephone.
+
+## Extension 2.139.0 -- 2026-12-26 (appli 1.56.0)
+
+**Le bon verdict pour le bon jeu, et Luna jusqu'au bout**
+
+Un audit a rejoue les recuperations dans un vrai Chromium, face a de faux magasins : les jeux se perdaient surtout dans notre propre code, pas dans les boutons des magasins.
+
+- **La liste des offres n'est plus jamais ecrasee.** « Recuperer » sur un jeu remplacait toute la liste par ce seul jeu jusqu'a la fin ; si Chrome arretait l'extension entre-temps, les autres offres etaient perdues. Chaque ecriture passe maintenant par une fusion (`mergeCatalog`) : elle ne pose que ce qu'elle a change, et un jeu deja pris ne redevient jamais « a prendre ».
+- **Une seule page de recuperation a la fois**, tous chemins confondus. Un second clic sur la meme offre le dit et n'ouvre rien. L'extension reste eveillee pendant les recuperations demandees a la main, et un verdict arrive apres un reveil est applique au lieu d'etre perdu.
+- **Le succes d'un autre jeu n'est plus attribue a l'offre en cours** : le moteur ne rend que le verdict de SA cible, avec le numero de l'ordre. Deux « Recuperer » lances ensemble pouvaient annoncer pris un jeu qui ne l'etait pas.
+- **Arret d'urgence** : relu avant chaque jeu d'une serie et juste avant l'envoi du formulaire Steam ; il ferme l'onglet en cours. Avant, la serie ouvrait encore la page suivante (sans cliquer).
+- **Luna** : apres deux echecs, le moteur ne cliquait plus jamais, meme a la demande -- c'est la veille qui decide maintenant. La page liste n'est « prise » que quand toutes ses cartes le sont. Un compte a lier attend vingt-quatre heures.
+- **Un jeu a code sans code affiche n'est plus declare pris** : nouveau verdict « Code non affiche », et la fiche est relue sans nouveau clic.
+- **GamerPower en panne** : l'offre sera retentee au lieu d'etre enterree « hors perimetre ». Celles deja enterrees ne sont pas rouvertes.
+- Deux textes dans les dix-sept langues, sans relecture par un natif pour les langues ajoutees depuis la 2.130.0.
+- Tests : `test/bon-verdict.test.mjs` et `test/bon-verdict-moteur.test.mjs` ; les memes scenarios rejoues dans Chromium avant et apres, sur de faux magasins, jamais avec un vrai compte.
+
 ## Appli 1.55.0 -- 2026-12-20 (extension 2.138.0)
 
 **Tes souhaits et tes marques de jeu suivent d'un appareil a l'autre : le portage de l'extension 2.138.0 sur le telephone**

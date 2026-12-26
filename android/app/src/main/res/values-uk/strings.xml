@@ -164,6 +164,7 @@
     <string name="verdict_out_of_scope">Магазин, у якому застосунок не може забирати, — відкрийте його</string>
     <string name="verdict_failed">Збій, буде повтор</string>
     <string name="verdict_code">Код для активації</string>
+    <string name="verdict_code_missing">Код не показано</string>
     <string name="verdict_skipped">Пропущено</string>
     <string name="from_date">З %1$s</string>
     <string name="claimed_empty">Поки нічого. Забрані ігри з’являться тут.</string>
@@ -247,6 +248,13 @@
     <string name="clear_sessions_text">Стирає всі сеанси магазинів, збережені в застосунку. Для забирання знадобиться новий вхід.</string>
     <string name="clear">Стерти</string>
     <string name="cancel">Скасувати</string>
+    <string name="codes_title">Ваші коди для активації</string>
+    <string name="codes_redeem">Активувати</string>
+    <string name="codes_done">Готово</string>
+    <string name="codes_done_confirm">Ви активували цей код? Він зникне зі списку, а гра потрапить до вашої бібліотеки.</string>
+    <string name="codes_before">Використати до %1$s</string>
+    <string name="notif_code_title">На вас чекає код</string>
+    <string name="notif_code_text">%1$s (%2$s): відкрийте застосунок, щоб активувати.</string>
     <string name="about_line">Застосунок %1$s · рушій забирання розширення v%2$s</string>
     <string name="steam_warning_title">Забирати в Steam автоматично?</string>
     <string name="steam_warning_text">Передплатна угода Steam (4.C) забороняє скрипти й ботів, і Valve може обмежити обліковий запис без попередження. Застосунок працює повільно навмисно (одна гра за запуск, з інтервалом 20 хвилин, щонайбільше 6 на день), спершу перевіряє базову гру DLC і використовує лише форму безкоштовної ліцензії. Ризик на вас.</string>

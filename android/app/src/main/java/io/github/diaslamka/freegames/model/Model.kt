@@ -153,6 +153,8 @@ data class PassRecord(
     val screenOff: Boolean = false,
     /** Trois au plus, de 160 caracteres au plus. */
     val errors: List<String> = emptyList(),
+    /** La duree de chaque etape, en millisecondes (sources, sessions, enrichissement, recuperation) : quelques entiers. */
+    val steps: Map<String, Long> = emptyMap(),
 )
 
 /**

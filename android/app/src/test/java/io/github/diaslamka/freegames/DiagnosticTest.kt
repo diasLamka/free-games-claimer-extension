@@ -236,6 +236,27 @@ class DiagnosticTest {
     }
 
     @Test
+    fun theStepsTheLastStopAndWhatHoldsTheWorkAreSaid() {
+        val s = AppState(watchLog = listOf(PassRecord(at = now, ms = 9, reason = "fond", outcome = PassLog.CANCELLED, steps = mapOf("sources" to 4L, "claim" to 5L))))
+        val text = Diagnostic.build(
+            s,
+            env.copy(
+                powerSave = true,
+                restrictions = Restrictions.Snapshot(exits = listOf(Restrictions.Exit(now - hour, 10, 100, "stop\ncom.example.secret due to remove task " + "x".repeat(200)))),
+                work = Diagnostic.WorkStatus("ENQUEUED", pendingReason = 5),
+            ),
+            now,
+        )
+        assertTrue(text.contains("steps sources=4 claim=5"))
+        assertTrue(text.contains("battery saver: on"))
+        assertTrue(text.contains("scheduler waiting for: constraint: charging"))
+        val stop = text.lines().first { it.startsWith("last process stop:") }
+        assertTrue(stop, stop.contains("user-requested - stop [app] due to remove task"))
+        assertTrue(stop.length < 130)
+        assertFalse(text.contains("com.example.secret"))
+    }
+
+    @Test
     fun everyStopReasonHasAReadableName() {
         for (code in listOf(Diagnostic.STOP_NOT_STOPPED, -512) + (1..15)) {
             assertFalse("code $code", Diagnostic.stopReasonName(code).startsWith("code "))

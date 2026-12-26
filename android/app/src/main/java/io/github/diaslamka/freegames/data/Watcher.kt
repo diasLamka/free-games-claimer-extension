@@ -84,11 +84,11 @@ object Watcher {
         val screenOff = runCatching { context.getSystemService(android.os.PowerManager::class.java)?.isInteractive == false }.getOrDefault(false)
         running.withLock {
             // Chaque passage laisse une trace dans le journal de la veille (page Sante) et dans `adb logcat -s FGC`.
-            PassLog.track(Graph.store, reason, screenOff, onRecord = { android.util.Log.i("FGC", PassLog.line(it)) }) { checkLocked(context, reason) }
+            PassLog.track(Graph.store, reason, screenOff, onRecord = { android.util.Log.i("FGC", PassLog.line(it)) }) { checkLocked(context, reason, it) }
         }
     }
 
-    private suspend fun checkLocked(context: Context, reason: String): Summary {
+    private suspend fun checkLocked(context: Context, reason: String, steps: PassLog.Steps): Summary {
         Graph.init(context)
         val store = Graph.store
         val now = System.currentTimeMillis()
@@ -98,6 +98,7 @@ object Watcher {
         // La page Epic suit la langue du PAYS choisi (francais ou anglais : les deux seules que le moteur lit), pas celle du telephone.
         EpicSource.pageLang = Localize.epicPageLang(Countries.of(st.country).lang, forClaim = true)
 
+        steps.enter(PassLog.STEP_SOURCES)
         val results = coroutineScope {
             val http = Graph.http
             listOf(
@@ -111,6 +112,7 @@ object Watcher {
             ).map { it.await() }
         }
 
+        steps.enter(PassLog.STEP_SESSIONS)
         // Les sessions : Steam dit aussi ce qu'il possede, GOG si on est connecte.
         val accounts = Accounts.STORES.associateWith { store ->
             val first = Accounts.check(store, st.country, now)
@@ -118,6 +120,8 @@ object Watcher {
             runCatchingSuspend { SessionProbe.confirm(context, store, st.country, first, Graph.store.value.accounts[store], now) }.getOrDefault(first)
         }
 
+        // Tout le reste du passage : l'annonce et l'enrichissement.
+        steps.enter(PassLog.STEP_ENRICH)
         val firstRun = store.value.lastCheck == null
         var fresh: List<Offer> = emptyList()
         val after = store.update { s ->
@@ -206,6 +210,10 @@ object Watcher {
     private suspend fun remindEnding(context: Context, now: Long) {
         val s = Graph.store.value
         if (!s.settings.notifyEnding) return
+        // Les codes a echanger dont la date limite approche : une fois par jeu et par date.
+        val codes = Codes.ending(s, now).filter { Codes.reminderKey(it) !in s.reminded }
+        codes.forEach { Notifier.codeEnding(context, it, Family.member(s, it.member)?.name) }
+        if (codes.isNotEmpty()) Graph.store.update { st -> st.copy(reminded = st.reminded + codes.associate { Codes.reminderKey(it) to now }) }
         val due = s.offers.values.filter { o ->
             o.end != null && o.isOpen(now) && o.end - now in 1..DAY_MS && o.key !in s.reminded &&
                 o.store != Stores.UNKNOWN && o.keepable != false &&

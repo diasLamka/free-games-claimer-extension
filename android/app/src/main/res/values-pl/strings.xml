@@ -164,6 +164,7 @@
     <string name="verdict_out_of_scope">To nie sklep, w którym aplikacja może odbierać — otwórz sam</string>
     <string name="verdict_failed">Nieudane, spróbuje ponownie</string>
     <string name="verdict_code">Kod do zrealizowania</string>
+    <string name="verdict_code_missing">Kod nie został wyświetlony</string>
     <string name="verdict_skipped">Pominięta</string>
     <string name="from_date">Od %1$s</string>
     <string name="claimed_empty">Jeszcze nic. Odebrane gry pojawią się tutaj.</string>
@@ -247,6 +248,13 @@
     <string name="clear_sessions_text">Usuwa wszystkie sesje sklepów zapisane w aplikacji. Odbieranie będzie wymagać ponownego logowania.</string>
     <string name="clear">Usuń</string>
     <string name="cancel">Anuluj</string>
+    <string name="codes_title">Twoje kody do zrealizowania</string>
+    <string name="codes_redeem">Zrealizuj</string>
+    <string name="codes_done">Gotowe</string>
+    <string name="codes_done_confirm">Zrealizowałeś ten kod? Zniknie z listy, a gra trafi do twojej biblioteki.</string>
+    <string name="codes_before">Wykorzystaj przed %1$s</string>
+    <string name="notif_code_title">Czeka na ciebie kod</string>
+    <string name="notif_code_text">%1$s (%2$s): otwórz aplikację, aby go zrealizować.</string>
     <string name="about_line">Aplikacja %1$s · silnik odbierania rozszerzenia v%2$s</string>
     <string name="steam_warning_title">Odbierać na Steam automatycznie?</string>
     <string name="steam_warning_text">Umowa subskrybenta Steam (4.C) zabrania skryptów i botów, a Valve może ograniczyć konto bez ostrzeżenia. Aplikacja działa wolno celowo (jedna gra na uruchomienie, co 20 minut, najwyżej 6 dziennie), najpierw sprawdza grę podstawową DLC i używa tylko formularza darmowej licencji. Ryzyko jest po Twojej stronie.</string>

@@ -164,6 +164,7 @@
     <string name="verdict_out_of_scope">Không phải cửa hàng mà ứng dụng có thể nhận: hãy tự mở</string>
     <string name="verdict_failed">Thất bại, sẽ thử lại</string>
     <string name="verdict_code">Mã cần đổi</string>
+    <string name="verdict_code_missing">Không hiện mã</string>
     <string name="verdict_skipped">Đã bỏ qua</string>
     <string name="from_date">Từ %1$s</string>
     <string name="claimed_empty">Chưa có gì. Các trò đã nhận sẽ hiện ở đây.</string>
@@ -247,6 +248,13 @@
     <string name="clear_sessions_text">Xóa mọi phiên đăng nhập cửa hàng đã lưu trong ứng dụng. Lần nhận sau sẽ cần đăng nhập lại.</string>
     <string name="clear">Xóa</string>
     <string name="cancel">Hủy</string>
+    <string name="codes_title">Mã chờ bạn đổi</string>
+    <string name="codes_redeem">Đổi mã</string>
+    <string name="codes_done">Xong rồi</string>
+    <string name="codes_done_confirm">Bạn đã đổi mã này chưa? Mã sẽ rời danh sách và trò chơi được thêm vào thư viện của bạn.</string>
+    <string name="codes_before">Dùng trước %1$s</string>
+    <string name="notif_code_title">Có một mã đang chờ bạn</string>
+    <string name="notif_code_text">%1$s (%2$s): mở ứng dụng để đổi mã.</string>
     <string name="about_line">Ứng dụng %1$s · bộ máy nhận của tiện ích v%2$s</string>
     <string name="steam_warning_title">Tự động nhận trên Steam?</string>
     <string name="steam_warning_text">Thỏa thuận thuê bao Steam (4.C) cấm script và bot, và Valve có thể hạn chế tài khoản mà không báo trước. Ứng dụng cố ý chạy chậm (một trò mỗi lượt, cách nhau 20 phút, tối đa 6 trò mỗi ngày), kiểm tra trò chơi gốc của DLC trước và chỉ dùng mẫu giấy phép miễn phí. Rủi ro do bạn chịu.</string>

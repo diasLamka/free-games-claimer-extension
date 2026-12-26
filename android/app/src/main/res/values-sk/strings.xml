@@ -164,6 +164,7 @@
     <string name="verdict_out_of_scope">Obchod, v ktorom aplikácia získavať nevie — otvorte ho</string>
     <string name="verdict_failed">Zlyhalo, skúsi sa znova</string>
     <string name="verdict_code">Kód na uplatnenie</string>
+    <string name="verdict_code_missing">Kód sa nezobrazil</string>
     <string name="verdict_skipped">Preskočené</string>
     <string name="from_date">Od %1$s</string>
     <string name="claimed_empty">Zatiaľ nič. Získané hry sa objavia tu.</string>
@@ -247,6 +248,13 @@
     <string name="clear_sessions_text">Vymaže všetky relácie obchodov uložené v aplikácii. Získavanie bude vyžadovať nové prihlásenie.</string>
     <string name="clear">Vymazať</string>
     <string name="cancel">Zrušiť</string>
+    <string name="codes_title">Tvoje kódy na uplatnenie</string>
+    <string name="codes_redeem">Uplatniť</string>
+    <string name="codes_done">Hotovo</string>
+    <string name="codes_done_confirm">Uplatnil si tento kód? Zmizne zo zoznamu a hra pribudne do tvojej knižnice.</string>
+    <string name="codes_before">Použi do %1$s</string>
+    <string name="notif_code_title">Čaká na teba kód</string>
+    <string name="notif_code_text">%1$s (%2$s): otvor aplikáciu a uplatni ho.</string>
     <string name="about_line">Aplikácia %1$s · získavací engine rozšírenia v%2$s</string>
     <string name="steam_warning_title">Získavať na Steame automaticky?</string>
     <string name="steam_warning_text">Predplatiteľská zmluva Steamu (4.C) zakazuje skripty a botov a Valve môže účet obmedziť bez upozornenia. Aplikácia zámerne postupuje pomaly (jedna hra na spustenie, v 20-minútových odstupoch, najviac 6 denne), najprv skontroluje základnú hru DLC a používa iba formulár bezplatnej licencie. Riziko je na vás.</string>
