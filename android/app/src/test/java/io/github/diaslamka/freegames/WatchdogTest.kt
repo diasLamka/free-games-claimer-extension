@@ -120,7 +120,8 @@ class WatchdogTest {
     @Test
     fun whenItRingsAndTheWatchIsSilentItWarnsOnce() = runBlocking {
         val t = System.currentTimeMillis()
-        Graph.store.update { state(t - 9 * hour) }
+        // Les deux relances du jour sont deja parties : il ne reste qu'a le dire.
+        Graph.store.update { state(t - 9 * hour).copy(relaunches = listOf(t - 3 * hour, t - 2 * hour)) }
         Watchdog.fire(context, t)
         assertEquals(1, posted().size)
         assertEquals(t, Graph.store.value.watchdogAt)

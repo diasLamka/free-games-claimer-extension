@@ -131,8 +131,15 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
             try {
                 val r = Watcher.check(context, "ecran")
                 if (r.errors.isNotEmpty() && r.offers == 0) Toast.makeText(context, r.errors.first(), Toast.LENGTH_LONG).show()
+                // Le confort ne retient pas la roue ; le temps de jeu (hors de la veille) se lit ici, l'appli ouverte.
+                scope.launch {
+                    runCatchingSuspend { Watcher.comfort(context) }
+                    runCatchingSuspend { Watcher.refreshMedians(System.currentTimeMillis()) }
+                }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
+            } catch (e: Watcher.SourcesDown) {
+                Toast.makeText(context, context.getString(R.string.all_sources_down), Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
                 Toast.makeText(context, e.message ?: e.toString(), Toast.LENGTH_LONG).show()
             } finally {
@@ -178,11 +185,13 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
     suspend fun settingsChanged(before: Settings, after: Settings) {
         run {
             // La veille repart avec ses nouvelles contraintes (Wi-Fi, charge) comme avec son nouvel intervalle.
-            if (after.checkHours != before.checkHours || after.wifiOnly != before.wifiOnly || after.chargingOnly != before.chargingOnly) {
+            val charge = after.chargingOnly != before.chargingOnly || after.chargingPreferred != before.chargingPreferred
+            if (after.checkHours != before.checkHours || after.wifiOnly != before.wifiOnly || charge) {
                 Scheduler.periodic(context, after.checkHours, replace = true)
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { Scheduler.catchUp(context, Graph.store.value) }
             }
             // La sentinelle (1.27.0) : son delai suit l'intervalle de la veille, et elle se coupe d'un reglage.
-            if (after.checkHours != before.checkHours || after.watchdog != before.watchdog) {
+            if (after.checkHours != before.checkHours || after.watchdog != before.watchdog || charge) {
                 io.github.diaslamka.freegames.notify.Watchdog.arm(context, Graph.store.value, System.currentTimeMillis())
             }
             if (after.lastChance && !before.lastChance) {
@@ -288,6 +297,8 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
             // Les jaquettes qui manquent (1.49.8) : le passage les cherche, mais il n'a pas lieu si le dernier date de moins de vingt minutes ;
             // une mise a jour de la recherche attendait alors le passage suivant. Rien a faire (donc aucun reseau) quand aucun jeu n'est a chercher.
             runCatchingSuspend { io.github.diaslamka.freegames.data.Watcher.refreshCovers(System.currentTimeMillis()) }
+            // Le temps de jeu n'est plus lu par la veille : l'appli ouverte s'en charge.
+            runCatchingSuspend { io.github.diaslamka.freegames.data.Watcher.refreshMedians(System.currentTimeMillis()) }
         }
     }
 

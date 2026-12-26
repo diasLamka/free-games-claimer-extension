@@ -54,25 +54,36 @@ object Ratings {
         }?.get("id").text
     }
 
-    suspend fun fetch(fetcher: Fetcher, o: Offer, country: String, now: Long): Rating {
-        val appid = if (o.store == Stores.STEAM && o.storeId != null) o.storeId
-        else {
-            val r = fetcher.get(searchUrl(o.title, country))
-            if (!r.ok) throw IllegalStateException("recherche Steam : HTTP ${r.code}")
-            matchSearch(r.body, o.title)
-        } ?: return Rating(at = now)
-        val r = fetcher.get("https://store.steampowered.com/appreviews/$appid?json=1&language=all&num_per_page=0&purchase_type=all")
-        if (!r.ok) throw IllegalStateException("evaluations Steam : HTTP ${r.code}")
-        val q = parseJson(r.body)["query_summary"]
-        val total = q["total_reviews"].num?.toInt() ?: 0
-        val positive = q["total_positive"].num?.toInt() ?: 0
-        if (total <= 0) return Rating(at = now, appid = appid)
-        return Rating(
-            at = now,
-            percent = Math.round(100.0 * positive / total).toInt(),
-            total = total,
-            score = q["review_score"].num?.toInt(),
-            appid = appid,
-        )
+    /**
+     * Les notes de ces jeux en UNE requete (GetItems), au lieu d'une par jeu par une adresse qui ne fait plus que rediriger.
+     * Un jeu d'un autre magasin passe d'abord par la recherche, une fois : son appid est garde. Ce qui n'a pas pu etre lu
+     * n'est pas rendu (on reessaiera) ; un jeu sans avis est rendu sans note -- inconnue, jamais zero.
+     */
+    suspend fun fetchAll(fetcher: Fetcher, offers: List<Offer>, known: Map<String, Rating>, country: String, now: Long): Map<String, Rating> {
+        val out = LinkedHashMap<String, Rating>()
+        val wanted = LinkedHashMap<String, String>()
+        for (o in offers) {
+            val k = key(o)
+            val appid = o.storeId?.takeIf { o.store == Stores.STEAM } ?: known[k]?.appid ?: run {
+                val r = runCatchingSuspend { fetcher.get(searchUrl(o.title, country)) }.getOrNull()?.takeIf { it.ok } ?: return@run null
+                val found = runCatching { matchSearch(r.body, o.title) }
+                if (found.isSuccess && found.getOrNull() == null) out[k] = Rating(at = now)
+                found.getOrNull()
+            }
+            if (appid != null) wanted[k] = appid
+        }
+        if (wanted.isEmpty()) return out
+        val r = runCatchingSuspend { fetcher.get(Facts.url(wanted.values.distinct(), country)) }.getOrNull()?.takeIf { it.ok } ?: return out
+        val items = runCatching { parseJson(r.body)["response"]["store_items"].arr }.getOrNull() ?: return out
+        val byId = items.associateBy { (it["id"] ?: it["appid"]).text }
+        for ((k, appid) in wanted) {
+            val item = byId[appid] ?: continue
+            val q = item["reviews"]["summary_filtered"]
+            val total = q["review_count"].num?.toInt() ?: 0
+            val percent = q["percent_positive"].num?.takeIf { it in 0.0..100.0 }
+            out[k] = if (total <= 0 || percent == null) Rating(at = now, appid = appid)
+            else Rating(at = now, percent = Math.round(percent).toInt(), total = total, score = q["review_score"].num?.toInt(), appid = appid)
+        }
+        return out
     }
 }

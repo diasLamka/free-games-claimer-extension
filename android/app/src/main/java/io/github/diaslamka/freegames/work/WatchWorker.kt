@@ -14,6 +14,7 @@ import io.github.diaslamka.freegames.claim.BackgroundClaim
 import io.github.diaslamka.freegames.data.Graph
 import io.github.diaslamka.freegames.data.PassLog
 import io.github.diaslamka.freegames.data.Watcher
+import io.github.diaslamka.freegames.data.runCatchingSuspend
 import java.util.concurrent.TimeUnit
 import io.github.diaslamka.freegames.model.Settings
 
@@ -21,6 +22,15 @@ import io.github.diaslamka.freegames.model.Settings
 class WatchWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     companion object {
         const val KEY_TEST = "test"
+        /** Un passage leger : relais, sources, sessions, annonce, recuperation -- jamais le confort. */
+        const val KEY_LIGHT = "leger"
+        /** Le rattrapage de « de preference en charge ». */
+        const val KEY_CATCH_UP = "rattrapage"
+        private const val RECENT_MS = 15 * 60_000L
+        /** Une reprise ne vient que pour recuperer : elle ne relit les magasins qu'au bout d'une heure. */
+        private const val RETRY_RECENT_MS = 3_600_000L
+        /** Ce travail est une reprise de recuperation : la suivante se pose a sa suite, sans l'annuler. */
+        const val KEY_RETRY = "reprise"
     }
 
     override suspend fun doWork(): Result {
@@ -29,7 +39,12 @@ class WatchWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
         // Les dix minutes du systeme courent depuis ici : la recuperation de fond en tient compte.
         val startedAt = System.currentTimeMillis()
         return try {
-            Watcher.check(applicationContext, if (test) "test" else "fond")
+            val retry = inputData.getBoolean(KEY_RETRY, false)
+            val light = retry || inputData.getBoolean(KEY_LIGHT, false)
+            // Le passage periodique et le rattrapage ne doublent pas un passage qui vient d'avoir lieu (une relance, souvent).
+            Graph.init(applicationContext)
+            val justDone = (light || Scheduler.PERIODIC_TAG in tags) && Graph.store.value.lastCheck?.let { startedAt - it in 0 until (if (retry) RETRY_RECENT_MS else RECENT_MS) } == true
+            if (!justDone) Watcher.check(applicationContext, if (test) "test" else "fond")
             // Ecran eteint (reglage coupe par defaut) : ce qui reste a prendre, sur place. Le journal ne garde que les recuperations faites.
             val claimStart = System.currentTimeMillis()
             var won = 0
@@ -43,9 +58,13 @@ class WatchWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
                 }
             }
             if (test) announceTest(startedAt)
-            if (BackgroundClaim.more(System.currentTimeMillis())) Scheduler.soon(applicationContext)
+            val stuck = retry && won == 0 && !BackgroundClaim.triedSince(Graph.store.value, claimStart)
+            BackgroundClaim.nextRetry(Graph.store.value, System.currentTimeMillis(), stuck)?.let { Scheduler.retry(applicationContext, it, own = retry) }
+            if (inputData.getBoolean(KEY_CATCH_UP, false)) Scheduler.catchUp(applicationContext, Graph.store.value, own = true)
+            // Le confort apres la recuperation ; sa panne ne rejoue pas le passage.
+            if (!light) runCatchingSuspend { Watcher.comfort(applicationContext) }
             // Une mise a jour de l'appli existe-t-elle ? APRES les recuperations : installer relance l'appli, et ne doit couper aucune page en route.
-            checkForUpdate()
+            if (!light) checkForUpdate()
             Result.success()
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
@@ -128,8 +147,9 @@ object Scheduler {
     }
 
     private const val PERIODIC = "veille"
+    internal const val PERIODIC_TAG = "periodique"
     internal const val OPENING = "ouverture-epic"
-    private const val FOLLOW_UP = "suite-recuperation"
+    internal const val FOLLOW_UP = "suite-recuperation"
     private const val DIGEST = "resume-du-jour"
 
     /** Sans planificateur (environnement de test), l'appli s'ouvre quand meme : la veille manque, pas l'ecran. */
@@ -156,7 +176,7 @@ object Scheduler {
      */
     fun periodicConstraintsFor(s: Settings): Constraints = Constraints.Builder()
         .setRequiredNetworkType(if (s.wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED)
-        .setRequiresCharging(s.chargingOnly)
+        .setRequiresCharging(s.chargingOnly || s.chargingPreferred)
         .setRequiresBatteryNotLow(true)
         .build()
 
@@ -169,9 +189,6 @@ object Scheduler {
         .setRequiredNetworkType(if (s.wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED)
         .build()
 
-    /** Celles des reglages courants ; sans etat charge (environnement de test), le simple reseau. */
-    private fun current(): Constraints = runCatching { constraintsFor(Graph.store.value.settings) }.getOrDefault(network)
-
     private fun dated(): Constraints = runCatching { datedConstraintsFor(Graph.store.value.settings) }.getOrDefault(network)
 
     private fun currentPeriodic(): Constraints =
@@ -182,7 +199,7 @@ object Scheduler {
      * fois, sinon elle ne vaut que pour une installation neuve. `UPDATE` garde l'heure du prochain passage. Un numero, lu dans les
      * preferences : rien a lire dans la base de WorkManager, et rien de plus a faire aux lancements suivants.
      */
-    private const val CONSTRAINTS_VERSION = 1
+    private const val CONSTRAINTS_VERSION = 2
 
     fun periodicNeedsUpdate(context: Context): Boolean {
         val prefs = context.getSharedPreferences("veille", Context.MODE_PRIVATE)
@@ -197,6 +214,7 @@ object Scheduler {
     fun periodic(context: Context, hours: Int, replace: Boolean = false, constraints: Constraints = currentPeriodic()) {
         val req = PeriodicWorkRequestBuilder<WatchWorker>(hours.coerceIn(1, 24).toLong(), TimeUnit.HOURS)
             .setConstraints(constraints)
+            .addTag(PERIODIC_TAG)
             .build()
         val m = manager(context) ?: return
         m.enqueueUniquePeriodicWork(
@@ -240,13 +258,84 @@ object Scheduler {
         }.getOrNull()
     }
 
-    /** Il reste des jeux apres un passage de fond : on revient dans un quart d'heure. */
-    fun soon(context: Context) {
+    /**
+     * Celles d'un essai promis : comme un rendez-vous, sans attendre la charge ; « Wi-Fi seulement » reste, et pas sur batterie
+     * au niveau critique.
+     */
+    fun retryConstraintsFor(s: Settings): Constraints = Constraints.Builder()
+        .setRequiredNetworkType(if (s.wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED)
+        .setRequiresBatteryNotLow(true)
+        .build()
+
+    /**
+     * La reprise de la recuperation, a l'heure du prochain essai du. `own` : posee par la reprise elle-meme -- a sa suite, car
+     * `REPLACE` l'annulerait en cours et `KEEP` ignorerait la demande. Un autre passage remplace l'heure posee, mais jamais
+     * une reprise en train de tourner : elle reposera la sienne en finissant.
+     */
+    fun retry(context: Context, at: Long, own: Boolean, now: Long = System.currentTimeMillis()) {
+        val m = manager(context) ?: return
+        if (!own && runCatching { m.getWorkInfosForUniqueWork(FOLLOW_UP).get().any { it.state == androidx.work.WorkInfo.State.RUNNING } }.getOrDefault(false)) return
         val req = OneTimeWorkRequestBuilder<WatchWorker>()
-            .setInitialDelay(15, TimeUnit.MINUTES)
-            .setConstraints(current())
+            .setInitialDelay((at - now).coerceAtLeast(0), TimeUnit.MILLISECONDS)
+            .setInputData(androidx.work.workDataOf(WatchWorker.KEY_RETRY to true))
+            .setConstraints(runCatching { retryConstraintsFor(Graph.store.value.settings) }.getOrDefault(network))
             .build()
-        manager(context)?.enqueueUniqueWork(FOLLOW_UP, ExistingWorkPolicy.KEEP, req)
+        m.enqueueUniqueWork(FOLLOW_UP, if (own) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.REPLACE, req)
+    }
+
+    internal const val CATCH_UP = "rattrapage"
+    internal const val RELAUNCH = "relance"
+
+    private fun running(m: WorkManager, name: String): Boolean =
+        runCatching { m.getWorkInfosForUniqueWork(name).get().any { it.state == androidx.work.WorkInfo.State.RUNNING } }.getOrDefault(false)
+
+    /**
+     * « De preference en charge » : le passage periodique attend le chargeur ; celui-ci part 24 h apres le dernier passage avec
+     * le reseau seul (« Wi-Fi seulement » reste, batterie non faible toujours). Repose apres chaque passage, retire avec le
+     * reglage. `own` : pose par le rattrapage lui-meme ; `keep` : au demarrage, sans deplacer celui qui attend.
+     */
+    fun catchUp(context: Context, s: io.github.diaslamka.freegames.model.AppState, now: Long = System.currentTimeMillis(), own: Boolean = false, keep: Boolean = false) {
+        val last = s.lastCheck
+        val wanted = s.settings.chargingPreferred && !s.settings.chargingOnly && last != null
+        // Au demarrage, rien ne se lit dans la base de WorkManager (l'ecran attend) : `KEEP` suffit, et sans ce reglage rien n'est pose.
+        if (keep && !wanted) return
+        val m = manager(context) ?: return
+        if (!own && !keep && running(m, CATCH_UP)) return
+        if (!wanted) {
+            if (!own) m.cancelUniqueWork(CATCH_UP)
+            return
+        }
+        val req = OneTimeWorkRequestBuilder<WatchWorker>()
+            .setInitialDelay((last!! + 24L * 3_600_000 - now).coerceAtLeast(0), TimeUnit.MILLISECONDS)
+            .setInputData(androidx.work.workDataOf(WatchWorker.KEY_LIGHT to true, WatchWorker.KEY_CATCH_UP to true))
+            .setConstraints(retryConstraintsFor(s.settings))
+            .build()
+        val policy = when {
+            own -> ExistingWorkPolicy.APPEND_OR_REPLACE
+            keep -> ExistingWorkPolicy.KEEP
+            else -> ExistingWorkPolicy.REPLACE
+        }
+        m.enqueueUniqueWork(CATCH_UP, policy, req)
+    }
+
+    /**
+     * La sentinelle relance un passage leger ; il remplace le rattrapage en attente. Android 12 et plus : un travail accelere,
+     * que ni le Doze ni l'economiseur ne retiennent -- il n'accepte que la contrainte de reseau, la batterie faible est donc
+     * lue avant. Avant Android 12, il demanderait un service de premier plan : travail ordinaire.
+     */
+    fun relaunch(context: Context) {
+        val m = manager(context) ?: return
+        if (!running(m, CATCH_UP)) m.cancelUniqueWork(CATCH_UP)
+        val st = runCatching { Graph.store.value.settings }.getOrDefault(Settings())
+        val req = OneTimeWorkRequestBuilder<WatchWorker>().setInputData(androidx.work.workDataOf(WatchWorker.KEY_LIGHT to true))
+        val low = context.registerReceiver(null, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED))
+            ?.getBooleanExtra("battery_low", false) == true
+        if (android.os.Build.VERSION.SDK_INT >= 31 && !low) {
+            req.setExpedited(androidx.work.OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST).setConstraints(datedConstraintsFor(st))
+        } else {
+            req.setConstraints(retryConstraintsFor(st))
+        }
+        m.enqueueUniqueWork(RELAUNCH, ExistingWorkPolicy.REPLACE, req.build())
     }
 
     /**

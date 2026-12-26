@@ -75,7 +75,11 @@ fun HealthGroup(state: AppState, now: Long, notificationsAllowed: Boolean = true
         )
         // La sentinelle (1.27.0) : la veille ne tourne plus -- Android la bride sans doute en arriere-plan.
         Watchdog.silentFor(state, now)?.let { silent ->
+            val context = LocalContext.current
+            val cause = Watchdog.cause(state.settings, Watchdog.read(context))
             Notice(stringResource(R.string.health_watch_stalled, Watchdog.hoursText(silent), state.settings.checkHours), b.accent) {
+                Text(stringResource(Notifier.causeText(cause)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
+                if (cause == Watchdog.Cause.SAVER) BrutButton(stringResource(R.string.action_battery_saver), { openBatterySaver(context) })
                 BrutButton(stringResource(R.string.health_app_settings_open), onAppSettings)
             }
         }
@@ -159,6 +163,9 @@ fun HealthGroup(state: AppState, now: Long, notificationsAllowed: Boolean = true
                 )
             }
         }
+        // L'exemption de batterie, en un appui : en bas, pour ne pas repousser l'etat de la veille.
+        Box(Modifier.fillMaxWidth().height(2.dp).background(Color.Black))
+        BatteryExemption()
     }
 }
 
@@ -206,6 +213,34 @@ private fun LimitsGuide(maker: Restrictions.Maker, manufacturer: String, onAppSe
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
     )
+}
+
+/**
+ * L'appli est-elle exemptee de l'optimisation de batterie ? Relu au retour, et un bouton vers l'ecran du systeme : la liste, qui
+ * ne demande aucune permission.
+ */
+@Composable
+fun BatteryExemption() {
+    val context = LocalContext.current
+    fun read() = runCatching { context.getSystemService(android.os.PowerManager::class.java)?.isIgnoringBatteryOptimizations(context.packageName) }.getOrNull() == true
+    var exempt by remember { mutableStateOf(read()) }
+    val owner = LocalLifecycleOwner.current
+    DisposableEffect(owner) {
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_RESUME) exempt = read() }
+        owner.lifecycle.addObserver(observer)
+        onDispose { owner.lifecycle.removeObserver(observer) }
+    }
+    Text(
+        "> " + stringResource(if (exempt) R.string.battery_exempt_yes else R.string.battery_exempt_no),
+        style = MaterialTheme.typography.bodySmall, color = Color.Black,
+    )
+    if (!exempt) BrutButton(stringResource(R.string.battery_exempt_open), { openBatterySettings(context) }, primary = false)
+}
+
+/** L'ecran de l'economiseur de batterie. */
+fun openBatterySaver(context: Context) {
+    runCatching { context.startActivity(Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        .onFailure { openAppSettings(context) }
 }
 
 /** Les notifications sont-elles permises ? Relu au retour des reglages d'Android : l'utilisateur les y change. */

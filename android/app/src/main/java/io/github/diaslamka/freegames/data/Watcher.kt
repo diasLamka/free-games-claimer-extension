@@ -4,6 +4,7 @@ import android.content.Context
 import io.github.diaslamka.freegames.claim.SessionProbe
 import io.github.diaslamka.freegames.model.AppState
 import io.github.diaslamka.freegames.model.Offer
+import io.github.diaslamka.freegames.model.Settings
 import io.github.diaslamka.freegames.model.SourceStatus
 import io.github.diaslamka.freegames.model.Stores
 import io.github.diaslamka.freegames.model.Upcoming
@@ -22,6 +23,8 @@ import io.github.diaslamka.freegames.work.Scheduler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -29,7 +32,7 @@ import java.time.ZoneId
 
 /**
  * Un passage de la veille : lire les sources, fusionner, annoncer ce qui est
- * nouveau, rappeler ce qui se termine, noter les jeux. Rejouable a volonte :
+ * nouveau, rappeler ce qui se termine ; puis, a part, le confort. Rejouable a volonte :
  * ce qui a ete annonce est note, jamais annonce deux fois.
  */
 object Watcher {
@@ -78,17 +81,53 @@ object Watcher {
         return natives.any { n -> n.store == Stores.EPIC && n.end != null && kotlin.math.abs(n.end - end) <= SAME_END_MS }
     }
 
-    suspend fun check(context: Context, reason: String): Summary = withContext(Dispatchers.IO) {
+    /** Aucune source interrogee n'a repondu : ce passage ne sait rien, et le dire vaut mieux que « rien de neuf ». */
+    class SourcesDown(errors: List<String>) : Exception(errors.joinToString(" | "))
+
+    /** Les sources coupees rendent une liste vide « reussie » : elles ne comptent ni d'un cote ni de l'autre. */
+    fun allSourcesDown(results: List<SourceResult>, st: Settings): Boolean {
+        val off = setOfNotNull(EpicMobileSource.NAME.takeUnless { st.showMobile }, FabSource.NAME.takeUnless { st.showFab })
+        val asked = results.filterNot { it.name in off }
+        return asked.isNotEmpty() && asked.none { it.ok }
+    }
+
+    private suspend fun discover(st: Settings, now: Long): List<SourceResult> = coroutineScope {
+        val http = Graph.http
+        listOf(
+            async { EpicSource.discover(http, now, st.country) },
+            async { GogSource.discover(http, now) },
+            async { SteamSource.discover(http, now, st.country) },
+            async { GamerPowerSource.discover(http, now) },
+            async { if (st.showMobile) EpicMobileSource.discover(http, now, st.country) else SourceResult(EpicMobileSource.NAME) },
+            // Fab (1.29.0) : une page d'un demi-megaoctet, lue seulement si on suit ce magasin.
+            async { if (st.showFab) FabSource.discover(http, now) else SourceResult(FabSource.NAME) },
+        ).map { it.await() }
+    }
+
+    /**
+     * L'essentiel d'un passage, dans l'ordre : relais, sources, sessions, fusion, annonce, puis ce dont la recuperation a besoin.
+     * Le confort (notes, prix, jaquettes...) vient apres la recuperation : voir [comfort].
+     */
+    suspend fun check(
+        context: Context,
+        reason: String,
+        sources: suspend (Settings, Long) -> List<SourceResult> = ::discover,
+    ): Summary = withContext(Dispatchers.IO) {
         Graph.init(context)
         // Ecran eteint pendant le passage : le cas qu'on n'avait jamais vu sur un telephone, note pour le journal.
         val screenOff = runCatching { context.getSystemService(android.os.PowerManager::class.java)?.isInteractive == false }.getOrDefault(false)
         running.withLock {
             // Chaque passage laisse une trace dans le journal de la veille (page Sante) et dans `adb logcat -s FGC`.
-            PassLog.track(Graph.store, reason, screenOff, onRecord = { android.util.Log.i("FGC", PassLog.line(it)) }) { checkLocked(context, reason, it) }
+            PassLog.track(Graph.store, reason, screenOff, onRecord = { android.util.Log.i("FGC", PassLog.line(it)) }) { checkLocked(context, reason, it, sources) }
         }
     }
 
-    private suspend fun checkLocked(context: Context, reason: String, steps: PassLog.Steps): Summary {
+    private suspend fun checkLocked(
+        context: Context,
+        reason: String,
+        steps: PassLog.Steps,
+        sources: suspend (Settings, Long) -> List<SourceResult>,
+    ): Summary {
         Graph.init(context)
         val store = Graph.store
         val now = System.currentTimeMillis()
@@ -99,17 +138,11 @@ object Watcher {
         EpicSource.pageLang = Localize.epicPageLang(Countries.of(st.country).lang, forClaim = true)
 
         steps.enter(PassLog.STEP_SOURCES)
-        val results = coroutineScope {
-            val http = Graph.http
-            listOf(
-                async { EpicSource.discover(http, now, st.country) },
-                async { GogSource.discover(http, now) },
-                async { SteamSource.discover(http, now, st.country) },
-                async { GamerPowerSource.discover(http, now) },
-                async { if (st.showMobile) EpicMobileSource.discover(http, now, st.country) else SourceResult(EpicMobileSource.NAME) },
-                // Fab (1.29.0) : une page d'un demi-megaoctet, lue seulement si on suit ce magasin.
-                async { if (st.showFab) FabSource.discover(http, now) else SourceResult(FabSource.NAME) },
-            ).map { it.await() }
+        val results = sources(st, now)
+        if (allSourcesDown(results, st)) {
+            // Ni `lastCheck` ni les offres ne bougent : le travail se relancera (recul de WorkManager).
+            store.update { s -> s.copy(sources = s.sources + results.associate { it.name to SourceStatus(now, it.ok, it.offers.size, it.errors.firstOrNull()) }) }
+            throw SourcesDown(results.flatMap { r -> r.errors.map { "${r.name} : $it" } })
         }
 
         steps.enter(PassLog.STEP_SESSIONS)
@@ -123,6 +156,8 @@ object Watcher {
                 .getOrDefault(if (first.first.status == Accounts.PRESENT && prev?.status == Accounts.LOGGED_OUT) prev to null else first)
         }
 
+        // Des lectures de session avalent leur echec : un passage arrete entre-temps ne doit rien ecrire de ce qu'elles n'ont pas lu.
+        currentCoroutineContext().ensureActive()
         // Tout le reste du passage : l'annonce et l'enrichissement.
         steps.enter(PassLog.STEP_ENRICH)
         val firstRun = store.value.lastCheck == null
@@ -151,31 +186,33 @@ object Watcher {
                 o.isOpen(now) && o.key !in s.announced && o.keepable != false &&
                     Rules.claimedEntry(o, s.library) == null && !Rules.ownedOnSteam(o, base)
             }
-            base.copy(announced = (s.announced + fresh.associate { it.key to now }).filterValues { now - it < 90 * DAY_MS })
+            base
         }
 
-        // Les notes Steam, puis « Tes gouts » (1.14.0), AVANT d'annoncer : la notification d'un jeu dit de quoi il se rapproche.
-        refreshRatings(now)
-        refreshFacts(now)
-        refreshChecks(now)
-        refreshMedians(now)
-        refreshTaste(now)
-        val ann = Graph.store.value
-
-        if (after.settings.notifyNew && fresh.isNotEmpty()) {
-            // Resume du jour (1.13.0) : ce qui n'est ni souhaite ni une deuxieme chance attend l'heure du resume.
-            val plan = Digest.split(fresh, ann, now, firstRun)
-            if (plan.held.isNotEmpty()) store.update { st -> st.copy(digestHeld = st.digestHeld + plan.held.associate { it.key to now }) }
-            // Ce qu'on attendait d'abord, puis la deuxieme chance (1.12.0), puis le reste.
-            val ordered = plan.now.sortedByDescending { (if (Rules.wished(it, after)) 2 else 0) + (if (Rules.secondChance(it, after, now) != null) 1 else 0) }
-            // Une deuxieme chance ne se noie pas dans « 5 jeux gratuits » : elle est annoncee a part, au premier lancement pres.
-            val chances = if (firstRun) emptyList() else ordered.filter { Rules.secondChance(it, after, now) != null }.take(3)
-            chances.forEach { Notifier.newGame(context, it, ann) }
-            val reste = ordered - chances.toSet()
-            if (reste.isNotEmpty()) {
-                if (firstRun || reste.size > 3) Notifier.summary(context, reste, ann)
-                else reste.forEach { Notifier.newGame(context, it, ann) }
-            }
+        // La notification d'abord (voir announceThenMark) : les notes et « Tes gouts » (1.14.0) ne l'habillent que s'ils arrivent a temps.
+        val due = after.settings.notifyNew && fresh.isNotEmpty()
+        var held: List<Offer> = emptyList()
+        announceThenMark(
+            enrich = {
+                if (due) {
+                    refreshRatings(now)
+                    refreshTaste(now)
+                }
+            },
+            post = { if (due) held = announce(context, fresh, after, now, firstRun) },
+            mark = {
+                store.update { s ->
+                    s.copy(
+                        digestHeld = s.digestHeld + held.associate { it.key to now },
+                        announced = (s.announced + fresh.associate { it.key to now }).filterValues { now - it < 90 * DAY_MS },
+                    )
+                }
+            },
+        )
+        // Les regles d'ecart servent a la recuperation qui suit : leurs fiches d'abord (l'appid vient de la note).
+        if (Facts.active(after.settings)) {
+            refreshRatings(now)
+            refreshFacts(now)
         }
 
         remindEnding(context, now)
@@ -189,11 +226,6 @@ object Watcher {
         Digest.effectiveHour(Graph.store.value).takeIf { Digest.enabled(it) }?.let {
             Scheduler.digestAt(context, Digest.nextSlot(it, now, ZoneId.systemDefault()) + 60_000)
         }
-        refreshOdds(now)
-        refreshRates(now)
-        refreshWishes(now)
-        refreshCovers(now)
-        refreshTonight(now)
         runCatchingSuspend { io.github.diaslamka.freegames.widget.TonightWidget.refresh(context) }
         runCatchingSuspend { io.github.diaslamka.freegames.widget.FreeNowWidget.refresh(context) }
         // Depuis la veille ("fond"), sans remplacer : c'est peut-etre le passage d'une ouverture, et il tourne sous ce nom.
@@ -205,8 +237,45 @@ object Watcher {
         runCatchingSuspend { RelayLink.share(context, System.currentTimeMillis()) }
         // La sentinelle (1.27.0) : la veille vient de tourner, son alarme est repoussee.
         io.github.diaslamka.freegames.notify.Watchdog.arm(context, Graph.store.value, System.currentTimeMillis())
+        // « De preference en charge » : le rattrapage recompte 24 h depuis ce passage.
+        Scheduler.catchUp(context, Graph.store.value)
         val errors = results.flatMap { r -> r.errors.map { "${r.name} : $it" } }
         return Summary(after.offers.size, fresh.size, errors)
+    }
+
+    /** Poste les notifications des jeux nouveaux ; rend ceux qui attendent le resume du jour. */
+    private suspend fun announce(context: Context, fresh: List<Offer>, after: AppState, now: Long, firstRun: Boolean): List<Offer> {
+        val ann = Graph.store.value
+        // Resume du jour (1.13.0) : ce qui n'est ni souhaite ni une deuxieme chance attend l'heure du resume.
+        val plan = Digest.split(fresh, ann, now, firstRun)
+        // Ce qu'on attendait d'abord, puis la deuxieme chance (1.12.0), puis le reste.
+        val ordered = plan.now.sortedByDescending { (if (Rules.wished(it, after)) 2 else 0) + (if (Rules.secondChance(it, after, now) != null) 1 else 0) }
+        // Une deuxieme chance ne se noie pas dans « 5 jeux gratuits » : elle est annoncee a part, au premier lancement pres.
+        val chances = if (firstRun) emptyList() else ordered.filter { Rules.secondChance(it, after, now) != null }.take(3)
+        chances.forEach { Notifier.newGame(context, it, ann) }
+        val reste = ordered - chances.toSet()
+        if (reste.isNotEmpty()) {
+            if (firstRun || reste.size > 3) Notifier.summary(context, reste, ann)
+            else reste.forEach { Notifier.newGame(context, it, ann) }
+        }
+        return plan.held
+    }
+
+    /** Ce qui agremente l'appli sans rien decider : apres la recuperation, et une panne n'en arrete aucun autre. */
+    suspend fun comfort(context: Context) = withContext(Dispatchers.IO) {
+        Graph.init(context)
+        val now = System.currentTimeMillis()
+        runCatchingSuspend { refreshRatings(now) }
+        runCatchingSuspend { refreshTaste(now) }
+        runCatchingSuspend { refreshChecks(now) }
+        runCatchingSuspend { refreshOdds(now) }
+        runCatchingSuspend { refreshRates(now) }
+        runCatchingSuspend { refreshWishes(now) }
+        runCatchingSuspend { refreshCovers(now) }
+        runCatchingSuspend { refreshTonight(now) }
+        runCatchingSuspend { io.github.diaslamka.freegames.widget.TonightWidget.refresh(context) }
+        runCatchingSuspend { io.github.diaslamka.freegames.widget.FreeNowWidget.refresh(context) }
+        Unit
     }
 
     /** Le dernier jour d'une offre qu'on n'a pas encore : un rappel, une seule fois. */
@@ -301,15 +370,8 @@ object Watcher {
         val todo = s.offers.values.filter { it.isOpen(now) && Ratings.eligible(it) && Ratings.needs(s.ratings[Ratings.key(it)], now) }
             .distinctBy { Ratings.key(it) }.take(Ratings.PER_RUN)
         if (todo.isEmpty()) return
-        val found = todo.mapNotNull { o ->
-            try {
-                Ratings.key(o) to Ratings.fetch(Graph.http, o, s.settings.country, now)
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                null
-            }
-        }
+        val found = Ratings.fetchAll(Graph.http, todo, s.ratings, s.settings.country, now)
+        if (found.isEmpty()) return
         Graph.store.updateLater { st ->
             val all = st.ratings + found
             st.copy(ratings = if (all.size > 400) all.entries.sortedByDescending { it.value.at }.take(400).associate { it.toPair() } else all)

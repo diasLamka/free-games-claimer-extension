@@ -8,6 +8,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import io.github.diaslamka.freegames.data.Graph
+import io.github.diaslamka.freegames.notify.Watchdog
 import io.github.diaslamka.freegames.work.Scheduler
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -53,6 +54,39 @@ class WatchConstraintsDeviceTest {
     private fun shell(command: String): String {
         val pfd = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command)
         return ParcelFileDescriptor.AutoCloseInputStream(pfd).bufferedReader().use { it.readText() }
+    }
+
+    /**
+     * En retard, « de preference en charge », economiseur force et telephone debranche : la sentinelle pose un travail qui ne
+     * demande que le reseau. On lit ce que WorkManager a retenu, puis on l'annule : son passage irait chez les magasins.
+     */
+    @Test
+    fun aLateWatchThatPrefersTheChargerIsRelaunchedWithTheNetworkAlone() {
+        val manager = WorkManager.getInstance(context)
+        shell("dumpsys battery unplug")
+        shell("cmd power set-mode 1")
+        try {
+            val now = System.currentTimeMillis()
+            runBlocking {
+                Graph.init(context)
+                waitUntilIdle()
+                Graph.store.update {
+                    it.copy(
+                        settings = it.settings.copy(chargingPreferred = true, chargingOnly = false, watchdog = true),
+                        lastCheck = now - 25 * 3_600_000L, relaunches = emptyList(), watchLog = emptyList(),
+                    )
+                }
+                Watchdog.fire(context, now)
+            }
+            val posted = manager.getWorkInfosForUniqueWork("relance").get()
+            assertTrue("un travail de relance est pose", posted.isNotEmpty())
+            assertFalse("sans attendre la charge", posted.any { it.constraints.requiresCharging() })
+        } finally {
+            manager.cancelUniqueWork("relance").result.get()
+            runBlocking { Graph.store.update { it.copy(settings = it.settings.copy(chargingPreferred = false)) } }
+            shell("cmd power set-mode 0")
+            shell("dumpsys battery reset")
+        }
     }
 
     /** Les blocs « JOB ... » du planificateur qui sont a cette appli. */

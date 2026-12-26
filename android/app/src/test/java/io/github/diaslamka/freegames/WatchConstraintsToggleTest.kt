@@ -59,12 +59,27 @@ class WatchConstraintsToggleTest {
         assertEquals(false, applied!!.chargingOnly)
     }
 
+    private fun pickCharge(current: Int, wanted: Int) {
+        compose.onNodeWithText(str(current) + " ▾", ignoreCase = true).performClick()
+        compose.onAllNodes(hasText(str(wanted))).onFirst().performClick()
+    }
+
     @Test
     fun theWatchCanBeLimitedToCharging() {
         var applied: Settings? = null
         show { change -> applied = change(Settings()) }
-        turnOn(R.string.set_charging_only, R.string.set_charging_only_hint)
+        pickCharge(R.string.charge_any, R.string.set_charging_only)
         assertTrue(applied!!.chargingOnly)
+        assertEquals(false, applied!!.chargingPreferred)
         assertEquals(false, applied!!.wifiOnly)
+    }
+
+    @Test
+    fun theWatchCanPreferTheCharger() {
+        var applied: Settings? = null
+        show { change -> applied = change(Settings()) }
+        pickCharge(R.string.charge_any, R.string.charge_preferred)
+        assertTrue(applied!!.chargingPreferred)
+        assertEquals(false, applied!!.chargingOnly)
     }
 }

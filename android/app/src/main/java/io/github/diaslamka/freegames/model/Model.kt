@@ -271,6 +271,8 @@ data class Settings(
     val wifiOnly: Boolean = false,
     /** La veille de fond attend que le telephone soit en charge (1.28.0). */
     val chargingOnly: Boolean = false,
+    /** « De preference en charge » : le passage periodique attend le chargeur, 24 h au plus. Sans effet avec `chargingOnly`. */
+    val chargingPreferred: Boolean = false,
     /** La sauvegarde automatique (1.28.0) : le dossier choisi (une adresse SAF), propre a CE telephone, et quand elle a eu lieu. */
     val backupFolder: String? = null,
     val backupAt: Long? = null,
@@ -512,6 +514,8 @@ data class AppState(
     val passDays: PassDays = PassDays(),
     /** Quand la sentinelle a prevenu pour la derniere fois (1.27.0) : une fois par jour au plus. */
     val watchdogAt: Long? = null,
+    /** Les passages que la sentinelle a relances depuis moins de 24 h : deux au plus. */
+    val relaunches: List<Long> = emptyList(),
 ) {
     /** Les titres souhaites (a la main ou importes), normalises une fois : Rules.wished s'y reporte pour chaque offre. */
     val wishedTitles: Set<String> by lazy(LazyThreadSafetyMode.PUBLICATION) {

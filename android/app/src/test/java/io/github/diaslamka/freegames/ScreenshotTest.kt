@@ -116,9 +116,7 @@ class ScreenshotTest {
                 GamerPowerSource.discover(http, now), EpicMobileSource.discover(http, now, "FR"),
             )
             val offers = Watcher.merge(emptyMap(), results, now)
-            val ratings = offers.values.filter { Ratings.eligible(it) }.take(6).mapNotNull { o ->
-                runCatching { Ratings.key(o) to Ratings.fetch(http, o, "FR", now) }.getOrNull()
-            }.toMap()
+            val ratings = Ratings.fetchAll(http, offers.values.filter { Ratings.eligible(it) }.take(6), emptyMap(), "FR", now)
             val first = offers.values.firstOrNull { it.store == Stores.EPIC }
             AppState(
                 offers = offers,

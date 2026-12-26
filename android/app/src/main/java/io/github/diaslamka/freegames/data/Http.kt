@@ -3,12 +3,19 @@ package io.github.diaslamka.freegames.data
 import io.github.diaslamka.freegames.sources.Fetcher
 import io.github.diaslamka.freegames.sources.HttpResult
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import okhttp3.Call
+import okhttp3.Callback
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
+import java.io.IOException
 import java.util.concurrent.TimeUnit
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 
 /**
  * Le reseau de l'appli. `cookies` rend la session des pages de connexion pour
@@ -33,9 +40,7 @@ class Http(private val userAgent: () -> String, private val cookies: (String) ->
     }
 
     override suspend fun get(url: String, withCookies: Boolean, accept: String): HttpResult = withContext(Dispatchers.IO) {
-        client.newCall(request(url, withCookies, accept)).execute().use { r ->
-            HttpResult(r.code, r.body.string(), r.request.url.toString())
-        }
+        client.newCall(request(url, withCookies, accept)).result()
     }
 
     override suspend fun post(url: String, json: String, accept: String): HttpResult = withContext(Dispatchers.IO) {
@@ -44,9 +49,23 @@ class Http(private val userAgent: () -> String, private val cookies: (String) ->
             .header("Accept", accept)
             .post(json.toRequestBody("application/json; charset=utf-8".toMediaType()))
             .build()
-        client.newCall(req).execute().use { r ->
-            HttpResult(r.code, r.body.string(), r.request.url.toString())
-        }
+        client.newCall(req).result()
+    }
+
+    /** Un passage arrete (par le systeme, ou parce que l'annonce n'attend plus) coupe l'appel au lieu d'attendre ses delais. */
+    private suspend fun Call.result(): HttpResult = suspendCancellableCoroutine { c ->
+        c.invokeOnCancellation { cancel() }
+        enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) = c.resumeWithException(e)
+
+            override fun onResponse(call: Call, response: Response) {
+                try {
+                    c.resume(response.use { r -> HttpResult(r.code, r.body.string(), r.request.url.toString()) })
+                } catch (e: Exception) {
+                    c.resumeWithException(e)
+                }
+            }
+        })
     }
 
     /** Une image, sans cookies, bornee a 4 Mo. `timeoutMs` (> 0) borne l'appel ENTIER, en dessous des delais du client. */

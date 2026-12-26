@@ -4,6 +4,20 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.58.0 -- 2026-12-26 (extension 2.141.0)
+
+**Un passage va droit au but, et la veille se relance au lieu de seulement se plaindre**
+
+- **La notification part en premier** : la note et les gouts ont cinq secondes pour l'habiller, et un jeu n'est marque annonce qu'apres l'envoi. Un passage coupe par Android ne fait plus taire un jeu que personne n'a vu.
+- **La recuperation passe avant le confort** : prix, jaquettes et controles se font apres. Les notes Steam tiennent en une seule requete, et une requete abandonnee est vraiment coupee.
+- **Toutes les sources en panne** : le passage est rejoue et compte comme rate, au lieu d'un « rien de neuf » trompeur qui repoussait la sentinelle.
+- **Un essai promis repart a son heure**, sans attendre le chargeur (vingt minutes au moins entre deux jeux Steam). Une reprise ne relit les magasins que si le dernier passage a plus d'une heure, et si elle ne peut rien tenter, la suivante attend quatre heures.
+- **« De preference en charge (24 h au plus) »** : un troisieme choix, entre « peu importe » et « seulement en charge ». La veille attend le chargeur, mais jamais plus d'une journee. Les reglages existants ne changent pas.
+- **La sentinelle relance la veille** : un passage leger, deux par jour au plus, et elle ne previent que si cela n'a rien donne. Jamais avec « en charge seulement » : c'est ton choix, elle previent sans rien lancer.
+- **L'alerte nomme ce qui bloque** (batterie restreinte, charge, Wi-Fi, economiseur, alarme disparue), ou dit que la cause est inconnue. Une par jour au plus.
+- **Exempter l'appli des limites de batterie** : un bouton dans Reglages, Veille, sans permission nouvelle.
+- Tests : `Lot4Test`, `Lot4WorkTest`, `Lot5Test`, un titre de reglage trop etroit vu en capture, et la relance economiseur force sur l'emulateur. Pas encore observe sur un vrai telephone.
+
 ## Extension 2.141.0 -- 2026-12-26 (appli 1.58.0)
 
 **Le jeudi a l'heure**

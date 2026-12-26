@@ -348,8 +348,8 @@ object Notifier {
 
     /** Une version plus recente existe (1.20.0) : un clic mene aux reglages, ou elle s'installe. */
     /** La sentinelle (1.27.0) : la veille ne tourne plus. Un toucher ouvre les Reglages (la page Sante), un bouton les reglages d'Android de l'appli. */
-    fun watchdog(context: Context, silentMs: Long) {
-        val text = context.getString(R.string.notif_watchdog_text, Watchdog.hoursText(silentMs))
+    fun watchdog(context: Context, silentMs: Long, cause: Watchdog.Cause) {
+        val text = context.getString(R.string.notif_watchdog_text, Watchdog.hoursText(silentMs)) + "\n" + context.getString(causeText(cause))
         val settings = Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + context.packageName))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val b = NotificationCompat.Builder(context, CH_HEALTH)
@@ -360,7 +360,23 @@ object Notifier {
             .setAutoCancel(true)
             .setContentIntent(openApp(context, 7301, tab = 3))
             .addAction(0, context.getString(R.string.action_app_settings), PendingIntent.getActivity(context, 7302, settings, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+        // Le geste qui repond a la cause : l'ecran de l'economiseur, ou les reglages de la veille.
+        when (cause) {
+            Watchdog.Cause.SAVER -> b.addAction(0, context.getString(R.string.action_battery_saver),
+                PendingIntent.getActivity(context, 7303, Intent(android.provider.Settings.ACTION_BATTERY_SAVER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+            Watchdog.Cause.CHARGING, Watchdog.Cause.WIFI -> b.addAction(0, context.getString(R.string.action_watch_settings), openApp(context, 7304, tab = 3))
+            else -> Unit
+        }
         post(context, 7301, b.build())
+    }
+
+    fun causeText(cause: Watchdog.Cause): Int = when (cause) {
+        Watchdog.Cause.RESTRICTED -> R.string.sentinel_cause_restricted
+        Watchdog.Cause.CHARGING -> R.string.sentinel_cause_charging
+        Watchdog.Cause.WIFI -> R.string.sentinel_cause_wifi
+        Watchdog.Cause.SAVER -> R.string.sentinel_cause_saver
+        Watchdog.Cause.NO_ALARM -> R.string.sentinel_cause_alarm
+        Watchdog.Cause.UNKNOWN -> R.string.sentinel_cause_unknown
     }
 
     /** Le resultat d'un test de la veille (1.27.0), en notification : l'ecran est eteint, c'est la seule facon de le lire. */

@@ -182,7 +182,7 @@ object Evening {
         for (id in appids.take(PER_RUN)) {
             if (!first) kotlinx.coroutines.delay(1_200)
             first = false
-            val r = try { fetcher.get(url(id)) } catch (_: Exception) { continue }
+            val r = try { fetcher.get(url(id)) } catch (e: kotlin.coroutines.cancellation.CancellationException) { throw e } catch (_: Exception) { continue }
             if (!r.ok) continue
             found[id] = parseMedian(r.body, now) ?: continue
         }

@@ -178,7 +178,8 @@ object Diagnostic {
         line("== settings")
         line("country ${c.country}, check every ${c.checkHours} h")
         // Ce qui fait attendre la veille de fond (1.49.3) : « Wi-Fi seulement » et « en charge seulement » la retiennent jusqu'a la prochaine charge sur Wi-Fi.
-        line("background constraints: wifi only ${yes(c.wifiOnly)}, charging only ${yes(c.chargingOnly)}")
+        line("background constraints: wifi only ${yes(c.wifiOnly)}, charging only ${yes(c.chargingOnly)}, charging preferred ${yes(c.chargingPreferred)}")
+        line("watch relaunches (24h): ${s.relaunches.count { now - it < 24 * 3_600_000L }}")
         line("claim on open: ${yes(c.claimOnOpen)}")
         line("claim in background: ${yes(c.claimInBackground)}")
         line("claim epic ${yes(c.claimEpic)}, gog ${yes(c.claimGog)}, amazon ${yes(c.claimAmazon)}, steam ${yes(c.claimSteam)}")

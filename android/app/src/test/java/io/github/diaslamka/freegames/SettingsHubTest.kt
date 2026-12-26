@@ -2,15 +2,19 @@ package io.github.diaslamka.freegames
 
 import android.app.Application
 import android.content.Context
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.diaslamka.freegames.model.AppState
+import io.github.diaslamka.freegames.model.Settings
 import io.github.diaslamka.freegames.ui.SettingsScreen
 import io.github.diaslamka.freegames.ui.theme.FreeGamesTheme
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -61,4 +65,17 @@ class SettingsHubTest {
         compose.onNodeWithText(context.getString(R.string.hub_not_paired)).assertExists()
     }
 
+    /** Un choix long pousse contre le titre ne lui laissait qu'une lettre par ligne (vu en capture, 1.58.0). */
+    @Test
+    @Config(qualifiers = "fr-w360dp-h3000dp")
+    fun theLongChargeChoiceLeavesItsTitleOnOneLine() {
+        compose.setContent {
+            FreeGamesTheme(dark = false) {
+                SettingsScreen(AppState(settings = Settings(chargingPreferred = true)), 1_790_000_000_000L, onLogin = {}, onSettings = {}, onImport = {}, onExport = {}, onClearSessions = {}, onCheckNow = {})
+            }
+        }
+        compose.onNodeWithText(str(R.string.section_watch)).performClick()
+        val b = compose.onNodeWithText(str(R.string.set_charge).uppercase()).getUnclippedBoundsInRoot()
+        assertTrue("titre haut de ${b.bottom - b.top}", b.bottom - b.top < 40.dp)
+    }
 }

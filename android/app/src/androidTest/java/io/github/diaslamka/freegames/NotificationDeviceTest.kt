@@ -12,6 +12,7 @@ import androidx.test.rule.GrantPermissionRule
 import io.github.diaslamka.freegames.data.PassLog
 import io.github.diaslamka.freegames.model.PassRecord
 import io.github.diaslamka.freegames.notify.Notifier
+import io.github.diaslamka.freegames.notify.Watchdog
 import io.github.diaslamka.freegames.work.Scheduler
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -71,7 +72,7 @@ class NotificationDeviceTest {
 
     @Test
     fun theWatchdogAlertIsPosted() {
-        Notifier.watchdog(context, 8 * 3_600_000L)
+        Notifier.watchdog(context, 8 * 3_600_000L, Watchdog.Cause.UNKNOWN)
         val n = waitFor(7301, 10_000)
         assertNotNull(n)
         assertEquals(context.getString(R.string.notif_watchdog_title), title(n!!))

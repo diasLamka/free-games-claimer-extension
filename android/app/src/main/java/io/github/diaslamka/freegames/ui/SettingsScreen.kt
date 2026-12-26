@@ -186,7 +186,7 @@ fun SettingsScreen(
                     },
         Entry(
             SECTION_WATCH, stringResource(R.string.section_watch), Icons.Rounded.Autorenew,
-            summary = stringResource(R.string.every_hours, s.checkHours) + (if (s.wifiOnly) " · Wi-Fi" else "") + (if (s.chargingOnly) " · " + stringResource(R.string.hub_charging) else ""), badge = null, alert = false,
+            summary = stringResource(R.string.every_hours, s.checkHours) + (if (s.wifiOnly) " · Wi-Fi" else "") + (if (s.chargingOnly || s.chargingPreferred) " · " + stringResource(R.string.hub_charging) else ""), badge = null, alert = false,
         ) {
             Group {
                 Choice(
@@ -195,7 +195,21 @@ fun SettingsScreen(
                     s.checkHours,
                 ) { v -> onSettings { it.copy(checkHours = v) } }
                 Toggle(stringResource(R.string.set_wifi_only), stringResource(R.string.set_wifi_only_hint), s.wifiOnly) { v -> onSettings { it.copy(wifiOnly = v) } }
-                Toggle(stringResource(R.string.set_charging_only), stringResource(R.string.set_charging_only_hint), s.chargingOnly) { v -> onSettings { it.copy(chargingOnly = v) } }
+                Choice(
+                    stringResource(R.string.set_charge),
+                    listOf(
+                        Charge.ONLY to stringResource(R.string.set_charging_only),
+                        Charge.PREFERRED to stringResource(R.string.charge_preferred),
+                        Charge.ANY to stringResource(R.string.charge_any),
+                    ),
+                    Charge.of(s),
+                    stacked = true,
+                ) { v -> onSettings { v.applyTo(it) } }
+                // Un passage a heure fixe n'attend jamais la charge : a dire a qui choisit de l'attendre.
+                if (Charge.of(s) != Charge.ANY) {
+                    Text(stringResource(R.string.set_charging_only_hint), style = MaterialTheme.typography.bodySmall, color = MutedInk)
+                }
+                BatteryExemption()
                 Choice(
                     stringResource(R.string.set_country),
                     Countries.ALL.map { it.code to it.label },
@@ -718,10 +732,9 @@ internal fun Toggle(title: String, hint: String?, checked: Boolean, onChange: (B
 }
 
 @Composable
-internal fun <T> Choice(title: String, options: List<Pair<T, String>>, selected: T, onPick: (T) -> Unit) {
+internal fun <T> Choice(title: String, options: List<Pair<T, String>>, selected: T, stacked: Boolean = false, onPick: (T) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        Text(title.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, modifier = Modifier.weight(1f))
+    val picker: @Composable () -> Unit = {
         Box {
             BrutButton((options.firstOrNull { it.first == selected }?.second ?: "—") + " ▾", { open = true }, primary = false)
             DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
@@ -729,6 +742,34 @@ internal fun <T> Choice(title: String, options: List<Pair<T, String>>, selected:
                     DropdownMenuItem(text = { Text(label) }, onClick = { open = false; onPick(v) })
                 }
             }
+        }
+    }
+    val heading: @Composable (Modifier) -> Unit = { m -> Text(title.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, modifier = m) }
+    // Des choix longs a cote du titre ne lui laissent qu'une lettre par ligne sur un ecran etroit : le bouton passe dessous.
+    if (stacked) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+            heading(Modifier)
+            picker()
+        }
+    } else {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+            heading(Modifier.weight(1f))
+            picker()
+        }
+    }
+}
+
+/** Les trois choix de charge, sur les deux reglages de l'etat : `chargingOnly` garde son sens, rien n'est converti. */
+enum class Charge {
+    ONLY, PREFERRED, ANY;
+
+    fun applyTo(s: Settings): Settings = s.copy(chargingOnly = this == ONLY, chargingPreferred = this == PREFERRED)
+
+    companion object {
+        fun of(s: Settings): Charge = when {
+            s.chargingOnly -> ONLY
+            s.chargingPreferred -> PREFERRED
+            else -> ANY
         }
     }
 }

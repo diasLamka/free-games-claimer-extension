@@ -145,7 +145,7 @@ object Rules {
      * Ce qu'il reste a prendre, maintenant. `force` ignore le recul ET les regles d'ecart Steam (1.50.0) : c'est le geste
      * « Recuperer » ou « Recuperer quand meme » -- une decision de l'utilisateur, une fois.
      */
-    fun pending(s: AppState, now: Long, force: Set<String> = emptySet()): List<Offer> =
+    fun pending(s: AppState, now: Long, force: Set<String> = emptySet(), anyDelay: Boolean = false): List<Offer> =
         s.offers.values
             .filter { it.isOpen(now) && claimable(it, s.settings) }
             .filter { claimedEntry(it, s.library) == null && !ownedOnSteam(it, s) && !inDeja(it, s) }
@@ -156,7 +156,7 @@ object Rules {
                 if (a.verdict in Verdicts.FINAL || a.verdict in Verdicts.WAITING_CODE) return@filter false
                 // Le jeu de base s'achete hors de l'appli : cette attente-la n'est jamais abandonnee.
                 if (a.count >= Verdicts.MAX_ATTEMPTS && a.verdict != Verdicts.NEEDS_BASE) return@filter false
-                a.nextAt == null || a.nextAt <= now
+                anyDelay || a.nextAt == null || a.nextAt <= now
             }
             .sortedWith(compareBy<Offer> { it.end ?: Long.MAX_VALUE }.thenBy { it.title })
 
