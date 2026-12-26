@@ -39,7 +39,7 @@ test('un souvenir par vue, relu une fois', () => {
   assert.match(JS, /foldsTab: \{\},/);
   assert.match(JS, /const FOLDS_KEY = EN_ONGLET \? 'foldsTab' : 'foldsPopup';/, 'chaque vue retient ses plis a part');
   assert.match(JS, /if \(!pli \|\| pli\.dataset\.init\) continue;/, 'relu une fois : un rendu ne rouvre pas ce qu\'on vient de fermer');
-  assert.match(JS, /pli\.open = typeof memo\[id\] === 'boolean' \? memo\[id\] : EN_ONGLET && id !== 'fold-claimed';/, 'popup ferme, tableau de bord ouvert sauf Deja recupere');
+  assert.match(JS, /pli\.open = typeof memo\[id\] === 'boolean' \? memo\[id\] : id === 'fold-free' \|\| \(EN_ONGLET && id !== 'fold-claimed'\);/, 'popup : les jeux ouverts, le reste ferme ; tableau de bord ouvert sauf Deja recupere');
   assert.match(JS, /ui = \{ \.\.\.DEFAULT_UI, \.\.\.get\(all, KEY_UI, \{\}\) \};\r?\n  applyFolds\(\);/);
   assert.doesNotMatch(JS, /claimedOpen: false/);
 });

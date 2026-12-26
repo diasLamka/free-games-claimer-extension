@@ -629,7 +629,7 @@
     <string name="notif_update_done">Updated to %1$s</string>
     <string name="notif_update_done_text">The app is up to date.</string>
     <string name="whats_new">What’s new?</string>
-    <string name="whats_new_text">• Shorter texts and home screen: free games show sooner.\n• Not for me: set a game aside.\n• Today’s summary under your total.</string>
+    <string name="whats_new_text">• Better watching: several bugs fixed.\n• “Sign in” opens the right store directly.</string>
     <string name="hidden_one">Hidden: %1$s</string>
     <string name="hidden_restore">Show hidden (%1$d)</string>
     <string name="today_line">Today: %1$d claimed, %2$d need you</string>

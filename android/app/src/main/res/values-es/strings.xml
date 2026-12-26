@@ -628,7 +628,7 @@
     <string name="notif_update_done">Actualizada a %1$s</string>
     <string name="notif_update_done_text">La app está al día.</string>
     <string name="whats_new">¿Qué hay de nuevo?</string>
-    <string name="whats_new_text">• Inicio y textos más cortos: los juegos aparecen antes.\n• «No es para mí»: aparta un juego.\n• Resumen del día bajo tu total.</string>
+    <string name="whats_new_text">• Vigilancia más fiable: varios fallos corregidos.\n• «Iniciar sesión» abre la tienda correcta.</string>
     <string name="hidden_one">Oculto: %1$s</string>
     <string name="hidden_restore">Mostrar ocultos (%1$d)</string>
     <string name="today_line">Hoy: %1$d recogidos, %2$d para ti</string>

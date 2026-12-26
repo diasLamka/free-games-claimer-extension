@@ -59,6 +59,8 @@ fun RecoveryScreen(
     onClaim: (Set<String>) -> Unit,
     onOpen: (String) -> Unit,
     onAccounts: () -> Unit,
+    /** Ouvrir la connexion d'un magasin, sans passer par le sommaire. */
+    onLogin: (String) -> Unit = { onAccounts() },
     /** Effacer toutes les captures du carnet de preuves (1.34.0). */
     onClearProofs: () -> Unit = {},
     /** Ce qu'Android a fait de la veille (1.38.0), lu une fois par l'ecran qui l'appelle ; null : on n'en dit rien. */
@@ -117,7 +119,7 @@ fun RecoveryScreen(
                         support = verdictText(verdict, item.attempt?.details),
                         action = stringResource(if (verdict == Verdicts.LOGIN) R.string.rec_sign_in else R.string.help_finish), enabled = !claiming,
                         extra = if (item.attempt?.failure != null) stringResource(R.string.rec_report) else null, onExtra = { reportOf = item },
-                    ) { if (verdict == Verdicts.LOGIN) onAccounts() else onClaim(setOf(item.offer.key)) }
+                    ) { if (verdict == Verdicts.LOGIN) onLogin(item.offer.store) else onClaim(setOf(item.offer.key)) }
                 }
             }
 

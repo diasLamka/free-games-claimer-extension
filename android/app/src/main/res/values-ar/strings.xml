@@ -628,7 +628,7 @@
     <string name="notif_update_done">تم التحديث إلى %1$s</string>
     <string name="notif_update_done_text">التطبيق محدّث.</string>
     <string name="whats_new">ما الجديد؟</string>
-    <string name="whats_new_text">• شاشة رئيسية ونصوص أقصر: تظهر الألعاب أسرع.\n• «ليست لي»: أبعِد لعبة.\n• ملخّص اليوم تحت المجموع.</string>
+    <string name="whats_new_text">• مراقبة أوثق: أُصلحت عدة أخطاء.\n• «تسجيل الدخول» يفتح المتجر الصحيح.</string>
     <string name="hidden_one">مخفي: %1$s</string>
     <string name="hidden_restore">إظهار المخفي (%1$d)</string>
     <string name="today_line">اليوم: استُلم %1$d، وبانتظارك %2$d</string>

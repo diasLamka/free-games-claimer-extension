@@ -734,8 +734,8 @@
 
   /* La reclamation a l'unite est la seule action qui AGISSE sur un compte :
      elle se distingue des quatre autres, qui ne font que trier. */
-  .pin.go { color: var(--jade); font-size: 13px; }
-  .pin.go:hover { background: color-mix(in srgb, var(--jade) 18%, transparent); color: var(--jade); }
+  .pin.go { opacity: 1; inline-size: auto; padding: 3px 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; background: var(--accent); color: #000; border: 2px solid #000; }
+  .pin.go:hover { background: var(--accent); color: #000; }
   /* Le refus est le seul geste irreversible de la rangee. */
   .pin.drop:hover { background: color-mix(in srgb, var(--rose) 18%, transparent); color: var(--rose); }
 
@@ -1499,14 +1499,6 @@
       </details>
     </section>
 
-    <!-- L'autonomie (2.112.0) : recupere-t-elle vraiment seule, et qu'est-ce qui la freine ? -->
-    <section id="autonomy-section">
-      <details class="fold" id="fold-autonomy">
-      <summary><h2><span data-i18n="autTitle"></span><span class="count" id="autonomy-count"></span></h2></summary>
-      <div id="autonomy"></div>
-      </details>
-    </section>
-
     <section id="free-section">
       <details class="fold" id="fold-free">
       <summary><h2><span data-i18n="freeNow"></span><span class="count" id="free-count"></span></h2></summary>
@@ -1519,6 +1511,14 @@
       <div class="log-foot" id="share-row" hidden>
         <button class="btn-sm" id="share-list" data-i18n="shareButton" data-i18n-attr="title:shareButtonTitle"></button>
       </div>
+      </details>
+    </section>
+
+    <!-- L'autonomie (2.112.0) : recupere-t-elle vraiment seule, et qu'est-ce qui la freine ? -->
+    <section id="autonomy-section">
+      <details class="fold" id="fold-autonomy">
+      <summary><h2><span data-i18n="autTitle"></span><span class="count" id="autonomy-count"></span></h2></summary>
+      <div id="autonomy"></div>
       </details>
     </section>
 

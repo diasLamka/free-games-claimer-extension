@@ -255,7 +255,11 @@ fun GamesScreen(
                     Notice(
                         stringResource(R.string.need_login, needLogin.joinToString(", ") { Stores.label(it) }),
                         b.ink, Modifier.padding(end = 22.dp), inverted = true,
-                    ) { BrutButton(stringResource(R.string.accounts), onAccounts) }
+                    ) {
+                        // Droit a la page du magasin (1.62.0) : le sommaire des Reglages demandait encore deux gestes.
+                        if (needLogin.size == 1) BrutButton(stringResource(R.string.login), { onLogin(needLogin.first()) })
+                        else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { needLogin.forEach { s -> BrutButton(Stores.label(s), { onLogin(s) }) } }
+                    }
                 }
                 // Les regles d'ecart Steam (1.50.0) : ce qu'elles retiennent, avec le motif et le geste pour le prendre quand meme.
                 if (skipped.isNotEmpty()) item("skipped", span = full) {

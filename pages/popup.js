@@ -560,7 +560,8 @@ function applyFolds() {
     const pli = document.getElementById(id);
     if (!pli || pli.dataset.init) continue;
     pli.dataset.init = '1';
-    pli.open = typeof memo[id] === 'boolean' ? memo[id] : EN_ONGLET && id !== 'fold-claimed';
+    // Les jeux a prendre sont ouverts d'entree (2.144.0) : c'est ce qu'on vient voir. Un repli choisi reste retenu.
+    pli.open = typeof memo[id] === 'boolean' ? memo[id] : id === 'fold-free' || (EN_ONGLET && id !== 'fold-claimed');
   }
 }
 
@@ -1059,7 +1060,8 @@ function gameCard({ key, offer }, ctx) {
   const claimable = verdictNow.claimable || surDemande;
 
   if (claimable) {
-    const takeIt = el('button', 'pin go', '▸');
+    // Le mot, pas un « ▸ » de 13 px qui n'apparaissait qu'au survol (2.144.0).
+    const takeIt = el('button', 'pin go', t('notifyActionClaim'));
     takeIt.title = t(surDemande ? 'claimAnywayTitle' : 'claimThisTitle');
     takeIt.addEventListener('click', async (e) => {
       e.stopPropagation();

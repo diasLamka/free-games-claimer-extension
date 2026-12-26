@@ -422,6 +422,7 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                     onClaim = { claim(it) },
                     onOpen = { ClaimSession.openExternally(context, it) },
                     onAccounts = { tab = 3 },
+                    onLogin = { login = it },
                     android = remember { runCatching { io.github.diaslamka.freegames.data.Restrictions.read(context) }.getOrNull() },
                     onSettings = { tab = 3 },
                     onCodeDone = { p -> scope.launch { Graph.store.update { io.github.diaslamka.freegames.data.Codes.done(it, p, System.currentTimeMillis()) } } },

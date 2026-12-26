@@ -634,7 +634,7 @@ S = {
  'notif_update_done': ('Updated to %1$s', 'Mise à jour %1$s installée', 'Auf %1$s aktualisiert', 'Actualizada a %1$s'),
  'notif_update_done_text': ('The app is up to date.', 'L’appli est à jour.', 'Die App ist aktuell.', 'La app está al día.'),
  'whats_new': ('What’s new?', 'Quoi de neuf ?', 'Was ist neu?', '¿Qué hay de nuevo?'),
- 'whats_new_text': ('• Shorter texts and home screen: free games show sooner.\n• Not for me: set a game aside.\n• Today’s summary under your total.', '• Accueil et textes plus courts : les jeux arrivent plus vite à l’écran.\n• « Pas pour moi » : range un jeu.\n• Le résumé du jour sous ton total.', '• Kürzere Texte und Startseite: Spiele erscheinen früher.\n• „Nichts für mich“: Spiel ausblenden.\n• Tagesübersicht unter deiner Summe.', '• Inicio y textos más cortos: los juegos aparecen antes.\n• «No es para mí»: aparta un juego.\n• Resumen del día bajo tu total.'),
+ 'whats_new_text': ('• Better watching: several bugs fixed.\n• “Sign in” opens the right store directly.', '• Veille plus fiable : plusieurs bugs corrigés.\n• « Se connecter » ouvre directement le bon magasin.', '• Zuverlässigere Überwachung: mehrere Fehler behoben.\n• „Anmelden“ öffnet direkt den richtigen Shop.', '• Vigilancia más fiable: varios fallos corregidos.\n• «Iniciar sesión» abre la tienda correcta.'),
  'hidden_one': ('Hidden: %1$s', 'Masqué : %1$s', 'Ausgeblendet: %1$s', 'Oculto: %1$s'),
  'hidden_restore': ('Show hidden (%1$d)', 'Réafficher (%1$d)', 'Wieder anzeigen (%1$d)', 'Mostrar ocultos (%1$d)'),
  'today_line': ('Today: %1$d claimed, %2$d need you', 'Aujourd’hui : %1$d pris, %2$d pour toi', 'Heute: %1$d geholt, %2$d für dich', 'Hoy: %1$d recogidos, %2$d para ti'),
