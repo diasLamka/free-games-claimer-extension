@@ -628,7 +628,7 @@
     <string name="notif_update_done">Zaktualizowano do %1$s</string>
     <string name="notif_update_done_text">Aplikacja jest aktualna.</string>
     <string name="whats_new">Co nowego?</string>
-    <string name="whats_new_text">• Cztery karty i jedna linia stanu.\n• Alerty: życzenie najtaniej, gra kupiona tuż przed rozdaniem.\n• Porównaj gry wieloosobowe ze znajomym.</string>
+    <string name="whats_new_text">• Prostszy ekran główny: to, co twoje, jest od razu.\n• Bez centrum odbioru i tekstów na dole.</string>
     <string name="hidden_one">Ukryto: %1$s</string>
     <string name="hidden_restore">Pokaż ukryte (%1$d)</string>
     <string name="verdict_steam_wait">Steam: spróbuj za 20 minut</string>
@@ -637,7 +637,6 @@
     <string name="notif_price_low_text">%1$s (−%2$d%%)</string>
     <string name="notif_refund">%1$s jest teraz za darmo</string>
     <string name="notif_refund_text">W bibliotece od %1$d dni, sprzed promocji: być może przysługuje zwrot.</string>
-    <string name="need_you">Twój ruch: %1$d</string>
     <string name="all_taken">Wszystko odebrane</string>
     <string name="together_share">Wyślij listę</string>
     <string name="together_compare">Porównaj</string>
@@ -648,6 +647,7 @@
     <string name="together_bad">To nie jest lista gier</string>
     <string name="together_empty">Nie znam jeszcze gier wieloosobowych</string>
     <string name="together_go">Porównaj</string>
+    <string name="todo_title">Twój ruch</string>
     <string name="update_section">Aktualizacja</string>
     <string name="update_install">Zaktualizuj do %1$s</string>
     <string name="update_downloading">Pobieranie… %1$d %%</string>

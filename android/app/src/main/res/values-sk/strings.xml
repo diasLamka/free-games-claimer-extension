@@ -628,7 +628,7 @@
     <string name="notif_update_done">Aktualizované na %1$s</string>
     <string name="notif_update_done_text">Aplikácia je aktuálna.</string>
     <string name="whats_new">Čo je nové?</string>
-    <string name="whats_new_text">• Štyri karty a jeden riadok stavu.\n• Upozornenia: želanie na minime, hra kúpená tesne pred akciou.\n• Porovnaj hry pre viacerých s priateľom.</string>
+    <string name="whats_new_text">• Jednoduchšia úvodná stránka: čo treba, je tam.\n• Centrum získavania a texty dole sú preč.</string>
     <string name="hidden_one">Skryté: %1$s</string>
     <string name="hidden_restore">Zobraziť skryté (%1$d)</string>
     <string name="verdict_steam_wait">Steam: skús o 20 minút</string>
@@ -637,7 +637,6 @@
     <string name="notif_price_low_text">%1$s (−%2$d %%)</string>
     <string name="notif_refund">%1$s je teraz zadarmo</string>
     <string name="notif_refund_text">V knižnici %1$d dní, ešte pred akciou: možno sa dá vrátiť.</string>
-    <string name="need_you">Si na rade: %1$d</string>
     <string name="all_taken">Všetko získané</string>
     <string name="together_share">Poslať zoznam</string>
     <string name="together_compare">Porovnať</string>
@@ -648,6 +647,7 @@
     <string name="together_bad">Toto nie je zoznam hier</string>
     <string name="together_empty">Zatiaľ nepoznám hry pre viacerých</string>
     <string name="together_go">Porovnať</string>
+    <string name="todo_title">Si na rade</string>
     <string name="update_section">Aktualizácia</string>
     <string name="update_install">Aktualizovať na %1$s</string>
     <string name="update_downloading">Sťahovanie… %1$d %%</string>

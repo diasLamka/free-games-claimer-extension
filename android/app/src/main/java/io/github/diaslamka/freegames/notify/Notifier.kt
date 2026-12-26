@@ -548,7 +548,7 @@ object Notifier {
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setAutoCancel(true)
-            .setContentIntent(openApp(context, id, tab = 4))
+            .setContentIntent(openApp(context, id, tab = 0))
         if (who != null) b.setSubText(context.getString(R.string.family_for, who))
         post(context, id, b.build())
     }

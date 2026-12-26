@@ -628,7 +628,7 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Bốn thẻ, một dòng trạng thái.\n• Báo khi mong muốn giá thấp nhất, trò chơi mua ngay trước khi miễn phí.\n• So trò chơi nhiều người với bạn bè.</string>
+    <string name="whats_new_text">• Màn hình chính gọn hơn: việc của bạn ở ngay đó.\n• Bỏ trung tâm nhận và chữ ở cuối trang.</string>
     <string name="hidden_one">Đã ẩn: %1$s</string>
     <string name="hidden_restore">Hiện mục ẩn (%1$d)</string>
     <string name="verdict_steam_wait">Steam: thử lại sau 20 phút</string>
@@ -637,7 +637,6 @@
     <string name="notif_price_low_text">%1$s (−%2$d%%)</string>
     <string name="notif_refund">%1$s hiện đang miễn phí</string>
     <string name="notif_refund_text">Đã trong thư viện %1$d ngày, trước khi miễn phí: có thể được hoàn tiền.</string>
-    <string name="need_you">Đến lượt bạn: %1$d</string>
     <string name="all_taken">Đã nhận hết</string>
     <string name="together_share">Gửi danh sách</string>
     <string name="together_compare">So sánh</string>
@@ -648,6 +647,7 @@
     <string name="together_bad">Đây không phải danh sách trò chơi</string>
     <string name="together_empty">Chưa biết trò chơi nhiều người nào</string>
     <string name="together_go">So sánh</string>
+    <string name="todo_title">Đến lượt bạn</string>
     <string name="update_section">Cập nhật</string>
     <string name="update_install">Cập nhật lên %1$s</string>
     <string name="update_downloading">Đang tải… %1$d %%</string>

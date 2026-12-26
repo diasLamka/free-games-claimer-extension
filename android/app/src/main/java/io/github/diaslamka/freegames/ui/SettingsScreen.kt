@@ -291,6 +291,9 @@ fun SettingsScreen(
                         BrutButton(stringResource(R.string.export_backup), onExport, primary = false)
                     }
                     Toggle(stringResource(R.string.set_keep_proofs), stringResource(R.string.set_keep_proofs_hint), s.keepProofs) { v -> onSettings { it.copy(keepProofs = v) } }
+                    val context = LocalContext.current
+                    val scope = rememberCoroutineScope()
+                    if (state.library.values.any { it.proof != null }) BrutButton(stringResource(R.string.rec_proofs_clear), { scope.launch(kotlinx.coroutines.Dispatchers.IO) { io.github.diaslamka.freegames.data.Proofs.forget(context) } }, primary = false)
                     state.importedAt?.let {
                         Text("> " + stringResource(R.string.imported_on, Fmt.date(it)), style = MaterialTheme.typography.bodySmall, color = Color.Black, modifier = Modifier.padding(top = 6.dp))
                     }

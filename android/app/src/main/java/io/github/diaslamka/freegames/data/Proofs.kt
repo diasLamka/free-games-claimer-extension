@@ -18,6 +18,18 @@ import java.io.FileOutputStream
  * restaure ne peut pas sortir du dossier.
  */
 object Proofs {
+    /** Toutes les captures, reussites et echecs, et les liens qui y menaient. */
+    suspend fun forget(context: android.content.Context) {
+        clear(dir(context))
+        clear(failDir(context))
+        Graph.store.update { s ->
+            s.copy(
+                library = s.library.mapValues { it.value.copy(proof = null) },
+                attempts = s.attempts.mapValues { e -> e.value.failure?.let { f -> e.value.copy(failure = f.copy(shot = null)) } ?: e.value },
+            )
+        }
+    }
+
     const val DIR = "preuves"
     const val MAX_FILES = 40
 

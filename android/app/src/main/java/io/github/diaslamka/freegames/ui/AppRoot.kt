@@ -341,7 +341,8 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                 tab = 0
                 io.github.diaslamka.freegames.data.UpdateRunner.fromNotification(context)
             }
-            is Incoming.OpenTab -> tab = request.tab
+            // 4 : l'ancien centre de recuperation, qu'une notification deja posee vise encore.
+            is Incoming.OpenTab -> tab = if (request.tab == 4) 0 else request.tab
             Incoming.Nothing -> {}
         }
         onIntentHandled()
@@ -417,28 +418,6 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
 
     val screen: @Composable () -> Unit = {
             when (tab) {
-                4 -> RecoveryScreen(
-                    state = state, now = now, claiming = claiming,
-                    onClaim = { claim(it) },
-                    onOpen = { ClaimSession.openExternally(context, it) },
-                    onAccounts = { tab = 3 },
-                    onLogin = { login = it },
-                    android = remember { runCatching { io.github.diaslamka.freegames.data.Restrictions.read(context) }.getOrNull() },
-                    onSettings = { tab = 3 },
-                    onCodeDone = { p -> scope.launch { Graph.store.update { io.github.diaslamka.freegames.data.Codes.done(it, p, System.currentTimeMillis()) } } },
-                    onClearProofs = {
-                        scope.launch(kotlinx.coroutines.Dispatchers.IO) {
-                            io.github.diaslamka.freegames.data.Proofs.clear(io.github.diaslamka.freegames.data.Proofs.dir(context))
-                            io.github.diaslamka.freegames.data.Proofs.clear(io.github.diaslamka.freegames.data.Proofs.failDir(context))
-                            Graph.store.update { s ->
-                                s.copy(
-                                    library = s.library.mapValues { it.value.copy(proof = null) },
-                                    attempts = s.attempts.mapValues { e -> e.value.failure?.let { f -> e.value.copy(failure = f.copy(shot = null)) } ?: e.value },
-                                )
-                            }
-                        }
-                    },
-                )
                 0 -> GamesScreen(
                     state = state, now = now, refreshing = refreshing, claiming = claiming,
                     onRefresh = { refresh() },
@@ -457,7 +436,7 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                         io.github.diaslamka.freegames.notify.Notifier.settle(context, list)
                         updateSettings { it.copy(hidden = list) }
                     },
-                    onRecovery = { tab = 4 },
+                    onCodeDone = { p -> scope.launch { Graph.store.update { io.github.diaslamka.freegames.data.Codes.done(it, p, System.currentTimeMillis()) } } },
                     onTiles = { v -> updateSettings { it.copy(tiles = v) } },
                     onHelpDismiss = { key ->
                         scope.launch { Graph.store.update { s -> s.copy(relay = s.relay?.let { r -> r.copy(help = r.help - key) }) } }
@@ -584,7 +563,6 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
         )
     }
     androidx.compose.runtime.CompositionLocalProvider(LocalImages provides images, LocalMoney provides money) {
-        androidx.activity.compose.BackHandler(enabled = tab == 4) { tab = 0 }
         AdaptiveFrame(tab, { tab = it }, top = {
             val fs = familySession
             if (fs != null) ClaimPanel(
@@ -634,7 +612,7 @@ fun AdaptiveFrame(tab: Int, onTab: (Int) -> Unit, top: @Composable () -> Unit = 
             Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
                 .windowInsetsPadding(WindowInsets.safeDrawing),
         ) {
-            BrutRail(barTab(tab), updateWaiting, onTab)
+            BrutRail(tab, updateWaiting, onTab)
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 top()
                 content()
@@ -642,7 +620,7 @@ fun AdaptiveFrame(tab: Int, onTab: (Int) -> Unit, top: @Composable () -> Unit = 
         }
     } else {
         Scaffold(
-            bottomBar = { BrutTabs(barTab(tab), updateWaiting = updateWaiting, onSelect = onTab) },
+            bottomBar = { BrutTabs(tab, updateWaiting = updateWaiting, onSelect = onTab) },
             containerColor = MaterialTheme.colorScheme.background,
         ) { padding ->
             Column(
@@ -657,9 +635,6 @@ fun AdaptiveFrame(tab: Int, onTab: (Int) -> Unit, top: @Composable () -> Unit = 
         }
     }
 }
-
-/** Le centre de recuperation (numero 4, vise par les notifications) n'a plus d'onglet (1.63.0) : c'est une page de « Jeux ». */
-private fun barTab(tab: Int) = if (tab == 4) 0 else tab
 
 private val TABS = listOf(
     Triple(Icons.Rounded.SportsEsports, R.string.tab_games_short, 0),

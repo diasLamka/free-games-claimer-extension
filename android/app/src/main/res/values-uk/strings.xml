@@ -628,7 +628,7 @@
     <string name="notif_update_done">Оновлено до %1$s</string>
     <string name="notif_update_done_text">Застосунок оновлено.</string>
     <string name="whats_new">Що нового?</string>
-    <string name="whats_new_text">• Чотири вкладки й один рядок стану.\n• Сповіщення: бажане за мінімальною ціною, гра куплена перед роздачею.\n• Порівняйте ігри на кількох з другом.</string>
+    <string name="whats_new_text">• Простіший головний екран: усе ваше — тут.\n• Центр отримання й тексти внизу прибрано.</string>
     <string name="hidden_one">Приховано: %1$s</string>
     <string name="hidden_restore">Показати приховані (%1$d)</string>
     <string name="verdict_steam_wait">Steam: спробуйте за 20 хвилин</string>
@@ -637,7 +637,6 @@
     <string name="notif_price_low_text">%1$s (−%2$d %%)</string>
     <string name="notif_refund">%1$s зараз безкоштовно</string>
     <string name="notif_refund_text">У бібліотеці вже %1$d дн., до роздачі: можливо, вдасться повернути гроші.</string>
-    <string name="need_you">Ваш хід: %1$d</string>
     <string name="all_taken">Все отримано</string>
     <string name="together_share">Надіслати список</string>
     <string name="together_compare">Порівняти</string>
@@ -648,6 +647,7 @@
     <string name="together_bad">Це не список ігор</string>
     <string name="together_empty">Поки немає відомих ігор на кількох</string>
     <string name="together_go">Порівняти</string>
+    <string name="todo_title">Ваш хід</string>
     <string name="update_section">Оновлення</string>
     <string name="update_install">Оновити до %1$s</string>
     <string name="update_downloading">Завантаження… %1$d %%</string>

@@ -127,6 +127,15 @@ private fun ClaimedRow(state: AppState, e: LibraryEntry, onOpen: (String) -> Uni
                     style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A), maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }
+            // La capture de la confirmation, quand on l'a gardee.
+            if (e.proof != null) {
+                var shown by remember { mutableStateOf(false) }
+                Text(
+                    "> " + stringResource(R.string.rec_proof).uppercase(), style = MaterialTheme.typography.labelLarge, color = Color.Black,
+                    modifier = Modifier.clickableNoRipple { shown = true },
+                )
+                if (shown) ProofDialog(e, onOpen, onDismiss = { shown = false })
+            }
         }
         LocalMoney.current.worth(e.worth)?.let {
             Text(

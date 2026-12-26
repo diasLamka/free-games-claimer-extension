@@ -628,7 +628,7 @@
     <string name="notif_update_done">Atualizado para %1$s</string>
     <string name="notif_update_done_text">O app está atualizado.</string>
     <string name="whats_new">O que há de novo?</string>
-    <string name="whats_new_text">• Quatro abas e uma só linha de status.\n• Avisos: desejo no menor preço, jogo comprado antes de ficar grátis.\n• Compare jogos multijogador com um amigo.</string>
+    <string name="whats_new_text">• Início mais simples: o que depende de você está ali.\n• Saíram o centro de resgate e os textos de baixo.</string>
     <string name="hidden_one">Oculto: %1$s</string>
     <string name="hidden_restore">Mostrar ocultos (%1$d)</string>
     <string name="verdict_steam_wait">Steam: tente em 20 minutos</string>
@@ -637,7 +637,6 @@
     <string name="notif_price_low_text">%1$s (−%2$d%%)</string>
     <string name="notif_refund">%1$s está grátis agora</string>
     <string name="notif_refund_text">Na sua biblioteca há %1$d dias, antes da oferta: talvez dê para pedir reembolso.</string>
-    <string name="need_you">Sua vez: %1$d</string>
     <string name="all_taken">Tudo resgatado</string>
     <string name="together_share">Enviar minha lista</string>
     <string name="together_compare">Comparar</string>
@@ -648,6 +647,7 @@
     <string name="together_bad">Isso não é uma lista de jogos</string>
     <string name="together_empty">Nenhum jogo multijogador ainda</string>
     <string name="together_go">Comparar</string>
+    <string name="todo_title">Sua vez</string>
     <string name="update_section">Atualização</string>
     <string name="update_install">Atualizar para %1$s</string>
     <string name="update_downloading">Baixando… %1$d %%</string>

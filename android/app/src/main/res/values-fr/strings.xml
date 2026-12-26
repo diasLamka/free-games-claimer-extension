@@ -628,7 +628,7 @@
     <string name="notif_update_done">Mise à jour %1$s installée</string>
     <string name="notif_update_done_text">L’appli est à jour.</string>
     <string name="whats_new">Quoi de neuf ?</string>
-    <string name="whats_new_text">• Quatre onglets, une seule ligne d’état sur l’accueil.\n• Alertes : souhait au plus bas, jeu acheté juste avant d’être offert.\n• Compare tes jeux à plusieurs avec un ami.</string>
+    <string name="whats_new_text">• Accueil plus simple : ce qui attend un geste est là.\n• Fini le centre de récupération et les textes en bas.</string>
     <string name="hidden_one">Masqué : %1$s</string>
     <string name="hidden_restore">Réafficher (%1$d)</string>
     <string name="verdict_steam_wait">Steam : réessaie dans 20 minutes</string>
@@ -637,7 +637,6 @@
     <string name="notif_price_low_text">%1$s (−%2$d %%)</string>
     <string name="notif_refund">%1$s est offert maintenant</string>
     <string name="notif_refund_text">Dans ta bibliothèque depuis %1$d j, avant la gratuité : un remboursement est peut-être possible.</string>
-    <string name="need_you">À toi de jouer : %1$d</string>
     <string name="all_taken">Tout est pris</string>
     <string name="together_share">Envoyer ma liste</string>
     <string name="together_compare">Comparer</string>
@@ -648,6 +647,7 @@
     <string name="together_bad">Ce n’est pas une liste de jeux</string>
     <string name="together_empty">Aucun jeu à plusieurs connu pour l’instant</string>
     <string name="together_go">Comparer</string>
+    <string name="todo_title">À toi de jouer</string>
     <string name="update_section">Mise à jour</string>
     <string name="update_install">Mettre à jour (%1$s)</string>
     <string name="update_downloading">Téléchargement… %1$d %%</string>

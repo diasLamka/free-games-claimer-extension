@@ -144,8 +144,8 @@ fun GamesScreen(
     onTiles: (String) -> Unit = {},
     /** « Pas pour moi » : la liste complete des offres rangees. */
     onHidden: (List<String>) -> Unit = {},
-    /** La ligne du jour mene a l'onglet Recup. */
-    onRecovery: () -> Unit = {},
+    /** « C'est fait » sur un code : il a ete echange. */
+    onCodeDone: (io.github.diaslamka.freegames.data.Codes.Pending) -> Unit = {},
     /** Le parcours d'accueil (1.51.0) : ouvrir la connexion d'un magasin, et fermer le parcours. */
     onLogin: (String) -> Unit = {},
     onWelcomeClose: () -> Unit = {},
@@ -187,7 +187,11 @@ fun GamesScreen(
         justHidden = o.shownTitle
         onHidden(hiddenNow + o.key)
     }
-    val needYou = remember(state, now) { io.github.diaslamka.freegames.data.Recovery.plan(state, now).needsYou.size }
+    // Ce qui attend un geste de toi (1.64.0, ex-centre de recuperation) : les codes a echanger et les jeux bloques.
+    val codes = remember(state) { io.github.diaslamka.freegames.data.Codes.all(state) }
+    val blocked = remember(state, now) { io.github.diaslamka.freegames.data.Recovery.plan(state, now).needsYou }
+    var doneCode by remember { mutableStateOf<io.github.diaslamka.freegames.data.Codes.Pending?>(null) }
+    var reportOf by remember { mutableStateOf<io.github.diaslamka.freegames.data.Recovery.Item?>(null) }
     // Les billets deja la descendent du meme pas que celui qui sort ; rien si le telephone coupe les animations.
     val moves = remember { android.animation.ValueAnimator.areAnimatorsEnabled() }
     val pc = view.pc
@@ -238,9 +242,23 @@ fun GamesScreen(
                 // Une seule ligne d'etat (1.63.0), la plus utile : ce qui attend un geste, sinon ce qui finit dans la journee, sinon
                 // « tout est pris ». La valeur recuperee vit dans Butin : quatre blocs passaient avant le premier jeu.
                 val urgent = pc.filter { it.end != null && it.end > now && it.end - now < 86_400_000L && Rules.claimedEntry(it, state.library) == null }.minByOrNull { it.end!! }
-                if (needYou > 0) item("need", span = full) {
-                    StatusBand("> " + stringResource(R.string.need_you, needYou), onRecovery)
-                } else if (urgent != null) item("timecode", span = full) {
+                val stuck = blocked.filter { it.offer.store !in needLogin || it.attempt?.verdict != Verdicts.LOGIN }
+                val todo = codes.size + stuck.size
+                if (todo > 0) item("todo-h", span = full) { SectionHeader(stringResource(R.string.todo_title), todo) }
+                items(codes.size, key = { "c:" + codes[it].member.orEmpty() + codes[it].code }, span = { full() }) { i ->
+                    val p = codes[i]
+                    CodeCard(p, state.family.firstOrNull { it.id == p.member }?.name, onOpen, onDone = { doneCode = p })
+                }
+                items(stuck.size, key = { "n:" + stuck[it].offer.key }, span = { full() }) { i ->
+                    val item = stuck[i]
+                    val verdict = item.attempt?.verdict.orEmpty()
+                    TodoRow(
+                        item.offer, support = verdictText(verdict, item.attempt?.details),
+                        action = stringResource(if (verdict == Verdicts.LOGIN) R.string.rec_sign_in else R.string.help_finish), enabled = !claiming,
+                        extra = if (item.attempt?.failure != null) stringResource(R.string.rec_report) else null, onExtra = { reportOf = item },
+                    ) { if (verdict == Verdicts.LOGIN) onLogin(item.offer.store) else onClaim(setOf(item.offer.key)) }
+                }
+                if (todo == 0) if (urgent != null) item("timecode", span = full) {
                     Timecode(urgent.end!!, urgent.shownTitle, stringResource(R.string.timecode_label), { d -> context.getString(R.string.timecode_days, d.toInt()) }, { h -> context.getString(R.string.left_hours, h).uppercase() })
                 } else if (pc.isNotEmpty() && pc.all { Rules.settled(it, state) } && state.lastCheck != null) item("all-taken", span = full) {
                     StatusBand("\u2713 " + stringResource(R.string.all_taken) + " \u00b7 " + Fmt.ago(context, state.lastCheck, now), null)
@@ -343,9 +361,6 @@ fun GamesScreen(
                 if (hiddenNow.isNotEmpty()) item("hidden-restore", span = full) {
                     BrutButton(stringResource(R.string.hidden_restore, hiddenNow.size), { justHidden = null; onHidden(emptyList()) }, primary = false)
                 }
-                // Le suivi des recuperations (codes, nouveaux essais, simulation) : une page de Jeux depuis la 1.63.0.
-                item("recovery", span = full) { BrutButton(stringResource(R.string.rec_title), onRecovery, primary = false) }
-                item("status", span = full) { SourcesLine(state, now) }
             }
           }
         }
@@ -367,20 +382,6 @@ fun columnsFor(width: Dp): Int = when {
     else -> 1
 }
 
-@Composable
-private fun SourcesLine(state: AppState, now: Long) {
-    val context = LocalContext.current
-    val b = LocalBrut.current
-    val last = state.lastCheck ?: return
-    val names = mapOf("epic-api" to "EPIC", "gog" to "GOG", "steam" to "STEAM", "gamerpower" to "GAMERPOWER", "epic-mobile" to "MOBILE", "fab" to "FAB")
-    val parts = names.mapNotNull { (k, label) -> state.sources[k]?.let { "$label[${if (it.ok) "OK" else "KO"}]" } }
-    Text(
-        // La seconde ligne seulement quand une source a repondu (1.49.2) : sinon un « > » seul pendait sous le texte.
-        "> " + stringResource(R.string.checked_ago, Fmt.ago(context, last, now)).uppercase() + (if (parts.isEmpty()) "" else "\n> " + parts.joinToString(" ")),
-        style = MaterialTheme.typography.bodySmall, color = b.mute,
-        modifier = Modifier.padding(top = 8.dp),
-    )
-}
 
 @Composable
 fun verdictText(verdict: String, details: String?): String {

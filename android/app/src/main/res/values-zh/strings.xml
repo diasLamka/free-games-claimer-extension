@@ -628,7 +628,7 @@
     <string name="notif_update_done">已更新到 %1$s</string>
     <string name="notif_update_done_text">应用已是最新版本。</string>
     <string name="whats_new">有什么新内容？</string>
-    <string name="whats_new_text">• 四个标签，首页一行状态。\n• 提醒：愿望史低、刚买就限免。\n• 和朋友比较多人游戏。</string>
+    <string name="whats_new_text">• 首页更简洁：待你处理的都在这里。\n• 领取中心和底部文字已移除。</string>
     <string name="hidden_one">已隐藏：%1$s</string>
     <string name="hidden_restore">显示已隐藏（%1$d）</string>
     <string name="verdict_steam_wait">Steam：请 20 分钟后重试</string>
@@ -637,7 +637,6 @@
     <string name="notif_price_low_text">%1$s（−%2$d%%）</string>
     <string name="notif_refund">%1$s 现在免费了</string>
     <string name="notif_refund_text">在限免前 %1$d 天已入库：或许可以退款。</string>
-    <string name="need_you">待你处理：%1$d</string>
     <string name="all_taken">已全部领取</string>
     <string name="together_share">发送我的列表</string>
     <string name="together_compare">比较</string>
@@ -648,6 +647,7 @@
     <string name="together_bad">这不是游戏列表</string>
     <string name="together_empty">暂无已知的多人游戏</string>
     <string name="together_go">比较</string>
+    <string name="todo_title">待你处理</string>
     <string name="update_section">更新</string>
     <string name="update_install">更新到 %1$s</string>
     <string name="update_downloading">正在下载… %1$d %%</string>

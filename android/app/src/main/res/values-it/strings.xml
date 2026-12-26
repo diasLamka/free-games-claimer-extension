@@ -628,7 +628,7 @@
     <string name="notif_update_done">Aggiornata alla %1$s</string>
     <string name="notif_update_done_text">L’app è aggiornata.</string>
     <string name="whats_new">Novità?</string>
-    <string name="whats_new_text">• Quattro schede e una sola riga di stato.\n• Avvisi: desiderio al minimo, gioco comprato poco prima di essere gratis.\n• Confronta i giochi multiplayer con un amico.</string>
+    <string name="whats_new_text">• Home più semplice: ciò che tocca a te è lì.\n• Via il centro di recupero e i testi in fondo.</string>
     <string name="hidden_one">Nascosto: %1$s</string>
     <string name="hidden_restore">Mostra nascosti (%1$d)</string>
     <string name="verdict_steam_wait">Steam: riprova tra 20 minuti</string>
@@ -637,7 +637,6 @@
     <string name="notif_price_low_text">%1$s (−%2$d%%)</string>
     <string name="notif_refund">%1$s ora è gratis</string>
     <string name="notif_refund_text">Nella tua libreria da %1$d giorni, prima dell’offerta: forse è rimborsabile.</string>
-    <string name="need_you">Tocca a te: %1$d</string>
     <string name="all_taken">Tutto preso</string>
     <string name="together_share">Invia la lista</string>
     <string name="together_compare">Confronta</string>
@@ -648,6 +647,7 @@
     <string name="together_bad">Non è una lista di giochi</string>
     <string name="together_empty">Ancora nessun gioco multiplayer</string>
     <string name="together_go">Confronta</string>
+    <string name="todo_title">Tocca a te</string>
     <string name="update_section">Aggiornamento</string>
     <string name="update_install">Aggiorna a %1$s</string>
     <string name="update_downloading">Download… %1$d %%</string>

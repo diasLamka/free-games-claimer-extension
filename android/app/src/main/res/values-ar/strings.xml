@@ -628,7 +628,7 @@
     <string name="notif_update_done">تم التحديث إلى %1$s</string>
     <string name="notif_update_done_text">التطبيق محدّث.</string>
     <string name="whats_new">ما الجديد؟</string>
-    <string name="whats_new_text">• أربع علامات تبويب وسطر حالة واحد.\n• تنبيهات: أمنية بأدنى سعر، ولعبة اشتريتها قبيل مجانيتها.\n• قارن الألعاب الجماعية مع صديق.</string>
+    <string name="whats_new_text">• رئيسية أبسط: ما ينتظرك ظاهر هناك.\n• أُزيل مركز الاستلام والنصوص في الأسفل.</string>
     <string name="hidden_one">مخفي: %1$s</string>
     <string name="hidden_restore">إظهار المخفي (%1$d)</string>
     <string name="verdict_steam_wait">Steam: أعد المحاولة بعد 20 دقيقة</string>
@@ -637,7 +637,6 @@
     <string name="notif_price_low_text">%1$s (−%2$d%%)</string>
     <string name="notif_refund">%1$s مجانية الآن</string>
     <string name="notif_refund_text">في مكتبتك منذ %1$d يوم، قبل العرض المجاني: قد يمكنك استرداد المبلغ.</string>
-    <string name="need_you">دورك: %1$d</string>
     <string name="all_taken">تم استلام الكل</string>
     <string name="together_share">أرسل قائمتي</string>
     <string name="together_compare">قارن</string>
@@ -648,6 +647,7 @@
     <string name="together_bad">هذه ليست قائمة ألعاب</string>
     <string name="together_empty">لا ألعاب جماعية معروفة بعد</string>
     <string name="together_go">قارن</string>
+    <string name="todo_title">دورك</string>
     <string name="update_section">تحديث</string>
     <string name="update_install">التحديث إلى %1$s</string>
     <string name="update_downloading">جارٍ التنزيل… %1$d %%</string>

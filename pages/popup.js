@@ -3592,7 +3592,6 @@ async function render() {
 
   const cooldowns = get(all, 'FGC_auto_state', {});
   const paused = Object.values(cooldowns).filter((ts) => ts > Date.now()).length;
-  document.getElementById('foot').textContent = t(paused ? 'footPaused' : 'footIdle');
   updateFoldsBars();
 }
 
