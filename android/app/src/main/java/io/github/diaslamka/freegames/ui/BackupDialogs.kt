@@ -5,7 +5,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -45,7 +44,7 @@ fun PassphraseDialog(confirm: Boolean, onOk: (String) -> Unit, onDismiss: () -> 
     var phrase by remember { mutableStateOf("") }
     var again by remember { mutableStateOf("") }
     val valid = if (confirm) BackupVault.acceptable(phrase) && phrase == again else phrase.isNotEmpty()
-    AlertDialog(
+    BrutDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.backup_vault_title)) },
         text = {

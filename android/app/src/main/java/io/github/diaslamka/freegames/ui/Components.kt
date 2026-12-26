@@ -300,7 +300,7 @@ fun Hero(value: String?, count: Int, caption: String, modifier: Modifier = Modif
                 style = valueStyle.copy(color = if (b.dark) Color.Black else b.accent),
                 maxLines = 1,
                 autoSize = TextAutoSize.StepBased(minFontSize = 18.sp, maxFontSize = valueStyle.fontSize),
-                modifier = Modifier.padding(top = if (compact) 2.dp else 6.dp),
+                modifier = Modifier.padding(top = if (compact) 2.dp else 6.dp).flipOnGrowth(count),
             )
         }
         Text(
@@ -332,8 +332,7 @@ fun BrutButton(
     Row(
         modifier.padding(end = 4.dp, bottom = 4.dp)
             .heightIn(min = 48.dp)
-            .brut(fill, shadow = if (enabled) (if (b.dark) Color.White else Color.Black) else null, offset = 4.dp)
-            .then(if (enabled) Modifier.clickableNoRipple(onClick = onClick) else Modifier)
+            .brutButton(fill, shadow = if (enabled) (if (b.dark) Color.White else Color.Black) else null, offset = 4.dp, enabled = enabled, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -350,8 +349,7 @@ fun SquareButton(icon: ImageVector, description: String, onClick: () -> Unit, en
     val b = LocalBrut.current
     Box(
         Modifier.padding(end = 4.dp, bottom = 4.dp).size(48.dp)
-            .brut(Color.White, shadow = if (b.dark) b.accent else Color.Black, offset = 4.dp)
-            .then(if (enabled) Modifier.clickableNoRipple(onClick = onClick) else Modifier)
+            .brutButton(Color.White, shadow = if (b.dark) b.accent else Color.Black, offset = 4.dp, enabled = enabled, onClick = onClick)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) { Icon(icon, null, tint = if (enabled) Color.Black else Color(0xFF9A9A9A), modifier = Modifier.size(24.dp)) }

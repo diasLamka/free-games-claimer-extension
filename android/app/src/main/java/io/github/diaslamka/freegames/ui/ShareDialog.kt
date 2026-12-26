@@ -2,7 +2,6 @@ package io.github.diaslamka.freegames.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -38,7 +37,7 @@ fun ShareDialog(initial: String, state: AppState, now: Long, onAdd: (String) -> 
         .distinctBy { it.store }.sortedBy { it.ts ?: Long.MAX_VALUE }
     val wished = state.wishlist.any { Titles.normalise(it) == key }
     val b = LocalBrut.current
-    AlertDialog(
+    BrutDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.share_dialog_title)) },
         text = {

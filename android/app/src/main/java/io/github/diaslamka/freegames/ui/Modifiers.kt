@@ -1,7 +1,16 @@
 package io.github.diaslamka.freegames.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -33,4 +42,35 @@ fun Modifier.minTouchTarget(min: Dp = 48.dp): Modifier = layout { measurable, co
     val width = constraints.constrainWidth(maxOf(placeable.width, side))
     val height = constraints.constrainHeight(maxOf(placeable.height, side))
     layout(width, height) { placeable.placeRelative((width - placeable.width) / 2, (height - placeable.height) / 2) }
+}
+
+/**
+ * Le bloc d'un bouton qui a une ombre : a l'appui, il s'enfonce dedans (tout de suite), puis remonte (60 ms). L'ombre reste
+ * en place, seul le corps bouge, et seulement au trace (`graphicsLayer`). Sans ombre (choisi, eteint), rien ne bouge.
+ */
+fun Modifier.brutButton(
+    fill: Color,
+    shadow: Color?,
+    offset: Dp,
+    border: Dp = 3.dp,
+    role: Role = Role.Button,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+): Modifier = composed {
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val sink = animateFloatAsState(if (pressed && shadow != null) 1f else 0f, if (pressed) snap() else tween(60), label = "appui")
+    drawBehind {
+        if (shadow != null) {
+            val o = offset.toPx()
+            drawRect(shadow, topLeft = Offset(o, o), size = size)
+        }
+    }
+        .graphicsLayer {
+            val d = sink.value * offset.toPx()
+            translationX = d
+            translationY = d
+        }
+        .brut(fill, border = border)
+        .then(if (enabled) Modifier.clickable(interactionSource = source, indication = null, role = role, onClick = onClick).minTouchTarget() else Modifier)
 }

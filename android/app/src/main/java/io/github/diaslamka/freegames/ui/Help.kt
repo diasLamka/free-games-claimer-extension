@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -114,7 +113,7 @@ fun HelpDialog(ask: HelpAsk, onFinish: (Offer) -> Unit, onDismiss: () -> Unit) {
         is HelpAsk.Missing -> stringResource(R.string.help_banner_title) to stringResource(R.string.help_not_found, ask.link.title)
         is HelpAsk.Looking -> stringResource(R.string.help_banner_title) to stringResource(R.string.help_looking, ask.link.title)
     }
-    AlertDialog(
+    BrutDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { Text(text) },

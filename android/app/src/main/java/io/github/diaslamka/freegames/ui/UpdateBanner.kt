@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.SystemUpdate
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -69,7 +68,7 @@ fun UpdateBanner(modifier: Modifier = Modifier) {
     }
 
     if (allowDialog) {
-        AlertDialog(
+        BrutDialog(
             onDismissRequest = { allowDialog = false },
             title = { Text(stringResource(R.string.update_allow_title)) },
             text = { Text(stringResource(R.string.update_allow_text)) },

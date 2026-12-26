@@ -184,6 +184,8 @@ data class Attempt(
     val goneAt: Long? = null,
     /** Ce que la page montrait au dernier echec (1.37.0) : un succes l'efface. Reste sur ce telephone, jamais sauvegarde. */
     val failure: Failure? = null,
+    /** Rien n'a ete envoye au magasin (jeu de base manquant, lu dans la bibliotheque) : le rythme de Steam n'en paie pas le prix. */
+    val untouched: Boolean = false,
 )
 
 /**
@@ -257,6 +259,8 @@ data class AccountState(
     val name: String? = null,
     /** D'ou vient le verdict : `page` quand une vraie page de magasin l'a montre (1.17.0), rien quand ce sont les cookies. */
     val via: String? = null,
+    /** La derniere relecture d'une session perdue dont les cookies disent encore « present » : une toutes les six heures au plus. */
+    val probedAt: Long? = null,
 )
 
 @Serializable

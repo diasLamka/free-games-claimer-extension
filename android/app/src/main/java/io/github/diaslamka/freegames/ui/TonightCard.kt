@@ -108,12 +108,11 @@ fun TonightCard(state: AppState, now: Long, actions: TonightActions, onOpen: (St
                     maxLines = 1,
                     modifier = Modifier.padding(end = 3.dp, bottom = 3.dp)
                         .heightIn(min = 40.dp)
-                        .brut(if (on) b.accent else Color.White, shadow = if (b.dark) Color.White else Color.Black, offset = 3.dp, border = 2.dp)
-                        .semantics { selected = on }
-                        .clickableNoRipple(role = Role.RadioButton) {
+                        .brutButton(if (on) b.accent else Color.White, shadow = if (b.dark) Color.White else Color.Black, offset = 3.dp, border = 2.dp, role = Role.RadioButton) {
                             if (t == Tonight.CALENDAR && !calendarOk) askCalendar.launch(android.Manifest.permission.READ_CALENDAR)
                             else actions.onSettings(t, p.deckOnly, p.coop)
                         }
+                        .semantics { selected = on }
                         .padding(horizontal = 10.dp, vertical = 10.dp),
                 )
             }

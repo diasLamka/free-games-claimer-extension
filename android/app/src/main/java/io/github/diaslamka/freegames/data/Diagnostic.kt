@@ -237,7 +237,7 @@ object Diagnostic {
         line("tracked: ${s.attempts.size}, failures shown: ${failures.size}")
         for ((key, a) in failures) {
             val o = s.offers[key]
-            line("- ${o?.store ?: key.substringBefore(':')} ${o?.shownTitle ?: "?"}: ${a.verdict} x${a.count}, ${age(a.lastAt, now)} ago" + (a.details?.let { " - ${Codes.redact(it).take(100)}" } ?: ""))
+            line("- ${o?.store ?: key.substringBefore(':')} ${o?.shownTitle ?: "?"}: ${a.verdict} x${a.count}, ${age(a.lastAt, now)} ago" + (a.details?.let { " - ${Codes.redact(it).take(160)}" } ?: ""))
         }
         line()
         line("== counts")

@@ -34,7 +34,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -343,7 +342,7 @@ fun SettingsScreen(
     }
 
     if (steamWarning) {
-        AlertDialog(
+        BrutDialog(
             onDismissRequest = { steamWarning = false },
             title = { Text(stringResource(R.string.steam_warning_title)) },
             text = { Text(stringResource(R.string.steam_warning_text)) },
@@ -354,7 +353,7 @@ fun SettingsScreen(
         )
     }
     if (backgroundInfo) {
-        AlertDialog(
+        BrutDialog(
             onDismissRequest = { backgroundInfo = false },
             title = { Text(stringResource(R.string.background_title)) },
             text = { Text(stringResource(R.string.background_text)) },
@@ -365,7 +364,7 @@ fun SettingsScreen(
         )
     }
     if (lastChanceInfo) {
-        AlertDialog(
+        BrutDialog(
             onDismissRequest = { lastChanceInfo = false },
             title = { Text(stringResource(R.string.last_chance_title)) },
             text = { Text(stringResource(R.string.last_chance_text)) },
@@ -376,7 +375,7 @@ fun SettingsScreen(
         )
     }
     if (clearConfirm) {
-        AlertDialog(
+        BrutDialog(
             onDismissRequest = { clearConfirm = false },
             title = { Text(stringResource(R.string.clear_sessions)) },
             text = { Text(stringResource(R.string.clear_sessions_text)) },
@@ -558,7 +557,7 @@ private fun UpdateGroup(settings: Settings, onSettings: ((Settings) -> Settings)
     }
 
     if (allowDialog) {
-        AlertDialog(
+        BrutDialog(
             onDismissRequest = { allowDialog = false },
             title = { Text(stringResource(R.string.update_allow_title)) },
             text = { Text(stringResource(R.string.update_allow_text)) },

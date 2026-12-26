@@ -32,6 +32,7 @@ import io.github.diaslamka.freegames.data.Verdicts
 import io.github.diaslamka.freegames.model.AccountState
 import io.github.diaslamka.freegames.model.Failure
 import io.github.diaslamka.freegames.model.LibraryEntry
+import io.github.diaslamka.freegames.model.Member
 import io.github.diaslamka.freegames.model.Offer
 import io.github.diaslamka.freegames.model.OracleNote
 import io.github.diaslamka.freegames.model.SourceStatus
@@ -57,7 +58,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonElement
@@ -66,7 +66,6 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import kotlin.coroutines.resume
 import io.github.diaslamka.freegames.data.runCatchingSuspend
 
 /**
@@ -135,10 +134,18 @@ class ClaimSession(
     private var lastPage: kotlinx.serialization.json.JsonObject? = null
     /** L'ordre dont on attend le verdict ; null tant qu'aucun n'est parti : rien d'une page precedente ne remplit l'attente. */
     private var orderId: String? = null
+    /** L'ordre parti, pour le renvoyer si la page se recharge (B10). */
+    private class SentOrder(val id: String, val page: String?, val at: Long, val budgetMs: Long, val teach: JsonElement) {
+        var resends = 0
+    }
+    private var sent: SentOrder? = null
     /** Ce que la page n'a pas pu charger (cadre principal), pour ne pas prendre une panne reseau pour un site tiers. */
     @Volatile private var loadError: String? = null
+    /** Le dernier essai n'a rien envoye au magasin : voir `Attempt.untouched`. */
+    private var untouched = false
     internal var pageLoad: CompletableDeferred<String>? = null
     internal var userDone: CompletableDeferred<Boolean>? = null
+    internal var evaluating: CompletableDeferred<String?>? = null
     private var mainProxy: JavaScriptReplyProxy? = null
     @Volatile private var currentUrl: String? = null
 
@@ -279,6 +286,7 @@ class ClaimSession(
         verdict?.completeExceptionally(why)
         lunaList?.completeExceptionally(why)
         pageLoad?.completeExceptionally(why)
+        evaluating?.completeExceptionally(why)
         userDone?.complete(false)
         _ui.value = _ui.value.copy(needsUser = false, teach = false)
         _pages.value += 1
@@ -317,6 +325,7 @@ class ClaimSession(
             }
             "fgc-pret" -> if (isMainFrame && piloting) {
                 mainProxy = proxy
+                resend(msg["url"].str, msg["resume"].bool == true, proxy)
                 ready?.complete(msg["url"].str.orEmpty())
             }
             "fgc-verdict" -> if (isMainFrame && piloting && acceptsVerdict(msg, orderId)) verdict?.complete(msg ?: JsonNull)
@@ -329,6 +338,28 @@ class ClaimSession(
             else -> log(Codes.redact("moteur : ${msg["type"].str} ${msg["title"].str.orEmpty()} ${msg["text"].str.orEmpty()}").take(200))
         }
     }
+
+    /**
+     * La page s'est rechargee apres l'ordre (controle qui passe seul, redirection de langue) : la nouvelle attend un ordre
+     * qui ne viendrait plus. Le meme ordre repart -- jamais si un clic d'achat a pu avoir lieu, voir [resendOrder] --, avec
+     * ce qui reste du budget et SANS `force` : forcer effacerait la memoire du moteur, donc son dernier garde-fou.
+     */
+    private fun resend(pretUrl: String?, resume: Boolean, proxy: JavaScriptReplyProxy) {
+        val o = sent ?: return
+        if (verdict?.isCompleted != false) return
+        val since = System.currentTimeMillis() - o.at
+        if (!resendOrder(o.page, pretUrl, resume, since, o.resends)) return
+        o.resends++
+        log("page rechargee : ordre renvoye (${o.resends})")
+        val text = orderMessage(o.id, o.budgetMs - since, force = false, teach = o.teach)
+        scope.launch(Dispatchers.Main) { runCatching { proxy.postMessage(text) } }
+    }
+
+    private fun orderMessage(id: String, budgetMs: Long, force: Boolean, teach: JsonElement): String = buildJsonObject {
+        put("push", buildJsonObject {
+            put("type", "fgc-reclame"); put("orderId", id); put("budgetMs", budgetMs); put("force", force); put("teach", teach)
+        })
+    }.toString()
 
     /** Ce que le moteur lit de son stockage, avec le pays choisi dans l'appli. */
     private fun storageGet(keys: JsonElement?): JsonObject {
@@ -496,8 +527,13 @@ class ClaimSession(
                     } else {
                         _ui.value = _ui.value.copy(needsUser = true, visible = true)
                         userDone = CompletableDeferred()
-                        val retry = userDone!!.await()
+                        val retry = awaitHuman(userDone!!)
                         _ui.value = _ui.value.copy(needsUser = false)
+                        // Personne : l'offre garde son motif, et le verrou est rendu au lieu d'attendre encore sur la suivante.
+                        if (retry == null) {
+                            record(offer, result.first, result.second)
+                            break
+                        }
                         if (retry) result = runOne(offer, steamDone)
                     }
                 }
@@ -510,8 +546,12 @@ class ClaimSession(
                         _ui.value = _ui.value.copy(needsUser = true, teach = true, visible = true)
                         teachAnswer = null
                         userDone = CompletableDeferred()
-                        val retry = userDone!!.await()
+                        val retry = awaitHuman(userDone!!)
                         _ui.value = _ui.value.copy(needsUser = false, teach = false)
+                        if (retry == null) {
+                            record(offer, result.first, result.second)
+                            break
+                        }
                         // Ta reponse : « deja a moi » ou « plus offert » -- l'offre est close, la question ne revient pas.
                         val reponse = teachAnswer
                         teachAnswer = null
@@ -526,12 +566,12 @@ class ClaimSession(
                         if (retry) result = runOne(offer, steamDone)
                     }
                 }
-                if (offer.store == Stores.STEAM && result.first != "steam-gate") steamDone++
+                if (offer.store == Stores.STEAM && result.first != "steam-gate" && !untouched) steamDone++
                 if (result.first == "steam-gate") continue
                 record(offer, result.first, result.second)
                 if (result.first == Verdicts.LOGIN) {
                     blocked += offer.store
-                    Notifier.login(context, offer.store, m?.name)
+                    announceLogin(offer.store, m)
                 }
                 if (result.first in Verdicts.ACQUIRED) {
                     won += offer.shownTitle
@@ -571,11 +611,11 @@ class ClaimSession(
             var next = s.copy(sources = s.sources + (LunaList.NAME to SourceStatus(now, result.ok, result.offers.size, result.error)))
             if (result.status == LunaList.Status.OK) next = next.copy(offers = LunaList.merge(s.offers, result.offers, complete = true, now = now))
             if (result.status == LunaList.Status.LOGIN) {
-                next = next.copy(accounts = next.accounts + (Stores.AMAZON to AccountState(Accounts.LOGGED_OUT, now, via = Accounts.PAGE)))
+                next = next.copy(accounts = next.accounts + (Stores.AMAZON to AccountState(Accounts.LOGGED_OUT, now, via = Accounts.CLAIM, probedAt = s.accounts[Stores.AMAZON]?.probedAt)))
             }
             next
         }
-        if (result.status == LunaList.Status.LOGIN) Notifier.login(context, Stores.AMAZON, null)
+        if (result.status == LunaList.Status.LOGIN) announceLogin(Stores.AMAZON, null)
         return result
     }
 
@@ -639,7 +679,7 @@ class ClaimSession(
         Graph.store.update { s ->
             val att = (if (count) Rules.afterVerdict(s.attempts[o.key], verdictName, details, now, unattended = headless, confirmed = confirmed) else s.attempts[o.key])
                 // Le verdict d'avant a ete garde (compte a lier) : son rapport aussi.
-                ?.let { if (count && it.verdict == verdictName) it.copy(failure = failure) else it }
+                ?.let { if (count && it.verdict == verdictName) it.copy(failure = failure, untouched = untouched) else it }
             var lib = s.library
             var accounts = s.accounts
             if (verdictName in Verdicts.ACQUIRED) {
@@ -649,15 +689,26 @@ class ClaimSession(
                     wsrc = Bargain.worthSource(o), proof = proof, proofUrl = proofUrl, alone = headless,
                 )
                 lib = lib + (Rules.libraryKeyOf(o) to entry)
-                accounts = accounts + (o.store to AccountState(Accounts.OK, now, via = Accounts.PAGE))
+                accounts = accounts + (o.store to AccountState(Accounts.OK, now, via = Accounts.PAGE, probedAt = s.accounts[o.store]?.probedAt))
             }
-            if (verdictName == Verdicts.LOGIN) accounts = accounts + (o.store to AccountState(Accounts.LOGGED_OUT, now, via = Accounts.PAGE))
-            s.copy(attempts = if (att != null) s.attempts + (o.key to att) else s.attempts, library = lib, accounts = accounts)
+            if (verdictName == Verdicts.LOGIN) accounts = accounts + (o.store to AccountState(Accounts.LOGGED_OUT, now, via = Accounts.CLAIM, probedAt = s.accounts[o.store]?.probedAt))
+            s.copy(attempts = if (att != null) s.attempts + (o.key to att) else s.attempts, library = lib, accounts = accounts,
+                // Reconnecte : une nouvelle perte se dira tout de suite.
+                reminded = if (verdictName in Verdicts.ACQUIRED) s.reminded - Rules.loginKey(o.store, null) else s.reminded)
         }
+    }
+
+    private suspend fun announceLogin(store: String, m: Member?) {
+        val now = System.currentTimeMillis()
+        val key = Rules.loginKey(store, m?.id)
+        if (!Rules.loginDue(Graph.store.value.reminded, key, now)) return
+        Graph.store.update { it.copy(reminded = it.reminded + (key to now)) }
+        Notifier.login(context, store, m?.name)
     }
 
     private suspend fun runOne(o: Offer, steamDone: Int): Pair<String, String?> = try {
         lastPage = null
+        untouched = false
         if (o.store == Stores.STEAM) claimSteam(o, steamDone) else claimWithEngine(o)
     } catch (e: kotlinx.coroutines.CancellationException) {
         throw e
@@ -679,8 +730,12 @@ class ClaimSession(
         return withTimeoutOrNull(timeoutMs) { d.await() }
     }
 
-    private suspend fun eval(js: String): String? = withContext(Dispatchers.Main) {
-        suspendCancellableCoroutine { c -> webView.evaluateJavascript(js) { if (c.isActive) c.resume(it) } }
+    /** Un script dans la page, avec une limite : une page figee ou un moteur de rendu mort ne rappellent jamais. */
+    private suspend fun eval(js: String): String? {
+        val d = CompletableDeferred<String?>()
+        evaluating = d
+        withContext(Dispatchers.Main) { webView.evaluateJavascript(js) { d.complete(it) } }
+        return awaitEval(d)
     }
 
     /* ---------------------------------------- Epic, GOG, Amazon : le moteur */
@@ -694,6 +749,7 @@ class ClaimSession(
         }
         piloting = true
         orderId = null
+        sent = null
         ready = CompletableDeferred()
         verdict = CompletableDeferred()
         _ui.value = _ui.value.copy(step = STEP_OPEN)
@@ -705,12 +761,12 @@ class ClaimSession(
         val budget = if (headless) HEADLESS_BUDGET_MS else BUDGET_MS
         val id = java.util.UUID.randomUUID().toString().take(8)
         orderId = id
-        val order = buildJsonObject { put("push", buildJsonObject { put("type", "fgc-reclame"); put("orderId", id); put("budgetMs", budget); put("force", forced)
-            // Devant l'ecran : demander tout de suite -- UNE fois par offre (1.24.0), sauf si c'est toi qui as touche
-            // « Recuperer » sur elle ; en fond : jamais (personne pour cliquer).
-            val dejaDemande = Rules.alreadyAsked(Graph.store.value.attempts[o.key]) && o.key !in targeted
-            if (headless || dejaDemande) put("teach", false) else put("teach", "now")
-        }) }.toString()
+        // Devant l'ecran : demander tout de suite -- UNE fois par offre (1.24.0), sauf si c'est toi qui as touche
+        // « Recuperer » sur elle ; en fond : jamais (personne pour cliquer).
+        val dejaDemande = Rules.alreadyAsked(Graph.store.value.attempts[o.key]) && o.key !in targeted
+        val teach = if (headless || dejaDemande) JsonPrimitive(false) else JsonPrimitive("now")
+        val order = orderMessage(id, budget, forced, teach)
+        sent = SentOrder(id, pret, System.currentTimeMillis(), budget, teach)
         withContext(Dispatchers.Main) { mainProxy?.postMessage(order) }
         val v = withTimeoutOrNull(budget + 10_000) { verdict!!.await() }
             ?: return Verdicts.FAILURE to "aucun verdict en ${budget / 1000} s"
@@ -725,43 +781,27 @@ class ClaimSession(
     private suspend fun ownership(now: Long): Pair<String, Pair<Set<String>, Set<String>>?> = try {
         val r = Graph.http.get("${SteamSource.OWNED_URL}?t=$now", withCookies = true)
         val owned = if (r.ok) SteamSource.parseOwned(r.body) else null
-        when {
-            owned == null -> "error" to null
-            owned.first.isEmpty() && owned.second.isEmpty() -> "logged_out" to null
-            else -> "ok" to owned
-        }
+        ownershipStatus(owned).let { it to owned.takeIf { _ -> it == "ok" } }
     } catch (e: kotlinx.coroutines.CancellationException) {
         throw e
     } catch (_: Exception) {
         "error" to null
     }
 
-    /**
-     * Lent a dessein, comme watch/steam-claim.js (steamGate) : une par
-     * passage, vingt minutes d'ecart, six par jour au plus.
-     */
-    private fun steamGate(now: Long, doneThisRun: Int): String? {
-        if (doneThisRun >= 1) return "une recuperation Steam par passage"
-        val recent = Graph.store.value.let { s ->
-            s.attempts.filterKeys { k -> s.offers[k]?.store == Stores.STEAM }.values.map { it.lastAt }.filter { now - it < 24 * 3_600_000L }
-        }
-        val last = recent.maxOrNull()
-        if (last != null && now - last < 20 * 60_000L) return "derniere recuperation Steam il y a ${(now - last) / 60_000} min"
-        if (recent.size >= 6) return "${recent.size} recuperations Steam en 24 h"
-        return null
-    }
-
     private suspend fun claimSteam(o: Offer, doneThisRun: Int): Pair<String, String?> {
         val now = System.currentTimeMillis()
         val pkg = o.packageId ?: return Verdicts.FAILURE to "paquet Steam inconnu"
         val appid = o.storeId ?: return Verdicts.FAILURE to "application Steam inconnue"
-        steamGate(now, doneThisRun)?.let { return "steam-gate" to it }
+        Rules.steamGate(Graph.store.value, now, doneThisRun)?.let { return "steam-gate" to it }
 
-        val (status, owned) = ownership(now)
-        if (status == "logged_out") return Verdicts.LOGIN to "Steam demande la connexion"
+        val (_, owned) = ownership(now)
         if (owned != null && (pkg in owned.second || appid in owned.first)) return Verdicts.CLAIMED to "deja dans la bibliotheque Steam"
         val base = o.parentAppid
-        if (base != null && owned != null && base !in owned.first) return Verdicts.NEEDS_BASE to base
+        if (base != null && owned != null && base !in owned.first) {
+            // Rien n'a ete envoye a Steam : ni le rythme ni le plafond n'en paient le prix.
+            untouched = true
+            return Verdicts.NEEDS_BASE to base
+        }
 
         piloting = false
         _ui.value = _ui.value.copy(step = STEP_OPEN)
@@ -784,13 +824,21 @@ class ClaimSession(
             }
         }
         nextLoad(25_000)
+        var readable = false
         repeat(3) { i ->
             delay(2_000L * (i + 1))
             val (_, after) = ownership(System.currentTimeMillis())
+            if (after != null) readable = true
             if (after != null && pkg in after.second) return Verdicts.CLAIMED to null
         }
         val motif = eval("(function(){\n$steamModule\nreturn steamErrorText();\n})()")?.let { parseJson(it).str }.orEmpty()
         if (Regex("base (product|game)", RegexOption.IGNORE_CASE).containsMatchIn(motif)) return Verdicts.NEEDS_BASE to motif
+        // La bibliotheque n'a rien montre : on relit la fiche A BLANC (rien n'est clique), comme watch/claim.js.
+        load("https://store.steampowered.com/app/$appid/?l=english")
+        val second = parseJson(eval("(function(){\n$steamModule\nreturn steamPageStep(${JSON.encodeToString(JsonPrimitive.serializer(), JsonPrimitive(pkg))}, true);\n})()"))
+        if (second["ok"].bool == false && second["reason"].str == "deja-possede") return Verdicts.CLAIMED to "confirme par la page"
+        // Ni la bibliotheque ni la page n'ont repondu : ni succes, ni echec.
+        if (!readable && motif.isEmpty() && second["ok"].bool != true) return Verdicts.UNDETERMINED to "envoye, resultat invisible"
         return Verdicts.FAILURE to (if (motif.isNotEmpty()) "Steam : $motif" else "la bibliotheque ne montre pas le paquet")
     }
 
@@ -808,6 +856,9 @@ class ClaimSession(
         const val LIST_WAIT_MS = 75_000L
         const val READY_WAIT_MS = 60_000L
         const val BUDGET_MS = 5 * 60_000L
+        /** Un humain qui ne vient pas ne garde pas le verrou. */
+        const val HUMAN_WAIT_MS = 30 * 60_000L
+        const val EVAL_WAIT_MS = 15_000L
         /** Le fond a dix minutes en tout (WorkManager) : un jeu en prend quatre au plus. */
         const val HEADLESS_BUDGET_MS = 4 * 60_000L
         /** Apres trois minutes, le fond n'entame plus de jeu : le reste passe au tour suivant. */
@@ -837,6 +888,35 @@ class ClaimSession(
             if (Titles.storeFromUrl(landed) in Stores.ENGINE) return silent
             return Verdicts.OUT_OF_SCOPE to landed
         }
+
+        internal fun ownershipStatus(owned: Pair<Set<String>, Set<String>>?): String = when {
+            owned == null -> "error"
+            // Des listes vides ne prouvent pas une session perdue (watch/claim.js, 2.22.2) : on ne sait pas, la page tranchera.
+            owned.first.isEmpty() && owned.second.isEmpty() -> "error"
+            else -> "ok"
+        }
+
+        internal fun resendOrder(orderPage: String?, pretUrl: String?, resume: Boolean, sinceMs: Long, resends: Int): Boolean {
+            // La regle de watch/claim.js (orderLost) : un moteur qui reprend seul (`resume`) ferait tourner l'ordre deux fois ;
+            // passe quinze secondes, un achat a pu etre clique ; la fiche d'un autre jeu ferait attribuer son verdict a l'offre.
+            if (resume || resends >= MAX_RESENDS || sinceMs > RESEND_WINDOW_MS) return false
+            val page = pageOf(orderPage) ?: return false
+            return page == pageOf(pretUrl)
+        }
+
+        /** L'hote et la fin de l'adresse : « /p/jeu » et « /fr/p/jeu » sont la meme fiche. */
+        private fun pageOf(url: String?): Pair<String, String>? {
+            val u = runCatching { java.net.URI(url ?: return null) }.getOrNull() ?: return null
+            val host = u.host?.lowercase() ?: return null
+            return host to (u.path.orEmpty().split('/').lastOrNull { it.isNotEmpty() } ?: "")
+        }
+
+        const val MAX_RESENDS = 2
+        const val RESEND_WINDOW_MS = 15_000L
+
+        internal suspend fun awaitHuman(done: CompletableDeferred<Boolean>, timeoutMs: Long = HUMAN_WAIT_MS): Boolean? = withTimeoutOrNull(timeoutMs) { done.await() }
+
+        internal suspend fun awaitEval(done: CompletableDeferred<String?>, timeoutMs: Long = EVAL_WAIT_MS): String? = withTimeoutOrNull(timeoutMs) { done.await() }
 
         /** Les pages ou le moteur est injecte : celles de l'extension (manifest.json). */
         val ORIGINS = setOf(

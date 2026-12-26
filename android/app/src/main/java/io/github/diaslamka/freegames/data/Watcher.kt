@@ -117,7 +117,10 @@ object Watcher {
         val accounts = Accounts.STORES.associateWith { store ->
             val first = Accounts.check(store, st.country, now)
             // Un « non » des cookies ou de l'API n'est cru qu'apres la page (1.17.0) : voir claim/SessionProbe.kt.
-            runCatchingSuspend { SessionProbe.confirm(context, store, st.country, first, Graph.store.value.accounts[store], now) }.getOrDefault(first)
+            val prev = Graph.store.value.accounts[store]
+            runCatchingSuspend { SessionProbe.confirm(context, store, st.country, first, prev, now) }
+                // La page n'a pas pu etre lue : des cookies « presents » n'effacent pas une session declaree perdue.
+                .getOrDefault(if (first.first.status == Accounts.PRESENT && prev?.status == Accounts.LOGGED_OUT) prev to null else first)
         }
 
         // Tout le reste du passage : l'annonce et l'enrichissement.
@@ -134,9 +137,9 @@ object Watcher {
                 upcoming = upcoming,
                 steamOwned = steamOwned,
                 accounts = s.accounts + accounts.mapValues { (k, v) ->
-                    // Une session « presente » ne vaut pas mieux qu'un verdict de connexion recent.
+                    // Une recuperation a pu trouver la session perdue pendant que les sources se lisaient : son constat est le plus neuf.
                     val prev = s.accounts[k]
-                    if (v.first.status == Accounts.PRESENT && prev?.status == Accounts.LOGGED_OUT && now - prev.checkedAt < DAY_MS) prev else v.first
+                    if (prev?.status == Accounts.LOGGED_OUT && prev.checkedAt > now) prev else v.first
                 },
                 sources = s.sources + results.associate { it.name to SourceStatus(now, it.ok, it.offers.size, it.errors.firstOrNull()) },
                 lastCheck = now,

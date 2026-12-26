@@ -24,6 +24,9 @@ object Accounts {
     /** `AccountState.via` : le verdict vient d'une vraie page du magasin, pas d'une lecture de cookies. */
     const val PAGE = "page"
 
+    /** `AccountState.via` : une recuperation (ou la liste Luna) a trouve la session perdue -- relue au passage suivant, une fois. */
+    const val CLAIM = "claim"
+
     val STORES = listOf(Stores.EPIC, Stores.GOG, Stores.AMAZON, Stores.STEAM)
 
     fun loginUrl(store: String, country: String?): String = when (store) {

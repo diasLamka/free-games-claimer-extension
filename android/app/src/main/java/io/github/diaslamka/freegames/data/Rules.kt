@@ -62,7 +62,7 @@ object Verdicts {
     /** Quinze minutes, une heure, quatre heures, douze heures ; cinq essais au plus. */
     val BACKOFF_MS = listOf(15 * 60_000L, 60 * 60_000L, 4 * 3_600_000L, 12 * 3_600_000L)
     const val MAX_ATTEMPTS = 5
-    const val WAITING_RECHECK_MS = 12 * 3_600_000L
+    const val WAITING_RECHECK_MS = 24 * 3_600_000L
 
     fun nextAttemptAt(attempts: Int, now: Long): Long? {
         if (attempts >= MAX_ATTEMPTS) return null
@@ -154,7 +154,8 @@ object Rules {
                 if (o.key in force) return@filter true
                 val a = s.attempts[o.key] ?: return@filter true
                 if (a.verdict in Verdicts.FINAL || a.verdict in Verdicts.WAITING_CODE) return@filter false
-                if (a.count >= Verdicts.MAX_ATTEMPTS) return@filter false
+                // Le jeu de base s'achete hors de l'appli : cette attente-la n'est jamais abandonnee.
+                if (a.count >= Verdicts.MAX_ATTEMPTS && a.verdict != Verdicts.NEEDS_BASE) return@filter false
                 a.nextAt == null || a.nextAt <= now
             }
             .sortedWith(compareBy<Offer> { it.end ?: Long.MAX_VALUE }.thenBy { it.title })
@@ -168,7 +169,7 @@ object Rules {
         if (prev != null && prev.verdict == Verdicts.LINK_ACCOUNT && prev.nextAt != null && now < prev.nextAt && Verdicts.isGeneric(verdict, details)) {
             return prev.copy(lastAt = now)
         }
-        val count = (prev?.count ?: 0) + if (verdict in Verdicts.HUMAN || verdict in Verdicts.WAITING_CODE) 0 else 1
+        val count = (prev?.count ?: 0) + if (verdict in Verdicts.HUMAN || verdict in Verdicts.WAITING_CODE || verdict == Verdicts.NEEDS_BASE) 0 else 1
         val asks = (prev?.asks ?: 0) + if (verdict == Verdicts.TEACH) 1 else 0
         // « Rien a prendre » : un premier constat se reverifie, le second -- espace de GONE_CONFIRM_MS -- clot l'offre.
         val gone = verdict == Verdicts.GONE
@@ -196,6 +197,24 @@ object Rules {
             lastAt = now, verdict = verdict, details = details, nextAt = next, asks = asks, goneAt = goneAt,
         )
     }
+
+    /**
+     * Lent a dessein, comme watch/steam-claim.js (steamGate) : une par passage, vingt minutes d'ecart, six par jour au plus.
+     * Rend pourquoi on attend, ou null.
+     */
+    fun steamGate(s: AppState, now: Long, doneThisRun: Int): String? {
+        if (doneThisRun >= 1) return "une recuperation Steam par passage"
+        val recent = s.attempts.filter { s.offers[it.key]?.store == Stores.STEAM && !it.value.untouched }.values.map { it.lastAt }.filter { now - it < 24 * 3_600_000L }
+        val last = recent.maxOrNull()
+        if (last != null && now - last < 20 * 60_000L) return "derniere recuperation Steam il y a ${(now - last) / 60_000} min"
+        if (recent.size >= 6) return "${recent.size} recuperations Steam en 24 h"
+        return null
+    }
+
+    /** Une session perdue se dit une fois par jour, par magasin et par proche : elle est relue plus souvent qu'elle ne s'annonce. */
+    fun loginKey(store: String, member: String?): String = "login|$store|${member.orEmpty()}"
+    fun loginDue(reminded: Map<String, Long>, key: String, now: Long): Boolean = reminded[key]?.let { now - it >= LOGIN_REMIND_MS } ?: true
+    private const val LOGIN_REMIND_MS = 24 * 3_600_000L
 
     /** La cle de la memoire « deja a toi » : le magasin et le titre normalise, comme ownedKeys de l'extension. */
     fun dejaKey(store: String, title: String?): String? {

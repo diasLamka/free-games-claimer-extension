@@ -37,6 +37,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -149,6 +150,12 @@ fun GamesScreen(
     // Les listes sont recalculees quand l'etat, l'heure, le filtre ou la recherche changent -- pas a chaque recomposition
     // (la veille, une recuperation en cours, un onglet qu'on ouvre).
     val view = remember(state, now, filter, query) { gamesView(state, now, filter, query) }
+    // Le tampon frappe quand un jeu devient « recupere » pendant qu'on regarde (voir StampEvents).
+    val stamps = remember { StampEvents() }
+    remember(state.offers, state.library) {
+        val claimed = state.offers.values.filter { o -> Rules.claimedEntry(o, state.library)?.let { (stampKindOf(it.status) ?: StampKind.CLAIMED) == StampKind.CLAIMED } == true }
+        stamps.update(state.offers.keys, claimed.mapTo(mutableSetOf()) { it.key })
+    }
     val pc = view.pc
     val mobile = view.mobile
     val fab = view.fab
@@ -165,6 +172,7 @@ fun GamesScreen(
             SquareButton(Icons.Rounded.Refresh, stringResource(R.string.refresh), onRefresh, enabled = !refreshing)
         }
         if (searching) BrutField(query, { query = it }, stringResource(R.string.search_hint), Modifier.padding(horizontal = 14.dp).padding(bottom = 8.dp))
+        CompositionLocalProvider(LocalStampEvents provides stamps) {
         PullToRefreshBox(isRefreshing = refreshing, onRefresh = onRefresh, modifier = Modifier.fillMaxSize()) {
           BoxWithConstraints(Modifier.fillMaxSize()) {
             // Grandes tuiles : une colonne au telephone, deux sur un pliable ou en paysage, trois sur une tablette.
@@ -202,7 +210,7 @@ fun GamesScreen(
                 }
                 val next = pc.filter { it.end != null && it.end > now && it.end - now < 8 * 86_400_000L }.minByOrNull { it.end!! }
                 if (next != null) item("timecode", span = full) {
-                    Timecode(next.end!!, next.shownTitle, stringResource(R.string.timecode_label), { d -> context.getString(R.string.timecode_days, d.toInt()) })
+                    Timecode(next.end!!, next.shownTitle, stringResource(R.string.timecode_label), { d -> context.getString(R.string.timecode_days, d.toInt()) }, { h -> context.getString(R.string.left_hours, h).uppercase() })
                 }
                 // Plus aucun bouton de recuperation sur l'accueil (1.26.0) : l'appli recupere a l'ouverture et en fond ;
                 // « Recuperer maintenant » vit dans Reglages > Recuperation, et dans la notification.
@@ -225,9 +233,8 @@ fun GamesScreen(
                             val ink = if (on && !b.dark) b.accent else Color.Black
                             val logo = storeLogo(f)
                             val chip = Modifier.padding(end = 3.dp, bottom = 3.dp)
-                                .brut(if (on) (if (b.dark) b.accent else Color.Black) else Color.White, shadow = if (on) null else (if (b.dark) b.accent else Color.Black), offset = 3.dp)
+                                .brutButton(if (on) (if (b.dark) b.accent else Color.Black) else Color.White, shadow = if (on) null else (if (b.dark) b.accent else Color.Black), offset = 3.dp, role = Role.Tab) { filter = f }
                                 .semantics { selected = on }
-                                .clickableNoRipple(role = Role.Tab) { filter = f }
                                 .padding(horizontal = 12.dp, vertical = 8.dp)
                             // Le logo du magasin quand on l'a (1.33.0), son nom sinon.
                             if (logo != null) {
@@ -281,6 +288,7 @@ fun GamesScreen(
                 item("status", span = full) { SourcesLine(state, now) }
             }
           }
+        }
         }
     }
 }

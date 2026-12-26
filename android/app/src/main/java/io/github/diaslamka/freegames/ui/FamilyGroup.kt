@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -84,9 +83,8 @@ fun FamilyGroup(state: AppState, supported: Boolean, actions: FamilyActions) {
                             style = MaterialTheme.typography.labelLarge,
                             color = if (ok) Color.Black else Color.White,
                             modifier = Modifier.padding(end = 3.dp, bottom = 3.dp).heightIn(min = 40.dp)
-                                .brut(if (ok) b.accent else Color.Black, shadow = Color.Black, offset = 3.dp, border = 2.dp)
+                                .brutButton(if (ok) b.accent else Color.Black, shadow = Color.Black, offset = 3.dp, border = 2.dp) { actions.onLogin(m.id, store) }
                                 .semantics { contentDescription = "${Stores.label(store)} : ${m.name}, " + (if (ok) signedIn else notSignedIn) }
-                                .clickableNoRipple { actions.onLogin(m.id, store) }
                                 .padding(horizontal = 10.dp, vertical = 10.dp),
                         )
                     }
@@ -109,7 +107,7 @@ fun FamilyGroup(state: AppState, supported: Boolean, actions: FamilyActions) {
         if (state.family.size >= 2) BrutButton(stringResource(R.string.family_claim_all), { actions.onClaim(null) })
     }
     removing?.let { m ->
-        AlertDialog(
+        BrutDialog(
             onDismissRequest = { removing = null },
             title = { Text(stringResource(R.string.family_remove_title, m.name)) },
             text = { Text(stringResource(R.string.family_remove_text)) },

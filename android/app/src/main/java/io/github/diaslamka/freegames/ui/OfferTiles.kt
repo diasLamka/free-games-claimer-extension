@@ -121,8 +121,9 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
     val context = LocalContext.current
     val b = LocalBrut.current
     val l = Look(o, state, now)
+    val coup = rememberStrike(o.key, l.stamp == StampKind.CLAIMED)
 
-    Column(modifier.fillMaxWidth().padding(end = 6.dp, bottom = 6.dp).ticket(coverTicket(), Color.White, b.shadow, 6.dp).opens(l.url, onOpen)) {
+    Column(modifier.fillMaxWidth().strikeShock(coup).padding(end = 6.dp, bottom = 6.dp).ticket(coverTicket(), Color.White, b.shadow, 6.dp).opens(l.url, onOpen)) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
             Cover(o.image, o.shownTitle, o.store, Modifier.fillMaxSize(), letterSize = 64)
             CoverTags(l)
@@ -135,7 +136,7 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
-            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 16.dp)) }
+            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 16.dp).stampStrike(coup)) }
         }
         Perforation()
         Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -174,11 +175,12 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
 fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
     val b = LocalBrut.current
     val l = Look(o, state, now)
-    Column(modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).opens(l.url, onOpen)) {
+    val coup = rememberStrike(o.key, l.stamp == StampKind.CLAIMED)
+    Column(modifier.fillMaxWidth().strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).opens(l.url, onOpen)) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
             Cover(o.image, o.shownTitle, o.store, Modifier.fillMaxSize(), letterSize = 40)
             CoverTags(l, compact = true)
-            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 8.dp, bottom = 8.dp), small = true) }
+            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 8.dp, bottom = 8.dp).stampStrike(coup), small = true) }
         }
         Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.heightIn(min = 40.dp))
@@ -195,13 +197,14 @@ fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mod
     val context = LocalContext.current
     val b = LocalBrut.current
     val l = Look(o, state, now)
+    val coup = rememberStrike(o.key, l.stamp == StampKind.CLAIMED)
     Row(
-        modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).padding(8.dp).opens(l.url, onOpen),
+        modifier.fillMaxWidth().strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).padding(8.dp).opens(l.url, onOpen),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box {
             Cover(o.image, o.shownTitle, o.store, Modifier.width(96.dp).height(54.dp), letterSize = 20)
-            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 3.dp, bottom = 3.dp), small = true) }
+            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 3.dp, bottom = 3.dp).stampStrike(coup), small = true) }
         }
         Column(Modifier.weight(1f).padding(horizontal = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -231,8 +234,7 @@ fun TilePicker(selected: String, onPick: (String) -> Unit, modifier: Modifier = 
             val (icon, label) = tileLook(t)
             Box(
                 Modifier.padding(end = 3.dp, bottom = 3.dp).size(40.dp)
-                    .brut(if (on) b.ink else Color.White, shadow = if (on) null else (if (b.dark) b.accent else Color.Black), offset = 3.dp, border = 2.dp)
-                    .clickableNoRipple(Role.RadioButton) { onPick(t) }
+                    .brutButton(if (on) b.ink else Color.White, shadow = if (on) null else (if (b.dark) b.accent else Color.Black), offset = 3.dp, border = 2.dp, role = Role.RadioButton) { onPick(t) }
                     .semantics { contentDescription = label; this.selected = on },
                 contentAlignment = Alignment.Center,
             ) { Icon(icon, null, tint = if (on) b.base else Color.Black, modifier = Modifier.size(22.dp)) }

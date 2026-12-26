@@ -220,31 +220,40 @@ fun KindStamp(kind: StampKind, modifier: Modifier = Modifier, small: Boolean = f
     )
 }
 
-/** « 18:32:07 », ou « 2J 23:59:59 » au-dela d'un jour. */
-fun timecodeText(ms: Long, daysLabel: (Long) -> String): String {
+private const val HOUR_MS = 3_600_000L
+
+/** « 00:32:07 » sous une heure, « 18 H 32 » au-dela, « 2J 23 H 59 » au-dela d'un jour : des secondes a trois jours de la fin ne disent rien. */
+fun timecodeText(ms: Long, daysLabel: (Long) -> String, hoursLabel: (Long) -> String): String {
     val s = (ms / 1000).coerceAtLeast(0)
+    val two = { v: Long -> v.toString().padStart(2, '0') }
+    if (s < 3600) return "00:${two(s / 60)}:${two(s % 60)}"
     val d = s / 86_400
-    val hms = listOf((s % 86_400) / 3600, (s % 3600) / 60, s % 60).joinToString(":") { it.toString().padStart(2, '0') }
-    return if (d > 0) "${daysLabel(d)} $hms" else hms
+    val hm = "${hoursLabel((s % 86_400) / 3600)} ${two((s % 3600) / 60)}"
+    return if (d > 0) "${daysLabel(d)} $hm" else hm
 }
 
+/** Dans combien de temps le texte changera : la seconde sous une heure, sinon la minute suivante. */
+fun timecodeWait(ms: Long): Long = if (ms < HOUR_MS) ms.coerceAtLeast(0) % 1000 + 1 else ms % 60_000 + 1
+
 /**
- * La prochaine fin d'offre, en chiffres qui defilent. Une bande noire, les
- * chiffres en jaune ; l'horloge ne vit que tant que la bande est a l'ecran.
+ * La prochaine fin d'offre, en chiffres. Une bande noire, les chiffres en jaune ;
+ * l'horloge ne vit que tant que la bande est a l'ecran, et ne bat la seconde que
+ * dans la derniere heure.
  */
 @Composable
-fun Timecode(end: Long, title: String, label: String, daysLabel: (Long) -> String, modifier: Modifier = Modifier) {
+fun Timecode(end: Long, title: String, label: String, daysLabel: (Long) -> String, hoursLabel: (Long) -> String, modifier: Modifier = Modifier) {
     val b = LocalBrut.current
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(end) {
         while (true) {
             now = System.currentTimeMillis()
-            delay(1000 - now % 1000)
+            if (now >= end) break
+            delay(timecodeWait(end - now))
         }
     }
     val reste = end - now
     if (reste <= 0) return
-    val text = timecodeText(reste, daysLabel)
+    val text = timecodeText(reste, daysLabel, hoursLabel)
     Row(
         modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp)
             .drawBehind { translate(5.dp.toPx(), 5.dp.toPx()) { drawRect(b.accent) } }

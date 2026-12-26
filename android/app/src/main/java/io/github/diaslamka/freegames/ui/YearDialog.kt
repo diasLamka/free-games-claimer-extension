@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -87,7 +86,7 @@ fun YearDialog(state: AppState, onDismiss: () -> Unit) {
     val cur = Countries.of(state.settings.country).currency
     val recap = remember(state.library, state.ratings, state.rates, year) { Year.recap(state, year, cur) }
     val bmp = remember(recap) { if (recap.count > 0) YearCard.draw(context, yearTexts(context, recap)) else null }
-    AlertDialog(
+    BrutDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.year_button)) },
         text = {

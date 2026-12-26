@@ -238,9 +238,8 @@ private fun FilterChip(label: String, on: Boolean, onClick: () -> Unit) {
         style = MaterialTheme.typography.labelLarge,
         color = if (on && !b.dark) b.accent else Color.Black,
         modifier = Modifier.padding(end = 3.dp, bottom = 3.dp)
-            .brut(if (on) (if (b.dark) b.accent else Color.Black) else Color.White, shadow = if (on) null else (if (b.dark) b.accent else Color.Black), offset = 3.dp)
+            .brutButton(if (on) (if (b.dark) b.accent else Color.Black) else Color.White, shadow = if (on) null else (if (b.dark) b.accent else Color.Black), offset = 3.dp, role = androidx.compose.ui.semantics.Role.Tab, onClick = onClick)
             .semantics { selected = on }
-            .clickableNoRipple(role = androidx.compose.ui.semantics.Role.Tab, onClick = onClick)
             .minTouchTarget()
             .padding(horizontal = 12.dp, vertical = 8.dp),
     )

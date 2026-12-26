@@ -114,7 +114,7 @@ fun RecoveryScreen(
                     val verdict = item.attempt?.verdict.orEmpty()
                     RecoveryRow(
                         item.offer,
-                        support = verdictText(verdict, null),
+                        support = verdictText(verdict, item.attempt?.details),
                         action = stringResource(if (verdict == Verdicts.LOGIN) R.string.rec_sign_in else R.string.help_finish), enabled = !claiming,
                         extra = if (item.attempt?.failure != null) stringResource(R.string.rec_report) else null, onExtra = { reportOf = item },
                     ) { if (verdict == Verdicts.LOGIN) onAccounts() else onClaim(setOf(item.offer.key)) }
@@ -128,8 +128,8 @@ fun RecoveryScreen(
                     RecoveryRow(
                         item.offer,
                         support = listOfNotNull(
-                            a?.verdict?.let { verdictText(it, null) },
-                            item.retryAt?.let { stringResource(R.string.rec_retry_in, Fmt.left(context, it, now), (a?.count ?: 0) + 1, Verdicts.MAX_ATTEMPTS) },
+                            a?.verdict?.let { verdictText(it, a.details) },
+                            item.retryAt?.let { stringResource(R.string.rec_retry_in, Fmt.left(context, it, now), minOf((a?.count ?: 0) + 1, Verdicts.MAX_ATTEMPTS), Verdicts.MAX_ATTEMPTS) },
                         ).joinToString(" / "),
                         action = stringResource(R.string.rec_retry_now), enabled = !claiming,
                         extra = if (a?.failure != null) stringResource(R.string.rec_report) else null, onExtra = { reportOf = item },
@@ -166,7 +166,7 @@ fun RecoveryScreen(
     proofOf?.let { ProofDialog(it, onOpen, onDismiss = { proofOf = null }) }
     reportOf?.let { ReportDialog(it, now, onDismiss = { reportOf = null }) }
     doneCode?.let { p ->
-        androidx.compose.material3.AlertDialog(
+        BrutDialog(
             onDismissRequest = { doneCode = null },
             title = { Text(p.title) },
             text = { Text(stringResource(R.string.codes_done_confirm)) },
@@ -263,7 +263,7 @@ private fun ReportDialog(item: Recovery.Item, now: Long, onDismiss: () -> Unit) 
     val image = remember(item.attempt?.failure?.shot) {
         Proofs.file(Proofs.failDir(context), item.attempt?.failure?.shot)?.let { f -> android.graphics.BitmapFactory.decodeFile(f.path)?.asImageBitmap() }
     }
-    androidx.compose.material3.AlertDialog(
+    BrutDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.rec_report_title)) },
         text = {
@@ -379,7 +379,7 @@ private fun ProofRow(e: LibraryEntry, onOpen: (String) -> Unit, onProof: (Librar
 /** La simulation : ce que « Tout recuperer » ferait maintenant, dans l'ordre, sans rien ouvrir ni cliquer. */
 @Composable
 private fun SimulationDialog(sim: Recovery.Simulation, now: Long, onDismiss: () -> Unit) {
-    androidx.compose.material3.AlertDialog(
+    BrutDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.rec_sim_title)) },
         text = {
@@ -413,7 +413,7 @@ private fun ProofDialog(e: LibraryEntry, onOpen: (String) -> Unit, onDismiss: ()
     val image = remember(e.proof) {
         Proofs.file(Proofs.dir(context), e.proof)?.let { f -> android.graphics.BitmapFactory.decodeFile(f.path)?.asImageBitmap() }
     }
-    androidx.compose.material3.AlertDialog(
+    BrutDialog(
         onDismissRequest = onDismiss,
         title = { Text(e.title ?: e.id) },
         text = {

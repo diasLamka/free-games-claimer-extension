@@ -52,7 +52,7 @@ class RulesTest {
         assertEquals(1, login.count)
         assertNull(login.nextAt)
         assertNull(Rules.afterVerdict(a1, Verdicts.CLAIMED, null, now).nextAt)
-        assertEquals(now + 12 * 3_600_000L, Rules.afterVerdict(null, Verdicts.NEEDS_BASE, "1", now).nextAt)
+        assertEquals(now + 24 * 3_600_000L, Rules.afterVerdict(null, Verdicts.NEEDS_BASE, "1", now).nextAt)
     }
 
     @Test

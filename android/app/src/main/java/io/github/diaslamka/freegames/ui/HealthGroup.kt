@@ -39,7 +39,6 @@ import io.github.diaslamka.freegames.data.PassLog
 import io.github.diaslamka.freegames.model.PassRecord
 import io.github.diaslamka.freegames.notify.Watchdog
 import io.github.diaslamka.freegames.data.Restrictions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -194,7 +193,7 @@ private fun LimitsGuide(maker: Restrictions.Maker, manufacturer: String, onAppSe
             Restrictions.Maker.OTHER -> R.string.guide_other
         },
     )
-    AlertDialog(
+    BrutDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.health_guide_title)) },
         text = {

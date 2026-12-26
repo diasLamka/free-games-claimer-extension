@@ -35,7 +35,10 @@ import kotlinx.coroutines.withTimeoutOrNull
  *   - une page qui ne dit rien (defi anti-robot, page inattendue) laisse
  *     « inconnu », jamais « deconnecte » a quelqu'un qui etait connecte ;
  *   - une session deja declaree perdue PAR UNE PAGE n'est pas re-verifiee avant
- *     six heures : pas de page de magasin chargee pour un compte qui n'existe pas.
+ *     six heures : pas de page de magasin chargee pour un compte qui n'existe pas ;
+ *   - des cookies qui disent « present » ne sont pas crus tout de suite contre une
+ *     page : elle est relue apres six heures (au passage suivant si le constat
+ *     vient d'une recuperation), et jamais plus d'une fois en six heures.
  */
 object SessionProbe {
     /** Une session declaree perdue par une page n'est pas revue avant. */
@@ -55,13 +58,19 @@ object SessionProbe {
         land: suspend (String, Long) -> Pair<String?, String?>,
         recheck: suspend () -> Pair<AccountState, Set<String>?>,
     ): Pair<AccountState, Set<String>?> {
-        val url = Accounts.pageUrl(store) ?: return first
         val (state, _) = first
+        val lost = prev?.takeIf { it.status == Accounts.LOGGED_OUT }
+        // Des cookies « presents » contre une session declaree perdue : ni l'un ni l'autre ne fait foi, on relit -- avec mesure.
+        if (state.status == Accounts.PRESENT && lost != null) return reread(store, state, lost, now, busy, land)
         // Un oui est un oui ; et Epic « present » (cookies) n'est pas un non.
-        if (state.status == Accounts.OK || state.status == Accounts.PRESENT) return first
+        if (state.status == Accounts.OK || state.status == Accounts.PRESENT) return state.copy(probedAt = prev?.probedAt) to first.second
+        val url = Accounts.pageUrl(store) ?: return first
         val wasGood = prev?.status == Accounts.OK || prev?.status == Accounts.PRESENT
         // Deja perdue, page a l'appui, il y a peu : on ne recharge pas le magasin pour rien.
-        if (prev != null && prev.status == Accounts.LOGGED_OUT && prev.via == Accounts.PAGE && now - prev.checkedAt < RECHECK_MS) return prev to null
+        if (lost != null && lost.via == Accounts.PAGE && now - lost.checkedAt < RECHECK_MS) return lost to null
+        if (lost != null && lost.via == Accounts.CLAIM && lost.probedAt != null && now - lost.probedAt < RECHECK_MS) return lost to null
+        // Ce qui borne la relecture suivante : le moment de celle-ci quand le constat venait d'une recuperation.
+        val probed = if (lost?.via == Accounts.CLAIM) now else prev?.probedAt
         // Un telechargement en cours (une recuperation) apportera sa propre preuve ; en attendant, on ne condamne pas.
         if (busy) return (if (wasGood) prev!!.copy(status = Accounts.UNKNOWN, via = null) else state) to null
 
@@ -70,12 +79,29 @@ object SessionProbe {
             Accounts.OK -> {
                 // La page a renouvele les jetons : Steam peut maintenant dire ce qu'il possede.
                 val again = if (store == Stores.STEAM) recheck() else null
-                if (again != null && again.first.status == Accounts.OK) again.first.copy(via = Accounts.PAGE) to again.second
-                else AccountState(Accounts.OK, now, via = Accounts.PAGE) to null
+                if (again != null && again.first.status == Accounts.OK) again.first.copy(via = Accounts.PAGE, probedAt = probed) to again.second
+                else AccountState(Accounts.OK, now, via = Accounts.PAGE, probedAt = probed) to null
             }
-            Accounts.LOGGED_OUT -> AccountState(Accounts.LOGGED_OUT, now, via = Accounts.PAGE) to null
+            Accounts.LOGGED_OUT -> AccountState(Accounts.LOGGED_OUT, now, via = Accounts.PAGE, probedAt = probed) to null
             // Une page muette : on garde ce que la lecture disait pour Epic (pas de cookie), mais jamais « perdue » pour un compte qui etait bon.
-            else -> (if (wasGood || store == Stores.STEAM) AccountState(Accounts.UNKNOWN, now) else state) to null
+            else -> (if (wasGood || store == Stores.STEAM) AccountState(Accounts.UNKNOWN, now, probedAt = probed) else state.copy(probedAt = probed)) to null
+        }
+    }
+
+    private suspend fun reread(
+        store: String, state: AccountState, lost: AccountState, now: Long, busy: Boolean,
+        land: suspend (String, Long) -> Pair<String?, String?>,
+    ): Pair<AccountState, Set<String>?> {
+        val due = lost.via == Accounts.CLAIM || now - lost.checkedAt >= RECHECK_MS
+        val allowed = lost.probedAt == null || now - lost.probedAt >= RECHECK_MS
+        if (!due || !allowed || busy) return lost to null
+        // Un magasin sans page de compte (Amazon) : ses cookies sont crus de nouveau, la page Luna tranchera.
+        val url = Accounts.pageUrl(store) ?: return state.copy(probedAt = now) to null
+        val (landed, title) = land(url, Accounts.pageVerdictSettle(store))
+        return when (Accounts.pageVerdict(store, landed, title)) {
+            Accounts.OK -> AccountState(Accounts.OK, now, via = Accounts.PAGE, probedAt = now) to null
+            Accounts.LOGGED_OUT -> AccountState(Accounts.LOGGED_OUT, now, via = Accounts.PAGE, probedAt = now) to null
+            else -> state.copy(probedAt = now) to null
         }
     }
 

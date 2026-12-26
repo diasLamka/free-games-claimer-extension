@@ -4,6 +4,20 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.57.0 -- 2026-12-26 (extension 2.140.0)
+
+**Une session perdue a tort se retrouve, une page rechargee ne perd plus l'ordre, et le tampon tombe**
+
+- **« Deconnecte » ne dure plus vingt-quatre heures a tort** : quand les cookies disent le contraire, la page du compte est relue au bout de six heures, ou des le passage suivant si c'est une recuperation qui avait trouve la porte fermee. Une page de plus toutes les six heures au maximum, et la notification « reconnecte-toi » part une fois par jour et par magasin, pas plus.
+- **Un jeu de base manquant n'est plus jamais abandonne** : l'extra est relu une fois par jour, sans compter d'essai ni prendre le tour Steam du passage.
+- **Steam qui ne repond rien n'est plus « deconnecte »** : une bibliotheque vide ne prouve rien, la page du jeu tranche. Apres un envoi que la bibliotheque ne montre pas, la fiche est relue a blanc, sans rien cliquer.
+- **Une page qui se recharge juste apres avoir recu l'ordre** le recoit de nouveau, au lieu d'attendre cinq minutes pour rien : deux fois au plus, dans les quinze premieres secondes, jamais a la fiche d'un autre jeu.
+- **Rien ne bloque plus la recuperation** : l'attente d'un geste de ta part est bornee a trente minutes, une page figee a quinze secondes.
+- **Le motif precis du moteur**, avec son etape, dans les listes « a toi » et « en attente » de l'ecran Recup et dans le diagnostic.
+- **Les boutons s'enfoncent dans leur ombre** a l'appui, les dialogues ont des angles droits et un bord noir (clairs aussi en theme sombre), et un jeu recupere sous tes yeux recoit son tampon : frappe, choc de la carte, valeur qui bascule. Rien si les animations du telephone sont coupees.
+- **Le compte a rebours n'affiche les secondes que dans la derniere heure**, et ne redessine l'ecran qu'a la minute avant cela.
+- Tests : `Lot3Test`, et des cas dans `SignatureTest` et `RulesTest`. L'appui et le tampon n'ont ete vus que poses, en captures : jamais en mouvement sur un telephone.
+
 ## Extension 2.140.0 -- 2026-12-26 (appli 1.57.0)
 
 **Un echec dit toujours pourquoi, et un jeu recupere recoit son tampon**
