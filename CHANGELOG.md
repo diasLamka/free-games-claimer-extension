@@ -4,6 +4,17 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.141.0 -- 2026-12-26 (appli 1.58.0)
+
+**Le jeudi a l'heure**
+
+- **Epic lu a l'ouverture de sa fenetre** : le reveil suivant etait calcule AVANT de lire les sources, donc sans la fenetre qu'Epic venait d'annoncer, et le jeu du jeudi pouvait attendre des heures (sept heures et demie en mediane, sur les simulations de l'audit). Il est recalcule apres la lecture, et encore apres les recuperations.
+- **L'heure promise est tenue** : « nouvel essai dans une heure » reveille l'extension dans une heure -- elle pouvait en laisser passer cinq. Seulement pour un jeu qu'elle prendrait vraiment : ni un jeu ecarte, fini, deja a vous, ni un code qui attend, ni sous arret d'urgence.
+- **Jamais plus de trente cycles par jour** : les reveils a moins de cinq minutes n'en font qu'un, et les journees chargees s'espacent, sans jamais retarder une ouverture d'Epic. En contrepartie, l'extension se reveille plus qu'avant : quatorze a dix-huit fois par jour en moyenne dans les simulations, contre sept environ.
+- **Les notes Steam reviennent** : l'ancienne adresse des avis renvoie desormais vers l'accueil du magasin. Elles viennent de la reponse groupee de Steam, en une seule requete pour tous les jeux ; une note absente reste inconnue, jamais zero. Aucune permission nouvelle.
+- **Mesure, et laisse tel quel** : ne pas charger les textes traduits a chaque reveil ne gagnerait qu'une vingtaine de millisecondes, au risque de notifications sans texte.
+- Tests : `test/reveils.test.mjs` simule neuf jours d'offres, avec et sans Steam automatique ; les notes ont ete relues une fois sur le vrai Steam. Pas encore observe sur un vrai jeudi.
+
 ## Appli 1.57.0 -- 2026-12-26 (extension 2.140.0)
 
 **Une session perdue a tort se retrouve, une page rechargee ne perd plus l'ordre, et le tampon tombe**

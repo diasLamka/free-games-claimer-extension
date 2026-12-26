@@ -322,16 +322,17 @@ export async function runCycle({
 
     /* Le souffle (2.121.0) : les recuperations qui attendent une heure plus calme. Elles ne comptent pas comme « en attente »
        (sinon la source serait interrogee toutes les dix minutes pour rien), et leur fin d'attente reveille le cycle. */
-    const souffle = breathHolds(ctx.catalog, ctx.settings.breathe !== false ? readBreath(ctx.breath) : null, now, zone);
+    const planFor = (states, cat, chase = true) => {
+    const souffle = breathHolds(cat, ctx.settings.breathe !== false ? readBreath(ctx.breath) : null, now, zone);
 
-    const plan = schedule({
+    return schedule({
       sources: names,
-      states: ctx.sources,
+      states,
       settings: ctx.settings,
       rulesBySource: ctx.schedules,
       windowsBySource: Object.fromEntries(names.map((n) => [n, [
         // Ce que la source annonce elle-meme (Epic publie ses ouvertures)...
-        ...windowInstants(ctx.sources[n] && ctx.sources[n].announcedWindows),
+        ...windowInstants(states[n] && states[n].announcedWindows),
         // ...et ce que la couche apprenante a deduit de l'historique.
         ...learnedHotInstants((ctx.stats && ctx.stats[n]) || emptyStat(), now),
         /* ...et, pour Epic, le lendemain d'un regime quotidien (les quinze
@@ -339,21 +340,23 @@ export async function runCycle({
            annoncees ou deja faites, font attendre la suivante. */
         ...(n === EPIC_SOURCE
           ? projectDailyRun([
-            ...windowInstants(ctx.sources[n] && ctx.sources[n].announcedWindows),
-            ...startsOf(ctx.catalog, n, now),
+            ...windowInstants(states[n] && states[n].announcedWindows),
+            ...startsOf(cat, n, now),
           ], now)
           : []),
         // ...et la fin de l'attente des recuperations que le souffle retient : le cycle se reveille pour elles.
         ...(souffle.untils[n] || []),
       ]])),
       chasesBySource: Object.fromEntries(
-        names.map((n) => [n, hasPendingOffers(ctx.catalog, n, now, souffle.keys)]),
+        names.map((n) => [n, chase && hasPendingOffers(cat, n, now, souffle.keys)]),
       ),
       minIntervals: Object.fromEntries(
         names.map((n) => [n, sources[n].minIntervalMs || 0]),
       ),
       now,
     });
+    };
+    const plan = planFor(ctx.sources, ctx.catalog);
 
     // Forcer, c'est passer outre le recul et le plan -- le seul interet d'une
     // reprise en main, qu'elle vienne d'un bouton ou de la sentinelle.
@@ -379,6 +382,34 @@ export async function runCycle({
       base = { ...catalog };
     };
     const sourceStates = { ...ctx.sources };
+    // Les cycles du jour (UTC), pour le plafond.
+    const day = new Date(now).toISOString().slice(0, 10);
+    const cycles = { day, n: 1 + ((ctx.state.cycles && ctx.state.cycles.day === day && ctx.state.cycles.n) || 0) };
+
+    /* Le prochain reveil, recalcule APRES la lecture : le plan d'avant ignorait la
+       fenetre qu'Epic venait d'annoncer (le jeudi arrivait avec des heures de retard)
+       et les essais promis. Sans la poursuite de dix minutes, qui multiplierait les cycles. */
+    const wakeAfter = async (cat) => {
+      const after = planFor(sourceStates, cat, false);
+      const openings = names.includes(EPIC_SOURCE)
+        ? windowInstants(sourceStates[EPIC_SOURCE] && sourceStates[EPIC_SOURCE].announcedWindows).filter((t) => t > now)
+        : [];
+      let deja = null;
+      try { deja = (await chrome.storage.local.get(KEY_DEJA))[KEY_DEJA] || null; } catch { deja = null; }
+      return wakeInstant({
+        instants: [plan.nextWake, after.nextWake],
+        openings,
+        now,
+        catalog: cat,
+        filters: ctx.filters,
+        claimableStores: claimableStoresFor(ctx.settings, claimableStores),
+        watchedStores: ctx.settings.watchedStores,
+        owned: new Set([...ownedKeys(ctx.library || {}, normaliseTitle), ...dejaKeys(readDeja(deja, now))]),
+        ownedIds: ctx.collection ? ownedStoreKeys(ctx.collection) : null,
+        autonomous: autonomousClaim && ctx.settings.autonomousClaim !== false && !(await killSwitch(chrome)),
+        spent: cycles.n,
+      });
+    };
     const stats = { ...ctx.stats };
     const anomalies = [];
     // Les echecs de ce cycle, pour juger ensemble s'il s'agit d'une coupure reseau (2.99.4).
@@ -558,7 +589,8 @@ export async function runCycle({
     nextState = {
       ...nextState,
       lastCycle: now,
-      nextCycle: plan.nextWake,
+      nextCycle: await wakeAfter(catalog),
+      cycles,
       lastError: anomalies.length ? anomalies.join(' | ') : null,
       unseen,
     };
@@ -1023,11 +1055,18 @@ export async function runCycle({
       }
     }
 
+    // Les reclamations viennent d'ecrire leurs reculs : le reveil en tient compte.
+    const nextWake = await wakeAfter(catalog);
+    if (nextWake !== nextState.nextCycle) {
+      nextState = { ...nextState, nextCycle: nextWake };
+      await writeCycle(chrome, { state: nextState });
+    }
+
     return {
       queried: toQuery,
       freshOffers: announcements.length,
       claims,
-      nextWake: plan.nextWake,
+      nextWake,
       anomalies,
       boot: !ctx.state.booted,
       plan,
@@ -1637,6 +1676,42 @@ export function windowInstants(windows) {
   return (windows || [])
     .map((f) => (typeof f === 'number' ? f : f && f.start))
     .filter((t) => typeof t === 'number');
+}
+
+/* Les reveils proches n'en font qu'un. */
+const WAKE_GROUP_MS = 5 * 60000;
+/* Au-dela de PACE_FROM cycles dans la journee, ce qu'il reste se partage jusqu'a minuit : trente au plus. */
+const PACE_FROM = 22;
+const DAY_CYCLES = 28;
+/* Ces verdicts attendent un geste de l'utilisateur : aucune heure ne les fait avancer. */
+const NO_PROMISE = new Set([VERDICTS.TEACH, VERDICTS.CODE_PENDING, VERDICTS.CODE_COPIED]);
+
+/**
+ * Quand se reveiller : le premier des instants du plan et des essais promis
+ * (`nextAttemptAt`, `linkRetryAt`) a une offre que le cycle prendrait alors.
+ * Ceux qui le suivent de moins de cinq minutes sont servis du meme reveil, sans
+ * jamais depasser une ouverture (`openings`). Null quand rien n'est prevu.
+ */
+export function wakeInstant({ instants = [], openings = [], now, catalog, filters, claimableStores, watchedStores, owned = null, ownedIds = null, autonomous = true, spent = 0 }) {
+  const all = [...instants, ...openings];
+  if (autonomous) {
+    for (const [key, o] of Object.entries(catalog || {})) {
+      if (!o || NO_PROMISE.has(o.verdict)) continue;
+      const at = Math.max(o.linkRetryAt || 0, o.nextAttemptAt || 0);
+      if (!(at > now)) continue;
+      const { candidates } = claimCandidates({ [key]: o }, filters, { claimableStores, watchedStores, now: at + 1, owned, ownedIds });
+      if (candidates.length) all.push(at);
+    }
+  }
+  const coming = all.filter((t) => typeof t === 'number' && t > now);
+  if (!coming.length) return null;
+  const first = Math.min(...coming);
+  let wake = Math.max(...coming.filter((t) => t <= first + WAKE_GROUP_MS));
+  if (spent >= PACE_FROM) {
+    const midnight = (Math.floor(now / 86400000) + 1) * 86400000;
+    wake = Math.max(wake, spent >= DAY_CYCLES ? midnight : now + Math.ceil((midnight - now) / (DAY_CYCLES - spent)));
+  }
+  return Math.min(wake, ...openings.filter((t) => t > now && t <= wake));
 }
 
 /**

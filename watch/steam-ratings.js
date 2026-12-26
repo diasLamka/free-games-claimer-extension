@@ -11,10 +11,10 @@
  *     dont le nom ressemble : `{ items: [{ type: 'app', name, id }] }`. Le
  *     premier resultat n'est pas toujours le bon (un DLC, une suite) : on ne
  *     garde que celui dont le TITRE NORMALISE est identique, sinon rien ;
- *   - `appreviews/<appid>?json=1&language=all&num_per_page=0` rend le resume :
- *     `query_summary: { review_score (1..9, 0 = trop peu), review_score_desc,
- *     total_positive, total_reviews }`. Pour Mechabellum : 8, « Very Positive »,
- *     15 151 sur 18 025 = 84 %.
+ *   - la note elle-meme vient de la reponse groupee `IStoreBrowseService/GetItems`
+ *     (watch/steam-facts.js), `reviews.summary_filtered: { review_score (1..9),
+ *     percent_positive, review_count }` : une requete pour toutes les fiches.
+ *     L'ancienne adresse `appreviews/` renvoie vers l'accueil du magasin.
  *
  * TOUTES LANGUES, et c'est un choix : la fiche Steam montre le score des avis
  * dans la langue du visiteur quand il y en a assez (Squad, meme jour : 84 %
@@ -27,11 +27,12 @@
  * connait pas, tous les trois jours. Les jeux mobiles et les DLC ne sont pas
  * cherches : le meme nom designerait un autre produit.
  *
- * Module pur, sauf `fetchRating`, qui recoit son `fetch`.
+ * Module pur, sauf `fetchRating` et `refreshRatings`, qui recoivent leur `fetch`.
  */
 import { STORES, displayTitle, normaliseTitle } from './offer.js';
 import { isExtraContent } from './filters.js';
 import { t } from '../lib/i18n.js';
+import { factsUrl } from './steam-facts.js';
 
 /** { [cle]: { appid, score, positive, total, at } | { none: true, at } }. Espace de la veille. */
 export const KEY_RATINGS = 'veille:notes-steam';
@@ -101,10 +102,6 @@ export function searchUrl(title, country = 'US') {
   return u.toString();
 }
 
-export function reviewsUrl(appid) {
-  return `https://store.steampowered.com/appreviews/${appid}?json=1&language=all&num_per_page=0`;
-}
-
 /** Le premier resultat de recherche qui porte EXACTEMENT ce titre, ou null. */
 export function findSearchItem(data, title) {
   const cible = normaliseTitle(title);
@@ -119,16 +116,17 @@ export function matchSearch(data, title) {
   return item ? String(item.id) : null;
 }
 
-/** Le resume des evaluations, ou null si la reponse n'en est pas un. */
-export function readSummary(data) {
-  if (!data || data.success !== 1 || !data.query_summary) return null;
-  const q = data.query_summary;
-  const score = Number(q.review_score);
-  const positive = Number(q.total_positive);
-  const total = Number(q.total_reviews);
+/** La note d'un element de la reponse GetItems, ou null : absente, elle reste inconnue, jamais zero. */
+export function readRating(item) {
+  const q = item && item.success === 1 && item.reviews && item.reviews.summary_filtered;
+  if (!q) return null;
+  const score = q.review_score;
+  const percentPositive = q.percent_positive;
+  const total = q.review_count;
   if (!Number.isInteger(score) || score < 0 || score > 9) return null;
-  if (!Number.isFinite(positive) || !Number.isFinite(total) || positive < 0 || total < positive) return null;
-  return { score, positive, total };
+  if (!Number.isFinite(percentPositive) || percentPositive < 0 || percentPositive > 100) return null;
+  if (!Number.isInteger(total) || total < 0) return null;
+  return { score, positive: Math.round((percentPositive * total) / 100), total };
 }
 
 /** Le pourcentage que la fiche Steam affiche. */
@@ -161,32 +159,54 @@ export function ratingLine(r) {
 }
 
 /**
- * Va chercher la note d'une offre. Ne jette jamais : rend l'entree a ranger,
- * `{ none: true }` si Steam ne connait pas ce jeu, ou null si Steam n'a pas
- * repondu (on retentera au prochain passage, sans rien noter).
+ * Les notes de ces offres ([cle, offre]) : l'appid de chacune (recherche par
+ * titre quand elle ne le porte pas), puis UNE requete pour tous. Ne jette
+ * jamais : rend les entrees a ranger, `{ none: true }` quand Steam ne connait
+ * pas le jeu ou n'en donne pas la note, et rien pour ce qui n'a pas repondu.
  */
-export async function fetchRating(offer, { fetch: fetchImpl = fetch, now = Date.now(), country = 'US', timeoutMs = 8000 } = {}) {
-  const arret = typeof AbortController === 'function' ? new AbortController() : null;
-  const minuterie = arret ? setTimeout(() => arret.abort(), timeoutMs) : null;
-  const init = { credentials: 'omit', headers: { Accept: 'application/json' }, signal: arret ? arret.signal : undefined };
+async function fetchRatings(wanted, { fetch: fetchImpl = fetch, now = Date.now(), country = 'US', timeoutMs = 8000 } = {}) {
+  // Un delai par requete : une recherche lente ne prive pas les autres jeux de leur note.
+  const lire = async (url) => {
+    const arret = typeof AbortController === 'function' ? new AbortController() : null;
+    const minuterie = arret ? setTimeout(() => arret.abort(), timeoutMs) : null;
+    try {
+      const r = await fetchImpl(url, { credentials: 'omit', headers: { Accept: 'application/json' }, signal: arret ? arret.signal : undefined });
+      return r.ok ? await r.json() : null;
+    } finally { if (minuterie) clearTimeout(minuterie); }
+  };
+  const out = [];
+  const trouves = [];
   try {
-    let appid = steamAppId(offer);
-    if (!appid) {
-      const r = await fetchImpl(searchUrl(offer.title, country), init);
-      if (!r.ok) return null;
-      appid = matchSearch(await r.json(), offer.title);
-      if (!appid) return { none: true, at: now };
+    for (const [k, offer] of wanted) {
+      let appid = steamAppId(offer);
+      if (!appid) {
+        try {
+          const data = await lire(searchUrl(offer.title, country));
+          if (!data) continue;
+          appid = matchSearch(data, offer.title);
+          if (!appid) { out.push([k, { none: true, at: now }]); continue; }
+        } catch { continue; }
+      }
+      trouves.push([k, appid]);
     }
-    const r = await fetchImpl(reviewsUrl(appid), init);
-    if (!r.ok) return null;
-    const s = readSummary(await r.json());
-    if (!s) return null;
-    return { appid, ...s, at: now };
-  } catch {
-    return null;
-  } finally {
-    if (minuterie) clearTimeout(minuterie);
-  }
+    if (trouves.length) {
+      const data = await lire(factsUrl([...new Set(trouves.map(([, a]) => a))], country));
+      const items = data && data.response && Array.isArray(data.response.store_items) ? data.response.store_items : [];
+      for (const [k, appid] of trouves) {
+        const item = items.find((i) => i && String(i.id ?? i.appid) === appid);
+        if (!item) continue;
+        const s = readRating(item);
+        out.push([k, s ? { appid, ...s, at: now } : { none: true, at: now }]);
+      }
+    }
+  } catch { /* Steam n'a pas repondu : on retentera, sans rien noter. */ }
+  return out;
+}
+
+/** La note d'une offre : l'entree a ranger, ou null si Steam n'a pas repondu. */
+export async function fetchRating(offer, options) {
+  const [entry] = await fetchRatings([[ratingKey(offer), offer]], options);
+  return entry ? entry[1] : null;
 }
 
 /** Range une note, et garde les MAX_ENTRIES plus recentes. */
@@ -202,8 +222,8 @@ export function storeRatings(ratings, entries) {
 }
 
 /**
- * Les notes manquantes ou vieillies de ces offres, `limit` au plus, une apres
- * l'autre. Rend le registre suivant et ce qui a ete demande.
+ * Les notes manquantes ou vieillies de ces offres, `limit` au plus, en une
+ * seule requete de notes. Rend le registre suivant et ce qui a ete demande.
  */
 export async function refreshRatings(ratings, offers, { fetch: fetchImpl = fetch, now = Date.now(), country, limit = PER_RUN, timeoutMs } = {}) {
   const vus = new Set();
@@ -214,10 +234,7 @@ export async function refreshRatings(ratings, offers, { fetch: fetchImpl = fetch
     vus.add(k);
     aFaire.push([k, o]);
   }
-  const entrees = [];
-  for (const [k, o] of aFaire.slice(0, limit)) {
-    const r = await fetchRating(o, { fetch: fetchImpl, now, country, timeoutMs });
-    if (r) entrees.push([k, r]);
-  }
+  const lot = aFaire.slice(0, limit);
+  const entrees = lot.length ? await fetchRatings(lot, { fetch: fetchImpl, now, country, timeoutMs }) : [];
   return { ratings: storeRatings(ratings, entrees), asked: Math.min(aFaire.length, limit), got: entrees.length };
 }

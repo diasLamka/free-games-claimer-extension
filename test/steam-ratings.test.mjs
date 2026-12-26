@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import {
   FRESH_MS, KEY_RATINGS, MAX_ENTRIES, NONE_MS, PER_RUN,
   eligible, fetchRating, matchSearch, needsRating, percent, ratingFor, ratingKey, ratingLine,
-  readSummary, refreshRatings, reviewsUrl, scoreLabel, searchUrl, steamAppId, storeRatings, tone,
+  readRating, refreshRatings, scoreLabel, searchUrl, steamAppId, storeRatings, tone,
 } from '../watch/steam-ratings.js';
 import { composeAnnouncement } from '../watch/cycle.js';
 import { DEFAULT_SETTINGS } from '../watch/storage.js';
@@ -20,7 +20,13 @@ const DAY = 24 * 3600 * 1000;
 /* Mesure du 2026-09-26 : Astrea, gratuit sur Epic ce jour-la. */
 const ASTREA = { store: 'epic', title: 'Astrea: Six Sided Oracles', normalisedTitle: 'astrea six sided oracles', category: null };
 const SEARCH = fixture('steam-search-astrea.json');
-const REVIEWS = fixture('steam-reviews-astrea.json');
+/* La reponse groupee de Steam (GetItems) : une requete pour tous les jeux demandes. */
+const avis = (url, plus = { review_score: 8, percent_positive: 92, review_count: 3017 }) => ({
+  response: {
+    store_items: JSON.parse(new URL(url).searchParams.get('input_json')).ids
+      .map(({ appid }) => ({ id: appid, success: 1, reviews: { summary_filtered: plus } })),
+  },
+});
 
 /** Un faux fetch qui repond par URL, et compte les appels. */
 function fauxFetch(routes) {
@@ -30,7 +36,8 @@ function fauxFetch(routes) {
     for (const [motif, rep] of routes) {
       if (url.includes(motif)) {
         if (rep instanceof Error) throw rep;
-        return { ok: rep.status ? rep.status < 400 : true, status: rep.status || 200, json: async () => rep.body ?? rep };
+        const corps = typeof rep === 'function' ? rep(url) : rep;
+        return { ok: corps.status ? corps.status < 400 : true, status: corps.status || 200, json: async () => corps.body ?? corps };
       }
     }
     return { ok: false, status: 404, json: async () => ({}) };
@@ -48,15 +55,15 @@ test('la recherche ne garde que le titre exact -- ni la bande-son, ni la demo', 
   assert.equal(matchSearch(SEARCH, ''), null);
 });
 
-test('le resume des evaluations : chiffres, pourcentage, et refus du reste', () => {
-  const s = readSummary(REVIEWS);
-  assert.deepEqual(s, { score: 8, positive: 2788, total: 3017 });
+test('le resume des evaluations : la reponse groupee, et une note absente reste inconnue', () => {
+  const s = readRating({ success: 1, reviews: { summary_filtered: { review_score: 8, percent_positive: 92, review_count: 3017 } } });
+  assert.deepEqual(s, { score: 8, positive: 2776, total: 3017 });
   assert.equal(percent(s), 92);
-  // Mechabellum le meme jour : 15 151 / 18 025 = 84 %, comme sur sa fiche Steam.
-  assert.equal(percent({ positive: 15151, total: 18025 }), 84);
-  assert.equal(readSummary({ success: 2 }), null);
-  assert.equal(readSummary({ success: 1, query_summary: { review_score: 12, total_positive: 1, total_reviews: 1 } }), null);
-  assert.equal(readSummary({ success: 1, query_summary: { review_score: 8, total_positive: 5, total_reviews: 3 } }), null);
+  for (const item of [null, { success: 15 }, { success: 1 }, { success: 1, reviews: {} },
+    { success: 1, reviews: { summary_filtered: { review_score: 12, percent_positive: 90, review_count: 3 } } },
+    { success: 1, reviews: { summary_filtered: { review_score: 8, review_count: 3 } } }]) {
+    assert.equal(readRating(item), null, JSON.stringify(item));
+  }
   assert.equal(percent({ positive: 0, total: 0 }), null);
 });
 
@@ -111,15 +118,15 @@ test('une note inconnue, ou sur trop peu d\'avis, ne s\'affiche pas', () => {
 });
 
 test('chercher puis lire : deux requetes sans cookie, puis plus aucune', async () => {
-  const f = fauxFetch([['storesearch', SEARCH], ['appreviews/1755830', REVIEWS]]);
+  const f = fauxFetch([['storesearch', SEARCH], ['GetItems', avis]]);
   const r = await fetchRating(ASTREA, { fetch: f, now: NOW, country: 'FR' });
-  assert.deepEqual(r, { appid: '1755830', score: 8, positive: 2788, total: 3017, at: NOW });
+  assert.deepEqual(r, { appid: '1755830', score: 8, positive: 2776, total: 3017, at: NOW });
   assert.equal(f.appels.length, 2);
   assert.match(f.appels[0], /term=Astrea%3A\+Six\+Sided\+Oracles/);
   assert.match(f.appels[0], /cc=FR/);
-  assert.equal(f.appels[1], reviewsUrl('1755830'));
+  assert.match(f.appels[1], /api\.steampowered\.com\/IStoreBrowseService\/GetItems/);
   // Une offre Steam : l'appid est deja la, une seule requete.
-  const g = fauxFetch([['appreviews/393380', REVIEWS]]);
+  const g = fauxFetch([['GetItems', avis]]);
   await fetchRating({ appid: '393380', title: 'Squad' }, { fetch: g, now: NOW });
   assert.equal(g.appels.length, 1);
 });
@@ -132,7 +139,10 @@ test('Steam ne connait pas le jeu : on le note, pour ne pas redemander demain', 
 test('Steam ne repond pas : rien n\'est note, on retentera', async () => {
   assert.equal(await fetchRating(ASTREA, { fetch: fauxFetch([['storesearch', { status: 503, body: {} }]]), now: NOW }), null);
   assert.equal(await fetchRating(ASTREA, { fetch: fauxFetch([['storesearch', new Error('reseau')]]), now: NOW }), null);
-  assert.equal(await fetchRating(ASTREA, { fetch: fauxFetch([['storesearch', SEARCH], ['appreviews', { success: 2 }]]), now: NOW }), null);
+  assert.equal(await fetchRating(ASTREA, { fetch: fauxFetch([['storesearch', SEARCH], ['GetItems', { status: 503, body: {} }]]), now: NOW }), null);
+  // Une fiche sans avis : « inconnue », jamais zero.
+  const sans = fauxFetch([['storesearch', SEARCH], ['GetItems', (u) => ({ response: { store_items: [{ id: 1755830, success: 1 }] } })]]);
+  assert.deepEqual(await fetchRating(ASTREA, { fetch: sans, now: NOW }), { none: true, at: NOW });
   assert.equal(searchUrl('x', 'zz').includes('cc=US'), true, 'un pays illisible ne part pas tel quel');
   // Le suffixe de GamerPower ne part pas chez Steam : il ne trouverait rien.
   assert.match(searchUrl('Dwarven Realms (Steam) Key Giveaway'), /term=Dwarven\+Realms&/);
@@ -141,20 +151,31 @@ test('Steam ne repond pas : rien n\'est note, on retentera', async () => {
 test('un passage : huit offres au plus, chacune une fois, le reste garde', async () => {
   const offres = Array.from({ length: 12 }, (_, i) => ({ store: 'steam', storeId: String(100 + i), title: `Jeu ${i}` }));
   offres.push(offres[0]);
-  const f = fauxFetch([['appreviews', REVIEWS]]);
+  const f = fauxFetch([['GetItems', avis]]);
   const avant = { 'app:999': { appid: '999', score: 7, positive: 9, total: 10, at: NOW - DAY } };
   const r = await refreshRatings(avant, offres, { fetch: f, now: NOW });
   assert.equal(PER_RUN, 8);
   assert.equal(r.asked, 8);
   assert.equal(r.got, 8);
-  assert.equal(f.appels.length, 8, 'le doublon ne coute rien');
+  assert.equal(f.appels.length, 1, 'une requete pour les huit');
   assert.ok(r.ratings['app:999'], 'ce qu\'on savait reste');
   assert.equal(Object.keys(r.ratings).length, 9);
   // Le passage suivant prend la suite, sans redemander les huit premiers.
-  const g = fauxFetch([['appreviews', REVIEWS]]);
+  const g = fauxFetch([['GetItems', avis]]);
   const r2 = await refreshRatings(r.ratings, offres, { fetch: g, now: NOW + DAY });
-  assert.equal(g.appels.length, 4);
+  assert.equal(g.appels.length, 1);
   assert.equal(r2.asked, 4);
+});
+
+test('une recherche qui traine ne prive pas les autres jeux de leur note', async () => {
+  const lent = { ...ASTREA, title: 'Jeu lent', url: 'https://store.epicgames.com/p/jeu-lent' };
+  const connu = { ...ASTREA, title: 'Portal 2', store: 'steam', storeId: '620', url: 'https://store.steampowered.com/app/620/' };
+  const f = (url, init) => (String(url).includes('storesearch')
+    ? new Promise((_, non) => init.signal.addEventListener('abort', () => non(new Error('abandon'))))
+    : Promise.resolve(new Response(JSON.stringify({ response: { store_items: [{ id: 620, appid: 620, success: 1, reviews: { summary_filtered: { review_count: 100, percent_positive: 98, review_score: 9 } } }] } }))));
+  const r = await refreshRatings({}, [lent, connu], { fetch: f, now: NOW, timeoutMs: 20 });
+  assert.equal(r.got, 1);
+  assert.equal(Object.values(r.ratings)[0].appid, '620');
 });
 
 test('le souvenir ne grossit pas sans fin', () => {

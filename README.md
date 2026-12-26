@@ -165,6 +165,9 @@ pas declare pris : sa fiche est relue.
 `src/core/08-history.js`), distingue « clic fait, achat non confirme » d'un bouton introuvable, relit une page avant de la
 dire deconnectee, et recoit de nouveau un ordre perdu dans un rechargement (`orderLost`, `watch/claim.js`).
 
+**Le jeudi a l'heure** (2.141.0) : le prochain reveil est recalcule apres la lecture des sources (`wakeInstant`,
+`watch/cycle.js`), tient l'heure d'essai promise et l'ouverture annoncee par Epic, et ne depasse pas trente cycles par jour.
+
 ## Le moteur est genere
 
 `content/free-games-claimer.js` **ne s'edite pas a la main**. Il est produit a
