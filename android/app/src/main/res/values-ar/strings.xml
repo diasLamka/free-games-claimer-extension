@@ -628,7 +628,7 @@
     <string name="notif_update_done">تم التحديث إلى %1$s</string>
     <string name="notif_update_done_text">التطبيق محدّث.</string>
     <string name="whats_new">ما الجديد؟</string>
-    <string name="whats_new_text">• مراقبة أوثق: أُصلحت عدة أخطاء.\n• «تسجيل الدخول» يفتح المتجر الصحيح.</string>
+    <string name="whats_new_text">• أربع علامات تبويب وسطر حالة واحد.\n• تنبيهات: أمنية بأدنى سعر، ولعبة اشتريتها قبيل مجانيتها.\n• قارن الألعاب الجماعية مع صديق.</string>
     <string name="hidden_one">مخفي: %1$s</string>
     <string name="hidden_restore">إظهار المخفي (%1$d)</string>
     <string name="verdict_steam_wait">Steam: أعد المحاولة بعد 20 دقيقة</string>

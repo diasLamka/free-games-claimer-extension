@@ -4,6 +4,17 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.63.0 et Extension 2.145.0 -- 2026-12-26
+
+**Une seule ligne d'etat, deux alertes, et « on joue a quoi ensemble ? »**
+
+- **Accueil (appli)** : une ligne d'etat au lieu de trois blocs (ce qui attend un geste, sinon ce qui finit aujourd'hui, sinon « tout est pris ») ; la valeur recuperee est dans Butin ; cartes sans « Gratuit », sans date complete ni « Non evaluee ». Popup : « prochaine fin » le dernier jour seulement.
+- **Quatre onglets (appli)** : Recup n'a plus d'onglet ; le centre de recuperation s'ouvre depuis l'accueil et les notifications.
+- **Souhait au plus bas** : une alerte quand un souhait atteint son plus bas prix connu avec au moins 20 % de remise, trois par passage au plus. Popup : avec « Prix des souhaits » active.
+- **Achete juste avant d'etre offert** : si le jeu est entre dans ton compte Epic dans les quatorze jours avant le debut de l'offre, une notification te le dit (un remboursement est peut-etre possible).
+- **On joue a quoi ensemble ?** : sous « Ce soir je joue a... », envoie ta liste de jeux a plusieurs ou colle celle d'un ami : les jeux en commun, et ceux qu'il a qui sont offerts. Sans serveur ; appli et extension lisent le meme format.
+- Pas encore vu sur un vrai telephone ; les alertes n'ont pas ete declenchees par de vraies donnees.
+
 ## Extension 2.144.0 et Appli 1.62.0 -- 2026-12-26
 
 **Des bugs de fond trouves par relecture, et les jeux des l'ouverture**

@@ -628,7 +628,7 @@
     <string name="notif_update_done">%1$s sürümüne güncellendi</string>
     <string name="notif_update_done_text">Uygulama güncel.</string>
     <string name="whats_new">Neler yeni?</string>
-    <string name="whats_new_text">• Daha güvenilir takip: birkaç hata düzeltildi.\n• “Giriş yap” doğru mağazayı açar.</string>
+    <string name="whats_new_text">• Dört sekme ve tek durum satırı.\n• Uyarılar: istek en ucuzda, ücretsiz olmadan hemen önce alınan oyun.\n• Çok oyunculu oyunları arkadaşınla karşılaştır.</string>
     <string name="hidden_one">Gizlendi: %1$s</string>
     <string name="hidden_restore">Gizlenenleri göster (%1$d)</string>
     <string name="verdict_steam_wait">Steam: 20 dakika sonra dene</string>

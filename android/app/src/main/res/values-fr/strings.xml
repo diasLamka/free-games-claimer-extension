@@ -628,7 +628,7 @@
     <string name="notif_update_done">Mise à jour %1$s installée</string>
     <string name="notif_update_done_text">L’appli est à jour.</string>
     <string name="whats_new">Quoi de neuf ?</string>
-    <string name="whats_new_text">• Veille plus fiable : plusieurs bugs corrigés.\n• « Se connecter » ouvre directement le bon magasin.</string>
+    <string name="whats_new_text">• Quatre onglets, une seule ligne d’état sur l’accueil.\n• Alertes : souhait au plus bas, jeu acheté juste avant d’être offert.\n• Compare tes jeux à plusieurs avec un ami.</string>
     <string name="hidden_one">Masqué : %1$s</string>
     <string name="hidden_restore">Réafficher (%1$d)</string>
     <string name="verdict_steam_wait">Steam : réessaie dans 20 minutes</string>

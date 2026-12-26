@@ -628,7 +628,7 @@
     <string name="notif_update_done">Оновлено до %1$s</string>
     <string name="notif_update_done_text">Застосунок оновлено.</string>
     <string name="whats_new">Що нового?</string>
-    <string name="whats_new_text">• Надійніше стеження: виправлено кілька помилок.\n• «Увійти» відкриває потрібний магазин.</string>
+    <string name="whats_new_text">• Чотири вкладки й один рядок стану.\n• Сповіщення: бажане за мінімальною ціною, гра куплена перед роздачею.\n• Порівняйте ігри на кількох з другом.</string>
     <string name="hidden_one">Приховано: %1$s</string>
     <string name="hidden_restore">Показати приховані (%1$d)</string>
     <string name="verdict_steam_wait">Steam: спробуйте за 20 хвилин</string>

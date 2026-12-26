@@ -628,7 +628,7 @@
     <string name="notif_update_done">Posodobljeno na %1$s</string>
     <string name="notif_update_done_text">Aplikacija je posodobljena.</string>
     <string name="whats_new">Kaj je novega?</string>
-    <string name="whats_new_text">• Zanesljivejše spremljanje: odpravljenih več napak.\n• »Prijava« odpre pravo trgovino.</string>
+    <string name="whats_new_text">• Štirje zavihki in ena vrstica stanja.\n• Opozorila: želja po najnižji ceni, igra kupljena tik pred akcijo.\n• Primerjaj večigralske igre s prijateljem.</string>
     <string name="hidden_one">Skrito: %1$s</string>
     <string name="hidden_restore">Pokaži skrite (%1$d)</string>
     <string name="verdict_steam_wait">Steam: poskusi čez 20 minut</string>

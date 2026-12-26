@@ -628,7 +628,7 @@
     <string name="notif_update_done">已更新至 %1$s</string>
     <string name="notif_update_done_text">應用程式已是最新版本。</string>
     <string name="whats_new">有什麼新內容？</string>
-    <string name="whats_new_text">• 監控更可靠：修正了若干問題。\n• 「登入」直接開啟對應商店。</string>
+    <string name="whats_new_text">• 四個分頁，首頁一行狀態。\n• 提醒：願望史低、剛買就限免。\n• 和朋友比較多人遊戲。</string>
     <string name="hidden_one">已隱藏：%1$s</string>
     <string name="hidden_restore">顯示已隱藏（%1$d）</string>
     <string name="verdict_steam_wait">Steam：請 20 分鐘後重試</string>

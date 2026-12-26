@@ -628,7 +628,7 @@
     <string name="notif_update_done">Auf %1$s aktualisiert</string>
     <string name="notif_update_done_text">Die App ist aktuell.</string>
     <string name="whats_new">Was ist neu?</string>
-    <string name="whats_new_text">• Zuverlässigere Überwachung: mehrere Fehler behoben.\n• „Anmelden“ öffnet direkt den richtigen Shop.</string>
+    <string name="whats_new_text">• Vier Tabs, eine Statuszeile auf der Startseite.\n• Hinweise: Wunsch zum Tiefstpreis, kurz vor der Aktion gekauftes Spiel.\n• Vergleiche Mehrspieler-Spiele mit einem Freund.</string>
     <string name="hidden_one">Ausgeblendet: %1$s</string>
     <string name="hidden_restore">Wieder anzeigen (%1$d)</string>
     <string name="verdict_steam_wait">Steam: in 20 Minuten erneut versuchen</string>

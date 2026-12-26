@@ -628,7 +628,7 @@
     <string name="notif_update_done">Atualizado para %1$s</string>
     <string name="notif_update_done_text">O app está atualizado.</string>
     <string name="whats_new">O que há de novo?</string>
-    <string name="whats_new_text">• Monitoramento mais confiável: vários erros corrigidos.\n• “Entrar” abre a loja certa.</string>
+    <string name="whats_new_text">• Quatro abas e uma só linha de status.\n• Avisos: desejo no menor preço, jogo comprado antes de ficar grátis.\n• Compare jogos multijogador com um amigo.</string>
     <string name="hidden_one">Oculto: %1$s</string>
     <string name="hidden_restore">Mostrar ocultos (%1$d)</string>
     <string name="verdict_steam_wait">Steam: tente em 20 minutos</string>

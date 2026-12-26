@@ -628,7 +628,7 @@
     <string name="notif_update_done">Actualizada a %1$s</string>
     <string name="notif_update_done_text">La app está al día.</string>
     <string name="whats_new">¿Qué hay de nuevo?</string>
-    <string name="whats_new_text">• Vigilancia más fiable: varios errores corregidos.\n• “Iniciar sesión” abre la tienda correcta.</string>
+    <string name="whats_new_text">• Cuatro pestañas y una sola línea de estado.\n• Avisos: deseo en su mínimo, juego comprado justo antes de ser gratis.\n• Compara juegos multijugador con un amigo.</string>
     <string name="hidden_one">Oculto: %1$s</string>
     <string name="hidden_restore">Mostrar ocultos (%1$d)</string>
     <string name="verdict_steam_wait">Steam: reintenta en 20 minutos</string>

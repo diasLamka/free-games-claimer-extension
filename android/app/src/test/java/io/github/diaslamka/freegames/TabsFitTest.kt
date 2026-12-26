@@ -45,7 +45,7 @@ class TabsFitTest {
                 }
             }
         }
-        val ids = listOf(R.string.tab_games_short, R.string.tab_recovery, R.string.tab_claimed, R.string.tab_wishlist_short, R.string.tab_settings_short)
+        val ids = listOf(R.string.tab_games_short, R.string.tab_claimed, R.string.tab_wishlist_short, R.string.tab_settings_short)
         for (id in ids) {
             val text = label(id)
             val node = compose.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()

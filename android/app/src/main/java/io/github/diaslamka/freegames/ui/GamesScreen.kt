@@ -343,6 +343,8 @@ fun GamesScreen(
                 if (hiddenNow.isNotEmpty()) item("hidden-restore", span = full) {
                     BrutButton(stringResource(R.string.hidden_restore, hiddenNow.size), { justHidden = null; onHidden(emptyList()) }, primary = false)
                 }
+                // Le suivi des recuperations (codes, nouveaux essais, simulation) : une page de Jeux depuis la 1.63.0.
+                item("recovery", span = full) { BrutButton(stringResource(R.string.rec_title), onRecovery, primary = false) }
                 item("status", span = full) { SourcesLine(state, now) }
             }
           }

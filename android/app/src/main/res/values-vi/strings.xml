@@ -628,7 +628,7 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Theo dõi đáng tin hơn: đã sửa nhiều lỗi.\n• “Đăng nhập” mở đúng cửa hàng.</string>
+    <string name="whats_new_text">• Bốn thẻ, một dòng trạng thái.\n• Báo khi mong muốn giá thấp nhất, trò chơi mua ngay trước khi miễn phí.\n• So trò chơi nhiều người với bạn bè.</string>
     <string name="hidden_one">Đã ẩn: %1$s</string>
     <string name="hidden_restore">Hiện mục ẩn (%1$d)</string>
     <string name="verdict_steam_wait">Steam: thử lại sau 20 phút</string>

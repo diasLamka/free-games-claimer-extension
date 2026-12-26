@@ -584,6 +584,7 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
         )
     }
     androidx.compose.runtime.CompositionLocalProvider(LocalImages provides images, LocalMoney provides money) {
+        androidx.activity.compose.BackHandler(enabled = tab == 4) { tab = 0 }
         AdaptiveFrame(tab, { tab = it }, top = {
             val fs = familySession
             if (fs != null) ClaimPanel(
@@ -633,7 +634,7 @@ fun AdaptiveFrame(tab: Int, onTab: (Int) -> Unit, top: @Composable () -> Unit = 
             Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
                 .windowInsetsPadding(WindowInsets.safeDrawing),
         ) {
-            BrutRail(tab, updateWaiting, onTab)
+            BrutRail(barTab(tab), updateWaiting, onTab)
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 top()
                 content()
@@ -641,7 +642,7 @@ fun AdaptiveFrame(tab: Int, onTab: (Int) -> Unit, top: @Composable () -> Unit = 
         }
     } else {
         Scaffold(
-            bottomBar = { BrutTabs(tab, updateWaiting = updateWaiting, onSelect = onTab) },
+            bottomBar = { BrutTabs(barTab(tab), updateWaiting = updateWaiting, onSelect = onTab) },
             containerColor = MaterialTheme.colorScheme.background,
         ) { padding ->
             Column(
@@ -657,10 +658,11 @@ fun AdaptiveFrame(tab: Int, onTab: (Int) -> Unit, top: @Composable () -> Unit = 
     }
 }
 
+/** Le centre de recuperation (numero 4, vise par les notifications) n'a plus d'onglet (1.63.0) : c'est une page de « Jeux ». */
+private fun barTab(tab: Int) = if (tab == 4) 0 else tab
+
 private val TABS = listOf(
     Triple(Icons.Rounded.SportsEsports, R.string.tab_games_short, 0),
-    // Le centre de recuperation (1.31.0) : le numero 4 pour les intents, mais la deuxieme place a l'ecran.
-    Triple(Icons.Rounded.TaskAlt, R.string.tab_recovery, 4),
     Triple(Icons.Rounded.Inventory2, R.string.tab_claimed, 1),
     Triple(Icons.Rounded.Star, R.string.tab_wishlist_short, 2),
     Triple(Icons.Rounded.Settings, R.string.tab_settings_short, 3),
@@ -723,7 +725,7 @@ fun BrutTabs(selected: Int, modifier: Modifier = Modifier, updateWaiting: Boolea
         modifier.background(b.base).navigationBarsPadding()
             .drawBehind { drawRect(androidx.compose.ui.graphics.Color.Black, size = androidx.compose.ui.geometry.Size(size.width, 3.dp.toPx())) }
             .padding(start = 6.dp, end = 10.dp, top = 12.dp, bottom = 10.dp),
-        // Cinq cases sur 360 dp : chaque dp compte pour que les noms tiennent en entier (TabsFitTest).
+        // Quatre cases sur 360 dp : chaque dp compte pour que les noms tiennent en entier (TabsFitTest).
         horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp),
     ) {
         tabs.forEach { (icon, label, i) ->
