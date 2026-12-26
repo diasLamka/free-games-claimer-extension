@@ -1725,6 +1725,8 @@ export function wakeInstant({ instants = [], openings = [], now, catalog, filter
   const all = [...instants, ...openings];
   if (autonomous) {
     for (const [key, o] of Object.entries(catalog || {})) {
+      // Une reclamation en cours dont le worker meurt : revenir a l'echeance du budget, pas a la prochaine source (2.145.1).
+      if (o && o.state === STATES.CLAIMING && typeof o.attemptStartedAt === 'number') all.push(o.attemptStartedAt + BUDGET_MS);
       if (!o || NO_PROMISE.has(o.verdict)) continue;
       const at = Math.max(o.linkRetryAt || 0, o.nextAttemptAt || 0);
       if (!(at > now)) continue;

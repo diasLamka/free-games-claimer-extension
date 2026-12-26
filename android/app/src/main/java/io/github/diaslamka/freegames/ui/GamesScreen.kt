@@ -242,7 +242,7 @@ fun GamesScreen(
                     StatusBand("> " + stringResource(R.string.need_you, needYou), onRecovery)
                 } else if (urgent != null) item("timecode", span = full) {
                     Timecode(urgent.end!!, urgent.shownTitle, stringResource(R.string.timecode_label), { d -> context.getString(R.string.timecode_days, d.toInt()) }, { h -> context.getString(R.string.left_hours, h).uppercase() })
-                } else if (pc.isNotEmpty() && pending.isEmpty() && state.lastCheck != null) item("all-taken", span = full) {
+                } else if (pc.isNotEmpty() && pc.all { Rules.settled(it, state) } && state.lastCheck != null) item("all-taken", span = full) {
                     StatusBand("\u2713 " + stringResource(R.string.all_taken) + " \u00b7 " + Fmt.ago(context, state.lastCheck, now), null)
                 }
                 // Plus aucun bouton de recuperation sur l'accueil (1.26.0) : l'appli recupere a l'ouverture et en fond ;

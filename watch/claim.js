@@ -391,6 +391,8 @@ export async function sweepTabs(chrome, now, { force = false } = {}) {
     // orphelin : on le laisse, et on cesse simplement de le suivre.
     if (info && info.manual) continue;
     if (!force && info && info.expire > now) { remainingCount[id] = info; continue; }
+    // Pilote en ce moment (une reclamation peut depasser son echeance de quelques dizaines de secondes) : on le laisse finir.
+    if (!force && isDriving(id)) { remainingCount[id] = info; continue; }
 
     // La FENETRE d'abord, quand on la connait : un crash en pleine reclamation
     // laisse une fenetre reduite entiere, pas seulement un onglet -- et une

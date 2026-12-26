@@ -46,7 +46,8 @@ object Watcher {
         val out = LinkedHashMap<String, Offer>()
         val okSources = results.filter { it.ok }.map { it.name }.toSet()
         // Une source en panne ne vide rien : on garde ce qu'elle avait dit, tant que ce n'est pas fini.
-        previous.values.filter { it.source !in okSources && !it.isExpired(now) }.forEach { out[it.key] = it }
+        // Luna n'a pas de date de fin : une liste qu'on ne relit plus (magasin coupe, session perdue) s'oublie au bout d'une semaine.
+        previous.values.filter { it.source !in okSources && !it.isExpired(now) && !(it.source == LunaList.NAME && now - it.lastSeen > 7 * DAY_MS) }.forEach { out[it.key] = it }
         for (r in results.filter { it.ok }) for (o in r.offers) {
             val before = previous[o.key]
             out[o.key] = o.copy(firstSeen = before?.firstSeen ?: now, lastSeen = now)

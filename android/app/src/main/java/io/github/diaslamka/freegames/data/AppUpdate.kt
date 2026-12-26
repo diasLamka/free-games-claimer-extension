@@ -294,13 +294,15 @@ object AppUpdate {
      */
     suspend fun fetch(dir: File, net: Net, token: String?, release: Release, verify: (File) -> Boolean): File? {
         dir.mkdirs()
-        dir.listFiles()?.forEach { it.delete() }
         val file = File(dir, release.name)
+        // Deja la, a la bonne taille (installation pas encore confirmee) : on le reverifie au lieu de le retelecharger.
+        val kept = release.size > 0 && file.length() == release.size
+        dir.listFiles()?.forEach { if (!(kept && it.name == file.name)) it.delete() }
         last = release
         mutableStatus.value = Status.Downloading(release, 0)
         try {
             var last = -1
-            val code = net.download(release.assetId, token, file) { done, total ->
+            val code = if (kept) 200 else net.download(release.assetId, token, file) { done, total ->
                 val pct = if (total > 0) (done * 100 / total).toInt() else 0
                 if (pct != last) { last = pct; mutableStatus.value = Status.Downloading(release, pct) }
             }

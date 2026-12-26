@@ -188,7 +188,8 @@ object Rules {
             gone -> now + Verdicts.GONE_RECHECK_MS
             // Un defi rencontre sans personne devant : le fond ne revient pas le
             // provoquer a chaque passage. La notification, elle, passe outre.
-            verdict == Verdicts.CHALLENGE && unattended -> now + Verdicts.BACKOFF_MS[2]
+            // Un captcha deux fois de suite en fond : une journee, au lieu de recharger la page toutes les quatre heures.
+            verdict == Verdicts.CHALLENGE && unattended -> now + if (prev?.verdict == Verdicts.CHALLENGE) 24 * 3_600_000L else Verdicts.BACKOFF_MS[2]
             verdict in Verdicts.HUMAN -> null
             verdict == Verdicts.NEEDS_BASE -> now + Verdicts.WAITING_RECHECK_MS
             else -> Verdicts.nextAttemptAt(count, now)
