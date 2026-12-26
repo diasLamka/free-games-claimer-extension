@@ -36,6 +36,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -156,6 +157,15 @@ fun GamesScreen(
         val claimed = state.offers.values.filter { o -> Rules.claimedEntry(o, state.library)?.let { (stampKindOf(it.status) ?: StampKind.CLAIMED) == StampKind.CLAIMED } == true }
         stamps.update(state.offers.keys, claimed.mapTo(mutableSetOf()) { it.key })
     }
+    // Un jeu qui arrive sort de la fente, un essai rate secoue sa tuile (voir TileEvents).
+    val events = remember { TileEvents() }
+    remember(state.offers, state.attempts) {
+        events.offers(state.offers.keys)
+        events.failures(state.attempts.filterValues(::failedTry).mapValues { it.value.lastAt })
+    }
+    val pull = rememberPullToRefreshState()
+    // Les billets deja la descendent du meme pas que celui qui sort ; rien si le telephone coupe les animations.
+    val moves = remember { android.animation.ValueAnimator.areAnimatorsEnabled() }
     val pc = view.pc
     val mobile = view.mobile
     val fab = view.fab
@@ -172,8 +182,10 @@ fun GamesScreen(
             SquareButton(Icons.Rounded.Refresh, stringResource(R.string.refresh), onRefresh, enabled = !refreshing)
         }
         if (searching) BrutField(query, { query = it }, stringResource(R.string.search_hint), Modifier.padding(horizontal = 14.dp).padding(bottom = 8.dp))
-        CompositionLocalProvider(LocalStampEvents provides stamps) {
-        PullToRefreshBox(isRefreshing = refreshing, onRefresh = onRefresh, modifier = Modifier.fillMaxSize()) {
+        // Le chargement (1.59.0) : l'appel des magasins pousse la liste, au lieu d'un rond pose dessus.
+        if (refreshing) RollCallPanel()
+        CompositionLocalProvider(LocalStampEvents provides stamps, LocalTileEvents provides events) {
+        PullToRefreshBox(isRefreshing = refreshing, onRefresh = onRefresh, modifier = Modifier.fillMaxSize(), state = pull, indicator = { PullTicket(pull, refreshing) }) {
           BoxWithConstraints(Modifier.fillMaxSize()) {
             // Grandes tuiles : une colonne au telephone, deux sur un pliable ou en paysage, trois sur une tablette.
             // Liste : une colonne (deux des 840 dp). Grille : deux colonnes au telephone, jusqu'a quatre.
@@ -190,8 +202,6 @@ fun GamesScreen(
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
-                // Une mise a jour de l'appli (1.25.0) : un bandeau et un bouton, rien quand tout va bien.
-                item("update", span = full) { UpdateBanner() }
                 // Le PC a besoin de toi (1.4.0) : en tete, c'est le plus urgent.
                 val help = Relay.openHelp(state, now)
                 if (help.isNotEmpty()) item("help", span = full) {
@@ -259,13 +269,14 @@ fun GamesScreen(
                     )
                 }
                 itemsIndexed(pc, key = { _, o -> "o:" + o.key }) { i, o ->
+                    val place = if (moves) Modifier.animateItem(fadeInSpec = null, placementSpec = PaperSpec, fadeOutSpec = null) else Modifier
                     when (tiles) {
-                        Tiles.GRID -> OfferTile(o, state, now, onOpen)
-                        Tiles.LIST -> OfferRow(o, state, now, onOpen)
+                        Tiles.GRID -> OfferTile(o, state, now, onOpen, place)
+                        Tiles.LIST -> OfferRow(o, state, now, onOpen, place)
                         // L'asymetrie voulue : en colonne unique, une carte sur deux decalee de l'autre cote ; en grille, les colonnes font l'asymetrie.
                         else -> OfferCard(
                             o, state, now, onOpen,
-                            modifier = if (cols > 1) Modifier else if (i % 2 == 0) Modifier.padding(end = 20.dp) else Modifier.padding(start = 20.dp),
+                            modifier = place.then(if (cols > 1) Modifier else if (i % 2 == 0) Modifier.padding(end = 20.dp) else Modifier.padding(start = 20.dp)),
                         )
                     }
                 }

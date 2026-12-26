@@ -76,7 +76,16 @@ private class Look(val o: Offer, state: AppState, now: Long) {
         else -> null
     }
     val url: String? = o.url ?: o.resolveUrl
+
+    /** Un essai rate, et quand : ce qui secoue la tuile s'il vient d'arriver. */
+    val failedAt = attempt?.takeIf { claimed == null && !owned && failedTry(it) }?.lastAt
+    /** L'essai suivant est promis pour cette heure-la. */
+    val retryAt = attempt?.nextAt?.takeIf { failedAt != null && it > now }
 }
+
+/** Un essai qui n'a rien donne : ni pris, ni deja a toi, ni ecarte. */
+internal fun failedTry(a: io.github.diaslamka.freegames.model.Attempt): Boolean =
+    stampKindOf(a.verdict).let { it == StampKind.FAILED || it == StampKind.WAITING }
 
 /** Toucher la tuile ouvre le magasin, quand on sait ou. */
 private fun Modifier.opens(url: String?, onOpen: (String) -> Unit): Modifier =
@@ -122,10 +131,12 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
     val b = LocalBrut.current
     val l = Look(o, state, now)
     val coup = rememberStrike(o.key, l.stamp == StampKind.CLAIMED)
+    val rate = rememberFailure(o.key, l.failedAt)
+    val arrivee = rememberArrival(o.key)
 
-    Column(modifier.fillMaxWidth().strikeShock(coup).padding(end = 6.dp, bottom = 6.dp).ticket(coverTicket(), Color.White, b.shadow, 6.dp).opens(l.url, onOpen)) {
+    Column(modifier.fillMaxWidth().arrive(arrivee).shake(rate).strikeShock(coup).padding(end = 6.dp, bottom = 6.dp).ticket(coverTicket(), Color.White, b.shadow, 6.dp).opens(l.url, onOpen)) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
-            Cover(o.image, o.shownTitle, o.store, Modifier.fillMaxSize(), letterSize = 64)
+            Cover(o.image, o.shownTitle, o.store, Modifier.fillMaxSize().slats(arrivee), letterSize = 64)
             CoverTags(l)
             if (l.rating?.percent != null) {
                 Text(
@@ -136,7 +147,7 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
-            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 16.dp).stampStrike(coup)) }
+            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 16.dp).stampStrike(coup).failStrike(rate)) }
         }
         Perforation()
         Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -163,6 +174,7 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
                 Text("> " + stringResource(R.string.claimed_on, Fmt.date(l.claimed.ts)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
             } else if (l.attempt?.verdict != null && l.attempt.verdict !in Verdicts.ACQUIRED) {
                 Text("! " + verdictText(l.attempt.verdict, null), style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (l.retryAt != null) Text("> " + stringResource(R.string.rec_next_retry, Fmt.left(context, l.retryAt, now)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
             }
         }
     }
@@ -176,11 +188,13 @@ fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
     val b = LocalBrut.current
     val l = Look(o, state, now)
     val coup = rememberStrike(o.key, l.stamp == StampKind.CLAIMED)
-    Column(modifier.fillMaxWidth().strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).opens(l.url, onOpen)) {
+    val rate = rememberFailure(o.key, l.failedAt)
+    val arrivee = rememberArrival(o.key)
+    Column(modifier.fillMaxWidth().arrive(arrivee).shake(rate).strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).opens(l.url, onOpen)) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
-            Cover(o.image, o.shownTitle, o.store, Modifier.fillMaxSize(), letterSize = 40)
+            Cover(o.image, o.shownTitle, o.store, Modifier.fillMaxSize().slats(arrivee), letterSize = 40)
             CoverTags(l, compact = true)
-            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 8.dp, bottom = 8.dp).stampStrike(coup), small = true) }
+            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 8.dp, bottom = 8.dp).stampStrike(coup).failStrike(rate), small = true) }
         }
         Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.heightIn(min = 40.dp))
@@ -198,13 +212,15 @@ fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mod
     val b = LocalBrut.current
     val l = Look(o, state, now)
     val coup = rememberStrike(o.key, l.stamp == StampKind.CLAIMED)
+    val rate = rememberFailure(o.key, l.failedAt)
+    val arrivee = rememberArrival(o.key)
     Row(
-        modifier.fillMaxWidth().strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).padding(8.dp).opens(l.url, onOpen),
+        modifier.fillMaxWidth().arrive(arrivee).shake(rate).strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).padding(8.dp).opens(l.url, onOpen),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box {
-            Cover(o.image, o.shownTitle, o.store, Modifier.width(96.dp).height(54.dp), letterSize = 20)
-            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 3.dp, bottom = 3.dp).stampStrike(coup), small = true) }
+            Cover(o.image, o.shownTitle, o.store, Modifier.width(96.dp).height(54.dp).slats(arrivee), letterSize = 20)
+            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 3.dp, bottom = 3.dp).stampStrike(coup).failStrike(rate), small = true) }
         }
         Column(Modifier.weight(1f).padding(horizontal = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)

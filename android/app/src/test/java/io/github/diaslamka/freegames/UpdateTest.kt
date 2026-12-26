@@ -106,6 +106,10 @@ class UpdateTest {
         }
     }
 
+    /** L'etat est celui du processus : un telechargement laisse par un autre test ferait taire la recherche. */
+    @org.junit.Before
+    fun fresh() = AppUpdate.publish(Status.Idle)
+
     @Test
     fun aNewerVersionIsAvailableAndTheSameOneIsUpToDate() = runBlocking {
         val net = FakeNet(AppUpdate.Listing(200, list(release("app-v1.20.0", "free-games-claimer-android-1.20.0.apk"))))

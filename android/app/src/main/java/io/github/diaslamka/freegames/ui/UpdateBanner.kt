@@ -1,7 +1,7 @@
 package io.github.diaslamka.freegames.ui
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.Text
@@ -21,17 +21,21 @@ import io.github.diaslamka.freegames.R
 import io.github.diaslamka.freegames.data.AppUpdate
 import io.github.diaslamka.freegames.data.Install
 import io.github.diaslamka.freegames.data.UpdateRunner
+import io.github.diaslamka.freegames.data.WhatsNew
 import io.github.diaslamka.freegames.ui.theme.LocalBrut
 import kotlinx.coroutines.launch
 
 /**
- * La mise a jour, sur l'accueil (1.25.0) : une version plus recente existe -> un bandeau et UN bouton ; elle se
+ * La mise a jour, en haut de tous les onglets depuis la 1.59.0 (sur l'accueil seulement avant, et elle defilait avec la liste) : une version plus recente existe -> un bandeau et UN bouton ; elle se
  * telecharge -> sa progression ; Android refuse -> pourquoi, et reessayer. Rien du tout quand tout va bien, ou
  * quand la recherche n'a pas pu se faire (un depot prive sans jeton, pas de reseau) : cela se lit dans les
  * Reglages, pas sur l'ecran qu'on ouvre dix fois par jour.
  *
- * L'etat vient de [AppUpdate.status], le meme que les Reglages : la recherche se fait une fois a l'ouverture de
- * l'appli (AppRoot).
+ * « Plus tard » replie le bandeau de cette version-la ; la pastille de l'onglet Reglages reste. Une fois installee, le
+ * bandeau dit « installee » et ouvre les nouveautes ([WhatsNew]), jusqu'a ce qu'on le ferme.
+ *
+ * L'etat vient de [AppUpdate.status], le meme que les Reglages : la recherche se fait a l'ouverture de l'appli puis a
+ * chaque retour, quand la precedente date (AppRoot, [AppUpdate.stale]).
  */
 @Composable
 fun UpdateBanner(modifier: Modifier = Modifier) {
@@ -39,7 +43,10 @@ fun UpdateBanner(modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
     val b = LocalBrut.current
     val status by AppUpdate.status.collectAsStateWithLifecycle()
+    val later by AppUpdate.later.collectAsStateWithLifecycle()
+    val unread by WhatsNew.unread.collectAsStateWithLifecycle()
     var allowDialog by remember { mutableStateOf(false) }
+    var news by remember { mutableStateOf<String?>(null) }
 
     // Pas dans `scope` : ce bandeau sort de la liste quand on defile, et le telechargement irait avec lui.
     fun go(release: AppUpdate.Release) {
@@ -47,8 +54,11 @@ fun UpdateBanner(modifier: Modifier = Modifier) {
     }
 
     when (val st = status) {
-        is AppUpdate.Status.Available -> Notice(stringResource(R.string.update_banner, st.release.version), b.accent, modifier) {
-            BrutButton(stringResource(R.string.update_now), { go(st.release) }, icon = Icons.Rounded.SystemUpdate)
+        is AppUpdate.Status.Available -> if (later != st.release.version) Notice(stringResource(R.string.update_banner, st.release.version), b.accent, modifier) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                BrutButton(stringResource(R.string.update_now), { go(st.release) }, icon = Icons.Rounded.SystemUpdate)
+                BrutButton(stringResource(R.string.help_later), { AppUpdate.postpone(context, st.release.version) }, primary = false)
+            }
         }
         is AppUpdate.Status.Downloading -> Notice(stringResource(R.string.update_downloading, st.percent), b.accent, modifier) {
             BrutProgress(st.percent)
@@ -64,7 +74,23 @@ fun UpdateBanner(modifier: Modifier = Modifier) {
                 b.ink, modifier, inverted = true,
             ) { BrutButton(stringResource(R.string.update_check), { scope.launch { UpdateRunner.search(context) } }) }
         }
-        else -> {}
+        else -> unread?.let { version ->
+            Notice(stringResource(R.string.notif_update_done, version), b.accent, modifier) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (version == WhatsNew.VERSION) BrutButton(stringResource(R.string.whats_new), { news = version })
+                    BrutButton(stringResource(R.string.close), { WhatsNew.read(context) }, primary = false)
+                }
+            }
+        }
+    }
+
+    news?.let { version ->
+        BrutDialog(
+            onDismissRequest = { news = null; WhatsNew.read(context) },
+            title = { Text("${stringResource(R.string.whats_new)} $version") },
+            text = { Text(stringResource(R.string.whats_new_text)) },
+            confirmButton = { TextButton(onClick = { news = null; WhatsNew.read(context) }) { Text(stringResource(R.string.close)) } },
+        )
     }
 
     if (allowDialog) {

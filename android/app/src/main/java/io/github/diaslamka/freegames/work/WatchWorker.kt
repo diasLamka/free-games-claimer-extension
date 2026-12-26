@@ -64,7 +64,8 @@ class WatchWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
             // Le confort apres la recuperation ; sa panne ne rejoue pas le passage.
             if (!light) runCatchingSuspend { Watcher.comfort(applicationContext) }
             // Une mise a jour de l'appli existe-t-elle ? APRES les recuperations : installer relance l'appli, et ne doit couper aucune page en route.
-            if (!light) checkForUpdate()
+            // Un passage leger aussi : sur un telephone rarement en charge, c'est parfois le seul de la journee.
+            checkForUpdate(startedAt)
             Result.success()
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
@@ -88,30 +89,15 @@ class WatchWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     }
 }
 
-private suspend fun WatchWorker.checkForUpdate() {
-    try {
-        Graph.init(applicationContext)
-        val settings = Graph.store.value.settings
-        if (!settings.notifyUpdate && !settings.autoUpdate) return
-        val net = io.github.diaslamka.freegames.data.AppUpdate.OkNet(Graph.http.client)
-        val release = io.github.diaslamka.freegames.data.AppUpdate.latest(
-            applicationContext, net, io.github.diaslamka.freegames.data.UpdateToken.load(applicationContext),
-            io.github.diaslamka.freegames.BuildConfig.VERSION_NAME, System.currentTimeMillis(),
-        ) ?: return
-        // Mise a jour automatique (1.25.0) : seulement si Android a deja autorise l'appli, et apres les memes verifications.
-        if (settings.autoUpdate && io.github.diaslamka.freegames.data.Install.allowed(applicationContext)) {
-            io.github.diaslamka.freegames.data.UpdateRunner.install(applicationContext, release)
-            return
-        }
-        if (settings.notifyUpdate && io.github.diaslamka.freegames.data.AppUpdate.firstTimeFor(applicationContext, release.version)) {
-            io.github.diaslamka.freegames.notify.Notifier.updateAvailable(applicationContext, release.version)
-        }
-    } catch (e: kotlinx.coroutines.CancellationException) {
-        throw e
-    } catch (_: Exception) {
-        // Une recherche ratee ne doit jamais faire echouer la veille.
-    }
+/** Une mise a jour de l'appli ? Pas en fin de budget : un telechargement coupe en route ne sert a rien, le passage suivant regardera. */
+private suspend fun WatchWorker.checkForUpdate(startedAt: Long) {
+    val now = System.currentTimeMillis()
+    if (now - startedAt > UPDATE_WINDOW_MS) return
+    // Une recherche ratee ne doit jamais faire echouer la veille.
+    runCatchingSuspend { io.github.diaslamka.freegames.data.UpdateRunner.background(applicationContext, now) }
 }
+
+private const val UPDATE_WINDOW_MS = 6 * 60_000L
 
 object Scheduler {
     internal const val TEST = "test-veille"

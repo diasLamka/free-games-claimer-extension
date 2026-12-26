@@ -52,8 +52,8 @@ fun rememberStrike(key: String, claimed: Boolean): () -> Float {
 }
 
 /** Le tampon s'abat (120 ms d'elan), rebondit une pose, puis se pose. Lu au trace seulement. */
-fun Modifier.stampStrike(t: () -> Float): Modifier = graphicsLayer {
-    val ms = t() * STRIKE_MS
+fun Modifier.stampStrike(t: () -> Float, total: Int = STRIKE_MS): Modifier = graphicsLayer {
+    val ms = t() * total
     val scale = when {
         ms < HIT_MS -> 2.4f - 1.48f * Fall.transform(ms / HIT_MS)
         ms < SETTLE_MS -> 1.06f

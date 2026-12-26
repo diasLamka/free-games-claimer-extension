@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -80,6 +81,23 @@ object AppUpdate {
     /** Le seul chemin d'ecriture hors de ce fichier : les ecrans lisent `status`, ils ne le modifient pas. */
     internal fun publish(s: Status) {
         mutableStatus.value = s
+    }
+
+    /** L'heure de la derniere recherche de ce processus, et ce qu'elle a donne : voir [stale]. */
+    @Volatile private var checkedAt = 0L
+
+    /** La derniere version qu'on a commence a telecharger : l'installation repond plus tard, sans la nommer. */
+    @Volatile internal var last: Release? = null
+
+    /**
+     * Faut-il chercher de nouveau ? L'appli reste des jours en memoire : « cherche a l'ouverture » ne suffisait pas, une version
+     * sortie entre-temps restait invisible. Six heures apres une reponse, une demi-heure apres un echec, jamais pendant un telechargement.
+     */
+    fun stale(now: Long): Boolean = when (status.value) {
+        is Status.Idle -> true
+        is Status.Checking, is Status.Downloading -> false
+        is Status.Failed -> now - checkedAt >= RETRY_MS
+        else -> now - checkedAt >= AGAIN_MS
     }
 
     /* ------------------------------------------------------------ versions */
@@ -236,7 +254,10 @@ object AppUpdate {
 
     /** Cherche une version plus recente que `current`. Le resultat est aussi publie dans `status`. */
     suspend fun check(net: Net, token: String?, current: String): Status {
-        mutableStatus.value = Status.Checking
+        // Une version deja trouvee reste a l'ecran pendant qu'on relit, et un reseau absent ne l'efface pas.
+        mutableStatus.value.let { if (it is Status.Downloading) return it }
+        val known = mutableStatus.value as? Status.Available
+        if (known == null) mutableStatus.value = Status.Checking
         val result: Status = try {
             val r = net.releases(token)
             when {
@@ -259,7 +280,9 @@ object AppUpdate {
         } catch (e: Exception) {
             Status.Failed(Reason.NETWORK, e.message?.take(80))
         }
-        mutableStatus.value = result
+        checkedAt = System.currentTimeMillis()
+        // « Mettre a jour » reste touchable pendant une relecture : si l'installation est partie entre-temps, elle garde la main.
+        mutableStatus.update { if (it is Status.Downloading || it is Status.Installing) it else if (result is Status.Failed && known != null) known else result }
         return result
     }
 
@@ -273,6 +296,7 @@ object AppUpdate {
         dir.mkdirs()
         dir.listFiles()?.forEach { it.delete() }
         val file = File(dir, release.name)
+        last = release
         mutableStatus.value = Status.Downloading(release, 0)
         try {
             var last = -1
@@ -305,34 +329,46 @@ object AppUpdate {
 
     /* ----------------------------------------- la veille : prevenir, une fois */
 
-    private const val PREFS = "maj"
-    private const val CHECK_EVERY_MS = 24L * 3_600_000
+    internal const val PREFS = "maj"
+    private const val CHECK_EVERY_MS = 12L * 3_600_000
+    private const val AGAIN_MS = 6L * 3_600_000
+    private const val RETRY_MS = 30L * 60_000
+    private const val AFTER_FAILURE_MS = 3_600_000L
+    private const val REMIND_MS = 3L * 24 * 3_600_000
 
     /**
-     * La recherche de la veille de fond : au plus une fois par jour. Rend la version plus recente, ou null.
+     * La recherche de la veille de fond : deux fois par jour au plus ; une heure apres un reseau absent. Rend la version plus recente, ou null.
      */
     suspend fun latest(context: Context, net: Net, token: String?, current: String, now: Long): Release? {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (now - prefs.getLong("derniere", 0L) < CHECK_EVERY_MS) return null
         prefs.edit().putLong("derniere", now).apply()
-        return (check(net, token, current) as? Status.Available)?.release
+        val found = check(net, token, current)
+        if (found is Status.Failed && (found.reason == Reason.NETWORK || found.reason == Reason.RATE_LIMIT)) {
+            prefs.edit().putLong("derniere", now - CHECK_EVERY_MS + AFTER_FAILURE_MS).apply()
+        }
+        return (found as? Status.Available)?.release
     }
 
-    /** Premiere fois qu'on parle de cette version ? La reponse est retenue : la notification ne sonne qu'une fois. */
-    fun firstTimeFor(context: Context, version: String): Boolean {
+    /** Faut-il parler de cette version ? La premiere fois, puis un rappel tous les trois jours tant qu'elle n'est pas installee. */
+    fun noticeDue(context: Context, version: String, now: Long): Boolean {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        if (prefs.getString("prevenu", null) == version) return false
-        prefs.edit().putString("prevenu", version).apply()
+        if (prefs.getString("prevenu", null) == version && now - prefs.getLong("prevenuLe", 0L) < REMIND_MS) return false
+        prefs.edit().putString("prevenu", version).putLong("prevenuLe", now).apply()
         return true
     }
 
-    /**
-     * Appelee par la veille de fond. Cherche au plus une fois par jour ; si une
-     * version plus recente existe et que l'utilisateur n'en a pas deja ete
-     * prevenu, rend cette version (la veille envoie la notification).
-     */
-    suspend fun backgroundCheck(context: Context, net: Net, token: String?, current: String, now: Long): Release? {
-        val release = latest(context, net, token, current, now) ?: return null
-        return if (firstTimeFor(context, release.version)) release else null
+    private val mutableLater = MutableStateFlow<String?>(null)
+
+    /** « Plus tard » : la version dont le bandeau est replie. La pastille des Reglages, elle, reste. */
+    val later: StateFlow<String?> = mutableLater.asStateFlow()
+
+    fun loadLater(context: Context) {
+        mutableLater.value = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("plustard", null)
+    }
+
+    fun postpone(context: Context, version: String) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("plustard", version).apply()
+        mutableLater.value = version
     }
 }

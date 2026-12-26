@@ -94,13 +94,13 @@ object Watcher {
     private suspend fun discover(st: Settings, now: Long): List<SourceResult> = coroutineScope {
         val http = Graph.http
         listOf(
-            async { EpicSource.discover(http, now, st.country) },
-            async { GogSource.discover(http, now) },
-            async { SteamSource.discover(http, now, st.country) },
-            async { GamerPowerSource.discover(http, now) },
-            async { if (st.showMobile) EpicMobileSource.discover(http, now, st.country) else SourceResult(EpicMobileSource.NAME) },
+            async { RollCall.ask(EpicSource.NAME) { EpicSource.discover(http, now, st.country) } },
+            async { RollCall.ask(GogSource.NAME) { GogSource.discover(http, now) } },
+            async { RollCall.ask(SteamSource.NAME) { SteamSource.discover(http, now, st.country) } },
+            async { RollCall.ask(GamerPowerSource.NAME) { GamerPowerSource.discover(http, now) } },
+            async { if (st.showMobile) RollCall.ask(EpicMobileSource.NAME) { EpicMobileSource.discover(http, now, st.country) } else SourceResult(EpicMobileSource.NAME) },
             // Fab (1.29.0) : une page d'un demi-megaoctet, lue seulement si on suit ce magasin.
-            async { if (st.showFab) FabSource.discover(http, now) else SourceResult(FabSource.NAME) },
+            async { if (st.showFab) RollCall.ask(FabSource.NAME) { FabSource.discover(http, now) } else SourceResult(FabSource.NAME) },
         ).map { it.await() }
     }
 
@@ -117,8 +117,13 @@ object Watcher {
         // Ecran eteint pendant le passage : le cas qu'on n'avait jamais vu sur un telephone, note pour le journal.
         val screenOff = runCatching { context.getSystemService(android.os.PowerManager::class.java)?.isInteractive == false }.getOrDefault(false)
         running.withLock {
-            // Chaque passage laisse une trace dans le journal de la veille (page Sante) et dans `adb logcat -s FGC`.
-            PassLog.track(Graph.store, reason, screenOff, onRecord = { android.util.Log.i("FGC", PassLog.line(it)) }) { checkLocked(context, reason, it, sources) }
+            RollCall.open(RollCall.names(Graph.store.value.settings))
+            try {
+                // Chaque passage laisse une trace dans le journal de la veille (page Sante) et dans `adb logcat -s FGC`.
+                PassLog.track(Graph.store, reason, screenOff, onRecord = { android.util.Log.i("FGC", PassLog.line(it)) }) { checkLocked(context, reason, it, sources) }
+            } finally {
+                RollCall.close()
+            }
         }
     }
 

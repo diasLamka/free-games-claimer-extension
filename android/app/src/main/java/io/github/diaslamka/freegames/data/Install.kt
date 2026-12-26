@@ -153,14 +153,26 @@ class UpdateReceiver : BroadcastReceiver() {
                    de nulle part (mise a jour automatique, 1.25.0) : une notification la porte, un toucher l'ouvre. */
                 if (confirm != null) {
                     if (Install.visible) runCatching { context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                    else io.github.diaslamka.freegames.notify.Notifier.updateConfirm(context, confirm)
+                    else {
+                        io.github.diaslamka.freegames.notify.Notifier.updateConfirm(context, confirm)
+                        // Qui ouvre l'appli sans toucher la notification retrouve son bouton, pas « Passage a Android… » sans fin.
+                        AppUpdate.last?.let { AppUpdate.publish(AppUpdate.Status.Available(it)) }
+                    }
                 }
             }
             PackageInstaller.STATUS_SUCCESS -> AppUpdate.publish(AppUpdate.Status.Idle)
-            else -> AppUpdate.publish(AppUpdate.Status.Failed(
-                AppUpdate.Reason.INSTALL,
-                intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)?.take(120),
-            ))
+            else -> {
+                val release = AppUpdate.last
+                if (!Install.visible && release != null) {
+                    // En fond, personne ne voit l'echec : la version est toujours la, on le dit.
+                    AppUpdate.publish(AppUpdate.Status.Available(release))
+                    Graph.init(context)
+                    UpdateRunner.tell(context, release, System.currentTimeMillis())
+                } else AppUpdate.publish(AppUpdate.Status.Failed(
+                    AppUpdate.Reason.INSTALL,
+                    intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)?.take(120),
+                ))
+            }
         }
     }
 }

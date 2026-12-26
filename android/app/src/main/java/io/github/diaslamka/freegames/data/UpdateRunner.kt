@@ -74,6 +74,34 @@ object UpdateRunner {
         return installInBackground(app, release) { runCatching { app.startActivity(Install.allowIntent(app)) } }
     }
 
+    /**
+     * La veille de fond : cherche, puis installe (reglage « Mise a jour automatique », si Android l'a autorise) ou previent.
+     * Rien ne se passe plus en silence : une installation finie est annoncee par [UpdatedReceiver], un geste demande par
+     * [UpdateReceiver], et un telechargement rate redevient « disponible », avec sa notification.
+     */
+    suspend fun background(context: Context, now: Long, current: String = BuildConfig.VERSION_NAME) {
+        val settings = Graph.store.value.settings
+        if (!settings.notifyUpdate && !settings.autoUpdate) return
+        val release = AppUpdate.latest(context, net(), UpdateToken.load(context), current, now) ?: return
+        if (settings.autoUpdate && Install.allowed(context)) {
+            try {
+                install(context, release)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                // Android coupe le passage en plein telechargement : pas de « telechargement… » fige, la version reste a prendre.
+                AppUpdate.publish(AppUpdate.Status.Available(release))
+                throw e
+            }
+            if (AppUpdate.status.value !is AppUpdate.Status.Failed) return
+            AppUpdate.publish(AppUpdate.Status.Available(release))
+        }
+        tell(context, release, now)
+    }
+
+    /** « Mise a jour disponible », si le reglage le veut et si on ne l'a pas deja dit. */
+    fun tell(context: Context, release: AppUpdate.Release, now: Long) {
+        if (Graph.store.value.settings.notifyUpdate && AppUpdate.noticeDue(context, release.version, now)) Notifier.updateAvailable(context, release.version)
+    }
+
     /** Suit l'etat du telechargement dans la notification de progression. */
     private suspend fun follow(context: Context, version: String) {
         AppUpdate.status.collect { st ->

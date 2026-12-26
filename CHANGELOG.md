@@ -4,6 +4,19 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.59.0 -- 2026-12-26
+
+**Chaque magasin repond sous tes yeux, et une mise a jour ne passe plus inapercue**
+
+- **Chercher les jeux** : le rond d'Android disparait. A la place, l'appel des magasins : une case par source, en bande de chantier tant qu'elle se fait attendre, qui bascule sur OK ou KO a sa vraie reponse. Une source coupee n'a pas de case. Tirer la liste fait descendre un talon qui dit quand lacher. Le meme appel s'affiche sous « Verifier maintenant », dans Reglages.
+- **Un jeu arrive** : le billet sort de la fente sous la barre de section, pousse les autres, et sa jaquette se decouvre par six volets. Seulement s'il arrive pendant que tu regardes, et une seule fois.
+- **Une recuperation** : quatre cases (ouvrir, lire, prendre, tampon) poinconnees aux vraies etapes, avec les secondes passees sur la case en cours. Un echec barre la case ou il s'est arrete.
+- **Un echec** : le tampon tombe, la carte est secouee une fois, et la vue en cartes dit dans combien de temps vient l'essai suivant.
+- **Mise a jour visible partout** : le bandeau est en haut de tous les onglets (« Mettre a jour » ou « Plus tard »), avec un repere sur l'onglet Reglages. L'appli cherche de nouveau a chaque retour, quand la derniere recherche a plus de six heures ; avant, une appli gardee en memoire ne cherchait plus jamais.
+- **Mise a jour notifiee du debut a la fin** : disponible (avec un rappel tous les trois jours), prete, puis « installee », avec les nouveautes. La mise a jour automatique ne disait rien du tout, meme quand elle echouait.
+- **Corrige au passage** : la fin du telechargement effacait la notification « prete » (meme numero) ; un reseau absent bloquait la recherche vingt-quatre heures (une heure desormais) ; le bandeau restait sur « installation » sans bouton quand Android voulait un geste.
+- Rien ne tourne au repos, et rien ne bouge si les animations du telephone sont coupees. Tests : `MotionTest`, `RollCallPanelTest`, `UpdateSeenTest`, et des captures en francais et en allemand. Pas encore vu en mouvement sur un vrai telephone.
+
 ## Appli 1.58.0 -- 2026-12-26 (extension 2.141.0)
 
 **Un passage va droit au but, et la veille se relance au lieu de seulement se plaindre**

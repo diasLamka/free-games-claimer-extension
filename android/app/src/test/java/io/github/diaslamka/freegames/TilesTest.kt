@@ -6,7 +6,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.diaslamka.freegames.data.AppUpdate
 import io.github.diaslamka.freegames.model.Settings
 import io.github.diaslamka.freegames.model.Tiles
-import io.github.diaslamka.freegames.sources.parseJson
 import io.github.diaslamka.freegames.ui.columnsFor
 import io.github.diaslamka.freegames.ui.gridColumnsFor
 import kotlinx.coroutines.runBlocking
@@ -75,29 +74,18 @@ class TilesTest {
         val first = AppUpdate.latest(context, net, null, "1.24.0", t)
         assertNotNull(first)
         assertEquals("1.25.0", first!!.version)
-        assertNull("une seule recherche par jour", AppUpdate.latest(context, net, null, "1.24.0", t + 3_600_000L))
+        assertNull("pas deux recherches dans la meme demi-journee", AppUpdate.latest(context, net, null, "1.24.0", t + 3_600_000L))
         assertEquals(1, net.calls)
 
         // Le lendemain : la meme version est encore la (l'installation automatique a pu echouer) -> on la rend de nouveau...
         assertEquals("1.25.0", AppUpdate.latest(context, net, null, "1.24.0", t + 25 * 3_600_000L)?.version)
         // ...mais la notification, elle, ne sonne qu'une fois par version.
-        assertTrue(AppUpdate.firstTimeFor(context, "1.25.0"))
-        assertFalse(AppUpdate.firstTimeFor(context, "1.25.0"))
-        assertTrue(AppUpdate.firstTimeFor(context, "1.26.0"))
+        assertTrue(AppUpdate.noticeDue(context, "1.25.0", t))
+        assertFalse(AppUpdate.noticeDue(context, "1.25.0", t + 48 * 3_600_000L))
+        assertTrue("un rappel au bout de trois jours", AppUpdate.noticeDue(context, "1.25.0", t + 73 * 3_600_000L))
+        assertTrue(AppUpdate.noticeDue(context, "1.26.0", t + 74 * 3_600_000L))
 
         // Rien de plus recent : rien.
         assertNull(AppUpdate.latest(context, Net(listing("1.24.0")), null, "1.24.0", t + 60 * 3_600_000L))
-    }
-
-    @Test
-    fun theOldNotifyOnlyPathStillWorks() = runBlocking {
-        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        context.getSharedPreferences("maj", android.content.Context.MODE_PRIVATE).edit().clear().commit()
-        val net = Net(listing("1.25.0"))
-        val t = 1_790_000_000_000L
-        assertEquals("1.25.0", AppUpdate.backgroundCheck(context, net, null, "1.24.0", t)?.version)
-        assertNull("deja prevenu", AppUpdate.backgroundCheck(context, net, null, "1.24.0", t + 25 * 3_600_000L))
-        assertNotNull(parseJson("{}"))
-        assertEquals("1.25.0", release.version)
     }
 }

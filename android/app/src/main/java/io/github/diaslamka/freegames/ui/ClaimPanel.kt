@@ -2,6 +2,7 @@ package io.github.diaslamka.freegames.ui
 
 import android.view.ViewGroup
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -82,13 +84,23 @@ fun ClaimPanelContent(
     val b = LocalBrut.current
     var expanded by remember { mutableStateOf(false) }
     val big = expanded || ui.needsUser
+    val memo = remember { PunchMemo() }
+    val punch = memo.read(ui)
+    // Le temps passe sur ce jeu, a la seconde : une page qui bloque se voit.
+    val seconds by produceState(0, ui.index, ui.running) {
+        value = 0
+        while (ui.running) {
+            kotlinx.coroutines.delay(1_000)
+            value += 1
+        }
+    }
     // Les boutons a glyphe seul ([+], ■, ✕) : TalkBack lisait le symbole, pas ce que le bouton fait.
     val toggleName = stringResource(if (big) R.string.panel_collapse else R.string.panel_expand)
     val stopName = stringResource(R.string.stop)
     val closeName = stringResource(R.string.close)
     Column(
         Modifier.padding(start = 10.dp, end = 16.dp, top = 6.dp, bottom = 8.dp).fillMaxWidth()
-            .brut(Color.White, shadow = b.shadow, offset = 6.dp).animateContentSize(),
+            .brut(Color.White, shadow = b.shadow, offset = 6.dp).animateContentSize(tween(150, easing = steps(3))),
     ) {
         Row(Modifier.fillMaxWidth().background(if (ui.needsUser) Color.Black else b.accent), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 8.dp)) {
@@ -130,6 +142,7 @@ fun ClaimPanelContent(
             }
         }
         Box(Modifier.fillMaxWidth().height(3.dp).background(Color.Black))
+        if (ui.running || ui.outcomes.isNotEmpty()) PunchCard(punch, seconds, Modifier.padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 6.dp))
         if (ui.needsUser) {
             Text(
                 (if (ui.teach) stringResource(R.string.teach_help, Stores.label(ui.store)) else stringResource(R.string.challenge_help, Stores.label(ui.store))).uppercase(),

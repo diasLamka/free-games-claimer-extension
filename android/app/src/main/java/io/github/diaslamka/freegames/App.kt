@@ -19,6 +19,8 @@ class App : Application() {
         // plutot que les 10 s de celui de Coil, trop courts sur une connexion lente.
         SingletonImageLoader.setSafe { ctx -> ImageLoader.Builder(ctx).components { add(OkHttpNetworkFetcherFactory(callFactory = { Graph.http.client })) }.build() }
         Notifier.createChannels(this)
+        io.github.diaslamka.freegames.data.WhatsNew.start(this)
+        io.github.diaslamka.freegames.data.AppUpdate.loadLater(this)
         Scheduler.periodic(this, Graph.store.value.settings.checkHours)
         // La sentinelle est reposee a chaque demarrage du processus -- celui d'apres un redemarrage du telephone compris, que
         // WorkManager provoque deja : l'alarme, elle, n'y survit pas.

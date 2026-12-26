@@ -1,6 +1,7 @@
 package io.github.diaslamka.freegames.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,6 +65,7 @@ import androidx.compose.material.icons.rounded.Download
 import io.github.diaslamka.freegames.R
 import io.github.diaslamka.freegames.data.Accounts
 import io.github.diaslamka.freegames.data.AppUpdate
+import io.github.diaslamka.freegames.data.RollCall
 import io.github.diaslamka.freegames.data.UpdateRunner
 import io.github.diaslamka.freegames.data.Graph
 import io.github.diaslamka.freegames.data.ItadKey
@@ -220,6 +222,8 @@ fun SettingsScreen(
                     if (v) lastChanceInfo = true else onSettings { it.copy(lastChance = false) }
                 }
                 Box(Modifier.padding(top = 6.dp)) { BrutButton(stringResource(R.string.check_now), onCheckNow, primary = false) }
+                val roll by RollCall.state.collectAsStateWithLifecycle()
+                if (roll.active) Box(Modifier.padding(top = 10.dp).background(LocalBrut.current.base).border(3.dp, Color.Black).padding(top = 10.dp)) { RollCallPanel() }
                 ItadGroup(state)
             }
         },

@@ -38,6 +38,9 @@ object Notifier {
     /** « Mise a jour disponible » et, une fois lancee, sa progression (1.29.0). */
     const val ID_UPDATE = 3900
     const val ID_UPDATE_PROGRESS = 3901
+    /** « Prete » avait le numero de la barre de telechargement (3901) : la fin du telechargement l'effacait (1.59.0). */
+    const val ID_UPDATE_CONFIRM = 3902
+    const val ID_UPDATED = 3903
     const val CH_ENDING = "fins"
     const val CH_CLAIMS = "recuperations"
     const val CH_ACCOUNT = "comptes"
@@ -445,7 +448,7 @@ object Notifier {
      */
     fun updateConfirm(context: Context, confirm: android.content.Intent) {
         val pending = android.app.PendingIntent.getActivity(
-            context, 3901, confirm.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+            context, ID_UPDATE_CONFIRM, confirm.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
             android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE,
         )
         val b = NotificationCompat.Builder(context, CH_UPDATE)
@@ -454,11 +457,25 @@ object Notifier {
             .setContentText(context.getString(R.string.notif_update_confirm_text))
             .setAutoCancel(true)
             .setContentIntent(pending)
-        if (!allowed(context)) return
-        try {
-            NotificationManagerCompat.from(context).notify(3901, b.build())
-        } catch (_: SecurityException) {
-        }
+        post(context, ID_UPDATE_CONFIRM, b.build())
+    }
+
+    /** La nouvelle version est en place (1.59.0) : la notification le dit, et ce qui change si on sait le decrire. */
+    fun updated(context: Context, version: String) {
+        val news = context.getString(if (version == io.github.diaslamka.freegames.data.WhatsNew.VERSION) R.string.whats_new_text else R.string.notif_update_done_text)
+        val b = NotificationCompat.Builder(context, CH_UPDATE)
+            .setSmallIcon(R.drawable.ic_stat_ticket)
+            .setContentTitle(context.getString(R.string.notif_update_done, version))
+            .setContentText(news.lineSequence().first())
+            .setStyle(NotificationCompat.BigTextStyle().bigText(news))
+            .setAutoCancel(true)
+            .setContentIntent(openApp(context, ID_UPDATED, tab = 0))
+        post(context, ID_UPDATED, b.build())
+    }
+
+    /** La mise a jour est faite : plus rien de « disponible », de « prete » ni en cours. */
+    fun updateDoneWith(context: Context) {
+        listOf(ID_UPDATE, ID_UPDATE_PROGRESS, ID_UPDATE_CONFIRM).forEach { NotificationManagerCompat.from(context).cancel(it) }
     }
 
     /** Le moteur n'a pas reconnu le bouton (1.21.0) : toucher la notification ouvre l'appli, ou « Recuperer » le lui montre. */

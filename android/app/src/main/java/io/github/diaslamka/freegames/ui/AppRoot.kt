@@ -98,6 +98,7 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
     val claiming by remember(session) { session.ui.map { it.running }.distinctUntilChanged() }
         .collectAsStateWithLifecycle(session.ui.value.running)
     val intent by intents.collectAsStateWithLifecycle()
+    val updateStatus by io.github.diaslamka.freegames.data.AppUpdate.status.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableStateOf(0) }
     var login by rememberSaveable { mutableStateOf<String?>(null) }
     // Toute la famille (1.9.0) : la connexion au nom d'un membre, et sa recuperation a l'ecran.
@@ -116,6 +117,8 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (true) {
                 now = System.currentTimeMillis()
+                // Une mise a jour de l'appli existe-t-elle ? A l'ouverture, puis au retour quand la derniere recherche date (1.59.0).
+                if (io.github.diaslamka.freegames.data.AppUpdate.stale(now)) launch { io.github.diaslamka.freegames.data.UpdateRunner.search(context) }
                 delay(30_000)
             }
         }
@@ -126,6 +129,8 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
 
     fun refresh(then: (() -> Unit)? = null) {
         if (refreshing) return
+        // Les cases de l'appel sont la des le geste, avant que la recherche ne commence vraiment.
+        io.github.diaslamka.freegames.data.RollCall.open(io.github.diaslamka.freegames.data.RollCall.names(state.settings))
         refreshing = true
         scope.launch {
             try {
@@ -144,6 +149,7 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                 Toast.makeText(context, e.message ?: e.toString(), Toast.LENGTH_LONG).show()
             } finally {
                 refreshing = false
+                io.github.diaslamka.freegames.data.RollCall.close()
                 now = System.currentTimeMillis()
                 then?.invoke()
             }
@@ -299,13 +305,6 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
             runCatchingSuspend { io.github.diaslamka.freegames.data.Watcher.refreshCovers(System.currentTimeMillis()) }
             // Le temps de jeu n'est plus lu par la veille : l'appli ouverte s'en charge.
             runCatchingSuspend { io.github.diaslamka.freegames.data.Watcher.refreshMedians(System.currentTimeMillis()) }
-        }
-    }
-
-    // Une mise a jour de l'appli existe-t-elle ? (1.25.0) Une recherche a l'ouverture : le bandeau de l'accueil en vit.
-    LaunchedEffect(Unit) {
-        if (io.github.diaslamka.freegames.data.AppUpdate.status.value is io.github.diaslamka.freegames.data.AppUpdate.Status.Idle) {
-            io.github.diaslamka.freegames.data.UpdateRunner.search(context)
         }
     }
 
@@ -586,7 +585,8 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                 onStopped = { familyJob?.cancel() },
                 onDismissed = { fs.release(); familySession = null },
             ) else ClaimPanel(session)
-        }) { screen() }
+            UpdateBanner(Modifier.padding(start = 14.dp, end = 10.dp, top = 10.dp))
+        }, updateWaiting = updateStatus is io.github.diaslamka.freegames.data.AppUpdate.Status.Available) { screen() }
     }
 
     helpLink?.let { link ->
@@ -620,14 +620,14 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
  * encoches de camera sont laissees libres.
  */
 @Composable
-fun AdaptiveFrame(tab: Int, onTab: (Int) -> Unit, top: @Composable () -> Unit = {}, content: @Composable () -> Unit) {
+fun AdaptiveFrame(tab: Int, onTab: (Int) -> Unit, top: @Composable () -> Unit = {}, updateWaiting: Boolean = false, content: @Composable () -> Unit) {
     val wide = LocalConfiguration.current.screenWidthDp >= 600
     if (wide) {
         Row(
             Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
                 .windowInsetsPadding(WindowInsets.safeDrawing),
         ) {
-            BrutRail(tab, onTab)
+            BrutRail(tab, updateWaiting, onTab)
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 top()
                 content()
@@ -635,7 +635,7 @@ fun AdaptiveFrame(tab: Int, onTab: (Int) -> Unit, top: @Composable () -> Unit = 
         }
     } else {
         Scaffold(
-            bottomBar = { BrutTabs(tab, onSelect = onTab) },
+            bottomBar = { BrutTabs(tab, updateWaiting = updateWaiting, onSelect = onTab) },
             containerColor = MaterialTheme.colorScheme.background,
         ) { padding ->
             Column(
@@ -660,12 +660,26 @@ private val TABS = listOf(
     Triple(Icons.Rounded.Settings, R.string.tab_settings_short, 3),
 )
 
+private const val SETTINGS_TAB = 3
+
+/** Une mise a jour attend (1.59.0) : un carre au coin de l'icone des Reglages, tant qu'elle n'est pas installee. */
+private fun Modifier.updateDot(show: Boolean, selected: Boolean, accent: androidx.compose.ui.graphics.Color): Modifier = if (!show) this else drawBehind {
+    val side = 11.dp.toPx()
+    val at = androidx.compose.ui.geometry.Offset(size.width + 2.dp.toPx(), -3.dp.toPx())
+    drawRect(androidx.compose.ui.graphics.Color.Black, at, androidx.compose.ui.geometry.Size(side, side))
+    val line = 2.5f.dp.toPx()
+    if (!selected) drawRect(
+        accent, at + androidx.compose.ui.geometry.Offset(line, line),
+        androidx.compose.ui.geometry.Size(side - 2 * line, side - 2 * line),
+    )
+}
+
 /**
  * Le rail, sur un ecran large : les memes quatre cases, empilees sur le cote,
  * l'active en aplat d'accent et decalee vers la droite.
  */
 @Composable
-fun BrutRail(selected: Int, onSelect: (Int) -> Unit) {
+fun BrutRail(selected: Int, updateWaiting: Boolean = false, onSelect: (Int) -> Unit) {
     val b = io.github.diaslamka.freegames.ui.theme.LocalBrut.current
     Column(
         Modifier.fillMaxHeight().width(104.dp).background(b.base)
@@ -684,7 +698,7 @@ fun BrutRail(selected: Int, onSelect: (Int) -> Unit) {
                     .padding(vertical = 10.dp),
                 horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
             ) {
-                Icon(icon, null, tint = androidx.compose.ui.graphics.Color.Black, modifier = Modifier.size(22.dp))
+                Icon(icon, null, tint = androidx.compose.ui.graphics.Color.Black, modifier = Modifier.size(22.dp).updateDot(updateWaiting && i == SETTINGS_TAB, on, b.accent))
                 TabLabel(stringResource(label))
             }
         }
@@ -696,7 +710,7 @@ fun BrutRail(selected: Int, onSelect: (Int) -> Unit) {
  * d'accent et decalee vers le haut. Pas de pastille Material.
  */
 @Composable
-fun BrutTabs(selected: Int, modifier: Modifier = Modifier, onSelect: (Int) -> Unit) {
+fun BrutTabs(selected: Int, modifier: Modifier = Modifier, updateWaiting: Boolean = false, onSelect: (Int) -> Unit) {
     val b = io.github.diaslamka.freegames.ui.theme.LocalBrut.current
     val tabs = TABS
     androidx.compose.foundation.layout.Row(
@@ -718,7 +732,7 @@ fun BrutTabs(selected: Int, modifier: Modifier = Modifier, onSelect: (Int) -> Un
                     .padding(vertical = 7.dp),
                 horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
             ) {
-                Icon(icon, null, tint = androidx.compose.ui.graphics.Color.Black, modifier = Modifier.size(20.dp))
+                Icon(icon, null, tint = androidx.compose.ui.graphics.Color.Black, modifier = Modifier.size(20.dp).updateDot(updateWaiting && i == SETTINGS_TAB, on, b.accent))
                 TabLabel(stringResource(label))
             }
         }
