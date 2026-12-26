@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "Hotovo: získané $1, pre vás zostáva $2."
   },
-  "footPaused": {
-    "message": "Získavanie oddychuje medzi prechodmi, aby sa nespúšťalo na každej stránke."
-  },
-  "footIdle": {
-    "message": "Otvorte obchod: získavanie sa začne samo."
-  },
   "diagnostics": {
     "message": "Diagnostika"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "Skopírovať hlásenie o tomto zlyhaní: čo stránka ukázala, na vloženie do správy"
-  },
-  "autTitle": {
-    "message": "Autonómia"
-  },
-  "autOn": {
-    "message": "Získava samo"
-  },
-  "autPartial": {
-    "message": "Získava samo, s brzdami"
-  },
-  "autOff": {
-    "message": "Samo nezískava"
-  },
-  "autWhyOff": {
-    "message": "Automatické získavanie je vypnuté."
-  },
-  "autWhyStopped": {
-    "message": "Núdzové zastavenie je zapnuté."
-  },
-  "autWhyClosed": {
-    "message": "Chrome musí zostať otvorený: povolenie na prácu na pozadí je vypnuté."
-  },
-  "autWhySessions": {
-    "message": "Odhlásený: $1."
-  },
-  "autWhyChallenges": {
-    "message": "$1 vyžiadal ľudskú kontrolu. Rozšírenie ju nikdy nerieši."
-  },
-  "autCounts": {
-    "message": "Posledných $1 dní: $2 sledovaním, $3 na vašu žiadosť."
   },
   "skipNeedsBaseLabel": {
     "message": "Vynechať DLC, keď nevlastním základnú hru"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "Zatiaľ nepoznám hry pre viacerých"
-  },
-  "togetherGo": {
-    "message": "Porovnať"
   },
   "togetherCopied": {
     "message": "Zoznam skopírovaný"

@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "Fatto: $1 riscattati, $2 restano a te."
   },
-  "footPaused": {
-    "message": "Il riscatto riposa tra un passaggio e l'altro, così non riparte a ogni pagina."
-  },
-  "footIdle": {
-    "message": "Apri un negozio: il riscatto parte da solo."
-  },
   "diagnostics": {
     "message": "Diagnostica"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "Copia un rapporto di questo errore: cosa mostrava la pagina, da incollare in un messaggio"
-  },
-  "autTitle": {
-    "message": "Autonomia"
-  },
-  "autOn": {
-    "message": "Riscatta da solo"
-  },
-  "autPartial": {
-    "message": "Riscatta da solo, con dei freni"
-  },
-  "autOff": {
-    "message": "Non riscatta da solo"
-  },
-  "autWhyOff": {
-    "message": "Il riscatto automatico è disattivato."
-  },
-  "autWhyStopped": {
-    "message": "L'arresto di emergenza è attivo."
-  },
-  "autWhyClosed": {
-    "message": "Chrome deve restare aperto: il permesso in background è disattivato."
-  },
-  "autWhySessions": {
-    "message": "Disconnesso: $1."
-  },
-  "autWhyChallenges": {
-    "message": "$1 ha chiesto una verifica umana. L'estensione non la risolve mai."
-  },
-  "autCounts": {
-    "message": "Ultimi $1 giorni: $2 dal controllo, $3 su tua richiesta."
   },
   "skipNeedsBaseLabel": {
     "message": "Salta i DLC se non ho il gioco base"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "Ancora nessun gioco multiplayer"
-  },
-  "togetherGo": {
-    "message": "Confronta"
   },
   "togetherCopied": {
     "message": "Lista copiata"

@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "Done: $1 claimed, $2 left for you."
   },
-  "footPaused": {
-    "message": "Claiming rests between passes, so it does not restart on every page."
-  },
-  "footIdle": {
-    "message": "Open a store: claiming starts on its own."
-  },
   "diagnostics": {
     "message": "Diagnostics"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "Copy a report of this failure: what the page showed, to paste into a message"
-  },
-  "autTitle": {
-    "message": "Autonomy"
-  },
-  "autOn": {
-    "message": "Claims on its own"
-  },
-  "autPartial": {
-    "message": "Claims on its own, with brakes"
-  },
-  "autOff": {
-    "message": "Does not claim on its own"
-  },
-  "autWhyOff": {
-    "message": "Automatic claiming is off."
-  },
-  "autWhyStopped": {
-    "message": "Emergency stop is on."
-  },
-  "autWhyClosed": {
-    "message": "Chrome must stay open: the background permission is off."
-  },
-  "autWhySessions": {
-    "message": "Signed out: $1."
-  },
-  "autWhyChallenges": {
-    "message": "$1 asked for a human check. Never solved by the extension."
-  },
-  "autCounts": {
-    "message": "Last $1 days: $2 by the watch, $3 at your request."
   },
   "skipNeedsBaseLabel": {
     "message": "Skip DLC when I don’t own the base game"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "No multiplayer game known yet"
-  },
-  "togetherGo": {
-    "message": "Compare"
   },
   "togetherCopied": {
     "message": "List copied"

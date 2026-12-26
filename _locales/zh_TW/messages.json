@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "完成：已領取 $1 款，還有 $2 款留給你。"
   },
-  "footPaused": {
-    "message": "領取在兩輪之間會休息，因此不會在每個頁面都重新開始。"
-  },
-  "footIdle": {
-    "message": "開啟一個商店：領取會自動開始。"
-  },
   "diagnostics": {
     "message": "診斷"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "複製此次失敗的報告：頁面顯示的內容，可貼上到訊息中"
-  },
-  "autTitle": {
-    "message": "自主性"
-  },
-  "autOn": {
-    "message": "自動領取"
-  },
-  "autPartial": {
-    "message": "自動領取，但有限制"
-  },
-  "autOff": {
-    "message": "不會自動領取"
-  },
-  "autWhyOff": {
-    "message": "自動領取已關閉。"
-  },
-  "autWhyStopped": {
-    "message": "緊急停止已開啟。"
-  },
-  "autWhyClosed": {
-    "message": "必須保持 Chrome 開啟：背景權限已關閉。"
-  },
-  "autWhySessions": {
-    "message": "已退出登入：$1。"
-  },
-  "autWhyChallenges": {
-    "message": "$1 要求進行真人驗證。擴充功能絕不會代為透過。"
-  },
-  "autCounts": {
-    "message": "最近 $1 天：監控領取 $2，應你的要求領取 $3。"
   },
   "skipNeedsBaseLabel": {
     "message": "沒有基礎遊戲時跳過 DLC"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "尚無已知的多人遊戲"
-  },
-  "togetherGo": {
-    "message": "比較"
   },
   "togetherCopied": {
     "message": "清單已複製"

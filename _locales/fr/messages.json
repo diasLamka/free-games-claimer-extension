@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "Terminé : $1 récupérées, $2 vous restent."
   },
-  "footPaused": {
-    "message": "La réclamation se repose entre deux passages, pour ne pas relancer à chaque page."
-  },
-  "footIdle": {
-    "message": "Ouvrez un magasin : la réclamation démarre seule."
-  },
   "diagnostics": {
     "message": "Diagnostic"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "Copier un rapport de cet échec : ce que la page montrait, à coller dans un message"
-  },
-  "autTitle": {
-    "message": "Autonomie"
-  },
-  "autOn": {
-    "message": "Récupère seule"
-  },
-  "autPartial": {
-    "message": "Récupère seule, avec des freins"
-  },
-  "autOff": {
-    "message": "Ne récupère pas seule"
-  },
-  "autWhyOff": {
-    "message": "La récupération automatique est coupée."
-  },
-  "autWhyStopped": {
-    "message": "L’arrêt d’urgence est enclenché."
-  },
-  "autWhyClosed": {
-    "message": "Chrome doit rester ouvert : la permission d’arrière-plan est coupée."
-  },
-  "autWhySessions": {
-    "message": "Session perdue : $1."
-  },
-  "autWhyChallenges": {
-    "message": "$1 a demandé une vérification. L’extension ne la résout jamais."
-  },
-  "autCounts": {
-    "message": "$1 derniers jours : $2 par la veille, $3 à ta demande."
   },
   "skipNeedsBaseLabel": {
     "message": "Ignorer les DLC dont je n’ai pas le jeu de base"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "Aucun jeu à plusieurs connu pour l’instant"
-  },
-  "togetherGo": {
-    "message": "Comparer"
   },
   "togetherCopied": {
     "message": "Liste copiée"

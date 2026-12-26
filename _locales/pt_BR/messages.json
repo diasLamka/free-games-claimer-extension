@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "Pronto: $1 resgatados, $2 ficaram para você."
   },
-  "footPaused": {
-    "message": "O resgate descansa entre as passagens, para não recomeçar a cada página."
-  },
-  "footIdle": {
-    "message": "Abra uma loja: o resgate começa sozinho."
-  },
   "diagnostics": {
     "message": "Diagnóstico"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "Copiar um relatório desta falha: o que a página mostrava, para colar numa mensagem"
-  },
-  "autTitle": {
-    "message": "Autonomia"
-  },
-  "autOn": {
-    "message": "Resgata sozinha"
-  },
-  "autPartial": {
-    "message": "Resgata sozinha, com freios"
-  },
-  "autOff": {
-    "message": "Não resgata sozinha"
-  },
-  "autWhyOff": {
-    "message": "O resgate automático está desligado."
-  },
-  "autWhyStopped": {
-    "message": "A parada de emergência está ativada."
-  },
-  "autWhyClosed": {
-    "message": "O Chrome precisa ficar aberto: a permissão em segundo plano está desligada."
-  },
-  "autWhySessions": {
-    "message": "Sem login: $1."
-  },
-  "autWhyChallenges": {
-    "message": "$1 pediu uma verificação humana. A extensão nunca a resolve."
-  },
-  "autCounts": {
-    "message": "Últimos $1 dias: $2 pelo monitoramento, $3 a seu pedido."
   },
   "skipNeedsBaseLabel": {
     "message": "Ignorar DLC quando eu não tenho o jogo base"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "Nenhum jogo multijogador ainda"
-  },
-  "togetherGo": {
-    "message": "Comparar"
   },
   "togetherCopied": {
     "message": "Lista copiada"

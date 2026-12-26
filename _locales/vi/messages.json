@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "Xong: đã nhận $1, còn $2 dành cho bạn."
   },
-  "footPaused": {
-    "message": "Việc nhận nghỉ giữa các lượt, để không chạy lại ở mọi trang."
-  },
-  "footIdle": {
-    "message": "Hãy mở một cửa hàng: việc nhận sẽ tự bắt đầu."
-  },
   "diagnostics": {
     "message": "Chẩn đoán"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "Sao chép báo cáo về lỗi này: trang đã hiển thị gì, để dán vào một tin nhắn"
-  },
-  "autTitle": {
-    "message": "Tự chủ"
-  },
-  "autOn": {
-    "message": "Tự nhận"
-  },
-  "autPartial": {
-    "message": "Tự nhận, có phanh"
-  },
-  "autOff": {
-    "message": "Không tự nhận"
-  },
-  "autWhyOff": {
-    "message": "Tự động nhận đang tắt."
-  },
-  "autWhyStopped": {
-    "message": "Dừng khẩn cấp đang bật."
-  },
-  "autWhyClosed": {
-    "message": "Chrome phải luôn mở: quyền chạy nền đang tắt."
-  },
-  "autWhySessions": {
-    "message": "Đã đăng xuất: $1."
-  },
-  "autWhyChallenges": {
-    "message": "$1 đã yêu cầu xác minh bằng người thật. Tiện ích không bao giờ tự giải."
-  },
-  "autCounts": {
-    "message": "$1 ngày qua: $2 do trình theo dõi, $3 theo yêu cầu của bạn."
   },
   "skipNeedsBaseLabel": {
     "message": "Bỏ qua DLC khi tôi không có game gốc"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "Chưa biết trò chơi nhiều người nào"
-  },
-  "togetherGo": {
-    "message": "So sánh"
   },
   "togetherCopied": {
     "message": "Đã sao chép"

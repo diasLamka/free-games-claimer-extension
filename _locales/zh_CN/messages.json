@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "完成：已领取 $1 款，还有 $2 款留给你。"
   },
-  "footPaused": {
-    "message": "领取在两轮之间会休息，因此不会在每个页面都重新开始。"
-  },
-  "footIdle": {
-    "message": "打开一个商店：领取会自动开始。"
-  },
   "diagnostics": {
     "message": "诊断"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "复制此次失败的报告：页面显示的内容，可粘贴到消息中"
-  },
-  "autTitle": {
-    "message": "自主性"
-  },
-  "autOn": {
-    "message": "自动领取"
-  },
-  "autPartial": {
-    "message": "自动领取，但有限制"
-  },
-  "autOff": {
-    "message": "不会自动领取"
-  },
-  "autWhyOff": {
-    "message": "自动领取已关闭。"
-  },
-  "autWhyStopped": {
-    "message": "紧急停止已开启。"
-  },
-  "autWhyClosed": {
-    "message": "必须保持 Chrome 打开：后台权限已关闭。"
-  },
-  "autWhySessions": {
-    "message": "已退出登录：$1。"
-  },
-  "autWhyChallenges": {
-    "message": "$1 要求进行真人验证。扩展绝不会代为通过。"
-  },
-  "autCounts": {
-    "message": "最近 $1 天：监控领取 $2，应你的要求领取 $3。"
   },
   "skipNeedsBaseLabel": {
     "message": "没有基础游戏时跳过 DLC"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "暂无已知的多人游戏"
-  },
-  "togetherGo": {
-    "message": "比较"
   },
   "togetherCopied": {
     "message": "列表已复制"

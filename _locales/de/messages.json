@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "Fertig: $1 abgeholt, $2 bleiben für dich."
   },
-  "footPaused": {
-    "message": "Das Abholen pausiert zwischen den Durchgängen, damit es nicht auf jeder Seite neu startet."
-  },
-  "footIdle": {
-    "message": "Öffne einen Shop: das Abholen startet von selbst."
-  },
   "diagnostics": {
     "message": "Diagnose"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "Bericht zu diesem Fehler kopieren: was die Seite zeigte, zum Einfügen in eine Nachricht"
-  },
-  "autTitle": {
-    "message": "Autonomie"
-  },
-  "autOn": {
-    "message": "Holt selbst"
-  },
-  "autPartial": {
-    "message": "Holt selbst, mit Bremsen"
-  },
-  "autOff": {
-    "message": "Holt nicht selbst"
-  },
-  "autWhyOff": {
-    "message": "Automatisches Holen ist aus."
-  },
-  "autWhyStopped": {
-    "message": "Der Notstopp ist aktiv."
-  },
-  "autWhyClosed": {
-    "message": "Chrome muss geöffnet bleiben: Die Hintergrundberechtigung ist aus."
-  },
-  "autWhySessions": {
-    "message": "Abgemeldet: $1."
-  },
-  "autWhyChallenges": {
-    "message": "$1 hat eine Prüfung verlangt. Die Erweiterung löst sie nie."
-  },
-  "autCounts": {
-    "message": "Letzte $1 Tage: $2 durch die Prüfung, $3 auf deinen Wunsch."
   },
   "skipNeedsBaseLabel": {
     "message": "DLC überspringen, wenn mir das Hauptspiel fehlt"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "Noch kein Mehrspieler-Spiel bekannt"
-  },
-  "togetherGo": {
-    "message": "Vergleichen"
   },
   "togetherCopied": {
     "message": "Liste kopiert"

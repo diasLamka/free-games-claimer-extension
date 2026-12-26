@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "Bitti: $1 alındı, $2 sizin için kaldı."
   },
-  "footPaused": {
-    "message": "Alma, geçişler arasında dinlenir; böylece her sayfada yeniden başlamaz."
-  },
-  "footIdle": {
-    "message": "Bir mağaza açın: alma kendiliğinden başlar."
-  },
   "diagnostics": {
     "message": "Tanılama"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "Bu hatanın bir raporunu kopyalayın: sayfanın gösterdiği şey, bir mesaja yapıştırmak için"
-  },
-  "autTitle": {
-    "message": "Özerklik"
-  },
-  "autOn": {
-    "message": "Kendi kendine alır"
-  },
-  "autPartial": {
-    "message": "Kendi kendine alır, frenlerle"
-  },
-  "autOff": {
-    "message": "Kendi kendine almaz"
-  },
-  "autWhyOff": {
-    "message": "Otomatik alma kapalı."
-  },
-  "autWhyStopped": {
-    "message": "Acil durdurma açık."
-  },
-  "autWhyClosed": {
-    "message": "Chrome açık kalmalı: arka plan izni kapalı."
-  },
-  "autWhySessions": {
-    "message": "Oturum kapalı: $1."
-  },
-  "autWhyChallenges": {
-    "message": "$1 bir insan doğrulaması istedi. Eklenti bunu asla çözmez."
-  },
-  "autCounts": {
-    "message": "Son $1 gün: $2 izleme ile, $3 sizin isteğinizle."
   },
   "skipNeedsBaseLabel": {
     "message": "Temel oyuna sahip değilsem DLC'yi atla"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "Henüz bilinen çok oyunculu oyun yok"
-  },
-  "togetherGo": {
-    "message": "Karşılaştır"
   },
   "togetherCopied": {
     "message": "Liste kopyalandı"

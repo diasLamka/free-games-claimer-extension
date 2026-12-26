@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "Končano: prevzeto $1, vam ostane $2."
   },
-  "footPaused": {
-    "message": "Prevzemanje počiva med prehodi, da se ne zažene na vsaki strani."
-  },
-  "footIdle": {
-    "message": "Odprite trgovino: prevzemanje se začne samo."
-  },
   "diagnostics": {
     "message": "Diagnostika"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "Kopiraj poročilo o tej napaki: kaj je prikazala stran, za lepljenje v sporočilo"
-  },
-  "autTitle": {
-    "message": "Samostojnost"
-  },
-  "autOn": {
-    "message": "Prevzema sam"
-  },
-  "autPartial": {
-    "message": "Prevzema sam, z zavorami"
-  },
-  "autOff": {
-    "message": "Ne prevzema sam"
-  },
-  "autWhyOff": {
-    "message": "Samodejni prevzem je izklopljen."
-  },
-  "autWhyStopped": {
-    "message": "Zasilna ustavitev je vklopljena."
-  },
-  "autWhyClosed": {
-    "message": "Chrome mora ostati odprt: dovoljenje za delo v ozadju je izklopljeno."
-  },
-  "autWhySessions": {
-    "message": "Odjavljeni: $1."
-  },
-  "autWhyChallenges": {
-    "message": "$1 je zahteval preverjanje s strani človeka. Razširitev ga nikoli ne rešuje."
-  },
-  "autCounts": {
-    "message": "Zadnjih $1 dni: $2 s spremljanjem, $3 na vašo zahtevo."
   },
   "skipNeedsBaseLabel": {
     "message": "Preskoči DLC, kadar nimam osnovne igre"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "Še ni znanih večigralskih iger"
-  },
-  "togetherGo": {
-    "message": "Primerjaj"
   },
   "togetherCopied": {
     "message": "Seznam kopiran"

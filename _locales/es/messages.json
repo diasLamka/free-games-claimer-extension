@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "Hecho: $1 reclamados, $2 quedan para ti."
   },
-  "footPaused": {
-    "message": "La reclamación descansa entre pasadas, para no reiniciarse en cada página."
-  },
-  "footIdle": {
-    "message": "Abre una tienda: la reclamación empieza sola."
-  },
   "diagnostics": {
     "message": "Diagnóstico"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "Copiar un informe de este fallo: lo que mostraba la página, para pegarlo en un mensaje"
-  },
-  "autTitle": {
-    "message": "Autonomía"
-  },
-  "autOn": {
-    "message": "Reclama sola"
-  },
-  "autPartial": {
-    "message": "Reclama sola, con frenos"
-  },
-  "autOff": {
-    "message": "No reclama sola"
-  },
-  "autWhyOff": {
-    "message": "La reclamación automática está desactivada."
-  },
-  "autWhyStopped": {
-    "message": "La parada de emergencia está activa."
-  },
-  "autWhyClosed": {
-    "message": "Chrome debe seguir abierto: el permiso en segundo plano está desactivado."
-  },
-  "autWhySessions": {
-    "message": "Sesión perdida: $1."
-  },
-  "autWhyChallenges": {
-    "message": "$1 pidió una verificación. La extensión nunca la resuelve."
-  },
-  "autCounts": {
-    "message": "Últimos $1 días: $2 por la vigilancia, $3 a petición tuya."
   },
   "skipNeedsBaseLabel": {
     "message": "Ignorar los DLC si no tengo el juego base"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "Aún no hay juegos multijugador"
-  },
-  "togetherGo": {
-    "message": "Comparar"
   },
   "togetherCopied": {
     "message": "Lista copiada"

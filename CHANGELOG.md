@@ -4,13 +4,13 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
-## Appli 1.64.0 et Extension 2.146.0 -- 2026-12-26
+## Appli 1.64.0 et Extension 2.147.0 -- 2026-12-26
 
 **Plus de centre de recuperation ni de texte en bas des pages**
 
 - **Appli** : le centre de recuperation est supprime. Sur l'accueil, « A toi de jouer » montre les codes a echanger et les jeux qui attendent un geste ; la preuve d'une recuperation s'ouvre depuis Butin, les captures s'effacent dans les Reglages. Le reste (autonomie, simulation, essais programmes) faisait doublon avec Sante et les tuiles.
 - **Appli** : la ligne « Verifie il y a... » et ses sources ne sont plus en bas de l'accueil.
-- **Popup** : la phrase du pied de page est retiree ; les boutons restent.
+- **Popup** : la phrase du pied de page est retiree ; les boutons restent. La section « Autonomie » est supprimee.
 - **Corrige** : « Tout est pris » s'affichait avec un jeu encore a prendre a la main ; une installation non confirmee n'est plus retelechargee ; captcha en fond reessaye au bout d'un jour la deuxieme fois ; les offres Luna qu'on ne relit plus s'oublient ; l'extension reprend a l'heure apres un arret en pleine recuperation et ne ferme plus un onglet au travail.
 
 ## Appli 1.63.0 et Extension 2.145.0 -- 2026-12-26

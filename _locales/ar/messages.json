@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "تم: استلام $1، وبقي لك $2."
   },
-  "footPaused": {
-    "message": "يستريح الاستلام بين الجولات حتى لا يبدأ من جديد في كل صفحة."
-  },
-  "footIdle": {
-    "message": "افتح متجراً: يبدأ الاستلام من تلقاء نفسه."
-  },
   "diagnostics": {
     "message": "التشخيص"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "انسخ تقريراً عن هذا الفشل: ما أظهرته الصفحة، للصقه في رسالة"
-  },
-  "autTitle": {
-    "message": "الاستقلالية"
-  },
-  "autOn": {
-    "message": "يستلم تلقائياً"
-  },
-  "autPartial": {
-    "message": "يستلم تلقائياً، مع قيود"
-  },
-  "autOff": {
-    "message": "لا يستلم تلقائياً"
-  },
-  "autWhyOff": {
-    "message": "الاستلام التلقائي متوقف."
-  },
-  "autWhyStopped": {
-    "message": "الإيقاف الطارئ مفعّل."
-  },
-  "autWhyClosed": {
-    "message": "يجب أن يبقى Chrome مفتوحاً: إذن العمل في الخلفية متوقف."
-  },
-  "autWhySessions": {
-    "message": "لم يتم تسجيل الدخول: $1."
-  },
-  "autWhyChallenges": {
-    "message": "طلب $1 تحققاً بشرياً. لا تحلّه الإضافة أبداً."
-  },
-  "autCounts": {
-    "message": "آخر $1 أيام: $2 بالمراقبة، و$3 بطلبك."
   },
   "skipNeedsBaseLabel": {
     "message": "تخطَّ الإضافات (DLC) إذا لم أكن أملك اللعبة الأساسية"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "لا ألعاب جماعية معروفة بعد"
-  },
-  "togetherGo": {
-    "message": "قارن"
   },
   "togetherCopied": {
     "message": "نُسخت القائمة"

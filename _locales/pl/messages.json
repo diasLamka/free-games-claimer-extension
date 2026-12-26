@@ -1049,12 +1049,6 @@
   "claimAllDone": {
     "message": "Gotowe: odebrano $1, $2 zostało dla Ciebie."
   },
-  "footPaused": {
-    "message": "Odbieranie odpoczywa między przebiegami, więc nie startuje od nowa na każdej stronie."
-  },
-  "footIdle": {
-    "message": "Otwórz sklep: odbieranie ruszy samo."
-  },
   "diagnostics": {
     "message": "Diagnostyka"
   },
@@ -1267,36 +1261,6 @@
   },
   "copyReportHint": {
     "message": "Skopiuj raport o tym błędzie: co pokazała strona, do wklejenia w wiadomości"
-  },
-  "autTitle": {
-    "message": "Autonomia"
-  },
-  "autOn": {
-    "message": "Odbiera samo"
-  },
-  "autPartial": {
-    "message": "Odbiera samo, z hamulcami"
-  },
-  "autOff": {
-    "message": "Nie odbiera samo"
-  },
-  "autWhyOff": {
-    "message": "Automatyczne odbieranie jest wyłączone."
-  },
-  "autWhyStopped": {
-    "message": "Zatrzymanie awaryjne jest włączone."
-  },
-  "autWhyClosed": {
-    "message": "Chrome musi pozostać otwarty: uprawnienie do pracy w tle jest wyłączone."
-  },
-  "autWhySessions": {
-    "message": "Wylogowano: $1."
-  },
-  "autWhyChallenges": {
-    "message": "$1 poprosił o weryfikację przez człowieka. Rozszerzenie nigdy jej nie rozwiązuje."
-  },
-  "autCounts": {
-    "message": "Ostatnie $1 dni: $2 przez monitorowanie, $3 na Twoją prośbę."
   },
   "skipNeedsBaseLabel": {
     "message": "Pomijaj DLC, gdy nie mam gry podstawowej"
@@ -3535,9 +3499,6 @@
   },
   "togetherEmpty": {
     "message": "Nie znam jeszcze gier wieloosobowych"
-  },
-  "togetherGo": {
-    "message": "Porównaj"
   },
   "togetherCopied": {
     "message": "Lista skopiowana"
