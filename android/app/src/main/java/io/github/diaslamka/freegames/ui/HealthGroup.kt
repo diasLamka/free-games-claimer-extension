@@ -1,5 +1,9 @@
 package io.github.diaslamka.freegames.ui
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -94,29 +98,6 @@ fun HealthGroup(state: AppState, now: Long, notificationsAllowed: Boolean = true
         }
         BrutButton(stringResource(R.string.health_guide_open), { guideOpen = true }, primary = false)
         if (guideOpen) LimitsGuide(maker, manufacturer, onAppSettings, onBatterySettings) { guideOpen = false }
-        // Les derniers passages de la veille : la preuve qu'une passe de fond a tourne, et comment elle a fini.
-        Box(Modifier.fillMaxWidth().height(2.dp).background(Color.Black))
-        Text(stringResource(R.string.health_passes_title).uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black)
-        if (state.watchLog.isEmpty()) {
-            Text(stringResource(R.string.health_passes_none), style = MaterialTheme.typography.bodySmall, color = Color.Black)
-        } else {
-            state.watchLog.take(8).forEach { PassLine(it, now) }
-            // Ce que la veille a coute sur le dernier jour (1.28.0).
-            val cost = PassLog.cost(state.watchLog, now)
-            if (cost.passes > 0) {
-                Text(
-                    stringResource(if (cost.atLeast) R.string.health_cost_least else R.string.health_cost, cost.passes, PassLog.duration(cost.ms)),
-                    style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A),
-                )
-            }
-        }
-        // Le diagnostic partageable (1.27.0) : de quoi comprendre une veille qui ne tourne pas, sans rien de personnel.
-        Box(Modifier.fillMaxWidth().height(2.dp).background(Color.Black))
-        Text(stringResource(R.string.health_diag_hint), style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A))
-        BrutButton(stringResource(R.string.health_diag_share), onShareDiagnostic, primary = false)
-        // Le test de la veille (1.27.0) : un passage comme le vrai, dans le travail de fond, dont le resultat arrive en notification.
-        Text(stringResource(R.string.health_test_hint), style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A))
-        BrutButton(stringResource(R.string.health_test_run), onRunTest, primary = false)
         overview.lines.forEach { line ->
             Box(Modifier.fillMaxWidth().height(2.dp).background(Color.Black))
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -150,22 +131,43 @@ fun HealthGroup(state: AppState, now: Long, notificationsAllowed: Boolean = true
                     )
                 }
                 if (line.waiting > 0) Text(stringResource(R.string.health_waiting, line.waiting), style = MaterialTheme.typography.bodySmall, color = Color.Black)
-                Text(
-                    when (line.control) {
-                        Health.Control.READ -> stringResource(R.string.health_control_read, line.controlAt?.let { Fmt.ago(context, it, now) }.orEmpty())
-                        Health.Control.UNREADABLE -> stringResource(R.string.health_control_unreadable, line.controlAt?.let { Fmt.ago(context, it, now) }.orEmpty())
-                        Health.Control.NOT_ASKED_YET -> stringResource(R.string.health_control_wait)
-                        Health.Control.OWNED_LIST -> stringResource(R.string.health_control_owned_list, state.steamOwned.size)
-                        Health.Control.PAGE_DECIDES -> stringResource(R.string.health_control_page)
-                    },
-                    style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A),
-                    modifier = Modifier.padding(top = 2.dp),
-                )
             }
         }
         // L'exemption de batterie, en un appui : en bas, pour ne pas repousser l'etat de la veille.
         Box(Modifier.fillMaxWidth().height(2.dp).background(Color.Black))
         BatteryExemption()
+        // Les derniers passages de la veille : la preuve qu'une passe de fond a tourne, et comment elle a fini.
+        Box(Modifier.fillMaxWidth().height(2.dp).background(Color.Black))
+        var details by rememberSaveable { mutableStateOf(false) }
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 40.dp).clickable { details = !details },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(R.string.health_passes_title).uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, modifier = Modifier.weight(1f))
+            Text(if (details) "\u2212" else "+", style = MaterialTheme.typography.titleMedium, color = Color.Black)
+        }
+        if (details) {
+        if (state.watchLog.isEmpty()) {
+            Text(stringResource(R.string.health_passes_none), style = MaterialTheme.typography.bodySmall, color = Color.Black)
+        } else {
+            state.watchLog.take(8).forEach { PassLine(it, now) }
+            // Ce que la veille a coute sur le dernier jour (1.28.0).
+            val cost = PassLog.cost(state.watchLog, now)
+            if (cost.passes > 0) {
+                Text(
+                    stringResource(if (cost.atLeast) R.string.health_cost_least else R.string.health_cost, cost.passes, PassLog.duration(cost.ms)),
+                    style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A),
+                )
+            }
+        }
+        // Le diagnostic partageable (1.27.0) : de quoi comprendre une veille qui ne tourne pas, sans rien de personnel.
+        Box(Modifier.fillMaxWidth().height(2.dp).background(Color.Black))
+        Text(stringResource(R.string.health_diag_hint), style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A))
+        BrutButton(stringResource(R.string.health_diag_share), onShareDiagnostic, primary = false)
+        // Le test de la veille (1.27.0) : un passage comme le vrai, dans le travail de fond, dont le resultat arrive en notification.
+        Text(stringResource(R.string.health_test_hint), style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A))
+        BrutButton(stringResource(R.string.health_test_run), onRunTest, primary = false)
+        }
     }
 }
 

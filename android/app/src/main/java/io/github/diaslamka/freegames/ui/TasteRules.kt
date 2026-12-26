@@ -82,8 +82,8 @@ fun TasteRulesGroup(s: Settings, onSettings: ((Settings) -> Settings) -> Unit) {
             listOf(0 to stringResource(R.string.rules_min_off)) + MIN_SCORES.map { it to stringResource(R.string.rating_short, it) },
             s.minScore,
         ) { v -> onSettings { it.copy(minScore = v) } }
-        Toggle(stringResource(R.string.rules_adult), stringResource(R.string.rules_adult_hint), s.skipAdult) { v -> onSettings { it.copy(skipAdult = v) } }
-        Toggle(stringResource(R.string.rules_ai), stringResource(R.string.rules_ai_hint), s.skipAi) { v -> onSettings { it.copy(skipAi = v) } }
+        Toggle(stringResource(R.string.rules_adult), null, s.skipAdult) { v -> onSettings { it.copy(skipAdult = v) } }
+        Toggle(stringResource(R.string.rules_ai), null, s.skipAi) { v -> onSettings { it.copy(skipAi = v) } }
         Text(stringResource(R.string.rules_tags).uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, modifier = Modifier.padding(top = 4.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Facts.PRESETS.forEach { p ->

@@ -140,7 +140,6 @@ fun RecoveryScreen(
             if (plan.skipped.isNotEmpty()) {
                 item("skip-h") { SectionHeader(stringResource(R.string.rec_section_skipped), plan.skipped.size, openSkipped, { openSkipped = !openSkipped }) }
                 if (openSkipped) {
-                    item("skip-hint") { Text(stringResource(R.string.rec_skipped_hint), style = MaterialTheme.typography.bodySmall, color = b.mute, modifier = Modifier.padding(bottom = 6.dp)) }
                     items(plan.skipped, key = { "s:" + it.offer.key }) { item ->
                         val open = item.offer.url ?: item.offer.resolveUrl
                         RecoveryRow(

@@ -1,5 +1,12 @@
 package io.github.diaslamka.freegames.ui
 
+import io.github.diaslamka.freegames.ui.theme.Display
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -106,7 +113,8 @@ private fun gamesView(state: AppState, now: Long, filter: String?, query: String
         .filter { state.settings.showDlc || !it.isExtra }
         .filter { state.settings.showNeedsBase || !Rules.needsBase(it, state) }
         .filter(::keep)
-        .sortedWith(compareByDescending<Offer> { Rules.wished(it, state) }.thenBy { it.end ?: Long.MAX_VALUE })
+        // Ce qui est deja a toi (1.61.0) passe en bas : en haut, ce qui reste a prendre.
+        .sortedWith(compareBy<Offer> { Rules.claimedEntry(it, state.library) != null || Rules.ownedOnSteam(it, state) }.thenByDescending { Rules.wished(it, state) }.thenBy { it.end ?: Long.MAX_VALUE })
     val mobile = if (state.settings.showMobile) open.filter { it.source == EpicMobileSource.NAME }.filter(::keep) else emptyList()
     val fab = if (state.settings.showFab) open.filter { it.source == FabSource.NAME }.filter(::keep) else emptyList()
     val others = if (state.settings.showOthers) open.filter { it.source == GamerPowerSource.NAME && it.store !in PC }
@@ -219,9 +227,9 @@ fun GamesScreen(
                     val cur = Countries.of(state.settings.country).currency
                     // En devise de base quand un taux sert (1.47.0) : plus de « 123 $ » parce que GamerPower ecrit en dollars.
                     val total = io.github.diaslamka.freegames.data.Rates.showTotal(state.library.values.map { it.worth }, state.rates, cur, System.currentTimeMillis())
-                    Hero(total ?: Money.format(0.0, cur), state.library.size, stringResource(R.string.hero_caption), compact = true)
+                    ValueStrip(total ?: Money.format(0.0, cur), state.library.size, stringResource(R.string.hero_caption))
                 }
-                val next = pc.filter { it.end != null && it.end > now && it.end - now < 8 * 86_400_000L }.minByOrNull { it.end!! }
+                val next = pc.filter { it.end != null && it.end > now && it.end - now < 8 * 86_400_000L && Rules.claimedEntry(it, state.library) == null }.minByOrNull { it.end!! }
                 if (next != null) item("timecode", span = full) {
                     Timecode(next.end!!, next.shownTitle, stringResource(R.string.timecode_label), { d -> context.getString(R.string.timecode_days, d.toInt()) }, { h -> context.getString(R.string.left_hours, h).uppercase() })
                 }
@@ -407,5 +415,26 @@ private fun CompactRow(o: Offer, now: Long, hint: String, onOpen: (String) -> Un
             Text(extra, style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         Text("↗", style = MaterialTheme.typography.titleLarge, color = Color.Black)
+    }
+}
+
+/** La valeur recuperee en une ligne (1.61.0) : le grand bloc poussait le premier jeu hors de l'ecran. Le detail est dans Butin. */
+@Composable
+private fun ValueStrip(value: String, count: Int, caption: String) {
+    val b = LocalBrut.current
+    val fill = if (b.dark) b.accent else Color.Black
+    val ink = if (b.dark) Color.Black else b.accent
+    val games = pluralStringResource(R.plurals.games_count, count, count)
+    Row(
+        Modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp).brut(fill, shadow = if (b.dark) Color.White else b.accent, offset = 5.dp)
+            .padding(horizontal = 12.dp, vertical = 6.dp).clearAndSetSemantics { contentDescription = "$caption : $value, $games" },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        BasicText(
+            value, maxLines = 1, style = MaterialTheme.typography.titleLarge.copy(fontFamily = Display, color = ink),
+            autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = 24.sp), modifier = Modifier.weight(1f).flipOnGrowth(count),
+        )
+        Text(games.uppercase(), style = MaterialTheme.typography.labelLarge, color = if (b.dark) Color.Black else Color.White)
     }
 }
