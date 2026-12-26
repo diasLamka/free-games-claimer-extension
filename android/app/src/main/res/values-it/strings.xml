@@ -639,6 +639,15 @@
     <string name="notif_refund_text">Nella tua libreria da %1$d giorni, prima dell’offerta: forse è rimborsabile.</string>
     <string name="need_you">Tocca a te: %1$d</string>
     <string name="all_taken">Tutto preso</string>
+    <string name="together_share">Invia la lista</string>
+    <string name="together_compare">Confronta</string>
+    <string name="together_paste">Incolla la lista dell’amico</string>
+    <string name="together_common">In comune: %1$d</string>
+    <string name="together_none">Nessun gioco in comune</string>
+    <string name="together_free">Gratis ora: %1$s</string>
+    <string name="together_bad">Non è una lista di giochi</string>
+    <string name="together_empty">Ancora nessun gioco multiplayer</string>
+    <string name="together_go">Confronta</string>
     <string name="update_section">Aggiornamento</string>
     <string name="update_install">Aggiorna a %1$s</string>
     <string name="update_downloading">Download… %1$d %%</string>

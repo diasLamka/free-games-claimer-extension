@@ -639,6 +639,15 @@
     <string name="notif_refund_text">V knižnici %1$d dní, ešte pred akciou: možno sa dá vrátiť.</string>
     <string name="need_you">Si na rade: %1$d</string>
     <string name="all_taken">Všetko získané</string>
+    <string name="together_share">Poslať zoznam</string>
+    <string name="together_compare">Porovnať</string>
+    <string name="together_paste">Prilep zoznam priateľa</string>
+    <string name="together_common">Spoločné: %1$d</string>
+    <string name="together_none">Žiadna spoločná hra</string>
+    <string name="together_free">Teraz zadarmo: %1$s</string>
+    <string name="together_bad">Toto nie je zoznam hier</string>
+    <string name="together_empty">Zatiaľ nepoznám hry pre viacerých</string>
+    <string name="together_go">Porovnať</string>
     <string name="update_section">Aktualizácia</string>
     <string name="update_install">Aktualizovať na %1$s</string>
     <string name="update_downloading">Sťahovanie… %1$d %%</string>

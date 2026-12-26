@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "在限免前 $1 天已入库：或许可以退款。"
+  },
+  "togetherShare": {
+    "message": "发送我的列表"
+  },
+  "togetherCompare": {
+    "message": "比较"
+  },
+  "togetherPaste": {
+    "message": "粘贴朋友的列表"
+  },
+  "togetherCommon": {
+    "message": "共同游戏：$1"
+  },
+  "togetherNone": {
+    "message": "没有共同游戏"
+  },
+  "togetherFree": {
+    "message": "当前免费：$1"
+  },
+  "togetherBad": {
+    "message": "这不是游戏列表"
+  },
+  "togetherEmpty": {
+    "message": "暂无已知的多人游戏"
+  },
+  "togetherGo": {
+    "message": "比较"
+  },
+  "togetherCopied": {
+    "message": "列表已复制"
   }
 }

@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "Nella tua libreria da $1 giorni, prima dell’offerta: forse è rimborsabile."
+  },
+  "togetherShare": {
+    "message": "Invia la lista"
+  },
+  "togetherCompare": {
+    "message": "Confronta"
+  },
+  "togetherPaste": {
+    "message": "Incolla la lista dell’amico"
+  },
+  "togetherCommon": {
+    "message": "In comune: $1"
+  },
+  "togetherNone": {
+    "message": "Nessun gioco in comune"
+  },
+  "togetherFree": {
+    "message": "Gratis ora: $1"
+  },
+  "togetherBad": {
+    "message": "Non è una lista di giochi"
+  },
+  "togetherEmpty": {
+    "message": "Ancora nessun gioco multiplayer"
+  },
+  "togetherGo": {
+    "message": "Confronta"
+  },
+  "togetherCopied": {
+    "message": "Lista copiata"
   }
 }

@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "In your library for $1 days, from before it was free: you may get a refund."
+  },
+  "togetherShare": {
+    "message": "Share my list"
+  },
+  "togetherCompare": {
+    "message": "Compare"
+  },
+  "togetherPaste": {
+    "message": "Paste your friend’s list"
+  },
+  "togetherCommon": {
+    "message": "In common: $1"
+  },
+  "togetherNone": {
+    "message": "No game in common"
+  },
+  "togetherFree": {
+    "message": "Free right now: $1"
+  },
+  "togetherBad": {
+    "message": "That is not a game list"
+  },
+  "togetherEmpty": {
+    "message": "No multiplayer game known yet"
+  },
+  "togetherGo": {
+    "message": "Compare"
+  },
+  "togetherCopied": {
+    "message": "List copied"
   }
 }

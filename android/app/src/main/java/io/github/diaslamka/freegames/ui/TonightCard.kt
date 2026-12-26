@@ -1,5 +1,9 @@
 package io.github.diaslamka.freegames.ui
 
+import io.github.diaslamka.freegames.data.Together
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.OutlinedTextField
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -93,6 +97,7 @@ fun TonightCard(state: AppState, now: Long, actions: TonightActions, onOpen: (St
 
     Column(Modifier.fillMaxWidth().padding(top = 6.dp)) {
         SectionHeader(stringResource(R.string.tonight_title), pile.size.takeIf { it > 0 })
+        TogetherRow(state, now)
         if (pile.isEmpty() && !playing) {
             Text(stringResource(R.string.tonight_empty), style = MaterialTheme.typography.bodyMedium, color = b.ink, modifier = Modifier.padding(top = 6.dp))
             return@Column
@@ -227,4 +232,53 @@ private fun EveningLine(e: EveningState?, now: Long, granted: Boolean) {
             Text(stringResource(R.string.tonight_calendar_early), style = MaterialTheme.typography.bodySmall, color = b.mute)
         }
     }
+}
+
+/** « On joue a quoi ensemble ? » (1.63.0) : envoyer sa liste de jeux a plusieurs, coller celle d'un ami. Voir [Together]. */
+@Composable
+private fun TogetherRow(state: AppState, now: Long) {
+    val context = LocalContext.current
+    val b = LocalBrut.current
+    var asking by remember { mutableStateOf(false) }
+    var pasted by remember { mutableStateOf("") }
+    var result by remember { mutableStateOf<String?>(null) }
+    val mine = remember(state) { Together.mine(state) }
+    val noGames = stringResource(R.string.together_empty)
+    val bad = stringResource(R.string.together_bad)
+    val common = stringResource(R.string.together_common)
+    val none = stringResource(R.string.together_none)
+    val free = stringResource(R.string.together_free)
+    Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        BrutButton(stringResource(R.string.together_share), {
+            if (mine.isEmpty()) result = noGames
+            else runCatching {
+                context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, Together.encode(mine)), null))
+            }
+        }, Modifier.weight(1f), primary = false)
+        BrutButton(stringResource(R.string.together_compare), { asking = true; pasted = ""; result = null }, Modifier.weight(1f), primary = false)
+    }
+    result?.takeIf { !asking }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = b.ink) }
+    if (asking) BrutDialog(
+        onDismissRequest = { asking = false },
+        title = { Text(stringResource(R.string.together_compare)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(pasted, { pasted = it.take(200_000); result = null }, label = { Text(stringResource(R.string.together_paste)) }, maxLines = 3, modifier = Modifier.fillMaxWidth())
+                result?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                val theirs = Together.decode(pasted)
+                result = if (theirs == null) bad else {
+                    val r = Together.compare(mine, theirs, state, now)
+                    listOfNotNull(
+                        if (r.common.isEmpty()) none else common.format(r.common.size) + "\n" + r.common.take(30).joinToString("\n"),
+                        r.freeNow.takeIf { it.isNotEmpty() }?.let { free.format(it.joinToString(", ")) },
+                    ).joinToString("\n\n")
+                }
+            }) { Text(stringResource(R.string.together_go)) }
+        },
+        dismissButton = { TextButton(onClick = { asking = false }) { Text(stringResource(R.string.close)) } },
+    )
 }

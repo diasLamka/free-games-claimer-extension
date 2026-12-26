@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "في مكتبتك منذ $1 يوم، قبل العرض المجاني: قد يمكنك استرداد المبلغ."
+  },
+  "togetherShare": {
+    "message": "أرسل قائمتي"
+  },
+  "togetherCompare": {
+    "message": "قارن"
+  },
+  "togetherPaste": {
+    "message": "الصق قائمة صديقك"
+  },
+  "togetherCommon": {
+    "message": "المشتركة: $1"
+  },
+  "togetherNone": {
+    "message": "لا لعبة مشتركة"
+  },
+  "togetherFree": {
+    "message": "مجانية الآن: $1"
+  },
+  "togetherBad": {
+    "message": "هذه ليست قائمة ألعاب"
+  },
+  "togetherEmpty": {
+    "message": "لا ألعاب جماعية معروفة بعد"
+  },
+  "togetherGo": {
+    "message": "قارن"
+  },
+  "togetherCopied": {
+    "message": "نُسخت القائمة"
   }
 }

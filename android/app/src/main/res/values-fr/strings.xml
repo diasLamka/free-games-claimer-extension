@@ -639,6 +639,15 @@
     <string name="notif_refund_text">Dans ta bibliothèque depuis %1$d j, avant la gratuité : un remboursement est peut-être possible.</string>
     <string name="need_you">À toi de jouer : %1$d</string>
     <string name="all_taken">Tout est pris</string>
+    <string name="together_share">Envoyer ma liste</string>
+    <string name="together_compare">Comparer</string>
+    <string name="together_paste">Colle la liste de ton ami</string>
+    <string name="together_common">En commun : %1$d</string>
+    <string name="together_none">Aucun jeu en commun</string>
+    <string name="together_free">Gratuit en ce moment : %1$s</string>
+    <string name="together_bad">Ce n’est pas une liste de jeux</string>
+    <string name="together_empty">Aucun jeu à plusieurs connu pour l’instant</string>
+    <string name="together_go">Comparer</string>
     <string name="update_section">Mise à jour</string>
     <string name="update_install">Mettre à jour (%1$s)</string>
     <string name="update_downloading">Téléchargement… %1$d %%</string>

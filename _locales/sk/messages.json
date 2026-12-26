@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "V knižnici $1 dní, ešte pred akciou: možno sa dá vrátiť."
+  },
+  "togetherShare": {
+    "message": "Poslať zoznam"
+  },
+  "togetherCompare": {
+    "message": "Porovnať"
+  },
+  "togetherPaste": {
+    "message": "Prilep zoznam priateľa"
+  },
+  "togetherCommon": {
+    "message": "Spoločné: $1"
+  },
+  "togetherNone": {
+    "message": "Žiadna spoločná hra"
+  },
+  "togetherFree": {
+    "message": "Teraz zadarmo: $1"
+  },
+  "togetherBad": {
+    "message": "Toto nie je zoznam hier"
+  },
+  "togetherEmpty": {
+    "message": "Zatiaľ nepoznám hry pre viacerých"
+  },
+  "togetherGo": {
+    "message": "Porovnať"
+  },
+  "togetherCopied": {
+    "message": "Zoznam skopírovaný"
   }
 }

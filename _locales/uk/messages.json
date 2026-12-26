@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "У бібліотеці вже $1 дн., до роздачі: можливо, вдасться повернути гроші."
+  },
+  "togetherShare": {
+    "message": "Надіслати список"
+  },
+  "togetherCompare": {
+    "message": "Порівняти"
+  },
+  "togetherPaste": {
+    "message": "Вставте список друга"
+  },
+  "togetherCommon": {
+    "message": "Спільні: $1"
+  },
+  "togetherNone": {
+    "message": "Спільних ігор немає"
+  },
+  "togetherFree": {
+    "message": "Зараз безкоштовно: $1"
+  },
+  "togetherBad": {
+    "message": "Це не список ігор"
+  },
+  "togetherEmpty": {
+    "message": "Поки немає відомих ігор на кількох"
+  },
+  "togetherGo": {
+    "message": "Порівняти"
+  },
+  "togetherCopied": {
+    "message": "Список скопійовано"
   }
 }

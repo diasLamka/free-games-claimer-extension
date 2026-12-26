@@ -65,6 +65,7 @@ import { assessPage, officialDomains, shieldLines, LEVELS as SHIELD_LEVELS, BRAN
 import { KEY_LATEST, newerPublished, updateMessage } from '../watch/self-update.js';
 import { KEY_ROLL, ROLL_STALE_MS, readRoll, rollView } from '../watch/roll-call.js';
 import { paintRoll } from './appel.js';
+import { coopTitles, compareLists, decodeList, encodeList } from '../watch/together.js';
 import { DASHBOARD_PAGE, isDashboard } from '../lib/dashboard.js';
 import { ALL, byStore, storeChips } from '../lib/store-chips.js';
 import { barHeight, labelledMonths, monthlySeries, worthDrawing } from '../lib/month-chart.js';
@@ -1705,6 +1706,33 @@ function renderTonightPlaying(host, p) {
   host.append(actions);
 }
 
+/* « On joue a quoi ensemble ? » (2.145.0) : voir watch/together.js. Rien ne part sans un geste : la liste va au presse-papiers. */
+let togetherSeen = { mine: [], offers: [] };
+
+document.getElementById('together-share').addEventListener('click', async () => {
+  const out = document.getElementById('together-result');
+  if (!togetherSeen.mine.length) { out.textContent = t('togetherEmpty'); return; }
+  await navigator.clipboard.writeText(encodeList(togetherSeen.mine));
+  out.textContent = t('togetherCopied');
+});
+document.getElementById('together-compare').addEventListener('click', () => {
+  const zone = document.getElementById('together-paste');
+  zone.hidden = !zone.hidden;
+  document.getElementById('together-result').textContent = '';
+  if (!zone.hidden) zone.focus();
+});
+document.getElementById('together-paste').addEventListener('input', (e) => {
+  const out = document.getElementById('together-result');
+  if (!e.target.value.trim()) { out.textContent = ''; return; }
+  const theirs = decodeList(e.target.value);
+  if (!theirs) { out.textContent = t('togetherBad'); return; }
+  const r = compareLists(togetherSeen.mine, theirs, togetherSeen.offers);
+  out.textContent = [
+    r.common.length ? `${t('togetherCommon', String(r.common.length))}\n${r.common.slice(0, 30).join('\n')}` : t('togetherNone'),
+    r.freeNow.length ? t('togetherFree', r.freeNow.join(', ')) : '',
+  ].filter(Boolean).join('\n\n');
+});
+
 function renderTonight(all) {
   const section = document.getElementById('tonight-section');
   const host = document.getElementById('tonight-card');
@@ -1723,6 +1751,7 @@ function renderTonight(all) {
   if (!pile.length) return;
 
   const apps = (get(all, KEY_TONIGHT, {}) || {}).apps || {};
+  togetherSeen = { mine: coopTitles(pile, apps), offers: shownOffers };
   let jeu = keptPick(prefs, pile, prefs, Date.now());
   let tire = null;
   const gouts = tonightTaste(all);

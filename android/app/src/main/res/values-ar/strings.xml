@@ -639,6 +639,15 @@
     <string name="notif_refund_text">في مكتبتك منذ %1$d يوم، قبل العرض المجاني: قد يمكنك استرداد المبلغ.</string>
     <string name="need_you">دورك: %1$d</string>
     <string name="all_taken">تم استلام الكل</string>
+    <string name="together_share">أرسل قائمتي</string>
+    <string name="together_compare">قارن</string>
+    <string name="together_paste">الصق قائمة صديقك</string>
+    <string name="together_common">المشتركة: %1$d</string>
+    <string name="together_none">لا لعبة مشتركة</string>
+    <string name="together_free">مجانية الآن: %1$s</string>
+    <string name="together_bad">هذه ليست قائمة ألعاب</string>
+    <string name="together_empty">لا ألعاب جماعية معروفة بعد</string>
+    <string name="together_go">قارن</string>
     <string name="update_section">تحديث</string>
     <string name="update_install">التحديث إلى %1$s</string>
     <string name="update_downloading">جارٍ التنزيل… %1$d %%</string>

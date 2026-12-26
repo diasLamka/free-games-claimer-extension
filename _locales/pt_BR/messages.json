@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "Na sua biblioteca há $1 dias, antes da oferta: talvez dê para pedir reembolso."
+  },
+  "togetherShare": {
+    "message": "Enviar minha lista"
+  },
+  "togetherCompare": {
+    "message": "Comparar"
+  },
+  "togetherPaste": {
+    "message": "Cole a lista do amigo"
+  },
+  "togetherCommon": {
+    "message": "Em comum: $1"
+  },
+  "togetherNone": {
+    "message": "Nenhum jogo em comum"
+  },
+  "togetherFree": {
+    "message": "Grátis agora: $1"
+  },
+  "togetherBad": {
+    "message": "Isso não é uma lista de jogos"
+  },
+  "togetherEmpty": {
+    "message": "Nenhum jogo multijogador ainda"
+  },
+  "togetherGo": {
+    "message": "Comparar"
+  },
+  "togetherCopied": {
+    "message": "Lista copiada"
   }
 }

@@ -639,6 +639,15 @@
     <string name="notif_refund_text">У бібліотеці вже %1$d дн., до роздачі: можливо, вдасться повернути гроші.</string>
     <string name="need_you">Ваш хід: %1$d</string>
     <string name="all_taken">Все отримано</string>
+    <string name="together_share">Надіслати список</string>
+    <string name="together_compare">Порівняти</string>
+    <string name="together_paste">Вставте список друга</string>
+    <string name="together_common">Спільні: %1$d</string>
+    <string name="together_none">Спільних ігор немає</string>
+    <string name="together_free">Зараз безкоштовно: %1$s</string>
+    <string name="together_bad">Це не список ігор</string>
+    <string name="together_empty">Поки немає відомих ігор на кількох</string>
+    <string name="together_go">Порівняти</string>
     <string name="update_section">Оновлення</string>
     <string name="update_install">Оновити до %1$s</string>
     <string name="update_downloading">Завантаження… %1$d %%</string>

@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "Seit $1 Tagen in deiner Bibliothek, vor der Aktion: vielleicht gibt es eine Erstattung."
+  },
+  "togetherShare": {
+    "message": "Liste senden"
+  },
+  "togetherCompare": {
+    "message": "Vergleichen"
+  },
+  "togetherPaste": {
+    "message": "Liste des Freundes einfügen"
+  },
+  "togetherCommon": {
+    "message": "Gemeinsam: $1"
+  },
+  "togetherNone": {
+    "message": "Kein gemeinsames Spiel"
+  },
+  "togetherFree": {
+    "message": "Gerade gratis: $1"
+  },
+  "togetherBad": {
+    "message": "Das ist keine Spieleliste"
+  },
+  "togetherEmpty": {
+    "message": "Noch kein Mehrspieler-Spiel bekannt"
+  },
+  "togetherGo": {
+    "message": "Vergleichen"
+  },
+  "togetherCopied": {
+    "message": "Liste kopiert"
   }
 }

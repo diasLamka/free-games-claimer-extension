@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "В библиотеке уже $1 дн., до раздачи: возможно, удастся вернуть деньги."
+  },
+  "togetherShare": {
+    "message": "Отправить список"
+  },
+  "togetherCompare": {
+    "message": "Сравнить"
+  },
+  "togetherPaste": {
+    "message": "Вставьте список друга"
+  },
+  "togetherCommon": {
+    "message": "Общие: $1"
+  },
+  "togetherNone": {
+    "message": "Общих игр нет"
+  },
+  "togetherFree": {
+    "message": "Сейчас бесплатно: $1"
+  },
+  "togetherBad": {
+    "message": "Это не список игр"
+  },
+  "togetherEmpty": {
+    "message": "Пока нет известных игр для нескольких"
+  },
+  "togetherGo": {
+    "message": "Сравнить"
+  },
+  "togetherCopied": {
+    "message": "Список скопирован"
   }
 }

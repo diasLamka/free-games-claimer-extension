@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "V knjižnici $1 dni, še pred akcijo: morda je možno vračilo."
+  },
+  "togetherShare": {
+    "message": "Pošlji seznam"
+  },
+  "togetherCompare": {
+    "message": "Primerjaj"
+  },
+  "togetherPaste": {
+    "message": "Prilepi prijateljev seznam"
+  },
+  "togetherCommon": {
+    "message": "Skupne: $1"
+  },
+  "togetherNone": {
+    "message": "Ni skupnih iger"
+  },
+  "togetherFree": {
+    "message": "Zdaj brezplačno: $1"
+  },
+  "togetherBad": {
+    "message": "To ni seznam iger"
+  },
+  "togetherEmpty": {
+    "message": "Še ni znanih večigralskih iger"
+  },
+  "togetherGo": {
+    "message": "Primerjaj"
+  },
+  "togetherCopied": {
+    "message": "Seznam kopiran"
   }
 }

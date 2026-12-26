@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "Kütüphanende $1 gündür, ücretsiz olmadan önce: iade alabilirsin belki."
+  },
+  "togetherShare": {
+    "message": "Listemi gönder"
+  },
+  "togetherCompare": {
+    "message": "Karşılaştır"
+  },
+  "togetherPaste": {
+    "message": "Arkadaşının listesini yapıştır"
+  },
+  "togetherCommon": {
+    "message": "Ortak: $1"
+  },
+  "togetherNone": {
+    "message": "Ortak oyun yok"
+  },
+  "togetherFree": {
+    "message": "Şu an ücretsiz: $1"
+  },
+  "togetherBad": {
+    "message": "Bu bir oyun listesi değil"
+  },
+  "togetherEmpty": {
+    "message": "Henüz bilinen çok oyunculu oyun yok"
+  },
+  "togetherGo": {
+    "message": "Karşılaştır"
+  },
+  "togetherCopied": {
+    "message": "Liste kopyalandı"
   }
 }

@@ -734,6 +734,8 @@
 
   /* La reclamation a l'unite est la seule action qui AGISSE sur un compte :
      elle se distingue des quatre autres, qui ne font que trier. */
+  #together-paste { width: 100%; box-sizing: border-box; margin-top: 6px; font: inherit; }
+  #together-result { white-space: pre-line; }
   .pin.go { opacity: 1; inline-size: auto; padding: 3px 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; background: var(--accent); color: #000; border: 2px solid #000; }
   .pin.go:hover { background: var(--accent); color: #000; }
   /* Le refus est le seul geste irreversible de la rangee. */
@@ -1549,6 +1551,12 @@
       </div>
       <p class="hint tonight-note" id="tonight-note" aria-live="polite"></p>
       <div id="tonight-card"></div>
+      <div class="actions">
+        <button class="btn-sm" id="together-share" data-i18n="togetherShare"></button>
+        <button class="btn-sm" id="together-compare" data-i18n="togetherCompare"></button>
+      </div>
+      <textarea id="together-paste" rows="2" hidden data-i18n-attr="placeholder:togetherPaste,aria-label:togetherPaste"></textarea>
+      <p class="hint" id="together-result" role="status"></p>
       </details>
     </section>
 

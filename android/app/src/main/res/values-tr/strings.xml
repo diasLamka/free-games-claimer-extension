@@ -639,6 +639,15 @@
     <string name="notif_refund_text">Kütüphanende %1$d gündür, ücretsiz olmadan önce: iade alabilirsin belki.</string>
     <string name="need_you">Sıra sende: %1$d</string>
     <string name="all_taken">Hepsi alındı</string>
+    <string name="together_share">Listemi gönder</string>
+    <string name="together_compare">Karşılaştır</string>
+    <string name="together_paste">Arkadaşının listesini yapıştır</string>
+    <string name="together_common">Ortak: %1$d</string>
+    <string name="together_none">Ortak oyun yok</string>
+    <string name="together_free">Şu an ücretsiz: %1$s</string>
+    <string name="together_bad">Bu bir oyun listesi değil</string>
+    <string name="together_empty">Henüz bilinen çok oyunculu oyun yok</string>
+    <string name="together_go">Karşılaştır</string>
     <string name="update_section">Güncelleme</string>
     <string name="update_install">%1$s sürümüne güncelle</string>
     <string name="update_downloading">İndiriliyor… %%%1$d</string>

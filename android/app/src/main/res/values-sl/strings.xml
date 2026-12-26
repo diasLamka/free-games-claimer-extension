@@ -639,6 +639,15 @@
     <string name="notif_refund_text">V knjižnici %1$d dni, še pred akcijo: morda je možno vračilo.</string>
     <string name="need_you">Na vrsti si: %1$d</string>
     <string name="all_taken">Vse prevzeto</string>
+    <string name="together_share">Pošlji seznam</string>
+    <string name="together_compare">Primerjaj</string>
+    <string name="together_paste">Prilepi prijateljev seznam</string>
+    <string name="together_common">Skupne: %1$d</string>
+    <string name="together_none">Ni skupnih iger</string>
+    <string name="together_free">Zdaj brezplačno: %1$s</string>
+    <string name="together_bad">To ni seznam iger</string>
+    <string name="together_empty">Še ni znanih večigralskih iger</string>
+    <string name="together_go">Primerjaj</string>
     <string name="update_section">Posodobitev</string>
     <string name="update_install">Posodobi na %1$s</string>
     <string name="update_downloading">Prenašanje … %1$d %%</string>

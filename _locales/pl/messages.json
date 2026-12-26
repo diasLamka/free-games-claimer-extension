@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "W bibliotece od $1 dni, sprzed promocji: być może przysługuje zwrot."
+  },
+  "togetherShare": {
+    "message": "Wyślij listę"
+  },
+  "togetherCompare": {
+    "message": "Porównaj"
+  },
+  "togetherPaste": {
+    "message": "Wklej listę znajomego"
+  },
+  "togetherCommon": {
+    "message": "Wspólne: $1"
+  },
+  "togetherNone": {
+    "message": "Brak wspólnych gier"
+  },
+  "togetherFree": {
+    "message": "Teraz za darmo: $1"
+  },
+  "togetherBad": {
+    "message": "To nie jest lista gier"
+  },
+  "togetherEmpty": {
+    "message": "Nie znam jeszcze gier wieloosobowych"
+  },
+  "togetherGo": {
+    "message": "Porównaj"
+  },
+  "togetherCopied": {
+    "message": "Lista skopiowana"
   }
 }

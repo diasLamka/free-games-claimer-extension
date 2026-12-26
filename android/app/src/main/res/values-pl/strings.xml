@@ -639,6 +639,15 @@
     <string name="notif_refund_text">W bibliotece od %1$d dni, sprzed promocji: być może przysługuje zwrot.</string>
     <string name="need_you">Twój ruch: %1$d</string>
     <string name="all_taken">Wszystko odebrane</string>
+    <string name="together_share">Wyślij listę</string>
+    <string name="together_compare">Porównaj</string>
+    <string name="together_paste">Wklej listę znajomego</string>
+    <string name="together_common">Wspólne: %1$d</string>
+    <string name="together_none">Brak wspólnych gier</string>
+    <string name="together_free">Teraz za darmo: %1$s</string>
+    <string name="together_bad">To nie jest lista gier</string>
+    <string name="together_empty">Nie znam jeszcze gier wieloosobowych</string>
+    <string name="together_go">Porównaj</string>
     <string name="update_section">Aktualizacja</string>
     <string name="update_install">Zaktualizuj do %1$s</string>
     <string name="update_downloading">Pobieranie… %1$d %%</string>

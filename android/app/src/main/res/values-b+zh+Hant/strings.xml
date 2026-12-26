@@ -639,6 +639,15 @@
     <string name="notif_refund_text">在限免前 %1$d 天已入庫：或許可以退款。</string>
     <string name="need_you">待你處理：%1$d</string>
     <string name="all_taken">已全部領取</string>
+    <string name="together_share">傳送我的清單</string>
+    <string name="together_compare">比較</string>
+    <string name="together_paste">貼上朋友的清單</string>
+    <string name="together_common">共同遊戲：%1$d</string>
+    <string name="together_none">沒有共同遊戲</string>
+    <string name="together_free">目前免費：%1$s</string>
+    <string name="together_bad">這不是遊戲清單</string>
+    <string name="together_empty">尚無已知的多人遊戲</string>
+    <string name="together_go">比較</string>
     <string name="update_section">更新</string>
     <string name="update_install">更新到 %1$s</string>
     <string name="update_downloading">正在下載… %1$d %%</string>

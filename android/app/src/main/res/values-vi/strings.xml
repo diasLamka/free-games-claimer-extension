@@ -639,6 +639,15 @@
     <string name="notif_refund_text">Đã trong thư viện %1$d ngày, trước khi miễn phí: có thể được hoàn tiền.</string>
     <string name="need_you">Đến lượt bạn: %1$d</string>
     <string name="all_taken">Đã nhận hết</string>
+    <string name="together_share">Gửi danh sách</string>
+    <string name="together_compare">So sánh</string>
+    <string name="together_paste">Dán danh sách của bạn bè</string>
+    <string name="together_common">Chung: %1$d</string>
+    <string name="together_none">Không có trò chơi chung</string>
+    <string name="together_free">Đang miễn phí: %1$s</string>
+    <string name="together_bad">Đây không phải danh sách trò chơi</string>
+    <string name="together_empty">Chưa biết trò chơi nhiều người nào</string>
+    <string name="together_go">So sánh</string>
     <string name="update_section">Cập nhật</string>
     <string name="update_install">Cập nhật lên %1$s</string>
     <string name="update_downloading">Đang tải… %1$d %%</string>

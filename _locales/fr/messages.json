@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "Dans ta bibliothèque depuis $1 j, avant la gratuité : un remboursement est peut-être possible."
+  },
+  "togetherShare": {
+    "message": "Envoyer ma liste"
+  },
+  "togetherCompare": {
+    "message": "Comparer"
+  },
+  "togetherPaste": {
+    "message": "Colle la liste de ton ami"
+  },
+  "togetherCommon": {
+    "message": "En commun : $1"
+  },
+  "togetherNone": {
+    "message": "Aucun jeu en commun"
+  },
+  "togetherFree": {
+    "message": "Gratuit en ce moment : $1"
+  },
+  "togetherBad": {
+    "message": "Ce n’est pas une liste de jeux"
+  },
+  "togetherEmpty": {
+    "message": "Aucun jeu à plusieurs connu pour l’instant"
+  },
+  "togetherGo": {
+    "message": "Comparer"
+  },
+  "togetherCopied": {
+    "message": "Liste copiée"
   }
 }

@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "Đã trong thư viện $1 ngày, trước khi miễn phí: có thể được hoàn tiền."
+  },
+  "togetherShare": {
+    "message": "Gửi danh sách"
+  },
+  "togetherCompare": {
+    "message": "So sánh"
+  },
+  "togetherPaste": {
+    "message": "Dán danh sách của bạn bè"
+  },
+  "togetherCommon": {
+    "message": "Chung: $1"
+  },
+  "togetherNone": {
+    "message": "Không có trò chơi chung"
+  },
+  "togetherFree": {
+    "message": "Đang miễn phí: $1"
+  },
+  "togetherBad": {
+    "message": "Đây không phải danh sách trò chơi"
+  },
+  "togetherEmpty": {
+    "message": "Chưa biết trò chơi nhiều người nào"
+  },
+  "togetherGo": {
+    "message": "So sánh"
+  },
+  "togetherCopied": {
+    "message": "Đã sao chép"
   }
 }

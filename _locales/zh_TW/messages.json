@@ -3511,5 +3511,35 @@
   },
   "refundBody": {
     "message": "在限免前 $1 天已入庫：或許可以退款。"
+  },
+  "togetherShare": {
+    "message": "傳送我的清單"
+  },
+  "togetherCompare": {
+    "message": "比較"
+  },
+  "togetherPaste": {
+    "message": "貼上朋友的清單"
+  },
+  "togetherCommon": {
+    "message": "共同遊戲：$1"
+  },
+  "togetherNone": {
+    "message": "沒有共同遊戲"
+  },
+  "togetherFree": {
+    "message": "目前免費：$1"
+  },
+  "togetherBad": {
+    "message": "這不是遊戲清單"
+  },
+  "togetherEmpty": {
+    "message": "尚無已知的多人遊戲"
+  },
+  "togetherGo": {
+    "message": "比較"
+  },
+  "togetherCopied": {
+    "message": "清單已複製"
   }
 }

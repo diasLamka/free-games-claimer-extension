@@ -640,6 +640,15 @@
     <string name="notif_refund_text">In your library for %1$d days, from before it was free: you may get a refund.</string>
     <string name="need_you">Waiting for you: %1$d</string>
     <string name="all_taken">All claimed</string>
+    <string name="together_share">Share my list</string>
+    <string name="together_compare">Compare</string>
+    <string name="together_paste">Paste your friend’s list</string>
+    <string name="together_common">In common: %1$d</string>
+    <string name="together_none">No game in common</string>
+    <string name="together_free">Free right now: %1$s</string>
+    <string name="together_bad">That is not a game list</string>
+    <string name="together_empty">No multiplayer game known yet</string>
+    <string name="together_go">Compare</string>
     <string name="update_section">Update</string>
     <string name="update_install">Update to %1$s</string>
     <string name="update_downloading">Downloading… %1$d %%</string>
