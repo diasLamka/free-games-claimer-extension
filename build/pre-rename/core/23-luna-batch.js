@@ -95,6 +95,14 @@
     var key = lunaHistoryKey(offerId);
     var label = lunaStoreLabel(store);
 
+    if (outcome.type === 'no_code') {
+      saveHistoryEntry(PLATFORM, key, 'code_missing', 'code non affiche', title);
+      bumpLunaBatch('failed');
+      log(PLATFORM, 'error', '"' + title + '" (' + label + ') : succes affiche mais aucun code. La fiche sera relue, sans nouveau clic.');
+      updateUiState('error', uiText('engLunaFailed', title));
+      return;
+    }
+
     if (outcome.type === 'claimed') {
       saveHistoryEntry(PLATFORM, key, 'claimed', label, title);
       bumpLunaBatch('claimed');

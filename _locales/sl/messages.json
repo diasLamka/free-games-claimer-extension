@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "koda za unovčenje"
   },
+  "verdictCodeMissing": {
+    "message": "Koda ni prikazana"
+  },
+  "claimBusy": {
+    "message": "To ponudbo že prevzemamo."
+  },
   "verdictCodeCopied": {
     "message": "koda kopirana"
   },

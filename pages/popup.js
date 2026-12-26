@@ -182,6 +182,7 @@ const VERDICT_KEYS = {
   already_redeemed: ['verdictAlreadyRedeemed', 'wait'],
   code_pending_gog: ['verdictCodePending', 'wait'],
   code_copied: ['verdictCodeCopied', 'wait'],
+  code_missing: ['verdictCodeMissing', 'wait'],
   needs_link: ['verdictNeedsLink', 'wait'],
   needs_login: ['verdictNeedsLogin', 'wait'],
   challenge: ['verdictChallenge', 'wait'],
@@ -793,7 +794,7 @@ function horizonOf(offer, now) {
 /* ------------------------------------------------------- what needs you */
 
 /** Verdicts that stopped on something only a person can resolve. */
-const NEEDS_YOU = new Set(['needs_login', 'needs_link', 'challenge', 'needs_teaching', 'quota', 'failed', 'needs_base_game']);
+const NEEDS_YOU = new Set(['needs_login', 'needs_link', 'code_missing', 'challenge', 'needs_teaching', 'quota', 'failed', 'needs_base_game']);
 
 /**
  * Offers whose last autonomous attempt stopped on a human.
@@ -1038,8 +1039,9 @@ function gameCard({ key, offer }, ctx) {
     takeIt.addEventListener('click', async (e) => {
       e.stopPropagation();
       takeIt.disabled = true;
-      await withWorking(() => tell('fgc-claim-one', { catalogKey: key }), { immediate: true });
-      await load();
+      const answer = await withWorking(() => tell('fgc-claim-one', { catalogKey: key }), { immediate: true });
+      // Recharger effacerait la phrase : la recuperation en cours rechargera la liste.
+      if (!sayIfBusy(answer)) await load();
     });
     actions.append(takeIt);
 
@@ -3573,6 +3575,14 @@ function say(message) {
   document.getElementById('backup-state').textContent = message;
 }
 
+/* Un second clic pendant la recuperation : le worker n'ouvre rien, on le dit sur
+   la ligne d'etat, en haut, visible de tous les onglets. */
+function sayIfBusy(answer) {
+  if (!answer || answer.reason !== 'busy') return false;
+  document.getElementById('status').textContent = t('claimBusy');
+  return true;
+}
+
 /* ------------------------------------------------------------------ wiring */
 
 document.getElementById('search').addEventListener('input', async (e) => {
@@ -5205,7 +5215,7 @@ async function scanThisPage() {
     if (g.status === 'free' && g.catalogKey) {
       bouton(t('scanClaim'), async (e) => {
         e.currentTarget.disabled = true;
-        await withWorking(() => tell('fgc-claim-one', { catalogKey: g.catalogKey }), { immediate: true });
+        sayIfBusy(await withWorking(() => tell('fgc-claim-one', { catalogKey: g.catalogKey }), { immediate: true }));
       });
     }
     if (g.status === 'unknown') {

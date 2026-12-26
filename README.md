@@ -156,6 +156,11 @@ cours, fini, abandonne, pas pour moi), chiffres de bout en bout par le relais. L
 ne revient pas ; les notes et les listes importees restent ou elles sont (`watch/shared-library.js`). L'appli a la meme
 case depuis la 1.55.0 (Reglages > Relais PC).
 
+**Le bon verdict pour le bon jeu** (2.139.0) : une seule page de recuperation a la fois, un verdict rattache a son jeu par
+un numero d'ordre, et une liste d'offres fusionnee a chaque ecriture au lieu d'etre remplacee (`mergeCatalog`,
+`watch/storage.js`). L'arret d'urgence est relu avant chaque jeu d'une serie. Un jeu Luna a code sans code affiche n'est
+pas declare pris : sa fiche est relue.
+
 ## Le moteur est genere
 
 `content/free-games-claimer.js` **ne s'edite pas a la main**. Il est produit a

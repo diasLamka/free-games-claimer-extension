@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "mã cần đổi"
   },
+  "verdictCodeMissing": {
+    "message": "Không hiện mã"
+  },
+  "claimBusy": {
+    "message": "Ưu đãi này đang được nhận."
+  },
   "verdictCodeCopied": {
     "message": "đã sao chép mã"
   },

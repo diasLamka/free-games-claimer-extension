@@ -749,7 +749,7 @@
       var fromPath = location.pathname + location.search;
       navOrderSave({
         platform: platform, hops: hops + 1, trail: trail.slice(), lastGoto: navText(st.el), lastGotoFp: gotoDesc.fp, title: carriedTitle || navTitle(),
-        force: !!options.force, deadline: Date.now() + (options.budgetMs || 5 * 60 * 1000)
+        force: !!options.force, orderId: pilotOrderId, deadline: Date.now() + (options.budgetMs || 5 * 60 * 1000)
       });
       // Un lien vers une autre page se SUIT dans cet onglet (jamais dans un nouveau) ;
       // un bouton se clique, et la page peut changer sans se recharger.

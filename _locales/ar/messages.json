@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "رمز للاستبدال"
   },
+  "verdictCodeMissing": {
+    "message": "لم يظهر الرمز"
+  },
+  "claimBusy": {
+    "message": "يجري بالفعل استلام هذا العرض."
+  },
   "verdictCodeCopied": {
     "message": "تم نسخ الرمز"
   },

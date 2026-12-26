@@ -37,6 +37,7 @@
       saveHistoryEntry: saveHistoryEntry,
       rememberHistoryTitles: rememberHistoryTitles,
       recordLunaFailure: recordLunaFailure,
+      lunaOfferDone: lunaOfferDone,
       lunaCardKey: lunaCardKey,
       standingEntry: standingEntry,
       pilotSettled: pilotSettled,

@@ -73,6 +73,9 @@
   // Magasins ou un "succes" n'a de valeur qu'accompagne d'un code a echanger.
   var LUNA_CODE_STORES = { gog: true, microsoft: true, legacy: true, unknown: true };
 
+  // Le code d'un magasin a code peut tarder apres le message de succes.
+  var LUNA_CODE_WAIT_MS = 20000;
+
   function watchLunaClaimOutcome(buyBox, timeout, store, linkBefore) {
     var started = Date.now();
     var completeClicked = false;
@@ -116,7 +119,8 @@
             if (!LUNA_CODE_STORES[store]) { resolve({ type: 'claimed' }); return; }
             // Magasin a code : on laisse au code le temps d'apparaitre apres le succes.
             if (!successSince) successSince = Date.now();
-            if (Date.now() - successSince > 6000) { resolve({ type: 'claimed' }); return; }
+            // Pas de code, pas de "pris" : on le dira, et la fiche sera relue.
+            if (Date.now() - successSince > LUNA_CODE_WAIT_MS) { resolve({ type: 'no_code' }); return; }
             setTimeout(tick, 500);
             return;
           }

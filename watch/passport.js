@@ -36,6 +36,7 @@ export const VERDICT_KEYS = Object.freeze({
   already_redeemed: 'verdictAlreadyRedeemed',
   code_pending_gog: 'verdictCodePending',
   code_copied: 'verdictCodeCopied',
+  code_missing: 'verdictCodeMissing',
   needs_link: 'verdictNeedsLink',
   needs_login: 'verdictNeedsLogin',
   challenge: 'verdictChallenge',

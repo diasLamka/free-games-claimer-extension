@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "kód na uplatnenie"
   },
+  "verdictCodeMissing": {
+    "message": "Kód sa nezobrazil"
+  },
+  "claimBusy": {
+    "message": "Táto ponuka sa už získava."
+  },
   "verdictCodeCopied": {
     "message": "kód skopírovaný"
   },

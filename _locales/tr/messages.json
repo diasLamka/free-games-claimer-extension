@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "kullanılacak kod"
   },
+  "verdictCodeMissing": {
+    "message": "Kod gösterilmedi"
+  },
+  "claimBusy": {
+    "message": "Bu teklif zaten alınıyor."
+  },
   "verdictCodeCopied": {
     "message": "kod kopyalandı"
   },

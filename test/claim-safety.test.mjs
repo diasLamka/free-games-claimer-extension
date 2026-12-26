@@ -213,6 +213,13 @@ test('une reclamation encore dans son budget n\'est pas interrompue', () => {
   assert.equal(Object.values(apres)[0].state, STATES.CLAIMING);
 });
 
+test('une recuperation demandee a la main, encore vivante, n\'est pas declaree abandonnee', () => {
+  const cat = catalog(offer({ state: STATES.CLAIMING, attemptStartedAt: T - BUDGET_MS - MIN }));
+  const { recovered, catalog: apres } = reclaimAbandoned(cat, T, BUDGET_MS, () => true);
+  assert.equal(recovered, 0);
+  assert.equal(Object.values(apres)[0].state, STATES.CLAIMING);
+});
+
 test('une marque sans horodatage est datee, pas jugee', () => {
   // Deviner ferait perdre une offre valide. On pose l'horodatage, le cycle
   // suivant tranchera.

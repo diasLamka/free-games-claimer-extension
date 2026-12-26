@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "código por canjear"
   },
+  "verdictCodeMissing": {
+    "message": "Código no mostrado"
+  },
+  "claimBusy": {
+    "message": "Esta oferta ya se está reclamando."
+  },
   "verdictCodeCopied": {
     "message": "código copiado"
   },

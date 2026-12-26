@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "код для активації"
   },
+  "verdictCodeMissing": {
+    "message": "Код не показано"
+  },
+  "claimBusy": {
+    "message": "Цю пропозицію вже забирають."
+  },
   "verdictCodeCopied": {
     "message": "код скопійовано"
   },

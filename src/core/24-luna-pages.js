@@ -79,6 +79,17 @@
         return proceed(uiText('engLunaUnexpectedLabel', title));
       }
       var boxText = spacedText(buyBox);
+      /* Deja pris, code jamais lu : on relit, on ne reclique pas. */
+      var prior = getHistory(PLATFORM)[lunaHistoryKey(offerId)];
+      if (prior && prior.status === 'code_missing' && lunaClaimedText(boxText)) {
+        return waitForElement(findLunaRevealedCode, { timeout: LUNA_CODE_WAIT_MS }).then(function (code) {
+          handleLunaClaimOutcome(PLATFORM, offerId, title, store, { type: 'code', code: code });
+          return proceed(uiText('engLunaCodeReceived', title));
+        }, function () {
+          handleLunaClaimOutcome(PLATFORM, offerId, title, store, { type: 'no_code' });
+          return proceed(uiText('engLunaFailed', title));
+        });
+      }
       if (!cta || cta.disabled || cta.getAttribute('aria-disabled') === 'true') {
         if (lunaClaimedText(boxText)) {
           // Magasin a code : le code peut deja etre affiche sur la fiche.
@@ -134,7 +145,12 @@
     });
   }
 
+  /* Le bilan de la page liste, pour le mode pilote : le verdict n'est rendu
+     qu'une fois toutes les cartes a prendre traitees. null tant que rien n'est su. */
+  var lunaListResult = null;
+
   function runLunaListPage(PLATFORM) {
+    lunaListResult = null;
     var finishPending = false;
     try {
       finishPending = sessionStorage.getItem('FGC_luna_finish_pending') === '1';
@@ -171,6 +187,8 @@
       offers.forEach(function (o) {
         if (o.collected) {
           // Deja pris avant ce passage : ALREADY_CLAIMED, pas une reclamation.
+          var before = getHistory(PLATFORM)[lunaHistoryKey(o.id)];
+          if (before && before.status === 'code_missing') return;
           if (!lunaOfferDone(o.id)) saveHistoryEntry(PLATFORM, lunaHistoryKey(o.id), 'claimed', 'ALREADY_CLAIMED', o.knownTitle);
           else named[lunaHistoryKey(o.id)] = o.knownTitle;
           return;
@@ -187,6 +205,22 @@
       rememberHistoryTitles(PLATFORM, named);
 
       log(PLATFORM, 'info', internal.length + ' offre(s) directe(s) et ' + external.length + ' fiche(s) a visiter.', external.map(function (o) { return o.title + ' [' + o.store + ']'; }));
+
+      // Rien a prendre sur la liste elle-meme : tout est pris, sauf carte ignoree ou sans bouton.
+      if (offers.length && !internal.length) {
+        var entries = getHistory(PLATFORM);
+        var statuses = offers.map(function (o) {
+          if (o.collected) return 'claimed';
+          if (o.url && o.hasCta) return 'claimed';
+          var e = entries[lunaHistoryKey(o.id)];
+          return e && LUNA_DONE_STATUSES[e.status] ? e.status : 'open';
+        });
+        lunaListResult = statuses.indexOf('open') !== -1
+          ? { verdict: 'failed', reason: 'carte sans bouton reconnu' }
+          : statuses.indexOf('skipped') !== -1
+            ? { verdict: 'skipped', reason: 'plateforme ignoree' }
+            : { verdict: 'claimed', reason: 'ALREADY_CLAIMED' };
+      }
 
       if (!internal.length && !external.length) {
         setAutoCooldown('luna', CONFIG.autoIdleCooldownMs);
@@ -246,7 +280,19 @@
         }).then(function () { return claimInternal(index + 1); });
       }
 
+      var taken = getLunaBatch().claimed || 0;
       return claimInternal(0).then(function () {
+        if (internal.length) {
+          var missed = internal.length - ((getLunaBatch().claimed || 0) - taken);
+          lunaListResult = missed > 0
+            ? { verdict: 'failed', reason: missed + ' carte(s) non prise(s) sur ' + internal.length }
+            : { verdict: 'claimed', reason: 'Amazon Games' };
+        }
+        // Pilote : les fiches sont des offres a part, et changer de page perdrait l'ordre.
+        if (enginePiloted) {
+          if (!external.length) finishLunaBatch(PLATFORM);
+          return;
+        }
         saveLunaQueue(external.map(function (o) { return { id: o.id, url: o.url, title: o.title, store: o.store }; }));
         if (!external.length) {
           finishLunaBatch(PLATFORM);

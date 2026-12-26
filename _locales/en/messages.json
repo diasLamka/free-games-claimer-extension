@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "code to redeem"
   },
+  "verdictCodeMissing": {
+    "message": "Code not shown"
+  },
+  "claimBusy": {
+    "message": "This offer is already being claimed."
+  },
   "verdictCodeCopied": {
     "message": "code copied"
   },

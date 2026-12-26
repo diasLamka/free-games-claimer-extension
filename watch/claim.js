@@ -41,6 +41,8 @@ export const VERDICTS = Object.freeze({
   CODE_PENDING: 'code_pending_gog',
   CODE_COPIED: 'code_copied',
   LINK_ACCOUNT: 'needs_link',
+  /** Le magasin dit « pris » mais le code a echanger n'est pas apparu : on le relira. */
+  CODE_MISSING: 'code_missing',
   SKIPPED: 'skipped',
   BAD_URL: 'bad_url',
   FAILURE: 'failed',
@@ -147,6 +149,16 @@ export function alreadyAsked(offer) {
   return (offer.asks || 0) >= MAX_ASKS || offer.verdict === VERDICTS.TEACH;
 }
 
+/** Compte a lier : rien ne sert de revenir avant une journee. */
+export const LINK_WAIT_MS = 24 * 3600 * 1000;
+
+/** Interrupteur d'arret d'urgence, partage avec le moteur (FGC_kill_switch). */
+export const KEY_STOP = 'FGC_kill_switch';
+
+export async function killSwitch(chrome) {
+  return (await chrome.storage.local.get(KEY_STOP))[KEY_STOP] === true;
+}
+
 /**
  * Recul entre deux tentatives, par nombre d'essais deja faits.
  *
@@ -171,6 +183,42 @@ export function nextAttemptAt(attempts, now) {
   return now + BACKOFF_MS[rang];
 }
 
+/* -------------------------------------------------- une page a la fois */
+
+const reserved = new Set();
+let turn = Promise.resolve();
+
+/** Reserve une offre (en cours ou en attente de son tour). Rend null si elle l'est deja. */
+export function reserveOffer(key) {
+  if (reserved.has(key)) return null;
+  reserved.add(key);
+  return () => reserved.delete(key);
+}
+
+/** File en memoire : une seule page pilotee a la fois, tous chemins confondus. */
+export function inTurn(job) {
+  const p = turn.then(job);
+  turn = p.catch(() => {});
+  return p;
+}
+
+/** Cette offre est-elle en cours, ou en attente de son tour, dans CE worker ? */
+export function isReserved(key) {
+  return reserved.has(key);
+}
+
+/** Une recuperation est-elle en cours ou en attente ? */
+export function claimsBusy() {
+  return reserved.size > 0;
+}
+
+/** Onglets qu'une reclamation VIVANTE conduit : leur verdict n'est pas orphelin. */
+const driving = new Set();
+
+export function isDriving(tabId) {
+  return driving.has(Number(tabId));
+}
+
 /* ------------------------------------------------------- bus de messages */
 
 const waiters = new Map();
@@ -184,14 +232,14 @@ const waitKey = (tabId, type) => `${tabId}:${type}`;
  * normal -- page qui ne charge pas, content script non injecte -- et
  * l'orchestrateur doit pouvoir le traiter comme un verdict, pas comme un bug.
  */
-export function awaitVerdict(tabId, type, timeoutMs) {
+export function awaitVerdict(tabId, type, timeoutMs, accept = null) {
   return new Promise((resolve) => {
     const key = waitKey(tabId, type);
     const timer = setTimeout(() => {
       waiters.delete(key);
       resolve(null);
     }, timeoutMs);
-    waiters.set(key, { resolve, timer });
+    waiters.set(key, { resolve, timer, accept });
   });
 }
 
@@ -240,6 +288,8 @@ export function reportVerdict(tabId, type, message) {
   const key = waitKey(tabId, type);
   const waiting = waiters.get(key);
   if (!waiting) return false;
+  // Le verdict d'un autre ordre : on continue d'attendre le notre.
+  if (waiting.accept && !waiting.accept(message)) return false;
   clearTimeout(waiting.timer);
   waiters.delete(key);
   waiting.resolve(message);
@@ -280,7 +330,7 @@ export async function isPiloted(chrome, tabId) {
  * pleine reclamation laisserait un onglet ouvert pour toujours, et ils
  * s'accumuleraient.
  */
-export async function sweepTabs(chrome, now) {
+export async function sweepTabs(chrome, now, { force = false } = {}) {
   const zone = sessionZone(chrome);
   const { [KEY_TABS]: currentList } = await zone.get(KEY_TABS);
   if (!currentList) return { closed: 0 };
@@ -292,7 +342,7 @@ export async function sweepTabs(chrome, now) {
     // Un onglet laisse expres a l'utilisateur (defi de securite) n'est pas un
     // orphelin : on le laisse, et on cesse simplement de le suivre.
     if (info && info.manual) continue;
-    if (info && info.expire > now) { remainingCount[id] = info; continue; }
+    if (!force && info && info.expire > now) { remainingCount[id] = info; continue; }
 
     // La FENETRE d'abord, quand on la connait : un crash en pleine reclamation
     // laisse une fenetre reduite entiere, pas seulement un onglet -- et une
@@ -466,6 +516,16 @@ export async function surfaceTab(chrome, tabId) {
   return false;
 }
 
+/** L'onglet a-t-il quitte l'agregateur pour une vraie page web ? */
+function resolved(url) {
+  try {
+    const u = new URL(url);
+    return /^https?:$/.test(u.protocol) && !/(^|\.)gamerpower\.com$/i.test(u.hostname);
+  } catch {
+    return false;
+  }
+}
+
 /* ------------------------------------------------------------ reclamation */
 
 /**
@@ -508,11 +568,14 @@ export async function claimOffer(offer, {
   let store = offer.store;
   let leaveOpen = false;
   let windowId = null;
+  // Numero de l'ordre : le moteur le renvoie, un verdict d'un autre ordre est ignore.
+  const orderId = Math.random().toString(36).slice(2, 10).padEnd(8, '0');
 
   try {
     const opened = await openHiddenTab(chrome, target);
     tabId = opened.tabId;
     windowId = opened.windowId;
+    driving.add(Number(tabId));
     await markPiloted(chrome, tabId, {
       offer: offer.catalogKey || null,
       // La fenetre est retenue avec l'onglet : c'est ELLE qu'il faudra fermer.
@@ -521,6 +584,8 @@ export async function claimOffer(offer, {
       windowId,
       openedAt: now,
       expire: now + budgetMs,
+      orderId,
+      forced: force === true,
     });
 
     const charge = await awaitLoad(chrome, tabId, LOAD_WAIT_MS);
@@ -532,6 +597,12 @@ export async function claimOffer(offer, {
       resolvedUrl = await tabUrl(chrome, tabId);
       if (!resolvedUrl) {
         return { verdict: VERDICTS.FAILURE, details: 'URL d\'atterrissage illisible' };
+      }
+      /* Toujours chez l'agregateur, ou sur une page d'erreur : la redirection
+         n'a pas abouti. Panne passagere, jamais « hors perimetre » ; l'adresse
+         n'est pas memorisee. */
+      if (!resolved(resolvedUrl)) {
+        return { verdict: VERDICTS.FAILURE, details: 'la redirection n\'a pas abouti' };
       }
       // APRES resolution, l'URL est la seule verite. Pas de repli sur le titre
       // ni sur le champ platforms : une offre intitulee « ... (Epic Games)
@@ -554,10 +625,11 @@ export async function claimOffer(offer, {
       return { verdict: VERDICTS.FAILURE, details: 'le moteur ne s\'est pas annonce', resolvedUrl, store };
     }
 
-    const promesseVerdict = awaitVerdict(tabId, 'fgc-verdict', budgetMs);
+    const promesseVerdict = awaitVerdict(tabId, 'fgc-verdict', budgetMs,
+      (m) => !m || !m.orderId || m.orderId === orderId);
     try {
       await chrome.tabs.sendMessage(tabId, {
-        type: 'fgc-reclame', budgetMs, force: force === true, ...(teach === false ? { teach: false } : {}),
+        type: 'fgc-reclame', budgetMs, orderId, force: force === true, ...(teach === false ? { teach: false } : {}),
       });
     } catch (e) {
       return { verdict: VERDICTS.FAILURE, details: `ordre non transmis : ${(e && e.message) || e}`, resolvedUrl, store };
@@ -583,35 +655,41 @@ export async function claimOffer(offer, {
     };
   } finally {
     if (tabId !== null) {
-      if (leaveOpen) {
-        // Un defi de securite attend un humain : l'onglet reste, mais on le
-        // marque pour que le balayage des orphelins ne le referme pas.
-        // Et on le sort de sa fenetre reduite : un onglet qui a besoin d'un
-        // humain ne doit pas vivre dans une fenetre que personne ne trouvera.
-        const surfaced = await surfaceTab(chrome, tabId);
-        // L'offre est retenue : une reponse du bandeau (« deja a moi », « plus offert ») sait ainsi laquelle elle regle.
-        await markPiloted(chrome, tabId, { manual: true, openedAt: now, offer: offer.catalogKey || null });
-        // Notre onglet est parti ailleurs : la fenetre reduite ne contient
-        // plus que d'eventuels onglets ouverts par la page. On la ferme --
-        // sauf si c'est elle, devenue celle de l'utilisateur, qui le porte.
-        if (surfaced !== 'own') await closeEmptiedWindow(chrome, windowId, tabId);
-      } else {
-        // Annoncer NOTRE fermeture avant de la faire : sans cela, l'ecouteur
-        // onRemoved la prendrait pour une disparition subie.
-        expectClosure(tabId);
-        // La FENETRE entiere, pas seulement notre onglet. Fermer l'onglet
-        // seul laissait la fenetre survivre dans la barre des taches des
-        // qu'une page y avait ouvert quelque chose -- et c'est l'utilisateur
-        // qui devait faire le menage.
-        if (windowId !== null) {
-          await closeHiddenWindow(chrome, windowId, tabId);
-        } else {
-          try { await chrome.tabs.remove(tabId); } catch { /* deja ferme */ }
-        }
-        await forgetPiloted(chrome, tabId);
-      }
+      await releaseTab(chrome, tabId, windowId, { leaveOpen, offerKey: offer.catalogKey || null, now });
+      driving.delete(Number(tabId));
     }
   }
+}
+
+/** Rend l'onglet pilote : ferme, ou laisse a l'utilisateur quand la page attend un humain. */
+export async function releaseTab(chrome, tabId, windowId, { leaveOpen = false, offerKey = null, now }) {
+  if (leaveOpen) {
+    // Un defi de securite attend un humain : l'onglet reste, mais on le
+    // marque pour que le balayage des orphelins ne le referme pas.
+    // Et on le sort de sa fenetre reduite : un onglet qui a besoin d'un
+    // humain ne doit pas vivre dans une fenetre que personne ne trouvera.
+    const surfaced = await surfaceTab(chrome, tabId);
+    // L'offre est retenue : une reponse du bandeau (« deja a moi », « plus offert ») sait ainsi laquelle elle regle.
+    await markPiloted(chrome, tabId, { manual: true, openedAt: now, offer: offerKey });
+    // Notre onglet est parti ailleurs : la fenetre reduite ne contient
+    // plus que d'eventuels onglets ouverts par la page. On la ferme --
+    // sauf si c'est elle, devenue celle de l'utilisateur, qui le porte.
+    if (surfaced !== 'own') await closeEmptiedWindow(chrome, windowId, tabId);
+    return;
+  }
+  // Annoncer NOTRE fermeture avant de la faire : sans cela, l'ecouteur
+  // onRemoved la prendrait pour une disparition subie.
+  expectClosure(tabId);
+  // La FENETRE entiere, pas seulement notre onglet. Fermer l'onglet
+  // seul laissait la fenetre survivre dans la barre des taches des
+  // qu'une page y avait ouvert quelque chose -- et c'est l'utilisateur
+  // qui devait faire le menage.
+  if (windowId !== null && windowId !== undefined) {
+    await closeHiddenWindow(chrome, windowId, tabId);
+  } else {
+    try { await chrome.tabs.remove(tabId); } catch { /* deja ferme */ }
+  }
+  await forgetPiloted(chrome, tabId);
 }
 
 /* ------------------------------------------------------------------ Steam */
@@ -798,6 +876,11 @@ export async function claimSteamOffer(offer, {
       return { verdict: VERDICTS.FAILURE, details: 'controle d\'age Steam : a passer une fois a la main', store };
     }
     if (isSteamLoginUrl(landed)) return { verdict: VERDICTS.LOGIN, details: 'Steam demande la connexion', store };
+
+    // L'arret d'urgence, relu juste avant l'envoi : ce formulaire ne passe pas par le garde du moteur.
+    if (await killSwitch(chrome)) {
+      return { verdict: VERDICTS.UNDETERMINED, details: 'arret d\'urgence : rien envoye', store, touched: false, stopped: true };
+    }
 
     let step = null;
     try {

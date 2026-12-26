@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "待兑换的兑换码"
   },
+  "verdictCodeMissing": {
+    "message": "未显示兑换码"
+  },
+  "claimBusy": {
+    "message": "该优惠正在领取中。"
+  },
   "verdictCodeCopied": {
     "message": "兑换码已复制"
   },

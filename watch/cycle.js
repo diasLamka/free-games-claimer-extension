@@ -73,6 +73,7 @@ import {
   GONE_CONFIRM_MS,
   GONE_RECHECK_MS,
   alreadyAsked,
+  KEY_STOP, killSwitch, LINK_WAIT_MS, reserveOffer, isReserved, inTurn, isDriving, releaseTab, tabUrl, KEY_TABS,
 } from './claim.js';
 import {
   readContext,
@@ -82,6 +83,8 @@ import {
   checkSchema,
   SCHEMA,
   KEYS,
+  mergeCadence,
+  readKeys,
 } from './storage.js';
 
 /**
@@ -114,7 +117,7 @@ export const MAX_CLAIMS_PER_CYCLE = 3;
  * cet espace. Le prix est une ligne dans ENGINE_KEYS de gm-shim.js ; le prix de
  * l'alternative serait un interrupteur auquel le moteur n'obeit pas.
  */
-export const KEY_STOP = 'FGC_kill_switch';
+export { KEY_STOP };
 
 /**
  * Une reponse est traitee comme liste complete seulement si elle est
@@ -363,11 +366,18 @@ export async function runCycle({
     /* Avant tout : rattraper ce qu'un worker mort a laisse en plan. Une
        reclamation interrompue reste marquee CLAIMING pour toujours sinon, et
        l'offre n'est plus jamais candidate. */
-    const rattrapage = reclaimAbandoned(ctx.catalog, now);
+    const rattrapage = reclaimAbandoned(ctx.catalog, now, BUDGET_MS, isReserved);
     if (rattrapage.recovered) {
       record('warn', `${rattrapage.recovered} reclamation(s) interrompue(s) rattrapee(s)`);
     }
     let catalog = rattrapage.catalog;
+    /* Ce que le stockage contenait quand nous l'avons lu : chaque ecriture ne
+       repose que ce que le cycle a change depuis (voir mergeCatalog). */
+    let base = ctx.catalog;
+    const persist = async (rest = {}) => {
+      await writeCycle(chrome, { ...rest, catalog, base });
+      base = { ...catalog };
+    };
     const sourceStates = { ...ctx.sources };
     const stats = { ...ctx.stats };
     const anomalies = [];
@@ -581,8 +591,7 @@ export async function runCycle({
 
     // Persister AVANT de notifier. Une mort du worker entre les deux coute une
     // notification, pas une offre.
-    await writeCycle(chrome, {
-      catalog,
+    await persist({
       outcomes: issues.added ? issues.outcomes : undefined,
       sources: sourceStates,
       state: nextState,
@@ -741,7 +750,7 @@ export async function runCycle({
       const reminded = { ...catalog };
       for (const o of closing) reminded[o.catalogKey] = { ...reminded[o.catalogKey], remindedAt: now };
       catalog = reminded;
-      await writeCycle(chrome, { catalog });
+      await persist();
 
       const name = closing[0].title;
       const left = readableHours(closing[0].end - now);
@@ -796,7 +805,7 @@ export async function runCycle({
           const marque = { ...catalog };
           for (const o of derniers) marque[o.catalogKey] = { ...marque[o.catalogKey], lastChanceAt: now };
           catalog = marque;
-          await writeCycle(chrome, { catalog });
+          await persist();
         }
       }
     }
@@ -815,7 +824,7 @@ export async function runCycle({
       const timestamped = { ...catalog };
       for (const o of watched) timestamped[o.catalogKey] = { ...timestamped[o.catalogKey], notifiedAt: now };
       catalog = timestamped;
-      await writeCycle(chrome, { catalog });
+      await persist();
     }
 
     if (decision.digest && decision.notify) {
@@ -848,7 +857,7 @@ export async function runCycle({
         const marque = { ...catalog };
         for (const o of differes) marque[o.catalogKey] = { ...marque[o.catalogKey], notifiedAt: now };
         catalog = marque;
-        await writeCycle(chrome, { catalog });
+        await persist();
         record('info', `silence intelligent : ${differes.length} jeu(x) hors de vos gouts, annonces en resume`);
       } else {
         record('info', `silence intelligent : ${differes.length} jeu(x) hors de vos gouts attendent le resume`);
@@ -887,6 +896,7 @@ export async function runCycle({
         chrome,
         now,
         catalog,
+        base,
         filters: ctx.filters,
         claimableStores: claimableStoresFor(ctx.settings, claimableStores),
         fetch: fetchImpl,
@@ -923,6 +933,7 @@ export async function runCycle({
         }
       }
       catalog = result.catalog;
+      base = result.written;
       cadence = result.cadence;
       claims = result.claims;
 
@@ -930,7 +941,7 @@ export async function runCycle({
         // Le canari part dans la meme transition : un worker mort entre les
         // deux laisserait un magasin marque casse pour une reclamation dont
         // personne n'a garde la trace.
-        await writeCycle(chrome, { catalog, cadence, canary: result.canary, breath: result.breath });
+        await persist({ cadence, canary: result.canary, breath: result.breath });
         const succeeded = claims.filter((x) => x.verdict === VERDICTS.CLAIMED).length;
         const manual = claims.filter((x) => x.verdict === VERDICTS.CHALLENGE).length;
         if (succeeded) await notify({
@@ -1099,6 +1110,8 @@ export function claimCandidates(catalog, filters, { claimableStores, watchedStor
     const attend = WAITING_VERDICTS.includes(o.verdict);
     if (!humain && !attend && (o.attempts || 0) >= MAX_ATTEMPTS) return false;
     const recule = !humain || MANUAL_VERDICTS.includes(o.verdict);
+    // Un compte a lier : pas de nouvel essai avant une journee (un clic sur l'offre passe outre).
+    if (typeof o.linkRetryAt === 'number' && o.linkRetryAt > now) return false;
     if (recule && typeof o.nextAttemptAt === 'number' && o.nextAttemptAt > now) return false;
     return true;
   });
@@ -1202,8 +1215,19 @@ export async function claimWhatCanBe({
      UNE offre (`ignoreRules`) passe outre : c'est son choix, et le motif reste affiche. */
   ruleFacts = null,
   ignoreRules = false,
+  /* Ce que le stockage contient pour ce catalogue (voir mergeCatalog) ; absent, le catalogue recu. */
+  base = null,
+  /* L'appelant tient deja la reservation de ses offres (claimOneNow). */
+  reserved = false,
 }) {
   const next = { ...catalog };
+  let known = base || { ...catalog };
+  // Une tentative faite apres cet instant l'a ete par un autre chemin : on ne la double pas.
+  const startedAt = Date.now();
+  const persist = async (rest = {}) => {
+    await writeCycle(chrome, { ...rest, catalog: next, base: known });
+    known = { ...next };
+  };
   let breathNext = breath;
   let timestamps = cadence;
   let canaryNext = canary;
@@ -1254,12 +1278,12 @@ export async function claimWhatCanBe({
       reasons: [...new Set(dropped.map((e) => e.reason))],
     });
   }
-  if (!candidates.length) return { catalog: next, cadence: timestamps, claims, canary: canaryNext };
+  if (!candidates.length) return { catalog: next, written: known, cadence: timestamps, claims, canary: canaryNext };
 
   const { left } = hasRoom(timestamps, now);
   if (!left) {
     record('warn', 'plafond horaire de reclamations atteint, on attend');
-    return { catalog: next, cadence: timestamps, claims, canary: canaryNext };
+    return { catalog: next, written: known, cadence: timestamps, claims, canary: canaryNext };
   }
 
   const howMany = Math.min(candidates.length, left, maxReclamations);
@@ -1268,6 +1292,11 @@ export async function claimWhatCanBe({
   let done = 0;
   for (const offer of candidates) {
     if (done >= howMany) break;
+    // L'arret d'urgence, relu avant chaque offre de la serie.
+    if (await killSwitch(chrome)) {
+      record('warn', 'arret d\'urgence : la serie s\'arrete');
+      break;
+    }
 
     /* DEJA A VOUS ? On le demande au magasin avant tout onglet (2.106.0). Un jeu
        pris a la main, ou que la page ne dit plus « a vous » (« Jouer »), n'a pas a
@@ -1310,6 +1339,12 @@ export async function claimWhatCanBe({
     }
     done++;
 
+    const release = reserved ? () => {} : reserveOffer(offer.catalogKey);
+    if (!release) {
+      record('info', `${offer.title} : deja en cours de recuperation`);
+      continue;
+    }
+
     /* On MARQUE avant d'agir.
      *
      * Ceci ajoute deliberement une ecriture par reclamation, et rompt donc la
@@ -1322,91 +1357,77 @@ export async function claimWhatCanBe({
      *
      * Que la prochaine relecture ne « corrige » donc pas ceci en le fusionnant
      * avec l'ecriture de fin de boucle. */
-    const commence = Date.now();
-    next[offer.catalogKey] = {
-      ...next[offer.catalogKey],
-      state: STATES.CLAIMING,
-      attemptStartedAt: commence,
-    };
-    await writeCycle(chrome, { catalog: next });
+    let fin;
+    try {
+      fin = await inTurn(async () => {
+        if (await killSwitch(chrome)) return { stop: true };
+        /* Son tour venu, l'offre est relue : prise ou tentee entre-temps, rien ne s'ouvre. */
+        const lu = await chrome.storage.local.get([KEYS.OFFERS, KEYS.CADENCE]);
+        const stored = (lu[KEYS.OFFERS] || {})[offer.catalogKey];
+        if (stored && (FINAL_VERDICTS.includes(stored.verdict) || stored.state === STATES.RESOLVED
+          || (stored.lastAttemptAt || 0) > startedAt)) {
+          next[offer.catalogKey] = stored;
+          known[offer.catalogKey] = stored;
+          return { skip: true };
+        }
+        timestamps = mergeCadence(lu[KEYS.CADENCE], timestamps);
+        if (!hasRoom(timestamps, Date.now()).left) return { stop: true };
 
-    if (onClaimStart) {
-      try { await onClaimStart(offer); } catch { /* le relais n'arrete jamais une reclamation */ }
+        const before = next[offer.catalogKey];
+        const commence = Date.now();
+        next[offer.catalogKey] = {
+          ...before,
+          state: STATES.CLAIMING,
+          attemptStartedAt: commence,
+        };
+        await persist();
+
+        if (onClaimStart) {
+          try { await onClaimStart(offer); } catch { /* le relais n'arrete jamais une reclamation */ }
+        }
+        const r = await claim(offer, {
+          chrome,
+          now: commence,
+          supportedStores: claimableStores,
+          record,
+          fetch: fetchImpl,
+          force: forced,
+          /* Une seule fois « montrez-moi le bouton » par offre (2.106.0) -- sauf si
+             l'utilisateur est la et vient de le demander (`forced`). */
+          teach: forced || !alreadyAsked(next[offer.catalogKey]),
+        });
+
+        /* Rien n'a ete envoye au magasin -- un DLC dont le jeu de base manque,
+           lu dans la bibliotheque (2.80.1) : ni le plafond horaire ni le rythme de
+           Steam n'en paient le prix, et l'offre Steam suivante garde son tour. */
+        const touche = r.touched !== false;
+        if (!touche && offer.store === STORES.STEAM) steamThisRun = Math.max(0, steamThisRun - 1);
+        if (touche) timestamps = recordClaim(timestamps, Date.now());
+
+        /* Coupe par l'arret d'urgence (onglet ferme de force) : ni echec ni essai,
+           l'offre reprend sa place telle qu'elle etait. */
+        if (r.stopped || (!TAKEN_VERDICTS.includes(r.verdict) && await killSwitch(chrome))) {
+          next[offer.catalogKey] = before;
+          await persist({ cadence: timestamps });
+          return { stop: true };
+        }
+
+        next[offer.catalogKey] = settleClaim(next[offer.catalogKey], r, { commence, forced, store: offer.store });
+        await persist({ cadence: timestamps });
+        return { r, touche };
+      });
+    } finally {
+      release();
     }
-    const r = await claim(offer, {
-      chrome,
-      now: commence,
-      supportedStores: claimableStores,
-      record,
-      fetch: fetchImpl,
-      force: forced,
-      /* Une seule fois « montrez-moi le bouton » par offre (2.106.0) -- sauf si
-         l'utilisateur est la et vient de le demander (`forced`). */
-      teach: forced || !alreadyAsked(next[offer.catalogKey]),
-    });
-
-    /* Rien n'a ete envoye au magasin -- un DLC dont le jeu de base manque,
-       lu dans la bibliotheque (2.80.1) : ni le plafond horaire ni le rythme de
-       Steam n'en paient le prix, et l'offre Steam suivante garde son tour. */
-    const touche = r.touched !== false;
-    if (!touche && offer.store === STORES.STEAM) steamThisRun = Math.max(0, steamThisRun - 1);
-    if (touche) timestamps = recordClaim(timestamps, Date.now());
+    if (fin.stop) break;
+    if (fin.skip) { done--; continue; }
+    const { r, touche } = fin;
     if (touche && breathNext) breathNext = recordAttempt(breathNext, r.store || offer.store, r.verdict === VERDICTS.CHALLENGE, now, zone);
     claims.push({ title: offer.title, catalogKey: offer.catalogKey, verdict: r.verdict, details: r.details });
     if (onClaimed && (r.verdict === VERDICTS.CLAIMED || r.verdict === VERDICTS.REDEEMED)) {
       try { await onClaimed(offer, r); } catch { /* idem */ }
     }
-
-    const attempts = (next[offer.catalogKey].attempts || 0) + 1;
-    const avant = next[offer.catalogKey];
-    /* « Rien a prendre » (2.106.0) : un premier constat se reverifie, le second --
-       espace d'au moins GONE_CONFIRM_MS -- clot l'offre. Une page mal rendue ressemble
-       a une page vide ; deux fois, a des heures d'ecart, non. */
-    const gone = r.verdict === VERDICTS.GONE;
-    const goneConfirme = gone && typeof avant.goneAt === 'number' && commence - avant.goneAt >= GONE_CONFIRM_MS;
-    const demande = r.verdict === VERDICTS.TEACH;
-    const definitif = FINAL_VERDICTS.includes(r.verdict) || goneConfirme;
-    const humain = HUMAN_VERDICTS.includes(r.verdict);
-    const ongletLaisse = MANUAL_VERDICTS.includes(r.verdict);
-    const attente = WAITING_VERDICTS.includes(r.verdict);
-
-    next[offer.catalogKey] = {
-      ...next[offer.catalogKey],
-      verdict: r.verdict,
-      state: definitif ? STATES.RESOLVED : STATES.QUEUED,
-      // L'URL trouvee par resolution est memorisee : une offre n'est resolue
-      // qu'une fois, meme si la reclamation echoue.
-      url: r.resolvedUrl || next[offer.catalogKey].url,
-      store: r.store || next[offer.catalogKey].store,
-      attempts,
-      /* Un verdict definitif n'a plus de prochaine fois. Une reconnexion
-         attend l'humain sans reculer. Un defi de securite, lui, recule
-         (15 min, 1 h, 4 h, puis 12 h pour toujours) : il a laisse un onglet
-         ouvert, en rouvrir un a chaque cycle les empilait. Jamais abandonne --
-         « Reessayer maintenant » efface le recul. */
-      nextAttemptAt: definitif || (humain && !ongletLaisse) ? null
-        : attente ? Date.now() + WAITING_RECHECK_MS
-          /* Apres la question, on laisse la journee a l'utilisateur ; apres un
-             premier « rien a prendre », trois heures -- puis plus rien. */
-          : demande ? Date.now() + ASK_WAIT_MS
-            : gone ? Date.now() + GONE_RECHECK_MS
-              : nextAttemptAt(ongletLaisse ? Math.min(attempts, MAX_ATTEMPTS - 1) : attempts, Date.now()),
-      asks: (avant.asks || 0) + (demande ? 1 : 0),
-      askedAt: demande ? commence : (avant.askedAt ?? null),
-      goneAt: gone ? (avant.goneAt ?? commence) : null,
-      // Le motif technique est garde : c'est lui qui dit a l'utilisateur ce
-      // qu'il doit faire, quand l'extension ne peut plus rien.
-      details: r.details || null,
-      // Le rapport d'echec (2.111.0) : ce que la page montrait. Un verdict sans echec efface le precedent.
-      failure: failureOf({ verdict: r.verdict, details: r.details, page: r.page }, Date.now()),
-      // Seul ou a la demande (2.112.0) : la veille l'a pris (true) ou l'utilisateur l'a demande (false). Ce que l'autonomie compte.
-      alone: r.verdict === VERDICTS.CLAIMED || r.verdict === VERDICTS.REDEEMED ? !forced : (avant.alone ?? null),
-      attemptStartedAt: null,
-      // Garde, lui : c'est sur cette date que se regle le rythme de Steam.
-      // Une simple lecture de bibliotheque ne la deplace pas.
-      lastAttemptAt: touche ? commence : (next[offer.catalogKey].lastAttemptAt ?? null),
-      updatedAt: Date.now(),
-    };
+    const { attempts } = next[offer.catalogKey];
 
     record('info', `${offer.title} -> ${r.verdict}`, { details: r.details, attempts });
 
@@ -1451,7 +1472,118 @@ export async function claimWhatCanBe({
     record('warn', `canari : ${alertLine(alerte)}`);
   }
 
-  return { catalog: next, cadence: timestamps, claims, canary: canaryNext, breath: breathNext };
+  return { catalog: next, written: known, cadence: timestamps, claims, canary: canaryNext, breath: breathNext };
+}
+
+/** Verdicts qui disent le jeu pris : meme coupes par l'arret, ils sont gardes. */
+const TAKEN_VERDICTS = Object.freeze([VERDICTS.CLAIMED, VERDICTS.REDEEMED, VERDICTS.ALREADY_REDEEMED, VERDICTS.OWNED]);
+
+/**
+ * L'offre apres un verdict : etat, recul, motif. Le meme code pour une
+ * reclamation suivie jusqu'au bout et pour un verdict arrive apres la mort du
+ * worker (applyOrphanVerdict). `counted` faux : l'essai est deja compte.
+ */
+export function settleClaim(avant, r, { commence, forced = false, store, counted = true }) {
+  const attempts = (avant.attempts || 0) + (counted ? 1 : 0);
+  const touche = r.touched !== false;
+  /* « Rien a prendre » (2.106.0) : un premier constat se reverifie, le second --
+     espace d'au moins GONE_CONFIRM_MS -- clot l'offre. Une page mal rendue ressemble
+     a une page vide ; deux fois, a des heures d'ecart, non. */
+  const gone = r.verdict === VERDICTS.GONE;
+  const goneConfirme = gone && typeof avant.goneAt === 'number' && commence - avant.goneAt >= GONE_CONFIRM_MS;
+  const demande = r.verdict === VERDICTS.TEACH;
+  const definitif = FINAL_VERDICTS.includes(r.verdict) || goneConfirme;
+  const humain = HUMAN_VERDICTS.includes(r.verdict);
+  const ongletLaisse = MANUAL_VERDICTS.includes(r.verdict);
+  const attente = WAITING_VERDICTS.includes(r.verdict);
+
+  return {
+    ...avant,
+    verdict: r.verdict,
+    state: definitif ? STATES.RESOLVED : STATES.QUEUED,
+    // L'URL trouvee par resolution est memorisee : une offre n'est resolue
+    // qu'une fois, meme si la reclamation echoue.
+    url: r.resolvedUrl || avant.url,
+    store: r.store || avant.store || store,
+    attempts,
+    /* Un verdict definitif n'a plus de prochaine fois. Une reconnexion
+       attend l'humain sans reculer (un compte a lier : voir linkRetryAt). Un defi
+       de securite, lui, recule (15 min, 1 h, 4 h, puis 12 h pour toujours) : il
+       a laisse un onglet ouvert, en rouvrir un a chaque cycle les empilait.
+       Jamais abandonne -- « Reessayer maintenant » efface le recul. */
+    ...(r.verdict === VERDICTS.LINK_ACCOUNT ? { linkRetryAt: Date.now() + LINK_WAIT_MS }
+      : avant.linkRetryAt ? { linkRetryAt: null } : {}),
+    nextAttemptAt: definitif || (humain && !ongletLaisse) ? null
+        : attente ? Date.now() + WAITING_RECHECK_MS
+          /* Apres la question, on laisse la journee a l'utilisateur ; apres un
+             premier « rien a prendre », trois heures -- puis plus rien. */
+          : demande ? Date.now() + ASK_WAIT_MS
+            : gone ? Date.now() + GONE_RECHECK_MS
+              : nextAttemptAt(ongletLaisse ? Math.min(attempts, MAX_ATTEMPTS - 1) : attempts, Date.now()),
+    asks: (avant.asks || 0) + (demande ? 1 : 0),
+    askedAt: demande ? commence : (avant.askedAt ?? null),
+    goneAt: gone ? (avant.goneAt ?? commence) : null,
+    // Le motif technique est garde : c'est lui qui dit a l'utilisateur ce
+    // qu'il doit faire, quand l'extension ne peut plus rien.
+    details: r.details || null,
+    // Le rapport d'echec (2.111.0) : ce que la page montrait. Un verdict sans echec efface le precedent.
+    failure: failureOf({ verdict: r.verdict, details: r.details, page: r.page }, Date.now()),
+    // Seul ou a la demande (2.112.0) : la veille l'a pris (true) ou l'utilisateur l'a demande (false). Ce que l'autonomie compte.
+    alone: r.verdict === VERDICTS.CLAIMED || r.verdict === VERDICTS.REDEEMED ? !forced : (avant.alone ?? null),
+    attemptStartedAt: null,
+    // Garde, lui : c'est sur cette date que se regle le rythme de Steam.
+    // Une simple lecture de bibliotheque ne la deplace pas.
+    lastAttemptAt: touche ? commence : (avant.lastAttemptAt ?? null),
+    updatedAt: Date.now(),
+  };
+}
+
+const orphans = new Set();
+
+/**
+ * Un verdict sans personne pour l'attendre : le worker est mort pendant la
+ * reclamation, et le message l'a reveille. L'onglet est dans la liste des
+ * pilotes avec son offre : le verdict lui est applique, l'onglet rendu.
+ * Rend true quand il a ete applique. Ne compte jamais deux fois.
+ */
+export async function applyOrphanVerdict({ chrome, tabId, message, now = Date.now(), record = () => {} }) {
+  if (isDriving(tabId) || orphans.has(tabId)) return false;
+  orphans.add(tabId);
+  try {
+    const zone = chrome.storage.session || chrome.storage.local;
+    const info = ((await zone.get(KEY_TABS))[KEY_TABS] || {})[tabId];
+    if (!info || info.manual || !info.offer) return false;
+    if (info.orderId && message.orderId && info.orderId !== message.orderId) return false;
+
+    const raw = await readKeys(chrome, [KEYS.OFFERS, KEYS.CADENCE, KEY_CANARY]);
+    const catalog = raw[KEYS.OFFERS] || {};
+    const offer = catalog[info.offer];
+    const leaveOpen = MANUAL_VERDICTS.includes(message.verdict);
+    let applied = false;
+    // Deja rattrapee (reclaimAbandoned) : l'essai est compte, le verdict remplace « inconnu ».
+    const rattrapee = Boolean(offer) && offer.verdict === VERDICTS.UNDETERMINED;
+    if (offer && (offer.state === STATES.CLAIMING || rattrapee)) {
+      const commence = offer.attemptStartedAt || info.openedAt || now;
+      const url = offer.url ? null : await tabUrl(chrome, tabId);
+      const r = {
+        verdict: message.verdict, details: message.reasonText || null, page: message.page || null,
+        resolvedUrl: url && storeFromUrl(url) ? url : null,
+      };
+      const entry = settleClaim(offer, r, { commence, forced: info.forced === true, store: offer.store, counted: !rattrapee });
+      await writeCycle(chrome, {
+        catalog: { ...catalog, [info.offer]: entry },
+        base: catalog,
+        cadence: rattrapee ? undefined : recordClaim(raw[KEYS.CADENCE] || [], commence),
+        canary: observeCanary(raw[KEY_CANARY] || {}, { store: entry.store, verdict: message.verdict, details: r.details, ts: now }),
+      });
+      record('info', `${offer.title} -> ${message.verdict} (verdict arrive apres un reveil)`);
+      applied = true;
+    }
+    await releaseTab(chrome, tabId, info.windowId, { leaveOpen, offerKey: info.offer, now });
+    return applied;
+  } finally {
+    orphans.delete(tabId);
+  }
 }
 
 /**
@@ -1464,12 +1596,14 @@ export async function claimWhatCanBe({
  * repasse par le recul. Ni un succes qu'on n'a pas constate, ni un echec qui
  * ferait recommencer tout de suite.
  */
-export function reclaimAbandoned(catalog, now, budgetMs = BUDGET_MS) {
+export function reclaimAbandoned(catalog, now, budgetMs = BUDGET_MS, alive = () => false) {
   const next = { ...catalog };
   let recovered = 0;
 
   for (const [key, o] of Object.entries(next)) {
     if (!o || o.state !== STATES.CLAIMING) continue;
+    // Une recuperation demandee a la main tourne encore a cote du cycle : elle n'est pas abandonnee.
+    if (alive(key)) continue;
     // Sans horodatage de depart on ne peut pas juger : on le pose maintenant,
     // et le cycle suivant tranchera. Deviner ferait perdre une offre valide.
     if (typeof o.attemptStartedAt !== 'number') {

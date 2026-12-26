@@ -15,7 +15,7 @@ import { KEY_CANARY } from './canary.js';
 import { KEY_BREATH, readBreath, localZone } from './breath.js';
 import { KEY_LIBRARY } from './library.js';
 import { STATES, isExpired } from './offer.js';
-import { MAX_PER_HOUR } from './claim.js';
+import { MAX_PER_HOUR, reserveOffer } from './claim.js';
 import { claimableStoresFor } from './sources/index.js';
 import { normaliseTitle } from './offer.js';
 import { KEY_WISHLIST, addWish, removeWish } from './wishlist.js';
@@ -48,7 +48,7 @@ export async function claimAllNow({ chrome, now = Date.now(), claimableStores, r
   const raw = await readKeys(chrome, [KEYS.OFFERS, KEYS.FILTERS, KEYS.CADENCE, KEYS.SETTINGS, KEY_CANARY, KEY_LIBRARY, KEY_COLLECTION, KEY_BREATH]);
   const settings = normaliseSettings(raw[KEYS.SETTINGS]);
 
-  const { catalog, cadence, claims, canary, breath } = await claimWhatCanBe({
+  const { catalog, written, cadence, claims, canary, breath } = await claimWhatCanBe({
     chrome,
     now,
     fetch: fetchImpl,
@@ -86,7 +86,7 @@ export async function claimAllNow({ chrome, now = Date.now(), claimableStores, r
     ruleFacts,
   });
 
-  await writeCycle(chrome, { catalog, cadence, canary, breath });
+  await writeCycle(chrome, { catalog, base: written, cadence, canary, breath });
 
   const claimed = claims.filter((c) => c.verdict === 'claimed').length;
   return { claimed, left: claims.length - claimed, claims };
@@ -116,11 +116,13 @@ export async function retryNow({ chrome, catalogKey, now = Date.now() }) {
      entendre une seconde fois. */
   const rouvre = offer.verdict === 'gone' && offer.state === STATES.RESOLVED;
   await writeCycle(chrome, {
+    base: catalog,
     catalog: {
       ...catalog,
       [catalogKey]: {
         ...offer,
         nextAttemptAt: null,
+        ...(offer.linkRetryAt ? { linkRetryAt: null } : {}),
         attempts: 0,
         asks: 0,
         goneAt: null,
@@ -167,7 +169,7 @@ export async function pruneNow({ chrome, now = Date.now(), keepMs = KEEP_EXPIRED
     kept[key] = offer;
   }
 
-  if (dropped) await write(chrome, { [KEYS.OFFERS]: kept });
+  if (dropped) await writeCycle(chrome, { base: catalog, catalog: kept });
   return { dropped, kept: Object.keys(kept).length };
 }
 
@@ -201,6 +203,7 @@ export async function prioritise({ chrome, catalogKey, on = true, now = Date.now
   if (!offer) return { changed: false };
 
   await writeCycle(chrome, {
+    base: catalog,
     catalog: { ...catalog, [catalogKey]: { ...offer, priority: on === true, updatedAt: now } },
   });
   return { changed: true };
@@ -228,6 +231,7 @@ export async function snooze({ chrome, catalogKey, now = Date.now(), ms = SNOOZE
   }
 
   await writeCycle(chrome, {
+    base: catalog,
     catalog: { ...catalog, [catalogKey]: { ...offer, snoozedUntil: until, updatedAt: now } },
   });
   return { changed: true, until };
@@ -244,7 +248,18 @@ export async function snooze({ chrome, catalogKey, now = Date.now(), ms = SNOOZE
  * Une pause posee sur cette offre est IGNOREE : le report est une consigne pour
  * la reclamation automatique, et un clic explicite est plus recent que lui.
  */
-export async function claimOneNow({
+export async function claimOneNow(options) {
+  // Reservee AVANT toute attente : deux clics rapproches ne passent pas tous les deux.
+  const release = reserveOffer(options.catalogKey);
+  if (!release) return { claimed: 0, claims: [], reason: 'busy' };
+  try {
+    return await claimReserved(options);
+  } finally {
+    release();
+  }
+}
+
+async function claimReserved({
   chrome, catalogKey, now = Date.now(), claimableStores, record = () => {}, claim, fetch: fetchImpl,
 }) {
   if (await isStopped(chrome)) {
@@ -263,13 +278,22 @@ export async function claimOneNow({
      plutot que filtrer la sortie garantit qu'aucune autre offre ne peut etre
      tentee par ce chemin, quelles que soient les evolutions de
      `claimWhatCanBe`. */
-  const seule = { [catalogKey]: { ...offer, snoozedUntil: null } };
+  const seule = {
+    [catalogKey]: {
+      ...offer,
+      snoozedUntil: null,
+      // Le compte vient peut-etre d'etre lie : un clic n'attend pas la journee.
+      ...(offer.linkRetryAt ? { linkRetryAt: null } : {}),
+    },
+  };
 
   const r = await claimWhatCanBe({
     chrome,
     now,
     fetch: fetchImpl,
     catalog: seule,
+    base: { [catalogKey]: offer },
+    reserved: true,
     filters: raw[KEYS.FILTERS] || {},
     claimableStores: claimableStoresFor(settings, claimableStores),
     watchedStores: settings.watchedStores,
@@ -290,6 +314,7 @@ export async function claimOneNow({
   /* Reinjecter dans le catalogue COMPLET : `claimWhatCanBe` n'a vu qu'une
      entree, ecrire son resultat tel quel effacerait toutes les autres. */
   await writeCycle(chrome, {
+    base: { ...catalog, ...r.written },
     catalog: { ...catalog, ...r.catalog },
     cadence: r.cadence,
     canary: r.canary,

@@ -24,8 +24,12 @@
     var name = historyTitle(title) || (previous && previous.title) || null;
     if (name) entry.title = name;
     history[gameKey] = entry;
+    ownHistoryWrites[platform + '|' + gameKey] = true;
     GM_setValue('FGC_history_' + platform, JSON.stringify(history));
   }
+
+  // Ce que CET onglet a ecrit : l'historique, lui, est partage avec tous les autres.
+  var ownHistoryWrites = {};
 
   // Complete le titre d'entrees existantes, sans toucher a leur statut ni a
   // leur date : c'est une correction d'etiquette, pas un nouvel evenement. Le

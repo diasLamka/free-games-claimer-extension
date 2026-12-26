@@ -29,13 +29,13 @@
  *     developpeur. On pose notre propre plancher a 60 s pour ne dependre
  *     d'aucun des deux.
  */
-import { runCycle, KEY_STOP, offersToTake } from './watch/cycle.js';
+import { runCycle, KEY_STOP, offersToTake, applyOrphanVerdict } from './watch/cycle.js';
 import { SOURCES, CLAIMABLE_STORES, claimableStoresFor } from './watch/sources/index.js';
 import {
   readState, readKeys, readSettings, write, writeCycle, KEYS, DEFAULT_SETTINGS, normaliseSettings,
   rememberNotification, readNotification, readNotificationLink,
 } from './watch/storage.js';
-import { reportVerdict, isPiloted, sweepTabs, tabVanished, expectClosure, forgetPiloted, KEY_TABS } from './watch/claim.js';
+import { reportVerdict, isPiloted, sweepTabs, tabVanished, expectClosure, forgetPiloted, KEY_TABS, claimsBusy } from './watch/claim.js';
 import { TEACH_VERDICT, ANSWERS, storeOfPlatform, resetForTeaching, settleByAnswer, showTeachBanner, isManualPilotTab } from './watch/teach.js';
 import { KEY_DEJA, VIA as DEJA_VIA, remember as rememberDeja } from './watch/deja.js';
 import {
@@ -321,13 +321,14 @@ async function runNoticeAction(id, index) {
   if (!retenu.catalogKey) return;
 
   if (action === ACTIONS.CLAIM) {
+    const stopKeepalive = startKeepalive();
     const r = await claimOneNow({
       chrome: api,
       catalogKey: retenu.catalogKey,
       claimableStores: CLAIMABLE_STORES,
       record,
       fetch: (u, i) => fetch(u, i),
-    });
+    }).finally(stopKeepalive);
     record('info', `reclamation depuis une notification : ${r.claimed} prise(s)`);
     return;
   }
@@ -976,7 +977,7 @@ async function botEffects(effect) {
   }
   if (effect.kind === 'stop') {
     await write(api, { [KEY_STOP]: true });
-    await sweepTabs(api, Date.now()).catch(() => null);
+    await sweepTabs(api, Date.now(), { force: true }).catch(() => null);
     return null;
   }
   return null;
@@ -1408,7 +1409,7 @@ api.alarms.onAlarm.addListener((alarme) => {
     return;
   }
   if (alarme.name === ALARM_DISK) {
-    checkDisk({ chrome: api, fetch: (u, i) => fetch(u, i), cycleBusy: !!cycleRunning, record })
+    checkDisk({ chrome: api, fetch: (u, i) => fetch(u, i), cycleBusy: !!cycleRunning || claimsBusy(), record })
       .catch((e) => record('warn', 'lecture du dossier de l\'extension impossible', e));
     return;
   }
@@ -1895,7 +1896,11 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
   if (msg.type === 'fgc-pret' || msg.type === 'fgc-verdict' || msg.type === 'fgc-inspection' || msg.type === 'fgc-liste') {
     const tabId = sender && sender.tab && sender.tab.id;
     if (tabId !== undefined) {
-      reportVerdict(tabId, msg.type, msg);
+      // Personne n'attendait : le worker est mort pendant la reclamation, ce message l'a reveille.
+      if (!reportVerdict(tabId, msg.type, msg) && msg.type === 'fgc-verdict') {
+        applyOrphanVerdict({ chrome: api, tabId, message: msg, record })
+          .catch((e) => record('warn', 'verdict orphelin : non applique', e));
+      }
       /* Le moteur n'a pas reconnu le bouton (2.102.0) : le bandeau demande UN
          clic a l'utilisateur, dans sa langue. L'onglet est remonte par
          l'orchestrateur ; le bandeau est deja la quand il arrive. */
@@ -1915,7 +1920,7 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
     (async () => {
       const raw = await readKeys(api, [KEYS.OFFERS]);
       const { catalog, count } = resetForTeaching(raw[KEYS.OFFERS] || {}, store, Date.now());
-      if (count) await writeCycle(api, { catalog });
+      if (count) await writeCycle(api, { catalog, base: raw[KEYS.OFFERS] || {} });
       record('info', `appris sur ${msg.plateforme} : ${count} offre(s) a retenter`);
       if (tabId !== undefined && await isManualPilotTab(api, tabId)) {
         expectClosure(tabId);
@@ -1943,7 +1948,7 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
       const raw = await readKeys(api, [KEYS.OFFERS, KEY_DEJA]);
       const r = settleByAnswer(raw[KEYS.OFFERS] || {}, catalogKey, msg.answer, now);
       if (r.offer) {
-        await writeCycle(api, { catalog: r.catalog });
+        await writeCycle(api, { catalog: r.catalog, base: raw[KEYS.OFFERS] || {} });
         if (msg.answer === ANSWERS.OWNED) {
           const m = rememberDeja(raw[KEY_DEJA], { store: r.offer.store, title: r.offer.title, via: DEJA_VIA.ANSWER }, now);
           if (m.added) await write(api, { [KEY_DEJA]: m.deja });
@@ -2046,7 +2051,7 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
       const next = {};
       for (const [key, o] of Object.entries(catalog)) next[key] = o.seen ? o : { ...o, seen: true };
       const state = { ...(raw[KEYS.STATE] || {}), unseen: 0 };
-      await write(api, { [KEYS.OFFERS]: next, [KEYS.STATE]: state });
+      await writeCycle(api, { base: catalog, catalog: next, state });
       try { await api.action.setBadgeText({ text: '' }); } catch (e) { /* le badge est un bonus */ }
       sendResponse({ ok: true });
     })().catch((e) => {
@@ -2060,12 +2065,14 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
   /* Reclamer tout, a la demande. Le plafond horaire tient toujours : c'est lui
      qui protege le compte, pas la modestie du cycle ordinaire. */
   if (msg.type === 'fgc-claim-all') {
+    const stopKeepalive = startKeepalive();
     claimAllNow({ chrome: api, claimableStores: CLAIMABLE_STORES, record, fetch: (u, i) => fetch(u, i), ruleFacts: (offers) => ruleFactsFor(offers) })
       .then(sendResponse)
       .catch((e) => {
         record('error', 'reclamation groupee en echec', e);
         sendResponse({ claimed: 0, left: 0, error: String((e && e.message) || e) });
-      });
+      })
+      .finally(stopKeepalive);
     return true;
   }
 
@@ -2073,7 +2080,7 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
      couper les futurs clics ne suffit pas si un onglet est deja en train d'en
      faire un. */
   if (msg.type === 'fgc-sweep-tabs') {
-    sweepTabs(api, Date.now())
+    sweepTabs(api, Date.now(), { force: true })
       .then((r) => { record('warn', `arret d'urgence : ${r.closed} onglet(s) referme(s)`); sendResponse(r); })
       .catch(() => sendResponse({ closed: 0 }));
     return true;
@@ -2090,6 +2097,7 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
   /* La file pilotable. Les trois ecrivent le catalogue, dont le worker est le
      seul ecrivain : le popup demande, il n'ecrit pas. */
   if (msg.type === 'fgc-claim-one') {
+    const stopKeepalive = startKeepalive();
     claimOneNow({
       chrome: api,
       catalogKey: msg.catalogKey,
@@ -2101,7 +2109,8 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
       .catch((e) => {
         record('warn', 'reclamation a l\'unite impossible', e);
         sendResponse({ claimed: 0, claims: [], error: String((e && e.message) || e) });
-      });
+      })
+      .finally(stopKeepalive);
     return true;
   }
 
@@ -2264,7 +2273,7 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
       const r = await requestUpdate({ chrome: api });
       record(r.ok ? 'info' : 'warn', `mise a jour demandee depuis le popup : ${r.etat}`);
       const disk = r.ok
-        ? await checkDisk({ chrome: api, fetch: (u, i) => fetch(u, i), cycleBusy: !!cycleRunning, record, delayMs: 1200 })
+        ? await checkDisk({ chrome: api, fetch: (u, i) => fetch(u, i), cycleBusy: !!cycleRunning || claimsBusy(), record, delayMs: 1200 })
         : null;
       sendResponse({ ...r, disk, running: api.runtime.getManifest().version });
     })().catch((e) => sendResponse({ ok: false, etat: 'echec', detail: String((e && e.message) || e) }));

@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "code à échanger"
   },
+  "verdictCodeMissing": {
+    "message": "Code non affiché"
+  },
+  "claimBusy": {
+    "message": "Cette offre est déjà en cours de récupération."
+  },
   "verdictCodeCopied": {
     "message": "code copié"
   },

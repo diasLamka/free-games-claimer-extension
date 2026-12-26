@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "kod do zrealizowania"
   },
+  "verdictCodeMissing": {
+    "message": "Kod nie został wyświetlony"
+  },
+  "claimBusy": {
+    "message": "Ta oferta jest już odbierana."
+  },
   "verdictCodeCopied": {
     "message": "kod skopiowany"
   },

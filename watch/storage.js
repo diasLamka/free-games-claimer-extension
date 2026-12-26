@@ -487,7 +487,7 @@ export async function readContext(chrome) {
  * deux, le service worker peut mourir. On prefere perdre une notification
  * qu'en envoyer deux, et le champ notifieLe rend la reprise possible.
  */
-export async function writeCycle(chrome, { catalog, sources, state, stats, cadence, canary, rates, outcomes, breath }) {
+export async function writeCycle(chrome, { catalog, base, sources, state, stats, cadence, canary, rates, outcomes, breath }) {
   const obj = {};
   if (catalog !== undefined) obj[KEYS.OFFERS] = catalog;
   if (sources !== undefined) obj[KEYS.SOURCES] = sources;
@@ -498,7 +498,79 @@ export async function writeCycle(chrome, { catalog, sources, state, stats, caden
   if (rates !== undefined) obj[KEY_RATES] = rates;
   if (outcomes !== undefined) obj[KEY_OUTCOMES] = outcomes;
   if (breath !== undefined && breath !== null) obj[KEY_BREATH] = breath;
-  return write(chrome, obj);
+  if (catalog === undefined || base === undefined) return write(chrome, obj);
+
+  /* `base` : ce que l'appelant avait lu avant d'attendre. Seul ce qu'il a
+     change depuis est repris ; le reste garde ce qui est stocke maintenant. */
+  return serialised(async () => {
+    const lu = await readKeys(chrome, [KEYS.OFFERS, KEYS.CADENCE]);
+    obj[KEYS.OFFERS] = mergeCatalog(base, catalog, lu[KEYS.OFFERS] || {});
+    // Le plafond horaire : deux ecrivains ne s'effacent pas un essai.
+    if (cadence !== undefined) obj[KEYS.CADENCE] = mergeCadence(lu[KEYS.CADENCE], cadence);
+    return write(chrome, obj);
+  });
+}
+
+/* ------------------------------------------------------- fusion catalogue */
+
+let queue = Promise.resolve();
+
+/** File en memoire : lire, fusionner et ecrire sans qu'un autre ecrivain s'intercale. */
+function serialised(job) {
+  const p = queue.then(job);
+  queue = p.catch(() => {});
+  return p;
+}
+
+/** Egalite de contenu : chrome.storage ne garde pas l'ordre des cles. */
+function same(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  const keys = (o) => Object.keys(o).filter((k) => o[k] !== undefined);
+  const ka = keys(a);
+  return ka.length === keys(b).length && ka.every((k) => same(a[k], b[k]));
+}
+
+/** Verdicts « c'est a vous » : un conflit ne les defait jamais. */
+const TAKEN = ['claimed', 'redeemed', 'already_redeemed', 'owned'];
+const taken = (o) => Boolean(o) && TAKEN.includes(o.verdict);
+
+export function mergeCadence(current, ours) {
+  const tous = [...new Set([...(current || []), ...(ours || [])])].sort((a, b) => a - b);
+  return tous.filter((t) => tous[tous.length - 1] - t < 3600000);
+}
+
+/**
+ * Fusion a trois voies du catalogue, cle par cle. Pure.
+ *
+ * Ce que NOUS avons change depuis `base` gagne ; le reste garde `current`. Une
+ * cle que nous avons supprimee ne part que si personne ne l'a touchee. Quand les
+ * deux cotes ont change la meme offre, seuls nos champs modifies sont reposes,
+ * et une offre deja « prise » ne redevient jamais autre chose.
+ */
+export function mergeCatalog(base, ours, current) {
+  const b = base || {};
+  const o = ours || {};
+  const out = { ...(current || {}) };
+  for (const key of new Set([...Object.keys(b), ...Object.keys(o)])) {
+    const avant = b[key];
+    const nous = o[key];
+    const stocke = out[key];
+    if (same(nous, avant)) continue;
+    if (nous === undefined) {
+      if (same(stocke, avant)) delete out[key];
+      continue;
+    }
+    if (stocke === undefined || same(stocke, avant)) { out[key] = nous; continue; }
+    if (taken(stocke) && !taken(nous)) continue;
+    if (!avant) { out[key] = nous; continue; }
+    const fusion = { ...stocke };
+    for (const champ of new Set([...Object.keys(avant), ...Object.keys(nous)])) {
+      if (!same(avant[champ], nous[champ])) fusion[champ] = nous[champ];
+    }
+    out[key] = fusion;
+  }
+  return out;
 }
 
 /**

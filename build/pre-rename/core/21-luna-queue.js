@@ -31,12 +31,15 @@
   var LUNA_DONE_STATUSES = { claimed: true, redeemed: true, code_copied: true, code_pending_gog: true, skipped: true };
   var LUNA_NEEDS_LINK_RETRY_MS = 24 * 60 * 60 * 1000;
 
+  // Onglet pilote : c'est la veille qui decide quand retenter (quota, recul), pas le moteur.
+  var enginePiloted = false;
+
   function lunaOfferDone(offerId) {
     var entry = getHistory('Amazon Luna')[lunaHistoryKey(offerId)];
     if (!entry) return false;
     if (LUNA_DONE_STATUSES[entry.status]) return true;
-    if (entry.status === 'needs_link') return Date.now() - (entry.ts || 0) < LUNA_NEEDS_LINK_RETRY_MS;
-    if (entry.status === 'failed' && (entry.attempts || 0) >= CONFIG.lunaMaxAttemptsPerOffer) return true;
+    if (entry.status === 'needs_link') return !enginePiloted && Date.now() - (entry.ts || 0) < LUNA_NEEDS_LINK_RETRY_MS;
+    if (entry.status === 'failed' && !enginePiloted && (entry.attempts || 0) >= CONFIG.lunaMaxAttemptsPerOffer) return true;
     return false;
   }
 

@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "codice da riscattare"
   },
+  "verdictCodeMissing": {
+    "message": "Codice non mostrato"
+  },
+  "claimBusy": {
+    "message": "Questa offerta è già in fase di riscatto."
+  },
   "verdictCodeCopied": {
     "message": "codice copiato"
   },

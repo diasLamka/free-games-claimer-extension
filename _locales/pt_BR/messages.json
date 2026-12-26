@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "código para resgatar"
   },
+  "verdictCodeMissing": {
+    "message": "Código não exibido"
+  },
+  "claimBusy": {
+    "message": "Esta oferta já está sendo resgatada."
+  },
   "verdictCodeCopied": {
     "message": "código copiado"
   },

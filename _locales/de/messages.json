@@ -1055,6 +1055,12 @@
   "verdictCodePending": {
     "message": "Code einzulösen"
   },
+  "verdictCodeMissing": {
+    "message": "Code nicht angezeigt"
+  },
+  "claimBusy": {
+    "message": "Dieses Angebot wird bereits abgeholt."
+  },
   "verdictCodeCopied": {
     "message": "Code kopiert"
   },

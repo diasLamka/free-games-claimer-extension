@@ -1,7 +1,7 @@
 {
-  "fichier": "reference-v2.136.0.js",
-  "sha256": "651330D306AF14A99BEB569E5DE264713CBE19472C9FA76D369DD23C983B2F7C",
-  "octets": 326319,
-  "version": "2.136.0",
-  "motif": "GOG : on attend que le bouton Ajouter a la bibliotheque change avant de conclure bloque, et le diagnostic nomme les boutons visibles"
+  "fichier": "reference-v2.138.0.js",
+  "sha256": "69E60E594481165100A7D02C7418F7D4088B574D13DCE5CC60FF99ED7124BD2A",
+  "octets": 331776,
+  "version": "2.138.0",
+  "motif": "Le bon verdict pour le bon jeu (cible et numero d'ordre), Luna : liste entiere, quota leve sous pilotage, code attendu"
 }
