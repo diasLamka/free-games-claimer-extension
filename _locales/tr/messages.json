@@ -3505,5 +3505,11 @@
   },
   "priceLowBody": {
     "message": "$1 (−%$2)"
+  },
+  "refundTitle": {
+    "message": "$1 şimdi ücretsiz"
+  },
+  "refundBody": {
+    "message": "Kütüphanende $1 gündür, ücretsiz olmadan önce: iade alabilirsin belki."
   }
 }

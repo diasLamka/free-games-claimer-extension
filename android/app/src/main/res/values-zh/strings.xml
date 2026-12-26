@@ -636,6 +636,8 @@
     <string name="set_notify_price">愿望达到史低价</string>
     <string name="notif_price_low">%1$s 降至史低</string>
     <string name="notif_price_low_text">%1$s（−%2$d%%）</string>
+    <string name="notif_refund">%1$s 现在免费了</string>
+    <string name="notif_refund_text">在限免前 %1$d 天已入库：或许可以退款。</string>
     <string name="update_section">更新</string>
     <string name="update_install">更新到 %1$s</string>
     <string name="update_downloading">正在下载… %1$d %%</string>

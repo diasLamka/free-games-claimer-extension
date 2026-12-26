@@ -231,6 +231,21 @@ object Notifier {
     }
 
     /** `who` : le membre de la famille pour qui l'on a recupere (1.9.0), ou null. */
+    /** Achete juste avant d'etre offert (1.63.0) : le remboursement a une echeance. Le toucher ouvre l'historique d'Epic. */
+    fun refund(context: Context, o: Offer, boughtAt: Long) {
+        val id = ("rembourse:" + o.key).hashCode()
+        val days = ((System.currentTimeMillis() - boughtAt) / 86_400_000L).toInt().coerceAtLeast(1)
+        val b = NotificationCompat.Builder(context, CH_ACCOUNT)
+            .setSmallIcon(R.drawable.ic_stat_ticket)
+            .setContentTitle(context.getString(R.string.notif_refund, o.shownTitle))
+            .setContentText(context.getString(R.string.notif_refund_text, days))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(context.getString(R.string.notif_refund_text, days)))
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(true)
+            .setContentIntent(openUrl(context, id, "https://www.epicgames.com/account/transactions"))
+        post(context, id, b.build())
+    }
+
     /** « Hades au plus bas : 4,99 € (−75 %) » ; le toucher ouvre l'offre du marchand, ou la page du jeu. */
     fun priceLow(context: Context, title: String, i: io.github.diaslamka.freegames.model.WishInfo, s: io.github.diaslamka.freegames.model.AppState) {
         val price = i.best ?: return

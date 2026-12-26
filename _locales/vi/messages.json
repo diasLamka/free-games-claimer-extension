@@ -3505,5 +3505,11 @@
   },
   "priceLowBody": {
     "message": "$1 (−$2%)"
+  },
+  "refundTitle": {
+    "message": "$1 hiện đang miễn phí"
+  },
+  "refundBody": {
+    "message": "Đã trong thư viện $1 ngày, trước khi miễn phí: có thể được hoàn tiền."
   }
 }

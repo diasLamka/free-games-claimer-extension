@@ -636,6 +636,8 @@
     <string name="set_notify_price">Бажане за найнижчою ціною</string>
     <string name="notif_price_low">%1$s за найнижчою ціною</string>
     <string name="notif_price_low_text">%1$s (−%2$d %%)</string>
+    <string name="notif_refund">%1$s зараз безкоштовно</string>
+    <string name="notif_refund_text">У бібліотеці вже %1$d дн., до роздачі: можливо, вдасться повернути гроші.</string>
     <string name="update_section">Оновлення</string>
     <string name="update_install">Оновити до %1$s</string>
     <string name="update_downloading">Завантаження… %1$d %%</string>

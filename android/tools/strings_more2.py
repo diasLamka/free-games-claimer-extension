@@ -640,6 +640,8 @@ M2 = {
  'set_notify_price': ('Deseo en su precio mínimo', '願望達到史低價', 'Бажане за найнижчою ціною', 'Želanie za najnižšiu cenu', 'Želja po najnižji ceni', 'Mong muốn ở giá thấp nhất', 'أمنية بأدنى سعر'),
  'notif_price_low': ('%1$s en su mínimo', '%1$s 降至史低', '%1$s за найнижчою ціною', '%1$s na historickom minime', '%1$s po najnižji ceni', '%1$s giá thấp nhất', '%1$s بأدنى سعر'),
  'notif_price_low_text': ('%1$s (−%2$d %%)', '%1$s（−%2$d%%）', '%1$s (−%2$d %%)', '%1$s (−%2$d %%)', '%1$s (−%2$d %%)', '%1$s (−%2$d%%)', '%1$s (−%2$d%%)'),
+ 'notif_refund': ('%1$s está gratis ahora', '%1$s 現在免費了', '%1$s зараз безкоштовно', '%1$s je teraz zadarmo', '%1$s je zdaj brezplačna', '%1$s hiện đang miễn phí', '%1$s مجانية الآن'),
+ 'notif_refund_text': ('En tu biblioteca desde hace %1$d días, antes de la oferta: quizá puedas pedir reembolso.', '在限免前 %1$d 天已入庫：或許可以退款。', 'У бібліотеці вже %1$d дн., до роздачі: можливо, вдасться повернути гроші.', 'V knižnici %1$d dní, ešte pred akciou: možno sa dá vrátiť.', 'V knjižnici %1$d dni, še pred akcijo: morda je možno vračilo.', 'Đã trong thư viện %1$d ngày, trước khi miễn phí: có thể được hoàn tiền.', 'في مكتبتك منذ %1$d يوم، قبل العرض المجاني: قد يمكنك استرداد المبلغ.'),
  'update_section': ('Actualización', '更新', 'Оновлення', 'Aktualizácia', 'Posodobitev', 'Cập nhật', 'تحديث'),
  'update_install': ('Actualizar a %1$s', '更新到 %1$s', 'Оновити до %1$s', 'Aktualizovať na %1$s', 'Posodobi na %1$s', 'Cập nhật lên %1$s', 'التحديث إلى %1$s'),
  'update_downloading': ('Descargando… %1$d %%', '正在下載… %1$d %%', 'Завантаження… %1$d %%', 'Sťahovanie… %1$d %%', 'Prenašanje … %1$d %%', 'Đang tải… %1$d %%', 'جارٍ التنزيل… %1$d %%'),

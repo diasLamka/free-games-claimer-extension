@@ -636,6 +636,8 @@
     <string name="set_notify_price">Desiderio al prezzo minimo</string>
     <string name="notif_price_low">%1$s al minimo storico</string>
     <string name="notif_price_low_text">%1$s (−%2$d%%)</string>
+    <string name="notif_refund">%1$s ora è gratis</string>
+    <string name="notif_refund_text">Nella tua libreria da %1$d giorni, prima dell’offerta: forse è rimborsabile.</string>
     <string name="update_section">Aggiornamento</string>
     <string name="update_install">Aggiorna a %1$s</string>
     <string name="update_downloading">Download… %1$d %%</string>

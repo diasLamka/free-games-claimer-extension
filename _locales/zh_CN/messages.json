@@ -3505,5 +3505,11 @@
   },
   "priceLowBody": {
     "message": "$1（−$2%）"
+  },
+  "refundTitle": {
+    "message": "$1 现在免费了"
+  },
+  "refundBody": {
+    "message": "在限免前 $1 天已入库：或许可以退款。"
   }
 }

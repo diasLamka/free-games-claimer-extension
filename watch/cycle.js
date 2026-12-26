@@ -988,6 +988,13 @@ export async function runCycle({
         // deux laisserait un magasin marque casse pour une reclamation dont
         // personne n'a garde la trace.
         await persist({ cadence, canary: result.canary, breath: result.breath });
+        // Achete juste avant d'etre offert : le dire, le remboursement a une echeance.
+        for (const c of ctx.settings.notifyMode === 'off' ? [] : claims.filter((x) => x.boughtAt)) {
+          await notify({
+            title: t('refundTitle', c.title), text: t('refundBody', String(Math.max(1, Math.round((now - c.boughtAt) / 86400000)))),
+            id: `rembourse-${c.catalogKey}`, url: 'https://www.epicgames.com/account/transactions',
+          });
+        }
         const succeeded = claims.filter((x) => x.verdict === VERDICTS.CLAIMED).length;
         const manual = claims.filter((x) => x.verdict === VERDICTS.CHALLENGE).length;
         if (succeeded && ctx.settings.notifyMode !== 'off') await notify({
@@ -1378,7 +1385,7 @@ export async function claimWhatCanBe({
         const m = rememberDeja(deja, { store: offer.store, title: offer.title, via: preuve.via === 'collection' ? DEJA_VIA.COLLECTION : DEJA_VIA.ACCOUNT }, Date.now());
         deja = m.deja;
         if (m.added) dejaChanged = true;
-        claims.push({ title: offer.title, catalogKey: offer.catalogKey, verdict: VERDICTS.OWNED, details: preuve.note || null });
+        claims.push({ title: offer.title, catalogKey: offer.catalogKey, verdict: VERDICTS.OWNED, details: preuve.note || null, boughtAt: preuve.boughtAt || null });
         record('info', `${offer.title} -> deja a vous (${preuve.via || 'compte'}), rien d'ouvert`);
         continue;
       }

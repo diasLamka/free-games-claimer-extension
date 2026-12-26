@@ -639,6 +639,8 @@ M = {
  'set_notify_price': ('Desiderio al prezzo minimo', 'Desejo no menor preço', 'Życzenie w najniższej cenie', 'Желаемое по минимальной цене', 'İstek en düşük fiyatta', '愿望达到史低价'),
  'notif_price_low': ('%1$s al minimo storico', '%1$s no menor preço', '%1$s najtaniej w historii', '%1$s по минимальной цене', '%1$s en düşük fiyatta', '%1$s 降至史低'),
  'notif_price_low_text': ('%1$s (−%2$d%%)', '%1$s (−%2$d%%)', '%1$s (−%2$d%%)', '%1$s (−%2$d %%)', '%1$s (−%%%2$d)', '%1$s（−%2$d%%）'),
+ 'notif_refund': ('%1$s ora è gratis', '%1$s está grátis agora', '%1$s jest teraz za darmo', '%1$s сейчас бесплатно', '%1$s şimdi ücretsiz', '%1$s 现在免费了'),
+ 'notif_refund_text': ('Nella tua libreria da %1$d giorni, prima dell’offerta: forse è rimborsabile.', 'Na sua biblioteca há %1$d dias, antes da oferta: talvez dê para pedir reembolso.', 'W bibliotece od %1$d dni, sprzed promocji: być może przysługuje zwrot.', 'В библиотеке уже %1$d дн., до раздачи: возможно, удастся вернуть деньги.', 'Kütüphanende %1$d gündür, ücretsiz olmadan önce: iade alabilirsin belki.', '在限免前 %1$d 天已入库：或许可以退款。'),
  'update_section': ('Aggiornamento', 'Atualização', 'Aktualizacja', 'Обновление', 'Güncelleme', '更新'),
  'update_install': ('Aggiorna a %1$s', 'Atualizar para %1$s', 'Zaktualizuj do %1$s', 'Обновить до %1$s', '%1$s sürümüne güncelle', '更新到 %1$s'),
  'update_downloading': ('Download… %1$d %%', 'Baixando… %1$d %%', 'Pobieranie… %1$d %%', 'Загрузка… %1$d %%', 'İndiriliyor… %%%1$d', '正在下载… %1$d %%'),

@@ -512,6 +512,7 @@ class ClaimSession(
                     val preuve = OwnedCheck.accountOwns(Graph.http, offer, st.owned, ownerMemo) { reading -> noteReading(offer.store, reading) }
                     if (preuve != null) {
                         recordOwned(offer, preuve.note)
+                        preuve.boughtAt?.let { Notifier.refund(context, offer, it) }
                         continue
                     }
                 }

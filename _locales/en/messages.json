@@ -3505,5 +3505,11 @@
   },
   "priceLowBody": {
     "message": "$1 (−$2%)"
+  },
+  "refundTitle": {
+    "message": "$1 is free now"
+  },
+  "refundBody": {
+    "message": "In your library for $1 days, from before it was free: you may get a refund."
   }
 }

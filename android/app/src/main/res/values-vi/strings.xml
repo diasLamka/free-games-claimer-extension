@@ -636,6 +636,8 @@
     <string name="set_notify_price">Mong muốn ở giá thấp nhất</string>
     <string name="notif_price_low">%1$s giá thấp nhất</string>
     <string name="notif_price_low_text">%1$s (−%2$d%%)</string>
+    <string name="notif_refund">%1$s hiện đang miễn phí</string>
+    <string name="notif_refund_text">Đã trong thư viện %1$d ngày, trước khi miễn phí: có thể được hoàn tiền.</string>
     <string name="update_section">Cập nhật</string>
     <string name="update_install">Cập nhật lên %1$s</string>
     <string name="update_downloading">Đang tải… %1$d %%</string>

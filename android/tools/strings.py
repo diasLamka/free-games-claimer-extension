@@ -642,6 +642,8 @@ S = {
  'set_notify_price': ('Wish at its lowest price', 'Souhait au plus bas prix', 'Wunsch zum Tiefstpreis', 'Deseo en su precio mínimo'),
  'notif_price_low': ('%1$s at its lowest', '%1$s au plus bas', '%1$s zum Tiefstpreis', '%1$s en su mínimo'),
  'notif_price_low_text': ('%1$s (−%2$d%%)', '%1$s (−%2$d %%)', '%1$s (−%2$d %%)', '%1$s (−%2$d %%)'),
+ 'notif_refund': ('%1$s is free now', '%1$s est offert maintenant', '%1$s ist jetzt gratis', '%1$s está gratis ahora'),
+ 'notif_refund_text': ('In your library for %1$d days, from before it was free: you may get a refund.', 'Dans ta bibliothèque depuis %1$d j, avant la gratuité : un remboursement est peut-être possible.', 'Seit %1$d Tagen in deiner Bibliothek, vor der Aktion: vielleicht gibt es eine Erstattung.', 'En tu biblioteca desde hace %1$d días, antes de la oferta: quizá puedas pedir reembolso.'),
  'update_section': ('Update', 'Mise à jour', 'Update', 'Actualización'),
  'update_install': ('Update to %1$s', 'Mettre à jour (%1$s)', 'Auf %1$s aktualisieren', 'Actualizar a %1$s'),
  'update_downloading': ('Downloading… %1$d %%', 'Téléchargement… %1$d %%', 'Lade herunter… %1$d %%', 'Descargando… %1$d %%'),

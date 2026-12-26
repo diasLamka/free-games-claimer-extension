@@ -1,3 +1,4 @@
+import { boughtBefore } from '../watch/owned-check.js';
 /* Le bon verdict pour le bon jeu : catalogue jamais ecrase, une page a la fois,
  * verdict orphelin, commande numerotee, GamerPower en panne, arret d'urgence.
  */
@@ -309,4 +310,15 @@ test('apres une session perdue, les autres offres du magasin attendent et le mag
   });
   assert.equal(ouverts.filter((k) => k.startsWith('epic:')).length, 1);
   assert.ok(ouverts.includes('gog:g'));
+});
+
+/* Achete juste avant d'etre offert (2.145.0) : dans les quatorze jours qui precedent le debut, pas avant, pas pendant. */
+test('un jeu entre juste avant la gratuite est signale comme remboursable', () => {
+  const start = T;
+  const o = { title: 'Hades', start };
+  const book = (d) => ({ titles: ['Hades'], dates: [d] });
+  assert.equal(boughtBefore(o, book(start - 3 * 86400000)), start - 3 * 86400000);
+  assert.equal(boughtBefore(o, book(start + 1000)), null, 'pris pendant l\'offre');
+  assert.equal(boughtBefore(o, book(start - 30 * 86400000)), null, 'trop ancien');
+  assert.equal(boughtBefore({ title: 'Hades' }, book(start - 1000)), null, 'sans date de debut');
 });

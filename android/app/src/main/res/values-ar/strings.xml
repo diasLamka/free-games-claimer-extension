@@ -636,6 +636,8 @@
     <string name="set_notify_price">أمنية بأدنى سعر</string>
     <string name="notif_price_low">%1$s بأدنى سعر</string>
     <string name="notif_price_low_text">%1$s (−%2$d%%)</string>
+    <string name="notif_refund">%1$s مجانية الآن</string>
+    <string name="notif_refund_text">في مكتبتك منذ %1$d يوم، قبل العرض المجاني: قد يمكنك استرداد المبلغ.</string>
     <string name="update_section">تحديث</string>
     <string name="update_install">التحديث إلى %1$s</string>
     <string name="update_downloading">جارٍ التنزيل… %1$d %%</string>

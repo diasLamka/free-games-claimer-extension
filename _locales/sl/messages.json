@@ -3505,5 +3505,11 @@
   },
   "priceLowBody": {
     "message": "$1 (−$2 %)"
+  },
+  "refundTitle": {
+    "message": "$1 je zdaj brezplačna"
+  },
+  "refundBody": {
+    "message": "V knjižnici $1 dni, še pred akcijo: morda je možno vračilo."
   }
 }

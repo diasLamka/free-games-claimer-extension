@@ -3505,5 +3505,11 @@
   },
   "priceLowBody": {
     "message": "$1 (−$2%)"
+  },
+  "refundTitle": {
+    "message": "$1 ora è gratis"
+  },
+  "refundBody": {
+    "message": "Nella tua libreria da $1 giorni, prima dell’offerta: forse è rimborsabile."
   }
 }

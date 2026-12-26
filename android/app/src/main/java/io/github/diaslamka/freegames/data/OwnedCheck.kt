@@ -8,6 +8,7 @@ import io.github.diaslamka.freegames.sources.Fetcher
 import io.github.diaslamka.freegames.sources.arr
 import io.github.diaslamka.freegames.sources.get
 import io.github.diaslamka.freegames.sources.obj
+import io.github.diaslamka.freegames.sources.num
 import io.github.diaslamka.freegames.sources.parseJson
 import io.github.diaslamka.freegames.sources.str
 import kotlinx.coroutines.withTimeoutOrNull
@@ -91,10 +92,10 @@ object OwnedCheck {
         owned.values.any { it.store == store && sameTitle(it.title, title) }
 
     /** Ce que le magasin a dit : d'ou, et en quelques mots. */
-    data class Proof(val via: String, val note: String)
+    data class Proof(val via: String, val note: String, val boughtAt: Long? = null)
 
     /** Une page de l'historique des commandes Epic. */
-    data class EpicPage(val offerIds: List<String>, val titles: List<String>, val next: String?)
+    data class EpicPage(val offerIds: List<String>, val titles: List<String>, val next: String?, val dates: List<Long> = emptyList())
 
     fun epicPageUrl(token: String?): String =
         "$EPIC_ORDERS_URL?sortDir=DESC&sortBy=DATE&locale=en-US" +
@@ -106,6 +107,8 @@ object OwnedCheck {
         val orders = json["orders"].arr ?: return null
         val ids = ArrayList<String>()
         val titles = ArrayList<String>()
+        // La date de chaque commande (1.63.0), alignee sur les titres ; 0 : inconnue.
+        val dates = ArrayList<Long>()
         for (o in orders) {
             if (o.obj == null) continue
             val kind = listOf("orderType", "orderStatus", "status").joinToString(" ") { o[it].str.orEmpty() }
@@ -113,15 +116,15 @@ object OwnedCheck {
             for (item in o["items"].arr.orEmpty()) {
                 if (item.obj == null) continue
                 item["offerId"].str?.takeIf { s -> s.isNotEmpty() }?.let(ids::add)
-                item["description"].str?.takeIf { s -> s.isNotEmpty() }?.let(titles::add)
+                item["description"].str?.takeIf { s -> s.isNotEmpty() }?.let { t -> titles += t; dates += (o["createdAtMillis"].num?.toLong() ?: 0L) }
             }
         }
         val next = json["nextPageToken"].str?.takeIf { it.isNotEmpty() }
-        return EpicPage(ids.take(2000), titles.take(2000), next)
+        return EpicPage(ids.take(2000), titles.take(2000), next, dates.take(2000))
     }
 
     /** Les commandes Epic lues : `readable` faux = aucune page ne s'est lue. */
-    data class EpicBook(val readable: Boolean, val offerIds: Set<String>, val titles: List<String>, val pages: Int)
+    data class EpicBook(val readable: Boolean, val offerIds: Set<String>, val titles: List<String>, val pages: Int, val dates: List<Long> = emptyList())
 
     /** Une table par passage de recuperation : l'historique Epic se lit UNE fois, pas une fois par offre. */
     class Memo { var epic: EpicBook? = null }
@@ -134,6 +137,7 @@ object OwnedCheck {
         memo?.epic?.let { return it }
         val ids = LinkedHashSet<String>()
         val titles = ArrayList<String>()
+        val dates = ArrayList<Long>()
         val seen = HashSet<String>()
         var token: String? = null
         var pages = 0
@@ -144,14 +148,25 @@ object OwnedCheck {
             pages++
             ids += page.offerIds
             titles += page.titles
+            dates += page.dates
             val next = page.next
             if (next == null || !seen.add(next)) break
             token = next
         }
-        val book = EpicBook(pages > 0, ids, titles, pages)
+        val book = EpicBook(pages > 0, ids, titles, pages, dates)
         memo?.epic = book
         runCatching { onReading?.invoke(if (book.readable) Reading.READ else Reading.UNREADABLE) }
         return book
+    }
+
+    /** Les jours d'Epic pour se faire rembourser. */
+    const val REFUND_DAYS = 14
+
+    /** Entre dans le compte dans les 14 jours AVANT le debut de l'offre : pas pris par elle, sans doute paye. Sinon null. */
+    fun boughtBefore(o: Offer, book: EpicBook): Long? {
+        val start = o.start ?: return null
+        val first = book.titles.indices.filter { listHas(o.title, listOf(book.titles[it])) }.mapNotNull { book.dates.getOrNull(it)?.takeIf { d -> d > 0 } }.minOrNull() ?: return null
+        return first.takeIf { it < start && start - it <= REFUND_DAYS * 86_400_000L }
     }
 
     /**
@@ -173,7 +188,7 @@ object OwnedCheck {
         else if (o.store == Stores.EPIC) {
             val book = epicBook(fetcher, memo, onReading)
             val sameOffer = o.source == "epic-api" && o.sourceId != null && o.sourceId in book.offerIds
-            if (book.readable && (sameOffer || listHas(o.title, book.titles))) Proof("account", "deja dans l'historique des commandes de ton compte Epic") else null
+            if (book.readable && (sameOffer || listHas(o.title, book.titles))) Proof("account", "deja dans l'historique des commandes de ton compte Epic", boughtBefore(o, book)) else null
         } else {
             val r = withTimeoutOrNull(TIMEOUT_MS) { fetcher.get(gogSearchUrl(o.title), withCookies = true) }
             val titles = if (r != null && r.ok) readSearch(r.body) else null

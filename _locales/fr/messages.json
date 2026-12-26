@@ -3505,5 +3505,11 @@
   },
   "priceLowBody": {
     "message": "$1 (−$2 %)"
+  },
+  "refundTitle": {
+    "message": "$1 est offert maintenant"
+  },
+  "refundBody": {
+    "message": "Dans ta bibliothèque depuis $1 j, avant la gratuité : un remboursement est peut-être possible."
   }
 }

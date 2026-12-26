@@ -107,17 +107,22 @@ export function readEpicOrders(json) {
   if (!json || typeof json !== 'object' || !Array.isArray(json.orders)) return vide;
   const offerIds = [];
   const titles = [];
+  // La date de chaque commande (2.145.0) : un jeu entre juste avant d'etre offert a sans doute ete paye.
+  const dates = [];
   for (const o of json.orders) {
     if (!o || typeof o !== 'object') continue;
     if (UNDONE.test(`${o.orderType || ''} ${o.orderStatus || ''} ${o.status || ''}`)) continue;
     for (const it of Array.isArray(o.items) ? o.items : []) {
       if (!it || typeof it !== 'object') continue;
       if (typeof it.offerId === 'string' && it.offerId) offerIds.push(it.offerId);
-      if (typeof it.description === 'string' && it.description) titles.push(it.description);
+      if (typeof it.description === 'string' && it.description) {
+        titles.push(it.description);
+        dates.push(Number(o.createdAtMillis) || Date.parse(o.createdAt) || null);
+      }
     }
   }
   const next = typeof json.nextPageToken === 'string' && json.nextPageToken ? json.nextPageToken : null;
-  return { readable: true, offerIds: offerIds.slice(0, 2000), titles: titles.slice(0, 2000), next };
+  return { readable: true, offerIds: offerIds.slice(0, 2000), titles: titles.slice(0, 2000), dates: dates.slice(0, 2000), next };
 }
 
 /** Une lecture avec VOTRE session : le JSON de la reponse, ou null (reseau, refus, page HTML, corps vide). Ne leve jamais. */
@@ -151,6 +156,7 @@ export function epicBook(fetchImpl, { memo = null, note = null } = {}) {
   const work = (async () => {
     const offerIds = new Set();
     const titles = [];
+    const dates = [];
     const seen = new Set();
     let token = null;
     let pages = 0;
@@ -160,11 +166,12 @@ export function epicBook(fetchImpl, { memo = null, note = null } = {}) {
       pages++;
       for (const id of page.offerIds) offerIds.add(id);
       titles.push(...page.titles);
+      dates.push(...(page.dates || []));
       if (!page.next || seen.has(page.next)) break;
       seen.add(page.next);
       token = page.next;
     }
-    const book = { readable: pages > 0, offerIds, titles, pages };
+    const book = { readable: pages > 0, offerIds, titles, dates, pages };
     try {
       if (typeof note === 'function') {
         note(book.readable
@@ -176,6 +183,23 @@ export function epicBook(fetchImpl, { memo = null, note = null } = {}) {
   })();
   if (memo) memo.set('epic', work);
   return work;
+}
+
+/** Les jours d'Epic pour se faire rembourser. */
+export const REFUND_DAYS = 14;
+
+/**
+ * La date d'un achat probable : ce titre est entre dans le compte dans les quatorze jours AVANT le debut de l'offre
+ * gratuite -- il n'a donc pas ete pris par elle. Null sinon (dates inconnues, plus ancien, ou pris pendant l'offre).
+ */
+export function boughtBefore(offer, book) {
+  if (!offer || typeof offer.start !== 'number') return null;
+  const dates = (book.titles || [])
+    .map((title, i) => (listHas(offer.title, [title]) ? book.dates && book.dates[i] : null))
+    .filter((d) => typeof d === 'number' && d > 0);
+  if (!dates.length) return null;
+  const first = Math.min(...dates);
+  return first < offer.start && offer.start - first <= REFUND_DAYS * 86400000 ? first : null;
 }
 
 /**
@@ -202,7 +226,7 @@ export async function accountOwns(offer, { fetch: fetchImpl = null, collection =
       const sameOffer = offer.source === 'epic-api' && offer.sourceId !== null && offer.sourceId !== undefined
         && book.offerIds.has(String(offer.sourceId));
       return sameOffer || listHas(offer.title, book.titles)
-        ? { owns: true, via: 'account', note: 'deja dans l\'historique des commandes de votre compte Epic' }
+        ? { owns: true, via: 'account', note: 'deja dans l\'historique des commandes de votre compte Epic', boughtAt: boughtBefore(offer, book) }
         : null;
     }
 
