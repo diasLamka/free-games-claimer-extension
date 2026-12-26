@@ -4,6 +4,13 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.144.0 et Appli 1.62.0 -- 2026-12-26
+
+**Des bugs de fond trouves par relecture, et les jeux des l'ouverture**
+
+- **Extension** : une coupure reseau pouvait endormir la veille plusieurs jours ; « Tout reclamer » avec un magasin choisi pouvait enterrer un jeu redirige ; une session perdue prenait toutes les places du cycle ; apres une reconnexion, un seul rate abandonnait le jeu ; un jeu deja pris pouvait etre annonce ; notifications coupees, la reussite sonnait encore.
+- **Appli** : une offre revenue des semaines plus tard restait exclue ; rappels et alarme pour des jeux deja a toi ou ranges avec « Pas pour moi » ; la mise a jour automatique pouvait couper une recuperation ; Steam ne disait rien quand son rythme bloquait ; widget et annonces perimes apres une prise ; la ligne du jour ouvrait Butin au lieu de Recup.
+
 ## Extension 2.143.0 -- 2026-12-26 (appli 1.61.0)
 
 **Des textes deux fois plus courts, et le resume du jour**

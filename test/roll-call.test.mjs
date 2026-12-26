@@ -83,3 +83,11 @@ test('le worker ferme l\'appel meme quand le cycle casse, et le popup le montre 
   assert.match(lire('background.js'), /finally \{\s*\n\s*roll\.close\(\);/);
   assert.match(lire('pages/popup.js'), /load\(\);\nshowRoll\(\);/);
 });
+
+/* Une coupure reseau ne doit pas endormir la veille (2.144.0). */
+test('toutes les sources en panne reseau : le prochain reveil est dans le quart d\'heure', async () => {
+  const { chrome } = fakeChrome({ now: T0 });
+  const panne = { minIntervalMs: 0, completeList: true, discover: async () => ({ offers: [], errors: ['Failed to fetch'] }) };
+  const r = await runCycle({ chrome, now: T0, sources: { gog: panne, steam: panne }, fetch: async () => { throw new Error('x'); }, force: true });
+  assert.ok(typeof r.nextWake === 'number' && r.nextWake <= T0 + 15 * 60 * 1000, String(r.nextWake - T0));
+});

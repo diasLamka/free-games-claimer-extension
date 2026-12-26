@@ -155,12 +155,16 @@ function readableHours(ms) {
  * l'offre reste annoncable. C'est voulu -- l'agregateur laisse huit offres sur
  * vingt sans date, et les taire serait pire que de les annoncer.
  */
+const RETRY_DUE_MS = 15 * 60 * 1000;
+
 export function toNotify(catalog, now, { filters = null, ownedIds = null } = {}) {
   if (typeof now !== 'number') throw new TypeError('aAnnoncer : "maintenant" est obligatoire');
   const sansBase = Boolean(filters && filters.skipNeedsBase);
   return Object.values(catalog || {}).filter(
     // Un DLC dont on n'a pas le jeu de base, l'option active (2.113.0) : retenu, pas perdu -- il s'annonce si l'option se coupe ou si le jeu est achete.
-    (o) => !o.notifiedAt && o.state !== STATES.EXPIRED && !isExpired(o, now) && !(sansBase && baseGameMissing(o, ownedIds)),
+    (o) => !o.notifiedAt && o.state !== STATES.EXPIRED && !isExpired(o, now) && !(sansBase && baseGameMissing(o, ownedIds))
+      // Deja a toi (pris au meme cycle, ou constate par le magasin) : rien a annoncer (2.144.0).
+      && o.alreadyOwned !== true && !TAKEN_VERDICTS.includes(o.verdict),
   );
 }
 
@@ -399,7 +403,9 @@ export async function runCycle({
       let deja = null;
       try { deja = (await chrome.storage.local.get(KEY_DEJA))[KEY_DEJA] || null; } catch { deja = null; }
       return wakeInstant({
-        instants: [plan.nextWake, after.nextWake],
+        /* Une source encore « due » apres le cycle (coupure reseau, echec non compte) ne donne aucun instant : sans ce rappel, la
+           veille pouvait dormir jusqu'a la prochaine ouverture annoncee, des jours plus tard (2.144.0). */
+        instants: [plan.nextWake, after.nextWake, after.dueList && after.dueList.length ? now + RETRY_DUE_MS : null],
         openings,
         now,
         catalog: cat,
@@ -774,7 +780,8 @@ export async function runCycle({
       now,
       hours: ctx.settings.reminderHours,
       isFinal: (v) => FINAL_VERDICTS.includes(v),
-    });
+    }).filter((o) => o.alreadyOwned !== true && o.notifiedAt !== now
+      && !ownedKeys(ctx.library || {}, normaliseTitle).has(ownedKeyFor(o.store, normaliseTitle(o.title || ''))));
 
     const remind = decideAnnouncement({
       mode: ctx.settings.notifyMode,
@@ -983,7 +990,7 @@ export async function runCycle({
         await persist({ cadence, canary: result.canary, breath: result.breath });
         const succeeded = claims.filter((x) => x.verdict === VERDICTS.CLAIMED).length;
         const manual = claims.filter((x) => x.verdict === VERDICTS.CHALLENGE).length;
-        if (succeeded) await notify({
+        if (succeeded && ctx.settings.notifyMode !== 'off') await notify({
           title: t(succeeded === 1 ? 'notifyClaimedOne' : 'notifyClaimedMany', String(succeeded)),
           text: claims.filter((x) => x.verdict === VERDICTS.CLAIMED).map((x) => x.title).join(', '),
           id: `reclame-${now}`,
@@ -1265,6 +1272,7 @@ export async function claimWhatCanBe({
   base = null,
   /* L'appelant tient deja la reservation de ses offres (claimOneNow). */
   reserved = false,
+  onlyStore = null,
 }) {
   const next = { ...catalog };
   let known = base || { ...catalog };
@@ -1307,6 +1315,7 @@ export async function claimWhatCanBe({
   });
   const { dropped } = tri;
   let { candidates } = tri;
+  if (onlyStore) candidates = candidates.filter((o) => o.store === onlyStore);
   if (held && held.size) {
     const avant = candidates.length;
     candidates = candidates.filter((o) => !held.has(ownedKeyFor(o.store, normaliseTitle(o.title))));
@@ -1336,8 +1345,11 @@ export async function claimWhatCanBe({
   record('info', `${howMany} reclamation(s) ce cycle sur ${candidates.length} candidate(s)`);
 
   let done = 0;
+  // Une session perdue : les autres offres de ce magasin attendent, sans occuper les places du cycle (2.144.0).
+  const sansSession = new Set();
   for (const offer of candidates) {
     if (done >= howMany) break;
+    if (sansSession.has(offer.store)) continue;
     // L'arret d'urgence, relu avant chaque offre de la serie.
     if (await killSwitch(chrome)) {
       record('warn', 'arret d\'urgence : la serie s\'arrete');
@@ -1473,6 +1485,7 @@ export async function claimWhatCanBe({
     if (onClaimed && (r.verdict === VERDICTS.CLAIMED || r.verdict === VERDICTS.REDEEMED)) {
       try { await onClaimed(offer, r); } catch { /* idem */ }
     }
+    if (r.verdict === VERDICTS.LOGIN) sansSession.add(offer.store);
     const { attempts } = next[offer.catalogKey];
 
     record('info', `${offer.title} -> ${r.verdict}`, { details: r.details, attempts });
@@ -1530,7 +1543,9 @@ const TAKEN_VERDICTS = Object.freeze([VERDICTS.CLAIMED, VERDICTS.REDEEMED, VERDI
  * worker (applyOrphanVerdict). `counted` faux : l'essai est deja compte.
  */
 export function settleClaim(avant, r, { commence, forced = false, store, counted = true }) {
-  const attempts = (avant.attempts || 0) + (counted ? 1 : 0);
+  // Sorti d'une attente humaine (reconnexion, captcha) : les essais passes ne comptaient pas la panne, ils repartent de zero.
+  const repris = HUMAN_VERDICTS.includes(avant.verdict) && !HUMAN_VERDICTS.includes(r.verdict);
+  const attempts = (repris ? 0 : (avant.attempts || 0)) + (counted ? 1 : 0);
   const touche = r.touched !== false;
   /* « Rien a prendre » (2.106.0) : un premier constat se reverifie, le second --
      espace d'au moins GONE_CONFIRM_MS -- clot l'offre. Une page mal rendue ressemble

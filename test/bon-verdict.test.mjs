@@ -295,3 +295,18 @@ test('tout reclamer avec un magasin choisi ne touche pas aux autres', async () =
   });
   assert.deepEqual(ouverts, ['gog:g']);
 });
+
+/* Une session perdue ne prend plus toutes les places du cycle (2.144.0). */
+test('apres une session perdue, les autres offres du magasin attendent et le magasin suivant passe', async () => {
+  const { chrome } = fakeChrome();
+  const epics = ['a', 'b', 'c'].map((id) => offre(id, { end: T + 3600000 }));
+  const gog = offre('g', { source: 'gog', store: STORES.GOG, catalogKey: 'gog:g', url: 'https://www.gog.com/game/g', end: T + 86400000 });
+  await chrome.storage.local.set({ 'veille:offres': cat(...epics, gog) });
+  const ouverts = [];
+  await claimAllNow({
+    chrome, now: T, claimableStores: SUPPORTES,
+    claim: async (o) => { ouverts.push(o.catalogKey); return { verdict: o.store === STORES.EPIC ? VERDICTS.LOGIN : VERDICTS.CLAIMED }; },
+  });
+  assert.equal(ouverts.filter((k) => k.startsWith('epic:')).length, 1);
+  assert.ok(ouverts.includes('gog:g'));
+});
