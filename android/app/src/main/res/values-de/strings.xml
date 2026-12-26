@@ -632,6 +632,7 @@
     <string name="hidden_one">Ausgeblendet: %1$s</string>
     <string name="hidden_restore">Wieder anzeigen (%1$d)</string>
     <string name="today_line">Heute: %1$d geholt, %2$d für dich</string>
+    <string name="verdict_steam_wait">Steam: in 20 Minuten erneut versuchen</string>
     <string name="update_section">Update</string>
     <string name="update_install">Auf %1$s aktualisieren</string>
     <string name="update_downloading">Lade herunter… %1$d %%</string>

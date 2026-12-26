@@ -1,5 +1,6 @@
 package io.github.diaslamka.freegames.claim
 
+import io.github.diaslamka.freegames.widget.FreeNowWidget
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
@@ -82,6 +83,9 @@ import io.github.diaslamka.freegames.data.runCatchingSuspend
  * `steamPageStep`, de watch/steam-claim.js, jouee dans la page, et la preuve
  * est la bibliotheque (dynamicstore/userdata) -- jamais la page seule.
  */
+/** Pas un verdict du moteur : le rythme de Steam fait attendre, et l'ecran le dit. */
+const val STEAM_WAIT = "steam-gate"
+
 class ClaimSession(
     private val context: Context,
     private val scope: CoroutineScope,
@@ -512,6 +516,11 @@ class ClaimSession(
                     }
                 }
                 _ui.value = _ui.value.copy(title = offer.shownTitle, store = offer.store, index = i + 1, step = null, needsUser = false)
+                // Le rythme de Steam bloque : on le dit (avant de reserver le jeu aupres du PC), au lieu de ne rien afficher.
+                if (offer.store == Stores.STEAM && Rules.steamGate(st, System.currentTimeMillis(), steamDone) != null) {
+                    if (!headless) _ui.value = _ui.value.copy(outcomes = _ui.value.outcomes + Outcome(offer.key, offer.shownTitle, offer.store, STEAM_WAIT, null))
+                    continue
+                }
                 if (headless) Notifier.working(context, offer.shownTitle, i + 1, todo.size)
                 if (!family) runCatchingSuspend { RelayLink.lock(context, offer, System.currentTimeMillis()) }
                 var result = runOne(offer, steamDone)
@@ -585,8 +594,15 @@ class ClaimSession(
             if (web != null) withContext(kotlinx.coroutines.NonCancellable + Dispatchers.Main) { runCatching { web?.loadUrl("about:blank") } }
             _ui.value = _ui.value.copy(running = false, step = null, title = null)
             if (headless) Notifier.doneWorking(context)
+            // Dans le finally : une recuperation coupee en route (reseau, systeme) annonce quand meme ce qu'elle a pris.
+            runCatching {
+                Notifier.claimed(context, won, memberName)
+                if (!family) {
+                    Notifier.settle(context, todo.filter { Rules.claimedEntry(it, Graph.store.value.library) != null }.map { it.key })
+                    FreeNowWidget.refresh(context)
+                }
+            }
         }
-        Notifier.claimed(context, won, memberName)
         return won
     }
 

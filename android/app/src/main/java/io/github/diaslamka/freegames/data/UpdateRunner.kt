@@ -83,13 +83,16 @@ object UpdateRunner {
         val settings = Graph.store.value.settings
         if (!settings.notifyUpdate && !settings.autoUpdate) return
         val release = AppUpdate.latest(context, net(), UpdateToken.load(context), current, now) ?: return
-        if (settings.autoUpdate && Install.allowed(context)) {
+        // Installer remplace le processus : jamais pendant une recuperation (le verrou), ni sous tes yeux -- on previent seulement.
+        if (settings.autoUpdate && Install.allowed(context) && !Install.visible && Graph.claimLock.tryLock()) {
             try {
                 install(context, release)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 // Android coupe le passage en plein telechargement : pas de « telechargement… » fige, la version reste a prendre.
                 AppUpdate.publish(AppUpdate.Status.Available(release))
                 throw e
+            } finally {
+                Graph.claimLock.unlock()
             }
             if (AppUpdate.status.value !is AppUpdate.Status.Failed) return
             AppUpdate.publish(AppUpdate.Status.Available(release))

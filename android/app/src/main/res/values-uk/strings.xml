@@ -632,6 +632,7 @@
     <string name="hidden_one">Приховано: %1$s</string>
     <string name="hidden_restore">Показати приховані (%1$d)</string>
     <string name="today_line">Сьогодні: отримано %1$d, за вами %2$d</string>
+    <string name="verdict_steam_wait">Steam: спробуйте за 20 хвилин</string>
     <string name="update_section">Оновлення</string>
     <string name="update_install">Оновити до %1$s</string>
     <string name="update_downloading">Завантаження… %1$d %%</string>

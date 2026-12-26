@@ -53,7 +53,7 @@ object Snooze {
 
     /** Les offres dont le rappel est du et qui valent encore d'etre annoncees. Pure. */
     fun due(s: AppState, now: Long): List<Offer> = s.snoozed.filterValues { it <= now }.keys.mapNotNull { s.offers[it] }.filter { o ->
-        o.isOpen(now) && Rules.claimedEntry(o, s.library) == null && !Rules.ownedOnSteam(o, s)
+        o.isOpen(now) && Rules.wanted(o, s)
     }
 
     private fun pending(context: Context, key: String, action: String): PendingIntent =

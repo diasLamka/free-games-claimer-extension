@@ -41,7 +41,7 @@ object LastChance {
         val end = o.end
         end != null && o.isOpen(now) && o.keepable != false && end - now > MIN_LEFT_MS &&
             o.key !in s.alarmed && Rules.wished(o, s) &&
-            Rules.claimedEntry(o, s.library) == null && !Rules.ownedOnSteam(o, s)
+            Rules.wanted(o, s)
     }
 
     /** Celles a faire sonner maintenant : deja dans les trois dernieres heures. Pure. */

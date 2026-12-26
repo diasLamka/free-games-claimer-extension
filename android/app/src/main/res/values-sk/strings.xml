@@ -632,6 +632,7 @@
     <string name="hidden_one">Skryté: %1$s</string>
     <string name="hidden_restore">Zobraziť skryté (%1$d)</string>
     <string name="today_line">Dnes: %1$d získané, %2$d na teba</string>
+    <string name="verdict_steam_wait">Steam: skús o 20 minút</string>
     <string name="update_section">Aktualizácia</string>
     <string name="update_install">Aktualizovať na %1$s</string>
     <string name="update_downloading">Sťahovanie… %1$d %%</string>

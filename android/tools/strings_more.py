@@ -635,6 +635,7 @@ M = {
  'hidden_one': ('Nascosto: %1$s', 'Oculto: %1$s', 'Ukryto: %1$s', 'Скрыто: %1$s', 'Gizlendi: %1$s', '已隐藏：%1$s'),
  'hidden_restore': ('Mostra nascosti (%1$d)', 'Mostrar ocultos (%1$d)', 'Pokaż ukryte (%1$d)', 'Показать скрытые (%1$d)', 'Gizlenenleri göster (%1$d)', '显示已隐藏（%1$d）'),
  'today_line': ('Oggi: %1$d presi, %2$d per te', 'Hoje: %1$d resgatados, %2$d para você', 'Dziś: %1$d odebrane, %2$d dla ciebie', 'Сегодня: получено %1$d, за вами %2$d', 'Bugün: %1$d alındı, %2$d sende', '今天：已领 %1$d，待你处理 %2$d'),
+ 'verdict_steam_wait': ('Steam: riprova tra 20 minuti', 'Steam: tente em 20 minutos', 'Steam: spróbuj za 20 minut', 'Steam: повторите через 20 минут', 'Steam: 20 dakika sonra dene', 'Steam：请 20 分钟后重试'),
  'update_section': ('Aggiornamento', 'Atualização', 'Aktualizacja', 'Обновление', 'Güncelleme', '更新'),
  'update_install': ('Aggiorna a %1$s', 'Atualizar para %1$s', 'Zaktualizuj do %1$s', 'Обновить до %1$s', '%1$s sürümüne güncelle', '更新到 %1$s'),
  'update_downloading': ('Download… %1$d %%', 'Baixando… %1$d %%', 'Pobieranie… %1$d %%', 'Загрузка… %1$d %%', 'İndiriliyor… %%%1$d', '正在下载… %1$d %%'),

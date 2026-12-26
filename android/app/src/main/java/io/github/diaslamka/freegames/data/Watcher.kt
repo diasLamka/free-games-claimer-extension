@@ -167,8 +167,10 @@ object Watcher {
         steps.enter(PassLog.STEP_ENRICH)
         val firstRun = store.value.lastCheck == null
         var fresh: List<Offer> = emptyList()
-        val after = store.update { s ->
-            val offers = merge(s.offers, results, now)
+        val after = store.update { before ->
+            val offers = merge(before.offers, results, now)
+            // Une offre qui revient apres des semaines repart de zero (voir Rules.forget).
+            val s = if (before.lastCheck == null) before else Rules.forget(before, offers.keys - before.offers.keys, now)
             val epic = results.first { it.name == EpicSource.NAME }
             val upcoming = (if (epic.ok) epic.upcoming else s.upcoming).filter { it.start > now }
             val steamOwned = accounts[Stores.STEAM]?.second?.toList() ?: s.steamOwned
@@ -189,7 +191,7 @@ object Watcher {
             )
             fresh = offers.values.filter { o ->
                 o.isOpen(now) && o.key !in s.announced && o.keepable != false &&
-                    Rules.claimedEntry(o, s.library) == null && !Rules.ownedOnSteam(o, base)
+                    Rules.wanted(o, base)
             }
             base
         }
@@ -294,7 +296,7 @@ object Watcher {
         val due = s.offers.values.filter { o ->
             o.end != null && o.isOpen(now) && o.end - now in 1..DAY_MS && o.key !in s.reminded &&
                 o.store != Stores.UNKNOWN && o.keepable != false &&
-                Rules.claimedEntry(o, s.library) == null && !Rules.ownedOnSteam(o, s)
+                Rules.wanted(o, s)
         }
         if (due.isEmpty()) return
         Graph.store.update { st -> st.copy(reminded = (st.reminded + due.associate { it.key to now }).filterValues { now - it < 30 * DAY_MS }) }

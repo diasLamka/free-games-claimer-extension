@@ -226,6 +226,33 @@ object Rules {
 
     fun inDeja(o: Offer, s: AppState): Boolean = dejaKey(o.store, o.title)?.let { s.deja.containsKey(it) } == true
 
+    /** Plus rien a prendre ici : au registre, deja a toi (Steam ou constat du magasin), ou un code qui attend ton geste. */
+    fun settled(o: Offer, s: AppState): Boolean =
+        claimedEntry(o, s.library) != null || ownedOnSteam(o, s) || inDeja(o, s) || s.attempts[o.key]?.verdict in Verdicts.WAITING_CODE
+
+    /** De quoi prevenir : encore a prendre, et pas range avec « Pas pour moi ». La meme regle pour toutes les annonces. */
+    fun wanted(o: Offer, s: AppState): Boolean = !settled(o, s) && o.key !in s.settings.hidden
+
+    /**
+     * Une offre qui REVIENT (la meme adresse, des semaines plus tard) repart de zero : sans cela ses vieux echecs l'excluaient de
+     * « Tout recuperer » et du fond, et elle n'etait plus annoncee. `returned` : les cles absentes au passage precedent. Sept jours
+     * de garde : une source qui clignote ne re-annonce rien. Les essais aboutis et les codes en attente sont gardes.
+     */
+    fun forget(s: AppState, returned: Set<String>, now: Long): AppState {
+        val old = now - 7 * DAY_MS
+        fun back(k: String, at: Long) = k in returned && at < old
+        val stale = returned.filter { k ->
+            (s.attempts[k]?.lastAt ?: s.announced[k] ?: Long.MAX_VALUE) < old && s.attempts[k]?.verdict.let { it !in Verdicts.ACQUIRED && it !in Verdicts.WAITING_CODE }
+        }.toSet()
+        return s.copy(
+            attempts = s.attempts - stale,
+            announced = s.announced.filterNot { back(it.key, it.value) },
+            reminded = s.reminded.filterNot { back(it.key, it.value) },
+            alarmed = s.alarmed.filterNot { back(it.key, it.value) },
+            settings = if (s.settings.hidden.none { it in stale }) s.settings else s.settings.copy(hidden = s.settings.hidden - stale),
+        )
+    }
+
     /** Ajoute un constat ; la memoire reste bornee, les plus anciens sortent. */
     fun remember(deja: Map<String, Long>, o: Offer, now: Long): Map<String, Long> {
         val k = dejaKey(o.store, o.title) ?: return deja

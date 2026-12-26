@@ -108,7 +108,7 @@ object Digest {
 
     /** Parmi ces jeux, ceux qui valent encore d'etre annonces, les plus pressants d'abord. Pure. */
     fun pending(s: AppState, keys: Set<String>, now: Long): List<Offer> = keys.mapNotNull { s.offers[it] }.filter { o ->
-        o.isOpen(now) && Rules.claimedEntry(o, s.library) == null && !Rules.ownedOnSteam(o, s)
+        o.isOpen(now) && Rules.wanted(o, s)
     }.sortedBy { it.end ?: Long.MAX_VALUE }
 
     /** Envoie le resume s'il est du, une fois, puis vide ce qui partait dedans. */

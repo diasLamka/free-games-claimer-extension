@@ -106,7 +106,7 @@ object Facts {
         if (!active(s.settings)) return emptyList()
         return s.offers.values
             .filter { it.isOpen(now) && Rules.claimable(it, s.settings) }
-            .filter { Rules.claimedEntry(it, s.library) == null && !Rules.ownedOnSteam(it, s) && !Rules.inDeja(it, s) }
+            .filter { Rules.wanted(it, s) }
             .filter { skipReason(it, s) != null }
             .sortedWith(compareBy<Offer> { it.end ?: Long.MAX_VALUE }.thenBy { it.title })
     }

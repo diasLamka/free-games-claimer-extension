@@ -632,6 +632,7 @@
     <string name="hidden_one">Gizlendi: %1$s</string>
     <string name="hidden_restore">Gizlenenleri göster (%1$d)</string>
     <string name="today_line">Bugün: %1$d alındı, %2$d sende</string>
+    <string name="verdict_steam_wait">Steam: 20 dakika sonra dene</string>
     <string name="update_section">Güncelleme</string>
     <string name="update_install">%1$s sürümüne güncelle</string>
     <string name="update_downloading">İndiriliyor… %%%1$d</string>

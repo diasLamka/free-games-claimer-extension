@@ -638,6 +638,7 @@ S = {
  'hidden_one': ('Hidden: %1$s', 'Masqué : %1$s', 'Ausgeblendet: %1$s', 'Oculto: %1$s'),
  'hidden_restore': ('Show hidden (%1$d)', 'Réafficher (%1$d)', 'Wieder anzeigen (%1$d)', 'Mostrar ocultos (%1$d)'),
  'today_line': ('Today: %1$d claimed, %2$d need you', 'Aujourd’hui : %1$d pris, %2$d pour toi', 'Heute: %1$d geholt, %2$d für dich', 'Hoy: %1$d recogidos, %2$d para ti'),
+ 'verdict_steam_wait': ('Steam: try again in 20 minutes', 'Steam : réessaie dans 20 minutes', 'Steam: in 20 Minuten erneut versuchen', 'Steam: reintenta en 20 minutos'),
  'update_section': ('Update', 'Mise à jour', 'Update', 'Actualización'),
  'update_install': ('Update to %1$s', 'Mettre à jour (%1$s)', 'Auf %1$s aktualisieren', 'Actualizar a %1$s'),
  'update_downloading': ('Downloading… %1$d %%', 'Téléchargement… %1$d %%', 'Lade herunter… %1$d %%', 'Descargando… %1$d %%'),

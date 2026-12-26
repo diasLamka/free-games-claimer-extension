@@ -231,6 +231,12 @@ object Notifier {
     }
 
     /** `who` : le membre de la famille pour qui l'on a recupere (1.9.0), ou null. */
+    /** Retire les annonces (« nouveau », « dernier jour ») d'offres prises ou rangees : leur bouton n'a plus d'objet. */
+    fun settle(context: Context, keys: List<String>) {
+        val manager = NotificationManagerCompat.from(context)
+        keys.forEach { manager.cancel(it.hashCode()); manager.cancel(("fin:$it").hashCode()) }
+    }
+
     fun claimed(context: Context, titles: List<String>, who: String? = null) {
         if (titles.isEmpty()) return
         val id = if (who == null) 2000 else 2100 + (who.hashCode() and 0x3f) * 2
@@ -249,6 +255,7 @@ object Notifier {
         val id = ("famille-defi:" + who + o.key).hashCode()
         val b = NotificationCompat.Builder(context, CH_ACCOUNT)
             .setSmallIcon(R.drawable.ic_stat_ticket)
+            .setOnlyAlertOnce(true)
             .setContentTitle(context.getString(R.string.notif_family_challenge_title, who))
             .setContentText(context.getString(R.string.notif_family_challenge_text, o.shownTitle))
             .setSubText(context.getString(R.string.family_for, who))
@@ -285,6 +292,7 @@ object Notifier {
         val id = ("defi:" + o.key).hashCode()
         val b = NotificationCompat.Builder(context, CH_ACCOUNT)
             .setSmallIcon(R.drawable.ic_stat_ticket)
+            .setOnlyAlertOnce(true)
             .setContentTitle(context.getString(R.string.notif_challenge_title, Stores.label(o.store)))
             .setContentText(context.getString(R.string.notif_challenge_text, o.shownTitle))
             .setAutoCancel(true)

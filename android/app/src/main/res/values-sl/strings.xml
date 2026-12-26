@@ -632,6 +632,7 @@
     <string name="hidden_one">Skrito: %1$s</string>
     <string name="hidden_restore">Pokaži skrite (%1$d)</string>
     <string name="today_line">Danes: %1$d prevzetih, %2$d zate</string>
+    <string name="verdict_steam_wait">Steam: poskusi čez 20 minut</string>
     <string name="update_section">Posodobitev</string>
     <string name="update_install">Posodobi na %1$s</string>
     <string name="update_downloading">Prenašanje … %1$d %%</string>

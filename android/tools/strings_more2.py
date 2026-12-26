@@ -636,6 +636,7 @@ M2 = {
  'hidden_one': ('Oculto: %1$s', '已隱藏：%1$s', 'Приховано: %1$s', 'Skryté: %1$s', 'Skrito: %1$s', 'Đã ẩn: %1$s', 'مخفي: %1$s'),
  'hidden_restore': ('Mostrar ocultos (%1$d)', '顯示已隱藏（%1$d）', 'Показати приховані (%1$d)', 'Zobraziť skryté (%1$d)', 'Pokaži skrite (%1$d)', 'Hiện mục ẩn (%1$d)', 'إظهار المخفي (%1$d)'),
  'today_line': ('Hoy: %1$d reclamados, %2$d para ti', '今天：已領 %1$d，待你處理 %2$d', 'Сьогодні: отримано %1$d, за вами %2$d', 'Dnes: %1$d získané, %2$d na teba', 'Danes: %1$d prevzetih, %2$d zate', 'Hôm nay: nhận %1$d, %2$d chờ bạn', 'اليوم: استُلم %1$d، وبانتظارك %2$d'),
+ 'verdict_steam_wait': ('Steam: reintenta en 20 minutos', 'Steam：請 20 分鐘後重試', 'Steam: спробуйте за 20 хвилин', 'Steam: skús o 20 minút', 'Steam: poskusi čez 20 minut', 'Steam: thử lại sau 20 phút', 'Steam: أعد المحاولة بعد 20 دقيقة'),
  'update_section': ('Actualización', '更新', 'Оновлення', 'Aktualizácia', 'Posodobitev', 'Cập nhật', 'تحديث'),
  'update_install': ('Actualizar a %1$s', '更新到 %1$s', 'Оновити до %1$s', 'Aktualizovať na %1$s', 'Posodobi na %1$s', 'Cập nhật lên %1$s', 'التحديث إلى %1$s'),
  'update_downloading': ('Descargando… %1$d %%', '正在下載… %1$d %%', 'Завантаження… %1$d %%', 'Sťahovanie… %1$d %%', 'Prenašanje … %1$d %%', 'Đang tải… %1$d %%', 'جارٍ التنزيل… %1$d %%'),

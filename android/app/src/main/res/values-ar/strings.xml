@@ -632,6 +632,7 @@
     <string name="hidden_one">مخفي: %1$s</string>
     <string name="hidden_restore">إظهار المخفي (%1$d)</string>
     <string name="today_line">اليوم: استُلم %1$d، وبانتظارك %2$d</string>
+    <string name="verdict_steam_wait">Steam: أعد المحاولة بعد 20 دقيقة</string>
     <string name="update_section">تحديث</string>
     <string name="update_install">التحديث إلى %1$s</string>
     <string name="update_downloading">جارٍ التنزيل… %1$d %%</string>

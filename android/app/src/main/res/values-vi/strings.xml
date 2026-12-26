@@ -632,6 +632,7 @@
     <string name="hidden_one">Đã ẩn: %1$s</string>
     <string name="hidden_restore">Hiện mục ẩn (%1$d)</string>
     <string name="today_line">Hôm nay: nhận %1$d, %2$d chờ bạn</string>
+    <string name="verdict_steam_wait">Steam: thử lại sau 20 phút</string>
     <string name="update_section">Cập nhật</string>
     <string name="update_install">Cập nhật lên %1$s</string>
     <string name="update_downloading">Đang tải… %1$d %%</string>

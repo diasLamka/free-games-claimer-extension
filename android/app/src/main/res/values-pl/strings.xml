@@ -632,6 +632,7 @@
     <string name="hidden_one">Ukryto: %1$s</string>
     <string name="hidden_restore">Pokaż ukryte (%1$d)</string>
     <string name="today_line">Dziś: %1$d odebrane, %2$d dla ciebie</string>
+    <string name="verdict_steam_wait">Steam: spróbuj za 20 minut</string>
     <string name="update_section">Aktualizacja</string>
     <string name="update_install">Zaktualizuj do %1$s</string>
     <string name="update_downloading">Pobieranie… %1$d %%</string>
