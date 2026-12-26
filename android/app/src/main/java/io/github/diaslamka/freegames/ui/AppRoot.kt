@@ -452,6 +452,8 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                     onAccounts = { tab = 3 },
                     onLogin = { login = it },
                     onWelcomeClose = { updateSettings { it.copy(welcomeClosed = true) } },
+                    onHidden = { list -> updateSettings { it.copy(hidden = list) } },
+                    onRecovery = { tab = 1 },
                     onTiles = { v -> updateSettings { it.copy(tiles = v) } },
                     onHelpDismiss = { key ->
                         scope.launch { Graph.store.update { s -> s.copy(relay = s.relay?.let { r -> r.copy(help = r.help - key) }) } }

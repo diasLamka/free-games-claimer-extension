@@ -1,5 +1,11 @@
 package io.github.diaslamka.freegames.ui
 
+import androidx.compose.runtime.remember
+import androidx.compose.ui.composed
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -89,8 +95,15 @@ internal fun failedTry(a: io.github.diaslamka.freegames.model.Attempt): Boolean 
     stampKindOf(a.verdict).let { it == StampKind.FAILED || it == StampKind.WAITING }
 
 /** Toucher la tuile ouvre le magasin, quand on sait ou. */
-private fun Modifier.opens(url: String?, onOpen: (String) -> Unit): Modifier =
-    if (url != null) clickableNoRipple(Role.Button) { onOpen(url) } else this
+@OptIn(ExperimentalFoundationApi::class)
+private fun Modifier.opens(url: String?, onOpen: (String) -> Unit, hideLabel: String? = null, onHide: (() -> Unit)? = null): Modifier = when {
+    // Grille et liste : un appui long range le jeu dans « Pas pour moi » (la grande tuile a une croix).
+    onHide != null -> composed {
+        combinedClickable(remember { MutableInteractionSource() }, null, role = Role.Button, onLongClickLabel = hideLabel, onLongClick = onHide) { url?.let(onOpen) }
+    }
+    url != null -> clickableNoRipple(Role.Button) { onOpen(url) }
+    else -> this
+}
 
 @Composable
 private fun TimeLeft(o: Offer, now: Long, urgent: Boolean, modifier: Modifier = Modifier) {
@@ -127,7 +140,7 @@ private fun CoverTags(l: Look, compact: Boolean = false) {
 
 /** La grande tuile : la jaquette en 16/9, le titre, la valeur et le temps qui reste. Un toucher ouvre le magasin. */
 @Composable
-fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier, onClaim: (() -> Unit)? = null, claiming: Boolean = false) {
+fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier, onClaim: (() -> Unit)? = null, claiming: Boolean = false, onHide: (() -> Unit)? = null) {
     val context = LocalContext.current
     val b = LocalBrut.current
     val l = Look(o, state, now)
@@ -178,7 +191,10 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
                 if (l.retryAt != null) Text("> " + stringResource(R.string.rec_next_retry, Fmt.left(context, l.retryAt, now)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
             }
             // Prendre le jeu d'ou on le voit (1.60.0) : il fallait aller dans Recup ou les Reglages.
-            if (onClaim != null) BrutButton(stringResource(R.string.rec_claim), onClaim, Modifier.fillMaxWidth().padding(top = 4.dp), enabled = !claiming, icon = Icons.Rounded.Download)
+            if (onClaim != null || onHide != null) Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (onClaim != null) BrutButton(stringResource(R.string.rec_claim), onClaim, Modifier.weight(1f), enabled = !claiming, icon = Icons.Rounded.Download) else Spacer(Modifier.weight(1f))
+                if (onHide != null) SquareButton(Icons.Rounded.Close, stringResource(R.string.tonight_not_for_me) + " " + o.shownTitle, onHide)
+            }
         }
     }
 }
@@ -187,13 +203,13 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
 
 /** La tuile de la grille : la jaquette, le titre sur deux lignes, le temps qui reste. Beaucoup de jeux d'un coup d'oeil. */
 @Composable
-fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier, onClaim: (() -> Unit)? = null, claiming: Boolean = false) {
+fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier, onClaim: (() -> Unit)? = null, claiming: Boolean = false, onHide: (() -> Unit)? = null) {
     val b = LocalBrut.current
     val l = Look(o, state, now)
     val coup = rememberStrike(o.key, l.stamp == StampKind.CLAIMED)
     val rate = rememberFailure(o.key, l.failedAt)
     val arrivee = rememberArrival(o.key)
-    Column(modifier.fillMaxWidth().arrive(arrivee).shake(rate).strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).opens(l.url, onOpen)) {
+    Column(modifier.fillMaxWidth().arrive(arrivee).shake(rate).strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).opens(l.url, onOpen, stringResource(R.string.tonight_not_for_me), onHide)) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
             Cover(o.image, o.shownTitle, o.store, Modifier.fillMaxSize().slats(arrivee), letterSize = 40)
             CoverTags(l, compact = true)
@@ -211,7 +227,7 @@ fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
 
 /** La ligne de la liste : une petite jaquette, le titre, la valeur et le temps qui reste. Le plus compact. */
 @Composable
-fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier, onClaim: (() -> Unit)? = null, claiming: Boolean = false) {
+fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier, onClaim: (() -> Unit)? = null, claiming: Boolean = false, onHide: (() -> Unit)? = null) {
     val context = LocalContext.current
     val b = LocalBrut.current
     val l = Look(o, state, now)
@@ -219,7 +235,7 @@ fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mod
     val rate = rememberFailure(o.key, l.failedAt)
     val arrivee = rememberArrival(o.key)
     Row(
-        modifier.fillMaxWidth().arrive(arrivee).shake(rate).strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).padding(8.dp).opens(l.url, onOpen),
+        modifier.fillMaxWidth().arrive(arrivee).shake(rate).strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).padding(8.dp).opens(l.url, onOpen, stringResource(R.string.tonight_not_for_me), onHide),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box {

@@ -628,7 +628,10 @@
     <string name="notif_update_done">Aggiornata alla %1$s</string>
     <string name="notif_update_done_text">L’app è aggiornata.</string>
     <string name="whats_new">Novità?</string>
-    <string name="whats_new_text">• Ritira un gioco dalla schermata iniziale, o tutti insieme.\n• La prima configurazione sta in una schermata.</string>
+    <string name="whats_new_text">• Schermata iniziale e testi più brevi: i giochi appaiono prima.\n• «Non fa per me»: metti da parte un gioco.\n• Riepilogo del giorno sotto il totale.</string>
+    <string name="hidden_one">Nascosto: %1$s</string>
+    <string name="hidden_restore">Mostra nascosti (%1$d)</string>
+    <string name="today_line">Oggi: %1$d presi, %2$d per te</string>
     <string name="update_section">Aggiornamento</string>
     <string name="update_install">Aggiorna a %1$s</string>
     <string name="update_downloading">Download… %1$d %%</string>

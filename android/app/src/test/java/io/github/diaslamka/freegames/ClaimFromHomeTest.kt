@@ -1,6 +1,8 @@
 package io.github.diaslamka.freegames
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import io.github.diaslamka.freegames.data.Rules
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -77,5 +79,22 @@ class ClaimFromHomeTest {
         compose.onAllNodes(androidx.compose.ui.test.hasContentDescription(Stores.label(Stores.EPIC)) and androidx.compose.ui.test.hasClickAction())[0].performClick()
         compose.onNodeWithText("$all (2)").performClick()
         assertEquals(listOf(setOf("epic:hades", "epic:tunic")), asked)
+    }
+
+    @Test
+    fun aGameSetAsideLeavesTheHomeAndIsNeverTakenOnItsOwn() {
+        var kept = emptyList<String>()
+        val s = state(offer("hades", "Hades"), offer("tunic", "Tunic"))
+        compose.setContent {
+            FreeGamesTheme(dark = false) {
+                GamesScreen(s, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {}, onHidden = { kept = it })
+            }
+        }
+        compose.onNodeWithContentDescription(context.getString(R.string.tonight_not_for_me) + " Hades").performClick()
+        assertEquals(listOf("epic:hades"), kept)
+        compose.onNodeWithText(context.getString(R.string.hidden_one, "Hades"), ignoreCase = true).assertExists()
+        val hidden = s.copy(settings = s.settings.copy(hidden = kept))
+        assertEquals(listOf("epic:tunic"), Rules.pending(hidden, now).map { it.key })
+        assertEquals("un geste explicite reste possible", 2, Rules.pending(hidden, now, force = setOf("epic:hades")).size)
     }
 }

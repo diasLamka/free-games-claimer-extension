@@ -628,7 +628,10 @@
     <string name="notif_update_done">Auf %1$s aktualisiert</string>
     <string name="notif_update_done_text">Die App ist aktuell.</string>
     <string name="whats_new">Was ist neu?</string>
-    <string name="whats_new_text">• Hol ein Spiel direkt von der Startseite – oder alle auf einmal.\n• Die Ersteinrichtung passt jetzt auf einen Bildschirm.</string>
+    <string name="whats_new_text">• Kürzere Texte und Startseite: Spiele erscheinen früher.\n• „Nichts für mich“: Spiel ausblenden.\n• Tagesübersicht unter deiner Summe.</string>
+    <string name="hidden_one">Ausgeblendet: %1$s</string>
+    <string name="hidden_restore">Wieder anzeigen (%1$d)</string>
+    <string name="today_line">Heute: %1$d geholt, %2$d für dich</string>
     <string name="update_section">Update</string>
     <string name="update_install">Auf %1$s aktualisieren</string>
     <string name="update_downloading">Lade herunter… %1$d %%</string>

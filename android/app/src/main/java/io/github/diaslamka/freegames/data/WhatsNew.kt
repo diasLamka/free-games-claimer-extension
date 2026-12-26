@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 object WhatsNew {
     /** La version que decrit `R.string.whats_new_text` : pour une autre, on annonce la mise a jour sans nouveautes perimees. */
-    const val VERSION = "1.60.0"
+    const val VERSION = "1.61.0"
 
     private const val KEY_VERSION = "version"
     private const val KEY_UNREAD = "nouveautes"

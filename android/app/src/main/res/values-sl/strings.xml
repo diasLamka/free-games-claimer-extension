@@ -628,7 +628,10 @@
     <string name="notif_update_done">Posodobljeno na %1$s</string>
     <string name="notif_update_done_text">Aplikacija je posodobljena.</string>
     <string name="whats_new">Kaj je novega?</string>
-    <string name="whats_new_text">• Prevzemi igro kar z začetnega zaslona ali vse hkrati.\n• Prva nastavitev se prilega enemu zaslonu.</string>
+    <string name="whats_new_text">• Krajši začetni zaslon in krajša besedila: igre se pokažejo prej.\n• »Ni zame«: odloži igro.\n• Povzetek dneva pod vsoto.</string>
+    <string name="hidden_one">Skrito: %1$s</string>
+    <string name="hidden_restore">Pokaži skrite (%1$d)</string>
+    <string name="today_line">Danes: %1$d prevzetih, %2$d zate</string>
     <string name="update_section">Posodobitev</string>
     <string name="update_install">Posodobi na %1$s</string>
     <string name="update_downloading">Prenašanje … %1$d %%</string>

@@ -149,6 +149,8 @@ object Rules {
         s.offers.values
             .filter { it.isOpen(now) && claimable(it, s.settings) }
             .filter { claimedEntry(it, s.library) == null && !ownedOnSteam(it, s) && !inDeja(it, s) }
+            // « Pas pour moi » : jamais pris tout seul ; un geste explicite reste possible.
+            .filter { it.key in force || it.key !in s.settings.hidden }
             .filter { it.key in force || Facts.skipReason(it, s) == null }
             .filter { o ->
                 if (o.key in force) return@filter true

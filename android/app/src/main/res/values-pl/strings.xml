@@ -628,7 +628,10 @@
     <string name="notif_update_done">Zaktualizowano do %1$s</string>
     <string name="notif_update_done_text">Aplikacja jest aktualna.</string>
     <string name="whats_new">Co nowego?</string>
-    <string name="whats_new_text">• Odbierz grę prosto z ekranu głównego albo wszystkie naraz.\n• Pierwsza konfiguracja mieści się na jednym ekranie.</string>
+    <string name="whats_new_text">• Krótszy ekran główny i teksty: gry widać szybciej.\n• „Nie dla mnie”: odłóż grę.\n• Podsumowanie dnia pod sumą.</string>
+    <string name="hidden_one">Ukryto: %1$s</string>
+    <string name="hidden_restore">Pokaż ukryte (%1$d)</string>
+    <string name="today_line">Dziś: %1$d odebrane, %2$d dla ciebie</string>
     <string name="update_section">Aktualizacja</string>
     <string name="update_install">Zaktualizuj do %1$s</string>
     <string name="update_downloading">Pobieranie… %1$d %%</string>

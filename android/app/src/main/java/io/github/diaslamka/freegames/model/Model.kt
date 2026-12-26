@@ -351,6 +351,8 @@ data class Settings(
      */
     val welcomeSeen: Boolean = false,
     val welcomeClosed: Boolean = false,
+    /** « Pas pour moi » (1.61.0) : des offres retirees de l'accueil et jamais prises toutes seules. */
+    val hidden: List<String> = emptyList(),
 )
 
 /** Les trois facons de poser les jeux sur l'accueil (1.25.0). */

@@ -628,7 +628,10 @@
     <string name="notif_update_done">Mise à jour %1$s installée</string>
     <string name="notif_update_done_text">L’appli est à jour.</string>
     <string name="whats_new">Quoi de neuf ?</string>
-    <string name="whats_new_text">• Récupère un jeu directement depuis l’accueil, ou tous d’un coup.\n• La première mise en route tient sur un écran.</string>
+    <string name="whats_new_text">• Accueil et textes plus courts : les jeux arrivent plus vite à l’écran.\n• « Pas pour moi » : range un jeu.\n• Le résumé du jour sous ton total.</string>
+    <string name="hidden_one">Masqué : %1$s</string>
+    <string name="hidden_restore">Réafficher (%1$d)</string>
+    <string name="today_line">Aujourd’hui : %1$d pris, %2$d pour toi</string>
     <string name="update_section">Mise à jour</string>
     <string name="update_install">Mettre à jour (%1$s)</string>
     <string name="update_downloading">Téléchargement… %1$d %%</string>

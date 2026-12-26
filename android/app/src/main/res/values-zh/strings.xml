@@ -628,7 +628,10 @@
     <string name="notif_update_done">已更新到 %1$s</string>
     <string name="notif_update_done_text">应用已是最新版本。</string>
     <string name="whats_new">有什么新内容？</string>
-    <string name="whats_new_text">• 直接在首页领取游戏，或一次领取全部。\n• 首次设置现在一屏即可看完。</string>
+    <string name="whats_new_text">• 首页和文字更简短：游戏更早出现。\n• “不适合我”：收起某款游戏。\n• 总额下方显示今日摘要。</string>
+    <string name="hidden_one">已隐藏：%1$s</string>
+    <string name="hidden_restore">显示已隐藏（%1$d）</string>
+    <string name="today_line">今天：已领 %1$d，待你处理 %2$d</string>
     <string name="update_section">更新</string>
     <string name="update_install">更新到 %1$s</string>
     <string name="update_downloading">正在下载… %1$d %%</string>

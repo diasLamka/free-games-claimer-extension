@@ -57,7 +57,7 @@ class FreeNowWidget : AppWidgetProvider() {
             .filter { o ->
                 o.isOpen(now) && o.keepable != false && o.store != Stores.UNKNOWN &&
                     !(o.source == GamerPowerSource.NAME && o.isExtra) &&
-                    Rules.claimedEntry(o, s.library) == null && !Rules.ownedOnSteam(o, s)
+                    Rules.claimedEntry(o, s.library) == null && !Rules.ownedOnSteam(o, s) && o.key !in s.settings.hidden
             }
             .sortedWith(compareBy<Offer> { it.end ?: Long.MAX_VALUE }.thenBy { it.shownTitle })
 

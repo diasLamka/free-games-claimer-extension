@@ -4,6 +4,17 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.61.0 -- 2026-12-26
+
+**Des textes deux fois plus courts, un accueil plus compact, et « Pas pour moi »**
+
+- **Textes** : les longues explications sont raccourcies d'environ moitie dans les 17 langues ; celles qui repetaient leur titre, et les lignes « Controle du compte » de Sante, sont retirees.
+- **Accueil** : la valeur recuperee tient en une ligne, avec le resume du jour (« 1 pris, 0 pour toi », qui mene a Recup). Les jeux deja a toi passent en bas de la liste.
+- **Pas pour moi** : une croix sur la grande tuile, un appui long en grille et en liste. Le jeu quitte l'accueil et le widget, et n'est plus pris tout seul ; « Annuler » juste apres, « Reafficher » en bas de la liste.
+- **Sante** : l'etat et les comptes d'abord ; passages, diagnostic et essai derriere un titre qui s'ouvre.
+- **Corrige** : « Tout recuperer » avec un magasin choisi ne prend plus que les jeux affiches. Deux tests de captures perimes remis a jour.
+- Pas encore vu sur un vrai telephone.
+
 ## Appli 1.60.0 -- 2026-12-26
 
 **Prendre un jeu d'ou on le voit, et une premiere mise en route qui tient sur une page**

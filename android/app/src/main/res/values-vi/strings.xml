@@ -628,7 +628,10 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Nhận trò chơi ngay từ màn hình chính, hoặc nhận tất cả cùng lúc.\n• Thiết lập lần đầu giờ vừa trên một màn hình.</string>
+    <string name="whats_new_text">• Màn hình chính và chữ ngắn hơn: trò chơi hiện sớm hơn.\n• «Không dành cho tôi»: cất một trò chơi.\n• Tóm tắt trong ngày dưới tổng.</string>
+    <string name="hidden_one">Đã ẩn: %1$s</string>
+    <string name="hidden_restore">Hiện mục ẩn (%1$d)</string>
+    <string name="today_line">Hôm nay: nhận %1$d, %2$d chờ bạn</string>
     <string name="update_section">Cập nhật</string>
     <string name="update_install">Cập nhật lên %1$s</string>
     <string name="update_downloading">Đang tải… %1$d %%</string>

@@ -628,7 +628,10 @@
     <string name="notif_update_done">Обновлено до %1$s</string>
     <string name="notif_update_done_text">Приложение обновлено.</string>
     <string name="whats_new">Что нового?</string>
-    <string name="whats_new_text">• Забирайте игру прямо с главного экрана или все сразу.\n• Первая настройка помещается на одном экране.</string>
+    <string name="whats_new_text">• Главный экран и тексты короче: игры видны раньше.\n• «Не для меня»: уберите игру.\n• Сводка дня под общей суммой.</string>
+    <string name="hidden_one">Скрыто: %1$s</string>
+    <string name="hidden_restore">Показать скрытые (%1$d)</string>
+    <string name="today_line">Сегодня: получено %1$d, за вами %2$d</string>
     <string name="update_section">Обновление</string>
     <string name="update_install">Обновить до %1$s</string>
     <string name="update_downloading">Загрузка… %1$d %%</string>

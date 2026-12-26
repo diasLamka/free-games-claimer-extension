@@ -628,7 +628,10 @@
     <string name="notif_update_done">Actualizada a %1$s</string>
     <string name="notif_update_done_text">La app está al día.</string>
     <string name="whats_new">¿Qué hay de nuevo?</string>
-    <string name="whats_new_text">• Reclama un juego desde el inicio, o todos a la vez.\n• La configuración inicial cabe en una pantalla.</string>
+    <string name="whats_new_text">• Inicio y textos más cortos: los juegos aparecen antes.\n• «No es para mí»: aparta un juego.\n• Resumen del día debajo de tu total.</string>
+    <string name="hidden_one">Oculto: %1$s</string>
+    <string name="hidden_restore">Mostrar ocultos (%1$d)</string>
+    <string name="today_line">Hoy: %1$d reclamados, %2$d para ti</string>
     <string name="update_section">Actualización</string>
     <string name="update_install">Actualizar a %1$s</string>
     <string name="update_downloading">Descargando… %1$d %%</string>

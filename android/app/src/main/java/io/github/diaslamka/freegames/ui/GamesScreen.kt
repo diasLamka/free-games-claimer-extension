@@ -109,6 +109,7 @@ private fun gamesView(state: AppState, now: Long, filter: String?, query: String
     fun keep(o: Offer) = (filter == null || o.store == filter) && (q.isEmpty() || o.normalisedTitle.contains(q))
     val open = state.offers.values.filter { it.isOpen(now) && it.keepable != false }
     val pc = open.filter { it.store in PC && !(it.source == GamerPowerSource.NAME && it.isExtra) }
+        .filter { it.key !in state.settings.hidden }
         // Les DLC, et ce qui demande un jeu de base qu'on n'a pas : au choix (1.33.0).
         .filter { state.settings.showDlc || !it.isExtra }
         .filter { state.settings.showNeedsBase || !Rules.needsBase(it, state) }
@@ -141,6 +142,10 @@ fun GamesScreen(
     onHelpDismiss: (String) -> Unit = {},
     /** Choisir comment les jeux sont poses (1.25.0) : « cards », « list » ou « grid ». */
     onTiles: (String) -> Unit = {},
+    /** « Pas pour moi » : la liste complete des offres rangees. */
+    onHidden: (List<String>) -> Unit = {},
+    /** La ligne du jour mene a l'onglet Recup. */
+    onRecovery: () -> Unit = {},
     /** Le parcours d'accueil (1.51.0) : ouvrir la connexion d'un magasin, et fermer le parcours. */
     onLogin: (String) -> Unit = {},
     onWelcomeClose: () -> Unit = {},
@@ -175,6 +180,16 @@ fun GamesScreen(
     // « takeable » : ce qu'un appui sur la tuile peut prendre (un essai rate compris).
     val takeable = remember(state, now) { Rules.pending(state, now, force = state.offers.keys, anyDelay = true).mapTo(mutableSetOf()) { it.key } }
     val pull = rememberPullToRefreshState()
+    var justHidden by rememberSaveable { mutableStateOf<String?>(null) }
+    // Seules les offres encore ouvertes comptent : les cles perimees sont oubliees a la prochaine mise a l'ecart.
+    val hiddenNow = state.settings.hidden.filter { state.offers[it]?.isOpen(now) == true }
+    fun hide(o: Offer) {
+        justHidden = o.shownTitle
+        onHidden(hiddenNow + o.key)
+    }
+    val midnight = remember(now) { java.util.Calendar.getInstance().apply { timeInMillis = now; set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0) }.timeInMillis }
+    val claimedToday = state.library.values.count { (it.ts ?: 0) >= midnight }
+    val needYou = remember(state, now) { io.github.diaslamka.freegames.data.Recovery.plan(state, now).needsYou.size }
     // Les billets deja la descendent du meme pas que celui qui sort ; rien si le telephone coupe les animations.
     val moves = remember { android.animation.ValueAnimator.areAnimatorsEnabled() }
     val pc = view.pc
@@ -227,7 +242,8 @@ fun GamesScreen(
                     val cur = Countries.of(state.settings.country).currency
                     // En devise de base quand un taux sert (1.47.0) : plus de « 123 $ » parce que GamerPower ecrit en dollars.
                     val total = io.github.diaslamka.freegames.data.Rates.showTotal(state.library.values.map { it.worth }, state.rates, cur, System.currentTimeMillis())
-                    ValueStrip(total ?: Money.format(0.0, cur), state.library.size, stringResource(R.string.hero_caption))
+                    ValueStrip(total ?: Money.format(0.0, cur), state.library.size, stringResource(R.string.hero_caption),
+                        if (claimedToday > 0 || needYou > 0) stringResource(R.string.today_line, claimedToday, needYou) else null, onRecovery)
                 }
                 val next = pc.filter { it.end != null && it.end > now && it.end - now < 8 * 86_400_000L && Rules.claimedEntry(it, state.library) == null }.minByOrNull { it.end!! }
                 if (next != null) item("timecode", span = full) {
@@ -286,17 +302,25 @@ fun GamesScreen(
                         style = MaterialTheme.typography.bodyMedium, color = b.ink,
                     )
                 }
+                justHidden?.let { title ->
+                    item("hidden-undo", span = full) {
+                        Notice(stringResource(R.string.hidden_one, title), b.ink, Modifier.padding(end = 6.dp), inverted = true) {
+                            BrutButton(stringResource(R.string.cancel), { justHidden = null; onHidden(hiddenNow.dropLast(1)) })
+                        }
+                    }
+                }
                 itemsIndexed(pc, key = { _, o -> "o:" + o.key }) { i, o ->
                     val place = if (moves) Modifier.animateItem(fadeInSpec = null, placementSpec = PaperSpec, fadeOutSpec = null) else Modifier
                     val take: (() -> Unit)? = if (o.key in takeable) ({ onClaim(setOf(o.key)) }) else null
+                    val drop: (() -> Unit)? = if (Rules.claimedEntry(o, state.library) == null) ({ hide(o) }) else null
                     when (tiles) {
-                        Tiles.GRID -> OfferTile(o, state, now, onOpen, place, take, claiming)
-                        Tiles.LIST -> OfferRow(o, state, now, onOpen, place, take, claiming)
+                        Tiles.GRID -> OfferTile(o, state, now, onOpen, place, take, claiming, drop)
+                        Tiles.LIST -> OfferRow(o, state, now, onOpen, place, take, claiming, drop)
                         // L'asymetrie voulue : en colonne unique, une carte sur deux decalee de l'autre cote ; en grille, les colonnes font l'asymetrie.
                         else -> OfferCard(
                             o, state, now, onOpen,
                             modifier = place.then(if (cols > 1) Modifier else if (i % 2 == 0) Modifier.padding(end = 20.dp) else Modifier.padding(start = 20.dp)),
-                            onClaim = take, claiming = claiming,
+                            onClaim = take, claiming = claiming, onHide = drop,
                         )
                     }
                 }
@@ -315,6 +339,9 @@ fun GamesScreen(
                 if (others.isNotEmpty()) {
                     item("oth-h", span = full) { SectionHeader(stringResource(R.string.section_others), others.size, openOthers, { openOthers = !openOthers }) }
                     if (openOthers) itemsIndexed(others, key = { _, o -> "g:" + o.key }) { _, o -> CompactRow(o, now, Stores.LABELS[o.store] ?: o.platforms.orEmpty(), onOpen) }
+                }
+                if (hiddenNow.isNotEmpty()) item("hidden-restore", span = full) {
+                    BrutButton(stringResource(R.string.hidden_restore, hiddenNow.size), { justHidden = null; onHidden(emptyList()) }, primary = false)
                 }
                 item("status", span = full) { SourcesLine(state, now) }
             }
@@ -422,21 +449,26 @@ private fun CompactRow(o: Offer, now: Long, hint: String, onOpen: (String) -> Un
 
 /** La valeur recuperee en une ligne (1.61.0) : le grand bloc poussait le premier jeu hors de l'ecran. Le detail est dans Butin. */
 @Composable
-private fun ValueStrip(value: String, count: Int, caption: String) {
+private fun ValueStrip(value: String, count: Int, caption: String, today: String?, onToday: () -> Unit) {
     val b = LocalBrut.current
     val fill = if (b.dark) b.accent else Color.Black
     val ink = if (b.dark) Color.Black else b.accent
+    val plain = if (b.dark) Color.Black else Color.White
     val games = pluralStringResource(R.plurals.games_count, count, count)
-    Row(
+    Column(
         Modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp).brut(fill, shadow = if (b.dark) Color.White else b.accent, offset = 5.dp)
-            .padding(horizontal = 12.dp, vertical = 6.dp).clearAndSetSemantics { contentDescription = "$caption : $value, $games" },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            // Le resume du jour mene a Recup, ou est ce qui attend un geste.
+            .then(if (today != null) Modifier.clickableNoRipple { onToday() } else Modifier)
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .clearAndSetSemantics { contentDescription = listOfNotNull("$caption : $value, $games", today).joinToString(". ") },
     ) {
-        BasicText(
-            value, maxLines = 1, style = MaterialTheme.typography.titleLarge.copy(fontFamily = Display, color = ink),
-            autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = 24.sp), modifier = Modifier.weight(1f).flipOnGrowth(count),
-        )
-        Text(games.uppercase(), style = MaterialTheme.typography.labelLarge, color = if (b.dark) Color.Black else Color.White)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            BasicText(
+                value, maxLines = 1, style = MaterialTheme.typography.titleLarge.copy(fontFamily = Display, color = ink),
+                autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = 24.sp), modifier = Modifier.weight(1f).flipOnGrowth(count),
+            )
+            Text(games.uppercase(), style = MaterialTheme.typography.labelLarge, color = plain)
+        }
+        if (today != null) Text("> $today", style = MaterialTheme.typography.labelSmall, color = plain)
     }
 }
