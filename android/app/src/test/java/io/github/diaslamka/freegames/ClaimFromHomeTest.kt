@@ -69,4 +69,13 @@ class ClaimFromHomeTest {
         show(state(offer("hades", "Hades"), library = mapOf("epic:hades" to entry)))
         compose.onNodeWithText(button).assertDoesNotExist()
     }
+
+    @Test
+    fun withAStoreChosenTakeThemAllStaysOnThatStore() {
+        val gog = offer("bounty", "Bounty").copy(key = "gog:bounty", store = Stores.GOG, storeId = "bounty", source = "gog")
+        show(state(offer("hades", "Hades"), offer("tunic", "Tunic"), gog))
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription(Stores.label(Stores.EPIC)) and androidx.compose.ui.test.hasClickAction())[0].performClick()
+        compose.onNodeWithText("$all (2)").performClick()
+        assertEquals(listOf(setOf("epic:hades", "epic:tunic")), asked)
+    }
 }

@@ -91,7 +91,7 @@ import java.util.Locale
 @Config(sdk = [35], qualifiers = "fr-rFR-w400dp-h880dp-night-xxhdpi", application = android.app.Application::class)
 class ScreenshotTest {
     /** Toutes les sections des Reglages ouvertes : pour photographier ce qu'elles contiennent. */
-    private val TOUT_OUVERT = listOf(SECTION_ACCOUNTS, SECTION_CLAIMING, SECTION_WATCH, SECTION_RELAY, SECTION_FAMILY, SECTION_DATA, SECTION_ABOUT)
+    private val TOUT_OUVERT = listOf(SECTION_ACCOUNTS, SECTION_CLAIMING, SECTION_WATCH, SECTION_RELAY, SECTION_FAMILY, SECTION_DATA, SECTION_ABOUT, io.github.diaslamka.freegames.ui.SECTION_NOTIFY, io.github.diaslamka.freegames.ui.SECTION_DISPLAY)
 
     @get:Rule
     val compose = createComposeRule()
@@ -241,7 +241,7 @@ class ScreenshotTest {
     }
 
     @Test
-    fun reglagesConfidentialite() = shoot("C-reglages-confidentialite", Accent.JAUNE, dark = true, tabs = 3, scrollTo = "désinstaller") {
+    fun reglagesConfidentialite() = shoot("C-reglages-confidentialite", Accent.JAUNE, dark = true, tabs = 3, scrollTo = "IsThereAnyDeal et n’est jamais") {
         SettingsScreen(paired, now, onLogin = {}, onSettings = {}, onImport = {}, onExport = {}, onClearSessions = {}, onCheckNow = {}, open = TOUT_OUVERT)
     }
 

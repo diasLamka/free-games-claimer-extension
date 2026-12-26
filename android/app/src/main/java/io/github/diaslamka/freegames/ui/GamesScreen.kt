@@ -276,7 +276,9 @@ fun GamesScreen(
                 // Deux jeux prenables ou plus : tout d'un coup, sans quitter l'accueil (1.60.0).
                 val ready = pc.count { o -> pending.any { it.key == o.key } }
                 if (ready >= 2) item("claim-all", span = full) {
-                    BrutButton(stringResource(R.string.rec_claim_all) + " ($ready)", { onClaim(emptySet()) }, Modifier.fillMaxWidth(), enabled = !claiming, icon = Icons.Rounded.Download)
+                    // Un magasin choisi ou une recherche : « tout » veut dire ce qui est a l'ecran, pas les autres magasins.
+                    val shown = if (filter == null && query.isBlank()) emptySet() else pc.map { it.key }.filterTo(mutableSetOf()) { k -> pending.any { it.key == k } }
+                    BrutButton(stringResource(R.string.rec_claim_all) + " ($ready)", { onClaim(shown) }, Modifier.fillMaxWidth(), enabled = !claiming, icon = Icons.Rounded.Download)
                 }
                 if (pc.isEmpty()) item("free-empty", span = full) {
                     Text(
