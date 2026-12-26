@@ -281,3 +281,17 @@ test('code non affiche : jamais « pris », retente plus tard', async () => {
   assert.equal(o.state, STATES.QUEUED);
   assert.ok(o.nextAttemptAt > T);
 });
+
+/* « Tout reclamer » avec une puce de magasin choisie (2.143.0) : les autres magasins ne sont pas touches. */
+test('tout reclamer avec un magasin choisi ne touche pas aux autres', async () => {
+  const { chrome } = fakeChrome();
+  const epic = offre('a');
+  const gog = offre('g', { source: 'gog', store: STORES.GOG, catalogKey: 'gog:g', url: 'https://www.gog.com/game/g' });
+  await chrome.storage.local.set({ 'veille:offres': cat(epic, gog) });
+  const ouverts = [];
+  await claimAllNow({
+    chrome, now: T, claimableStores: SUPPORTES, onlyStore: STORES.GOG,
+    claim: async (o) => { ouverts.push(o.catalogKey); return { verdict: VERDICTS.CLAIMED }; },
+  });
+  assert.deepEqual(ouverts, ['gog:g']);
+});

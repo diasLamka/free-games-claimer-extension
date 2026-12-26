@@ -31,7 +31,7 @@ import { band24h, isTrustworthy } from '../watch/schedule/prediction.js';
 import { claimableStoresFor } from '../watch/sources/index.js';
 import { DEFAULT_SETTINGS } from '../watch/storage.js';
 
-import { KEY_LIBRARY, ownedTitles, ownedKeys } from '../watch/library.js';
+import { ACQUIRED, KEY_LIBRARY, ownedTitles, ownedKeys } from '../watch/library.js';
 import { KEY_COLLECTION, offerStoreKeys, ownedStoreKeys } from '../watch/collection.js';
 import { readPage, scanGames, classify, knownTitles } from '../watch/page-scan.js';
 import { factLines } from '../watch/lookup.js';
@@ -1385,6 +1385,12 @@ function renderGames(all, behaviour) {
   /* --- ce qui vous attend --- */
 
   const bloques = waitingOnYou(rows);
+  // Le resume du jour (2.143.0) : seulement quand il y a quelque chose a dire.
+  const minuit = new Date(now).setHours(0, 0, 0, 0);
+  const prisAujourdhui = Object.values(library).filter((e) => e && ACQUIRED.includes(e.status) && e.ts >= minuit).length;
+  const today = document.getElementById('today');
+  today.hidden = !prisAujourdhui && !bloques.length;
+  today.textContent = today.hidden ? '' : t('todayLine', String(prisAujourdhui), String(bloques.length));
   const laneSection = document.getElementById('waiting-section');
   const lane = document.getElementById('waiting');
   lane.textContent = '';
@@ -3732,10 +3738,10 @@ document.getElementById('undo-do').addEventListener('click', async () => {
 
 /* --- claim all */
 
-async function runClaimAll(button) {
+async function runClaimAll(button, store = null) {
   button.disabled = true;
   try {
-    const answer = await withWorking(() => tell('fgc-claim-all'), { immediate: true });
+    const answer = await withWorking(() => tell('fgc-claim-all', store ? { store } : {}), { immediate: true });
     if (answer && typeof answer.claimed === 'number') {
       say(t('claimAllDone', String(answer.claimed), String(answer.left || 0)));
     }
@@ -3744,7 +3750,8 @@ async function runClaimAll(button) {
     await load();
   }
 }
-document.getElementById('claim-all').addEventListener('click', (e) => runClaimAll(e.currentTarget));
+// La puce de magasin choisie borne « Tout reclamer » (le guide d'accueil, lui, prend tout).
+document.getElementById('claim-all').addEventListener('click', (e) => runClaimAll(e.currentTarget, storeFilter === ALL ? null : storeFilter));
 
 /* --- filters and behaviour */
 

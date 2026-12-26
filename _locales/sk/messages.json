@@ -60,7 +60,7 @@
     "message": "Začať odznova"
   },
   "resetLogHint": {
-    "message": "Vymaže tento zoznam. Znova sa zostaví pri vašej ďalšej návšteve každého obchodu: hry, ktoré už máte, sa vrátia ako „už získané“, nie ako zlyhania."
+    "message": "Vymaže tento zoznam. Znova sa zostaví pri vašej ďalšej návšteve každého obchodu."
   },
   "undoResetLog": {
     "message": "Zoznam bol vymazaný. Znova sa zostaví pri ďalšej návšteve obchodu."
@@ -378,7 +378,7 @@
     "message": "Krajina obchodu"
   },
   "countryHint": {
-    "message": "Epic ukazuje ceny a dátumy pre túto krajinu. GOG a GamerPower neprijímajú parameter krajiny, takže toto nastavenie ich nemení. Zobrazená mena sleduje tento výber."
+    "message": "Epic ukazuje ceny a dátumy pre túto krajinu."
   },
   "hideOwnedLabel": {
     "message": "Skryť hry, ktoré už mám"
@@ -396,7 +396,7 @@
     "message": "Kalendár (.ics)"
   },
   "exportIcsHint": {
-    "message": "Konce ponúk, pripravované ponuky a kódy na uplatnenie pre kalendár vo vašom telefóne. Exportujte znova, aby ste videli neskoršie ponuky: už importované pripomienky sa aktualizujú, nezdvojujú."
+    "message": "Konce ponúk, pripravované ponuky a kódy na uplatnenie pre kalendár vo vašom telefóne."
   },
   "phoneLabel": {
     "message": "Upozornenia na telefón (ntfy, Discord, Telegram)"
@@ -426,7 +426,7 @@
     "message": "Prístupový token (súkromný server)"
   },
   "phoneSecretHint": {
-    "message": "Na ntfy.sh si vaše upozornenia môže prečítať každý, kto pozná názov témy: nech je dlhý a tajný. Žiadny kód na uplatnenie sa nikdy neodosiela."
+    "message": "Na ntfy.sh si vaše upozornenia môže prečítať každý, kto pozná názov témy: nech je dlhý a tajný."
   },
   "phoneInvalid": {
     "message": "Neplatná adresa: použite https://server/téma"
@@ -510,7 +510,7 @@
     "message": "Aktualizovať teraz"
   },
   "updateHint": {
-    "message": "Stiahne najnovšiu verziu z GitHubu do vášho priečinka a potom rozšírenie znova načíta — bez čakania na hodinovú aktualizáciu. Vyžaduje pomocníka nainštalovaného príkazom tools\\maj-auto.ps1 -Installer."
+    "message": "Vyžaduje pomocníka nainštalovaného príkazom tools\\maj-auto.ps1 -Installer."
   },
   "updateWorking": {
     "message": "Aktualizujem…"
@@ -975,7 +975,7 @@
     "message": "Import zlyhal: $1"
   },
   "backupHint": {
-    "message": "Záloha obsahuje všetko, čo sa samo nezostaví: získané hry, ich históriu, kódy, zoznamy želaní, zbierku, naučené štítky, nastavenia. Obnovenie zlučuje: nič, čo tu už je, sa nestratí. Upozornenie na telefón sa neukladá, pretože jeho adresa je tajná."
+    "message": "Záloha obsahuje všetko, čo sa samo nezostaví."
   },
   "shortcutsTitle": {
     "message": "Klávesové skratky"
@@ -1317,19 +1317,19 @@
     "message": "žiadne"
   },
   "minScoreHint": {
-    "message": "Hra s hodnotením pod touto hranicou sa nezískava sama, ale zostáva v zozname s dôvodom a dá sa získať jedným ťuknutím. Pri menej než 20 recenziách sa hodnotenie nepočíta."
+    "message": "Hra s hodnotením pod touto hranicou sa nezískava sama, ale zostáva v zozname s dôvodom a dá sa získať jedným ťuknutím."
   },
   "skipAdultLabel": {
     "message": "Vynechať obsah pre dospelých"
   },
   "skipAdultHint": {
-    "message": "Sexuálny obsah len pre dospelých alebo častú nahotu, podľa údajov na stránke Steam. Hra, o ktorej Steam nič nehovorí, sa nikdy nevynecháva."
+    "message": "Sexuálny obsah len pre dospelých alebo častú nahotu, podľa údajov na stránke Steam."
   },
   "skipAiLabel": {
     "message": "Vynechať hry s deklarovanou generatívnou AI"
   },
   "skipAiHint": {
-    "message": "Vyhlásenie Steamu o obsahu vytvorenom AI, načítané zo stránky hry (jedna stránka na hru, najviac raz za mesiac). Hra, ktorej stránku sa nepodarilo načítať, sa nikdy nevynecháva."
+    "message": "Vyhlásenie Steamu o obsahu vytvorenom AI, načítané zo stránky hry."
   },
   "skipTagsLabel": {
     "message": "Štítky, ktorým sa vyhnúť"
@@ -1425,7 +1425,7 @@
     "message": "Denník sledovania"
   },
   "journalSub": {
-    "message": "Posledných 500 vecí, ktoré sledovanie urobilo, uchovaných aj po reštartoch. Service worker si so sebou odnáša konzolu, keď sa zastaví, takže toto je jediná stopa, ktorá prežije noc."
+    "message": "Posledných 500 vecí, ktoré sledovanie urobilo, uchovaných aj po reštartoch."
   },
   "journalInfo": {
     "message": "info"
@@ -1566,7 +1566,7 @@
     "message": "Videné"
   },
   "canaryHint": {
-    "message": "Tento obchod pravdepodobne zmenil svoju stránku. Získavanie sa opakuje s rastúcou pauzou; správa vyššie uvádza, čo nástroj nenašiel."
+    "message": "Tento obchod pravdepodobne zmenil svoju stránku. Získavanie sa opakuje s rastúcou pauzou."
   },
   "teachAsk": {
     "message": "Na ktoré tlačidlo sa malo kliknúť?"
@@ -1596,7 +1596,7 @@
     "message": "Rozpoznávať moje získané hry na mojich ďalších počítačoch"
   },
   "syncLibraryHint": {
-    "message": "Skopíruje názov a obchod každej získanej hry do účtu vášho prehliadača, aby iný počítač znova neotváral to, čo už je získané. Zapnite to na každom počítači; vypnutie kópiu odstráni."
+    "message": "Skopíruje názov a obchod každej získanej hry do účtu vášho prehliadača, aby iný počítač znova neotváral to, čo už je získané."
   },
   "syncLibraryState": {
     "message": "Hier zdieľaných s vašimi ďalšími počítačmi: $1"
@@ -1614,7 +1614,7 @@
     "message": "Záložné sledovanie"
   },
   "sentinelSub": {
-    "message": "Jeden alebo viac zdrojov vyhľadávania trikrát po sebe zlyhalo. Kým je táto karta otvorená, opakuje ich na spoľahlivých hodinách — čo sledovanie na pozadí nedokáže, lebo po troch zlyhaniach sa zdroj uspí na hodiny. Zatvorte kartu a všetko sa vráti do normálu."
+    "message": "Jeden alebo viac zdrojov vyhľadávania trikrát po sebe zlyhalo."
   },
   "sentinelWhy": {
     "message": "Prečo je táto karta otvorená"
@@ -1623,7 +1623,7 @@
     "message": "Čo robí sledovanie"
   },
   "sentinelNote": {
-    "message": "Toto sa nikdy nestane predvoleným režimom. Nič tu nepozastavuje bežné sledovanie a zatvorenie karty — alebo celého prehliadača — nezanechá nič, čo by bolo treba upratať."
+    "message": "Toto sa nikdy nestane predvoleným režimom."
   },
   "sentinelTryNow": {
     "message": "Skúsiť teraz"
@@ -1674,7 +1674,7 @@
     "message": "Moja zbierka"
   },
   "collectionSub": {
-    "message": "Všetko, čo vlastníte v Steame, GOG a Epicu, čítané vašou vlastnou reláciou a len na čítanie, plus to, čo získalo rozšírenie. Nič neopúšťa váš prehliadač a nič sa nečíta, kým o to nepožiadate."
+    "message": "Nič neopúšťa váš prehliadač a nič sa nečíta, kým o to nepožiadate."
   },
   "collectionTitles": {
     "message": "Názvy"
@@ -1785,7 +1785,7 @@
     "message": "Žiadna hra nezodpovedá."
   },
   "collectionNote": {
-    "message": "Steam: vlastnené hry a ich verejné názvy. GOG: zoznam hier vášho účtu. Epic: história vašich objednávok vrátane bezplatných hier (DLC tam vyzerá ako hra). Názov nájdený v dvoch obchodoch sa páruje podľa mena: je to náznak, nie dôkaz, a nič ho nepoužíva na rozhodnutie o získaní. To, čo obchod hovorí, že vlastníte, však bráni opätovnému otvoreniu jeho ponuky: podľa presného identifikátora, nikdy podľa názvu."
+    "message": "Steam: vlastnené hry a ich verejné názvy. GOG: zoznam hier vášho účtu. Epic: história vašich objednávok vrátane bezplatných hier (DLC tam vyzerá ako hra)."
   },
   "mirrorRead": {
     "message": "Prečítať odohraný čas v Steame"
@@ -1866,7 +1866,7 @@
     "message": "Predvolene vypnuté: zmluva Steamu to zakazuje"
   },
   "steamAutoWarn": {
-    "message": "Predplatiteľská zmluva Steamu (oddiel 4.C) zakazuje skripty, ktoré komunikujú so Steamom, a Valve môže za to účet zrušiť bez upozornenia (4.D). Rozšírenie pridáva len ponuky, ktoré Steam sám označuje ako zadarmo navždy, jednu za cyklus a pomaly, no riziko zostáva úplné a týka sa celého vášho účtu Steam."
+    "message": "Predplatiteľská zmluva Steamu (oddiel 4.C) zakazuje skripty, ktoré komunikujú so Steamom, a Valve môže za to účet zrušiť bez upozornenia (4.D)."
   },
   "steamAutoAccept": {
     "message": "Aj tak zapnúť"
@@ -1920,7 +1920,7 @@
     "message": "Testujem..."
   },
   "dryRunHint": {
-    "message": "Otvorí na pozadí stránku bezplatnej hry z každého obchodu a skontroluje, že tam rozšírenie nájde správne tlačidlo. Nič sa neklikne."
+    "message": "Otvorí na pozadí stránku bezplatnej hry z každého obchodu a skontroluje. Nič sa neklikne."
   },
   "dryRunWhen": {
     "message": "testované $1"
@@ -2058,7 +2058,7 @@
     "message": "Skontrolovať bezplatné hry"
   },
   "shortcutsHint": {
-    "message": "Fungujú na ktorejkoľvek stránke prehliadača. Kontrola beží na pozadí: nové hry prídu ako upozornenia."
+    "message": "Fungujú na ktorejkoľvek stránke prehliadača."
   },
   "shortcutsEdit": {
     "message": "Zmeniť skratky"
@@ -2082,10 +2082,10 @@
     "message": "Chat: vaše číselné ID alebo @kanál"
   },
   "phoneSecretHintDiscord": {
-    "message": "Nastavenia kanála, Integrácie, Webhooky, Nový webhook, Kopírovať URL. Ktokoľvek, kto pozná adresu, môže písať do kanála: udržte ju v tajnosti. Žiadny kód na uplatnenie sa nikdy neodosiela."
+    "message": "Nastavenia kanála, Integrácie, Webhooky, Nový webhook, Kopírovať URL. Ktokoľvek, kto pozná adresu, môže písať do kanála: udržte ju v tajnosti."
   },
   "phoneSecretHintTelegram": {
-    "message": "Vytvorte bota cez @BotFather, pošlite mu jednu správu a potom zadajte svoje ID (poskytne ho @userinfobot). Token zostáva v tomto prehliadači. Žiadny kód na uplatnenie sa nikdy neodosiela."
+    "message": "Vytvorte bota cez @BotFather, pošlite mu jednu správu a potom zadajte svoje ID (poskytne ho @userinfobot). Token zostáva v tomto prehliadači."
   },
   "phoneInvalidDiscord": {
     "message": "Neplatná adresa: musí byť https://discord.com/api/webhooks/…"
@@ -2253,7 +2253,7 @@
     "message": "Hodnotenia Steamu"
   },
   "ratingsHint": {
-    "message": "Čo si myslia hráči Steamu, vedľa každej bezplatnej hry a v jej upozornení, so známkou „pasca alebo dobrá ponuka?“ (A až D) a jej dôvodmi. Číta sa zo store.steampowered.com, bez cookies."
+    "message": "Čo si myslia hráči Steamu. Číta sa zo store.steampowered.com, bez cookies."
   },
   "ctxWishMenu": {
     "message": "Upozorniť ma, keď bude táto hra zadarmo"
@@ -2373,19 +2373,19 @@
     "message": "Prepojenie s telefónom"
   },
   "relayIntro": {
-    "message": "Aplikácia pre Android a rozšírenie si navzájom hovoria, čo získavajú: ktoré je zapnuté, to hru získa, druhé ju už nikdy nezopakuje. Koncové šifrovanie cez ntfy — bez nášho servera."
+    "message": "Aplikácia pre Android a rozšírenie si navzájom hovoria, čo získavajú. Koncové šifrovanie cez ntfy — bez nášho servera."
   },
   "relayShareLabel": {
     "message": "Zdieľať priania a značky hier s druhým zariadením"
   },
   "relayShareHint": {
-    "message": "Vaše ručne zadané priania a značky hier (Vyskúšať, Hrám, Dohrané, Zahodené, Nie pre mňa) vás sprevádzajú medzi počítačom a telefónom, s koncovým šifrovaním. Poznámky a importované zoznamy zostávajú, kde sú. Zapnite to aj v aplikácii: zariadenie s vypnutou voľbou nič neodosiela a ignoruje, čo prichádza."
+    "message": "Vaše ručne zadané priania a značky hier vás sprevádzajú medzi počítačom a telefónom, s koncovým šifrovaním. Zapnite to aj v aplikácii."
   },
   "relayPair": {
     "message": "Spárovať môj telefón"
   },
   "relayScanHint": {
-    "message": "V aplikácii: Nastavenia → Prepojenie s PC → Skenovať. Nemáte použiteľnú kameru? Skopírujte kód a vložte ho do aplikácie."
+    "message": "V aplikácii: Nastavenia → Prepojenie s PC → Skenovať."
   },
   "relayQrLabel": {
     "message": "QR kód na spárovanie"
@@ -2610,7 +2610,7 @@
     "message": "Vaše želania"
   },
   "oddsHint": {
-    "message": "Šanca, že bude zadarmo: odhad podľa toho, čo rozšírenie videlo, vydavateľa a stránky Steamu. Nie je to sľub."
+    "message": "Šanca, že bude zadarmo. Nie je to sľub."
   },
   "oddsHigh": {
     "message": "Dobré šance"
@@ -2673,7 +2673,7 @@
     "message": "Dnes večer hrám…"
   },
   "tonightHint": {
-    "message": "Jedna hra z vašej kôpky nespustených, na čas, ktorý máte: vybraná podľa hodnotenia Steamu, formátu, ktorý jej dávajú hráči Steamu, a ak si o to povediete, podľa Steam Decku."
+    "message": "Jedna hra z vašej kôpky nespustených, na čas, ktorý máte."
   },
   "tonightTimeLabel": {
     "message": "Dnes večer mám"
@@ -2817,7 +2817,7 @@
     "message": "Váš vkus"
   },
   "tasteHint": {
-    "message": "Nachádza ponuky podobné hrám, ktoré máte radi (najviac hrané, dohrané, odložené), podľa štítkov hráčov Steamu. Číta sa bez cookies: len čísla hier."
+    "message": "Nachádza ponuky podobné hrám, ktoré máte radi, podľa štítkov hráčov Steamu. Číta sa bez cookies: len čísla hier."
   },
   "tgBtnGame": {
     "message": "Zobraziť hru"
@@ -2832,13 +2832,13 @@
     "message": "Múdre ticho"
   },
   "tasteQuietHint": {
-    "message": "Nová hra, ktorá nezodpovedá vášmu vkusu, počká na denný súhrn namiesto zvonenia. Vaše želania, druhé šance a to, čo zodpovedá vášmu vkusu, zvonia hneď; pri pochybnostiach zvoní. Vyžaduje „Váš vkus“."
+    "message": "Nová hra, ktorá nezodpovedá vášmu vkusu, počká na denný súhrn namiesto zvonenia."
   },
   "sessionAutoLabel": {
     "message": "Kontrolovať prihlásenia automaticky"
   },
   "sessionAutoHint": {
-    "message": "Každé 4 h, na pozadí. Pre Steam a Epic sa stránka účtu nakrátko otvorí v minimalizovanom okne: nič sa neklikne."
+    "message": "Každé 4 h, na pozadí. Pre Steam a Epic sa stránka účtu nakrátko otvorí v minimalizovanom okne."
   },
   "engNotifyLearned": {
     "message": "„$1“ sa naučilo v $2: získanie sa zopakuje."
@@ -2847,10 +2847,10 @@
     "message": "Ukážte mi tlačidlo"
   },
   "notifyTeachBody": {
-    "message": "Tlačidlo som nerozpoznal: stránka je otvorená. Raz naň kliknite alebo povedzte, že hru už vlastníte. Znova sa nespýtam."
+    "message": "Tlačidlo som nerozpoznal: stránka je otvorená. Raz naň kliknite alebo povedzte, že hru už vlastníte."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: nerozpoznal som tlačidlo, ktoré hru získa. Raz naň kliknite a zapamätám si ho — alebo mi povedzte, že hru už vlastníte alebo že už nie je zadarmo."
+    "message": "Free Games Claimer: nerozpoznal som tlačidlo, ktoré hru získa. Raz naň kliknite a zapamätám si ho."
   },
   "verdictTeach": {
     "message": "tlačidlo na ukázanie"
@@ -3072,7 +3072,7 @@
     "message": "Bot odpovedá na moje správy"
   },
   "phoneBotHint": {
-    "message": "Napíšte botovi „help“. Číta vaše správy každú minútu, kým je počítač zapnutý a prehliadač otvorený, a odpovedá len VÁM, v súkromnom chate. Nepoužívajte ho v skupine."
+    "message": "Napíšte botovi „help“. Nepoužívajte ho v skupine."
   },
   "phoneBotListening": {
     "message": "Bot počúva · posledné čítanie $1"
@@ -3090,7 +3090,7 @@
     "message": "Kniha získaní"
   },
   "ledgerHint": {
-    "message": "Záznam toho, čo rozšírenie získalo: každý riadok nesie odtlačok (SHA-256) predchádzajúceho, takže úprava alebo odstránenie riadka sa prejaví. Je to MOJ záznam, nie potvrdenka podpísaná obchodom: tretej strane nič nedokazuje. Odtlačok hlavy si poznačte inde, aby ste zachytili aj odstránenie posledných riadkov."
+    "message": "Záznam toho, čo rozšírenie získalo: každý riadok nesie odtlačok (SHA-256) predchádzajúceho, takže úprava alebo odstránenie riadka sa prejaví. Je to MOJ záznam, nie potvrdenka podpísaná obchodom: tretej strane nič nedokazuje."
   },
   "ledgerCount": {
     "message": "Riadkov: $1 · odtlačok hlavy $2"
@@ -3141,7 +3141,7 @@
     "message": "Sledovať moju knižnicu (raz za mesiac)"
   },
   "libWatchHint": {
-    "message": "Znova prečíta zbierku Steam, GOG a Epic, ktorú ste už importovali (vašou reláciou), a povie vám, ak získaná hra už v nej nie je: stiahnutie obchodom, vrátenie peňazí alebo iný názov, nedokážem povedať, ktoré. Dve čítania s odstupom dňa pred akýmkoľvek upozornením."
+    "message": "Znova prečíta zbierku Steam, GOG a Epic, ktorú ste už importovali, a povie vám, ak získaná hra už v nej nie je: stiahnutie obchodom, vrátenie peňazí alebo iný názov, nedokážem povedať, ktoré."
   },
   "libWatchState": {
     "message": "Posledné čítanie: $1 · ďalšie: $2"
@@ -3204,13 +3204,13 @@
     "message": "Posledné odoslanie zlyhalo, $1: $2"
   },
   "homeSecretHint": {
-    "message": "Adresa webhooku je tajomstvo: zvoľte dlhý identifikátor. Nikdy sa neodošle žiadny kód na uplatnenie ani údaje o účte. Príklady automatizácií: docs/home-assistant.md v repozitári."
+    "message": "Adresa webhooku je tajomstvo: zvoľte dlhý identifikátor."
   },
   "seasonsLabel": {
     "message": "Veľké sezóny: hra každý deň"
   },
   "seasonsHint": {
-    "message": "Počas dvoch týždňov koncoročného rozdávania Epic rozdáva hru každý deň v rovnakom čase. V týchto týždňoch sledovanie kontroluje obchod pri každom otvorení, nielen vo štvrtok. Dátumy sa dajú zmeniť; rok sa ignoruje."
+    "message": "Počas dvoch týždňov koncoročného rozdávania Epic rozdáva hru každý deň v rovnakom čase."
   },
   "seasonsFrom": {
     "message": "Od"
@@ -3228,13 +3228,13 @@
     "message": "Nahlásiť"
   },
   "reportIssueHint": {
-    "message": "Otvoriť issue na GitHube, už vyplnené týmto hlásením. Prečítate si ho: nič sa neodošle, kým nekliknete na „Submit new issue“, a issue je verejné."
+    "message": "Otvoriť issue na GitHube, už vyplnené týmto hlásením. Prečítate si ho: nič sa neodošle."
   },
   "hotteTitle": {
     "message": "Darčekové vrece"
   },
   "hotteHint": {
-    "message": "Duplicitné kódy sa stanú zásobou na rozdávanie. „Darovať“ vyberie kód zo zoznamu na uplatnenie (rozšírenie ho teda samo neuplatní) a uloží ho sem spolu s QR kódom, ktorý môže kamarát naskenovať. Kód funguje pre každého, kto ho má: vrece zostáva v tomto počítači a nikdy sa nedostane do zálohy, upozornenia ani prepojenia."
+    "message": "Duplicitné kódy sa stanú zásobou na rozdávanie. Kód funguje pre každého, kto ho má: vrece zostáva v tomto počítači a nikdy sa nedostane do zálohy, upozornenia ani prepojenia."
   },
   "hotteEmpty": {
     "message": "Vrece je prázdne. Kód, ktorý neplánujete uplatniť, sa sem dostane cez „Darovať“."
@@ -3297,7 +3297,7 @@
     "message": "Dýchanie: vyhnúť sa hodinám s výzvami"
   },
   "breatheHint": {
-    "message": "Keď sa hra dá získať neskôr (ponuka trvá ešte viac ako deň), rozšírenie presunie získanie — najviac o dvanásť hodín — na hodinu, keď vám obchod kládol menej výziev, podľa vlastných pozorovaní rozšírenia. Bez dostatku údajov žiaden záver; nikdy pre to, o čo ste požiadali sami; nikdy za koniec ponuky. Výzva sa nikdy neobchádza."
+    "message": "Keď sa hra dá získať neskôr, rozšírenie presunie získanie — najviac o dvanásť hodín — na hodinu, keď vám obchod kládol menej výziev, podľa vlastných pozorovaní rozšírenia."
   },
   "shieldHeadingWarn": {
     "message": "Pozor: táto stránka nemusí byť tým, za čo sa vydáva"
@@ -3327,7 +3327,7 @@
     "message": "Štít proti podvodom"
   },
   "shieldHint": {
-    "message": "Upozorní, keď sa stránka vydáva za Epic, Steam alebo GOG: adresa napodobňujúca skutočnú, falošná prihlasovacia stránka, sľuby darčekov. Vyhodnocuje sa vo vašom počítači, nič sa neodosiela. Žiada prístup ku všetkým stránkam; odstráni sa, keď zrušíte začiarknutie."
+    "message": "Upozorní, keď sa stránka vydáva za Epic, Steam alebo GOG. Žiada prístup ku všetkým stránkam; odstráni sa, keď zrušíte začiarknutie."
   },
   "shieldOn": {
     "message": "Štít teraz sleduje stránky, ktoré otvárate."
@@ -3339,7 +3339,7 @@
     "message": "Ceny želaní"
   },
   "wishPricesHint": {
-    "message": "Najlepšia aktuálna cena a najnižšia kedy zaznamenaná pre každé želanie, s obchodom. Názov (alebo Steam id) každého želania sa odosiela do IsThereAnyDeal alebo CheapShark. Predvolene vypnuté."
+    "message": "Názov (alebo Steam id) každého želania sa odosiela do IsThereAnyDeal alebo CheapShark. Predvolene vypnuté."
   },
   "itadKeyLabel": {
     "message": "Kľúč IsThereAnyDeal (voliteľný, osobný)"
@@ -3366,7 +3366,7 @@
     "message": "Obnoviť ceny"
   },
   "itadHelp": {
-    "message": "S kľúčom sú ceny z IsThereAnyDeal, v eurách (vybraná krajina), ako v aplikácii. Bez kľúča: CheapShark, doláre prečítané ako eurá podľa dnešného kurzu (≈). Kľúč je zadarmo (isthereanydeal.com/apps/my/, osobné použitie). Zostáva v tomto počítači: nikdy v zálohe a nikdy sa neposiela nikam inam ako do IsThereAnyDeal."
+    "message": "S kľúčom sú ceny z IsThereAnyDeal, v eurách (vybraná krajina), ako v aplikácii. Kľúč je zadarmo (isthereanydeal.com/apps/my/, osobné použitie)."
   },
   "itadSaved": {
     "message": "Kľúč uložený."
@@ -3496,5 +3496,8 @@
   },
   "passportNote": {
     "message": "Vaša poznámka: „$1“"
+  },
+  "todayLine": {
+    "message": "Dnes: $1 získané, $2 na teba"
   }
 }

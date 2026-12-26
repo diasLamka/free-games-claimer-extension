@@ -60,7 +60,7 @@
     "message": "Začni znova"
   },
   "resetLogHint": {
-    "message": "Počisti ta seznam. Znova se sestavi ob vašem naslednjem obisku posamezne trgovine: igre, ki jih že imate, se vrnejo kot »že prevzeto«, ne kot napake."
+    "message": "Počisti ta seznam. Znova se sestavi ob vašem naslednjem obisku posamezne trgovine."
   },
   "undoResetLog": {
     "message": "Seznam je počiščen. Znova se sestavi ob naslednjem obisku trgovine."
@@ -378,7 +378,7 @@
     "message": "Država trgovine"
   },
   "countryHint": {
-    "message": "Epic prikazuje cene in datume za to državo. GOG in GamerPower ne sprejmeta parametra države, zato ta nastavitev nanju ne vpliva. Prikazana valuta sledi tej izbiri."
+    "message": "Epic prikazuje cene in datume za to državo."
   },
   "hideOwnedLabel": {
     "message": "Skrij igre, ki jih že imam"
@@ -396,7 +396,7 @@
     "message": "Koledar (.ics)"
   },
   "exportIcsHint": {
-    "message": "Konci ponudb, prihajajoče ponudbe in kode za unovčenje za koledar na vašem telefonu. Izvozite znova, da vidite poznejše ponudbe: že uvoženi opomniki se posodobijo, ne podvojijo."
+    "message": "Konci ponudb, prihajajoče ponudbe in kode za unovčenje za koledar na vašem telefonu."
   },
   "phoneLabel": {
     "message": "Opozorila na telefonu (ntfy, Discord, Telegram)"
@@ -426,7 +426,7 @@
     "message": "Dostopni žeton (zasebni strežnik)"
   },
   "phoneSecretHint": {
-    "message": "Na ntfy.sh lahko vaša opozorila prebere vsakdo, ki pozna ime teme: naj bo dolgo in skrivno. Nobena koda za unovčenje se ne pošlje nikoli."
+    "message": "Na ntfy.sh lahko vaša opozorila prebere vsakdo, ki pozna ime teme: naj bo dolgo in skrivno."
   },
   "phoneInvalid": {
     "message": "Neveljaven naslov: uporabite https://strežnik/tema"
@@ -510,7 +510,7 @@
     "message": "Posodobi zdaj"
   },
   "updateHint": {
-    "message": "Prenese najnovejšo različico z GitHuba v vašo mapo in nato znova naloži razširitev — brez čakanja na urno posodobitev. Potrebuje pomočnika, nameščenega z ukazom tools\\maj-auto.ps1 -Installer."
+    "message": "Potrebuje pomočnika, nameščenega z ukazom tools\\maj-auto.ps1 -Installer."
   },
   "updateWorking": {
     "message": "Posodabljanje…"
@@ -975,7 +975,7 @@
     "message": "Uvoz ni uspel: $1"
   },
   "backupHint": {
-    "message": "Varnostna kopija vsebuje vse, kar se ne obnovi samo: prevzete igre, njihovo zgodovino, kode, sezname želja, zbirko, naučene oznake, nastavitve. Obnovitev združuje: nič, kar je že tu, se ne izgubi. Opozorilo na telefonu se ne shrani, ker je njegov naslov skrivnost."
+    "message": "Varnostna kopija vsebuje vse, kar se ne obnovi samo."
   },
   "shortcutsTitle": {
     "message": "Bližnjice na tipkovnici"
@@ -1317,19 +1317,19 @@
     "message": "brez"
   },
   "minScoreHint": {
-    "message": "Igra z oceno pod to mejo se ne prevzame sama, a ostane na seznamu z razlogom in jo je mogoče prevzeti z enim dotikom. Pri manj kot 20 ocenah ocena ne šteje."
+    "message": "Igra z oceno pod to mejo se ne prevzame sama, a ostane na seznamu z razlogom in jo je mogoče prevzeti z enim dotikom."
   },
   "skipAdultLabel": {
     "message": "Preskoči vsebino za odrasle"
   },
   "skipAdultHint": {
-    "message": "Spolna vsebina samo za odrasle ali pogosta golota, kot jo navaja stran Steam. Igra, o kateri Steam ne pove nič, se nikoli ne preskoči."
+    "message": "Spolna vsebina samo za odrasle ali pogosta golota, kot jo navaja stran Steam."
   },
   "skipAiLabel": {
     "message": "Preskoči igre z navedeno generativno UI"
   },
   "skipAiHint": {
-    "message": "Steamova izjava o vsebini, ustvarjeni z UI, prebrana s strani igre (ena stran na igro, največ enkrat na mesec). Igra, katere strani ni mogoče prebrati, se nikoli ne preskoči."
+    "message": "Steamova izjava o vsebini, ustvarjeni z UI, prebrana s strani igre."
   },
   "skipTagsLabel": {
     "message": "Oznake, ki se jim želite izogniti"
@@ -1425,7 +1425,7 @@
     "message": "Dnevnik spremljanja"
   },
   "journalSub": {
-    "message": "Zadnjih 500 stvari, ki jih je spremljanje naredilo, shranjenih tudi po ponovnih zagonih. Service worker ob ustavitvi odnese svojo konzolo s sabo, zato je to edina sled, ki preživi noč."
+    "message": "Zadnjih 500 stvari, ki jih je spremljanje naredilo, shranjenih tudi po ponovnih zagonih."
   },
   "journalInfo": {
     "message": "info"
@@ -1566,7 +1566,7 @@
     "message": "Videno"
   },
   "canaryHint": {
-    "message": "Ta trgovina je verjetno spremenila svojo stran. Prevzem se ponavlja z naraščajočim premorom; sporočilo zgoraj pove, česa mehanizem ni našel."
+    "message": "Ta trgovina je verjetno spremenila svojo stran. Prevzem se ponavlja z naraščajočim premorom."
   },
   "teachAsk": {
     "message": "Na kateri gumb bi bilo treba klikniti?"
@@ -1596,7 +1596,7 @@
     "message": "Prepoznaj moje prevzete igre na mojih drugih računalnikih"
   },
   "syncLibraryHint": {
-    "message": "Kopira ime in trgovino vsake prevzete igre v račun vašega brskalnika, da drug računalnik ne odpira znova tega, kar je že prevzeto. Vklopite to na vsakem računalniku; izklop kopijo odstrani."
+    "message": "Kopira ime in trgovino vsake prevzete igre v račun vašega brskalnika, da drug računalnik ne odpira znova tega, kar je že prevzeto."
   },
   "syncLibraryState": {
     "message": "Iger, deljenih z vašimi drugimi računalniki: $1"
@@ -1614,7 +1614,7 @@
     "message": "Nadomestno spremljanje"
   },
   "sentinelSub": {
-    "message": "En ali več virov odkrivanja je trikrat zapored odpovedalo. Dokler je ta zavihek odprt, jih ponavlja po zanesljivi uri — česar spremljanje v ozadju ne zmore, ker po treh odpovedih vir zaspi za več ur. Zaprite zavihek in vse se vrne v običajno stanje."
+    "message": "En ali več virov odkrivanja je trikrat zapored odpovedalo."
   },
   "sentinelWhy": {
     "message": "Zakaj je ta zavihek odprt"
@@ -1623,7 +1623,7 @@
     "message": "Kaj počne spremljanje"
   },
   "sentinelNote": {
-    "message": "To nikoli ne postane privzeti način. Nič tu ne ustavi običajnega spremljanja, zapiranje zavihka — ali celotnega brskalnika — pa ne pusti ničesar, kar bi bilo treba pospraviti."
+    "message": "To nikoli ne postane privzeti način."
   },
   "sentinelTryNow": {
     "message": "Poskusi zdaj"
@@ -1674,7 +1674,7 @@
     "message": "Moja zbirka"
   },
   "collectionSub": {
-    "message": "Vse, kar imate v Steamu, GOG in Epicu, prebrano z vašo lastno sejo in samo za branje, plus tisto, kar je prevzela razširitev. Nič ne zapusti vašega brskalnika in nič se ne prebere, dokler ne zaprosite."
+    "message": "Nič ne zapusti vašega brskalnika in nič se ne prebere, dokler ne zaprosite."
   },
   "collectionTitles": {
     "message": "Naslovi"
@@ -1785,7 +1785,7 @@
     "message": "Nobena igra ne ustreza."
   },
   "collectionNote": {
-    "message": "Steam: igre v lasti in njihova javna imena. GOG: seznam iger vašega računa. Epic: zgodovina vaših naročil, vključno z brezplačnimi igrami (DLC tam izgleda kot igra). Naslov, najden v dveh trgovinah, se poveže po imenu: to je namig, ne dokaz, in nič ga ne uporablja za odločitev o prevzemu. Kar trgovina pravi, da imate, pa prepreči ponovno odpiranje njene ponudbe: po natančnem identifikatorju, nikoli po imenu."
+    "message": "Steam: igre v lasti in njihova javna imena. GOG: seznam iger vašega računa. Epic: zgodovina vaših naročil, vključno z brezplačnimi igrami (DLC tam izgleda kot igra)."
   },
   "mirrorRead": {
     "message": "Preberi čas igranja na Steamu"
@@ -1866,7 +1866,7 @@
     "message": "Privzeto izklopljeno: pogodba Steama to prepoveduje"
   },
   "steamAutoWarn": {
-    "message": "Naročniška pogodba Steama (razdelek 4.C) prepoveduje skripte, ki komunicirajo s Steamom, in Valve lahko zaradi tega račun zapre brez opozorila (4.D). Razširitev doda le ponudbe, ki jih Steam sam označi kot brezplačne za vedno, po eno na cikel in počasi, vendar tveganje ostane celotno in zadeva ves vaš račun Steam."
+    "message": "Naročniška pogodba Steama (razdelek 4.C) prepoveduje skripte, ki komunicirajo s Steamom, in Valve lahko zaradi tega račun zapre brez opozorila (4.D)."
   },
   "steamAutoAccept": {
     "message": "Vseeno vklopi"
@@ -1920,7 +1920,7 @@
     "message": "Preizkušam..."
   },
   "dryRunHint": {
-    "message": "V ozadju odpre stran brezplačne igre iz vsake trgovine in preveri, ali razširitev tam najde pravi gumb. Nič se ne klikne."
+    "message": "V ozadju odpre stran brezplačne igre iz vsake trgovine in preveri. Nič se ne klikne."
   },
   "dryRunWhen": {
     "message": "preizkušeno $1"
@@ -2058,7 +2058,7 @@
     "message": "Preveri brezplačne igre"
   },
   "shortcutsHint": {
-    "message": "Delujejo na kateri koli strani brskalnika. Preverjanje teče v ozadju: nove igre prispejo kot obvestila."
+    "message": "Delujejo na kateri koli strani brskalnika."
   },
   "shortcutsEdit": {
     "message": "Spremeni bližnjice"
@@ -2082,10 +2082,10 @@
     "message": "Klepet: vaš številčni ID ali @kanal"
   },
   "phoneSecretHintDiscord": {
-    "message": "Nastavitve kanala, Integracije, Webhooki, Nov webhook, Kopiraj URL. Vsakdo, ki pozna naslov, lahko piše v kanal: ohranite ga skrivnega. Nobena koda za unovčenje se ne pošlje nikoli."
+    "message": "Nastavitve kanala, Integracije, Webhooki, Nov webhook, Kopiraj URL. Vsakdo, ki pozna naslov, lahko piše v kanal: ohranite ga skrivnega."
   },
   "phoneSecretHintTelegram": {
-    "message": "Ustvarite bota prek @BotFather, mu pošljite eno sporočilo, nato vnesite svoj ID (ga da @userinfobot). Žeton ostane v tem brskalniku. Nobena koda za unovčenje se ne pošlje nikoli."
+    "message": "Ustvarite bota prek @BotFather, mu pošljite eno sporočilo, nato vnesite svoj ID (ga da @userinfobot). Žeton ostane v tem brskalniku."
   },
   "phoneInvalidDiscord": {
     "message": "Neveljaven naslov: biti mora https://discord.com/api/webhooks/…"
@@ -2253,7 +2253,7 @@
     "message": "Ocene Steam"
   },
   "ratingsHint": {
-    "message": "Kaj menijo igralci Steam, ob vsaki brezplačni igri in v njenem obvestilu, z oceno »past ali dober posel?« (od A do D) in razlogi zanjo. Prebrano s store.steampowered.com, brez piškotkov."
+    "message": "Kaj menijo igralci Steam. Prebrano s store.steampowered.com, brez piškotkov."
   },
   "ctxWishMenu": {
     "message": "Obvesti me, ko bo ta igra brezplačna"
@@ -2373,19 +2373,19 @@
     "message": "Povezava s telefonom"
   },
   "relayIntro": {
-    "message": "Aplikacija za Android in razširitev drug drugemu povesta, kaj prevzemata: kdor je vklopljen, igro prevzame, drugi je ne poskuša več. Šifrirano od konca do konca, prek ntfy — brez našega strežnika."
+    "message": "Aplikacija za Android in razširitev drug drugemu povesta, kaj prevzemata. Šifrirano od konca do konca, prek ntfy — brez našega strežnika."
   },
   "relayShareLabel": {
     "message": "Deli želje in oznake iger z drugo napravo"
   },
   "relayShareHint": {
-    "message": "Vaše ročno vnesene želje in oznake iger (Za preizkus, Igram, Dokončano, Opuščeno, Ni zame) vas spremljajo med računalnikom in telefonom, s šifriranjem od konca do konca. Opombe in uvožene sezname ostanejo tam, kjer so. Vklopite to tudi v aplikaciji: naprava z izklopljeno možnostjo ničesar ne pošilja in prezre, kar prispe."
+    "message": "Vaše ročno vnesene želje in oznake iger vas spremljajo med računalnikom in telefonom, s šifriranjem od konca do konca. Vklopite to tudi v aplikaciji."
   },
   "relayPair": {
     "message": "Seznani moj telefon"
   },
   "relayScanHint": {
-    "message": "V aplikaciji: Nastavitve → Povezava z računalnikom → Skeniraj. Nimate uporabne kamere? Kopirajte kodo in jo prilepite v aplikacijo."
+    "message": "V aplikaciji: Nastavitve → Povezava z računalnikom → Skeniraj."
   },
   "relayQrLabel": {
     "message": "QR-koda za seznanitev"
@@ -2610,7 +2610,7 @@
     "message": "Vaše želje"
   },
   "oddsHint": {
-    "message": "Možnosti, da bo brezplačna: ocena na podlagi tega, kar je razširitev videla, založnika in strani Steam. Ni obljuba."
+    "message": "Možnosti, da bo brezplačna. Ni obljuba."
   },
   "oddsHigh": {
     "message": "Dobre možnosti"
@@ -2673,7 +2673,7 @@
     "message": "Nocoj igram…"
   },
   "tonightHint": {
-    "message": "Ena igra z vaše kupa še nezagnanih, za čas, ki ga imate: izbrana po oceni Steam, obliki, ki ji jo dajo igralci Steam, in, če želite, po Steam Decku."
+    "message": "Ena igra z vaše kupa še nezagnanih, za čas, ki ga imate."
   },
   "tonightTimeLabel": {
     "message": "Nocoj imam"
@@ -2817,7 +2817,7 @@
     "message": "Vaš okus"
   },
   "tasteHint": {
-    "message": "Opazi ponudbe, podobne igram, ki jih imate radi (največ igrane, dokončane, odložene), po oznakah igralcev Steam. Prebrano brez piškotkov: samo številke iger."
+    "message": "Opazi ponudbe, podobne igram, ki jih imate radi, po oznakah igralcev Steam. Prebrano brez piškotkov: samo številke iger."
   },
   "tgBtnGame": {
     "message": "Poglej igro"
@@ -2832,13 +2832,13 @@
     "message": "Pametna tišina"
   },
   "tasteQuietHint": {
-    "message": "Nova igra, ki ne ustreza vašemu okusu, počaka na dnevni povzetek namesto zvonjenja. Vaše želje, druge priložnosti in kar ustreza vašemu okusu zvonijo takoj; v dvomu zvoni. Potrebuje »Vaš okus«."
+    "message": "Nova igra, ki ne ustreza vašemu okusu, počaka na dnevni povzetek namesto zvonjenja."
   },
   "sessionAutoLabel": {
     "message": "Samodejno preverjaj prijave"
   },
   "sessionAutoHint": {
-    "message": "Vsake 4 h, v ozadju. Za Steam in Epic se stran računa za kratek čas odpre v pomanjšanem oknu: nič se ne klikne."
+    "message": "Vsake 4 h, v ozadju. Za Steam in Epic se stran računa za kratek čas odpre v pomanjšanem oknu."
   },
   "engNotifyLearned": {
     "message": "»$1« se je naučilo v $2: prevzem bo ponovljen."
@@ -2847,10 +2847,10 @@
     "message": "Pokažite mi gumb"
   },
   "notifyTeachBody": {
-    "message": "Gumba nisem prepoznal: stran je odprta. Enkrat kliknite nanj ali povejte, da igro že imate. Ne bom več spraševal."
+    "message": "Gumba nisem prepoznal: stran je odprta. Enkrat kliknite nanj ali povejte, da igro že imate."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: nisem prepoznal gumba, ki prevzame igro. Enkrat kliknite nanj in si ga bom zapomnil — ali mi povejte, da igro že imate ali da ni več brezplačna."
+    "message": "Free Games Claimer: nisem prepoznal gumba, ki prevzame igro. Enkrat kliknite nanj in si ga bom zapomnil."
   },
   "verdictTeach": {
     "message": "gumb za pokazati"
@@ -3072,7 +3072,7 @@
     "message": "Bot odgovarja na moja sporočila"
   },
   "phoneBotHint": {
-    "message": "Napišite botu »help«. Vaša sporočila bere vsako minuto, dokler je računalnik vklopljen in brskalnik odprt, in odgovarja samo VAM, v zasebnem klepetu. Ne uporabljajte ga v skupini."
+    "message": "Napišite botu »help«. Ne uporabljajte ga v skupini."
   },
   "phoneBotListening": {
     "message": "Bot posluša · zadnje branje $1"
@@ -3090,7 +3090,7 @@
     "message": "Knjiga prevzemov"
   },
   "ledgerHint": {
-    "message": "Zapis tega, kar je razširitev prevzela: vsaka vrstica nosi prstni odtis (SHA-256) prejšnje, zato se urejanje ali odstranitev vrstice pozna. To je MOJ zapis, ne potrdilo, ki ga je podpisala trgovina: tretji osebi ne dokazuje ničesar. Prstni odtis glave si zabeležite drugje, da ujamete tudi odstranitev zadnjih vrstic."
+    "message": "Zapis tega, kar je razširitev prevzela: vsaka vrstica nosi prstni odtis (SHA-256) prejšnje, zato se urejanje ali odstranitev vrstice pozna. To je MOJ zapis, ne potrdilo, ki ga je podpisala trgovina: tretji osebi ne dokazuje ničesar."
   },
   "ledgerCount": {
     "message": "Vrstic: $1 · prstni odtis glave $2"
@@ -3141,7 +3141,7 @@
     "message": "Spremljaj mojo knjižnico (enkrat na mesec)"
   },
   "libWatchHint": {
-    "message": "Znova prebere zbirko Steam, GOG in Epic, ki ste jo že uvozili (z vašo sejo), in vam pove, če prevzete igre v njej ni več: umik s strani trgovine, vračilo ali drug naslov, ne znam reči, kaj od tega. Dve branji z dnevnim razmikom pred vsakim opozorilom."
+    "message": "Znova prebere zbirko Steam, GOG in Epic, ki ste jo že uvozili, in vam pove, če prevzete igre v njej ni več: umik s strani trgovine, vračilo ali drug naslov, ne znam reči, kaj od tega."
   },
   "libWatchState": {
     "message": "Zadnje branje: $1 · naslednje: $2"
@@ -3204,13 +3204,13 @@
     "message": "Zadnje pošiljanje ni uspelo, $1: $2"
   },
   "homeSecretHint": {
-    "message": "Naslov spletnega kavlja je skrivnost: izberite dolg identifikator. Nikoli se ne pošlje nobena koda za unovčenje ali podatek o računu. Primeri avtomatizacij: docs/home-assistant.md v repozitoriju."
+    "message": "Naslov spletnega kavlja je skrivnost: izberite dolg identifikator."
   },
   "seasonsLabel": {
     "message": "Velike sezone: igra vsak dan"
   },
   "seasonsHint": {
-    "message": "V dveh tednih ob koncu leta Epic vsak dan ob isti uri podari igro. V teh tednih spremljanje preveri trgovino ob vsakem odprtju, ne le ob četrtkih. Datume je mogoče spremeniti; leto se prezre."
+    "message": "V dveh tednih ob koncu leta Epic vsak dan ob isti uri podari igro."
   },
   "seasonsFrom": {
     "message": "Od"
@@ -3228,13 +3228,13 @@
     "message": "Prijavi"
   },
   "reportIssueHint": {
-    "message": "Odpre issue na GitHubu, že izpolnjen s tem poročilom. Preberete ga: nič se ne pošlje, dokler ne kliknete »Submit new issue«, issue pa je javen."
+    "message": "Odpre issue na GitHubu, že izpolnjen s tem poročilom. Preberete ga: nič se ne pošlje."
   },
   "hotteTitle": {
     "message": "Darilna vreča"
   },
   "hotteHint": {
-    "message": "Podvojene kode postanejo zaloga za podarjanje. »Podari« odstrani kodo s seznama za unovčenje (razširitev je torej ne unovči sama) in jo shrani sem skupaj s kodo QR, ki jo prijatelj lahko skenira. Koda deluje za vsakogar, ki jo ima: vreča ostane v tem računalniku in nikoli ne pride v varnostno kopijo, obvestilo ali povezavo."
+    "message": "Podvojene kode postanejo zaloga za podarjanje. Koda deluje za vsakogar, ki jo ima: vreča ostane v tem računalniku in nikoli ne pride v varnostno kopijo, obvestilo ali povezavo."
   },
   "hotteEmpty": {
     "message": "Vreča je prazna. Koda, ki je ne nameravate unovčiti, pride sem prek »Podari«."
@@ -3297,7 +3297,7 @@
     "message": "Dihanje: izogibanje urom z izzivi"
   },
   "breatheHint": {
-    "message": "Ko lahko igro prevzamete pozneje (ponudba traja še več kot dan), razširitev prevzem premakne — največ za dvanajst ur — na uro, ko vam je trgovina postavila manj izzivov, po lastnih opažanjih razširitve. Brez dovolj podatkov ni sklepov; nikoli za to, kar ste zahtevali sami; nikoli čez konec ponudbe. Izziv se nikoli ne zaobide."
+    "message": "Ko lahko igro prevzamete pozneje, razširitev prevzem premakne — največ za dvanajst ur — na uro, ko vam je trgovina postavila manj izzivov, po lastnih opažanjih razširitve."
   },
   "shieldHeadingWarn": {
     "message": "Pozor: ta stran morda ni to, za kar se izdaja"
@@ -3327,7 +3327,7 @@
     "message": "Ščit pred prevarami"
   },
   "shieldHint": {
-    "message": "Opozori, ko se stran izdaja za Epic, Steam ali GOG: naslov, ki posnema pravega, lažna prijavna stran, obljube daril. Izračunano na vašem računalniku, nič se ne pošilja. Zahteva dostop do vseh spletnih mest; odstrani se, ko odznačite."
+    "message": "Opozori, ko se stran izdaja za Epic, Steam ali GOG. Zahteva dostop do vseh spletnih mest; odstrani se, ko odznačite."
   },
   "shieldOn": {
     "message": "Ščit zdaj spremlja strani, ki jih odpirate."
@@ -3339,7 +3339,7 @@
     "message": "Cene želja"
   },
   "wishPricesHint": {
-    "message": "Najboljša trenutna cena in najnižja doslej videna za vsako željo, s trgovino. Naslov (ali Steam id) vsake želje se pošlje v IsThereAnyDeal ali CheapShark. Privzeto izklopljeno."
+    "message": "Naslov (ali Steam id) vsake želje se pošlje v IsThereAnyDeal ali CheapShark. Privzeto izklopljeno."
   },
   "itadKeyLabel": {
     "message": "Ključ IsThereAnyDeal (neobvezen, osebni)"
@@ -3366,7 +3366,7 @@
     "message": "Osveži cene"
   },
   "itadHelp": {
-    "message": "S ključem so cene iz IsThereAnyDeal, v evrih (izbrana država), kot v aplikaciji. Brez ključa: CheapShark, dolarji, brani kot evri po današnjem tečaju (≈). Ključ je brezplačen (isthereanydeal.com/apps/my/, osebna uporaba). Ostane v tem računalniku: nikoli v varnostni kopiji in se nikamor ne pošilja, razen v IsThereAnyDeal."
+    "message": "S ključem so cene iz IsThereAnyDeal, v evrih (izbrana država), kot v aplikaciji. Ključ je brezplačen (isthereanydeal.com/apps/my/, osebna uporaba)."
   },
   "itadSaved": {
     "message": "Ključ shranjen."
@@ -3496,5 +3496,8 @@
   },
   "passportNote": {
     "message": "Vaša opomba: »$1«"
+  },
+  "todayLine": {
+    "message": "Danes: $1 prevzetih, $2 zate"
   }
 }

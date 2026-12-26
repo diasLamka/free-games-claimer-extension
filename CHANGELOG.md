@@ -4,6 +4,15 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.143.0 -- 2026-12-26 (appli 1.61.0)
+
+**Des textes deux fois plus courts, et le resume du jour**
+
+- **Textes** : les longues explications du popup sont raccourcies d'environ moitie dans les dix-sept langues.
+- **Resume du jour** : sous l'etat de la veille, « 1 pris, 0 pour vous ».
+- **Corrige** : avec une puce de magasin choisie, « Tout reclamer » ne prend plus que ce magasin.
+- Le reste de l'appli 1.61.0 (boutons de recuperation, « Plus jamais », jeux recuperes a part) y etait deja.
+
 ## Appli 1.61.0 -- 2026-12-26
 
 **Des textes deux fois plus courts, un accueil plus compact, et « Pas pour moi »**

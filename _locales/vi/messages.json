@@ -60,7 +60,7 @@
     "message": "Làm lại từ đầu"
   },
   "resetLogHint": {
-    "message": "Xóa danh sách này. Danh sách sẽ được dựng lại ở lần bạn ghé từng cửa hàng tiếp theo: những trò bạn đã có sẽ hiện là “đã nhận”, không phải lỗi."
+    "message": "Xóa danh sách này. Danh sách sẽ được dựng lại ở lần bạn ghé từng cửa hàng tiếp theo."
   },
   "undoResetLog": {
     "message": "Đã xóa danh sách. Danh sách sẽ được dựng lại ở lần ghé cửa hàng tiếp theo."
@@ -378,7 +378,7 @@
     "message": "Quốc gia cửa hàng"
   },
   "countryHint": {
-    "message": "Epic hiển thị giá và ngày theo quốc gia này. GOG và GamerPower không nhận tham số quốc gia nên cài đặt này không ảnh hưởng đến chúng. Đơn vị tiền tệ hiển thị theo lựa chọn này."
+    "message": "Epic hiển thị giá và ngày theo quốc gia này."
   },
   "hideOwnedLabel": {
     "message": "Ẩn các trò tôi đã có"
@@ -396,7 +396,7 @@
     "message": "Lịch (.ics)"
   },
   "exportIcsHint": {
-    "message": "Thời điểm kết thúc ưu đãi, ưu đãi sắp tới và mã cần đổi, dành cho lịch trên điện thoại của bạn. Xuất lại để thấy các ưu đãi về sau: lời nhắc đã nhập sẽ được cập nhật, không bị nhân đôi."
+    "message": "Thời điểm kết thúc ưu đãi, ưu đãi sắp tới và mã cần đổi, dành cho lịch trên điện thoại của bạn."
   },
   "phoneLabel": {
     "message": "Cảnh báo trên điện thoại (ntfy, Discord, Telegram)"
@@ -426,7 +426,7 @@
     "message": "Mã thông báo truy cập (máy chủ riêng)"
   },
   "phoneSecretHint": {
-    "message": "Trên ntfy.sh, ai biết tên chủ đề đều đọc được cảnh báo của bạn: hãy đặt tên dài và giữ bí mật. Không bao giờ gửi mã đổi."
+    "message": "Trên ntfy.sh, ai biết tên chủ đề đều đọc được cảnh báo của bạn: hãy đặt tên dài và giữ bí mật."
   },
   "phoneInvalid": {
     "message": "Địa chỉ không hợp lệ: hãy dùng https://máy-chủ/chủ-đề"
@@ -510,7 +510,7 @@
     "message": "Cập nhật ngay"
   },
   "updateHint": {
-    "message": "Lấy phiên bản mới nhất từ GitHub vào thư mục của bạn rồi tải lại tiện ích — không cần chờ bản cập nhật hằng giờ. Cần trình trợ giúp do tools\\maj-auto.ps1 -Installer cài đặt."
+    "message": "Cần trình trợ giúp do tools\\maj-auto.ps1 -Installer cài đặt."
   },
   "updateWorking": {
     "message": "Đang cập nhật…"
@@ -975,7 +975,7 @@
     "message": "Nhập thất bại: $1"
   },
   "backupHint": {
-    "message": "Bản sao lưu chứa mọi thứ không thể tự dựng lại: các trò đã nhận, lịch sử của chúng, mã, danh sách mong muốn, bộ sưu tập, nhãn đã dạy, cài đặt. Khôi phục sẽ gộp: không mất gì đang có sẵn. Cảnh báo điện thoại không được lưu, vì địa chỉ của nó là bí mật."
+    "message": "Bản sao lưu chứa mọi thứ không thể tự dựng lại."
   },
   "shortcutsTitle": {
     "message": "Phím tắt"
@@ -1317,19 +1317,19 @@
     "message": "không có"
   },
   "minScoreHint": {
-    "message": "Game có điểm dưới mức này sẽ không tự nhận, nhưng vẫn nằm trong danh sách kèm lý do và có thể nhận bằng một lần chạm. Dưới 20 đánh giá thì điểm không được tính."
+    "message": "Game có điểm dưới mức này sẽ không tự nhận, nhưng vẫn nằm trong danh sách kèm lý do và có thể nhận bằng một lần chạm."
   },
   "skipAdultLabel": {
     "message": "Bỏ qua nội dung người lớn"
   },
   "skipAdultHint": {
-    "message": "Nội dung tình dục chỉ dành cho người lớn hoặc thường xuyên khỏa thân, theo như trang Steam liệt kê. Game mà Steam không nói gì thì không bao giờ bị bỏ qua."
+    "message": "Nội dung tình dục chỉ dành cho người lớn hoặc thường xuyên khỏa thân, theo như trang Steam liệt kê."
   },
   "skipAiLabel": {
     "message": "Bỏ qua game khai báo dùng AI tạo sinh"
   },
   "skipAiHint": {
-    "message": "Khai báo nội dung do AI tạo ra của Steam, đọc từ trang cửa hàng của game (mỗi game một trang, tối đa mỗi tháng một lần). Game có trang không đọc được thì không bao giờ bị bỏ qua."
+    "message": "Khai báo nội dung do AI tạo ra của Steam, đọc từ trang cửa hàng của game."
   },
   "skipTagsLabel": {
     "message": "Thẻ cần tránh"
@@ -1425,7 +1425,7 @@
     "message": "Nhật ký theo dõi"
   },
   "journalSub": {
-    "message": "500 việc gần nhất mà trình theo dõi đã làm, được giữ qua các lần khởi động lại. Service worker mang theo console của nó khi dừng, nên đây là dấu vết duy nhất còn lại sau một đêm."
+    "message": "500 việc gần nhất mà trình theo dõi đã làm, được giữ qua các lần khởi động lại."
   },
   "journalInfo": {
     "message": "thông tin"
@@ -1566,7 +1566,7 @@
     "message": "Đã xem"
   },
   "canaryHint": {
-    "message": "Nhiều khả năng cửa hàng này đã đổi trang. Việc nhận được thử lại với khoảng nghỉ tăng dần; thông báo ở trên nêu những gì bộ máy không tìm thấy."
+    "message": "Nhiều khả năng cửa hàng này đã đổi trang. Việc nhận được thử lại với khoảng nghỉ tăng dần."
   },
   "teachAsk": {
     "message": "Lẽ ra phải bấm nút nào?"
@@ -1596,7 +1596,7 @@
     "message": "Nhận diện các trò đã nhận của tôi trên những máy tính khác của tôi"
   },
   "syncLibraryHint": {
-    "message": "Sao chép tên và cửa hàng của mỗi trò đã nhận vào tài khoản trình duyệt của bạn, để máy tính khác không mở lại những gì đã nhận. Hãy bật ở từng máy tính; tắt đi sẽ xóa bản sao."
+    "message": "Sao chép tên và cửa hàng của mỗi trò đã nhận vào tài khoản trình duyệt của bạn, để máy tính khác không mở lại những gì đã nhận."
   },
   "syncLibraryState": {
     "message": "$1 trò chơi được chia sẻ với các máy tính khác của bạn"
@@ -1614,7 +1614,7 @@
     "message": "Theo dõi dự phòng"
   },
   "sentinelSub": {
-    "message": "Một hoặc nhiều nguồn tìm kiếm đã lỗi ba lần liên tiếp. Khi thẻ này còn mở, nó thử lại chúng theo một đồng hồ đáng tin cậy — điều mà trình theo dõi nền không làm được, vì sau ba lần lỗi một nguồn sẽ ngủ nhiều giờ. Hãy đóng thẻ và mọi thứ trở lại bình thường."
+    "message": "Một hoặc nhiều nguồn tìm kiếm đã lỗi ba lần liên tiếp."
   },
   "sentinelWhy": {
     "message": "Vì sao thẻ này đang mở"
@@ -1623,7 +1623,7 @@
     "message": "Trình theo dõi đang làm gì"
   },
   "sentinelNote": {
-    "message": "Đây không bao giờ trở thành chế độ mặc định. Không gì ở đây tạm dừng việc theo dõi thông thường, và đóng thẻ — hay cả trình duyệt — không để lại gì cần dọn."
+    "message": "Đây không bao giờ trở thành chế độ mặc định."
   },
   "sentinelTryNow": {
     "message": "Thử lại ngay"
@@ -1674,7 +1674,7 @@
     "message": "Bộ sưu tập của tôi"
   },
   "collectionSub": {
-    "message": "Mọi thứ bạn sở hữu trên Steam, GOG và Epic, đọc bằng phiên đăng nhập của chính bạn và chỉ đọc, cộng với những gì tiện ích đã nhận. Không có gì rời khỏi trình duyệt, và không có gì được đọc cho đến khi bạn yêu cầu."
+    "message": "Không có gì rời khỏi trình duyệt, và không có gì được đọc cho đến khi bạn yêu cầu."
   },
   "collectionTitles": {
     "message": "Tựa game"
@@ -1785,7 +1785,7 @@
     "message": "Không có trò nào khớp."
   },
   "collectionNote": {
-    "message": "Steam: các trò đã sở hữu và tên công khai của chúng. GOG: danh sách trò của tài khoản bạn. Epic: lịch sử đơn hàng của bạn, gồm cả trò miễn phí (DLC ở đó trông như một trò chơi). Một tựa game có ở hai cửa hàng được ghép theo tên: đó là gợi ý, không phải bằng chứng, và không gì dùng nó để quyết định việc nhận. Tuy nhiên, những gì cửa hàng nói bạn sở hữu sẽ ngăn ưu đãi của nó bị mở lại: theo mã định danh chính xác, không bao giờ theo tên."
+    "message": "Steam: các trò đã sở hữu và tên công khai của chúng. GOG: danh sách trò của tài khoản bạn. Epic: lịch sử đơn hàng của bạn, gồm cả trò miễn phí (DLC ở đó trông như một trò chơi)."
   },
   "mirrorRead": {
     "message": "Đọc thời gian chơi trên Steam"
@@ -1866,7 +1866,7 @@
     "message": "Mặc định tắt: thỏa thuận của Steam cấm điều này"
   },
   "steamAutoWarn": {
-    "message": "Thỏa thuận đăng ký của Steam (mục 4.C) cấm các tập lệnh tương tác với Steam, và Valve có thể đóng tài khoản vì điều đó mà không báo trước (4.D). Tiện ích chỉ thêm những ưu đãi mà chính Steam đánh dấu là miễn phí để giữ, mỗi chu kỳ một cái và chậm rãi, nhưng rủi ro vẫn còn nguyên và liên quan đến toàn bộ tài khoản Steam của bạn."
+    "message": "Thỏa thuận đăng ký của Steam (mục 4.C) cấm các tập lệnh tương tác với Steam, và Valve có thể đóng tài khoản vì điều đó mà không báo trước (4.D)."
   },
   "steamAutoAccept": {
     "message": "Vẫn bật"
@@ -2058,7 +2058,7 @@
     "message": "Kiểm tra trò chơi miễn phí"
   },
   "shortcutsHint": {
-    "message": "Chúng hoạt động trên mọi trang của trình duyệt. Việc kiểm tra chạy nền: trò mới sẽ đến dưới dạng thông báo."
+    "message": "Chúng hoạt động trên mọi trang của trình duyệt."
   },
   "shortcutsEdit": {
     "message": "Đổi phím tắt"
@@ -2082,10 +2082,10 @@
     "message": "Cuộc trò chuyện: ID số của bạn, hoặc @kênh"
   },
   "phoneSecretHintDiscord": {
-    "message": "Cài đặt kênh, Tích hợp, Webhook, Webhook mới, Sao chép URL. Ai biết địa chỉ này đều đăng được vào kênh: hãy giữ bí mật. Không bao giờ gửi mã đổi."
+    "message": "Cài đặt kênh, Tích hợp, Webhook, Webhook mới, Sao chép URL. Ai biết địa chỉ này đều đăng được vào kênh: hãy giữ bí mật."
   },
   "phoneSecretHintTelegram": {
-    "message": "Tạo bot bằng @BotFather, gửi cho nó một tin nhắn, rồi nhập ID của bạn (@userinfobot cho bạn biết). Mã thông báo ở lại trong trình duyệt này. Không bao giờ gửi mã đổi."
+    "message": "Tạo bot bằng @BotFather, gửi cho nó một tin nhắn, rồi nhập ID của bạn (@userinfobot cho bạn biết). Mã thông báo ở lại trong trình duyệt này."
   },
   "phoneInvalidDiscord": {
     "message": "Địa chỉ không hợp lệ: phải là https://discord.com/api/webhooks/…"
@@ -2253,7 +2253,7 @@
     "message": "Điểm Steam"
   },
   "ratingsHint": {
-    "message": "Người chơi Steam nghĩ gì, ngay cạnh mỗi trò miễn phí và trong thông báo của nó, kèm điểm “bẫy hay kèo hời?” (từ A đến D) và lý do. Đọc từ store.steampowered.com, không dùng cookie."
+    "message": "Người chơi Steam nghĩ gì. Đọc từ store.steampowered.com, không dùng cookie."
   },
   "ctxWishMenu": {
     "message": "Báo cho tôi khi trò này miễn phí"
@@ -2373,19 +2373,19 @@
     "message": "Chuyển tiếp qua điện thoại"
   },
   "relayIntro": {
-    "message": "Ứng dụng Android và tiện ích báo cho nhau biết mình nhận gì: bên nào đang bật sẽ nhận trò, bên kia không thử lại. Mã hóa đầu cuối, qua ntfy — không có máy chủ của chúng tôi."
+    "message": "Ứng dụng Android và tiện ích báo cho nhau biết mình nhận gì. Mã hóa đầu cuối, qua ntfy — không có máy chủ của chúng tôi."
   },
   "relayShareLabel": {
     "message": "Chia sẻ mong muốn và dấu game với thiết bị kia"
   },
   "relayShareHint": {
-    "message": "Mong muốn bạn tự nhập và dấu game (Muốn thử, Đang chơi, Đã xong, Đã bỏ, Không dành cho tôi) đi theo bạn giữa máy tính và điện thoại, mã hóa đầu cuối. Ghi chú và danh sách nhập vào vẫn ở nguyên chỗ. Hãy bật cả trong ứng dụng: thiết bị đang tắt sẽ không gửi gì và bỏ qua những gì nhận được."
+    "message": "Mong muốn bạn tự nhập và dấu game đi theo bạn giữa máy tính và điện thoại, mã hóa đầu cuối. Hãy bật cả trong ứng dụng."
   },
   "relayPair": {
     "message": "Ghép nối điện thoại của tôi"
   },
   "relayScanHint": {
-    "message": "Trong ứng dụng: Cài đặt → Chuyển tiếp với PC → Quét. Không có camera dùng được? Hãy sao chép mã và dán vào ứng dụng."
+    "message": "Trong ứng dụng: Cài đặt → Chuyển tiếp với PC → Quét."
   },
   "relayQrLabel": {
     "message": "Mã QR ghép nối"
@@ -2610,7 +2610,7 @@
     "message": "Mong muốn của bạn"
   },
   "oddsHint": {
-    "message": "Khả năng nó miễn phí: ước tính từ những gì tiện ích đã thấy, nhà phát hành và trang Steam. Không phải lời hứa."
+    "message": "Khả năng nó miễn phí. Không phải lời hứa."
   },
   "oddsHigh": {
     "message": "Khả năng cao"
@@ -2673,7 +2673,7 @@
     "message": "Tối nay tôi chơi…"
   },
   "tonightHint": {
-    "message": "Một trò trong đống chưa chạy của bạn, vừa với thời gian bạn có: chọn theo điểm Steam, thể thức mà người chơi Steam gán cho nó và, nếu bạn muốn, theo Steam Deck."
+    "message": "Một trò trong đống chưa chạy của bạn, vừa với thời gian bạn có."
   },
   "tonightTimeLabel": {
     "message": "Tối nay tôi có"
@@ -2817,7 +2817,7 @@
     "message": "Gu của bạn"
   },
   "tasteHint": {
-    "message": "Nhận ra các ưu đãi giống những trò bạn thích (chơi nhiều nhất, đã xong, để dành), dựa trên thẻ của người chơi Steam. Đọc không dùng cookie: chỉ có số hiệu trò chơi."
+    "message": "Nhận ra các ưu đãi giống những trò bạn thích, dựa trên thẻ của người chơi Steam. Đọc không dùng cookie: chỉ có số hiệu trò chơi."
   },
   "tgBtnGame": {
     "message": "Xem trò chơi"
@@ -2832,13 +2832,13 @@
     "message": "Im lặng thông minh"
   },
   "tasteQuietHint": {
-    "message": "Một trò mới không hợp gu bạn sẽ chờ bản tóm tắt hằng ngày thay vì báo ngay. Mong muốn của bạn, cơ hội thứ hai và những gì hợp gu sẽ báo ngay; khi còn phân vân, nó vẫn báo. Cần bật “Gu của bạn”."
+    "message": "Một trò mới không hợp gu bạn sẽ chờ bản tóm tắt hằng ngày thay vì báo ngay."
   },
   "sessionAutoLabel": {
     "message": "Tự kiểm tra các phiên đăng nhập"
   },
   "sessionAutoHint": {
-    "message": "Mỗi 4 giờ, chạy nền. Với Steam và Epic, trang tài khoản được mở thoáng qua trong một cửa sổ thu nhỏ: không bấm gì cả."
+    "message": "Mỗi 4 giờ, chạy nền. Với Steam và Epic, trang tài khoản được mở thoáng qua trong một cửa sổ thu nhỏ."
   },
   "engNotifyLearned": {
     "message": "Đã học “$1” trên $2: việc nhận sẽ được thử lại."
@@ -2847,10 +2847,10 @@
     "message": "Chỉ cho tôi nút bấm"
   },
   "notifyTeachBody": {
-    "message": "Tôi không nhận ra nút: trang đang mở. Hãy bấm nó một lần, hoặc cho tôi biết bạn đã có trò này. Tôi sẽ không hỏi lại."
+    "message": "Tôi không nhận ra nút: trang đang mở. Hãy bấm nó một lần, hoặc cho tôi biết bạn đã có trò này."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: tôi không nhận ra nút để nhận trò. Hãy bấm nó một lần và tôi sẽ nhớ — hoặc cho tôi biết bạn đã có trò này, hay nó không còn miễn phí."
+    "message": "Free Games Claimer: tôi không nhận ra nút để nhận trò. Hãy bấm nó một lần và tôi sẽ nhớ."
   },
   "verdictTeach": {
     "message": "cần chỉ nút bấm"
@@ -3072,7 +3072,7 @@
     "message": "Bot trả lời tin nhắn của tôi"
   },
   "phoneBotHint": {
-    "message": "Hãy viết “help” cho bot. Nó đọc tin nhắn của bạn mỗi phút khi máy tính bật và trình duyệt mở, và chỉ trả lời BẠN, trong cuộc trò chuyện riêng. Đừng dùng trong nhóm."
+    "message": "Hãy viết “help” cho bot. Đừng dùng trong nhóm."
   },
   "phoneBotListening": {
     "message": "Bot đang lắng nghe · lần đọc gần nhất $1"
@@ -3090,7 +3090,7 @@
     "message": "Sổ cái"
   },
   "ledgerHint": {
-    "message": "Nhật ký những gì tiện ích đã nhận: mỗi dòng mang dấu vân tay (SHA-256) của dòng trước nó, nên việc sửa hay xóa một dòng sẽ lộ ra. Đây là nhật ký CỦA TÔI, không phải biên nhận do cửa hàng ký: nó không chứng minh gì với bên thứ ba. Hãy ghi lại dấu vân tay đầu ở nơi khác để phát hiện cả việc xóa các dòng cuối."
+    "message": "Nhật ký những gì tiện ích đã nhận: mỗi dòng mang dấu vân tay (SHA-256) của dòng trước nó, nên việc sửa hay xóa một dòng sẽ lộ ra. Đây là nhật ký CỦA TÔI, không phải biên nhận do cửa hàng ký: nó không chứng minh gì với bên thứ ba."
   },
   "ledgerCount": {
     "message": "$1 dòng · dấu vân tay đầu $2"
@@ -3141,7 +3141,7 @@
     "message": "Theo dõi thư viện của tôi (mỗi tháng một lần)"
   },
   "libWatchHint": {
-    "message": "Đọc lại bộ sưu tập Steam, GOG và Epic bạn đã nhập (bằng phiên đăng nhập của bạn) và báo nếu một trò đã nhận không còn trong đó: cửa hàng gỡ xuống, hoàn tiền hoặc đổi tên, tôi không biết là trường hợp nào. Hai lần đọc cách nhau một ngày trước mọi cảnh báo."
+    "message": "Đọc lại bộ sưu tập Steam, GOG và Epic bạn đã nhập và báo nếu một trò đã nhận không còn trong đó: cửa hàng gỡ xuống, hoàn tiền hoặc đổi tên, tôi không biết là trường hợp nào."
   },
   "libWatchState": {
     "message": "Lần đọc gần nhất: $1 · lần sau: $2"
@@ -3204,13 +3204,13 @@
     "message": "Lần gửi gần nhất thất bại, $1: $2"
   },
   "homeSecretHint": {
-    "message": "Địa chỉ webhook chính là bí mật: hãy chọn một mã định danh dài. Không bao giờ gửi mã đổi thưởng hay thông tin tài khoản. Ví dụ tự động hóa: docs/home-assistant.md trong kho mã."
+    "message": "Địa chỉ webhook chính là bí mật: hãy chọn một mã định danh dài."
   },
   "seasonsLabel": {
     "message": "Mùa lớn: mỗi ngày một trò chơi"
   },
   "seasonsHint": {
-    "message": "Trong hai tuần tặng quà cuối năm, Epic tặng một trò chơi mỗi ngày vào cùng một giờ. Trong những tuần đó, trình theo dõi kiểm tra mỗi lần cửa hàng mở, chứ không chỉ vào thứ Năm. Có thể đổi ngày; năm sẽ bị bỏ qua."
+    "message": "Trong hai tuần tặng quà cuối năm, Epic tặng một trò chơi mỗi ngày vào cùng một giờ."
   },
   "seasonsFrom": {
     "message": "Từ"
@@ -3228,13 +3228,13 @@
     "message": "Báo lỗi"
   },
   "reportIssueHint": {
-    "message": "Mở một issue GitHub đã điền sẵn báo cáo này. Bạn đọc lại: sẽ không có gì được gửi cho đến khi bạn bấm “Submit new issue”, và issue là công khai."
+    "message": "Mở một issue GitHub đã điền sẵn báo cáo này. Bạn đọc lại: sẽ không có gì được gửi cho đến khi bạn bấm “Submit new issue”."
   },
   "hotteTitle": {
     "message": "Túi quà"
   },
   "hotteHint": {
-    "message": "Các mã trùng sẽ thành kho quà để tặng. “Tặng” sẽ lấy mã ra khỏi danh sách cần đổi (nên tiện ích sẽ không tự đổi mã đó) và cất vào đây, kèm mã QR để bạn bè quét. Ai có mã đều dùng được: túi chỉ nằm trên máy tính này, không bao giờ nằm trong bản sao lưu, thông báo hay chuyển tiếp."
+    "message": "Các mã trùng sẽ thành kho quà để tặng. Ai có mã đều dùng được: túi chỉ nằm trên máy tính này, không bao giờ nằm trong bản sao lưu, thông báo hay chuyển tiếp."
   },
   "hotteEmpty": {
     "message": "Túi đang trống. Mã bạn không định đổi sẽ vào đây qua nút “Tặng”."
@@ -3297,7 +3297,7 @@
     "message": "Thở: tránh những giờ có thử thách"
   },
   "breatheHint": {
-    "message": "Khi một lượt nhận có thể chờ (ưu đãi còn hơn một ngày), tiện ích sẽ dời nó, tối đa mười hai giờ, sang giờ mà cửa hàng ít đưa thử thách cho bạn hơn, dựa trên những gì chính tiện ích đã quan sát. Không đủ dữ liệu thì không kết luận; không bao giờ áp dụng cho thứ bạn tự yêu cầu; không bao giờ vượt quá thời điểm kết thúc ưu đãi. Thử thách không bao giờ bị vượt qua."
+    "message": "Khi một lượt nhận có thể chờ, tiện ích sẽ dời nó, tối đa mười hai giờ, sang giờ mà cửa hàng ít đưa thử thách cho bạn hơn, dựa trên những gì chính tiện ích đã quan sát."
   },
   "shieldHeadingWarn": {
     "message": "Cảnh báo: trang này có thể không phải là thứ nó tự nhận"
@@ -3327,7 +3327,7 @@
     "message": "Khiên chống lừa đảo"
   },
   "shieldHint": {
-    "message": "Cảnh báo khi một trang giả danh Epic, Steam hoặc GOG: địa chỉ bắt chước địa chỉ thật, trang đăng nhập giả, lời hứa tặng quà. Tính toán ngay trên máy của bạn, không gửi gì đi. Cần quyền truy cập mọi trang web; sẽ được gỡ khi bạn bỏ chọn."
+    "message": "Cảnh báo khi một trang giả danh Epic, Steam hoặc GOG. Cần quyền truy cập mọi trang web; sẽ được gỡ khi bạn bỏ chọn."
   },
   "shieldOn": {
     "message": "Khiên giờ đang theo dõi các trang bạn mở."
@@ -3339,7 +3339,7 @@
     "message": "Giá mong muốn"
   },
   "wishPricesHint": {
-    "message": "Giá tốt nhất hiện tại và giá thấp nhất từng thấy cho mỗi trò trong danh sách mong muốn, kèm cửa hàng. Tên (hoặc Steam id) của mỗi trò được gửi tới IsThereAnyDeal hoặc CheapShark. Mặc định tắt."
+    "message": "Tên (hoặc Steam id) của mỗi trò được gửi tới IsThereAnyDeal hoặc CheapShark. Mặc định tắt."
   },
   "itadKeyLabel": {
     "message": "Khóa IsThereAnyDeal (tùy chọn, cá nhân)"
@@ -3366,7 +3366,7 @@
     "message": "Làm mới giá"
   },
   "itadHelp": {
-    "message": "Có khóa, giá lấy từ IsThereAnyDeal, tính bằng euro (theo quốc gia đã chọn), giống như trong ứng dụng. Không có khóa: CheapShark, đô la được quy đổi sang euro theo tỷ giá hôm nay (≈). Khóa miễn phí (isthereanydeal.com/apps/my/, dùng cá nhân). Khóa nằm lại trên máy tính này: không bao giờ nằm trong bản sao lưu và không gửi đi đâu ngoài IsThereAnyDeal."
+    "message": "Có khóa, giá lấy từ IsThereAnyDeal, tính bằng euro (theo quốc gia đã chọn), giống như trong ứng dụng. Khóa miễn phí (isthereanydeal.com/apps/my/, dùng cá nhân)."
   },
   "itadSaved": {
     "message": "Đã lưu khóa."
@@ -3496,5 +3496,8 @@
   },
   "passportNote": {
     "message": "Ghi chú của bạn: “$1”"
+  },
+  "todayLine": {
+    "message": "Hôm nay: nhận $1, $2 chờ bạn"
   }
 }

@@ -2086,7 +2086,7 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
      qui protege le compte, pas la modestie du cycle ordinaire. */
   if (msg.type === 'fgc-claim-all') {
     const stopKeepalive = startKeepalive();
-    claimAllNow({ chrome: api, claimableStores: CLAIMABLE_STORES, record, fetch: (u, i) => fetch(u, i), ruleFacts: (offers) => ruleFactsFor(offers) })
+    claimAllNow({ chrome: api, claimableStores: CLAIMABLE_STORES, record, fetch: (u, i) => fetch(u, i), ruleFacts: (offers) => ruleFactsFor(offers), onlyStore: typeof msg.store === 'string' ? msg.store : null })
       .then(sendResponse)
       .catch((e) => {
         record('error', 'reclamation groupee en echec', e);

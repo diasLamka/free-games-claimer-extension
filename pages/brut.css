@@ -417,6 +417,9 @@ kbd { border: 2px solid var(--txt) !important; font-family: var(--mono); }
 h2 .count:empty { display: none; }
 .status { font-size: 11px; }
 .status b { white-space: nowrap; }
+/* Le resume du jour se colle sous l'etat de la veille, sans bande a lui. */
+.status:has(+ #today:not([hidden])) { border-bottom: 0; padding-bottom: 0; }
+#today { padding-top: 2px; }
 .toolbar input[type="search"], .toolbar select { font-size: 11px; }
 /* Space Mono est plus large que la police systeme : a 48 %, le tri
    redevenait « Fin la plus proc ». */

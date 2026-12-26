@@ -60,7 +60,7 @@
     "message": "Baştan başla"
   },
   "resetLogHint": {
-    "message": "Bu listeyi temizler. Her mağazaya bir sonraki ziyaretinizde yeniden oluşur: zaten sahip olduğunuz oyunlar hata olarak değil, zaten alınmış olarak geri gelir."
+    "message": "Bu listeyi temizler. Her mağazaya bir sonraki ziyaretinizde yeniden oluşur."
   },
   "undoResetLog": {
     "message": "Liste temizlendi. Mağazaları bir sonraki ziyaretinizde yeniden oluşacak."
@@ -378,7 +378,7 @@
     "message": "Mağaza ülkesi"
   },
   "countryHint": {
-    "message": "Epic fiyatlarını ve tarihlerini bu ülke için sunar. GOG ve GamerPower ülke parametresi kabul etmez, bu yüzden bu ayar onları değiştirmez. Gösterilen para birimi bu seçimi izler."
+    "message": "Epic fiyatlarını ve tarihlerini bu ülke için sunar."
   },
   "hideOwnedLabel": {
     "message": "Zaten sahip olduğum oyunları gizle"
@@ -396,7 +396,7 @@
     "message": "Takvim (.ics)"
   },
   "exportIcsHint": {
-    "message": "Telefonunuzun takvimi için fırsat bitişleri, yaklaşan fırsatlar ve kullanılacak kodlar. Sonraki fırsatları görmek için yeniden dışa aktarın: önceden içe aktarılan hatırlatmalar güncellenir, ikilenmez."
+    "message": "Telefonunuzun takvimi için fırsat bitişleri, yaklaşan fırsatlar ve kullanılacak kodlar."
   },
   "phoneLabel": {
     "message": "Telefonda uyarılar (ntfy, Discord, Telegram)"
@@ -426,7 +426,7 @@
     "message": "Erişim jetonu (özel sunucu)"
   },
   "phoneSecretHint": {
-    "message": "ntfy.sh'de konu adını bilen herkes uyarılarınızı okuyabilir: adı uzun ve gizli tutun. Hiçbir kullanım kodu asla gönderilmez."
+    "message": "ntfy.sh'de konu adını bilen herkes uyarılarınızı okuyabilir: adı uzun ve gizli tutun."
   },
   "phoneInvalid": {
     "message": "Geçersiz adres: https://sunucu/konu biçimini kullanın"
@@ -510,7 +510,7 @@
     "message": "Şimdi güncelle"
   },
   "updateHint": {
-    "message": "En son sürümü GitHub'dan klasörünüze indirir, ardından eklentiyi yeniden yükler; saatlik güncellemeyi beklemez. tools\\maj-auto.ps1 -Installer ile kurulan yardımcı gerekir."
+    "message": "tools\\maj-auto.ps1 -Installer ile kurulan yardımcı gerekir."
   },
   "updateWorking": {
     "message": "Güncelleniyor…"
@@ -975,7 +975,7 @@
     "message": "İçe aktarma başarısız: $1"
   },
   "backupHint": {
-    "message": "Yedek, kendiliğinden yeniden oluşmayan her şeyi içerir: alınan oyunlar, geçmişleri, kodlar, istek listeleri, koleksiyon, öğretilen etiketler, ayarlar. Geri yükleme birleştirir: burada zaten olan hiçbir şey kaybolmaz. Telefon uyarısı kaydedilmez, çünkü adresi bir sırdır."
+    "message": "Yedek, kendiliğinden yeniden oluşmayan her şeyi içerir."
   },
   "shortcutsTitle": {
     "message": "Klavye kısayolları"
@@ -1317,19 +1317,19 @@
     "message": "yok"
   },
   "minScoreHint": {
-    "message": "Bu puanın altındaki oyun kendi kendine alınmaz, ama nedeniyle birlikte listede kalır ve tek dokunuşla alınabilir. 20'den az incelemede puan sayılmaz."
+    "message": "Bu puanın altındaki oyun kendi kendine alınmaz, ama nedeniyle birlikte listede kalır ve tek dokunuşla alınabilir."
   },
   "skipAdultLabel": {
     "message": "Yetişkin içeriğini atla"
   },
   "skipAdultHint": {
-    "message": "Steam sayfasında belirtildiği gibi yalnızca yetişkinlere yönelik cinsel içerik veya sık çıplaklık. Steam'in hakkında bir şey söylemediği oyun asla atlanmaz."
+    "message": "Steam sayfasında belirtildiği gibi yalnızca yetişkinlere yönelik cinsel içerik veya sık çıplaklık."
   },
   "skipAiLabel": {
     "message": "Üretken yapay zekâ bildiren oyunları atla"
   },
   "skipAiHint": {
-    "message": "Steam'in yapay zekâ içeriği bildirimi, oyunun mağaza sayfasından okunur (oyun başına bir sayfa, ayda en fazla bir kez). Sayfası okunamayan oyun asla atlanmaz."
+    "message": "Steam'in yapay zekâ içeriği bildirimi, oyunun mağaza sayfasından okunur."
   },
   "skipTagsLabel": {
     "message": "Kaçınılacak etiketler"
@@ -1425,7 +1425,7 @@
     "message": "İzleme günlüğü"
   },
   "journalSub": {
-    "message": "İzleyicinin yaptığı son 500 şey, yeniden başlatmalar boyunca saklanır. Bir service worker durduğunda konsolunu da götürür; bu yüzden geceyi atlatan tek iz budur."
+    "message": "İzleyicinin yaptığı son 500 şey, yeniden başlatmalar boyunca saklanır."
   },
   "journalInfo": {
     "message": "bilgi"
@@ -1566,7 +1566,7 @@
     "message": "Görüldü"
   },
   "canaryHint": {
-    "message": "Bu mağaza büyük olasılıkla sayfasını değiştirdi. Alma, artan aralıklarla yeniden denenir; yukarıdaki mesaj motorun neyi bulamadığını söyler."
+    "message": "Bu mağaza büyük olasılıkla sayfasını değiştirdi. Alma, artan aralıklarla yeniden denenir."
   },
   "teachAsk": {
     "message": "Hangi düğmeye tıklanmalıydı?"
@@ -1596,7 +1596,7 @@
     "message": "Diğer bilgisayarlarımda aldığım oyunları tanı"
   },
   "syncLibraryHint": {
-    "message": "Alınan her oyunun adını ve mağazasını tarayıcı hesabınıza kopyalar, böylece başka bir bilgisayar zaten alınmış olanı yeniden açmaz. Her bilgisayarda açın; kapatmak kopyayı siler."
+    "message": "Alınan her oyunun adını ve mağazasını tarayıcı hesabınıza kopyalar, böylece başka bir bilgisayar zaten alınmış olanı yeniden açmaz."
   },
   "syncLibraryState": {
     "message": "Diğer bilgisayarlarınızla paylaşılan $1 oyun"
@@ -1614,7 +1614,7 @@
     "message": "Yedek izleme"
   },
   "sentinelSub": {
-    "message": "Bir veya daha fazla keşif kaynağı arka arkaya üç kez başarısız oldu. Bu sekme açık kaldığı sürece onları güvenilir bir saatle yeniden dener; arka plan izleyicisi bunu yapamaz, çünkü üç hata bir kaynağı saatlerce uyutur. Sekmeyi kapatın, her şey normale döner."
+    "message": "Bir veya daha fazla keşif kaynağı arka arkaya üç kez başarısız oldu."
   },
   "sentinelWhy": {
     "message": "Bu sekme neden açık"
@@ -1623,7 +1623,7 @@
     "message": "İzleyici ne yapıyor"
   },
   "sentinelNote": {
-    "message": "Bu asla varsayılan mod olmaz. Burada hiçbir şey olağan izlemeyi askıya almaz ve sekmeyi — ya da tüm tarayıcıyı — kapatmak temizlenecek hiçbir şey bırakmaz."
+    "message": "Bu asla varsayılan mod olmaz."
   },
   "sentinelTryNow": {
     "message": "Şimdi yeniden dene"
@@ -1674,7 +1674,7 @@
     "message": "Koleksiyonum"
   },
   "collectionSub": {
-    "message": "Steam, GOG ve Epic'te sahip olduğunuz her şey, kendi oturumunuzla ve salt okunur olarak okunur; ayrıca eklentinin aldıkları. Hiçbir şey tarayıcınızdan çıkmaz ve siz istemedikçe hiçbir şey okunmaz."
+    "message": "Hiçbir şey tarayıcınızdan çıkmaz ve siz istemedikçe hiçbir şey okunmaz."
   },
   "collectionTitles": {
     "message": "Başlıklar"
@@ -1785,7 +1785,7 @@
     "message": "Hiçbir oyun eşleşmiyor."
   },
   "collectionNote": {
-    "message": "Steam: sahip olunan oyunlar ve herkese açık adları. GOG: hesabınızın oyun listesi. Epic: ücretsiz oyunlar dahil sipariş geçmişiniz (orada bir DLC oyun gibi görünür). İki mağazada bulunan bir başlık adıyla eşleştirilir: bu bir ipucudur, kanıt değil ve hiçbir şey bunu bir alma kararı için kullanmaz. Buna karşılık bir mağazanın sahip olduğunuzu söylediği şey, fırsatının yeniden açılmasını engeller: tam kimlik numarasıyla, asla adla değil."
+    "message": "Steam: sahip olunan oyunlar ve herkese açık adları. GOG: hesabınızın oyun listesi. Epic: ücretsiz oyunlar dahil sipariş geçmişiniz (orada bir DLC oyun gibi görünür)."
   },
   "mirrorRead": {
     "message": "Steam oynama süresini oku"
@@ -1866,7 +1866,7 @@
     "message": "Varsayılan olarak kapalı: Steam'in sözleşmesi bunu yasaklıyor"
   },
   "steamAutoWarn": {
-    "message": "Steam Abone Sözleşmesi (bölüm 4.C), Steam ile etkileşen betikleri yasaklar ve Valve bunun için bir hesabı önceden haber vermeden kapatabilir (4.D). Eklenti yalnızca Steam'in kendisinin saklanabilir ücretsiz olarak işaretlediği fırsatları, döngü başına bir tane ve yavaşça ekler; ama risk tamamen sürer ve tüm Steam hesabınızı kapsar."
+    "message": "Steam Abone Sözleşmesi (bölüm 4.C), Steam ile etkileşen betikleri yasaklar ve Valve bunun için bir hesabı önceden haber vermeden kapatabilir (4.D)."
   },
   "steamAutoAccept": {
     "message": "Yine de aç"
@@ -2058,7 +2058,7 @@
     "message": "Ücretsiz oyunları kontrol et"
   },
   "shortcutsHint": {
-    "message": "Tarayıcının herhangi bir sayfasından çalışırlar. Arka planda bir kontrol çalışır: yeni oyunlar bildirim olarak gelir."
+    "message": "Tarayıcının herhangi bir sayfasından çalışırlar."
   },
   "shortcutsEdit": {
     "message": "Kısayolları değiştir"
@@ -2082,10 +2082,10 @@
     "message": "Sohbet: sayısal kimliğiniz veya @kanal"
   },
   "phoneSecretHintDiscord": {
-    "message": "Kanal ayarları, Entegrasyonlar, Webhook'lar, Yeni webhook, URL'yi kopyala. Adresi bilen herkes kanala yazabilir: gizli tutun. Hiçbir kullanım kodu asla gönderilmez."
+    "message": "Kanal ayarları, Entegrasyonlar, Webhook'lar, Yeni webhook, URL'yi kopyala. Adresi bilen herkes kanala yazabilir: gizli tutun."
   },
   "phoneSecretHintTelegram": {
-    "message": "@BotFather ile bir bot oluşturun, ona bir mesaj gönderin, sonra kimliğinizi girin (@userinfobot verir). Jeton bu tarayıcıda kalır. Hiçbir kullanım kodu asla gönderilmez."
+    "message": "@BotFather ile bir bot oluşturun, ona bir mesaj gönderin, sonra kimliğinizi girin (@userinfobot verir). Jeton bu tarayıcıda kalır."
   },
   "phoneInvalidDiscord": {
     "message": "Geçersiz adres: https://discord.com/api/webhooks/… olmalı"
@@ -2253,7 +2253,7 @@
     "message": "Steam puanları"
   },
   "ratingsHint": {
-    "message": "Steam oyuncularının ne düşündüğü, her ücretsiz oyunun yanında ve bildiriminde; “tuzak mı iyi fırsat mı?” notu (A'dan D'ye) ve gerekçeleriyle. store.steampowered.com adresinden, çerezsiz okunur."
+    "message": "Steam oyuncularının ne düşündüğü. store.steampowered.com adresinden, çerezsiz okunur."
   },
   "ctxWishMenu": {
     "message": "Bu oyun ücretsiz olduğunda beni bilgilendir"
@@ -2373,19 +2373,19 @@
     "message": "Telefon aktarımı"
   },
   "relayIntro": {
-    "message": "Android uygulaması ve eklenti birbirine ne aldıklarını söyler: hangisi açıksa oyunu o alır, diğeri asla yeniden denemez. Uçtan uca şifreli, ntfy üzerinden — bizim sunucumuz yok."
+    "message": "Android uygulaması ve eklenti birbirine ne aldıklarını söyler. Uçtan uca şifreli, ntfy üzerinden — bizim sunucumuz yok."
   },
   "relayShareLabel": {
     "message": "İstekleri ve oyun işaretlerini diğer cihazla paylaş"
   },
   "relayShareHint": {
-    "message": "Elle yazdığın istekler ve oyun işaretlerin (Denenecek, Oynanıyor, Bitirildi, Bırakıldı, Bana göre değil) bilgisayar ile telefon arasında uçtan uca şifreli olarak seninle gelir. Notlar ve içe aktarılan listeler olduğu yerde kalır. Uygulamada da aç: kapalı olan cihaz hiçbir şey göndermez ve gelenleri yok sayar."
+    "message": "Elle yazdığın istekler ve oyun işaretlerin bilgisayar ile telefon arasında uçtan uca şifreli olarak seninle gelir. Uygulamada da aç."
   },
   "relayPair": {
     "message": "Telefonumu eşleştir"
   },
   "relayScanHint": {
-    "message": "Uygulamada: Ayarlar → PC aktarımı → Tara. Kullanılabilir kamera yok mu? Kodu kopyalayıp uygulamaya yapıştırın."
+    "message": "Uygulamada: Ayarlar → PC aktarımı → Tara."
   },
   "relayQrLabel": {
     "message": "Eşleştirme QR kodu"
@@ -2610,7 +2610,7 @@
     "message": "İstekleriniz"
   },
   "oddsHint": {
-    "message": "Ücretsiz olma olasılığı: eklentinin gördüklerine, yayıncıya ve Steam sayfasına dayalı bir tahmin. Söz değil."
+    "message": "Ücretsiz olma olasılığı. Söz değil."
   },
   "oddsHigh": {
     "message": "İyi ihtimal"
@@ -2673,7 +2673,7 @@
     "message": "Bu akşam şunu oynuyorum…"
   },
   "tonightHint": {
-    "message": "Hiç başlatmadığınız oyunlar yığınından, sahip olduğunuz süreye göre bir oyun: Steam puanına, Steam oyuncularının ona verdiği türe ve isterseniz Steam Deck'e göre seçilir."
+    "message": "Hiç başlatmadığınız oyunlar yığınından, sahip olduğunuz süreye göre bir oyun."
   },
   "tonightTimeLabel": {
     "message": "Bu akşam vaktim"
@@ -2817,7 +2817,7 @@
     "message": "Zevkiniz"
   },
   "tasteHint": {
-    "message": "Sevdiğiniz oyunlara (en çok oynanan, bitirilen, kenara konan) benzeyen fırsatları Steam oyuncularının etiketlerinden bulur. Çerezsiz okunur: yalnızca oyun numaraları."
+    "message": "Sevdiğiniz oyunlara benzeyen fırsatları Steam oyuncularının etiketlerinden bulur. Çerezsiz okunur: yalnızca oyun numaraları."
   },
   "tgBtnGame": {
     "message": "Oyunu gör"
@@ -2832,13 +2832,13 @@
     "message": "Akıllı sessizlik"
   },
   "tasteQuietHint": {
-    "message": "Zevkinize uymayan yeni bir oyun, çalmak yerine günlük özeti bekler. İstekleriniz, ikinci şanslar ve zevkinize uyanlar hemen çalar; şüphede çalar. “Zevkiniz” gerekir."
+    "message": "Zevkinize uymayan yeni bir oyun, çalmak yerine günlük özeti bekler."
   },
   "sessionAutoLabel": {
     "message": "Oturumları otomatik kontrol et"
   },
   "sessionAutoHint": {
-    "message": "4 saatte bir, arka planda. Steam ve Epic için hesap sayfası küçültülmüş bir pencerede kısa süre açılır: hiçbir şeye tıklanmaz."
+    "message": "4 saatte bir, arka planda. Steam ve Epic için hesap sayfası küçültülmüş bir pencerede kısa süre açılır."
   },
   "engNotifyLearned": {
     "message": "“$1”, $2 üzerinde öğrenildi: alma yeniden denenecek."
@@ -2847,10 +2847,10 @@
     "message": "Düğmeyi bana göster"
   },
   "notifyTeachBody": {
-    "message": "Düğmeyi tanıyamadım: sayfa açık. Bir kez tıklayın ya da oyuna zaten sahip olduğunuzu söyleyin. Bir daha sormayacağım."
+    "message": "Düğmeyi tanıyamadım: sayfa açık. Bir kez tıklayın ya da oyuna zaten sahip olduğunuzu söyleyin."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: Oyunu alan düğmeyi tanıyamadım. Bir kez tıklayın, hatırlarım — ya da zaten sahip olduğunuzu veya artık ücretsiz olmadığını söyleyin."
+    "message": "Free Games Claimer: Oyunu alan düğmeyi tanıyamadım. Bir kez tıklayın, hatırlarım."
   },
   "verdictTeach": {
     "message": "bana gösterilecek düğme"
@@ -3072,7 +3072,7 @@
     "message": "Bot mesajlarıma yanıt veriyor"
   },
   "phoneBotHint": {
-    "message": "Bota “help” yazın. Bilgisayar açıkken ve tarayıcı açıkken mesajlarınızı dakikada bir okur ve yalnızca SİZE, özel bir sohbette yanıt verir. Bir grupta kullanmayın."
+    "message": "Bota “help” yazın. Bir grupta kullanmayın."
   },
   "phoneBotListening": {
     "message": "Bot dinliyor · son okuma $1"
@@ -3090,7 +3090,7 @@
     "message": "Defter"
   },
   "ledgerHint": {
-    "message": "Eklentinin aldıklarının günlüğü: her satır bir öncekinin parmak izini (SHA-256) taşır, bu yüzden bir satırın değiştirilmesi veya silinmesi görünür. Bu BENİM günlüğüm, bir mağazanın imzaladığı bir makbuz değil: üçüncü bir tarafa hiçbir şey kanıtlamaz. Son satırların silinmesini de yakalamak için baş parmak izini başka bir yere not edin."
+    "message": "Eklentinin aldıklarının günlüğü: her satır bir öncekinin parmak izini (SHA-256) taşır, bu yüzden bir satırın değiştirilmesi veya silinmesi görünür. Bu BENİM günlüğüm, bir mağazanın imzaladığı bir makbuz değil: üçüncü bir tarafa hiçbir şey kanıtlamaz."
   },
   "ledgerCount": {
     "message": "$1 satır · baş parmak izi $2"
@@ -3141,7 +3141,7 @@
     "message": "Kitaplığımı izle (ayda bir)"
   },
   "libWatchHint": {
-    "message": "Daha önce içe aktardığınız Steam, GOG ve Epic koleksiyonunu (oturumunuzla) yeniden okur ve alınan bir oyun artık içinde değilse size söyler: mağazanın kaldırması, iade veya farklı bir başlık; hangisi olduğunu söyleyemem. Her uyarıdan önce bir gün arayla iki okuma."
+    "message": "Daha önce içe aktardığınız Steam, GOG ve Epic koleksiyonunu yeniden okur ve alınan bir oyun artık içinde değilse size söyler: mağazanın kaldırması, iade veya farklı bir başlık; hangisi olduğunu söyleyemem."
   },
   "libWatchState": {
     "message": "Son okuma: $1 · sonraki: $2"
@@ -3204,13 +3204,13 @@
     "message": "Son gönderim başarısız, $1: $2"
   },
   "homeSecretHint": {
-    "message": "Webhook adresi sırdır: uzun bir kimlik seçin. Hiçbir kullanım kodu veya hesap bilgisi asla gönderilmez. Otomasyon örnekleri: depodaki docs/home-assistant.md."
+    "message": "Webhook adresi sırdır: uzun bir kimlik seçin."
   },
   "seasonsLabel": {
     "message": "Büyük sezonlar: her gün bir oyun"
   },
   "seasonsHint": {
-    "message": "Yıl sonu hediye iki haftası boyunca Epic her gün aynı saatte bir oyun verir. Bu haftalarda izleyici yalnızca Perşembe günleri değil, her açılışta kontrol eder. Tarihler değiştirilebilir; yıl yok sayılır."
+    "message": "Yıl sonu hediye iki haftası boyunca Epic her gün aynı saatte bir oyun verir."
   },
   "seasonsFrom": {
     "message": "Başlangıç"
@@ -3234,7 +3234,7 @@
     "message": "Hediye çuvalı"
   },
   "hotteHint": {
-    "message": "Yinelenen kodlar hediye edilecek stok olur. “Hediye et”, bir kodu kullanım listesinden çıkarır (böylece eklenti kendisi kullanmaz) ve bir arkadaşın tarayabileceği QR koduyla burada saklar. Kod hamiline yazılı bir senet gibidir: çuval bu bilgisayarda kalır, asla bir yedekte, uyarıda veya aktarımda olmaz."
+    "message": "Yinelenen kodlar hediye edilecek stok olur. Kod hamiline yazılı bir senet gibidir: çuval bu bilgisayarda kalır, asla bir yedekte, uyarıda veya aktarımda olmaz."
   },
   "hotteEmpty": {
     "message": "Çuval boş. Kullanmayı düşünmediğiniz bir kod “Hediye et” ile buraya gelir."
@@ -3297,7 +3297,7 @@
     "message": "Nefes: doğrulama saatlerinden kaçın"
   },
   "breatheHint": {
-    "message": "Bir alma beklenebiliyorsa (fırsat bir günden fazla sonra bitiyorsa), eklenti bunu en fazla on iki saat kaydırarak, mağazanın size daha az doğrulama verdiği bir saate taşır; bunu kendi gözlemlerine dayandırır. Yeterli veri yoksa sonuç yok; asla sizin istediğiniz bir şey için değil; asla fırsatın bitişinden sonrasına değil. Bir doğrulama asla atlatılmaz."
+    "message": "Bir alma beklenebiliyorsa, eklenti bunu en fazla on iki saat kaydırarak, mağazanın size daha az doğrulama verdiği bir saate taşır; bunu kendi gözlemlerine dayandırır."
   },
   "shieldHeadingWarn": {
     "message": "Dikkat: bu sayfa göründüğü gibi olmayabilir"
@@ -3327,7 +3327,7 @@
     "message": "Dolandırıcılık kalkanı"
   },
   "shieldHint": {
-    "message": "Bir sayfa Epic, Steam veya GOG gibi davrandığında uyarır: gerçek adresi taklit eden bir adres, sahte bir giriş sayfası, hediye vaatleri. Bilgisayarınızda hesaplanır, hiçbir şey gönderilmez. Tüm sitelere erişim ister; işareti kaldırdığınızda geri alınır."
+    "message": "Bir sayfa Epic, Steam veya GOG gibi davrandığında uyarır. Tüm sitelere erişim ister; işareti kaldırdığınızda geri alınır."
   },
   "shieldOn": {
     "message": "Kalkan artık açtığınız sayfaları izliyor."
@@ -3339,7 +3339,7 @@
     "message": "İstek fiyatları"
   },
   "wishPricesHint": {
-    "message": "Her istek için en iyi güncel fiyat ve görülen en düşük fiyat, mağazayla birlikte. Her isteğin başlığı (veya Steam kimliği) IsThereAnyDeal'e veya CheapShark'a gönderilir. Varsayılan olarak kapalı."
+    "message": "Her isteğin başlığı (veya Steam kimliği) IsThereAnyDeal'e veya CheapShark'a gönderilir. Varsayılan olarak kapalı."
   },
   "itadKeyLabel": {
     "message": "IsThereAnyDeal anahtarı (isteğe bağlı, kişisel)"
@@ -3366,7 +3366,7 @@
     "message": "Fiyatları yenile"
   },
   "itadHelp": {
-    "message": "Anahtarla fiyatlar IsThereAnyDeal'in fiyatlarıdır, euro cinsinden (seçilen ülke), uygulamadaki gibi. Anahtarsız: CheapShark, dolarlar bugünkü kurla euro olarak okunur (≈). Anahtar ücretsizdir (isthereanydeal.com/apps/my/, kişisel kullanım). Bu bilgisayarda kalır: asla yedekte değil, IsThereAnyDeal dışında hiçbir yere gönderilmez."
+    "message": "Anahtarla fiyatlar IsThereAnyDeal'in fiyatlarıdır, euro cinsinden (seçilen ülke), uygulamadaki gibi. Anahtar ücretsizdir (isthereanydeal.com/apps/my/, kişisel kullanım)."
   },
   "itadSaved": {
     "message": "Anahtar kaydedildi."
@@ -3496,5 +3496,8 @@
   },
   "passportNote": {
     "message": "Notunuz: “$1”"
+  },
+  "todayLine": {
+    "message": "Bugün: $1 alındı, $2 sizde"
   }
 }

@@ -60,7 +60,7 @@
     "message": "重新開始"
   },
   "resetLogHint": {
-    "message": "清空此清單。下次造訪各商店時會重新生成：你已擁有的遊戲會顯示為「已領取」，而不是失敗。"
+    "message": "清空此清單。下次造訪各商店時會重新生成。"
   },
   "undoResetLog": {
     "message": "清單已清空。下次造訪商店時會重新生成。"
@@ -378,7 +378,7 @@
     "message": "商店所在國家/地區"
   },
   "countryHint": {
-    "message": "Epic 會按此國家/地區提供價格和日期。GOG 和 GamerPower 不接受國家/地區引數，因此此設定不會影響它們。顯示的貨幣遵循此選擇。"
+    "message": "Epic 會按此國家/地區提供價格和日期。"
   },
   "hideOwnedLabel": {
     "message": "隱藏我已擁有的遊戲"
@@ -396,7 +396,7 @@
     "message": "日曆 (.ics)"
   },
   "exportIcsHint": {
-    "message": "優惠結束時間、即將推出的優惠和待兌換的兌換碼，可匯入手機日曆。再次匯出即可看到之後的優惠：已匯入的提醒會被更新，不會重複。"
+    "message": "優惠結束時間、即將推出的優惠和待兌換的兌換碼，可匯入手機日曆。"
   },
   "phoneLabel": {
     "message": "手機提醒（ntfy、Discord、Telegram）"
@@ -426,7 +426,7 @@
     "message": "存取權杖（私有伺服器）"
   },
   "phoneSecretHint": {
-    "message": "在 ntfy.sh 上，任何知道主題名稱的人都能讀到你的提醒：請把名稱設得又長又保密。絕不會傳送任何兌換碼。"
+    "message": "在 ntfy.sh 上，任何知道主題名稱的人都能讀到你的提醒：請把名稱設得又長又保密。"
   },
   "phoneInvalid": {
     "message": "網址無效：請使用 https://伺服器/主題"
@@ -510,7 +510,7 @@
     "message": "立即更新"
   },
   "updateHint": {
-    "message": "從 GitHub 獲取最新版本到你的資料夾，然後重新載入擴充功能，無需等待每小時一次的更新。需要由 tools\\maj-auto.ps1 -Installer 安裝的輔助程式。"
+    "message": "需要由 tools\\maj-auto.ps1 -Installer 安裝的輔助程式。"
   },
   "updateWorking": {
     "message": "正在更新…"
@@ -975,7 +975,7 @@
     "message": "匯入失敗：$1"
   },
   "backupHint": {
-    "message": "備份包含所有無法自行重建的內容：已領取的遊戲及其歷史、兌換碼、願望單、收藏、已教的標籤、設定。還原時是合併：已有的內容不會丟失。手機提醒不會儲存，因為它的網址是機密。"
+    "message": "備份包含所有無法自行重建的內容。"
   },
   "shortcutsTitle": {
     "message": "鍵盤快捷鍵"
@@ -1317,19 +1317,19 @@
     "message": "無"
   },
   "minScoreHint": {
-    "message": "評分低於此值的遊戲不會自動領取，但會連同原因保留在清單中，點一下即可領取。評價少於 20 條時，評分不計入。"
+    "message": "評分低於此值的遊戲不會自動領取，但會連同原因保留在清單中，點一下即可領取。"
   },
   "skipAdultLabel": {
     "message": "跳過成人內容"
   },
   "skipAdultHint": {
-    "message": "僅限成人的性內容或頻繁裸露，以 Steam 頁面標註為準。Steam 未作說明的遊戲絕不會被跳過。"
+    "message": "僅限成人的性內容或頻繁裸露，以 Steam 頁面標註為準。"
   },
   "skipAiLabel": {
     "message": "跳過聲明使用生成式 AI 的遊戲"
   },
   "skipAiHint": {
-    "message": "Steam 的 AI 生成內容聲明，讀取自遊戲商店頁面（每款遊戲一頁，每月最多一次）。頁面無法讀取的遊戲絕不會被跳過。"
+    "message": "Steam 的 AI 生成內容聲明，讀取自遊戲商店頁面。"
   },
   "skipTagsLabel": {
     "message": "要避開的標籤"
@@ -1425,7 +1425,7 @@
     "message": "監控日誌"
   },
   "journalSub": {
-    "message": "監控器所做的最近 500 件事，重啟後仍會保留。service worker 停止時會帶走它的控制檯，所以這是唯一能熬過一夜的記錄。"
+    "message": "監控器所做的最近 500 件事，重啟後仍會保留。"
   },
   "journalInfo": {
     "message": "資訊"
@@ -1566,7 +1566,7 @@
     "message": "已看到"
   },
   "canaryHint": {
-    "message": "該商店很可能更改了頁面。領取會以遞增的間隔重試；上面的訊息指出了引擎沒有找到什麼。"
+    "message": "該商店很可能更改了頁面。領取會以遞增的間隔重試。"
   },
   "teachAsk": {
     "message": "本應點選哪個按鈕？"
@@ -1596,7 +1596,7 @@
     "message": "在我的其他電腦上識別我已領取的遊戲"
   },
   "syncLibraryHint": {
-    "message": "將每款已領取遊戲的名稱和商店複製到你的瀏覽器帳號中，這樣另一台電腦就不會重複開啟已領取的優惠。請在每台電腦上開啟；關閉會刪除該副本。"
+    "message": "將每款已領取遊戲的名稱和商店複製到你的瀏覽器帳號中，這樣另一台電腦就不會重複開啟已領取的優惠。"
   },
   "syncLibraryState": {
     "message": "已與你的其他電腦共享 $1 款遊戲"
@@ -1614,7 +1614,7 @@
     "message": "備用監控"
   },
   "sentinelSub": {
-    "message": "一個或多個發現來源已連續失敗三次。此分頁開啟期間，它會按可靠的時鐘重試——背景監控做不到這一點，因為三次失敗會讓來源休眠數小時。關閉分頁後一切恢復正常。"
+    "message": "一個或多個發現來源已連續失敗三次。"
   },
   "sentinelWhy": {
     "message": "為什麼開啟此分頁"
@@ -1623,7 +1623,7 @@
     "message": "監控器正在做什麼"
   },
   "sentinelNote": {
-    "message": "這絕不會成為預設模式。這裡的任何內容都不會暫停常規監控，關閉分頁（或整個瀏覽器）也不會留下任何需要清理的東西。"
+    "message": "這絕不會成為預設模式。"
   },
   "sentinelTryNow": {
     "message": "立即重試"
@@ -1674,7 +1674,7 @@
     "message": "我的收藏"
   },
   "collectionSub": {
-    "message": "你在 Steam、GOG 和 Epic 上擁有的一切，使用你自己的會話以只讀方式讀取，再加上擴充功能領取的內容。任何內容都不會離開你的瀏覽器，在你要求之前也不會讀取任何內容。"
+    "message": "任何內容都不會離開你的瀏覽器，在你要求之前也不會讀取任何內容。"
   },
   "collectionTitles": {
     "message": "標題"
@@ -1785,7 +1785,7 @@
     "message": "沒有匹配的遊戲。"
   },
   "collectionNote": {
-    "message": "Steam：已擁有的遊戲及其公開名稱。GOG：你帳號的遊戲清單。Epic：你的訂單歷史，包含免費遊戲（DLC 在那裡看起來像遊戲）。在兩個商店中找到的同名標題按名稱匹配：這只是提示，不是證據，也不會被用來決定領取。不過，商店宣告你擁有的內容會避免其優惠被再次開啟：按精確識別符號，絕不按名稱。"
+    "message": "Steam：已擁有的遊戲及其公開名稱。GOG：你帳號的遊戲清單。Epic：你的訂單歷史，包含免費遊戲（DLC 在那裡看起來像遊戲）。"
   },
   "mirrorRead": {
     "message": "讀取 Steam 遊玩時長"
@@ -1866,7 +1866,7 @@
     "message": "預設關閉：Steam 的協議禁止此行為"
   },
   "steamAutoWarn": {
-    "message": "Steam 訂戶協議（第 4.C 條）禁止與 Steam 互動的指令碼，Valve 可因此不經通知關閉帳號（4.D）。擴充功能只新增 Steam 自己標記為可永久保留的免費優惠，每個週期一個且速度很慢，但風險依然完整存在，並涉及你的整個 Steam 帳號。"
+    "message": "Steam 訂戶協議（第 4.C 條）禁止與 Steam 互動的指令碼，Valve 可因此不經通知關閉帳號（4.D）。"
   },
   "steamAutoAccept": {
     "message": "仍然開啟"
@@ -1920,7 +1920,7 @@
     "message": "測試中..."
   },
   "dryRunHint": {
-    "message": "在背景開啟每個商店中一款免費遊戲的頁面，檢查擴充功能能否在那裡找到正確的按鈕。不會點選任何東西。"
+    "message": "在背景開啟每個商店中一款免費遊戲的頁面。不會點選任何東西。"
   },
   "dryRunWhen": {
     "message": "測試於 $1"
@@ -2058,7 +2058,7 @@
     "message": "檢查免費遊戲"
   },
   "shortcutsHint": {
-    "message": "它們在瀏覽器的任何頁面上都有效。檢查在背景執行：新遊戲會以通知形式送達。"
+    "message": "它們在瀏覽器的任何頁面上都有效。"
   },
   "shortcutsEdit": {
     "message": "更改快捷鍵"
@@ -2082,10 +2082,10 @@
     "message": "聊天：你的數字 ID，或 @頻道"
   },
   "phoneSecretHintDiscord": {
-    "message": "頻道設定，整合，Webhooks，新建 Webhook，複製 URL。任何知道該網址的人都能在頻道中發訊息：請保密。絕不會傳送任何兌換碼。"
+    "message": "頻道設定，整合，Webhooks，新建 Webhook，複製 URL。任何知道該網址的人都能在頻道中發訊息：請保密。"
   },
   "phoneSecretHintTelegram": {
-    "message": "用 @BotFather 建立機器人，給它發一條訊息，然後輸入你的 ID（@userinfobot 可以告訴你）。權杖保留在此瀏覽器中。絕不會傳送任何兌換碼。"
+    "message": "用 @BotFather 建立機器人，給它發一條訊息，然後輸入你的 ID（@userinfobot 可以告訴你）。權杖保留在此瀏覽器中。"
   },
   "phoneInvalidDiscord": {
     "message": "網址無效：必須是 https://discord.com/api/webhooks/…"
@@ -2253,7 +2253,7 @@
     "message": "Steam 評分"
   },
   "ratingsHint": {
-    "message": "Steam 玩家的看法，顯示在每款免費遊戲旁及其通知中，附帶「陷阱還是好價？」評級（A 到 D）及其理由。從 store.steampowered.com 讀取，不使用 Cookie。"
+    "message": "Steam 玩家的看法。從 store.steampowered.com 讀取，不使用 Cookie。"
   },
   "ctxWishMenu": {
     "message": "此遊戲免費時通知我"
@@ -2373,19 +2373,19 @@
     "message": "手機中繼"
   },
   "relayIntro": {
-    "message": "Android 應用程式和擴充功能會互相告知各自領取了什麼：誰開著誰就領取遊戲，另一方不會再重試。端到端加密，經由 ntfy——沒有我們自己的伺服器。"
+    "message": "Android 應用程式和擴充功能會互相告知各自領取了什麼。端到端加密，經由 ntfy——沒有我們自己的伺服器。"
   },
   "relayShareLabel": {
     "message": "與另一台裝置共享願望和遊戲標記"
   },
   "relayShareHint": {
-    "message": "你手動輸入的願望和遊戲標記（想試玩、正在玩、已通關、已放棄、不適合我）會在電腦和手機之間同步，端對端加密。筆記和匯入的清單留在原處。請在應用程式中也開啟：關閉此項的裝置不會傳送任何內容，也會忽略收到的內容。"
+    "message": "你手動輸入的願望和遊戲標記會在電腦和手機之間同步，端對端加密。請在應用程式中也開啟。"
   },
   "relayPair": {
     "message": "配對我的手機"
   },
   "relayScanHint": {
-    "message": "在應用程式中：設定 → 電腦中繼 → 掃描。沒有可用的相機？複製程式碼並貼上到應用程式中。"
+    "message": "在應用程式中：設定 → 電腦中繼 → 掃描。"
   },
   "relayQrLabel": {
     "message": "配對 QR 碼"
@@ -2610,7 +2610,7 @@
     "message": "你的願望單"
   },
   "oddsHint": {
-    "message": "它變成免費的機率：根據擴充功能所見、發行商和 Steam 頁面作出的估計。不是承諾。"
+    "message": "它變成免費的機率。不是承諾。"
   },
   "oddsHigh": {
     "message": "機率較高"
@@ -2673,7 +2673,7 @@
     "message": "今晚我玩……"
   },
   "tonightHint": {
-    "message": "從你從未啟動的遊戲堆裡挑一款，適合你有的時間：依據 Steam 評分、Steam 玩家給它的形式，以及（如果你要求）Steam Deck。"
+    "message": "從你從未啟動的遊戲堆裡挑一款，適合你有的時間。"
   },
   "tonightTimeLabel": {
     "message": "今晚我有"
@@ -2817,7 +2817,7 @@
     "message": "你的口味"
   },
   "tasteHint": {
-    "message": "根據 Steam 玩家的標籤，找出與你喜歡的遊戲（玩得最多、已通關、已擱置）相似的優惠。讀取時不使用 Cookie：只用遊戲編號。"
+    "message": "根據 Steam 玩家的標籤，找出與你喜歡的遊戲相似的優惠。讀取時不使用 Cookie：只用遊戲編號。"
   },
   "tgBtnGame": {
     "message": "檢視遊戲"
@@ -2832,13 +2832,13 @@
     "message": "智慧靜音"
   },
   "tasteQuietHint": {
-    "message": "與你口味不符的新遊戲會等待每日摘要，而不是立刻提醒。你的願望單、二次機會以及符合你口味的內容會立即提醒；拿不準時，也會提醒。需要啟用「你的口味」。"
+    "message": "與你口味不符的新遊戲會等待每日摘要，而不是立刻提醒。"
   },
   "sessionAutoLabel": {
     "message": "自動檢查登入狀態"
   },
   "sessionAutoHint": {
-    "message": "每 4 小時一次，在背景進行。對於 Steam 和 Epic，帳號頁面會在最小化的視窗中短暫開啟：不會點選任何東西。"
+    "message": "每 4 小時一次，在背景進行。對於 Steam 和 Epic，帳號頁面會在最小化的視窗中短暫開啟。"
   },
   "engNotifyLearned": {
     "message": "已在 $2 學會「$1」：將重試領取。"
@@ -2847,10 +2847,10 @@
     "message": "請給我指出按鈕"
   },
   "notifyTeachBody": {
-    "message": "我沒認出這個按鈕：頁面已開啟。請點一次，或告訴我你已擁有這款遊戲。我不會再問。"
+    "message": "我沒認出這個按鈕：頁面已開啟。請點一次，或告訴我你已擁有這款遊戲。"
   },
   "teachBanner": {
-    "message": "Free Games Claimer：我沒認出領取遊戲的按鈕。請點一次，我會記住——或者告訴我你已擁有它，或者它已不再免費。"
+    "message": "Free Games Claimer：我沒認出領取遊戲的按鈕。請點一次，我會記住。"
   },
   "verdictTeach": {
     "message": "需要給我指出按鈕"
@@ -3072,7 +3072,7 @@
     "message": "機器人回覆我的訊息"
   },
   "phoneBotHint": {
-    "message": "給機器人傳送「help」。電腦開著、瀏覽器開啟時，它每分鐘讀取一次你的訊息，並且只在私聊中回覆你本人。不要在群組中使用。"
+    "message": "給機器人傳送「help」。不要在群組中使用。"
   },
   "phoneBotListening": {
     "message": "機器人正在監聽 · 上次讀取 $1"
@@ -3090,7 +3090,7 @@
     "message": "帳本"
   },
   "ledgerHint": {
-    "message": "擴充功能領取內容的記錄：每一行都帶有前一行的指紋（SHA-256），因此行被編輯或刪除會被發現。這是我自己的記錄，不是商店簽發的收據：它無法向第三方證明任何事。請把頭部指紋記在別處，這樣最後幾行被刪除也能發現。"
+    "message": "擴充功能領取內容的記錄：每一行都帶有前一行的指紋（SHA-256），因此行被編輯或刪除會被發現。這是我自己的記錄，不是商店簽發的收據：它無法向第三方證明任何事。"
   },
   "ledgerCount": {
     "message": "$1 行 · 頭部指紋 $2"
@@ -3141,7 +3141,7 @@
     "message": "監控我的遊戲庫（每月一次）"
   },
   "libWatchHint": {
-    "message": "重新讀取你已匯入的 Steam、GOG 和 Epic 收藏（使用你的會話），並在已領取的遊戲不再位於其中時告訴你：商店下架、退款或標題不同，我無法分辨是哪種。每次提醒前會間隔一天讀取兩次。"
+    "message": "重新讀取你已匯入的 Steam、GOG 和 Epic 收藏，並在已領取的遊戲不再位於其中時告訴你：商店下架、退款或標題不同，我無法分辨是哪種。"
   },
   "libWatchState": {
     "message": "上次讀取：$1 · 下次：$2"
@@ -3204,13 +3204,13 @@
     "message": "上次傳送失敗，$1：$2"
   },
   "homeSecretHint": {
-    "message": "Webhook 網址就是機密：請選擇較長的標識。不會傳送任何兌換碼或帳號資訊。自動化示例：倉庫中的 docs/home-assistant.md。"
+    "message": "Webhook 網址就是機密：請選擇較長的標識。"
   },
   "seasonsLabel": {
     "message": "大型活動季：每天一款遊戲"
   },
   "seasonsHint": {
-    "message": "在年末的兩週贈送期間，Epic 每天在同一時間送出一款遊戲。在這些週裡，監控會在每次開放時檢查，而不僅僅是週四。日期可以修改；年份會被忽略。"
+    "message": "在年末的兩週贈送期間，Epic 每天在同一時間送出一款遊戲。"
   },
   "seasonsFrom": {
     "message": "從"
@@ -3228,13 +3228,13 @@
     "message": "標記問題"
   },
   "reportIssueHint": {
-    "message": "開啟一個已用此報告填好的 GitHub issue。你可以先檢查：在你點選「Submit new issue」之前不會傳送任何內容，而且 issue 是公開的。"
+    "message": "開啟一個已用此報告填好的 GitHub issue。你可以先檢查：在你點選「Submit new issue」之前不會傳送任何內容。"
   },
   "hotteTitle": {
     "message": "禮物袋"
   },
   "hotteHint": {
-    "message": "重複的兌換碼會成為可贈送的庫存。「贈送」會把兌換碼從待兌換清單中取出（這樣擴充功能不會自己兌換），並存放在這裡，附帶朋友可掃描的 QR 碼。兌換碼相當於無記名憑證：禮物袋留在這台電腦上，絕不會進入備份、提醒或中繼。"
+    "message": "重複的兌換碼會成為可贈送的庫存。兌換碼相當於無記名憑證：禮物袋留在這台電腦上，絕不會進入備份、提醒或中繼。"
   },
   "hotteEmpty": {
     "message": "禮物袋是空的。你不打算兌換的兌換碼會透過「贈送」放到這裡。"
@@ -3297,7 +3297,7 @@
     "message": "喘息：避開驗證高發時段"
   },
   "breatheHint": {
-    "message": "當領取可以等待（優惠還有一天以上才結束）時，擴充功能會把它最多推遲十二個小時，挪到商店給你的驗證較少的時段，依據是它自己觀察到的情況。資料不足時不下結論；絕不用於你主動要求的領取；絕不超過優惠結束時間。驗證絕不會被繞過。"
+    "message": "當領取可以等待時，擴充功能會把它最多推遲十二個小時，挪到商店給你的驗證較少的時段，依據是它自己觀察到的情況。"
   },
   "shieldHeadingWarn": {
     "message": "警告：此頁面可能並非它聲稱的那樣"
@@ -3327,7 +3327,7 @@
     "message": "防詐騙盾"
   },
   "shieldHint": {
-    "message": "當頁面冒充 Epic、Steam 或 GOG 時發出警告：模仿真實位址的網址、虛假登入頁面、禮物承諾。在你的電腦上計算，不傳送任何內容。會請求存取所有網站；取消勾選後會撤銷。"
+    "message": "當頁面冒充 Epic、Steam 或 GOG 時發出警告。會請求存取所有網站；取消勾選後會撤銷。"
   },
   "shieldOn": {
     "message": "防護盾現在會監視你開啟的頁面。"
@@ -3339,7 +3339,7 @@
     "message": "願望價格"
   },
   "wishPricesHint": {
-    "message": "每個願望的當前最低價和歷史最低價，並附上商店。每個願望的標題（或 Steam 編號）會傳送到 IsThereAnyDeal 或 CheapShark。預設關閉。"
+    "message": "每個願望的標題（或 Steam 編號）會傳送到 IsThereAnyDeal 或 CheapShark。預設關閉。"
   },
   "itadKeyLabel": {
     "message": "IsThereAnyDeal 金鑰（可選，個人）"
@@ -3366,7 +3366,7 @@
     "message": "重新整理價格"
   },
   "itadHelp": {
-    "message": "使用金鑰時，價格來自 IsThereAnyDeal，以歐元計（所選國家/地區），與應用程式一致。沒有金鑰時：CheapShark，美元按今日匯率當作歐元讀取（≈）。金鑰免費（isthereanydeal.com/apps/my/，個人使用）。它保留在這台電腦上：絕不進入備份，也只會傳送給 IsThereAnyDeal。"
+    "message": "使用金鑰時，價格來自 IsThereAnyDeal，以歐元計（所選國家/地區），與應用程式一致。金鑰免費（isthereanydeal.com/apps/my/，個人使用）。"
   },
   "itadSaved": {
     "message": "金鑰已儲存。"
@@ -3496,5 +3496,8 @@
   },
   "passportNote": {
     "message": "你的備註：「$1」"
+  },
+  "todayLine": {
+    "message": "今天：已領 $1，待你處理 $2"
   }
 }

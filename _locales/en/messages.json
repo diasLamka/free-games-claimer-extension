@@ -60,7 +60,7 @@
     "message": "Start over"
   },
   "resetLogHint": {
-    "message": "Clears this list. It rebuilds on your next visit to each store: games you already have come back as already claimed, not as failures."
+    "message": "Clears this list. It rebuilds on your next visit to each store."
   },
   "undoResetLog": {
     "message": "List cleared. It rebuilds on your next store visit."
@@ -378,7 +378,7 @@
     "message": "Store country"
   },
   "countryHint": {
-    "message": "Epic serves its prices and dates for this country. GOG and GamerPower accept no country parameter, so this setting does not change them. Displayed currency follows this choice."
+    "message": "Epic serves its prices and dates for this country."
   },
   "hideOwnedLabel": {
     "message": "Hide games I already own"
@@ -396,7 +396,7 @@
     "message": "Calendar (.ics)"
   },
   "exportIcsHint": {
-    "message": "Offer endings, upcoming offers and codes to redeem, for your phone's calendar. Export again to see later offers: reminders already imported are updated, not doubled."
+    "message": "Offer endings, upcoming offers and codes to redeem, for your phone's calendar."
   },
   "phoneLabel": {
     "message": "Alerts on your phone (ntfy, Discord, Telegram)"
@@ -426,7 +426,7 @@
     "message": "Access token (private server)"
   },
   "phoneSecretHint": {
-    "message": "On ntfy.sh, anyone who knows the topic name can read your alerts: keep it long and secret. No redeem code is ever sent."
+    "message": "On ntfy.sh, anyone who knows the topic name can read your alerts: keep it long and secret."
   },
   "phoneInvalid": {
     "message": "Invalid address: use https://server/topic"
@@ -510,7 +510,7 @@
     "message": "Update now"
   },
   "updateHint": {
-    "message": "Fetches the latest version from GitHub into your folder, then reloads the extension — without waiting for the hourly update. Needs the helper installed by tools\\maj-auto.ps1 -Installer."
+    "message": "Needs the helper installed by tools\\maj-auto.ps1 -Installer."
   },
   "updateWorking": {
     "message": "Updating…"
@@ -975,7 +975,7 @@
     "message": "Import failed: $1"
   },
   "backupHint": {
-    "message": "The backup holds everything that does not rebuild itself: claimed games, their history, codes, wishlists, collection, taught labels, settings. Restoring merges: nothing already here is lost. The phone alert is not saved, since its address is a secret."
+    "message": "The backup holds everything that does not rebuild itself."
   },
   "shortcutsTitle": {
     "message": "Keyboard shortcuts"
@@ -1317,19 +1317,19 @@
     "message": "none"
   },
   "minScoreHint": {
-    "message": "A game under this score is not claimed on its own, but stays in the list with its reason and can be claimed with one tap. Under 20 reviews the score counts for nothing."
+    "message": "A game under this score is not claimed on its own, but stays in the list with its reason and can be claimed with one tap."
   },
   "skipAdultLabel": {
     "message": "Skip adult content"
   },
   "skipAdultHint": {
-    "message": "Adult-only sexual content or frequent nudity, as the Steam page lists it. A game Steam says nothing about is never skipped."
+    "message": "Adult-only sexual content or frequent nudity, as the Steam page lists it."
   },
   "skipAiLabel": {
     "message": "Skip games that declare generative AI"
   },
   "skipAiHint": {
-    "message": "Steam's AI-content disclosure, read from the game's store page (one page per game, at most once a month). A game whose page cannot be read is never skipped."
+    "message": "Steam's AI-content disclosure, read from the game's store page."
   },
   "skipTagsLabel": {
     "message": "Tags to avoid"
@@ -1425,7 +1425,7 @@
     "message": "Watch log"
   },
   "journalSub": {
-    "message": "The last 500 things the watcher did, kept across restarts. A service worker takes its console with it when it stops, so this is the only trace that survives the night."
+    "message": "The last 500 things the watcher did, kept across restarts."
   },
   "journalInfo": {
     "message": "info"
@@ -1566,7 +1566,7 @@
     "message": "Seen"
   },
   "canaryHint": {
-    "message": "This store most likely changed its page. Claiming is retried on a backoff; the message above names what the engine could not find."
+    "message": "This store most likely changed its page. Claiming is retried on a backoff."
   },
   "teachAsk": {
     "message": "Which button should have been clicked?"
@@ -1596,7 +1596,7 @@
     "message": "Recognise my claimed games on my other computers"
   },
   "syncLibraryHint": {
-    "message": "Copies the name and store of each claimed game into your browser account, so another computer does not reopen what is already taken. Turn it on on each computer; turning it off removes the copy."
+    "message": "Copies the name and store of each claimed game into your browser account, so another computer does not reopen what is already taken."
   },
   "syncLibraryState": {
     "message": "$1 game(s) shared with your other computers"
@@ -1614,7 +1614,7 @@
     "message": "Fallback watch"
   },
   "sentinelSub": {
-    "message": "One or more discovery sources have failed three times in a row. While this tab is open, it retries them on a reliable clock — which the background watcher cannot do, because three failures put a source to sleep for hours. Close the tab and everything returns to normal."
+    "message": "One or more discovery sources have failed three times in a row."
   },
   "sentinelWhy": {
     "message": "Why this tab is open"
@@ -1623,7 +1623,7 @@
     "message": "What the watcher is doing"
   },
   "sentinelNote": {
-    "message": "This never becomes the default mode. Nothing here suspends the ordinary watch, and closing the tab — or the whole browser — leaves nothing behind to clean up."
+    "message": "This never becomes the default mode."
   },
   "sentinelTryNow": {
     "message": "Retry now"
@@ -1674,7 +1674,7 @@
     "message": "My collection"
   },
   "collectionSub": {
-    "message": "Everything you own on Steam, GOG and Epic, read with your own session and read-only, plus what the extension claimed. Nothing leaves your browser, and nothing is read until you ask."
+    "message": "Nothing leaves your browser, and nothing is read until you ask."
   },
   "collectionTitles": {
     "message": "Titles"
@@ -1785,7 +1785,7 @@
     "message": "No game matches."
   },
   "collectionNote": {
-    "message": "Steam: owned games and their public names. GOG: your account's game list. Epic: your order history, free games included (a DLC looks like a game there). A title found on two stores is matched by its name: that is a hint, not proof, and nothing uses it to decide a claim. What a store says you own, however, keeps its offer from being opened again: by exact identifier, never by name."
+    "message": "Steam: owned games and their public names. GOG: your account's game list. Epic: your order history, free games included (a DLC looks like a game there)."
   },
   "mirrorRead": {
     "message": "Read Steam playtime"
@@ -1866,7 +1866,7 @@
     "message": "Off by default: Steam's agreement forbids it"
   },
   "steamAutoWarn": {
-    "message": "Steam's Subscriber Agreement (section 4.C) forbids scripts that interact with Steam, and Valve may close an account for it without notice (4.D). The extension only adds offers Steam itself marks free to keep, one per cycle and slowly, but the risk remains whole, and it covers your entire Steam account."
+    "message": "Steam's Subscriber Agreement (section 4.C) forbids scripts that interact with Steam, and Valve may close an account for it without notice (4.D)."
   },
   "steamAutoAccept": {
     "message": "Turn on anyway"
@@ -2058,7 +2058,7 @@
     "message": "Check for free games"
   },
   "shortcutsHint": {
-    "message": "They work from any page of the browser. A check runs in the background: new games arrive as notifications."
+    "message": "They work from any page of the browser."
   },
   "shortcutsEdit": {
     "message": "Change shortcuts"
@@ -2082,10 +2082,10 @@
     "message": "Chat: your numeric ID, or @channel"
   },
   "phoneSecretHintDiscord": {
-    "message": "Channel settings, Integrations, Webhooks, New webhook, Copy URL. Anyone who knows the address can post in the channel: keep it secret. No redeem code is ever sent."
+    "message": "Channel settings, Integrations, Webhooks, New webhook, Copy URL. Anyone who knows the address can post in the channel: keep it secret."
   },
   "phoneSecretHintTelegram": {
-    "message": "Create a bot with @BotFather, send it one message, then enter your ID (@userinfobot gives it). The token stays in this browser. No redeem code is ever sent."
+    "message": "Create a bot with @BotFather, send it one message, then enter your ID (@userinfobot gives it). The token stays in this browser."
   },
   "phoneInvalidDiscord": {
     "message": "Invalid address: it must be https://discord.com/api/webhooks/…"
@@ -2253,7 +2253,7 @@
     "message": "Steam ratings"
   },
   "ratingsHint": {
-    "message": "What Steam players think, next to each free game and in its notification, with the “trap or good deal?” grade (A to D) and its reasons. Read from store.steampowered.com, without cookies."
+    "message": "What Steam players think. Read from store.steampowered.com, without cookies."
   },
   "ctxWishMenu": {
     "message": "Notify me when this game is free"
@@ -2373,19 +2373,19 @@
     "message": "Phone relay"
   },
   "relayIntro": {
-    "message": "The Android app and the extension tell each other what they claim: whichever is on takes the game, the other never retries it. End-to-end encrypted, through ntfy — no server of ours."
+    "message": "The Android app and the extension tell each other what they claim. End-to-end encrypted, through ntfy — no server of ours."
   },
   "relayShareLabel": {
     "message": "Share wishes and game marks with the other device"
   },
   "relayShareHint": {
-    "message": "Your hand-typed wishes and your game marks (To try, Playing, Finished, Dropped, Not for me) follow you between the PC and the phone, end-to-end encrypted. Notes and imported lists stay where they are. Turn it on in the app too: a device with it off sends nothing and ignores what arrives."
+    "message": "Your hand-typed wishes and your game marks follow you between the PC and the phone, end-to-end encrypted. Turn it on in the app too."
   },
   "relayPair": {
     "message": "Pair my phone"
   },
   "relayScanHint": {
-    "message": "In the app: Settings → PC relay → Scan. No usable camera? Copy the code and paste it in the app."
+    "message": "In the app: Settings → PC relay → Scan."
   },
   "relayQrLabel": {
     "message": "Pairing QR code"
@@ -2610,7 +2610,7 @@
     "message": "Your wishes"
   },
   "oddsHint": {
-    "message": "The chances of it going free: an estimate, from what the extension has seen, the publisher and the Steam page. Not a promise."
+    "message": "The chances of it going free. Not a promise."
   },
   "oddsHigh": {
     "message": "Good chances"
@@ -2673,7 +2673,7 @@
     "message": "Tonight I'm playing…"
   },
   "tonightHint": {
-    "message": "One game from your never-launched pile, for the time you have: picked by Steam rating, the format Steam players give it and, if you ask, the Steam Deck."
+    "message": "One game from your never-launched pile, for the time you have."
   },
   "tonightTimeLabel": {
     "message": "Tonight I have"
@@ -2817,7 +2817,7 @@
     "message": "Your taste"
   },
   "tasteHint": {
-    "message": "Spots the offers that resemble the games you like (most played, finished, set aside), from Steam players' tags. Read without a cookie: only game numbers."
+    "message": "Spots the offers that resemble the games you like, from Steam players' tags. Read without a cookie: only game numbers."
   },
   "tgBtnGame": {
     "message": "View the game"
@@ -2832,13 +2832,13 @@
     "message": "Smart quiet"
   },
   "tasteQuietHint": {
-    "message": "A new game that doesn't match your taste waits for the daily summary instead of ringing. Your wishes, second chances and what matches your taste ring right away; when in doubt, it rings. Needs “Your taste”."
+    "message": "A new game that doesn't match your taste waits for the daily summary instead of ringing."
   },
   "sessionAutoLabel": {
     "message": "Check sign-ins automatically"
   },
   "sessionAutoHint": {
-    "message": "Every 4 h, in the background. For Steam and Epic, the account page opens briefly in a minimized window: nothing is clicked."
+    "message": "Every 4 h, in the background. For Steam and Epic, the account page opens briefly in a minimized window."
   },
   "engNotifyLearned": {
     "message": "“$1” learned on $2: the claim will be retried."
@@ -2847,10 +2847,10 @@
     "message": "Show me the button"
   },
   "notifyTeachBody": {
-    "message": "I didn't recognise the button: the page is open. Click it once, or say you already own the game. I won't ask again."
+    "message": "I didn't recognise the button: the page is open. Click it once, or say you already own the game."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: I didn't recognise the button that takes the game. Click it once and I'll remember — or tell me you already own it, or that it's no longer free."
+    "message": "Free Games Claimer: I didn't recognise the button that takes the game. Click it once and I'll remember."
   },
   "verdictTeach": {
     "message": "button to show me"
@@ -3072,7 +3072,7 @@
     "message": "The bot answers my messages"
   },
   "phoneBotHint": {
-    "message": "Write “help” to the bot. It reads your messages every minute while the computer is on and the browser open, and only answers YOU, in a private chat. Don’t use it in a group."
+    "message": "Write “help” to the bot. Don’t use it in a group."
   },
   "phoneBotListening": {
     "message": "The bot is listening · last read $1"
@@ -3090,7 +3090,7 @@
     "message": "Ledger"
   },
   "ledgerHint": {
-    "message": "A log of what the extension took: each line carries the fingerprint (SHA-256) of the one before, so editing or removing a line shows. It is MY log, not a receipt signed by a store: it proves nothing to a third party. Note the head fingerprint elsewhere to also catch the removal of the last lines."
+    "message": "A log of what the extension took: each line carries the fingerprint (SHA-256) of the one before, so editing or removing a line shows. It is MY log, not a receipt signed by a store: it proves nothing to a third party."
   },
   "ledgerCount": {
     "message": "$1 line(s) · head fingerprint $2"
@@ -3141,7 +3141,7 @@
     "message": "Watch my library (once a month)"
   },
   "libWatchHint": {
-    "message": "Re-reads the Steam, GOG and Epic collection you already imported (with your session) and tells you if a game taken is no longer in it: store removal, refund or a different title, I can’t tell which. Two reads a day apart before any alert."
+    "message": "Re-reads the Steam, GOG and Epic collection you already imported and tells you if a game taken is no longer in it: store removal, refund or a different title, I can’t tell which."
   },
   "libWatchState": {
     "message": "Last read: $1 · next: $2"
@@ -3204,13 +3204,13 @@
     "message": "Last send failed, $1: $2"
   },
   "homeSecretHint": {
-    "message": "The webhook address is the secret: pick a long id. No redemption code or account detail is ever sent. Automation examples: docs/home-assistant.md in the repository."
+    "message": "The webhook address is the secret: pick a long id."
   },
   "seasonsLabel": {
     "message": "Big seasons: a game every day"
   },
   "seasonsHint": {
-    "message": "During the year-end giveaway fortnight, Epic gives away a game every day at the same time. In those weeks the watcher checks at every opening, not just on Thursdays. The dates can be changed; the year is ignored."
+    "message": "During the year-end giveaway fortnight, Epic gives away a game every day at the same time."
   },
   "seasonsFrom": {
     "message": "From"
@@ -3228,13 +3228,13 @@
     "message": "Flag it"
   },
   "reportIssueHint": {
-    "message": "Open a GitHub issue already filled in with this report. You read it over: nothing is sent until you click “Submit new issue”, and the issue is public."
+    "message": "Open a GitHub issue already filled in with this report. You read it over: nothing is sent until you click “Submit new issue”."
   },
   "hotteTitle": {
     "message": "The gift sack"
   },
   "hotteHint": {
-    "message": "Duplicate codes become stock to give away. “Give away” takes a code out of the redeem list (so the extension will not redeem it itself) and stores it here, with a QR code a friend can scan. A code is a bearer token: the sack stays on this computer, never in a backup, an alert or the relay."
+    "message": "Duplicate codes become stock to give away. A code is a bearer token: the sack stays on this computer, never in a backup, an alert or the relay."
   },
   "hotteEmpty": {
     "message": "The sack is empty. A code you do not plan to redeem goes here with “Give away”."
@@ -3297,7 +3297,7 @@
     "message": "Breathing: avoid challenge hours"
   },
   "breatheHint": {
-    "message": "When a claim can wait (the offer ends in more than a day), the extension moves it, by twelve hours at most, to an hour when the store has given you fewer challenges, based on what it has observed itself. No conclusion without enough data; never for something you asked for; never past the end of the offer. A challenge is never bypassed."
+    "message": "When a claim can wait, the extension moves it, by twelve hours at most, to an hour when the store has given you fewer challenges, based on what it has observed itself."
   },
   "shieldHeadingWarn": {
     "message": "Warning: this page may not be what it claims"
@@ -3327,7 +3327,7 @@
     "message": "Scam shield"
   },
   "shieldHint": {
-    "message": "Warns when a page poses as Epic, Steam or GOG: an address imitating the real one, a fake sign-in page, promises of gifts. Worked out on your machine, nothing is sent. Asks for access to all sites; it is removed when you untick."
+    "message": "Warns when a page poses as Epic, Steam or GOG. Asks for access to all sites; it is removed when you untick."
   },
   "shieldOn": {
     "message": "The shield now watches the pages you open."
@@ -3339,7 +3339,7 @@
     "message": "Wish prices"
   },
   "wishPricesHint": {
-    "message": "The best current price and the lowest ever seen for each wish, with the shop. The title (or Steam id) of each wish is sent to IsThereAnyDeal or CheapShark. Off by default."
+    "message": "The title (or Steam id) of each wish is sent to IsThereAnyDeal or CheapShark. Off by default."
   },
   "itadKeyLabel": {
     "message": "IsThereAnyDeal key (optional, personal)"
@@ -3366,7 +3366,7 @@
     "message": "Refresh prices"
   },
   "itadHelp": {
-    "message": "With a key, prices are IsThereAnyDeal's, in euros (the chosen country), like in the app. Without one: CheapShark, dollars read as euros at today's rate (≈). The key is free (isthereanydeal.com/apps/my/, personal use). It stays on this computer: never in a backup, never sent anywhere but IsThereAnyDeal."
+    "message": "With a key, prices are IsThereAnyDeal's, in euros (the chosen country), like in the app. The key is free (isthereanydeal.com/apps/my/, personal use)."
   },
   "itadSaved": {
     "message": "Key saved."
@@ -3496,5 +3496,8 @@
   },
   "passportNote": {
     "message": "Your note: “$1”"
+  },
+  "todayLine": {
+    "message": "Today: $1 claimed, $2 need you"
   }
 }

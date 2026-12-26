@@ -39,7 +39,7 @@ export async function isStopped(chrome) {
   return raw[KEY_STOP] === true;
 }
 
-export async function claimAllNow({ chrome, now = Date.now(), claimableStores, record = () => {}, fetch: fetchImpl, claim, ruleFacts = null }) {
+export async function claimAllNow({ chrome, now = Date.now(), claimableStores, record = () => {}, fetch: fetchImpl, claim, ruleFacts = null, onlyStore = null }) {
   if (await isStopped(chrome)) {
     record('warn', 'arret d\'urgence actif : aucune reclamation');
     return { claimed: 0, left: 0, claims: [], stopped: true };
@@ -56,7 +56,8 @@ export async function claimAllNow({ chrome, now = Date.now(), claimableStores, r
     filters: raw[KEYS.FILTERS] || {},
     /* L'option Steam s'applique ici comme au cycle -- et son rythme aussi :
        « Tout recuperer » ne prend jamais plus d'une offre Steam a la fois. */
-    claimableStores: claimableStoresFor(settings, claimableStores),
+    // Une puce de magasin choisie (2.143.0) : « tout » veut dire ce qui est a l'ecran, pas les autres magasins.
+    claimableStores: claimableStoresFor(settings, claimableStores).filter((s) => !onlyStore || s === onlyStore),
     /* Le meme filtre que le cycle. Sans lui, « Tout recuperer » rouvrirait la
        porte que la reclamation de fond vient de fermer, et sur un magasin que
        l'utilisateur a explicitement decoche. */

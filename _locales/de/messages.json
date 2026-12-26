@@ -60,7 +60,7 @@
     "message": "Neu beginnen"
   },
   "resetLogHint": {
-    "message": "Leert diese Liste. Sie baut sich bei deinem nächsten Besuch in jedem Shop wieder auf: Spiele, die du schon hast, erscheinen als bereits abgeholt, nicht als Fehler."
+    "message": "Leert diese Liste. Sie baut sich bei deinem nächsten Besuch in jedem Shop wieder auf."
   },
   "undoResetLog": {
     "message": "Liste geleert. Sie baut sich bei deinem nächsten Shop-Besuch wieder auf."
@@ -378,7 +378,7 @@
     "message": "Shop-Land"
   },
   "countryHint": {
-    "message": "Epic liefert Preise und Daten für dieses Land. GOG und GamerPower akzeptieren keinen Länderparameter, diese Einstellung ändert sie also nicht. Die angezeigte Währung folgt dieser Wahl."
+    "message": "Epic liefert Preise und Daten für dieses Land."
   },
   "hideOwnedLabel": {
     "message": "Spiele ausblenden, die ich schon besitze"
@@ -396,7 +396,7 @@
     "message": "Kalender (.ics)"
   },
   "exportIcsHint": {
-    "message": "Angebotsenden, kommende Angebote und einzulösende Codes für den Kalender deines Handys. Exportiere erneut, um spätere Angebote zu sehen: bereits importierte Erinnerungen werden aktualisiert, nicht verdoppelt."
+    "message": "Angebotsenden, kommende Angebote und einzulösende Codes für den Kalender deines Handys."
   },
   "phoneLabel": {
     "message": "Benachrichtigungen aufs Handy (ntfy, Discord, Telegram)"
@@ -426,7 +426,7 @@
     "message": "Zugriffstoken (privater Server)"
   },
   "phoneSecretHint": {
-    "message": "Auf ntfy.sh kann jeder, der den Themennamen kennt, deine Benachrichtigungen lesen: halte ihn lang und geheim. Ein Einlösecode wird nie gesendet."
+    "message": "Auf ntfy.sh kann jeder, der den Themennamen kennt, deine Benachrichtigungen lesen: halte ihn lang und geheim."
   },
   "phoneInvalid": {
     "message": "Ungültige Adresse: verwende https://server/thema"
@@ -510,7 +510,7 @@
     "message": "Jetzt aktualisieren"
   },
   "updateHint": {
-    "message": "Holt die neueste Version von GitHub in deinen Ordner und lädt die Erweiterung neu – ohne auf die stündliche Aktualisierung zu warten. Braucht das Hilfsprogramm aus tools\\maj-auto.ps1 -Installer."
+    "message": "Braucht das Hilfsprogramm aus tools\\maj-auto.ps1 -Installer."
   },
   "updateWorking": {
     "message": "Wird aktualisiert…"
@@ -975,7 +975,7 @@
     "message": "Import fehlgeschlagen: $1"
   },
   "backupHint": {
-    "message": "Die Sicherung enthält alles, was sich nicht von selbst wiederherstellt: abgeholte Spiele, ihren Verlauf, Codes, Wunschlisten, Sammlung, gelernte Beschriftungen, Einstellungen. Die Wiederherstellung führt zusammen: nichts Vorhandenes geht verloren. Die Handy-Benachrichtigung ist nicht dabei, ihre Adresse ist ein Geheimnis."
+    "message": "Die Sicherung enthält alles, was sich nicht von selbst wiederherstellt."
   },
   "shortcutsTitle": {
     "message": "Tastenkürzel"
@@ -1317,19 +1317,19 @@
     "message": "keine"
   },
   "minScoreHint": {
-    "message": "Ein Spiel unter dieser Wertung wird nicht von selbst geholt, bleibt aber mit Begründung in der Liste und lässt sich mit einem Tipp holen. Unter 20 Bewertungen zählt die Wertung nicht."
+    "message": "Ein Spiel unter dieser Wertung wird nicht von selbst geholt, bleibt aber mit Begründung in der Liste und lässt sich mit einem Tipp holen."
   },
   "skipAdultLabel": {
     "message": "Inhalte für Erwachsene auslassen"
   },
   "skipAdultHint": {
-    "message": "Sexuelle Inhalte nur für Erwachsene oder häufige Nacktheit, laut Steam-Seite. Ein Spiel, zu dem Steam nichts sagt, wird nie ausgelassen."
+    "message": "Sexuelle Inhalte nur für Erwachsene oder häufige Nacktheit, laut Steam-Seite."
   },
   "skipAiLabel": {
     "message": "Spiele mit generativer KI auslassen"
   },
   "skipAiHint": {
-    "message": "Steams Angabe zu KI-generierten Inhalten, von der Store-Seite des Spiels gelesen (eine Seite pro Spiel, höchstens einmal im Monat). Ein Spiel, dessen Seite sich nicht lesen lässt, wird nie ausgelassen."
+    "message": "Steams Angabe zu KI-generierten Inhalten, von der Store-Seite des Spiels gelesen."
   },
   "skipTagsLabel": {
     "message": "Tags, die du meiden willst"
@@ -1425,7 +1425,7 @@
     "message": "Überwachungsprotokoll"
   },
   "journalSub": {
-    "message": "Die letzten 500 Aktionen der Überwachung, über Neustarts hinweg aufbewahrt. Ein Service Worker nimmt seine Konsole mit, wenn er stoppt: dies ist die einzige Spur, die die Nacht übersteht."
+    "message": "Die letzten 500 Aktionen der Überwachung, über Neustarts hinweg aufbewahrt."
   },
   "journalInfo": {
     "message": "Info"
@@ -1566,7 +1566,7 @@
     "message": "Gesehen"
   },
   "canaryHint": {
-    "message": "Dieser Shop hat höchstwahrscheinlich seine Seite geändert. Das Abholen wird mit Wartezeit erneut versucht; die Meldung oben nennt, was die Engine nicht finden konnte."
+    "message": "Dieser Shop hat höchstwahrscheinlich seine Seite geändert. Das Abholen wird mit Wartezeit erneut versucht."
   },
   "teachAsk": {
     "message": "Welcher Button hätte geklickt werden sollen?"
@@ -1596,7 +1596,7 @@
     "message": "Meine abgeholten Spiele auf meinen anderen Computern erkennen"
   },
   "syncLibraryHint": {
-    "message": "Kopiert Name und Shop jedes abgeholten Spiels in dein Browserkonto, damit ein anderer Computer nicht erneut öffnet, was schon geholt ist. Auf jedem Computer einschalten; Ausschalten entfernt die Kopie."
+    "message": "Kopiert Name und Shop jedes abgeholten Spiels in dein Browserkonto, damit ein anderer Computer nicht erneut öffnet, was schon geholt ist."
   },
   "syncLibraryState": {
     "message": "$1 Spiel(e) mit deinen anderen Computern geteilt"
@@ -1614,7 +1614,7 @@
     "message": "Ausweichüberwachung"
   },
   "sentinelSub": {
-    "message": "Eine oder mehrere Quellen sind dreimal hintereinander fehlgeschlagen. Solange dieser Tab offen ist, versucht er sie in einem verlässlichen Takt erneut — was die Hintergrundüberwachung nicht kann, weil drei Fehlschläge eine Quelle für Stunden schlafen legen. Schließe den Tab, und alles kehrt zum Normalzustand zurück."
+    "message": "Eine oder mehrere Quellen sind dreimal hintereinander fehlgeschlagen."
   },
   "sentinelWhy": {
     "message": "Warum dieser Tab offen ist"
@@ -1623,7 +1623,7 @@
     "message": "Was die Überwachung gerade tut"
   },
   "sentinelNote": {
-    "message": "Das wird nie zum Standardmodus. Nichts hier setzt die normale Überwachung aus, und das Schließen des Tabs — oder des ganzen Browsers — hinterlässt nichts zum Aufräumen."
+    "message": "Das wird nie zum Standardmodus."
   },
   "sentinelTryNow": {
     "message": "Jetzt erneut versuchen"
@@ -1674,7 +1674,7 @@
     "message": "Meine Sammlung"
   },
   "collectionSub": {
-    "message": "Alles, was du bei Steam, GOG und Epic besitzt, mit deiner eigenen Sitzung und nur lesend abgefragt, dazu das, was die Erweiterung abgeholt hat. Nichts verlässt deinen Browser, und nichts wird gelesen, bevor du es verlangst."
+    "message": "Nichts verlässt deinen Browser, und nichts wird gelesen, bevor du es verlangst."
   },
   "collectionTitles": {
     "message": "Titel"
@@ -1785,7 +1785,7 @@
     "message": "Kein Spiel passt."
   },
   "collectionNote": {
-    "message": "Steam: deine Spiele und ihre öffentlichen Namen. GOG: die Spieleliste deines Kontos. Epic: dein Bestellverlauf, kostenlose Spiele eingeschlossen (ein DLC sieht dort wie ein Spiel aus). Ein Titel, der in zwei Shops gefunden wird, wird über seinen Namen zugeordnet: das ist ein Hinweis, kein Beweis, und keine Abholung wird darauf gestützt. Was ein Shop als deinen Besitz meldet, verhindert dagegen, dass sein Angebot erneut geöffnet wird: über die genaue Kennung, nie über den Namen."
+    "message": "Steam: deine Spiele und ihre öffentlichen Namen. GOG: die Spieleliste deines Kontos. Epic: dein Bestellverlauf, kostenlose Spiele eingeschlossen (ein DLC sieht dort wie ein Spiel aus)."
   },
   "mirrorRead": {
     "message": "Steam-Spielzeit lesen"
@@ -1866,7 +1866,7 @@
     "message": "Standardmäßig aus: der Steam-Vertrag verbietet es"
   },
   "steamAutoWarn": {
-    "message": "Der Steam-Nutzungsvertrag (Abschnitt 4.C) verbietet Skripte, die mit Steam interagieren, und Valve kann ein Konto dafür ohne Vorwarnung schließen (4.D). Die Erweiterung fügt nur Angebote hinzu, die Steam selbst als dauerhaft kostenlos kennzeichnet, eins pro Durchgang und langsam, aber das Risiko bleibt vollständig und betrifft dein gesamtes Steam-Konto."
+    "message": "Der Steam-Nutzungsvertrag (Abschnitt 4.C) verbietet Skripte, die mit Steam interagieren, und Valve kann ein Konto dafür ohne Vorwarnung schließen (4.D)."
   },
   "steamAutoAccept": {
     "message": "Trotzdem einschalten"
@@ -1920,7 +1920,7 @@
     "message": "Wird getestet..."
   },
   "dryRunHint": {
-    "message": "Öffnet im Hintergrund die Seite eines Gratisspiels jedes Shops und prüft, ob die Erweiterung dort den richtigen Button findet. Es wird nichts angeklickt."
+    "message": "Öffnet im Hintergrund die Seite eines Gratisspiels jedes Shops und prüft. Es wird nichts angeklickt."
   },
   "dryRunWhen": {
     "message": "getestet $1"
@@ -2058,7 +2058,7 @@
     "message": "Gratisspiele suchen"
   },
   "shortcutsHint": {
-    "message": "Sie funktionieren auf jeder Seite des Browsers. Eine Suche läuft im Hintergrund: Neue Spiele kommen als Benachrichtigung."
+    "message": "Sie funktionieren auf jeder Seite des Browsers."
   },
   "shortcutsEdit": {
     "message": "Kürzel ändern"
@@ -2082,10 +2082,10 @@
     "message": "Chat: deine numerische ID oder @Kanal"
   },
   "phoneSecretHintDiscord": {
-    "message": "Kanaleinstellungen, Integrationen, Webhooks, Neuer Webhook, URL kopieren. Wer die Adresse kennt, kann in den Kanal schreiben: halte sie geheim. Es wird nie ein Einlösecode gesendet."
+    "message": "Kanaleinstellungen, Integrationen, Webhooks, Neuer Webhook, URL kopieren. Wer die Adresse kennt, kann in den Kanal schreiben: halte sie geheim."
   },
   "phoneSecretHintTelegram": {
-    "message": "Erstelle einen Bot mit @BotFather, schreib ihm einmal, und gib dann deine ID ein (@userinfobot nennt sie). Das Token bleibt in diesem Browser. Es wird nie ein Einlösecode gesendet."
+    "message": "Erstelle einen Bot mit @BotFather, schreib ihm einmal, und gib dann deine ID ein (@userinfobot nennt sie). Das Token bleibt in diesem Browser."
   },
   "phoneInvalidDiscord": {
     "message": "Ungültige Adresse: sie muss https://discord.com/api/webhooks/… lauten"
@@ -2253,7 +2253,7 @@
     "message": "Steam-Bewertungen"
   },
   "ratingsHint": {
-    "message": "Was Steam-Spieler denken, neben jedem Gratisspiel und in seiner Benachrichtigung, mit der Note „Falle oder Schnäppchen?“ (A bis D) und ihren Gründen. Von store.steampowered.com gelesen, ohne Cookies."
+    "message": "Was Steam-Spieler denken. Von store.steampowered.com gelesen, ohne Cookies."
   },
   "ctxWishMenu": {
     "message": "Benachrichtigen, wenn dieses Spiel gratis ist"
@@ -2373,19 +2373,19 @@
     "message": "Handy-Relais"
   },
   "relayIntro": {
-    "message": "Die Android-App und die Erweiterung sagen sich gegenseitig, was sie holen: Wer an ist, nimmt das Spiel, der andere versucht es nicht erneut. Ende-zu-Ende-verschlüsselt, über ntfy — kein Server von uns."
+    "message": "Die Android-App und die Erweiterung sagen sich gegenseitig, was sie holen. Ende-zu-Ende-verschlüsselt, über ntfy — kein Server von uns."
   },
   "relayShareLabel": {
     "message": "Wünsche und Spielmarkierungen mit dem anderen Gerät teilen"
   },
   "relayShareHint": {
-    "message": "Deine von Hand eingegebenen Wünsche und deine Spielmarkierungen (Zum Ausprobieren, Wird gespielt, Durchgespielt, Abgebrochen, Nichts für mich) folgen dir zwischen PC und Handy, Ende-zu-Ende-verschlüsselt. Notizen und importierte Listen bleiben, wo sie sind. Schalte es auch in der App ein: Ein Gerät, bei dem es aus ist, sendet nichts und ignoriert, was ankommt."
+    "message": "Deine von Hand eingegebenen Wünsche und deine Spielmarkierungen folgen dir zwischen PC und Handy, Ende-zu-Ende-verschlüsselt. Schalte es auch in der App ein."
   },
   "relayPair": {
     "message": "Mein Handy koppeln"
   },
   "relayScanHint": {
-    "message": "In der App: Einstellungen → PC-Relais → Scannen. Keine Kamera? Code kopieren und in der App einfügen."
+    "message": "In der App: Einstellungen → PC-Relais → Scannen."
   },
   "relayQrLabel": {
     "message": "QR-Code zum Koppeln"
@@ -2610,7 +2610,7 @@
     "message": "Ihre Wünsche"
   },
   "oddsHint": {
-    "message": "Die Chancen, dass es gratis wird: eine Schätzung aus dem, was die Erweiterung gesehen hat, dem Publisher und der Steam-Seite. Kein Versprechen."
+    "message": "Die Chancen, dass es gratis wird. Kein Versprechen."
   },
   "oddsHigh": {
     "message": "Gute Chancen"
@@ -2673,7 +2673,7 @@
     "message": "Heute Abend spiele ich…"
   },
   "tonightHint": {
-    "message": "Ein Spiel aus Ihrem nie gestarteten Stapel, passend zu Ihrer Zeit: ausgewählt nach Steam-Bewertung, dem Format, das Steam-Spieler ihm geben, und auf Wunsch nach Steam Deck."
+    "message": "Ein Spiel aus Ihrem nie gestarteten Stapel, passend zu Ihrer Zeit."
   },
   "tonightTimeLabel": {
     "message": "Heute Abend habe ich"
@@ -2817,7 +2817,7 @@
     "message": "Ihr Geschmack"
   },
   "tasteHint": {
-    "message": "Erkennt Angebote, die Ihren Spielen ähneln (meistgespielt, beendet, aussortiert), anhand der Steam-Nutzer-Tags. Ohne Cookie gelesen: nur Spielnummern."
+    "message": "Erkennt Angebote, die Ihren Spielen ähneln, anhand der Steam-Nutzer-Tags. Ohne Cookie gelesen: nur Spielnummern."
   },
   "tgBtnGame": {
     "message": "Spiel ansehen"
@@ -2832,13 +2832,13 @@
     "message": "Intelligente Ruhe"
   },
   "tasteQuietHint": {
-    "message": "Ein neues Spiel, das nicht zu Ihrem Geschmack passt, wartet auf die Tageszusammenfassung, statt zu klingeln. Ihre Wünsche, zweite Chancen und Passendes melden sich sofort; im Zweifel klingelt es. Setzt „Ihr Geschmack“ voraus."
+    "message": "Ein neues Spiel, das nicht zu Ihrem Geschmack passt, wartet auf die Tageszusammenfassung, statt zu klingeln."
   },
   "sessionAutoLabel": {
     "message": "Anmeldungen automatisch prüfen"
   },
   "sessionAutoHint": {
-    "message": "Alle 4 Std. im Hintergrund. Bei Steam und Epic öffnet sich kurz die Kontoseite in einem minimierten Fenster: Es wird nichts angeklickt."
+    "message": "Alle 4 Std. im Hintergrund."
   },
   "engNotifyLearned": {
     "message": "„$1“ auf $2 gelernt: der Versuch wird wiederholt."
@@ -2847,10 +2847,10 @@
     "message": "Zeig mir den Button"
   },
   "notifyTeachBody": {
-    "message": "Ich habe den Button nicht erkannt: Die Seite ist geöffnet. Klicke einmal darauf oder sag, dass du das Spiel schon hast. Ich frage nicht noch einmal."
+    "message": "Ich habe den Button nicht erkannt: Die Seite ist geöffnet. Klicke einmal darauf oder sag, dass du das Spiel schon hast."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: Ich habe den Button zum Abholen nicht erkannt. Klicke einmal darauf, ich merke es mir — oder sag mir, dass du das Spiel schon hast oder dass es nicht mehr gratis ist."
+    "message": "Free Games Claimer: Ich habe den Button zum Abholen nicht erkannt. Klicke einmal darauf, ich merke es mir."
   },
   "verdictTeach": {
     "message": "Button zeigen"
@@ -3072,7 +3072,7 @@
     "message": "Der Bot antwortet auf meine Nachrichten"
   },
   "phoneBotHint": {
-    "message": "Schreib dem Bot „Hilfe“. Er liest deine Nachrichten jede Minute, solange der Rechner an und der Browser offen ist, und antwortet nur DIR im privaten Chat. Nicht in einer Gruppe verwenden."
+    "message": "Schreib dem Bot „Hilfe“. Nicht in einer Gruppe verwenden."
   },
   "phoneBotListening": {
     "message": "Der Bot hört zu · zuletzt gelesen $1"
@@ -3090,7 +3090,7 @@
     "message": "Logbuch"
   },
   "ledgerHint": {
-    "message": "Ein Protokoll dessen, was die Erweiterung geholt hat: Jede Zeile trägt den Fingerabdruck (SHA-256) der vorherigen, Änderungen oder Löschungen fallen also auf. Es ist MEIN Protokoll, keine von einem Shop signierte Quittung: Dritten beweist es nichts. Notiere den Kopf-Fingerabdruck anderswo, um auch das Entfernen der letzten Zeilen zu bemerken."
+    "message": "Ein Protokoll dessen, was die Erweiterung geholt hat: Jede Zeile trägt den Fingerabdruck (SHA-256) der vorherigen, Änderungen oder Löschungen fallen also auf. Es ist MEIN Protokoll, keine von einem Shop signierte Quittung: Dritten beweist es nichts."
   },
   "ledgerCount": {
     "message": "$1 Zeile(n) · Kopf-Fingerabdruck $2"
@@ -3141,7 +3141,7 @@
     "message": "Meine Bibliothek überwachen (einmal im Monat)"
   },
   "libWatchHint": {
-    "message": "Liest die bereits importierte Sammlung von Steam, GOG und Epic erneut (mit deiner Sitzung) und sagt dir, wenn ein geholtes Spiel nicht mehr darin steht: Shop-Entfernung, Rückerstattung oder anderer Titel, ich weiß nicht welches. Zwei Lesungen im Abstand eines Tages vor jedem Alarm."
+    "message": "Liest die bereits importierte Sammlung von Steam, GOG und Epic erneut und sagt dir, wenn ein geholtes Spiel nicht mehr darin steht: Shop-Entfernung, Rückerstattung oder anderer Titel, ich weiß nicht welches."
   },
   "libWatchState": {
     "message": "Zuletzt gelesen: $1 · nächste: $2"
@@ -3204,13 +3204,13 @@
     "message": "Letzter Versand fehlgeschlagen, $1: $2"
   },
   "homeSecretHint": {
-    "message": "Die Webhook-Adresse ist das Geheimnis: wählen Sie eine lange ID. Es werden weder Einlösecodes noch Kontodaten gesendet. Beispiele für Automatisierungen: docs/home-assistant.md im Repository."
+    "message": "Die Webhook-Adresse ist das Geheimnis: wählen Sie eine lange ID."
   },
   "seasonsLabel": {
     "message": "Große Saisons: jeden Tag ein Spiel"
   },
   "seasonsHint": {
-    "message": "In den Geschenktagen zum Jahresende verschenkt Epic jeden Tag zur selben Uhrzeit ein Spiel. In diesen Wochen prüft die Überwachung zu jeder Öffnung, nicht nur donnerstags. Die Daten sind änderbar; das Jahr wird ignoriert."
+    "message": "In den Geschenktagen zum Jahresende verschenkt Epic jeden Tag zur selben Uhrzeit ein Spiel."
   },
   "seasonsFrom": {
     "message": "Von"
@@ -3228,13 +3228,13 @@
     "message": "Melden"
   },
   "reportIssueHint": {
-    "message": "Ein GitHub-Ticket öffnen, bereits mit diesem Bericht gefüllt. Sie lesen es durch: nichts wird gesendet, bevor Sie auf „Submit new issue“ klicken, und das Ticket ist öffentlich."
+    "message": "Ein GitHub-Ticket öffnen, bereits mit diesem Bericht gefüllt. Sie lesen es durch: nichts wird gesendet."
   },
   "hotteTitle": {
     "message": "Der Geschenksack"
   },
   "hotteHint": {
-    "message": "Doppelte Codes werden zu einem Vorrat zum Verschenken. „Verschenken“ nimmt einen Code aus der Einlöseliste (die Erweiterung löst ihn also nicht selbst ein) und legt ihn hier ab, mit einem QR-Code zum Scannen. Ein Code ist ein Inhaberwert: Der Sack bleibt auf diesem Computer, nie in einer Sicherung, einer Benachrichtigung oder dem Relais."
+    "message": "Doppelte Codes werden zu einem Vorrat zum Verschenken. Ein Code ist ein Inhaberwert: Der Sack bleibt auf diesem Computer, nie in einer Sicherung, einer Benachrichtigung oder dem Relais."
   },
   "hotteEmpty": {
     "message": "Der Sack ist leer. Ein Code, den Sie nicht einlösen wollen, kommt mit „Verschenken“ hierher."
@@ -3297,7 +3297,7 @@
     "message": "Atempause: Zeiten mit Sicherheitsprüfungen meiden"
   },
   "breatheHint": {
-    "message": "Wenn eine Abholung warten kann (das Angebot endet in mehr als einem Tag), verschiebt die Erweiterung sie, höchstens um zwölf Stunden, auf eine Stunde, in der der Shop Ihnen weniger Sicherheitsprüfungen gestellt hat, nach eigener Beobachtung. Keine Schlüsse ohne genug Daten; nie bei Ihrer eigenen Anforderung; nie über das Angebotsende hinaus. Eine Prüfung wird nie umgangen."
+    "message": "Wenn eine Abholung warten kann, verschiebt die Erweiterung sie, höchstens um zwölf Stunden, auf eine Stunde, in der der Shop Ihnen weniger Sicherheitsprüfungen gestellt hat, nach eigener Beobachtung."
   },
   "shieldHeadingWarn": {
     "message": "Achtung: Diese Seite ist vielleicht nicht, was sie vorgibt"
@@ -3327,7 +3327,7 @@
     "message": "Betrugsschutz"
   },
   "shieldHint": {
-    "message": "Warnt, wenn eine Seite sich als Epic, Steam oder GOG ausgibt: nachgeahmte Adresse, gefälschte Anmeldeseite, Geschenkversprechen. Auf Ihrem Rechner berechnet, nichts wird gesendet. Verlangt Zugriff auf alle Seiten; beim Abwählen wird er entfernt."
+    "message": "Warnt, wenn eine Seite sich als Epic, Steam oder GOG ausgibt. Verlangt Zugriff auf alle Seiten; beim Abwählen wird er entfernt."
   },
   "shieldOn": {
     "message": "Der Schutz überwacht jetzt die Seiten, die Sie öffnen."
@@ -3339,7 +3339,7 @@
     "message": "Preise der Wünsche"
   },
   "wishPricesHint": {
-    "message": "Der beste aktuelle Preis und der niedrigste je gesehene für jeden Wunsch, mit dem Shop. Der Titel (oder die Steam-ID) jedes Wunsches wird an IsThereAnyDeal oder CheapShark gesendet. Standardmäßig aus."
+    "message": "Der Titel (oder die Steam-ID) jedes Wunsches wird an IsThereAnyDeal oder CheapShark gesendet. Standardmäßig aus."
   },
   "itadKeyLabel": {
     "message": "IsThereAnyDeal-Schlüssel (optional, persönlich)"
@@ -3366,7 +3366,7 @@
     "message": "Preise aktualisieren"
   },
   "itadHelp": {
-    "message": "Mit Schlüssel sind es die Preise von IsThereAnyDeal in Euro (das gewählte Land), wie in der App. Ohne: CheapShark, Dollar zum Tageskurs in Euro gelesen (≈). Der Schlüssel ist kostenlos (isthereanydeal.com/apps/my/, persönliche Nutzung). Er bleibt auf diesem Rechner: nie in einer Sicherung, nie an andere als IsThereAnyDeal gesendet."
+    "message": "Mit Schlüssel sind es die Preise von IsThereAnyDeal in Euro (das gewählte Land), wie in der App. Der Schlüssel ist kostenlos (isthereanydeal.com/apps/my/, persönliche Nutzung)."
   },
   "itadSaved": {
     "message": "Schlüssel gespeichert."
@@ -3496,5 +3496,8 @@
   },
   "passportNote": {
     "message": "Deine Notiz: „$1“"
+  },
+  "todayLine": {
+    "message": "Heute: $1 geholt, $2 für Sie"
   }
 }

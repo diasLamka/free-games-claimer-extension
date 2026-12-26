@@ -60,7 +60,7 @@
     "message": "Ricomincia"
   },
   "resetLogHint": {
-    "message": "Svuota questa lista. Si ricostruisce alla prossima visita di ogni negozio: i giochi che hai già tornano come già riscattati, non come errori."
+    "message": "Svuota questa lista. Si ricostruisce alla prossima visita di ogni negozio."
   },
   "undoResetLog": {
     "message": "Lista svuotata. Si ricostruisce alla prossima visita ai negozi."
@@ -378,7 +378,7 @@
     "message": "Paese dello store"
   },
   "countryHint": {
-    "message": "Epic mostra prezzi e date per questo paese. GOG e GamerPower non accettano alcun parametro di paese, quindi questa impostazione non li cambia. La valuta mostrata segue questa scelta."
+    "message": "Epic mostra prezzi e date per questo paese."
   },
   "hideOwnedLabel": {
     "message": "Nascondi i giochi che ho già"
@@ -396,7 +396,7 @@
     "message": "Calendario (.ics)"
   },
   "exportIcsHint": {
-    "message": "Scadenze delle offerte, offerte in arrivo e codici da riscattare, per il calendario del telefono. Esporta di nuovo per vedere le offerte successive: i promemoria già importati vengono aggiornati, non duplicati."
+    "message": "Scadenze delle offerte, offerte in arrivo e codici da riscattare, per il calendario del telefono."
   },
   "phoneLabel": {
     "message": "Avvisi sul telefono (ntfy, Discord, Telegram)"
@@ -426,7 +426,7 @@
     "message": "Token di accesso (server privato)"
   },
   "phoneSecretHint": {
-    "message": "Su ntfy.sh chiunque conosca il nome del topic può leggere i tuoi avvisi: tienilo lungo e segreto. Nessun codice da riscattare viene mai inviato."
+    "message": "Su ntfy.sh chiunque conosca il nome del topic può leggere i tuoi avvisi: tienilo lungo e segreto."
   },
   "phoneInvalid": {
     "message": "Indirizzo non valido: usa https://server/topic"
@@ -510,7 +510,7 @@
     "message": "Aggiorna ora"
   },
   "updateHint": {
-    "message": "Scarica l'ultima versione da GitHub nella tua cartella, poi ricarica l'estensione, senza aspettare l'aggiornamento orario. Richiede l'helper installato da tools\\maj-auto.ps1 -Installer."
+    "message": "Richiede l'helper installato da tools\\maj-auto.ps1 -Installer."
   },
   "updateWorking": {
     "message": "Aggiornamento…"
@@ -975,7 +975,7 @@
     "message": "Importazione non riuscita: $1"
   },
   "backupHint": {
-    "message": "Il backup contiene tutto ciò che non si ricostruisce da solo: giochi riscattati, la loro cronologia, codici, liste desideri, collezione, etichette insegnate, impostazioni. Il ripristino unisce: nulla di ciò che c'è già va perso. L'avviso sul telefono non viene salvato, perché il suo indirizzo è un segreto."
+    "message": "Il backup contiene tutto ciò che non si ricostruisce da solo."
   },
   "shortcutsTitle": {
     "message": "Scorciatoie da tastiera"
@@ -1317,19 +1317,19 @@
     "message": "nessuno"
   },
   "minScoreHint": {
-    "message": "Un gioco sotto questo punteggio non viene riscattato da solo, ma resta in lista con il suo motivo e si può riscattare con un tocco. Sotto le 20 recensioni il punteggio non conta."
+    "message": "Un gioco sotto questo punteggio non viene riscattato da solo, ma resta in lista con il suo motivo e si può riscattare con un tocco."
   },
   "skipAdultLabel": {
     "message": "Salta i contenuti per adulti"
   },
   "skipAdultHint": {
-    "message": "Contenuti sessuali per soli adulti o nudità frequente, come indicato sulla pagina Steam. Un gioco su cui Steam non dice nulla non viene mai saltato."
+    "message": "Contenuti sessuali per soli adulti o nudità frequente, come indicato sulla pagina Steam."
   },
   "skipAiLabel": {
     "message": "Salta i giochi che dichiarano IA generativa"
   },
   "skipAiHint": {
-    "message": "Dichiarazione di IA generativa di Steam, letta dalla pagina del gioco (una pagina per gioco, al massimo una volta al mese). Un gioco la cui pagina non si riesce a leggere non viene mai saltato."
+    "message": "Dichiarazione di IA generativa di Steam, letta dalla pagina del gioco."
   },
   "skipTagsLabel": {
     "message": "Etichette da evitare"
@@ -1425,7 +1425,7 @@
     "message": "Registro del controllo"
   },
   "journalSub": {
-    "message": "Le ultime 500 cose fatte dal controllo, conservate anche dopo i riavvii. Un service worker porta con sé la console quando si ferma, quindi questa è l'unica traccia che sopravvive alla notte."
+    "message": "Le ultime 500 cose fatte dal controllo, conservate anche dopo i riavvii."
   },
   "journalInfo": {
     "message": "info"
@@ -1566,7 +1566,7 @@
     "message": "Visto"
   },
   "canaryHint": {
-    "message": "Molto probabilmente questo negozio ha cambiato la sua pagina. Il riscatto viene ritentato con attese crescenti; il messaggio qui sopra dice cosa il motore non ha trovato."
+    "message": "Molto probabilmente questo negozio ha cambiato la sua pagina. Il riscatto viene ritentato con attese crescenti."
   },
   "teachAsk": {
     "message": "Quale pulsante andava cliccato?"
@@ -1596,7 +1596,7 @@
     "message": "Riconosci i miei giochi riscattati sugli altri computer"
   },
   "syncLibraryHint": {
-    "message": "Copia il nome e il negozio di ogni gioco riscattato nel tuo account del browser, così un altro computer non riapre ciò che è già preso. Attivalo su ogni computer; disattivarlo elimina la copia."
+    "message": "Copia il nome e il negozio di ogni gioco riscattato nel tuo account del browser, così un altro computer non riapre ciò che è già preso."
   },
   "syncLibraryState": {
     "message": "$1 giochi condivisi con i tuoi altri computer"
@@ -1614,7 +1614,7 @@
     "message": "Controllo di riserva"
   },
   "sentinelSub": {
-    "message": "Una o più fonti di scoperta hanno fallito tre volte di fila. Finché questa scheda è aperta, le ritenta con un orologio affidabile, cosa che il controllo in background non può fare, perché tre errori mettono una fonte a dormire per ore. Chiudi la scheda e tutto torna normale."
+    "message": "Una o più fonti di scoperta hanno fallito tre volte di fila."
   },
   "sentinelWhy": {
     "message": "Perché questa scheda è aperta"
@@ -1623,7 +1623,7 @@
     "message": "Cosa sta facendo il controllo"
   },
   "sentinelNote": {
-    "message": "Questa non diventa mai la modalità predefinita. Nulla qui sospende il controllo ordinario, e chiudere la scheda, o l'intero browser, non lascia nulla da ripulire."
+    "message": "Questa non diventa mai la modalità predefinita."
   },
   "sentinelTryNow": {
     "message": "Riprova ora"
@@ -1674,7 +1674,7 @@
     "message": "La mia collezione"
   },
   "collectionSub": {
-    "message": "Tutto ciò che possiedi su Steam, GOG ed Epic, letto con la tua sessione e in sola lettura, più ciò che l'estensione ha riscattato. Nulla esce dal tuo browser e nulla viene letto finché non lo chiedi."
+    "message": "Nulla esce dal tuo browser e nulla viene letto finché non lo chiedi."
   },
   "collectionTitles": {
     "message": "Titoli"
@@ -1785,7 +1785,7 @@
     "message": "Nessun gioco corrisponde."
   },
   "collectionNote": {
-    "message": "Steam: giochi posseduti e i loro nomi pubblici. GOG: la lista dei giochi del tuo account. Epic: la cronologia dei tuoi ordini, giochi gratis compresi (lì un DLC sembra un gioco). Un titolo trovato su due negozi viene associato dal nome: è un indizio, non una prova, e nulla lo usa per decidere un riscatto. Ciò che un negozio dice che possiedi, invece, impedisce che la sua offerta venga riaperta: per identificativo esatto, mai per nome."
+    "message": "Steam: giochi posseduti e i loro nomi pubblici. GOG: la lista dei giochi del tuo account. Epic: la cronologia dei tuoi ordini, giochi gratis compresi (lì un DLC sembra un gioco)."
   },
   "mirrorRead": {
     "message": "Leggi le ore di gioco su Steam"
@@ -1866,7 +1866,7 @@
     "message": "Disattivato per impostazione predefinita: il contratto di Steam lo vieta"
   },
   "steamAutoWarn": {
-    "message": "Il Contratto di abbonamento di Steam (sezione 4.C) vieta gli script che interagiscono con Steam, e Valve può chiudere un account per questo senza preavviso (4.D). L'estensione aggiunge solo le offerte che Steam stesso segna come gratuite da tenere, una per ciclo e lentamente, ma il rischio resta intero e riguarda tutto il tuo account Steam."
+    "message": "Il Contratto di abbonamento di Steam (sezione 4.C) vieta gli script che interagiscono con Steam, e Valve può chiudere un account per questo senza preavviso (4.D)."
   },
   "steamAutoAccept": {
     "message": "Attiva comunque"
@@ -2058,7 +2058,7 @@
     "message": "Cerca giochi gratis"
   },
   "shortcutsHint": {
-    "message": "Funzionano da qualsiasi pagina del browser. Un controllo gira in background: i nuovi giochi arrivano come notifiche."
+    "message": "Funzionano da qualsiasi pagina del browser."
   },
   "shortcutsEdit": {
     "message": "Cambia le scorciatoie"
@@ -2082,10 +2082,10 @@
     "message": "Chat: il tuo ID numerico, o @canale"
   },
   "phoneSecretHintDiscord": {
-    "message": "Impostazioni del canale, Integrazioni, Webhook, Nuovo webhook, Copia URL. Chiunque conosca l'indirizzo può scrivere nel canale: tienilo segreto. Nessun codice da riscattare viene mai inviato."
+    "message": "Impostazioni del canale, Integrazioni, Webhook, Nuovo webhook, Copia URL. Chiunque conosca l'indirizzo può scrivere nel canale: tienilo segreto."
   },
   "phoneSecretHintTelegram": {
-    "message": "Crea un bot con @BotFather, inviagli un messaggio, poi inserisci il tuo ID (te lo dà @userinfobot). Il token resta in questo browser. Nessun codice da riscattare viene mai inviato."
+    "message": "Crea un bot con @BotFather, inviagli un messaggio, poi inserisci il tuo ID (te lo dà @userinfobot). Il token resta in questo browser."
   },
   "phoneInvalidDiscord": {
     "message": "Indirizzo non valido: deve essere https://discord.com/api/webhooks/…"
@@ -2253,7 +2253,7 @@
     "message": "Valutazioni Steam"
   },
   "ratingsHint": {
-    "message": "Cosa pensano i giocatori di Steam, accanto a ogni gioco gratis e nella sua notifica, con il voto «trappola o buon affare?» (da A a D) e le sue ragioni. Letto da store.steampowered.com, senza cookie."
+    "message": "Cosa pensano i giocatori di Steam. Letto da store.steampowered.com, senza cookie."
   },
   "ctxWishMenu": {
     "message": "Avvisami quando questo gioco è gratis"
@@ -2373,19 +2373,19 @@
     "message": "Relay del telefono"
   },
   "relayIntro": {
-    "message": "L'app Android e l'estensione si dicono a vicenda cosa riscattano: quella accesa prende il gioco, l'altra non lo ritenta mai. Cifrato end-to-end, tramite ntfy: nessun nostro server."
+    "message": "L'app Android e l'estensione si dicono a vicenda cosa riscattano. Cifrato end-to-end, tramite ntfy: nessun nostro server."
   },
   "relayShareLabel": {
     "message": "Condividi desideri e segni dei giochi con l’altro dispositivo"
   },
   "relayShareHint": {
-    "message": "I tuoi desideri scritti a mano e i segni sui giochi (Da provare, In corso, Finito, Abbandonato, Non fa per me) ti seguono tra PC e telefono, cifrati end-to-end. Le note e le liste importate restano dove sono. Attivalo anche nell’app: un dispositivo che lo ha disattivato non invia nulla e ignora ciò che arriva."
+    "message": "I tuoi desideri scritti a mano e i segni sui giochi ti seguono tra PC e telefono, cifrati end-to-end. Attivalo anche nell’app."
   },
   "relayPair": {
     "message": "Abbina il mio telefono"
   },
   "relayScanHint": {
-    "message": "Nell'app: Impostazioni → Relay PC → Scansiona. Nessuna fotocamera utilizzabile? Copia il codice e incollalo nell'app."
+    "message": "Nell'app: Impostazioni → Relay PC → Scansiona."
   },
   "relayQrLabel": {
     "message": "Codice QR di abbinamento"
@@ -2610,7 +2610,7 @@
     "message": "I tuoi desideri"
   },
   "oddsHint": {
-    "message": "Le probabilità che diventi gratis: una stima, da ciò che l'estensione ha visto, dall'editore e dalla pagina Steam. Non una promessa."
+    "message": "Le probabilità che diventi gratis. Non una promessa."
   },
   "oddsHigh": {
     "message": "Buone probabilità"
@@ -2673,7 +2673,7 @@
     "message": "Stasera gioco a…"
   },
   "tonightHint": {
-    "message": "Un gioco dalla tua pila mai avviata, per il tempo che hai: scelto in base al voto su Steam, al formato che gli danno i giocatori Steam e, se lo chiedi, a Steam Deck."
+    "message": "Un gioco dalla tua pila mai avviata, per il tempo che hai."
   },
   "tonightTimeLabel": {
     "message": "Stasera ho"
@@ -2817,7 +2817,7 @@
     "message": "I tuoi gusti"
   },
   "tasteHint": {
-    "message": "Individua le offerte che somigliano ai giochi che ami (più giocati, finiti, messi da parte), dalle etichette dei giocatori Steam. Letto senza cookie: solo i numeri dei giochi."
+    "message": "Individua le offerte che somigliano ai giochi che ami, dalle etichette dei giocatori Steam. Letto senza cookie: solo i numeri dei giochi."
   },
   "tgBtnGame": {
     "message": "Vedi il gioco"
@@ -2832,13 +2832,13 @@
     "message": "Silenzio intelligente"
   },
   "tasteQuietHint": {
-    "message": "Un gioco nuovo che non corrisponde ai tuoi gusti aspetta il riepilogo giornaliero invece di suonare. I tuoi desideri, le seconde possibilità e ciò che corrisponde ai tuoi gusti suonano subito; nel dubbio, suona. Richiede «I tuoi gusti»."
+    "message": "Un gioco nuovo che non corrisponde ai tuoi gusti aspetta il riepilogo giornaliero invece di suonare."
   },
   "sessionAutoLabel": {
     "message": "Controlla gli accessi automaticamente"
   },
   "sessionAutoHint": {
-    "message": "Ogni 4 h, in background. Per Steam ed Epic, la pagina dell'account si apre brevemente in una finestra ridotta a icona: non viene cliccato nulla."
+    "message": "Ogni 4 h, in background. Per Steam ed Epic, la pagina dell'account si apre brevemente in una finestra ridotta a icona."
   },
   "engNotifyLearned": {
     "message": "«$1» imparato su $2: il riscatto verrà ritentato."
@@ -2847,7 +2847,7 @@
     "message": "Mostrami il pulsante"
   },
   "notifyTeachBody": {
-    "message": "Non ho riconosciuto il pulsante: la pagina è aperta. Cliccalo una volta, oppure dimmi che hai già il gioco. Non lo chiederò più."
+    "message": "Non ho riconosciuto il pulsante: la pagina è aperta. Cliccalo una volta, oppure dimmi che hai già il gioco."
   },
   "teachBanner": {
     "message": "Free Games Claimer: non ho riconosciuto il pulsante che prende il gioco. Cliccalo una volta e lo ricorderò, oppure dimmi che lo hai già o che non è più gratis."
@@ -3072,7 +3072,7 @@
     "message": "Il bot risponde ai miei messaggi"
   },
   "phoneBotHint": {
-    "message": "Scrivi «help» al bot. Legge i tuoi messaggi ogni minuto finché il computer è acceso e il browser aperto, e risponde solo a TE, in una chat privata. Non usarlo in un gruppo."
+    "message": "Scrivi «help» al bot. Non usarlo in un gruppo."
   },
   "phoneBotListening": {
     "message": "Il bot è in ascolto · ultima lettura $1"
@@ -3090,7 +3090,7 @@
     "message": "Registro"
   },
   "ledgerHint": {
-    "message": "Un registro di ciò che l'estensione ha preso: ogni riga porta l'impronta (SHA-256) della precedente, quindi una riga modificata o rimossa si vede. È IL MIO registro, non una ricevuta firmata da un negozio: non prova nulla a una terza parte. Annota altrove l'impronta di testa per accorgerti anche della rimozione delle ultime righe."
+    "message": "Un registro di ciò che l'estensione ha preso: ogni riga porta l'impronta (SHA-256) della precedente, quindi una riga modificata o rimossa si vede. È IL MIO registro, non una ricevuta firmata da un negozio: non prova nulla a una terza parte."
   },
   "ledgerCount": {
     "message": "$1 righe · impronta di testa $2"
@@ -3141,7 +3141,7 @@
     "message": "Controlla la mia libreria (una volta al mese)"
   },
   "libWatchHint": {
-    "message": "Rilegge la collezione Steam, GOG ed Epic che hai già importato (con la tua sessione) e ti dice se un gioco preso non c'è più: rimozione dal negozio, rimborso o titolo diverso, non so dire quale. Due letture a un giorno di distanza prima di ogni avviso."
+    "message": "Rilegge la collezione Steam, GOG ed Epic che hai già importato e ti dice se un gioco preso non c'è più: rimozione dal negozio, rimborso o titolo diverso, non so dire quale."
   },
   "libWatchState": {
     "message": "Ultima lettura: $1 · prossima: $2"
@@ -3204,13 +3204,13 @@
     "message": "Ultimo invio fallito, $1: $2"
   },
   "homeSecretHint": {
-    "message": "L'indirizzo del webhook è il segreto: scegli un id lungo. Nessun codice di riscatto né dato dell'account viene mai inviato. Esempi di automazioni: docs/home-assistant.md nel repository."
+    "message": "L'indirizzo del webhook è il segreto: scegli un id lungo."
   },
   "seasonsLabel": {
     "message": "Grandi stagioni: un gioco al giorno"
   },
   "seasonsHint": {
-    "message": "Durante le due settimane di regali di fine anno, Epic regala un gioco ogni giorno alla stessa ora. In quelle settimane il controllo guarda a ogni apertura, non solo il giovedì. Le date si possono cambiare; l'anno viene ignorato."
+    "message": "Durante le due settimane di regali di fine anno, Epic regala un gioco ogni giorno alla stessa ora."
   },
   "seasonsFrom": {
     "message": "Dal"
@@ -3228,13 +3228,13 @@
     "message": "Segnala"
   },
   "reportIssueHint": {
-    "message": "Apri una issue su GitHub già compilata con questo rapporto. Lo rileggi: nulla viene inviato finché non clicchi «Submit new issue», e la issue è pubblica."
+    "message": "Apri una issue su GitHub già compilata con questo rapporto. Lo rileggi: nulla viene inviato finché non clicchi «Submit new issue»."
   },
   "hotteTitle": {
     "message": "Il sacco dei regali"
   },
   "hotteHint": {
-    "message": "I codici doppi diventano scorta da regalare. «Regala» toglie un codice dall'elenco da riscattare (così l'estensione non lo riscatterà da sola) e lo conserva qui, con un codice QR che un amico può scansionare. Un codice è un titolo al portatore: il sacco resta su questo computer, mai in un backup, in un avviso o nel relay."
+    "message": "I codici doppi diventano scorta da regalare. Un codice è un titolo al portatore: il sacco resta su questo computer, mai in un backup, in un avviso o nel relay."
   },
   "hotteEmpty": {
     "message": "Il sacco è vuoto. Un codice che non pensi di riscattare finisce qui con «Regala»."
@@ -3297,7 +3297,7 @@
     "message": "Respiro: evita le ore con verifiche"
   },
   "breatheHint": {
-    "message": "Quando un riscatto può aspettare (l'offerta finisce tra più di un giorno), l'estensione lo sposta, al massimo di dodici ore, a un'ora in cui il negozio ti ha dato meno verifiche, in base a ciò che ha osservato da sé. Nessuna conclusione senza dati sufficienti; mai per ciò che hai chiesto tu; mai oltre la fine dell'offerta. Una verifica non viene mai aggirata."
+    "message": "Quando un riscatto può aspettare, l'estensione lo sposta, al massimo di dodici ore, a un'ora in cui il negozio ti ha dato meno verifiche, in base a ciò che ha osservato da sé."
   },
   "shieldHeadingWarn": {
     "message": "Attenzione: questa pagina potrebbe non essere ciò che dice di essere"
@@ -3327,7 +3327,7 @@
     "message": "Scudo anti-truffa"
   },
   "shieldHint": {
-    "message": "Avvisa quando una pagina si finge Epic, Steam o GOG: un indirizzo che imita quello vero, una falsa pagina di accesso, promesse di regali. Calcolato sul tuo computer, nulla viene inviato. Chiede l'accesso a tutti i siti; viene tolto quando deselezioni."
+    "message": "Avvisa quando una pagina si finge Epic, Steam o GOG. Chiede l'accesso a tutti i siti; viene tolto quando deselezioni."
   },
   "shieldOn": {
     "message": "Lo scudo ora controlla le pagine che apri."
@@ -3339,7 +3339,7 @@
     "message": "Prezzi dei desideri"
   },
   "wishPricesHint": {
-    "message": "Il miglior prezzo attuale e il più basso mai visto per ogni desiderio, con il negozio. Il titolo (o l'id Steam) di ogni desiderio viene inviato a IsThereAnyDeal o CheapShark. Disattivato per impostazione predefinita."
+    "message": "Il titolo (o l'id Steam) di ogni desiderio viene inviato a IsThereAnyDeal o CheapShark. Disattivato per impostazione predefinita."
   },
   "itadKeyLabel": {
     "message": "Chiave IsThereAnyDeal (facoltativa, personale)"
@@ -3366,7 +3366,7 @@
     "message": "Aggiorna i prezzi"
   },
   "itadHelp": {
-    "message": "Con una chiave, i prezzi sono quelli di IsThereAnyDeal, in euro (il paese scelto), come nell'app. Senza: CheapShark, dollari letti come euro al cambio di oggi (≈). La chiave è gratuita (isthereanydeal.com/apps/my/, uso personale). Resta su questo computer: mai in un backup, mai inviata altrove che a IsThereAnyDeal."
+    "message": "Con una chiave, i prezzi sono quelli di IsThereAnyDeal, in euro (il paese scelto), come nell'app. La chiave è gratuita (isthereanydeal.com/apps/my/, uso personale)."
   },
   "itadSaved": {
     "message": "Chiave salvata."
@@ -3496,5 +3496,8 @@
   },
   "passportNote": {
     "message": "La tua nota: «$1»"
+  },
+  "todayLine": {
+    "message": "Oggi: $1 presi, $2 per te"
   }
 }
