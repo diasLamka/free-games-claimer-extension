@@ -634,6 +634,9 @@
     <string name="hidden_restore">Show hidden (%1$d)</string>
     <string name="today_line">Today: %1$d claimed, %2$d need you</string>
     <string name="verdict_steam_wait">Steam: try again in 20 minutes</string>
+    <string name="set_notify_price">Wish at its lowest price</string>
+    <string name="notif_price_low">%1$s at its lowest</string>
+    <string name="notif_price_low_text">%1$s (−%2$d%%)</string>
     <string name="update_section">Update</string>
     <string name="update_install">Update to %1$s</string>
     <string name="update_downloading">Downloading… %1$d %%</string>

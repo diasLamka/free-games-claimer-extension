@@ -633,6 +633,9 @@
     <string name="hidden_restore">Mostrar ocultos (%1$d)</string>
     <string name="today_line">Hoy: %1$d recogidos, %2$d para ti</string>
     <string name="verdict_steam_wait">Steam: reintenta en 20 minutos</string>
+    <string name="set_notify_price">Deseo en su precio mínimo</string>
+    <string name="notif_price_low">%1$s en su mínimo</string>
+    <string name="notif_price_low_text">%1$s (−%2$d %%)</string>
     <string name="update_section">Actualización</string>
     <string name="update_install">Actualizar a %1$s</string>
     <string name="update_downloading">Descargando… %1$d %%</string>

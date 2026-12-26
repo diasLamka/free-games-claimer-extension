@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "Bugün: $1 alındı, $2 sizde"
+  },
+  "priceLowTitle": {
+    "message": "$1 en düşük fiyatta"
+  },
+  "priceLowBody": {
+    "message": "$1 (−%$2)"
   }
 }

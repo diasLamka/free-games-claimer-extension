@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "Hoje: $1 resgatados, $2 para você"
+  },
+  "priceLowTitle": {
+    "message": "$1 no menor preço"
+  },
+  "priceLowBody": {
+    "message": "$1 (−$2%)"
   }
 }

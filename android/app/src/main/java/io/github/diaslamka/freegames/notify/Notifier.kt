@@ -231,6 +231,22 @@ object Notifier {
     }
 
     /** `who` : le membre de la famille pour qui l'on a recupere (1.9.0), ou null. */
+    /** « Hades au plus bas : 4,99 € (−75 %) » ; le toucher ouvre l'offre du marchand, ou la page du jeu. */
+    fun priceLow(context: Context, title: String, i: io.github.diaslamka.freegames.model.WishInfo, s: io.github.diaslamka.freegames.model.AppState) {
+        val price = i.best ?: return
+        val id = ("prix:$title").hashCode()
+        val money = io.github.diaslamka.freegames.data.Rates.show(price, i.currency ?: "USD", s.rates, io.github.diaslamka.freegames.sources.Countries.of(s.settings.country).currency, System.currentTimeMillis())
+        val url = i.deals.firstOrNull()?.let { d -> d.url ?: d.dealId?.let(io.github.diaslamka.freegames.data.Wish::dealUrl) } ?: i.page
+        val b = NotificationCompat.Builder(context, CH_NEW)
+            .setSmallIcon(R.drawable.ic_stat_ticket)
+            .setContentTitle(context.getString(R.string.notif_price_low, title))
+            .setContentText(context.getString(R.string.notif_price_low_text, money, io.github.diaslamka.freegames.data.Wish.discount(i)))
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(true)
+            .setContentIntent(io.github.diaslamka.freegames.model.Titles.webUrl(url)?.let { openUrl(context, id, it) } ?: openApp(context, id, tab = 2))
+        post(context, id, b.build())
+    }
+
     /** Retire les annonces (« nouveau », « dernier jour ») d'offres prises ou rangees : leur bouton n'a plus d'objet. */
     fun settle(context: Context, keys: List<String>) {
         val manager = NotificationManagerCompat.from(context)

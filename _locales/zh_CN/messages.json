@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "今天：已领 $1，待你处理 $2"
+  },
+  "priceLowTitle": {
+    "message": "$1 降至史低"
+  },
+  "priceLowBody": {
+    "message": "$1（−$2%）"
   }
 }

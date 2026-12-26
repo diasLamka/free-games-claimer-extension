@@ -233,6 +233,7 @@ fun SettingsScreen(
         ) {
             Group {
                 Toggle(stringResource(R.string.set_notify_new), null, s.notifyNew) { v -> onSettings { it.copy(notifyNew = v) } }
+                Toggle(stringResource(R.string.set_notify_price), null, s.notifyPrice) { v -> onSettings { it.copy(notifyPrice = v) } }
                 if (s.notifyNew) {
                     Choice(
                         stringResource(R.string.set_digest),

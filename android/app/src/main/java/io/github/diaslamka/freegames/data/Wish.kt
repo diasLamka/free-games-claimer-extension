@@ -463,3 +463,27 @@ object Wish {
         )
     }
 }
+
+/** L'alerte au plus bas (1.63.0) : au plus bas jamais vu avec au moins un cinquieme de remise, dite une fois ; comme watch/prices.js. */
+object PriceAlert {
+    private const val MIN_CUT = 20
+    private const val PER_PASS = 3
+
+    fun atHistoricLow(i: WishInfo?): Boolean = Wish.atLow(i) && Wish.discount(i) >= MIN_CUT
+
+    /** Les souhaits a annoncer, et ce qu'on retient (cle -> prix dit). Un prix remonte s'oublie : il pourra etre redit. */
+    fun drops(info: Map<String, WishInfo>, told: Map<String, Double>): Pair<List<Pair<String, WishInfo>>, Map<String, Double>> {
+        val next = LinkedHashMap<String, Double>()
+        val out = ArrayList<Pair<String, WishInfo>>()
+        for ((key, i) in info) {
+            if (!atHistoricLow(i)) continue
+            val price = i.best ?: continue
+            val said = told[key]
+            if (said != null && price >= said - 0.005) { next[key] = said; continue }
+            if (out.size >= PER_PASS) continue
+            next[key] = price
+            out += key to i
+        }
+        return out to next
+    }
+}

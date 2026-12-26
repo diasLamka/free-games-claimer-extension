@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "Danes: $1 prevzetih, $2 zate"
+  },
+  "priceLowTitle": {
+    "message": "$1 po najnižji ceni"
+  },
+  "priceLowBody": {
+    "message": "$1 (−$2 %)"
   }
 }

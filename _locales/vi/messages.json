@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "Hôm nay: nhận $1, $2 chờ bạn"
+  },
+  "priceLowTitle": {
+    "message": "$1 giá thấp nhất"
+  },
+  "priceLowBody": {
+    "message": "$1 (−$2%)"
   }
 }

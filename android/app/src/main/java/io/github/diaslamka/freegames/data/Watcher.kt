@@ -278,6 +278,7 @@ object Watcher {
         runCatchingSuspend { refreshOdds(now) }
         runCatchingSuspend { refreshRates(now) }
         runCatchingSuspend { refreshWishes(now) }
+        runCatchingSuspend { announcePrices(context) }
         runCatchingSuspend { refreshCovers(now) }
         runCatchingSuspend { refreshTonight(now) }
         runCatchingSuspend { io.github.diaslamka.freegames.widget.TonightWidget.refresh(context) }
@@ -319,6 +320,16 @@ object Watcher {
         if (!Rates.due(s.rates, base, now)) return
         val next = Rates.refresh(Graph.http, s, now, base) ?: return
         if (next != s.rates) Graph.store.updateLater { st -> st.copy(rates = next) }
+    }
+
+    /** Un souhait au plus bas : une notification par souhait, trois par passage (voir PriceAlert). */
+    private suspend fun announcePrices(context: Context) {
+        val s = Graph.store.value
+        if (!s.settings.notifyPrice) return
+        val (drops, told) = PriceAlert.drops(s.wishInfo, s.priceTold)
+        if (told != s.priceTold) Graph.store.updateLater { it.copy(priceTold = told) }
+        val names = Wish.targets(s).associate { Wish.key(it.first) to it.first }
+        drops.forEach { (key, i) -> Notifier.priceLow(context, io.github.diaslamka.freegames.model.Titles.display(names[key] ?: i.name ?: key), i, s) }
     }
 
     /** Les souhaits en detail (1.42.0) : six au plus, toutes les demi-heures au plus ; les prix releves s'accumulent. */

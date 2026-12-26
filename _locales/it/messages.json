@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "Oggi: $1 presi, $2 per te"
+  },
+  "priceLowTitle": {
+    "message": "$1 al minimo storico"
+  },
+  "priceLowBody": {
+    "message": "$1 (−$2%)"
   }
 }

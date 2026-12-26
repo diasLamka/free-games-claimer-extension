@@ -333,6 +333,8 @@ data class Settings(
     val tasteQuiet: Boolean = false,
     /** Prevenir (une fois par version) quand une mise a jour de l'appli existe (1.20.0). */
     val notifyUpdate: Boolean = true,
+    /** Prevenir quand un souhait atteint son plus bas prix (1.63.0). */
+    val notifyPrice: Boolean = true,
     /**
      * Mise a jour automatique (1.25.0) : la veille de fond telecharge la version plus recente, la verifie
      * (taille, SHA-256, signature) et la passe au systeme. Android demande, UNE fois, d'autoriser l'appli a
@@ -439,6 +441,8 @@ data class AppState(
     val announced: Map<String, Long> = emptyMap(),
     val reminded: Map<String, Long> = emptyMap(),
     val attempts: Map<String, Attempt> = emptyMap(),
+    /** Les prix deja annonces, par souhait (voir PriceAlert). */
+    val priceTold: Map<String, Double> = emptyMap(),
     /**
      * « Deja a toi » (1.24.0) : les jeux dont le compte du magasin, ou toi sur le panneau, a dit qu'ils
      * sont a toi -- « magasin|titre normalise » -> quand. Comme veille:deja de l'extension : pas dans

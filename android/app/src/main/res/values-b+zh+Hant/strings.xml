@@ -633,6 +633,9 @@
     <string name="hidden_restore">顯示已隱藏（%1$d）</string>
     <string name="today_line">今天：已領 %1$d，待你處理 %2$d</string>
     <string name="verdict_steam_wait">Steam：請 20 分鐘後重試</string>
+    <string name="set_notify_price">願望達到史低價</string>
+    <string name="notif_price_low">%1$s 降至史低</string>
+    <string name="notif_price_low_text">%1$s（−%2$d%%）</string>
     <string name="update_section">更新</string>
     <string name="update_install">更新到 %1$s</string>
     <string name="update_downloading">正在下載… %1$d %%</string>

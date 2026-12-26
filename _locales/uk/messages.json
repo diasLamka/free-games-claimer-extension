@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "Сьогодні: отримано $1, за вами $2"
+  },
+  "priceLowTitle": {
+    "message": "$1 за найнижчою ціною"
+  },
+  "priceLowBody": {
+    "message": "$1 (−$2 %)"
   }
 }

@@ -354,3 +354,30 @@ export async function testItad({ key, fetch: fetchImpl }) {
 export function sourceLabel(info) {
   return info && info.source === SOURCES.ITAD ? 'IsThereAnyDeal' : 'CheapShark';
 }
+
+/* ------------------------------------------------- l'alerte au plus bas (2.145.0)
+ *
+ * Un souhait au plus bas jamais vu, avec au moins un cinquieme de remise : une alerte, une seule. Elle ne se redit que si le prix
+ * descend encore, ou apres etre remonte.
+ */
+export const ALERT_MIN_CUT = 20;
+export const ALERT_MAX_PER_PASS = 3;
+
+export function atHistoricLow(e) {
+  return Boolean(e && e.best && typeof e.low === 'number' && e.best.amount <= e.low + 0.005 && (e.best.cut || 0) >= ALERT_MIN_CUT);
+}
+
+export function priceDrops(targets, cache, alerted = {}) {
+  const next = {};
+  const drops = [];
+  for (const t of targets || []) {
+    const e = cache && cache[t.key];
+    if (!atHistoricLow(e)) continue;
+    const told = alerted[t.key];
+    if (typeof told === 'number' && e.best.amount >= told - 0.005) { next[t.key] = told; continue; }
+    if (drops.length >= ALERT_MAX_PER_PASS) continue; // au passage suivant
+    next[t.key] = e.best.amount;
+    drops.push({ key: t.key, title: t.title, amount: e.best.amount, currency: e.currency, cut: e.best.cut, url: e.best.url || e.page || null });
+  }
+  return { drops, alerted: next };
+}

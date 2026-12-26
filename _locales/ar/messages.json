@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "اليوم: استُلم $1، وبانتظارك $2"
+  },
+  "priceLowTitle": {
+    "message": "$1 بأدنى سعر"
+  },
+  "priceLowBody": {
+    "message": "$1 (−$2%)"
   }
 }

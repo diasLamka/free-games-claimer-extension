@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "Today: $1 claimed, $2 need you"
+  },
+  "priceLowTitle": {
+    "message": "$1 at its lowest"
+  },
+  "priceLowBody": {
+    "message": "$1 (−$2%)"
   }
 }

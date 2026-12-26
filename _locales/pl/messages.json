@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "Dziś: $1 odebrane, $2 dla ciebie"
+  },
+  "priceLowTitle": {
+    "message": "$1 najtaniej w historii"
+  },
+  "priceLowBody": {
+    "message": "$1 (−$2%)"
   }
 }

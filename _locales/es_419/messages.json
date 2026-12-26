@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "Hoy: $1 reclamados, $2 para ti"
+  },
+  "priceLowTitle": {
+    "message": "$1 en su mínimo"
+  },
+  "priceLowBody": {
+    "message": "$1 (−$2 %)"
   }
 }

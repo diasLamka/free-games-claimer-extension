@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "Heute: $1 geholt, $2 für Sie"
+  },
+  "priceLowTitle": {
+    "message": "$1 zum Tiefstpreis"
+  },
+  "priceLowBody": {
+    "message": "$1 (−$2 %)"
   }
 }

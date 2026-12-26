@@ -82,7 +82,7 @@ import { restoreBackup } from './watch/full-backup.js';
 import { KEY_WEEKENDS, nextWeekends, refreshWeekends, weekendsDue } from './watch/steam-weekends.js';
 import { KEY_STEAM_DLC, dlcPassDue, runDlcPass } from './watch/steam-dlc.js';
 import { KEY_ODDS, KEY_GIVERS, PASS_EVERY_MS as ODDS_EVERY_MS, recordGivers, refreshOddsInfo, wishTargets } from './watch/odds.js';
-import { KEY_PRICES, KEY_ITAD, itadKey, refreshPrices, testItad } from './watch/prices.js';
+import { KEY_PRICES, KEY_ITAD, itadKey, refreshPrices, testItad, priceDrops } from './watch/prices.js';
 import { KEY_TASTE, MIN_LIKED as TASTE_MIN_LIKED, fetchGames as fetchTasteGames, notForYou, readTasteState, refreshTaste, signalsFrom, tagLanguage, tastePassDue, tasteFor, tasteNames } from './watch/taste.js';
 import { KEY_TONIGHT, buildPile, pickTonight, playLinks, readTonightState, refreshTonight, steamLanguage, tonightPassDue } from './watch/tonight.js';
 import { KEY_PLAYTIME } from './watch/playtime.js';
@@ -684,7 +684,14 @@ function maybePrices(now = Date.now(), { force = false } = {}) {
     const r = await refreshPrices({
       targets, cache, key, country: normaliseCountry(raw[KEY_COUNTRY]) || 'FR', fetch: (u, i) => fetch(u, i), now, record,
     });
-    await write(api, { [KEY_PRICES]: { ...r.cache, __at: now } });
+    // Au plus bas jamais vu : une alerte par souhait, hors silence (2.145.0).
+    const { drops, alerted } = priceDrops(targets, r.cache, cache.__alerted || {});
+    const calme = settings.notifyMode === 'off' || inQuietHours(effectiveQuiet(settings), now) || onVacation(settings.vacation, now);
+    await write(api, { [KEY_PRICES]: { ...r.cache, __at: now, __alerted: calme ? (cache.__alerted || {}) : alerted } });
+    for (const d of calme ? [] : drops) {
+      await langue;
+      await showNotice({ id: `prix-${d.key}`, title: t('priceLowTitle', d.title), message: t('priceLowBody', `${d.amount.toFixed(2)} ${d.currency || ''}`.trim(), String(d.cut)), url: d.url });
+    }
     // Une cle refusee se dit dans les reglages : la date est gardee avec la cle, et une nouvelle saisie l'efface.
     if (r.keyRefused && key) await write(api, { [KEY_ITAD]: { key, refused: now } });
     return r.cache;

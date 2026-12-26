@@ -3499,5 +3499,11 @@
   },
   "todayLine": {
     "message": "Dnes: $1 získané, $2 na teba"
+  },
+  "priceLowTitle": {
+    "message": "$1 na historickom minime"
+  },
+  "priceLowBody": {
+    "message": "$1 (−$2 %)"
   }
 }
