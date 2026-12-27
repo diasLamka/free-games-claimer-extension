@@ -628,7 +628,7 @@
     <string name="notif_update_done">Atualizado para %1$s</string>
     <string name="notif_update_done_text">O app está atualizado.</string>
     <string name="whats_new">O que há de novo?</string>
-    <string name="whats_new_text">• Início mais simples: o que depende de você está ali.\n• Saíram o centro de resgate e os textos de baixo.</string>
+    <string name="whats_new_text">• Agora dá para resgatar os jogos Android grátis da Epic (Ajustes › Resgate, desligado).\n• Ofertas mobile não são mais confundidas com jogos de PC.</string>
     <string name="hidden_one">Oculto: %1$s</string>
     <string name="hidden_restore">Mostrar ocultos (%1$d)</string>
     <string name="verdict_steam_wait">Steam: tente em 20 minutos</string>
@@ -648,6 +648,8 @@
     <string name="together_empty">Nenhum jogo multijogador ainda</string>
     <string name="together_go">Comparar</string>
     <string name="todo_title">Sua vez</string>
+    <string name="set_claim_mobile">Resgatar jogos mobile da Epic (Android)</string>
+    <string name="set_claim_mobile_hint">Pega também a versão Android grátis da semana.</string>
     <string name="update_section">Atualização</string>
     <string name="update_install">Atualizar para %1$s</string>
     <string name="update_downloading">Baixando… %1$d %%</string>

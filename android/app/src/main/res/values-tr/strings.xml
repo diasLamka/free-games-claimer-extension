@@ -628,7 +628,7 @@
     <string name="notif_update_done">%1$s sürümüne güncellendi</string>
     <string name="notif_update_done_text">Uygulama güncel.</string>
     <string name="whats_new">Neler yeni?</string>
-    <string name="whats_new_text">• Daha sade ana ekran: seni bekleyen orada.\n• Kurtarma merkezi ve alttaki yazılar kaldırıldı.</string>
+    <string name="whats_new_text">• Epic’in ücretsiz Android oyunları artık alınabiliyor (Ayarlar › Alma, varsayılan kapalı).\n• Mobil ilanlar artık PC oyunu sanılmıyor.</string>
     <string name="hidden_one">Gizlendi: %1$s</string>
     <string name="hidden_restore">Gizlenenleri göster (%1$d)</string>
     <string name="verdict_steam_wait">Steam: 20 dakika sonra dene</string>
@@ -648,6 +648,8 @@
     <string name="together_empty">Henüz bilinen çok oyunculu oyun yok</string>
     <string name="together_go">Karşılaştır</string>
     <string name="todo_title">Sıra sende</string>
+    <string name="set_claim_mobile">Epic mobil oyunlarını al (Android)</string>
+    <string name="set_claim_mobile_hint">Haftalık ücretsiz Android sürümünü de alır.</string>
     <string name="update_section">Güncelleme</string>
     <string name="update_install">%1$s sürümüne güncelle</string>
     <string name="update_downloading">İndiriliyor… %%%1$d</string>

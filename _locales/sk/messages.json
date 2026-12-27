@@ -3502,5 +3502,11 @@
   },
   "togetherCopied": {
     "message": "Zoznam skopírovaný"
+  },
+  "mobileAutoLabel": {
+    "message": "Získavať mobilné hry Epic (Android)"
+  },
+  "mobileAutoHint": {
+    "message": "Vezme aj týždennú bezplatnú verziu pre Android."
   }
 }

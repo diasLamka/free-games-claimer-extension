@@ -3502,5 +3502,11 @@
   },
   "togetherCopied": {
     "message": "清單已複製"
+  },
+  "mobileAutoLabel": {
+    "message": "領取 Epic 手機遊戲（Android）"
+  },
+  "mobileAutoHint": {
+    "message": "同時領取每週免費的 Android 版。"
   }
 }

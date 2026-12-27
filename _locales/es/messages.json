@@ -3502,5 +3502,11 @@
   },
   "togetherCopied": {
     "message": "Lista copiada"
+  },
+  "mobileAutoLabel": {
+    "message": "Recoger juegos móviles de Epic (Android)"
+  },
+  "mobileAutoHint": {
+    "message": "Recoge también la versión gratis de Android cada semana."
   }
 }

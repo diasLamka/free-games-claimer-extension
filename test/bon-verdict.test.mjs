@@ -1,3 +1,6 @@
+import { claimableStoresFor } from '../watch/sources/index.js';
+import { judge } from '../watch/filters.js';
+import { integrateHistory } from '../watch/library.js';
 import { detectStore } from '../watch/offer.js';
 import { boughtBefore } from '../watch/owned-check.js';
 /* Le bon verdict pour le bon jeu : catalogue jamais ecrase, une page a la fois,
@@ -332,4 +335,19 @@ test('une annonce mobile d\'Epic est rangee avec les jeux mobiles, un jeu PC res
   assert.equal(detectStore({ url: 'https://store.epicgames.com/mobile' }), 'epic-mobile');
   assert.equal(detectStore({ title: 'Calico (Epic Games) Giveaway', platforms: 'PC, Epic Games Store' }), 'epic');
   assert.equal(detectStore({ title: 'Mobile Suit (Epic Games) Giveaway', platforms: 'PC, Epic Games Store' }), 'epic');
+});
+
+/* Les jeux Android d'Epic (2.149.0) : sur option, par leur fiche seulement, et inscrits comme mobiles. */
+test('un jeu mobile ne se prend que sur option et par sa fiche Android', () => {
+  assert.ok(!claimableStoresFor({}).includes('epic-mobile'));
+  const stores = claimableStoresFor({ mobileAutoClaim: true });
+  const o = { store: 'epic-mobile', title: 'Calico', keepable: true, url: 'https://store.epicgames.com/p/calico-android-83faf9' };
+  assert.equal(judge(o, {}, { supportedStores: stores }).claimable, true);
+  assert.equal(judge({ ...o, url: 'https://store.epicgames.com/free-games' }, {}, { supportedStores: stores }).claimable, false);
+  assert.equal(judge(o, {}, { supportedStores: claimableStoresFor({}) }).claimable, false);
+});
+
+test('une prise mobile ne fait pas croire la version PC acquise', () => {
+  const r = integrateHistory({}, { platform: 'Epic Games', added: [{ key: 'slug:calico-android-83faf9', entry: { ts: T, status: 'claimed', title: 'Calico' } }] });
+  assert.deepEqual(Object.keys(r.library), ['epic-mobile:calico']);
 });

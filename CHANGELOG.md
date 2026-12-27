@@ -4,6 +4,15 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.66.0 et Extension 2.149.0 -- 2026-12-27
+
+**Les jeux Android offerts par Epic peuvent etre recuperes**
+
+- Nouveau reglage, **coupe par defaut** : « Recuperer les jeux mobiles Epic (Android) ». La fiche web de la version Android porte un bouton « Obtenir » (verifie a la main sur Calico) : elle se prend comme un jeu PC.
+- L'avis « appareil non compatible », s'il apparait, est passe ; rien d'autre n'est clique, et la garde « zero seulement » de la commande ne change pas.
+- La prise est inscrite comme jeu mobile : elle ne fait pas croire la version PC acquise.
+- La version iOS n'est pas prise. **Aucune recuperation reelle n'a encore ete observee** : la premiere sera le vrai test.
+
 ## Appli 1.65.0 et Extension 2.148.0 -- 2026-12-27
 
 **Un jeu mobile d'Epic n'est plus pris pour un jeu PC**

@@ -3502,5 +3502,11 @@
   },
   "togetherCopied": {
     "message": "Đã sao chép"
+  },
+  "mobileAutoLabel": {
+    "message": "Nhận trò chơi di động Epic (Android)"
+  },
+  "mobileAutoHint": {
+    "message": "Nhận cả bản Android miễn phí hằng tuần."
   }
 }

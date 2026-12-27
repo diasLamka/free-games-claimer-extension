@@ -3502,5 +3502,11 @@
   },
   "togetherCopied": {
     "message": "Liste kopyalandı"
+  },
+  "mobileAutoLabel": {
+    "message": "Epic mobil oyunlarını al (Android)"
+  },
+  "mobileAutoHint": {
+    "message": "Haftalık ücretsiz Android sürümünü de alır."
   }
 }

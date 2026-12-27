@@ -177,6 +177,8 @@ fun SettingsScreen(
                         if (v) backgroundInfo = true else onSettings { it.copy(claimInBackground = false) }
                     }
                     Toggle(Stores.label(Stores.EPIC), null, s.claimEpic) { v -> onSettings { it.copy(claimEpic = v) } }
+                    // Les activer les montre aussi : sans la section, il n'y aurait rien a prendre.
+                    Toggle(stringResource(R.string.set_claim_mobile), stringResource(R.string.set_claim_mobile_hint), s.claimMobile) { v -> onSettings { it.copy(claimMobile = v, showMobile = it.showMobile || v) } }
                     Toggle(Stores.label(Stores.GOG), null, s.claimGog) { v -> onSettings { it.copy(claimGog = v) } }
                     Toggle(stringResource(R.string.set_amazon), null, s.claimAmazon) { v -> onSettings { it.copy(claimAmazon = v) } }
                     Toggle(stringResource(R.string.set_steam), stringResource(R.string.set_steam_hint), s.claimSteam) { v ->

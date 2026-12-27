@@ -122,6 +122,8 @@ object Rules {
     /** Un magasin que l'appli sait recuperer, et que l'utilisateur a laisse actif. */
     fun storeEnabled(store: String, st: Settings): Boolean = when (store) {
         Stores.EPIC -> st.claimEpic
+        // Les jeux Android d'Epic, sur option (1.66.0).
+        Stores.EPIC_MOBILE -> st.claimMobile
         Stores.GOG -> st.claimGog
         Stores.AMAZON -> st.claimAmazon
         Stores.STEAM -> st.claimSteam
@@ -138,6 +140,8 @@ object Rules {
         if (o.keepable == false) return false
         if (o.source == GamerPowerSource.NAME && o.isExtra) return false
         if (o.store == Stores.STEAM) return o.packageId != null
+        // Un jeu mobile ne se prend que par sa fiche Android.
+        if (o.store == Stores.EPIC_MOBILE) return Regex("/p/[a-z0-9-]+-android-[0-9a-f]{4,}").containsMatchIn(o.url.orEmpty())
         return o.url != null || o.resolveUrl != null
     }
 

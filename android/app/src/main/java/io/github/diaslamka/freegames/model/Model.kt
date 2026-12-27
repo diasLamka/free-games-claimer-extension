@@ -282,6 +282,8 @@ data class Settings(
     val notifyEnding: Boolean = true,
     val claimOnOpen: Boolean = true,
     val claimEpic: Boolean = true,
+    /** Prendre aussi la version Android offerte par Epic (1.66.0). */
+    val claimMobile: Boolean = false,
     val claimGog: Boolean = true,
     val claimAmazon: Boolean = true,
     val claimSteam: Boolean = false,

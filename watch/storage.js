@@ -221,6 +221,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
    * avertissement explicite. Voir watch/steam-claim.js.
    */
   steamAutoClaim: false,
+  /** Prendre aussi la version Android offerte par Epic (2.149.0). */
+  mobileAutoClaim: false,
 
   /** 'every' | 'digest' | 'off'. Voir watch/notify-policy.js. */
   notifyMode: 'every',

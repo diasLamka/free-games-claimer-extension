@@ -3502,5 +3502,11 @@
   },
   "togetherCopied": {
     "message": "Seznam kopiran"
+  },
+  "mobileAutoLabel": {
+    "message": "Prevzemi mobilne igre Epic (Android)"
+  },
+  "mobileAutoHint": {
+    "message": "Vzame tudi tedensko brezplačno različico za Android."
   }
 }

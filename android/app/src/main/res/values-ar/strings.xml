@@ -628,7 +628,7 @@
     <string name="notif_update_done">تم التحديث إلى %1$s</string>
     <string name="notif_update_done_text">التطبيق محدّث.</string>
     <string name="whats_new">ما الجديد؟</string>
-    <string name="whats_new_text">• رئيسية أبسط: ما ينتظرك ظاهر هناك.\n• أُزيل مركز الاستلام والنصوص في الأسفل.</string>
+    <string name="whats_new_text">• صار بالإمكان استلام ألعاب Android المجانية من Epic (الإعدادات › الاستلام، متوقف افتراضيًا).\n• لم تعد عروض الهاتف تُحسب ألعاب حاسوب.</string>
     <string name="hidden_one">مخفي: %1$s</string>
     <string name="hidden_restore">إظهار المخفي (%1$d)</string>
     <string name="verdict_steam_wait">Steam: أعد المحاولة بعد 20 دقيقة</string>
@@ -648,6 +648,8 @@
     <string name="together_empty">لا ألعاب جماعية معروفة بعد</string>
     <string name="together_go">قارن</string>
     <string name="todo_title">دورك</string>
+    <string name="set_claim_mobile">استلام ألعاب Epic للهاتف (Android)</string>
+    <string name="set_claim_mobile_hint">يستلم أيضًا نسخة Android المجانية كل أسبوع.</string>
     <string name="update_section">تحديث</string>
     <string name="update_install">التحديث إلى %1$s</string>
     <string name="update_downloading">جارٍ التنزيل… %1$d %%</string>

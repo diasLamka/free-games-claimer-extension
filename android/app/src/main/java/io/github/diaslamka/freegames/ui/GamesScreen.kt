@@ -348,7 +348,10 @@ fun GamesScreen(
                 }
                 if (mobile.isNotEmpty()) {
                     item("mob-h", span = full) { SectionHeader(stringResource(R.string.section_mobile), mobile.size, openMobile, { openMobile = !openMobile }) }
-                    if (openMobile) itemsIndexed(mobile, key = { _, o -> "m:" + o.key }) { _, o -> CompactRow(o, now, stringResource(R.string.mobile_hint), onOpen) }
+                    if (openMobile) itemsIndexed(mobile, key = { _, o -> "m:" + o.key }) { _, o ->
+                        val take: (() -> Unit)? = if (o.key in takeable) ({ onClaim(setOf(o.key)) }) else null
+                        CompactRow(o, now, if (take == null) stringResource(R.string.mobile_hint) else "", onOpen, take, claiming)
+                    }
                 }
                 if (fab.isNotEmpty()) {
                     item("fab-h", span = full) { SectionHeader(stringResource(R.string.section_fab), fab.size, openFab, { openFab = !openFab }) }
@@ -433,7 +436,7 @@ private fun UpcomingRow(w: Upcoming, onOpen: (String) -> Unit, modifier: Modifie
 }
 
 @Composable
-private fun CompactRow(o: Offer, now: Long, hint: String, onOpen: (String) -> Unit) {
+private fun CompactRow(o: Offer, now: Long, hint: String, onOpen: (String) -> Unit, onClaim: (() -> Unit)? = null, claiming: Boolean = false) {
     val context = LocalContext.current
     val b = LocalBrut.current
     Row(
@@ -447,7 +450,8 @@ private fun CompactRow(o: Offer, now: Long, hint: String, onOpen: (String) -> Un
             val extra = listOfNotNull(LocalMoney.current.worth(o.worth), o.end?.let { Fmt.left(context, it, now) }, hint.takeIf { it.isNotBlank() }).joinToString(" / ")
             Text(extra, style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        Text("↗", style = MaterialTheme.typography.titleLarge, color = Color.Black)
+        if (onClaim != null) SquareButton(Icons.Rounded.Download, stringResource(R.string.rec_claim) + " " + o.shownTitle, onClaim, enabled = !claiming)
+        else Text("↗", style = MaterialTheme.typography.titleLarge, color = Color.Black)
     }
 }
 

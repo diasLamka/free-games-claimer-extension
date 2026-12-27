@@ -628,7 +628,7 @@
     <string name="notif_update_done">Mise à jour %1$s installée</string>
     <string name="notif_update_done_text">L’appli est à jour.</string>
     <string name="whats_new">Quoi de neuf ?</string>
-    <string name="whats_new_text">• Accueil plus simple : ce qui attend un geste est là.\n• Fini le centre de récupération et les textes en bas.</string>
+    <string name="whats_new_text">• Les jeux Android offerts par Epic peuvent être récupérés (Réglages › Récupération, coupé par défaut).\n• Les annonces mobiles ne sont plus prises pour des jeux PC.</string>
     <string name="hidden_one">Masqué : %1$s</string>
     <string name="hidden_restore">Réafficher (%1$d)</string>
     <string name="verdict_steam_wait">Steam : réessaie dans 20 minutes</string>
@@ -648,6 +648,8 @@
     <string name="together_empty">Aucun jeu à plusieurs connu pour l’instant</string>
     <string name="together_go">Comparer</string>
     <string name="todo_title">À toi de jouer</string>
+    <string name="set_claim_mobile">Récupérer les jeux mobiles Epic (Android)</string>
+    <string name="set_claim_mobile_hint">Prend aussi la version Android offerte chaque semaine.</string>
     <string name="update_section">Mise à jour</string>
     <string name="update_install">Mettre à jour (%1$s)</string>
     <string name="update_downloading">Téléchargement… %1$d %%</string>

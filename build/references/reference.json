@@ -1,7 +1,7 @@
 {
-  "fichier": "reference-v2.139.0.js",
-  "sha256": "FEBA104E493013214A5D6D864AE8D93D372A77B17237CC34AEB245D010FE8CB4",
-  "octets": 338187,
-  "version": "2.139.0",
-  "motif": "motif a chaque echec, un succes deja note prime, page qui reprend son ordre (moteur pilote)"
+  "fichier": "reference-v2.149.0.js",
+  "sha256": "8F0211BE3C847DF4DABD09A1BC6CD05F16D3CC9C116C76AF8D8F8C3B32A239DB",
+  "octets": 339534,
+  "version": "2.149.0",
+  "motif": "avis appareil non compatible passe sur une fiche Android (2.149.0)"
 }

@@ -174,12 +174,16 @@ export function integrateHistory(library, { platform, added, catalog = {} }) {
      (« deja a vous ») d'une vraie reclamation. */
   const touched = [];
 
-  for (const { key, entry } of added) {
+  for (const { key: raw, entry } of added) {
     if (!ACQUIRED.includes(entry.status)) continue;
 
-    const known = enrich(store, key, catalog);
+    // Le moteur ecrit toute prise Epic sous « Epic Games » : une fiche mobile ne doit pas faire croire la version PC acquise.
+    const mobile = store === 'epic' ? /^(?:slug:)?([a-z0-9-]+?)-(?:android|ios)-[0-9a-f]{4,}$/i.exec(raw) : null;
+    const where = mobile ? 'epic-mobile' : store;
+    const key = mobile ? mobile[1].toLowerCase() : raw;
+    const known = enrich(where, key, catalog);
     const fresh = makeEntry({
-      store,
+      store: where,
       id: key,
       /* Le titre que le moteur a lu sur la page, a defaut du catalogue. Une
          offre Luna n'y est presque jamais rangee sous son identifiant opaque :
@@ -195,7 +199,7 @@ export function integrateHistory(library, { platform, added, catalog = {} }) {
       wsrc: known ? worthSource(known) : null,
     });
 
-    const k = libraryKey(store, key);
+    const k = libraryKey(where, key);
     const merged = mergeEntry(next[k], fresh);
     if (JSON.stringify(merged) === JSON.stringify(next[k])) continue;
     touched.push({ key: k, entry: merged, isNew: !next[k], already: isAlreadyEntry(entry) });

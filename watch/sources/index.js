@@ -50,9 +50,11 @@ export const DETECT_ONLY_STORES = Object.freeze([STORES.STEAM, STORES.EPIC_MOBIL
  * absente, abimee ou « truthy » ne suffit pas.
  */
 export function claimableStoresFor(settings, base = CLAIMABLE_STORES) {
-  return settings && settings.steamAutoClaim === true
-    ? [...new Set([...base, STORES.STEAM])]
-    : [...base];
+  const extra = [];
+  if (settings && settings.steamAutoClaim === true) extra.push(STORES.STEAM);
+  // Les jeux Android d'Epic, sur option (2.149.0) : leur fiche se prend comme un jeu PC.
+  if (settings && settings.mobileAutoClaim === true) extra.push(STORES.EPIC_MOBILE);
+  return [...new Set([...base, ...extra])];
 }
 
 /**

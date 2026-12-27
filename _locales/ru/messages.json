@@ -3502,5 +3502,11 @@
   },
   "togetherCopied": {
     "message": "Список скопирован"
+  },
+  "mobileAutoLabel": {
+    "message": "Получать мобильные игры Epic (Android)"
+  },
+  "mobileAutoHint": {
+    "message": "Забирает и бесплатную версию для Android каждую неделю."
   }
 }

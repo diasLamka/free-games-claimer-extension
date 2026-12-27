@@ -3330,6 +3330,7 @@ function renderFilters(all, behaviour) {
   renderTasteRules(filters);
   document.getElementById('autonomous').checked = behaviour.autonomousClaim !== false;
   document.getElementById('steam-auto').checked = behaviour.steamAutoClaim === true;
+  document.getElementById('mobile-auto').checked = behaviour.mobileAutoClaim === true;
 
   // Showing what a setting does BEFORE the slider moves beats letting someone
   // discover afterwards what they suppressed.
@@ -3768,6 +3769,16 @@ document.getElementById('autonomous').addEventListener('change', (e) => writeBeh
    Ticking the box does not turn it on: it goes back to off, and the warning
    opens. Only "turn on anyway" writes the setting -- after the user has read
    what the Steam agreement says. Turning it OFF needs no confirmation. */
+// Les jeux Android d'Epic (2.149.0) : les prendre, c'est aussi les suivre.
+document.getElementById('mobile-auto').addEventListener('change', async (e) => {
+  const on = e.target.checked;
+  const watched = behaviourCache.watchedStores || [];
+  await writeBehaviour(on
+    ? { mobileAutoClaim: true, watchedStores: watched.includes(STORES.EPIC_MOBILE) ? watched : [...watched, STORES.EPIC_MOBILE] }
+    : { mobileAutoClaim: false });
+  if (on) { await withWorking(requestCycle, { immediate: true }); await load(); }
+});
+
 document.getElementById('steam-auto').addEventListener('change', (e) => {
   const warn = document.getElementById('steam-warn');
   if (e.target.checked) {

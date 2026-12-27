@@ -3502,5 +3502,11 @@
   },
   "togetherCopied": {
     "message": "列表已复制"
+  },
+  "mobileAutoLabel": {
+    "message": "领取 Epic 手机游戏（Android）"
+  },
+  "mobileAutoHint": {
+    "message": "同时领取每周免费的安卓版。"
   }
 }

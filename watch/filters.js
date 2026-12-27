@@ -385,6 +385,8 @@ export function judge(offer, filters = {}, { supportedStores = [], owned = null,
      que le module sache prendre : la tenter echouait, et occupait pour vingt
      minutes le creneau Steam des vraies offres, a chaque nouvel essai. */
   if (offer.store === STORES.STEAM && !offer.packageId) return deny(REASONS.STORE_UNSUPPORTED);
+  // Un jeu mobile ne se prend que par sa fiche Android : la vitrine et les liens d'agregateur n'ont pas de bouton.
+  if (offer.store === STORES.EPIC_MOBILE && !/\/p\/[a-z0-9-]+-android-[0-9a-f]{4,}/i.test(String(offer.url || ''))) return deny(REASONS.STORE_UNSUPPORTED);
   if (f.allowedStores && !f.allowedStores.includes(offer.store)) {
     return deny(REASONS.STORE_DISABLED);
   }
