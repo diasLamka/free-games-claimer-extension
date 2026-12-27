@@ -521,6 +521,38 @@
 
   // Une passe de la veille, sortie du setInterval pour etre testable : le
   // harnais neutralise setInterval, un guetteur ne se teste pas "en marche".
+  /* L'avis " appareil non compatible " d'Epic (2.150.0) : une fiche Android ouverte depuis un PC l'affiche avant la commande,
+   * et " Continuer " suffit. Vu en vrai le 27/12/2026. Deux mots exiges dans le meme bloc -- l'appareil ET son refus, dans un
+   * ordre quelconque -- et le seul bouton "Continuer". */
+  var DEVICE_WORD = /(appareil|device|ger[a\u00e4]t|dispositivo)/i;
+  var DEVICE_REFUSED = /(incompatible|unsupported|(?:not|pas|non|nicht|no)[\s\u00a0]+(?:(?:currently|encore|actuellement|es|\u00e8)[\s\u00a0]+)?(?:supported|compatible|compatibile|kompatibel|unterst|pris[\s\u00a0]+en[\s\u00a0]+charge))/i;
+  var DEVICE_CONTINUE = /^\s*(continue|continuer|continuar|continua|weiter)(\s+(anyway|quand\s+m[e\u00ea]me))?\s*$/i;
+
+  function findDeviceNoticeButton(root) {
+    var buttons = root && root.querySelectorAll ? root.querySelectorAll('button, [role="button"]') : [];
+    for (var i = 0; i < buttons.length; i++) {
+      if (!DEVICE_CONTINUE.test(buttons[i].textContent || '')) continue;
+      var box = buttons[i].parentElement;
+      for (var up = 0; box && up < 8; up++, box = box.parentElement) {
+        var said = box.textContent || '';
+        // Un bloc trop grand, c'est la page entiere : ses mots ne disent rien de ce bouton.
+        if (said.length > 800) break;
+        if (DEVICE_WORD.test(said) && DEVICE_REFUSED.test(said)) return buttons[i];
+      }
+    }
+    return null;
+  }
+
+  var deviceNoticeClicked = null;
+
+  function passDeviceNotice() {
+    var button = typeof document.querySelectorAll === 'function' ? findDeviceNoticeButton(document) : null;
+    if (!button || button === deviceNoticeClicked) return;
+    deviceNoticeClicked = button;
+    log('CORE', 'info', 'Avis d\'appareil non compatible : on continue (jeu mobile).');
+    robustClick(button);
+  }
+
   function epicPostPurchaseWatcherTick() {
     var t = Date.now();
     if (t < epicModalWatcherHardStop && epicPurchaseStillOnScreen()) {
@@ -534,6 +566,7 @@
             : 'cadre principal') + ').');
       return false;
     }
+    passDeviceNotice();
     epicPostPurchasePass();
     return true;
   }

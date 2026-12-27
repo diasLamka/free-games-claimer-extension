@@ -4,6 +4,14 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.67.0 et Extension 2.150.0 -- 2026-12-27
+
+**L'avis « appareil non compatible » se passe tout seul**
+
+- **Premiere recuperation reelle d'un jeu mobile** (extension, Calico) : elle aboutit, mais il a fallu cliquer « Continuer » a la main.
+- La detection cherchait « appareil » avant le refus ; elle accepte les deux ordres, plusieurs langues, et surveille toute la duree de l'achat, cadre de paiement compris. Seul « Continuer » est clique, et seulement dans un bloc qui parle de l'appareil et de son incompatibilite.
+- Le texte exact de la fenetre n'a pas ete releve : si elle reste affichee, envoyez-en une capture.
+
 ## Appli 1.66.0 et Extension 2.149.0 -- 2026-12-27
 
 **Les jeux Android offerts par Epic peuvent etre recuperes**

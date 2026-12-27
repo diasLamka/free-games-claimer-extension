@@ -1,6 +1,6 @@
 /*
  * =============================================================================
- * FREE GAMES AUTO-CLAIMER -- v2.149.0
+ * FREE GAMES AUTO-CLAIMER -- v2.150.0
  * =============================================================================
  * FICHIER GENERE -- ne pas editer a la main.
  *
@@ -903,6 +903,38 @@
 
   // Une passe de la veille, sortie du setInterval pour etre testable : le
   // harnais neutralise setInterval, un guetteur ne se teste pas "en marche".
+  /* L'avis " appareil non compatible " d'Epic (2.150.0) : une fiche Android ouverte depuis un PC l'affiche avant la commande,
+   * et " Continuer " suffit. Vu en vrai le 27/12/2026. Deux mots exiges dans le meme bloc -- l'appareil ET son refus, dans un
+   * ordre quelconque -- et le seul bouton "Continuer". */
+  var DEVICE_WORD = /(appareil|device|ger[a\u00e4]t|dispositivo)/i;
+  var DEVICE_REFUSED = /(incompatible|unsupported|(?:not|pas|non|nicht|no)[\s\u00a0]+(?:(?:currently|encore|actuellement|es|\u00e8)[\s\u00a0]+)?(?:supported|compatible|compatibile|kompatibel|unterst|pris[\s\u00a0]+en[\s\u00a0]+charge))/i;
+  var DEVICE_CONTINUE = /^\s*(continue|continuer|continuar|continua|weiter)(\s+(anyway|quand\s+m[e\u00ea]me))?\s*$/i;
+
+  function findDeviceNoticeButton(root) {
+    var buttons = root && root.querySelectorAll ? root.querySelectorAll('button, [role="button"]') : [];
+    for (var i = 0; i < buttons.length; i++) {
+      if (!DEVICE_CONTINUE.test(buttons[i].textContent || '')) continue;
+      var box = buttons[i].parentElement;
+      for (var up = 0; box && up < 8; up++, box = box.parentElement) {
+        var said = box.textContent || '';
+        // Un bloc trop grand, c'est la page entiere : ses mots ne disent rien de ce bouton.
+        if (said.length > 800) break;
+        if (DEVICE_WORD.test(said) && DEVICE_REFUSED.test(said)) return buttons[i];
+      }
+    }
+    return null;
+  }
+
+  var deviceNoticeClicked = null;
+
+  function passDeviceNotice() {
+    var button = typeof document.querySelectorAll === 'function' ? findDeviceNoticeButton(document) : null;
+    if (!button || button === deviceNoticeClicked) return;
+    deviceNoticeClicked = button;
+    log('CORE', 'info', 'Avis d\'appareil non compatible : on continue (jeu mobile).');
+    robustClick(button);
+  }
+
   function epicPostPurchaseWatcherTick() {
     var t = Date.now();
     if (t < epicModalWatcherHardStop && epicPurchaseStillOnScreen()) {
@@ -916,6 +948,7 @@
             : 'cadre principal') + ').');
       return false;
     }
+    passDeviceNotice();
     epicPostPurchasePass();
     return true;
   }
@@ -2432,28 +2465,6 @@
     return epicCtaState(true) === 'unowned';
   }
 
-  /* Sur une fiche Android ouverte depuis un PC, Epic peut prevenir que l'appareil ne convient pas avant la commande
-   * (2.149.0). On passe cet avis-la, et lui seul : une boite de dialogue qui le DIT, et son bouton "Continuer". */
-  var DEVICE_NOTICE = /(device|appareil)[^.]{0,80}(not|n.est pas|non)[^.]{0,20}(supported|compatible)|not (supported|compatible) (on|with) (this|your) device/i;
-
-  function passDeviceNotice(PLATFORM) {
-    if (!/-android-[0-9a-f]{4,}/i.test(location.pathname)) return Promise.resolve();
-    return waitForElement(function () {
-      var boxes = document.querySelectorAll('[role="dialog"], [role="alertdialog"]');
-      for (var i = 0; i < boxes.length; i++) {
-        if (!DEVICE_NOTICE.test(boxes[i].textContent || '')) continue;
-        var buttons = boxes[i].querySelectorAll('button');
-        for (var j = 0; j < buttons.length; j++) {
-          if (/^\s*(continue|continuer)\s*$/i.test(buttons[j].textContent || '')) return buttons[j];
-        }
-      }
-      return null;
-    }, { timeout: 4000 }).then(function (button) {
-      log(PLATFORM, 'info', 'Avis d\'appareil non compatible : on continue (jeu mobile).');
-      robustClick(button);
-    }).catch(function () { /* pas d'avis : la commande suit */ });
-  }
-
   // Le bouton d'acquisition a-t-il ete clique ? Un echec ensuite n'est pas un bouton a montrer.
   var epicCtaClicked = false;
 
@@ -2551,9 +2562,7 @@
       log(PLATFORM, 'info', 'Clic sur "' + text + '"' + (adaptive ? ' (libelle inconnu, retenu pour son sens)' : '') + (direct ? ' (parcours direct bibliotheque).' : ' (parcours panier).'));
       if (robustClick(btn)) epicCtaClicked = true;
 
-      return passDeviceNotice(PLATFORM).then(function () {
-        return direct ? claimEpicDirect(PLATFORM) : claimEpicViaCart(PLATFORM);
-      }).then(function () {
+      return (direct ? claimEpicDirect(PLATFORM) : claimEpicViaCart(PLATFORM)).then(function () {
         // Ce libelle a pris le jeu : il pese plus la prochaine fois.
         navLearn(PLATFORM, 'claim', desc, true);
         return 'CLAIMED';
@@ -6479,6 +6488,7 @@
       PILOT_SETTLE_MS: PILOT_SETTLE_MS,
       PILOT_EMPTY_REASON: PILOT_EMPTY_REASON,
       claimEpicGame: claimEpicGame,
+      findDeviceNoticeButton: findDeviceNoticeButton,
       parseRedeemCode: parseRedeemCode,
       parseRedeemDeadline: parseRedeemDeadline,
       getPendingRedeemCodes: getPendingRedeemCodes,

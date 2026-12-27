@@ -1,7 +1,7 @@
 {
-  "fichier": "reference-v2.149.0.js",
-  "sha256": "8F0211BE3C847DF4DABD09A1BC6CD05F16D3CC9C116C76AF8D8F8C3B32A239DB",
-  "octets": 339534,
-  "version": "2.149.0",
-  "motif": "avis appareil non compatible passe sur une fiche Android (2.149.0)"
+  "fichier": "reference-v2.150.0.js",
+  "sha256": "24AF9E476ADBFAB5DCA740ECD4254DAAEF75C77A8E19075D03182D7710886DE1",
+  "octets": 340097,
+  "version": "2.150.0",
+  "motif": "avis appareil non compatible surveille pendant tout l'achat (2.150.0)"
 }

@@ -1,25 +1,3 @@
-  /* Sur une fiche Android ouverte depuis un PC, Epic peut prevenir que l'appareil ne convient pas avant la commande
-   * (2.149.0). On passe cet avis-la, et lui seul : une boite de dialogue qui le DIT, et son bouton "Continuer". */
-  var DEVICE_NOTICE = /(device|appareil)[^.]{0,80}(not|n.est pas|non)[^.]{0,20}(supported|compatible)|not (supported|compatible) (on|with) (this|your) device/i;
-
-  function passDeviceNotice(PLATFORM) {
-    if (!/-android-[0-9a-f]{4,}/i.test(location.pathname)) return Promise.resolve();
-    return waitForElement(function () {
-      var boxes = document.querySelectorAll('[role="dialog"], [role="alertdialog"]');
-      for (var i = 0; i < boxes.length; i++) {
-        if (!DEVICE_NOTICE.test(boxes[i].textContent || '')) continue;
-        var buttons = boxes[i].querySelectorAll('button');
-        for (var j = 0; j < buttons.length; j++) {
-          if (/^\s*(continue|continuer)\s*$/i.test(buttons[j].textContent || '')) return buttons[j];
-        }
-      }
-      return null;
-    }, { timeout: 4000 }).then(function (button) {
-      log(PLATFORM, 'info', 'Avis d\'appareil non compatible : on continue (jeu mobile).');
-      robustClick(button);
-    }).catch(function () { /* pas d'avis : la commande suit */ });
-  }
-
   // Le bouton d'acquisition a-t-il ete clique ? Un echec ensuite n'est pas un bouton a montrer.
   var epicCtaClicked = false;
 
@@ -117,9 +95,7 @@
       log(PLATFORM, 'info', 'Clic sur "' + text + '"' + (adaptive ? ' (libelle inconnu, retenu pour son sens)' : '') + (direct ? ' (parcours direct bibliotheque).' : ' (parcours panier).'));
       if (robustClick(btn)) epicCtaClicked = true;
 
-      return passDeviceNotice(PLATFORM).then(function () {
-        return direct ? claimEpicDirect(PLATFORM) : claimEpicViaCart(PLATFORM);
-      }).then(function () {
+      return (direct ? claimEpicDirect(PLATFORM) : claimEpicViaCart(PLATFORM)).then(function () {
         // Ce libelle a pris le jeu : il pese plus la prochaine fois.
         navLearn(PLATFORM, 'claim', desc, true);
         return 'CLAIMED';

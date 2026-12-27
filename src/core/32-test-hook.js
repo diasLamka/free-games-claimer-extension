@@ -49,6 +49,7 @@
       PILOT_SETTLE_MS: PILOT_SETTLE_MS,
       PILOT_EMPTY_REASON: PILOT_EMPTY_REASON,
       claimEpicGame: claimEpicGame,
+      findDeviceNoticeButton: findDeviceNoticeButton,
       parseRedeemCode: parseRedeemCode,
       parseRedeemDeadline: parseRedeemDeadline,
       getPendingRedeemCodes: getPendingRedeemCodes,
