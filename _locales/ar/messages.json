@@ -3508,5 +3508,8 @@
   },
   "mobileAutoHint": {
     "message": "يستلم أيضًا نسخة Android المجانية كل أسبوع."
+  },
+  "groupAdvanced": {
+    "message": "متقدّم"
   }
 }

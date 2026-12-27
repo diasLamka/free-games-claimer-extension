@@ -3508,5 +3508,8 @@
   },
   "mobileAutoHint": {
     "message": "同时领取每周免费的安卓版。"
+  },
+  "groupAdvanced": {
+    "message": "高级"
   }
 }

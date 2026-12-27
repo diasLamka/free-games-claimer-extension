@@ -628,7 +628,7 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Đã có thể nhận trò chơi Android miễn phí của Epic (Cài đặt › Nhận, mặc định tắt).\n• Tin di động không còn bị coi là trò chơi PC.</string>
+    <string name="whats_new_text">• Cài đặt gồm bốn mục: Cửa hàng, Thông báo, Hiển thị, Nâng cao.</string>
     <string name="hidden_one">Đã ẩn: %1$s</string>
     <string name="hidden_restore">Hiện mục ẩn (%1$d)</string>
     <string name="verdict_steam_wait">Steam: thử lại sau 20 phút</string>
@@ -650,6 +650,8 @@
     <string name="todo_title">Đến lượt bạn</string>
     <string name="set_claim_mobile">Nhận trò chơi di động Epic (Android)</string>
     <string name="set_claim_mobile_hint">Nhận cả bản Android miễn phí hằng tuần.</string>
+    <string name="hub_stores">Cửa hàng</string>
+    <string name="hub_advanced">Nâng cao</string>
     <string name="update_section">Cập nhật</string>
     <string name="update_install">Cập nhật lên %1$s</string>
     <string name="update_downloading">Đang tải… %1$d %%</string>

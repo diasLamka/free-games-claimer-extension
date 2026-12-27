@@ -41,7 +41,7 @@ class SettingsHubTest {
     @Test
     fun theSettingsOpenOnAMenuNotOnALongList() {
         show()
-        for (title in listOf(R.string.section_health, R.string.accounts, R.string.section_claiming, R.string.section_watch, R.string.section_notifications, R.string.section_display, R.string.section_relay, R.string.section_family, R.string.section_data, R.string.section_about)) {
+        for (title in listOf(R.string.hub_stores, R.string.section_notifications, R.string.section_display, R.string.hub_advanced)) {
             compose.onNodeWithText(str(title)).assertExists()
         }
         // Aucun interrupteur du menu n'est affiche : ils vivent dans les pages.
@@ -51,18 +51,17 @@ class SettingsHubTest {
     @Test
     fun aRowOpensItsPageAndBackReturnsToTheMenu() {
         show()
-        compose.onNodeWithText(str(R.string.section_watch)).performClick()
+        compose.onNodeWithText(str(R.string.hub_advanced)).performClick()
         compose.onNodeWithText(str(R.string.set_wifi_only), ignoreCase = true).assertExists()
         compose.onNodeWithContentDescription(str(R.string.back)).performClick()
         compose.onNodeWithText(str(R.string.set_wifi_only), ignoreCase = true).assertDoesNotExist()
-        compose.onNodeWithText(str(R.string.section_watch)).assertExists()
+        compose.onNodeWithText(str(R.string.hub_advanced)).assertExists()
     }
 
     @Test
     fun eachRowSaysInOneLineWhatIsSet() {
         show()
         compose.onNodeWithText(context.getString(R.string.hub_accounts, 0, 4)).assertExists()
-        compose.onNodeWithText(context.getString(R.string.hub_not_paired)).assertExists()
     }
 
     /** Un choix long pousse contre le titre ne lui laissait qu'une lettre par ligne (vu en capture, 1.58.0). */
@@ -74,7 +73,7 @@ class SettingsHubTest {
                 SettingsScreen(AppState(settings = Settings(chargingPreferred = true)), 1_790_000_000_000L, onLogin = {}, onSettings = {}, onImport = {}, onExport = {}, onClearSessions = {}, onCheckNow = {})
             }
         }
-        compose.onNodeWithText(str(R.string.section_watch)).performClick()
+        compose.onNodeWithText(str(R.string.hub_advanced)).performClick()
         val b = compose.onNodeWithText(str(R.string.set_charge).uppercase()).getUnclippedBoundsInRoot()
         assertTrue("titre haut de ${b.bottom - b.top}", b.bottom - b.top < 40.dp)
     }

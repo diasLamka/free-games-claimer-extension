@@ -53,7 +53,8 @@ test('le popup affiche les puces, filtre la liste, et ne memorise rien', () => {
   const html = lire('pages/popup.html');
   const js = lire('pages/popup.js');
   assert.match(html, /<div class="chips" id="store-chips" role="group" data-i18n-attr="aria-label:chipsLabel" hidden><\/div>/);
-  assert.match(js, /const visible = sortOffers\(byStore\(rows\.filter\(\(\{ offer \}\) => matchesQuery\(offer\)\), puces\.active\), now\);/);
+  assert.match(js, /const visible = sortOffers\(byStore\(rows\.filter\(\(\{ offer \}\) => matchesQuery\(offer\)\), storeFilter\), now\);/);
+  assert.match(js, /storeFilter = peu \? ALL : puces\.active;/, 'puces cachees, rien de filtre');
   assert.match(js, /let storeFilter = ALL;/);
   assert.doesNotMatch(js, /writeUi\(\{ storeFilter/, 'un filtre oublie cacherait les nouvelles offres a la prochaine ouverture');
   for (const l of ['en', 'fr', 'de', 'es']) {

@@ -397,6 +397,7 @@
   select { padding-inline-end: 22px; cursor: pointer; }
   input[type="search"]:focus-visible, input[type="url"]:focus-visible, input[type="password"]:focus-visible, input[type="text"]:focus-visible, select:focus-visible { outline: 2px solid var(--amber); outline-offset: -1px; }
 
+  .toolbar[hidden] { display: none; }
   .toolbar { display: flex; gap: 6px; padding: 9px var(--pad); border-bottom: 1px solid var(--line); }
 
   /* ------------------------------------------------ les puces de magasin */
@@ -736,6 +737,7 @@
      elle se distingue des quatre autres, qui ne font que trier. */
   #together-paste { width: 100%; box-sizing: border-box; margin-top: 6px; font: inherit; }
   #together-result { white-space: pre-line; }
+  .advanced > summary { cursor: pointer; padding: 10px var(--pad); font-weight: 700; text-transform: uppercase; border-bottom: 1px solid var(--line); }
   .pin.go { opacity: 1; inline-size: auto; padding: 3px 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; background: var(--accent); color: #000; border: 2px solid #000; }
   .pin.go:hover { background: var(--accent); color: #000; }
   /* Le refus est le seul geste irreversible de la rangee. */
@@ -1646,48 +1648,62 @@
   <div class="pane" id="pane-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
     <h2 class="pane-title" data-i18n="tabSettings"></h2>
     <section>
-      <details class="fold" id="fold-tally">
-        <summary><h2 data-i18n="summary"></h2><span class="aside" id="fold-tally-say"></span></summary>
-        <p class="tally" id="tally"></p>
-        <p class="hint" id="tally-extra"></p>
-        <figure class="mchart" id="tally-chart" hidden>
-          <figcaption class="mchart-title" data-i18n="chartTitle"></figcaption>
-          <div class="mchart-plot" id="tally-chart-plot" role="list"></div>
-          <div class="mchart-months" id="tally-chart-months" aria-hidden="true"></div>
-          <div class="mchart-tip" id="tally-chart-tip" role="tooltip" hidden></div>
-          <details class="mchart-table">
-            <summary data-i18n="chartTable"></summary>
-            <table id="tally-chart-table"></table>
-          </details>
-        </figure>
-        <div id="tally-stores"></div>
-        <!-- Votre annee en jeux gratuits (2.93.0) : une image a partager. -->
-        <button class="btn-sm year-button" id="year-open" data-i18n="yearButton" hidden></button>
-      </details>
-    </section>
-
-    <!-- Le carnet et le gardien de bibliotheque (2.105.0) : voir watch/ledger.js et watch/library-watch.js. -->
-    <section>
-      <details class="fold" id="fold-ledger">
-        <summary><h2 data-i18n="ledgerTitle"></h2><span class="aside" id="fold-ledger-say"></span></summary>
-        <p class="hint" data-i18n="ledgerHint"></p>
-        <p class="hint" id="ledger-count"></p>
-        <div class="actions">
-          <button class="btn-sm" id="ledger-verify" data-i18n="ledgerVerify"></button>
-          <button class="btn-sm" id="ledger-export" data-i18n="ledgerExport"></button>
-          <button class="btn-sm" id="ledger-file-btn" data-i18n="ledgerCheckFile"></button>
-          <input type="file" id="ledger-file" accept="application/json,.json" hidden>
+      <details class="fold" id="fold-stores">
+        <summary><h2 data-i18n="stores"></h2><span class="aside" id="fold-stores-say"></span></summary>
+        <div id="canary"></div>
+        <div id="stores"></div>
+        <div class="sessions-head">
+          <button class="btn-sm" id="session-probe" data-i18n="sessionsCheck"></button>
+          <span class="aside" id="sessions-when"></span>
         </div>
-        <p class="hint" id="ledger-result" role="status"></p>
         <label class="toggle">
-          <input type="checkbox" id="lib-watch">
+          <input type="checkbox" id="session-auto">
           <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="libWatchLabel"></span><small data-i18n="libWatchHint"></small></span>
+          <span class="toggle-label"><span data-i18n="sessionAutoLabel"></span><small data-i18n="sessionAutoHint"></small></span>
         </label>
-        <p class="hint" id="lib-watch-state" role="status" hidden></p>
+        <div class="sessions-head">
+          <button class="btn-sm" id="dry-run" data-i18n="dryRunButton" data-i18n-attr="title:dryRunHint"></button>
+          <span class="aside" id="dry-run-when"></span>
+        </div>
+        <div id="dry-run-results"></div>
+        <label class="toggle">
+          <input type="checkbox" id="steam-weekends">
+          <span class="switch"></span>
+          <span class="toggle-label"><span data-i18n="weekendsLabel"></span><small data-i18n="weekendsToggleHint"></small></span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="steam-dlc">
+          <span class="switch"></span>
+          <span class="toggle-label"><span data-i18n="dlcLabel"></span><small data-i18n="dlcToggleHint"></small></span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="tonight-ratings">
+          <span class="switch"></span>
+          <span class="toggle-label"><span data-i18n="tonightLabel"></span><small data-i18n="tonightToggleHint"></small></span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="taste-toggle">
+          <span class="switch"></span>
+          <span class="toggle-label"><span data-i18n="tasteLabel"></span><small data-i18n="tasteHint"></small></span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="taste-quiet">
+          <span class="switch"></span>
+          <span class="toggle-label"><span data-i18n="tasteQuietLabel"></span><small data-i18n="tasteQuietHint"></small></span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="steam-ratings">
+          <span class="switch"></span>
+          <span class="toggle-label"><span data-i18n="ratingsLabel"></span><small data-i18n="ratingsHint"></small></span>
+        </label>
+        <details id="more-stores">
+          <summary><span data-i18n="moreStores"></span><span class="aside" id="more-stores-count"></span></summary>
+          <p class="hint" data-i18n="moreStoresHint"></p>
+          <div class="checks" id="extra-stores"></div>
+          <p class="hint" id="extra-stores-say"></p>
+        </details>
       </details>
     </section>
-
     <section>
       <details class="fold" id="fold-claim">
         <summary><h2 data-i18n="claimForMe"></h2><span class="aside" id="fold-claim-say"></span></summary>
@@ -1752,115 +1768,6 @@
         <p class="hint" id="filters-preview"></p>
       </details>
     </section>
-
-    <section>
-      <details class="fold" id="fold-stores">
-        <summary><h2 data-i18n="stores"></h2><span class="aside" id="fold-stores-say"></span></summary>
-        <div id="canary"></div>
-        <div id="stores"></div>
-        <div class="sessions-head">
-          <button class="btn-sm" id="session-probe" data-i18n="sessionsCheck"></button>
-          <span class="aside" id="sessions-when"></span>
-        </div>
-        <label class="toggle">
-          <input type="checkbox" id="session-auto">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="sessionAutoLabel"></span><small data-i18n="sessionAutoHint"></small></span>
-        </label>
-        <div class="sessions-head">
-          <button class="btn-sm" id="dry-run" data-i18n="dryRunButton" data-i18n-attr="title:dryRunHint"></button>
-          <span class="aside" id="dry-run-when"></span>
-        </div>
-        <div id="dry-run-results"></div>
-        <label class="toggle">
-          <input type="checkbox" id="steam-weekends">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="weekendsLabel"></span><small data-i18n="weekendsToggleHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="steam-dlc">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="dlcLabel"></span><small data-i18n="dlcToggleHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="tonight-ratings">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="tonightLabel"></span><small data-i18n="tonightToggleHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="taste-toggle">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="tasteLabel"></span><small data-i18n="tasteHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="taste-quiet">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="tasteQuietLabel"></span><small data-i18n="tasteQuietHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="steam-ratings">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="ratingsLabel"></span><small data-i18n="ratingsHint"></small></span>
-        </label>
-        <details id="more-stores">
-          <summary><span data-i18n="moreStores"></span><span class="aside" id="more-stores-count"></span></summary>
-          <p class="hint" data-i18n="moreStoresHint"></p>
-          <div class="checks" id="extra-stores"></div>
-          <p class="hint" id="extra-stores-say"></p>
-        </details>
-      </details>
-    </section>
-
-    <section>
-      <details class="fold" id="fold-watch">
-        <summary><h2 data-i18n="watch"></h2><span class="aside" id="fold-watch-say"></span></summary>
-        <div id="fallback"></div>
-        <div id="sources"></div>
-        <label class="range">
-          <span class="range-label"><span data-i18n="floorLabel"></span> <b id="floor-value">3</b></span>
-          <input type="range" id="floor" min="1" max="24" step="1" value="3">
-        </label>
-        <!-- Les grandes saisons (2.117.0) : voir watch/schedule/seasons.js. -->
-        <label class="toggle">
-          <input type="checkbox" id="seasons-on">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="seasonsLabel"></span><small data-i18n="seasonsHint"></small></span>
-        </label>
-        <div id="seasons-fields" hidden>
-          <label class="field stack">
-            <span data-i18n="seasonsFrom"></span>
-            <input type="date" id="seasons-from">
-          </label>
-          <label class="field stack">
-            <span data-i18n="seasonsUntil"></span>
-            <input type="date" id="seasons-until">
-          </label>
-        </div>
-        <p class="hint" id="seasons-state" role="status"></p>
-        <!-- Le souffle (2.121.0) : voir watch/breath.js. -->
-        <label class="toggle">
-          <input type="checkbox" id="breathe-on">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="breatheLabel"></span><small data-i18n="breatheHint"></small></span>
-        </label>
-        <div class="actions">
-          <button class="primary" id="check-now" data-i18n="checkNow"></button>
-        </div>
-        <!-- La note n'est plus ecrite en dur : elle dit l'etat REEL, qui
-             depend d'une permission qu'on peut accorder et retirer. -->
-        <label class="check" id="background-row" hidden>
-          <input type="checkbox" id="background-permission">
-          <span data-i18n="backgroundLabel"></span>
-        </label>
-        <p class="hint" id="watch-note"></p>
-
-        <details>
-          <summary data-i18n="predictionTitle"></summary>
-          <div id="prediction"></div>
-        </details>
-      </details>
-    </section>
-
     <section>
       <details class="fold">
         <summary><h2 data-i18n="notifications"></h2></summary>
@@ -1982,7 +1889,58 @@
         </div>
       </details>
     </section>
+    <!-- Le reste (2.151.0) : rien n'a disparu, c'est range. -->
+    <details class="advanced" id="advanced">
+      <summary data-i18n="groupAdvanced"></summary>
+    <section>
+      <details class="fold" id="fold-watch">
+        <summary><h2 data-i18n="watch"></h2><span class="aside" id="fold-watch-say"></span></summary>
+        <div id="fallback"></div>
+        <div id="sources"></div>
+        <label class="range">
+          <span class="range-label"><span data-i18n="floorLabel"></span> <b id="floor-value">3</b></span>
+          <input type="range" id="floor" min="1" max="24" step="1" value="3">
+        </label>
+        <!-- Les grandes saisons (2.117.0) : voir watch/schedule/seasons.js. -->
+        <label class="toggle">
+          <input type="checkbox" id="seasons-on">
+          <span class="switch"></span>
+          <span class="toggle-label"><span data-i18n="seasonsLabel"></span><small data-i18n="seasonsHint"></small></span>
+        </label>
+        <div id="seasons-fields" hidden>
+          <label class="field stack">
+            <span data-i18n="seasonsFrom"></span>
+            <input type="date" id="seasons-from">
+          </label>
+          <label class="field stack">
+            <span data-i18n="seasonsUntil"></span>
+            <input type="date" id="seasons-until">
+          </label>
+        </div>
+        <p class="hint" id="seasons-state" role="status"></p>
+        <!-- Le souffle (2.121.0) : voir watch/breath.js. -->
+        <label class="toggle">
+          <input type="checkbox" id="breathe-on">
+          <span class="switch"></span>
+          <span class="toggle-label"><span data-i18n="breatheLabel"></span><small data-i18n="breatheHint"></small></span>
+        </label>
+        <div class="actions">
+          <button class="primary" id="check-now" data-i18n="checkNow"></button>
+        </div>
+        <!-- La note n'est plus ecrite en dur : elle dit l'etat REEL, qui
+             depend d'une permission qu'on peut accorder et retirer. -->
+        <label class="check" id="background-row" hidden>
+          <input type="checkbox" id="background-permission">
+          <span data-i18n="backgroundLabel"></span>
+        </label>
+        <p class="hint" id="watch-note"></p>
 
+        <details>
+          <summary data-i18n="predictionTitle"></summary>
+          <div id="prediction"></div>
+        </details>
+      </details>
+    </section>
     <!-- Le relais avec l'appli Android (2.87.0) : voir watch/relay.js. -->
     <section>
       <details class="fold" id="fold-relay">
@@ -2016,7 +1974,6 @@
         <p class="hint" id="relay-note" role="status"></p>
       </details>
     </section>
-
     <section>
       <details class="fold">
         <summary><h2 data-i18n="onPagesIOpen"></h2></summary>
@@ -2052,7 +2009,6 @@
         <p class="hint" id="shield-note" role="status"></p>
       </details>
     </section>
-
     <section>
       <details class="fold">
         <summary><h2 data-i18n="appearance"></h2></summary>
@@ -2106,7 +2062,6 @@
         </label>
       </details>
     </section>
-
     <section>
       <details class="fold" id="fold-keys">
         <summary><h2 data-i18n="shortcutsTitle"></h2><span class="aside" id="fold-keys-say"></span></summary>
@@ -2116,15 +2071,6 @@
         <div class="log-foot"><button class="btn-sm" id="shortcuts-edit" data-i18n="shortcutsEdit" hidden></button></div>
       </details>
     </section>
-
-    <section>
-      <h2 data-i18n="emergency"></h2>
-      <p class="hint" data-i18n="emergencyHint"></p>
-      <div class="actions">
-        <button id="stop-all" data-i18n="stopAll"></button>
-      </div>
-    </section>
-
     <section>
       <details class="fold">
         <summary><h2 data-i18n="backup"></h2></summary>
@@ -2164,7 +2110,55 @@
         <input type="file" id="import-file" accept="application/json,.json" hidden>
       </details>
     </section>
-
+    <section>
+      <details class="fold" id="fold-tally">
+        <summary><h2 data-i18n="summary"></h2><span class="aside" id="fold-tally-say"></span></summary>
+        <p class="tally" id="tally"></p>
+        <p class="hint" id="tally-extra"></p>
+        <figure class="mchart" id="tally-chart" hidden>
+          <figcaption class="mchart-title" data-i18n="chartTitle"></figcaption>
+          <div class="mchart-plot" id="tally-chart-plot" role="list"></div>
+          <div class="mchart-months" id="tally-chart-months" aria-hidden="true"></div>
+          <div class="mchart-tip" id="tally-chart-tip" role="tooltip" hidden></div>
+          <details class="mchart-table">
+            <summary data-i18n="chartTable"></summary>
+            <table id="tally-chart-table"></table>
+          </details>
+        </figure>
+        <div id="tally-stores"></div>
+        <!-- Votre annee en jeux gratuits (2.93.0) : une image a partager. -->
+        <button class="btn-sm year-button" id="year-open" data-i18n="yearButton" hidden></button>
+      </details>
+    </section>
+    <!-- Le carnet et le gardien de bibliotheque (2.105.0) : voir watch/ledger.js et watch/library-watch.js. -->
+    <section>
+      <details class="fold" id="fold-ledger">
+        <summary><h2 data-i18n="ledgerTitle"></h2><span class="aside" id="fold-ledger-say"></span></summary>
+        <p class="hint" data-i18n="ledgerHint"></p>
+        <p class="hint" id="ledger-count"></p>
+        <div class="actions">
+          <button class="btn-sm" id="ledger-verify" data-i18n="ledgerVerify"></button>
+          <button class="btn-sm" id="ledger-export" data-i18n="ledgerExport"></button>
+          <button class="btn-sm" id="ledger-file-btn" data-i18n="ledgerCheckFile"></button>
+          <input type="file" id="ledger-file" accept="application/json,.json" hidden>
+        </div>
+        <p class="hint" id="ledger-result" role="status"></p>
+        <label class="toggle">
+          <input type="checkbox" id="lib-watch">
+          <span class="switch"></span>
+          <span class="toggle-label"><span data-i18n="libWatchLabel"></span><small data-i18n="libWatchHint"></small></span>
+        </label>
+        <p class="hint" id="lib-watch-state" role="status" hidden></p>
+      </details>
+    </section>
+    </details>
+    <section>
+      <h2 data-i18n="emergency"></h2>
+      <p class="hint" data-i18n="emergencyHint"></p>
+      <div class="actions">
+        <button id="stop-all" data-i18n="stopAll"></button>
+      </div>
+    </section>
     <!-- Seulement pour une installation depuis un dossier (2.54.0). -->
     <section id="update-section" hidden>
       <details class="fold">
@@ -2177,6 +2171,18 @@
         <p class="hint" id="update-state" role="status"></p>
       </details>
     </section>
+
+
+
+
+
+
+
+
+
+
+
+
   </div>
 
   </main>

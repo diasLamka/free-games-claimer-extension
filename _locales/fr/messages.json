@@ -3508,5 +3508,8 @@
   },
   "mobileAutoHint": {
     "message": "Prend aussi la version Android offerte chaque semaine."
+  },
+  "groupAdvanced": {
+    "message": "Avancé"
   }
 }

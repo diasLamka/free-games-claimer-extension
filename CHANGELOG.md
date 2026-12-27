@@ -4,6 +4,14 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.68.0 et Extension 2.151.0 -- 2026-12-27
+
+**Un popup epure et des reglages en quatre entrees**
+
+- **Popup** : sous six jeux, ni recherche, ni tri, ni puces de magasin ; « Tout replier » ne reste que dans les Reglages.
+- **Reglages, popup** : Magasins, Recuperer sans moi, Notifications, puis « Avance » pour le reste ; l'arret d'urgence et la mise a jour restent visibles. Une alerte rangee dans « Avance » l'ouvre.
+- **Reglages, appli** : Magasins, Notifications, Affichage, Avance. Sante ne passe devant que si quelque chose ne va pas. Aucun reglage ne change.
+
 ## Appli 1.67.0 et Extension 2.150.0 -- 2026-12-27
 
 **L'avis « appareil non compatible » se passe tout seul**

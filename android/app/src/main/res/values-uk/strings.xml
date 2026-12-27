@@ -628,7 +628,7 @@
     <string name="notif_update_done">Оновлено до %1$s</string>
     <string name="notif_update_done_text">Застосунок оновлено.</string>
     <string name="whats_new">Що нового?</string>
-    <string name="whats_new_text">• Тепер можна отримувати безкоштовні ігри Epic для Android (Налаштування › Отримання, вимкнено).\n• Мобільні роздачі більше не плутаються з іграми для ПК.</string>
+    <string name="whats_new_text">• Налаштування з чотирьох пунктів: Магазини, Сповіщення, Вигляд, Додатково.</string>
     <string name="hidden_one">Приховано: %1$s</string>
     <string name="hidden_restore">Показати приховані (%1$d)</string>
     <string name="verdict_steam_wait">Steam: спробуйте за 20 хвилин</string>
@@ -650,6 +650,8 @@
     <string name="todo_title">Ваш хід</string>
     <string name="set_claim_mobile">Отримувати мобільні ігри Epic (Android)</string>
     <string name="set_claim_mobile_hint">Забирає й безкоштовну версію для Android щотижня.</string>
+    <string name="hub_stores">Магазини</string>
+    <string name="hub_advanced">Додатково</string>
     <string name="update_section">Оновлення</string>
     <string name="update_install">Оновити до %1$s</string>
     <string name="update_downloading">Завантаження… %1$d %%</string>

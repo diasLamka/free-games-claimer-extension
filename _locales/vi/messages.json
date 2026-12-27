@@ -3508,5 +3508,8 @@
   },
   "mobileAutoHint": {
     "message": "Nhận cả bản Android miễn phí hằng tuần."
+  },
+  "groupAdvanced": {
+    "message": "Nâng cao"
   }
 }

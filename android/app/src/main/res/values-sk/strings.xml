@@ -628,7 +628,7 @@
     <string name="notif_update_done">Aktualizované na %1$s</string>
     <string name="notif_update_done_text">Aplikácia je aktuálna.</string>
     <string name="whats_new">Čo je nové?</string>
-    <string name="whats_new_text">• Bezplatné hry Epic pre Android sa dajú získať (Nastavenia › Získavanie, predvolene vypnuté).\n• Mobilné ponuky sa už neberú ako PC hry.</string>
+    <string name="whats_new_text">• Nastavenia v štyroch položkách: Obchody, Upozornenia, Zobrazenie, Pokročilé.</string>
     <string name="hidden_one">Skryté: %1$s</string>
     <string name="hidden_restore">Zobraziť skryté (%1$d)</string>
     <string name="verdict_steam_wait">Steam: skús o 20 minút</string>
@@ -650,6 +650,8 @@
     <string name="todo_title">Si na rade</string>
     <string name="set_claim_mobile">Získavať mobilné hry Epic (Android)</string>
     <string name="set_claim_mobile_hint">Vezme aj týždennú bezplatnú verziu pre Android.</string>
+    <string name="hub_stores">Obchody</string>
+    <string name="hub_advanced">Pokročilé</string>
     <string name="update_section">Aktualizácia</string>
     <string name="update_install">Aktualizovať na %1$s</string>
     <string name="update_downloading">Sťahovanie… %1$d %%</string>

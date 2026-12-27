@@ -629,7 +629,7 @@
     <string name="notif_update_done">Updated to %1$s</string>
     <string name="notif_update_done_text">The app is up to date.</string>
     <string name="whats_new">What’s new?</string>
-    <string name="whats_new_text">• Epic’s free Android games can now be claimed (Settings › Claiming, off by default).\n• Mobile listings are no longer mistaken for PC games.</string>
+    <string name="whats_new_text">• Settings in four entries: Stores, Notifications, Display, Advanced.</string>
     <string name="hidden_one">Hidden: %1$s</string>
     <string name="hidden_restore">Show hidden (%1$d)</string>
     <string name="verdict_steam_wait">Steam: try again in 20 minutes</string>
@@ -651,6 +651,8 @@
     <string name="todo_title">Your move</string>
     <string name="set_claim_mobile">Claim Epic mobile games (Android)</string>
     <string name="set_claim_mobile_hint">Also takes the free Android version each week.</string>
+    <string name="hub_stores">Stores</string>
+    <string name="hub_advanced">Advanced</string>
     <string name="update_section">Update</string>
     <string name="update_install">Update to %1$s</string>
     <string name="update_downloading">Downloading… %1$d %%</string>

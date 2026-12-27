@@ -3508,5 +3508,8 @@
   },
   "mobileAutoHint": {
     "message": "Pega também a versão Android grátis da semana."
+  },
+  "groupAdvanced": {
+    "message": "Avançado"
   }
 }

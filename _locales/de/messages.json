@@ -3508,5 +3508,8 @@
   },
   "mobileAutoHint": {
     "message": "Holt auch die wöchentliche Gratisversion für Android."
+  },
+  "groupAdvanced": {
+    "message": "Erweitert"
   }
 }

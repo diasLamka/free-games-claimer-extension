@@ -628,7 +628,7 @@
     <string name="notif_update_done">Aggiornata alla %1$s</string>
     <string name="notif_update_done_text">L’app è aggiornata.</string>
     <string name="whats_new">Novità?</string>
-    <string name="whats_new_text">• Ora si possono riscattare i giochi Android gratis di Epic (Impostazioni › Riscatto, spento).\n• Le offerte mobile non sono più scambiate per giochi PC.</string>
+    <string name="whats_new_text">• Impostazioni in quattro voci: Negozi, Notifiche, Visualizzazione, Avanzate.</string>
     <string name="hidden_one">Nascosto: %1$s</string>
     <string name="hidden_restore">Mostra nascosti (%1$d)</string>
     <string name="verdict_steam_wait">Steam: riprova tra 20 minuti</string>
@@ -650,6 +650,8 @@
     <string name="todo_title">Tocca a te</string>
     <string name="set_claim_mobile">Riscatta i giochi mobile Epic (Android)</string>
     <string name="set_claim_mobile_hint">Prende anche la versione Android gratis ogni settimana.</string>
+    <string name="hub_stores">Negozi</string>
+    <string name="hub_advanced">Avanzate</string>
     <string name="update_section">Aggiornamento</string>
     <string name="update_install">Aggiorna a %1$s</string>
     <string name="update_downloading">Download… %1$d %%</string>

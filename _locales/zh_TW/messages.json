@@ -3508,5 +3508,8 @@
   },
   "mobileAutoHint": {
     "message": "同時領取每週免費的 Android 版。"
+  },
+  "groupAdvanced": {
+    "message": "進階"
   }
 }

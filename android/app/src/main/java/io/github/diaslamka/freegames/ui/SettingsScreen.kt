@@ -1,5 +1,6 @@
 package io.github.diaslamka.freegames.ui
 
+import androidx.compose.material.icons.rounded.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -332,6 +333,25 @@ fun SettingsScreen(
                     },
     )
 
+    /* Quatre portes au lieu de dix (1.68.0) : les reglages ne changent pas, seul le rangement. Sante ne passe devant que si
+       quelque chose ne va pas ; sinon elle est dans « Avance ». */
+    val byKey = entries.associateBy { it.key }
+    val ailing = byKey[SECTION_HEALTH]?.takeIf { it.alert }
+    val advanced = listOfNotNull(
+        SECTION_HEALTH.takeIf { ailing == null }, SECTION_WATCH, SECTION_RELAY, SECTION_FAMILY, SECTION_DATA, SECTION_ABOUT,
+    ).filter { it in byKey }
+    fun hub(keys: List<String>, title: String, icon: ImageVector, summary: String) =
+        Hub(keys, title, icon, summary, alert = keys.any { byKey[it]?.alert == true })
+    val storesTitle = stringResource(R.string.hub_stores)
+    val advancedTitle = stringResource(R.string.hub_advanced)
+    val hubs = listOfNotNull(
+        ailing?.let { hub(listOf(it.key), it.title, it.icon, it.summary) },
+        hub(listOf(SECTION_ACCOUNTS, SECTION_CLAIMING), storesTitle, Icons.Rounded.AccountCircle, byKey[SECTION_ACCOUNTS]?.summary.orEmpty()),
+        byKey[SECTION_NOTIFY]?.let { hub(listOf(it.key), it.title, it.icon, it.summary) },
+        byKey[SECTION_DISPLAY]?.let { hub(listOf(it.key), it.title, it.icon, it.summary) },
+        hub(advanced, advancedTitle, Icons.Rounded.Build, advanced.mapNotNull { byKey[it]?.title }.joinToString(", ")),
+    )
+
     ReadableColumn {
         val page = entries.filter { it.key in shown }
         if (page.isEmpty()) {
@@ -341,13 +361,13 @@ fun SettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
-                items(entries, key = { "hub:" + it.key }) { e -> HubRow(e) { shown = listOf(e.key) } }
+                items(hubs, key = { "hub:" + it.keys.first() }) { h -> HubRow(h) { shown = h.keys } }
             }
         } else {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 SquareButton(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back), { shown = emptyList() })
                 Text(
-                    if (page.size == 1) page[0].title else stringResource(R.string.tab_settings),
+                    if (page.size == 1) page[0].title else hubs.firstOrNull { it.keys.toSet() == shown.toSet() }?.title ?: stringResource(R.string.tab_settings),
                     style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.padding(start = 12.dp).semantics { heading() },
                 )
@@ -664,9 +684,12 @@ private class Entry(
     val body: @Composable () -> Unit,
 )
 
+/** Une porte du menu : un nom, une ligne, et les rubriques qu'elle ouvre sur la meme page. */
+private class Hub(val keys: List<String>, val title: String, val icon: ImageVector, val summary: String, val alert: Boolean)
+
 /** Une ligne du menu : une icone, le nom, ce qui est regle en une ligne, et ce qui demande un regard. */
 @Composable
-private fun HubRow(e: Entry, onOpen: () -> Unit) {
+private fun HubRow(e: Hub, onOpen: () -> Unit) {
     val b = LocalBrut.current
     Row(
         Modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp)

@@ -569,6 +569,8 @@ function applyFolds() {
    qu'il fera : « Tout replier » tant qu'une section est ouverte, « Tout deplier » quand toutes sont fermees. Les plis retenus
    (REMEMBERED_FOLDS) le restent : le meme `toggle` que pour un geste a la main. */
 const FOLD_PANES = ['pane-games', 'pane-codes', 'pane-settings'];
+// Dans la popup, la barre ne sert qu'aux Reglages : sur Jeux et Codes elle repoussait le contenu (2.151.0).
+const foldsBarWanted = (id) => EN_ONGLET || id === 'pane-settings';
 
 function visibleFolds(pane) {
   // Une section masquee (rien a montrer) ne compte pas ; le volet, lui, est masque quand son onglet n'est pas choisi.
@@ -578,7 +580,7 @@ function visibleFolds(pane) {
 function updateFoldsBars() {
   for (const id of FOLD_PANES) {
     const pane = document.getElementById(id);
-    if (!pane) continue;
+    if (!pane || !foldsBarWanted(id)) continue;
     let bar = pane.querySelector(':scope > .folds-bar');
     if (!bar) {
       bar = el('div', 'folds-bar');
@@ -606,6 +608,9 @@ function foldOpen(id, alerte) {
   if (!pli) return;
   PLIS_OUVERTS.add(id);
   pli.open = true;
+  // Une alerte rangee dans « Avance » doit se voir.
+  const groupe = pli.closest('details.advanced');
+  if (groupe) groupe.open = true;
 }
 
 function storeTag(store) {
@@ -1339,9 +1344,13 @@ function renderGames(all, behaviour) {
   const sansBase = filters.skipNeedsBase === true ? ownedStoreKeys(get(all, KEY_COLLECTION, null)) : null;
   const rows = openOffers(catalog, behaviour, now).filter(({ offer }) => !sansBase || !baseGameMissing(offer, sansBase));
   const puces = storeChips(rows, storeFilter, [...PRIMARY, ...SECONDARY].map((s) => s.id));
-  storeFilter = puces.active;
+  // Peu de jeux : ni recherche, ni tri, ni puces -- tout se voit d'un coup (2.151.0).
+  const peu = !EN_ONGLET && rows.length < 6 && !searchQuery;
+  document.querySelector('.toolbar').hidden = peu;
+  storeFilter = peu ? ALL : puces.active;
   renderStoreChips(puces);
-  const visible = sortOffers(byStore(rows.filter(({ offer }) => matchesQuery(offer)), puces.active), now);
+  if (peu) document.getElementById('store-chips').hidden = true;
+  const visible = sortOffers(byStore(rows.filter(({ offer }) => matchesQuery(offer)), storeFilter), now);
   shownOffers = visible.map(({ offer }) => offer);
   document.getElementById('free-count').textContent = visible.length ? String(visible.length) : '';
   document.getElementById('share-row').hidden = !visible.length;
@@ -5370,5 +5379,7 @@ showTab('games');
    2.74.0) : la ligne d'etat reste vide jusqu'au premier geste. Y reposer la
    meme phrase au demarrage l'affichait deux fois (corrige en 2.77.0). */
 fillCountries();
+// Le tableau de bord a la place : « Avance » y est ouvert.
+if (EN_ONGLET) document.getElementById('advanced').open = true;
 load();
 showRoll();

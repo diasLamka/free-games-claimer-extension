@@ -3508,5 +3508,8 @@
   },
   "mobileAutoHint": {
     "message": "Забирает и бесплатную версию для Android каждую неделю."
+  },
+  "groupAdvanced": {
+    "message": "Дополнительно"
   }
 }

@@ -3508,5 +3508,8 @@
   },
   "mobileAutoHint": {
     "message": "Haftalık ücretsiz Android sürümünü de alır."
+  },
+  "groupAdvanced": {
+    "message": "Gelişmiş"
   }
 }

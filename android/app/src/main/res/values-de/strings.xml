@@ -628,7 +628,7 @@
     <string name="notif_update_done">Auf %1$s aktualisiert</string>
     <string name="notif_update_done_text">Die App ist aktuell.</string>
     <string name="whats_new">Was ist neu?</string>
-    <string name="whats_new_text">• Epics gratis Android-Spiele lassen sich holen (Einstellungen › Abholen, standardmäßig aus).\n• Mobile Angebote gelten nicht mehr als PC-Spiele.</string>
+    <string name="whats_new_text">• Einstellungen in vier Bereichen: Shops, Benachrichtigungen, Anzeige, Erweitert.</string>
     <string name="hidden_one">Ausgeblendet: %1$s</string>
     <string name="hidden_restore">Wieder anzeigen (%1$d)</string>
     <string name="verdict_steam_wait">Steam: in 20 Minuten erneut versuchen</string>
@@ -650,6 +650,8 @@
     <string name="todo_title">Du bist dran</string>
     <string name="set_claim_mobile">Epic-Mobilspiele holen (Android)</string>
     <string name="set_claim_mobile_hint">Holt auch die wöchentliche Gratisversion für Android.</string>
+    <string name="hub_stores">Shops</string>
+    <string name="hub_advanced">Erweitert</string>
     <string name="update_section">Update</string>
     <string name="update_install">Auf %1$s aktualisieren</string>
     <string name="update_downloading">Lade herunter… %1$d %%</string>

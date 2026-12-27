@@ -47,6 +47,7 @@ test('les groupes d\'echeance se replient : un role, le clavier, un compte, un s
 
 test('« Tout replier / Tout deplier » : une barre par volet, qui agit sur les sections visibles', () => {
   assert.match(JS, /const FOLD_PANES = \['pane-games', 'pane-codes', 'pane-settings'\]/);
+  assert.match(JS, /const foldsBarWanted = \(id\) => EN_ONGLET \|\| id === 'pane-settings';/);
   assert.match(JS, /function updateFoldsBars\(\)/);
   assert.match(JS, /pane\.addEventListener\('toggle', updateFoldsBars, true\)/, '`toggle` ne remonte pas : ecoute a la descente');
   assert.match(JS, /updateFoldsBars\(\);\n\}\n\n\/\* -+ writes/, 'redessinee a chaque rendu');
