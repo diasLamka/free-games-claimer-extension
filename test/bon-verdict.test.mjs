@@ -1,3 +1,4 @@
+import { detectStore } from '../watch/offer.js';
 import { boughtBefore } from '../watch/owned-check.js';
 /* Le bon verdict pour le bon jeu : catalogue jamais ecrase, une page a la fois,
  * verdict orphelin, commande numerotee, GamerPower en panne, arret d'urgence.
@@ -321,4 +322,14 @@ test('un jeu entre juste avant la gratuite est signale comme remboursable', () =
   assert.equal(boughtBefore(o, book(start + 1000)), null, 'pris pendant l\'offre');
   assert.equal(boughtBefore(o, book(start - 30 * 86400000)), null, 'trop ancien');
   assert.equal(boughtBefore({ title: 'Hades' }, book(start - 1000)), null, 'sans date de debut');
+});
+
+/* Un jeu mobile n'est pas un jeu PC (2.148.0) : « Calico (Mobile) Giveaway » etait ouvert puis marque en echec. */
+test('une annonce mobile d\'Epic est rangee avec les jeux mobiles, un jeu PC reste un jeu PC', () => {
+  assert.equal(detectStore({ title: 'Calico (Mobile) Giveaway', platforms: 'Epic Games Store, Android, iOS' }), 'epic-mobile');
+  assert.equal(detectStore({ title: 'Calico (Epic Games) Giveaway', platforms: 'Android, Epic Games Store' }), 'epic-mobile');
+  assert.equal(detectStore({ url: 'https://store.epicgames.com/fr/p/calico-android-83faf9' }), 'epic-mobile');
+  assert.equal(detectStore({ url: 'https://store.epicgames.com/mobile' }), 'epic-mobile');
+  assert.equal(detectStore({ title: 'Calico (Epic Games) Giveaway', platforms: 'PC, Epic Games Store' }), 'epic');
+  assert.equal(detectStore({ title: 'Mobile Suit (Epic Games) Giveaway', platforms: 'PC, Epic Games Store' }), 'epic');
 });

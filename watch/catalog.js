@@ -15,8 +15,7 @@ import {
   weakKey,
   matchKeys,
   merge,
-  isExpired,
-} from './offer.js';
+  isExpired, isMobileGiveaway } from './offer.js';
 
 /** Etats depuis lesquels une offre ne bouge plus. */
 const TERMINAL_STATES = new Set([STATES.RESOLVED, STATES.EXPIRED]);
@@ -252,6 +251,8 @@ export function purgeExpired(catalog, { now, retentionMs = RETENTION_MS } = {}) 
   const removed = [];
 
   for (const [catalogKey, entry] of Object.entries(catalog || {})) {
+    // Une annonce mobile de l'agregateur classee PC avant la 2.148.0 : la bonne fiche revient sous son vrai magasin.
+    if (entry.source === 'gamerpower' && entry.store === 'epic' && isMobileGiveaway(entry)) { removed.push(entry); continue; }
     const finishedOne = TERMINAL_STATES.has(entry.state);
     const age = now - (entry.updatedAt ?? entry.seenAt ?? now);
     if (finishedOne && age >= retentionMs) {

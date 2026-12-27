@@ -108,8 +108,18 @@ object Titles {
         return null
     }
 
-    fun detectStore(title: String?, platforms: String?, url: String?): String =
-        storeFromUrl(url) ?: storeFromTitle(title) ?: storeFromPlatforms(platforms) ?: Stores.UNKNOWN
+    fun detectStore(title: String?, platforms: String?, url: String?): String {
+        val store = storeFromUrl(url) ?: storeFromTitle(title) ?: storeFromPlatforms(platforms) ?: Stores.UNKNOWN
+        // Un jeu mobile d'Epic n'est pas un jeu PC : classe PC, il etait ouvert puis marque en echec (1.65.0).
+        return if (store == Stores.EPIC && isMobileGiveaway(title, platforms, url)) Stores.EPIC_MOBILE else store
+    }
+
+    /** « (Mobile) » ou « (Android) » dans le titre, une fiche mobile, ou des plateformes de telephone sans PC (watch/offer.js). */
+    fun isMobileGiveaway(title: String?, platforms: String?, url: String?): Boolean =
+        Regex("\\((?:[^)]*\\b)?(?:mobile|android|ios)\\b[^)]*\\)", RegexOption.IGNORE_CASE).containsMatchIn(title.orEmpty()) ||
+            Regex("epicgames\\.com/(?:[a-z-]+/)?mobile(?:[/?#]|\$)|/p/[a-z0-9-]+-(?:android|ios)-[0-9a-f]{4,}", RegexOption.IGNORE_CASE).containsMatchIn(url.orEmpty()) ||
+            (Regex("\\b(?:android|ios)\\b", RegexOption.IGNORE_CASE).containsMatchIn(platforms.orEmpty()) &&
+                !Regex("\\b(?:pc|windows|mac|linux)\\b", RegexOption.IGNORE_CASE).containsMatchIn(platforms.orEmpty()))
 
     fun hostOf(url: String?): String? = try {
         URI(url.orEmpty()).host?.lowercase(Locale.ROOT)

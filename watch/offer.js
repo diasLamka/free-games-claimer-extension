@@ -239,10 +239,20 @@ export function storeFromUrl(url) {
  * platforms.
  */
 export function detectStore({ title, platforms, url } = {}) {
-  return storeFromUrl(url)
+  const store = storeFromUrl(url)
     || storeFromTitle(title)
     || storeFromPlatforms(platforms)
     || STORES.UNKNOWN;
+  // Un jeu mobile d'Epic n'est pas un jeu PC : classe PC, il etait ouvert, puis marque en echec sur la vitrine mobile (2.148.0).
+  return store === STORES.EPIC && isMobileGiveaway({ title, platforms, url }) ? STORES.EPIC_MOBILE : store;
+}
+
+/** « (Mobile) » ou « (Android) » dans le titre, une fiche mobile, ou des plateformes de telephone sans PC. */
+export function isMobileGiveaway({ title, platforms, url } = {}) {
+  if (/\((?:[^)]*\b)?(?:mobile|android|ios)\b[^)]*\)/i.test(String(title || ''))) return true;
+  if (/epicgames\.com\/(?:[a-z-]+\/)?mobile(?:[/?#]|$)|\/p\/[a-z0-9-]+-(?:android|ios)-[0-9a-f]{4,}/i.test(String(url || ''))) return true;
+  const list = String(platforms || '');
+  return /\b(?:android|ios)\b/i.test(list) && !/\b(?:pc|windows|mac|linux)\b/i.test(list);
 }
 
 /* ------------------------------------------------------------ provenance */

@@ -4,6 +4,13 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.65.0 et Extension 2.148.0 -- 2026-12-27
+
+**Un jeu mobile d'Epic n'est plus pris pour un jeu PC**
+
+- Une annonce « (Mobile) » de l'agregateur etait classee comme un jeu Epic pour PC : la veille l'ouvrait, tombait sur la vitrine mobile et affichait « echec ». Elle est desormais rangee avec les jeux mobiles, annoncee et jamais ouverte.
+- L'echec deja inscrit disparait a la prochaine verification.
+
 ## Appli 1.64.0 et Extension 2.147.0 -- 2026-12-26
 
 **Plus de centre de recuperation ni de texte en bas des pages**

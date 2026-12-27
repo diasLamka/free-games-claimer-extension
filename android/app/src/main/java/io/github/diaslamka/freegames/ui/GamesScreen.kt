@@ -116,9 +116,9 @@ private fun gamesView(state: AppState, now: Long, filter: String?, query: String
         .filter(::keep)
         // Ce qui est deja a toi (1.61.0) passe en bas : en haut, ce qui reste a prendre.
         .sortedWith(compareBy<Offer> { Rules.claimedEntry(it, state.library) != null || Rules.ownedOnSteam(it, state) }.thenByDescending { Rules.wished(it, state) }.thenBy { it.end ?: Long.MAX_VALUE })
-    val mobile = if (state.settings.showMobile) open.filter { it.source == EpicMobileSource.NAME }.filter(::keep) else emptyList()
+    val mobile = if (state.settings.showMobile) open.filter { it.store == Stores.EPIC_MOBILE }.filter(::keep) else emptyList()
     val fab = if (state.settings.showFab) open.filter { it.source == FabSource.NAME }.filter(::keep) else emptyList()
-    val others = if (state.settings.showOthers) open.filter { it.source == GamerPowerSource.NAME && it.store !in PC }
+    val others = if (state.settings.showOthers) open.filter { it.source == GamerPowerSource.NAME && it.store !in PC && it.store != Stores.EPIC_MOBILE }
         .filter { filter == null && (q.isEmpty() || it.normalisedTitle.contains(q)) } else emptyList()
     val soon = state.upcoming.filter { it.start > now && (filter == null || filter == Stores.EPIC) && (q.isEmpty() || Titles.normalise(it.title).contains(q)) }
     val pending = Rules.pending(state, now)
