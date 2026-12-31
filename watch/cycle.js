@@ -1082,7 +1082,7 @@ export async function runCycle({
         const { skip } = readSync(etat);
         const aDire = skip.length ? Object.fromEntries(Object.entries(registre || {}).filter(([, e]) => e && !skip.includes(e.store))) : registre || {};
         await maybeAlive({ chrome, fetch: fetchImpl, ctx: relais.ctx, now, library: aDire, record });
-        await shareSync({ chrome, fetch: fetchImpl, ctx: relais.ctx, now, record });
+        await shareSync({ chrome, fetch: fetchImpl, ctx: relais.ctx, now, record, skip });
         await shareAll({ chrome, fetch: fetchImpl, ctx: relais.ctx, now, record });
       } catch (e) {
         record('warn', `relais : ${(e && e.message) || e}`);

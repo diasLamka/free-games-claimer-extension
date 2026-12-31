@@ -651,3 +651,40 @@ test('le popup garde la cle des PC, et n\'ecrit que ce qui change', async () => 
   assert.doesNotMatch(js, /setValue\(KEY_UI, ui\)/, 'une copie entiere effacerait ce qu\'un autre PC vient d\'envoyer');
   assert.doesNotMatch(js, /\bsyncRelay\(/, 'le worker seul lit le relais');
 });
+
+/* Revue de securite de la 2.153.0. */
+test('sans l\'avoir demande, un PC ne recoit rien ; dissocie ou relie ailleurs, il n\'envoie plus rien', async () => {
+  const srv = fauxNtfy();
+  const a = await pc(srv, { [KEY_LIBRARY]: jeu('epic', 'hades', 'Hades', T0), [KEYS.FILTERS]: { minScore: 60 } });
+  await pairPcs({ chrome: a.chrome, now: srv.now });
+  const { ctx } = await a.tour();
+  const b = await pc(srv, { [KEY_RELAY]: { ...(await lire(a.chrome, KEY_RELAY)), dev: 'bbbbbbbb' } });
+  await b.tour();
+  assert.equal(await lire(b.chrome, KEY_LIBRARY), undefined);
+  assert.equal(await lire(b.chrome, KEYS.FILTERS), undefined);
+  assert.equal(readSync(await lire(b.chrome, KEY_SYNC)).on, null);
+
+  const n = srv.envois;
+  await a.chrome.storage.local.set({ [KEY_LIBRARY]: jeu('epic', 'neuf', 'Neuf', T0) });
+  const garde = await lire(a.chrome, KEY_RELAY);
+  for (const relais of [{ ...garde, secret: (await pairPcs({ chrome: b.chrome, now: 1 }), 'A'.repeat(43)) }, null]) {
+    if (relais) await a.chrome.storage.local.set({ [KEY_RELAY]: relais }); else await a.chrome.storage.local.remove(KEY_RELAY);
+    await shareAll({ chrome: a.chrome, fetch: srv.fetch, ctx, now: srv.now });
+    assert.equal(await exchangeFiles({ chrome: a.chrome, ctx, texts: [], now: srv.now }), null);
+    await announce({ chrome: a.chrome, fetch: srv.fetch, ctx, now: srv.now, type: TYPES.CLAIMED, games: [{ store: 'epic', id: 'x', title: 'X', ts: srv.now }] });
+  }
+  assert.equal(srv.envois, n);
+});
+
+test('« un autre compte ici » : ni etat du backlog, ni offre masquee de ce magasin, dans aucun sens', async () => {
+  const srv = fauxNtfy();
+  const seed = (x) => ({ [KEY_ANNOTATIONS]: { [`epic:${x}`]: { status: 'done' }, [`gog:${x}`]: { status: 'done' } }, [KEY_UI]: { dismissed: [`epic:${x}`, `gog:${x}`] } });
+  const a = await pc(srv, seed('a'));
+  const b = await pc(srv, seed('b'));
+  await relies(srv, a, b);
+  await setSync(b.chrome, { skip: ['epic'] });
+  await a.tour(); await b.tour(); await a.tour();
+  const vu = async (p) => [Object.keys(await lire(p.chrome, KEY_ANNOTATIONS)).sort(), [...(await lire(p.chrome, KEY_UI)).dismissed].sort()];
+  assert.deepEqual(await vu(a), [['epic:a', 'gog:a', 'gog:b'], ['epic:a', 'gog:a', 'gog:b']]);
+  assert.deepEqual(await vu(b), [['epic:b', 'gog:a', 'gog:b'], ['epic:b', 'gog:a', 'gog:b']]);
+});

@@ -34,7 +34,7 @@ import { KEYS, normaliseSettings } from './storage.js';
 import { alreadyYours } from './tally.js';
 import {
   DEFAULT_SERVER, KEY_RELAY, MAX_AGE_MS, MAX_ENVELOPE, ROLES, TYPES, VERSION, fromB64url, lockKey, newDeviceId, newSecret, open, parsePairingCode, poll,
-  publish, readRelay, syncRelay, toB64url,
+  publish, readRelay, stillPaired, syncRelay, toB64url,
 } from './relay.js';
 
 /** L'etat de la synchro. Local : jamais synchronise, jamais dans une sauvegarde (il n'est pas dans BACKUP_KEYS). */
@@ -130,6 +130,9 @@ export const SETS = Object.freeze({
   x: { key: KEYS.FILTERS, prop: 'excludedTitles', id: (v) => normaliseTitle(v) },
   d: { key: KEY_UI, prop: 'dismissed', id: (v) => v },
 });
+
+/** Cette cle « magasin:id » vise-t-elle un magasin ou ce PC utilise un autre compte ? */
+const apart = (k, skip) => skip.includes(String(k).split(':')[0]);
 
 /** JSON a cles triees : la meme valeur s'ecrit pareil sur tous les PC. */
 export function canon(v) {
@@ -465,11 +468,11 @@ export function snapshotItems(raw, st, shared, now) {
   for (const field of Object.keys(FIELDS)) if (st.reg.f[field]) out.push(['set', [field, st.reg.f[field].v, st.reg.f[field].at]]);
   const parHeure = (a, b) => a[1].at - b[1].at || (a[0] < b[0] ? -1 : 1);
   for (const kind of Object.keys(SETS)) {
-    for (const [, e] of Object.entries(st.reg.s[kind] || {}).sort(parHeure)) out.push(['ens', e.del ? [kind, e.v, e.at, 1] : [kind, e.v, e.at]]);
+    for (const [, e] of Object.entries(st.reg.s[kind] || {}).sort(parHeure)) if (kind !== 'd' || !apart(e.v, st.skip)) out.push(['ens', e.del ? [kind, e.v, e.at, 1] : [kind, e.v, e.at]]);
   }
   const s = readShared(shared);
   for (const [, v] of Object.entries(s.wishes).sort(parHeure)) out.push(['w', v.del ? [v.t, v.at, 1] : [v.t, v.at]]);
-  for (const [k, v] of Object.entries(s.marks).sort(parHeure)) out.push(['m', [k, v.s, v.at]]);
+  for (const [k, v] of Object.entries(s.marks).sort(parHeure)) if (!apart(k, st.skip)) out.push(['m', [k, v.s, v.at]]);
   for (const it of libraryItems(raw, st.skip)) out.push(['lib', it]);
   const deja = Object.entries(readDeja(raw[KEY_DEJA], now)).map(([k, v]) => [k.slice(0, k.indexOf('|')), v.title || k.slice(k.indexOf('|') + 1), v.ts, v.via]);
   for (const it of deja.filter((d) => !st.skip.includes(d[0])).sort((a, b) => a[2] - b[2] || (a[1] < b[1] ? -1 : 1))) out.push(['deja', it]);
@@ -588,7 +591,10 @@ async function patchSync(chrome, patch) {
 export async function applySnapshots({ chrome, messages, now, seen = [], imageFor = () => null }) {
   const raw = await chrome.storage.local.get([...SYNC_KEYS]);
   const st = readSync(raw[KEY_SYNC]);
-  const snaps = messages.map((m) => m.snap);
+  const sans = (l, garde) => (Array.isArray(l) ? l.filter((e) => Array.isArray(e) && garde(e)) : []);
+  const snaps = messages.map(({ snap }) => (st.skip.length ? {
+    ...snap, m: sans(snap.m, (e) => !apart(e[0], st.skip)), ens: sans(snap.ens, (e) => e[0] !== 'd' || !apart(e[1], st.skip)),
+  } : snap));
   const patch = {};
 
   const local = noteLocal(st.reg, raw, now, st.fresh);
@@ -623,7 +629,6 @@ export async function applySnapshots({ chrome, messages, now, seen = [], imageFo
   patch[KEY_SYNC] = {
     ...(isObj(raw[KEY_SYNC]) ? raw[KEY_SYNC] : {}),
     reg: choix.reg, fresh: false, peers, seen: [...st.seen, ...seen].slice(-400),
-    ...(messages.length && st.on === null ? { on: true } : {}),
   };
   await chrome.storage.local.set(patch);
   return { changed, games: jeux.added, library: jeux.changed ? jeux.library : null };
@@ -654,6 +659,7 @@ export async function publishSnapshot({ chrome, fetch: fetchImpl, ctx, now, reco
     const avant = sent[i];
     if (isObj(avant) && avant.h === h && now - avant.at < RENEW_MS && now >= avant.at) continue;
     if (error || n >= MAX_PER_DAY) { reste++; continue; }
+    if (!await stillPaired(chrome, ctx)) return { sent: partis, left: 0 };
     const r = await publish({
       fetch: fetchImpl, server: ctx.cfg.server, topic: ctx.topic, envelope: await envelope(ctx, packets[i], now),
       headers: { 'X-Delay': DELAY, 'X-Sequence-ID': (await digest(`fgc-synchro/${ctx.cfg.secret}/${ctx.cfg.dev}/${i}`)).slice(0, 24) },
@@ -673,7 +679,8 @@ export async function publishSnapshot({ chrome, fetch: fetchImpl, ctx, now, reco
 /** Ouvre et integre les instantanes lus sur le relais. */
 async function receive({ chrome, ctx, snaps, now, record, imageFor }) {
   const st = readSync((await chrome.storage.local.get(KEY_SYNC))[KEY_SYNC]);
-  if (st.on === false) return null;
+  // Relier se demande : avoir le telephone en commun avec un autre PC ne suffit pas a recevoir ses reglages.
+  if (st.on !== true || !await stillPaired(chrome, ctx)) return null;
   const vus = new Set(st.seen);
   const ouverts = [];
   const ids = [];
@@ -711,7 +718,7 @@ export function syncAll({ chrome, fetch: fetchImpl, now, record = () => {}, cata
 /** Envoie l'instantane si la synchro entre PC est active. */
 export function shareAll({ chrome, fetch: fetchImpl, ctx, now, record = () => {} }) {
   return inTurn(async () => {
-    if (!ctx) return null;
+    if (!ctx || !await stillPaired(chrome, ctx)) return null;
     const st = readSync((await chrome.storage.local.get(KEY_SYNC))[KEY_SYNC]);
     if (st.on !== true) return null;
     try {
@@ -822,7 +829,7 @@ export const fileName = (dev) => `fgc-synchro-${dev}.txt`;
 export function exchangeFiles({ chrome, ctx, texts, now, record = () => {} }) {
   return inTurn(async () => {
     const st = readSync((await chrome.storage.local.get(KEY_SYNC))[KEY_SYNC]);
-    if (st.on !== true) return null;
+    if (st.on !== true || !await stillPaired(chrome, ctx)) return null;
     const ouverts = [];
     for (const t of (Array.isArray(texts) ? texts : []).slice(0, 20)) {
       const m = await openSnap(t, ctx, { max: MAX_FILE_PLAIN });

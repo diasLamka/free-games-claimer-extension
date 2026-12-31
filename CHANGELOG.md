@@ -4,6 +4,14 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.153.1 -- 2026-12-31
+
+**Synchro : trois verrous de plus**
+
+- Elle ne s'active que si vous reliez ce PC : deux ordinateurs associes au meme telephone ne se synchronisent plus d'eux-memes.
+- « Un autre compte sur ce PC » vaut aussi pour les etats du backlog et les offres masquees de ce magasin.
+- Dissocier ou changer de code pendant une verification coupe aussitot les envois.
+
 ## Extension 2.153.0 -- 2026-12-31
 
 **Les memes jeux sur tous vos ordinateurs, et un affichage pour tous les ecrans**

@@ -4439,7 +4439,8 @@ document.getElementById('relay-share').addEventListener('change', async (e) => {
   if (!readRelay(raw)) return;
   await api.storage.local.set({ [KEY_RELAY]: { ...raw, share: on } });
   if (on) {
-    try { await shareSync({ chrome: api, fetch: (u, i) => fetch(u, i), ctx: await relayContext(api), now: Date.now() }); } catch { /* le cycle suivant le fera */ }
+    try { const { skip } = readSync((await api.storage.local.get(KEY_SYNC))[KEY_SYNC]);
+      await shareSync({ chrome: api, fetch: (u, i) => fetch(u, i), ctx: await relayContext(api), now: Date.now(), skip }); } catch { /* le cycle suivant le fera */ }
   }
 });
 

@@ -452,6 +452,19 @@ export async function relayContext(chrome) {
   return { cfg, ...(await deriveRelay(cfg.secret)) };
 }
 
+/**
+ * `ctx` est-il toujours celui de ce PC ? Un cycle dure des minutes : dissocier ou relier ailleurs entre-temps doit couper tout de
+ * suite, pas au cycle suivant (2.153.1).
+ */
+export async function stillPaired(chrome, ctx) {
+  const cfg = readRelay((await chrome.storage.local.get(KEY_RELAY))[KEY_RELAY]);
+  return Boolean(cfg && ctx && cfg.secret === ctx.cfg.secret && cfg.server === ctx.cfg.server && cfg.dev === ctx.cfg.dev);
+}
+
+/** Les marques des magasins ou ce PC utilise un autre compte ne partent pas et n'entrent pas (2.153.1). */
+const withoutStores = (lib, skip) => (skip.length && lib && Array.isArray(lib.m)
+  ? { ...lib, m: lib.m.filter((e) => Array.isArray(e) && !skip.includes(String(e[0]).split(':')[0])) } : lib);
+
 async function patchRelay(chrome, patch) {
   const raw = (await chrome.storage.local.get(KEY_RELAY))[KEY_RELAY];
   // Dissocie entre-temps : on n'ecrit rien, surtout pas un etat sans secret.
@@ -539,7 +552,7 @@ export async function syncRelay({ chrome, fetch: fetchImpl, now, record = () => 
   let shared = null;
   if (cfg.share) {
     const libs = ouverts.filter((m) => m && m.type === TYPES.LIB && m.v === VERSION && m.dev !== cfg.dev && typeof m.ts === 'number'
-      && now - m.ts <= MAX_AGE_MS && m.ts - now <= 5 * 60 * 1000 && m.lib && typeof m.lib === 'object').map((m) => m.lib);
+      && now - m.ts <= MAX_AGE_MS && m.ts - now <= 5 * 60 * 1000 && m.lib && typeof m.lib === 'object').map((m) => withoutStores(m.lib, skip));
     if (libs.length) {
       try {
         shared = await applyIncoming({ chrome, libs, now, normalise: normaliseTitle });
@@ -556,6 +569,7 @@ export async function syncRelay({ chrome, fetch: fetchImpl, now, record = () => 
 /** Publie un message du relais ; une panne est notee, jamais propagee. */
 export async function announce({ chrome, fetch: fetchImpl, ctx, now, type, games, record = () => {} }) {
   if (!ctx) return false;
+  if (ctx && !await stillPaired(chrome, ctx)) return null;
   try {
     const m = message({ type, dev: ctx.cfg.dev, role: ROLES.PC, now, games: games.map((g) => wireGame(g)) });
     const envelope = await seal(m, ctx);
@@ -574,6 +588,7 @@ export async function announce({ chrome, fetch: fetchImpl, ctx, now, type, games
 /** Le signe de vie, au plus une fois par heure, avec les derniers jeux obtenus. */
 export async function maybeAlive({ chrome, fetch: fetchImpl, ctx, now, library, record = () => {} }) {
   if (!ctx) return false;
+  if (ctx && !await stillPaired(chrome, ctx)) return null;
   if (ctx.cfg.lastAlive && now - ctx.cfg.lastAlive < ALIVE_EVERY_MS) return false;
   const base = message({ type: TYPES.ALIVE, dev: ctx.cfg.dev, role: ROLES.PC, now, games: [] });
   const m = await fitAlive(base, recentGames(library), async (x) => (await seal(x, ctx)).length);
@@ -589,16 +604,17 @@ export async function maybeAlive({ chrome, fetch: fetchImpl, ctx, now, library, 
  * a MAINTENANT avec le registre des heures, puis envoie par paquets (huit au plus par passage : le reste part au suivant). Un
  * paquet refuse arrete l'envoi SANS avancer le repere : il repartira. Rend { sent, left } ou null sans partage.
  */
-export async function shareSync({ chrome, fetch: fetchImpl, ctx, now, record = () => {} }) {
+export async function shareSync({ chrome, fetch: fetchImpl, ctx, now, record = () => {}, skip = [] }) {
   if (!ctx || !ctx.cfg.share) return null;
   try {
+    if (!await stillPaired(chrome, ctx)) return null;
     const raw = await chrome.storage.local.get([KEY_WISHLIST, KEY_ANNOTATIONS, KEY_SHARED]);
     const r = reconcile(raw[KEY_SHARED], { wishes: raw[KEY_WISHLIST], annotations: raw[KEY_ANNOTATIONS] }, now);
     const p = pending(r.shared);
     let sent = 0;
     let last = readShared(r.shared).sentAt;
     for (const b of p.batches) {
-      const m = { ...message({ type: TYPES.LIB, dev: ctx.cfg.dev, role: ROLES.PC, now, games: [] }), lib: b.lib };
+      const m = { ...message({ type: TYPES.LIB, dev: ctx.cfg.dev, role: ROLES.PC, now, games: [] }), lib: withoutStores(b.lib, skip) };
       const envelope = await seal(m, ctx);
       if (envelope.length > MAX_ENVELOPE) { record('warn', 'relais : un paquet de souhaits et de marques est trop gros, abandonne'); break; }
       const pub = await publish({ fetch: fetchImpl, server: ctx.cfg.server, topic: ctx.topic, envelope });
