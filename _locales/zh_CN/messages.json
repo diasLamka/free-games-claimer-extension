@@ -3610,5 +3610,17 @@
   },
   "noBaseHint": {
     "message": "在 Steam 上免费，但没有本体无法使用。获得本体后会回到列表中。"
+  },
+  "gotOn": {
+    "message": "于 $1 领取"
+  },
+  "gotByPhoneOn": {
+    "message": "手机于 $1 领取"
+  },
+  "gotByPcOn": {
+    "message": "另一台电脑于 $1 领取"
+  },
+  "gotSeenOn": {
+    "message": "已归你所有，$1 发现"
   }
 }

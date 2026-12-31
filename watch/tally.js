@@ -109,6 +109,11 @@ export function claimsMade(histories = {}, catalog = {}, { since = 0, library = 
         status: e.status,
         /* Trouve « deja a vous » ici parce qu'un autre PC venait de le prendre : c'est une prise (2.153.0). */
         already: alreadyYours(e) && !(frozen && frozen.taken === true),
+        /* Pour « Deja recupere » (2.154.0) : l'image, le prix tel quel, l'appareil, et la premiere fois qu'on l'a su a vous. */
+        image: (known && known.image) || (frozen && frozen.image) || null,
+        price: worth,
+        via: null,
+        firstSeen: Math.min(e.ts, (frozen && frozen.ts) || e.ts),
       });
     }
   }
@@ -129,6 +134,7 @@ export function claimsMade(histories = {}, catalog = {}, { since = 0, library = 
     out.push({
       key: `slug:${e.id}`, store: e.store, title: e.title || null, worth: readWorth(e.worth), currency: readCurrency(e.worth),
       source: e.wsrc || null, ts: e.ts, status: e.status || 'claimed', already: e.already === true,
+      image: e.image || null, price: e.worth || null, via: e.via, firstSeen: e.ts,
     });
   }
 

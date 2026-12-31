@@ -3610,5 +3610,17 @@
   },
   "noBaseHint": {
     "message": "Auf Steam gratis, aber ohne das Spiel nicht nutzbar. Sie kehren in die Liste zurück, wenn Sie es bekommen."
+  },
+  "gotOn": {
+    "message": "Geholt am $1"
+  },
+  "gotByPhoneOn": {
+    "message": "Vom Handy geholt am $1"
+  },
+  "gotByPcOn": {
+    "message": "Von einem anderen Computer geholt am $1"
+  },
+  "gotSeenOn": {
+    "message": "Schon im Besitz, gesehen am $1"
   }
 }

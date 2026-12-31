@@ -91,15 +91,13 @@ test('le popup demande, le worker ecrit ; la commande est reservee aux pages', (
   assert.match(bg, /if \(r\.got\) await write\(api, \{ \[KEY_COVERS\]: r\.covers \}\);/);
   const popup = lire('pages/popup.js');
   assert.match(popup, /if \(aDemander\.length\) tell\('fgc-covers', \{ titles: aDemander \}\);/);
-  assert.match(popup, /COVERS_ASKED\.add\(row\.label\)/, 'une demande par titre et par ouverture');
+  assert.match(popup, /COVERS_ASKED\.add\(nom\)/, 'une demande par titre et par ouverture');
 });
 
-test('les statuts deviennent des tampons, avec leurs mots en infobulle (2.96.0)', () => {
+test('les statuts deviennent des tampons (2.96.0)', () => {
   const popup = lire('pages/popup.js');
-  // Dans le popup, chaque etat a son tampon, son mot, et ses mots exacts en infobulle.
-  assert.match(popup, /const STAMP_KEYS = Object\.freeze\(\{ ok: 'stampClaimed', own: 'stampOwned', skip: 'stampSkipped', ko: 'stampFailed', wait: 'stampWaiting' \}\);/);
-  assert.match(popup, /el\('span', `stamp \$\{genre\} on-art`/);
-  assert.match(popup, /tampon\.title = mots;/);
+  // « Deja recupere » n'a plus que deux etats (2.154.0) : pris, ou deja a vous. La phrase datee dit le reste.
+  assert.match(popup, /`stamp \$\{vu \? 'own' : 'ok'\} on-art`, t\(vu \? 'stampOwned' : 'stampClaimed'\)/);
   const code = popup.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(code, /innerHTML/, 'jamais d\'innerHTML');
   const css = lire('pages/brut.css');

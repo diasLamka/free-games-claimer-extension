@@ -3610,5 +3610,17 @@
   },
   "noBaseHint": {
     "message": "Free on Steam, but unusable without the game. They return to the list if you get it."
+  },
+  "gotOn": {
+    "message": "Claimed on $1"
+  },
+  "gotByPhoneOn": {
+    "message": "Claimed by the phone on $1"
+  },
+  "gotByPcOn": {
+    "message": "Claimed by another computer on $1"
+  },
+  "gotSeenOn": {
+    "message": "Already yours, seen on $1"
   }
 }

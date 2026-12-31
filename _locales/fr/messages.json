@@ -3610,5 +3610,17 @@
   },
   "noBaseHint": {
     "message": "Offerts sur Steam, mais inutilisables sans le jeu. Ils reviennent dans la liste si vous l'obtenez."
+  },
+  "gotOn": {
+    "message": "Récupéré le $1"
+  },
+  "gotByPhoneOn": {
+    "message": "Récupéré par le téléphone le $1"
+  },
+  "gotByPcOn": {
+    "message": "Récupéré par un autre ordinateur le $1"
+  },
+  "gotSeenOn": {
+    "message": "Déjà à vous, vu le $1"
   }
 }

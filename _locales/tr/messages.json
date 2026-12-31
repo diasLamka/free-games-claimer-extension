@@ -3610,5 +3610,17 @@
   },
   "noBaseHint": {
     "message": "Steam'de ücretsiz, ama oyun olmadan kullanılamaz. Oyunu edinirseniz listeye dönerler."
+  },
+  "gotOn": {
+    "message": "Alındı: $1"
+  },
+  "gotByPhoneOn": {
+    "message": "Telefon tarafından alındı: $1"
+  },
+  "gotByPcOn": {
+    "message": "Başka bir bilgisayar tarafından alındı: $1"
+  },
+  "gotSeenOn": {
+    "message": "Zaten sizin, görüldü: $1"
   }
 }

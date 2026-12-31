@@ -3610,5 +3610,17 @@
   },
   "noBaseHint": {
     "message": "Gratis en Steam, pero inútiles sin el juego. Vuelven a la lista si lo consigues."
+  },
+  "gotOn": {
+    "message": "Conseguido el $1"
+  },
+  "gotByPhoneOn": {
+    "message": "Conseguido por el teléfono el $1"
+  },
+  "gotByPcOn": {
+    "message": "Conseguido por otro ordenador el $1"
+  },
+  "gotSeenOn": {
+    "message": "Ya es tuyo, visto el $1"
   }
 }

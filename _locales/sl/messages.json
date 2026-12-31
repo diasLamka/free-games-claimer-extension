@@ -3610,5 +3610,17 @@
   },
   "noBaseHint": {
     "message": "Na Steamu brezplačni, a brez igre neuporabni. Na seznam se vrnejo, če igro dobite."
+  },
+  "gotOn": {
+    "message": "Prevzeto $1"
+  },
+  "gotByPhoneOn": {
+    "message": "Prevzel telefon $1"
+  },
+  "gotByPcOn": {
+    "message": "Prevzel drug računalnik $1"
+  },
+  "gotSeenOn": {
+    "message": "Že vaša, opaženo $1"
   }
 }

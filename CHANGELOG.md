@@ -4,6 +4,12 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.154.0 -- 2026-12-31
+
+- **« Deja recupere » en cartes, ranges par mois** : l'image avec son tampon, le nom entier, le magasin et le prix. Tous les jeux sont la, plus seulement les derniers.
+- **La date dit ce qu'elle veut dire** : « Recupere le... », « Recupere par le telephone le... », « Recupere par un autre ordinateur le... », ou « Deja a vous, vu le... » quand l'extension ne sait pas quand le jeu a ete pris. Les offres gratuites deja a vous le disent aussi.
+- La liste ne montre que les jeux obtenus : les offres ignorees, en echec ou en attente n'y sont plus. Un jeu vu par deux appareils n'y est qu'une fois.
+
 ## Appli 1.69.0 -- 2026-12-31
 
 - **Noms complets** : le nom d'un jeu passe a la ligne au lieu d'etre coupe, dans les cartes, la grille, la liste, « Deja recupere », les souhaits, les codes et les widgets.

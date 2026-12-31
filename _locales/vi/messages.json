@@ -3610,5 +3610,17 @@
   },
   "noBaseHint": {
     "message": "Miễn phí trên Steam nhưng không dùng được nếu thiếu trò chơi. Chúng trở lại danh sách khi bạn có trò chơi."
+  },
+  "gotOn": {
+    "message": "Đã nhận ngày $1"
+  },
+  "gotByPhoneOn": {
+    "message": "Điện thoại đã nhận ngày $1"
+  },
+  "gotByPcOn": {
+    "message": "Máy tính khác đã nhận ngày $1"
+  },
+  "gotSeenOn": {
+    "message": "Đã là của bạn, thấy ngày $1"
   }
 }

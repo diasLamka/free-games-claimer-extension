@@ -47,5 +47,5 @@ test('un souvenir par vue, relu une fois', () => {
 test('les comptes se remplissent', () => {
   assert.match(JS, /document\.getElementById\('free-count'\)\.textContent = visible\.length \? String\(visible\.length\) : '';/);
   assert.match(JS, /document\.getElementById\('upcoming-count'\)\.textContent = String\(Math\.min\(next\.length, 6\)\);/);
-  assert.match(JS, /document\.getElementById\('claimed-count'\)\.textContent = rows\.length \? String\(rows\.length\) : '';/);
+  assert.match(JS, /document\.getElementById\('claimed-count'\)\.textContent = games\.length \? String\(games\.length\) : '';/);
 });

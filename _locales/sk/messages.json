@@ -3610,5 +3610,17 @@
   },
   "noBaseHint": {
     "message": "Na Steame zadarmo, no bez hry nepoužiteľné. Do zoznamu sa vrátia, ak hru získate."
+  },
+  "gotOn": {
+    "message": "Získané $1"
+  },
+  "gotByPhoneOn": {
+    "message": "Získané telefónom $1"
+  },
+  "gotByPcOn": {
+    "message": "Získané iným počítačom $1"
+  },
+  "gotSeenOn": {
+    "message": "Už vaša, videné $1"
   }
 }

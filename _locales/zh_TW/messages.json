@@ -3610,5 +3610,17 @@
   },
   "noBaseHint": {
     "message": "在 Steam 上免費，但沒有主程式無法使用。取得後會回到清單中。"
+  },
+  "gotOn": {
+    "message": "於 $1 領取"
+  },
+  "gotByPhoneOn": {
+    "message": "手機於 $1 領取"
+  },
+  "gotByPcOn": {
+    "message": "另一台電腦於 $1 領取"
+  },
+  "gotSeenOn": {
+    "message": "已歸你所有，$1 發現"
   }
 }

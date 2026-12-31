@@ -37,13 +37,14 @@ test('le pied de page : trois boutons et le diagnostic en icone, plus de liens',
   assert.match(pied, /<button class="icon-button" id="open-diagnostics" data-i18n-attr="title:diagnostics,aria-label:diagnostics">/);
 });
 
-test('« Deja recupere » : ni heure trompeuse, ni « Tout voir »', () => {
+test('« Deja recupere » : une date qui dit ce qu\'elle veut dire, ni « Tout voir »', () => {
   const rendu = JS.slice(JS.indexOf('function renderLog'), JS.indexOf('/* ------------------------------------------------------------------- codes */'));
   assert.ok(rendu.length > 500);
-  assert.doesNotMatch(rendu, /el\('time'/);
+  // La date passe toujours par la phrase qui distingue une prise d'un constat (watch/claimed.js).
+  assert.match(JS, /'got-when', claimedText\(game\)/);
   assert.doesNotMatch(rendu, /showAllLog/);
   assert.doesNotMatch(HTML + JS, /show-all-log/);
-  assert.match(rendu, /rows\.slice\(0, EN_ONGLET \? 16 : 8\)/);
+  assert.match(rendu, /byMonth\(games\)/);
   for (const l of ['en', 'fr', 'de', 'es']) {
     const table = JSON.parse(lire(`_locales/${l}/messages.json`));
     assert.equal(table.seeAll, undefined, l);

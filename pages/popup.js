@@ -31,6 +31,7 @@ import { band24h, isTrustworthy } from '../watch/schedule/prediction.js';
 import { claimableStoresFor } from '../watch/sources/index.js';
 import { DEFAULT_SETTINGS } from '../watch/storage.js';
 
+import { HOW, byMonth, claimedGames, claimedLine, gameKey } from '../watch/claimed.js';
 import { ACQUIRED, KEY_LIBRARY, ownedTitles, ownedKeys } from '../watch/library.js';
 import { KEY_COLLECTION, offerStoreKeys, ownedStoreKeys } from '../watch/collection.js';
 import { readPage, scanGames, classify, knownTitles } from '../watch/page-scan.js';
@@ -202,12 +203,6 @@ const VERDICT_KEYS = {
   undetermined: ['verdictUndetermined', 'wait'],
   quota: ['verdictQuota', 'wait'],
   needs_base_game: ['verdictNeedsBase', 'wait'],
-};
-
-const REASON_KEYS = {
-  ALREADY_OWNED: ['reasonAlreadyOwned', 'ok'],
-  ALREADY_CLAIMED: ['reasonAlreadyClaimed', 'ok'],
-  STOP: ['reasonStop', 'wait'],
 };
 
 /* Pourquoi une offre ne sera pas prise pour vous. Les motifs viennent de
@@ -969,7 +964,13 @@ function gameCard({ key, offer }, ctx) {
 
   // Deja a vous : au popup, une ligne compacte (2.153.6). La grande image va aux jeux a prendre.
   if (mine || offer.alreadyOwned === true) card.classList.add('mine');
-  if (mine) {
+  let quandPris = null;
+  const pris = ctx.claimed && ctx.claimed.get(gameKey(offer.store, offer.title));
+  if (pris) {
+    // Chez CE magasin, on sait quand et par quel appareil (2.154.0).
+    card.classList.add('mine');
+    quandPris = el('span', 'got-when', claimedText(pris));
+  } else if (mine) {
     /* Le registre le sait, donc on le dit -- meme magasin ou non. La question
        que se pose un joueur avec trois cents jeux est « est-ce que je l'ai
        deja », pas « est-ce que je l'ai deja ailleurs ». */
@@ -1138,13 +1139,16 @@ function gameCard({ key, offer }, ctx) {
   if (verdict) actions.append(verdict);
 
   // Deja a vous : le tampon est sur l'image (2.153.8), le detail (« A vous sur Epic depuis... ») dans son infobulle.
-  const aVous = meta.querySelector('.own');
+  const aVous = quandPris || meta.querySelector('.own');
   if (aVous) {
-    const tampon = el('span', 'stamp own on-art', t('stampOwned'));
+    // Le meme mot que dans « Deja recupere » : pris, ou seulement deja a vous.
+    const recu = pris && pris.how === HOW.TAKEN;
+    const tampon = el('span', `stamp ${recu ? 'ok' : 'own'} on-art`, t(recu ? 'stampClaimed' : 'stampOwned'));
     tampon.title = aVous.textContent;
     art.append(tampon);
   }
 
+  if (quandPris) body.append(quandPris);
   body.append(meta);
   body.append(actions);
 
@@ -1381,6 +1385,8 @@ function renderGames(all, behaviour) {
     behaviour,
     alsoOn: crossStore(rows),
     owned: ownedTitles(library, normaliseTitle),
+    // Le meme fait date que « Deja recupere », pour les offres deja a vous.
+    claimed: new Map(claimedGames(historiesOf(all), get(all, KEY_CATALOG, {}), library).filter((g) => g.title).map((g) => [gameKey(g.store, g.title), g])),
     /* Ce que la veille sait deja posseder, sous la forme que judge() lit.
        Sans eux, la puce et le bouton « celle-ci » promettaient une
        reclamation que la veille ecarte. */
@@ -2081,19 +2087,6 @@ function renderUpcoming(all) {
 
 /* --------------------------------------------------- deja recupere (2.81.0) */
 
-/* Le magasin de chaque historique du moteur. */
-const HISTORY_STORES = { 'Epic Games': STORES.EPIC, GOG: STORES.GOG, 'Amazon Luna': STORES.AMAZON };
-
-/** Le mot de chaque tampon. */
-const STAMP_KEYS = Object.freeze({ ok: 'stampClaimed', own: 'stampOwned', skip: 'stampSkipped', ko: 'stampFailed', wait: 'stampWaiting' });
-
-/** Recupere, deja a vous, ignore, echec, en attente : le tampon qui le dit. */
-function statusKind(row, css) {
-  if (row.reason === 'ALREADY_OWNED' || row.reason === 'ALREADY_CLAIMED') return 'own';
-  if (row.status === 'skipped') return 'skip';
-  return css === 'ok' || css === 'ko' ? css : 'wait';
-}
-
 /** La jaquette, ou l'initiale du jeu si elle manque ou ne se charge pas. */
 function coverTile(src, title) {
   const art = el('span', 'soon-art');
@@ -2109,130 +2102,91 @@ function coverTile(src, title) {
    demande par titre, pas une par rendu. */
 const COVERS_ASKED = new Set();
 
+/** Les historiques du moteur, ranges par nom de plateforme. */
+const historiesOf = (all) => Object.fromEntries(Object.entries(HISTORY_KEYS).map(([nom, cle]) => [nom, get(all, cle, {})]));
+
+/** « Recupere le 24 dec. 2026 », « Deja a vous, vu le... » : la date, et ce qu'elle veut dire. */
+function claimedText(game) {
+  return t(claimedLine(game), new Date(game.ts).toLocaleDateString(intlLocale(), { day: 'numeric', month: 'short', year: 'numeric' }));
+}
+
+/** Le nom a montrer. Un identifiant opaque ou un code ne se deguise pas en titre : on nomme le magasin. */
+function claimedName(game) {
+  if (game.title) return displayTitle(game.title);
+  const nu = game.key.replace(/^(slug|offer):/, '').replace(/^card:/, '');
+  const opaque = /^code:/.test(nu) || /^amzn1\./i.test(nu) || /^[0-9a-f]{16,}$/i.test(nu);
+  return opaque ? (STORE_LABELS[game.store] || game.store) : prettySlug(nu);
+}
+
+/* Les mois que l'utilisateur a ouverts ou fermes : un nouveau rendu ne les remet pas en place. */
+const MONTHS_OPEN = new Map();
+
+/** Une carte de « Deja recupere » : l'image et son tampon, le nom entier, la date et ce qu'elle dit, le magasin, le prix. */
+function claimedCard(game, covers, now, aDemander) {
+  const nom = claimedName(game);
+  const li = el('li', 'got');
+  const image = game.image || (game.title ? coverFor(covers, nom) : null);
+  if (!image && game.title && !COVERS_ASKED.has(nom) && needsCover(covers, nom, now)) {
+    COVERS_ASKED.add(nom);
+    aDemander.push(nom);
+  }
+  const vignette = coverTile(image, nom);
+  const vu = game.how === HOW.SEEN;
+  vignette.append(el('span', `stamp ${vu ? 'own' : 'ok'} on-art`, t(vu ? 'stampOwned' : 'stampClaimed')));
+  const corps = el('div', 'got-body');
+  corps.append(el('span', 'what', nom), el('span', 'got-when', claimedText(game)));
+  const bas = el('span', 'got-foot');
+  bas.append(storeTag(game.store));
+  if (game.worth) {
+    const prix = worthLabel(game.worth, now);
+    const n = el('span', prix.approx ? 'worth approx' : 'worth', prix.text);
+    if (prix.title) n.title = prix.title;
+    bas.append(n);
+  }
+  corps.append(bas);
+  li.append(vignette, corps);
+  return li;
+}
+
+/* Range par mois (2.154.0) : le plus recent ouvert, les autres a un clic. Un mois ferme ne construit pas ses cartes. */
 function renderLog(all) {
   const host = document.getElementById('log');
   host.textContent = '';
-  const catalog = get(all, KEY_CATALOG, {});
-  const library = get(all, KEY_LIBRARY, {});
+  const histories = historiesOf(all);
   const covers = get(all, KEY_COVERS, {});
-  const rows = [];
-
-  for (const [label, key] of Object.entries(HISTORY_KEYS)) {
-    const history = get(all, key, {});
-    for (const [entryKey, e] of Object.entries(history)) {
-      if (!e || !e.ts) continue;
-
-      // The game's title, in order: the one the watcher knows, then the slug
-      // made readable. Never the `reason` field: it carries a technical motive,
-      // not a name -- that is how "ALREADY_OWNED" ended up where a title goes.
-      const bare = entryKey.replace(/^(slug|offer|code):/, '');
-
-      /* Le catalogue d'abord, puis la BIBLIOTHEQUE.
-       *
-       * Le catalogue est purge a trente puis quatre-vingt-dix jours : passe ce
-       * delai il ne sait plus rien, et la ligne retombait sur un slug embelli
-       * -- ou sur « Amazon Luna » quand l'identifiant est opaque. La
-       * bibliotheque, elle, a fige le titre a l'instant de la reclamation et ne
-       * l'oublie jamais. C'est tout l'interet de l'avoir ecrite.  */
-      const known = catalog[`epic:${bare}`] || catalog[`gog:${bare}`] || catalog[`amazon:${bare}`]
-        || library[`epic:${bare}`] || library[`gog:${bare}`] || library[`amazon:${bare}`];
-
-      // An opaque identifier does not get dressed up as a title: "Amzn1.pg.item.abc"
-      // teaches nothing. Naming the store honestly is better.
-      const opaque = /^amzn1\./i.test(bare) || /^[0-9a-f]{16,}$/i.test(bare);
-      /* Le titre que le moteur a lu sur la page passe en premier : c'est le
-         seul que connait une offre Luna, rangee sous un identifiant opaque que
-         ni le catalogue ni le registre n'indexent. */
-      const own = typeof e.title === 'string' && e.title.trim() ? e.title : null;
-      const title = own || (known && known.title) || null;
-      rows.push({
-        ts: e.ts,
-        status: e.status,
-        /* Avant la 2.41.0, le moteur notait « deja pris » en toutes lettres :
-           la ligne disait « recupere » pour un jeu seulement constate. La
-           regle est celle du bilan (alreadyYours), pour que les deux disent
-           la meme chose. */
-        reason: REASON_KEYS[e.reason] ? e.reason : (alreadyYours(e) ? 'ALREADY_CLAIMED' : e.reason),
-        label: title ? displayTitle(title) : (opaque ? label : prettySlug(bare.replace(/^card:/, ''))),
-        image: (known && known.image) || null,
-        store: HISTORY_STORES[label] || null,
-        // Un identifiant opaque n'a pas de titre a chercher chez Steam.
-        searchable: Boolean(title) || !opaque,
-      });
-    }
-  }
+  const games = claimedGames(histories, get(all, KEY_CATALOG, {}), get(all, KEY_LIBRARY, {}));
+  const now = Date.now();
 
   // Vider n'efface que l'historique de CE PC : le bouton suit ses lignes, pas celles des autres appareils.
-  const dIci = rows.length;
-  /* Ce que les autres appareils ont pris (2.153.3) : cette liste-ci aussi est la meme sur chaque ordinateur. */
-  const nommes = new Set(rows.map((r) => `${r.store}|${normaliseTitle(r.label)}`));
-  for (const e of Object.values(library)) {
-    if (!e || !e.via || !e.ts || !e.title || nommes.has(`${e.store}|${normaliseTitle(displayTitle(e.title))}`)) continue;
-    rows.push({
-      ts: e.ts, status: e.status || 'claimed', reason: e.already === true ? 'ALREADY_CLAIMED' : null, label: displayTitle(e.title),
-      image: e.image || null, store: e.store, searchable: true,
-    });
-  }
-
-  rows.sort((a, b) => b.ts - a.ts);
-
-  document.getElementById('reset-log').hidden = !dIci;
+  document.getElementById('reset-log').hidden = !Object.values(histories).some((h) => Object.keys(h || {}).length);
   // Replie, le pli dit encore combien : « 24 », comme les autres sections.
-  document.getElementById('claimed-count').textContent = rows.length ? String(rows.length) : '';
-
-  if (!rows.length) {
-    const empty = el('li', 'empty', t('emptyLog'));
-    host.append(empty);
+  document.getElementById('claimed-count').textContent = games.length ? String(games.length) : '';
+  if (!games.length) {
+    host.append(el('p', 'empty', t('emptyLog')));
     return;
   }
 
-  /* Les dernieres seulement : toute la liste, filtrable, est dans la page
-     Historique (le bouton du pied de page). Le « Tout voir » d'ici en etait
-     une copie plus pauvre, et il est parti en 2.60.0. */
-  const shown = rows.slice(0, EN_ONGLET ? 16 : 8);
-  const aDemander = [];
-  for (const row of shown) {
-    // A known technical reason describes the outcome better than the generic
-    // status: "already owned" beats "claimed" when the game already was.
-    const [key, css] = REASON_KEYS[row.reason] || VERDICT_KEYS[row.status] || [null, ''];
-    const li = el('li');
-    /* La jaquette : celle du catalogue ou du registre, sinon celle que la
-       recherche Steam a trouvee (2.81.0), sinon l'initiale. Un titre se
-       reconnait plus vite a son image qu'a son nom. */
-    const image = row.image || (row.searchable ? coverFor(covers, row.label) : null);
-    if (!image && row.searchable && !COVERS_ASKED.has(row.label) && needsCover(covers, row.label, Date.now())) {
-      COVERS_ASKED.add(row.label);
-      aDemander.push(row.label);
-    }
-    const vignette = coverTile(image, row.label);
-    li.append(vignette);
-    /* Pas de date (2.60.0). L'heure notee est celle ou le moteur a CONSTATE
-       l'etat sur la page du magasin, pas celle ou le jeu a ete pris : deux
-       jeux « deja possedes » vus a la meme visite affichaient la meme heure,
-       sans rapport avec le jour ou ils sont entres dans la bibliotheque. Une
-       date fausse est pire que pas de date. L'ordre, lui, reste le plus recent
-       d'abord. */
-    const body = el('span', 'soon-body');
-    const nom = el('span', 'what', row.label);
-    nom.title = row.label;
-    body.append(nom);
-    if (row.store) body.append(storeTag(row.store));
-    li.append(body);
-    /* Le tampon (2.88.0, tous les etats depuis la 2.96.0) : recupere, deja a
-       vous, ignore, echec, en attente -- chacun tamponne de travers, comme un
-       billet composte. Les mots exacts restent dans l'infobulle et pour les
-       lecteurs d'ecran. */
-    const mots = key ? t(key) : String(row.status || '');
-    const genre = statusKind(row, css);
-    // Pose sur l'image depuis la 2.153.8 : la ligne garde sa place pour le titre entier.
-    const tampon = el('span', `stamp ${genre} on-art`, t(STAMP_KEYS[genre] || STAMP_KEYS.wait));
-    tampon.title = mots;
-    tampon.setAttribute('aria-label', mots);
-    vignette.append(tampon);
-    host.append(li);
-  }
-  // Le worker cherche, ecrit ; le changement de stockage redessine la liste.
-  if (aDemander.length) tell('fgc-covers', { titles: aDemander });
+  byMonth(games).forEach((mois, i) => {
+    const pli = el('details', 'got-month');
+    const titre = el('summary');
+    titre.append(
+      el('span', 'got-month-name', new Date(mois.ts).toLocaleDateString(intlLocale(), { month: 'long', year: 'numeric' })),
+      el('span', 'count', String(mois.games.length)),
+    );
+    const grille = el('ul', 'got-grid');
+    const remplir = () => {
+      if (grille.childElementCount) return;
+      const aDemander = [];
+      for (const g of mois.games) grille.append(claimedCard(g, covers, now, aDemander));
+      // Le worker cherche, ecrit ; le changement de stockage redessine la liste.
+      if (aDemander.length) tell('fgc-covers', { titles: aDemander });
+    };
+    pli.open = MONTHS_OPEN.has(mois.id) ? MONTHS_OPEN.get(mois.id) : i === 0;
+    if (pli.open) remplir();
+    titre.addEventListener('click', () => { MONTHS_OPEN.set(mois.id, !pli.open); remplir(); });
+    pli.append(titre, grille);
+    host.append(pli);
+  });
 }
 
 /* ------------------------------------------------------------------- codes */

@@ -3610,5 +3610,17 @@
   },
   "noBaseHint": {
     "message": "Grátis na Steam, mas inúteis sem o jogo. Voltam à lista se você o obtiver."
+  },
+  "gotOn": {
+    "message": "Resgatado em $1"
+  },
+  "gotByPhoneOn": {
+    "message": "Resgatado pelo celular em $1"
+  },
+  "gotByPcOn": {
+    "message": "Resgatado por outro computador em $1"
+  },
+  "gotSeenOn": {
+    "message": "Já é seu, visto em $1"
   }
 }

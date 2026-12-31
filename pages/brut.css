@@ -345,8 +345,7 @@ button.primary:hover:not(:disabled) { background: var(--accent); }
 .row { border-bottom: 2px solid var(--txt); font-family: var(--mono); }
 .row .aside, .aside { font-family: var(--mono); }
 .row .aside.hi, .sessions-head .aside.hi { color: var(--on-accent); background: var(--accent); padding: 0 4px; }
-.soon-art .mini, .soon-art .letter, .row .mini, .log .soon-art .mini, .log .soon-art .letter { border: 2px solid var(--txt); }
-.log li + li { border-top: 2px solid var(--txt); }
+.soon-art .mini, .soon-art .letter, .row .mini { border: 2px solid var(--txt); }
 
 /* --------------------------------------------------------- le grand chiffre */
 :root[data-vue="onglet"] .hero:not([hidden]) {
@@ -812,19 +811,36 @@ header.top #open-dashboard { grid-area: dash; }
 .stamp.on-art, .game .stamp.on-art { --s-ink: #000; --s-paper: #FFFFFF; position: absolute; bottom: 9px; inset-inline-end: 12px; margin: 0; z-index: 2; font-size: 12px; padding: 2px 7px; background: #FFFFFF; color: #000; border-color: #000; }
 .stamp.own.on-art, .game .stamp.own.on-art, .stamp.ok.on-art, .game .stamp.ok.on-art { background: var(--accent); }
 .stamp.ko.on-art, .stamp.miss.on-art, .game .stamp.miss.on-art { background: #000; color: #FFFFFF; border-color: #FFFFFF; }
-:root:not([data-vue="onglet"]) .game.mine .stamp.on-art, .log .stamp.on-art, .game .cover .stamp.on-art { bottom: 4px; inset-inline-end: 4px; font-size: 8px; letter-spacing: .04em; padding: 1px 4px; border-width: 2px; border-style: solid; box-shadow: none; }
+:root:not([data-vue="onglet"]) .game.mine .stamp.on-art, .got .stamp.on-art, .game .cover .stamp.on-art { bottom: 4px; inset-inline-end: 4px; font-size: 8px; letter-spacing: .04em; padding: 1px 4px; border-width: 2px; border-style: solid; box-shadow: none; }
 
 .g-info .meta { flex-wrap: wrap; }
 /* Les listes d'historique : l'image entiere, assez grande pour porter son tampon. */
-.log .soon-art, .cover { position: relative; width: 104px; height: auto; aspect-ratio: 16 / 9; overflow: visible; background: #000; }
-.log .soon-art .mini, .cover img { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.cover { position: relative; width: 104px; height: auto; aspect-ratio: 16 / 9; overflow: visible; background: #000; }
+.cover img { width: 100%; height: 100%; object-fit: contain; background: #000; }
 .cover .letter { width: 100%; height: 100%; display: grid; place-items: center; background: #EFEFEF; color: #000; }
 
 /* Le nom du jeu en entier (2.153.8) : « Mark of the Deep (Mobile) » perdait sa fin. Il passe a la ligne. */
-.game-title, .log .what, .g-info .title { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.2; }
+.game-title, .got .what, .g-info .title { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.2; }
 
 /* Le tampon qui tombe sur une carte (pages/tampon.js). */
 .game .stamp.slam { position: absolute; inset-inline-end: 14px; top: 30%; margin: 0; font-size: 15px; background: var(--block); z-index: 1; pointer-events: none; }
 /* Un chiffre ne bascule que s'il fait une boite. */
 #free-count, #claimed-count, #n-games { display: inline-block; }
 #free-count:empty, #claimed-count:empty, #n-games:empty { display: none; }
+
+/* « Deja recupere » en cartes, rangees par mois (2.154.0) : l'image et son tampon, le nom entier, la date et ce qu'elle dit. */
+.got-month + .got-month { margin-top: 10px; }
+.got-month > summary { display: flex; align-items: center; gap: 8px; padding: 6px 0; cursor: pointer; font-family: var(--display); font-weight: 900; font-size: 12px; text-transform: uppercase; }
+.got-grid { list-style: none; margin: 4px 0 0; padding: 0 4px 4px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); gap: 12px; }
+:root[data-vue="onglet"] .got-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px; }
+.got { display: flex; flex-direction: column; min-width: 0; background: var(--block); color: var(--on-block); border: 3px solid #000; box-shadow: 4px 4px 0 var(--shadow); }
+.got .soon-art { position: relative; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-bottom: 3px solid #000; }
+.got .soon-art .mini, .got .soon-art .letter { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; }
+.got .soon-art .letter { display: grid; place-items: center; background: #EFEFEF; color: #000; font-size: 28px; }
+.got-body { display: flex; flex-direction: column; gap: 5px; flex: 1; padding: 7px 8px 8px; }
+.got .what { font-family: var(--display); font-weight: 900; font-size: 12px; text-transform: uppercase; }
+.got-when { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 11px; line-height: 1.3; }
+.got-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; }
+.got-foot .worth { color: inherit; }
+/* Au popup, l'image (104 px, 16/9) est centree dans une ligne plus haute qu'elle : le tampon suit l'image, pas la ligne. */
+:root:not([data-vue="onglet"]) .game.mine .stamp.on-art { bottom: calc(50% - 25px); }
