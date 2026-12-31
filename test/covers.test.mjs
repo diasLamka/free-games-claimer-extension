@@ -141,3 +141,20 @@ test('un titre que sa ponctuation cache a Steam est redemande sans elle', async 
   assert.equal((await fetchCover('Werewolf: The Apocalypse – Earthblood™', { fetch: f, now: NOW })).image, image);
   assert.equal(vus.length, 2);
 });
+
+test('le registre garde les images des magasins, et cherche les autres -- par numero Steam si possible', async () => {
+  const { coverPlan, mergeCovers } = await import('../watch/covers.js');
+  const luna = 'https://m.media-amazon.com/images/I/abc.jpg';
+  const plan = coverPlan({}, [
+    { a: { title: 'Jeu Luna', image: luna }, b: { title: 'Jeu Luna' }, c: { title: 'Pony Island', url: 'https://store.steampowered.com/app/405640/Pony_Island' }, d: { title: null }, e: null },
+    undefined,
+    { f: { title: 'Hote inconnu', image: 'https://pirate.test/x.png' } },
+  ], NOW);
+  assert.deepEqual(plan, { known: [['Jeu Luna', luna]], missing: [{ title: 'Pony Island', appid: '405640' }, { title: 'Hote inconnu', appid: null }] });
+  assert.equal(coverFor(mergeCovers({}, plan.known, NOW).covers, 'Jeu Luna'), luna);
+  const header = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/405640/header.jpg';
+  const f = async (u) => ({ ok: true, json: async () => (u.includes('appids=405640') ? { 405640: { success: true, data: { header_image: header } } } : { items: [] }) });
+  const r = await refreshCovers({}, plan.missing, { fetch: f, now: NOW });
+  assert.equal(coverFor(r.covers, 'Pony Island'), header);
+  assert.equal(r.covers['hote inconnu'].none, true);
+});

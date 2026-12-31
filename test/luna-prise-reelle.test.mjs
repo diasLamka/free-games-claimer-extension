@@ -187,3 +187,15 @@ test('une liste de codes illisible ne clot rien, ni un autre verdict', () => {
   assert.equal(settleSpentCodes(cat(enAttente()), undefined, 1).settled.length, 0, 'jamais ecrite : on ne sait pas');
   assert.equal(settleSpentCodes(cat(enAttente({ verdict: VERDICTS.CODE_MISSING })), '[]', 1).settled.length, 0);
 });
+
+test('la lecture de la liste rend l\'image de la carte : la plus grande, meme chargee en differe', async () => {
+  const p = page({ nom: 'Construction Simulator 3', fiche: 'https://luna.amazon.fr/claims/construction-simulator-3-gog/dp/amzn1.pg.item.x' });
+  const img = (attrs, w, h, src = '') => ({ src, currentSrc: '', offsetWidth: w, offsetHeight: h, getAttribute: (n) => attrs[n] || null });
+  p.carte.querySelectorAll = (s) => (s === 'img' ? [
+    img({}, 20, 20, 'https://m.media-amazon.com/images/logo.png'),
+    img({ srcset: 'https://m.media-amazon.com/images/I/jeu.jpg 1x, https://m.media-amazon.com/images/I/jeu2.jpg 2x' }, 300, 170, 'data:image/gif;base64,AA'),
+  ] : []);
+  const r = await jouer(p, { lecture: true });
+  const liste = r.sent.find((m) => m.type === 'fgc-liste');
+  assert.equal(liste.offers[0].image, 'https://m.media-amazon.com/images/I/jeu.jpg');
+});

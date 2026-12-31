@@ -15,6 +15,7 @@
  * Tout ce que dit la page est borne ici, a l'arrivee : le moteur tourne dans une page qu'Amazon
  * controle.
  */
+import { safeImage } from '../covers.js';
 import { makeOffer, STORES } from '../offer.js';
 import {
   LOAD_WAIT_MS, READY_WAIT_MS, awaitLoad, awaitVerdict, closeHiddenWindow, expectClosure,
@@ -72,24 +73,25 @@ export function mapLunaList(cards, now) {
       continue;
     }
     const url = typeof raw.url === 'string' && LUNA_PAGE.test(raw.url) ? raw.url.split(/[?#]/)[0] : null;
+    const image = safeImage(raw.image);
     if (raw.collected === true) {
-      offers.push(make(id, title, url, now, { alreadyOwned: true, storeId: id }));
+      offers.push(make(id, title, url, now, { alreadyOwned: true, storeId: id, image }));
       continue;
     }
     // Une carte a bouton qui a AUSSI une fiche passe par sa fiche : la, le moteur sait dire ce qui s'est passe (2.152.0).
     if (raw.hasButton === true && !(url && url.includes('/dp/'))) {
-      direct.push({ id, title });
+      direct.push({ id, title, image });
       continue;
     }
     if (!url) {
       dropped.push({ reasonText: 'fiche hors de Luna ou sans adresse', title, id });
       continue;
     }
-    offers.push(make(id, title, url, now, { storeId: id }));
+    offers.push(make(id, title, url, now, { storeId: id, image }));
   }
   if (direct.length) {
     const more = direct.length > 1 ? ` (+${direct.length - 1})` : '';
-    offers.push(make(`direct-${fingerprint(direct.map((d) => d.id))}`, court(direct[0].title + more, MAX_TITLE), CLAIMS_URL, now));
+    offers.push(make(`direct-${fingerprint(direct.map((d) => d.id))}`, court(direct[0].title + more, MAX_TITLE), CLAIMS_URL, now, { image: direct[0].image }));
   }
   return { offers, dropped };
 }

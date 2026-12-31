@@ -503,6 +503,7 @@
           title: o.knownTitle || o.title,
           url: o.url,
           store: o.store,
+          image: o.image || null,
           hasButton: !!o.button,
           hasCta: !!o.hasCta,
           collected: !!o.collected

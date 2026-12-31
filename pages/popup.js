@@ -624,7 +624,7 @@ function storeTag(store) {
 
 /* Thumbnails come from the stores' CDNs: no referrer, and a letter tile if the
    request fails. A broken image icon in a list of games reads as a bug. */
-function artwork(offer) {
+function artwork(offer, secours = null) {
   const box = el('div', 'art');
   if (offer.image) {
     const img = el('img');
@@ -636,6 +636,7 @@ function artwork(offer) {
     let original = img.src === offer.image;
     img.addEventListener('error', () => {
       if (!original) { original = true; img.src = offer.image; return; }
+      if (secours && img.src !== secours) { const s = secours; secours = null; img.src = s; return; }
       img.replaceWith(letterTile(offer));
     });
     box.append(img);
@@ -646,7 +647,8 @@ function artwork(offer) {
 }
 
 function letterTile(offer) {
-  return el('div', 'letter', (offer.title || '?').trim().charAt(0).toUpperCase());
+  // Le titre entier, pas une initiale (2.153.7) : sans image nulle part, la carte dit quand meme quel jeu c'est.
+  return el('div', 'letter', displayTitle(offer.title) || '?');
 }
 
 function thumb(src) {
@@ -906,12 +908,12 @@ function gameCard({ key, offer }, ctx) {
 
   /* Luna ne donne pas d'image (2.153.6) : celle que Steam connait, demandee une fois si elle manque. */
   const nomSteam = displayTitle(offer.title);
-  const trouvee = offer.image ? null : coverFor(ctx.covers, nomSteam);
+  const trouvee = coverFor(ctx.covers, nomSteam);
   if (!offer.image && !trouvee && !COVERS_ASKED.has(nomSteam) && needsCover(ctx.covers, nomSteam, now)) {
     COVERS_ASKED.add(nomSteam);
     tell('fgc-covers', { titles: [nomSteam] });
   }
-  const art = artwork(trouvee ? { ...offer, image: trouvee } : offer);
+  const art = artwork(offer.image || !trouvee ? offer : { ...offer, image: trouvee }, trouvee);
   const ring = el('span', 'ring');
   if (offer.end == null) {
     ring.classList.add('unknown');

@@ -108,7 +108,7 @@ import {
   KEY_LIBWATCH, due as libWatchDue, missingGames, reconcile as libWatchReconcile, scheduled as libWatchScheduled, storesToImport, trustedStores,
 } from './watch/library-watch.js';
 import { openOffers } from './watch/catalog.js';
-import { KEY_COVERS, refreshCovers } from './watch/covers.js';
+import { KEY_COVERS, coverPlan, mergeCovers, refreshCovers } from './watch/covers.js';
 import { money, moneyInBase } from './lib/money.js';
 import { KEY_RATES } from './watch/rates.js';
 import { DASHBOARD_PAGE } from './lib/dashboard.js';
@@ -480,6 +480,7 @@ async function startCycle(origine, options = {}) {
         await maybeSessions(Date.now());
         await maybeAutoBackup(Date.now());
         await maybeRatings(Date.now());
+        await ensureCovers(null).catch((e) => record('warn', 'jaquettes impossibles', e));
         await maybeLibraryWatch(Date.now());
       }
       return result;
@@ -1211,10 +1212,19 @@ async function maybeRatings(now = Date.now()) {
    du popup rapprochees perdraient sinon une jaquette. */
 let coversChain = Promise.resolve();
 
+/** `titles` a null, apres chaque cycle (2.153.7) : tout ce que l'extension connait, affiche ou non. */
 function ensureCovers(titles) {
   const travail = async () => {
-    const { [KEY_COVERS]: avant, [KEY_COUNTRY]: pays } = await readKeys(api, [KEY_COVERS, KEY_COUNTRY]);
-    const r = await refreshCovers(avant || {}, (titles || []).slice(0, 40), {
+    const lu = await readKeys(api, [KEY_COVERS, KEY_COUNTRY, ...(titles ? [] : [KEYS.OFFERS, KEY_LIBRARY, KEY_OUTCOMES])]);
+    const pays = lu[KEY_COUNTRY];
+    let avant = lu[KEY_COVERS] || {};
+    if (!titles) {
+      const plan = coverPlan(avant, [lu[KEYS.OFFERS], lu[KEY_LIBRARY], lu[KEY_OUTCOMES]], Date.now());
+      const r = mergeCovers(avant, plan.known, Date.now());
+      if (r.added) { avant = r.covers; await write(api, { [KEY_COVERS]: avant }); }
+      titles = plan.missing;
+    }
+    const r = await refreshCovers(avant, titles.slice(0, 40), {
       fetch: (u, i) => fetch(u, i), now: Date.now(), country: normaliseCountry(pays),
     });
     if (r.got) await write(api, { [KEY_COVERS]: r.covers });

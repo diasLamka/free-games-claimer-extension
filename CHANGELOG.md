@@ -4,6 +4,15 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.153.7 -- 2026-12-31
+
+**Les images des jeux, une bonne fois**
+
+- L'image d'Amazon Luna est lue sur la page de Luna elle-meme, plus seulement devinee par le nom du jeu.
+- Toute image trouvee est gardee dans un registre commun, meme quand l'offre a disparu.
+- Apres chaque verification, les images manquantes sont cherchees en fond : fiche Steam exacte, puis nom du jeu.
+- Une adresse morte passe a l'image de secours ; sans aucune image, la carte affiche le titre entier.
+
 ## Extension 2.153.6 -- 2026-12-31
 
 - **Popup plus court** : un jeu deja a vous tient sur une ligne, avec son image entiere. Les grandes cartes restent pour les jeux a prendre.

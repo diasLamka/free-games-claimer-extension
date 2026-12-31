@@ -1,6 +1,6 @@
 /*
  * =============================================================================
- * FREE GAMES AUTO-CLAIMER -- v2.153.6
+ * FREE GAMES AUTO-CLAIMER -- v2.153.7
  * =============================================================================
  * FICHIER GENERE -- ne pas editer a la main.
  *
@@ -4662,6 +4662,20 @@
     return (heading && heading.textContent && heading.textContent.trim()) || null;
   }
 
+  /* L'image de la carte (2.153.7) : la plus grande, en https. Elle se charge parfois en differe : srcset et data-src
+     la donnent alors avant l'affichage. La veille verifie l'hote. */
+  function cardImage(card) {
+    var best = null;
+    var bestArea = -1;
+    Array.prototype.slice.call((card && card.querySelectorAll('img')) || []).forEach(function (img) {
+      var set = String((img.getAttribute && (img.getAttribute('srcset') || img.getAttribute('data-srcset'))) || '').trim().split(/\s+/)[0];
+      var url = [img.currentSrc, img.src, img.getAttribute && img.getAttribute('data-src'), set].filter(function (u) { return /^https:\/\//i.test(u || ''); })[0];
+      var area = (img.offsetWidth || 0) * (img.offsetHeight || 0);
+      if (url && area > bestArea) { best = url; bestArea = area; }
+    });
+    return best;
+  }
+
   function lunaModalRoot() {
     return document.querySelector('[role="dialog"], [aria-modal="true"], [data-a-target*="modal" i]') || null;
   }
@@ -4805,6 +4819,7 @@
         // repli sur le texte embarque le libelle du bouton.
         knownTitle: title,
         store: href ? detectLunaStore(href, '') : 'amazon',
+        image: cardImage(card),
         button: button,
         card: card,
         hasCta: hasCta,
@@ -6397,6 +6412,7 @@
           title: o.knownTitle || o.title,
           url: o.url,
           store: o.store,
+          image: o.image || null,
           hasButton: !!o.button,
           hasCta: !!o.hasCta,
           collected: !!o.collected

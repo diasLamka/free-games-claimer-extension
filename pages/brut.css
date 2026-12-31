@@ -294,13 +294,13 @@ button.primary:hover:not(:disabled) { background: var(--accent); }
 .game-body { flex: none; padding: 8px 9px; }
 .art { width: 100%; height: auto; border-bottom: 2px dashed #000; }
 .art > img, .art > .letter { height: auto; aspect-ratio: auto 16 / 9; border-radius: 0; background: #FFFFFF; }
-.art > .letter { font-family: var(--display); font-size: 44px; color: #000; }
+.art > .letter { font-family: var(--display); font-weight: 900; font-size: 24px; line-height: 1.1; text-transform: uppercase; text-align: center; padding: 12px; overflow: hidden; overflow-wrap: anywhere; background: var(--accent); color: #000; }
 /* Au popup, un jeu deja a vous tient sur une ligne : petite image entiere, titre, echeance. Au survol ou au clavier, ses
    boutons prennent la place des infos, a la meme hauteur. Le tableau de bord, lui, a la place des grandes cartes. */
 :root:not([data-vue="onglet"]) .game.mine { flex-direction: row; align-items: center; }
 :root:not([data-vue="onglet"]) .game.mine .art { width: 104px; align-self: stretch; border-bottom: 0; border-inline-end: 2px dashed #000; display: grid; align-items: center; background: #000; }
 :root:not([data-vue="onglet"]) .game.mine .art::before, :root:not([data-vue="onglet"]) .game.mine .art::after { display: none; }
-:root:not([data-vue="onglet"]) .game.mine .art > .letter { font-size: 24px; }
+:root:not([data-vue="onglet"]) .game.mine .art > .letter { font-size: 9px; padding: 4px; }
 :root:not([data-vue="onglet"]) .game.mine .game-body { flex: 1; padding: 5px 8px; }
 :root:not([data-vue="onglet"]) .game.mine .worth.own { display: none; }
 :root:not([data-vue="onglet"]) .game.mine .game-title::before { content: "\2713\00a0"; }

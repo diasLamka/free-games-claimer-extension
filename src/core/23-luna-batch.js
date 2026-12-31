@@ -38,6 +38,7 @@
         // repli sur le texte embarque le libelle du bouton.
         knownTitle: title,
         store: href ? detectLunaStore(href, '') : 'amazon',
+        image: cardImage(card),
         button: button,
         card: card,
         hasCta: hasCta,

@@ -1,8 +1,8 @@
 Base de comparaison du moteur, pour build/verify-rename.mjs.
 
 modules : 37
-sha256  : CC205C8FBD34D8F0AF1462708606F7C86D53DEFF3F51B9C1EBB6DD5F7F56D6D0
-motif   : Luna : une prise directe n'est confirmee que par sa carte (2.152.0)
+sha256  : 1CB929992F72AA9EA7BB9EF32A8CC7FE0B9FAEDB8556126FAA5D396BE059BDB7
+motif   : Image des cartes Luna (2.153.7)
 
 La table de renommage ne s'applique plus a cette base : elle est deja en
 anglais. verify-rename compare desormais src/core a cette copie a

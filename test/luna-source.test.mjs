@@ -242,3 +242,12 @@ test('une fiche qui quitte la liste est notee absente, puis terminee au passage 
   assert.ok(trois.vanished.length === 1 || fin.state === 'expired', 'le second la clot');
   assert.notEqual(Object.values(trois.catalog).find((o) => o.title === 'Warbreeds 2').state, 'expired');
 });
+
+test('l\'image de la carte Luna devient celle de l\'offre, d\'un hote connu seulement, et complete une offre deja vue', async () => {
+  const { merge } = await import('../watch/offer.js');
+  const image = 'https://m.media-amazon.com/images/I/abc.jpg';
+  const { offers } = mapLunaList([carte('a', 'Un', { image }), carte('b', 'Deux', { image: 'https://pirate.test/x.jpg' }), carte('c', 'Trois', { image, collected: true, hasCta: false })], NOW);
+  assert.deepEqual(offers.map((o) => o.image), [image, null, image]);
+  const [sans] = mapLunaList([carte('a', 'Un')], NOW).offers;
+  assert.equal(merge(sans, offers[0]).image, image);
+});

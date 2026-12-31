@@ -34,12 +34,12 @@ export const SEARCH_V = 2;
 export const PER_RUN = 16;
 
 /** Au-dela, les plus anciennes sortent. */
-export const MAX_ENTRIES = 600;
+export const MAX_ENTRIES = 2000;
 
 /** Une image servie en https par Steam, Epic, GOG, Amazon ou GamerPower -- d'ou viennent nos jaquettes (2.153.3) : rien d'autre ne s'affiche. */
 export function safeImage(u) {
   return typeof u === 'string'
-    && /^https:\/\/([a-z0-9-]+\.)*(steamstatic\.com|akamaihd\.net|steampowered\.com|epicgames\.com|unrealengine\.com|gamerpower\.com|gog-statics\.com|gog\.com|media-amazon\.com)\/[^\s"'<>]{1,400}$/i.test(u)
+    && /^https:\/\/([a-z0-9-]+\.)*(steamstatic\.com|akamaihd\.net|steampowered\.com|epicgames\.com|unrealengine\.com|gamerpower\.com|gog-statics\.com|gog\.com|media-amazon\.com|ssl-images-amazon\.com)\/[^\s"'<>]{1,400}$/i.test(u)
     ? u : null;
 }
 
@@ -47,7 +47,7 @@ export function safeImage(u) {
    connait plus « The Witcher 3: Wild Hunt » que sous « ... - Complete
    Edition ». Pour une image, l'edition vaut le jeu ; pour la note Steam, non
    -- elle garde le titre exact. */
-const EDITIONS = /^(complete|definitive|enhanced|game of the year|goty|deluxe|ultimate|anniversary|remastered|director s cut|pocket|master crafted)( edition)?$/;
+const EDITIONS = /^(complete|definitive|enhanced|game of the year|goty|deluxe|ultimate|anniversary|remastered|director s cut|pocket|master crafted|(the )?(\w+ ){0,3}official( video)? game)( edition)?$/;
 
 /** Le resultat « <titre> - <edition> », quand le titre exact manque. */
 export function findEditionItem(data, title) {
@@ -125,28 +125,74 @@ export async function fetchCover(title, { fetch: fetchImpl = fetch, now = Date.n
   }
 }
 
+/** L'image de la fiche Steam elle-meme, quand son numero est connu : aucun titre a deviner. */
+async function fetchByAppid(appid, { fetch: fetchImpl, now, timeoutMs = 8000 }) {
+  const arret = new AbortController();
+  const minuterie = setTimeout(() => arret.abort(), timeoutMs);
+  try {
+    const r = await fetchImpl(`https://store.steampowered.com/api/appdetails?appids=${appid}&filters=basic`, {
+      credentials: 'omit', headers: { Accept: 'application/json' }, signal: arret.signal,
+    });
+    if (!r.ok) return null;
+    const fiche = (await r.json())?.[appid];
+    const image = safeImage(fiche && fiche.data && fiche.data.header_image);
+    return image ? { image, appid, at: now } : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(minuterie);
+  }
+}
+
+/**
+ * Ce que le registre doit apprendre (2.153.7) : `known`, les images que les magasins ont donnees -- gardees ici pour de bon,
+ * le catalogue, lui, est purge -- ; `missing`, les titres sans image nulle part, avec leur numero Steam quand il est connu.
+ */
+export function coverPlan(covers, groups, now) {
+  const known = [];
+  const missing = [];
+  const avec = new Set();
+  const jeux = groups.flatMap((g) => Object.values(g && typeof g === 'object' ? g : {})).filter((e) => e && typeof e.title === 'string' && normaliseTitle(e.title));
+  for (const e of jeux) {
+    const image = safeImage(e.image);
+    if (!image) continue;
+    avec.add(normaliseTitle(e.title));
+    known.push([e.title, image]);
+  }
+  for (const e of jeux) {
+    const k = normaliseTitle(e.title);
+    if (avec.has(k) || !needsCover(covers, e.title, now)) continue;
+    avec.add(k);
+    const m = /^https:\/\/store\.steampowered\.com\/app\/(\d+)/.exec(e.url || '');
+    missing.push({ title: e.title, appid: m ? m[1] : null });
+  }
+  return { known, missing };
+}
+
 /**
  * Les jaquettes manquantes de ces titres, `limit` au plus, une apres l'autre.
- * Rend le registre suivant et ce qui a ete demande.
+ * Un titre, ou { title, appid }. Rend le registre suivant et ce qui a ete demande.
  */
 export async function refreshCovers(covers, titles, { fetch: fetchImpl = fetch, now = Date.now(), country, limit = PER_RUN, timeoutMs } = {}) {
   const vus = new Set();
   const aFaire = [];
-  for (const title of titles || []) {
+  for (const t of titles || []) {
+    const title = typeof t === 'string' ? t : t && t.title;
     const k = normaliseTitle(title);
     if (!k || vus.has(k) || !needsCover(covers, title, now)) continue;
     vus.add(k);
-    aFaire.push([k, String(title).slice(0, 120)]);
+    aFaire.push([k, String(title).slice(0, 120), typeof t === 'string' ? null : t.appid]);
   }
   const out = { ...(covers && typeof covers === 'object' ? covers : {}) };
   let got = 0;
-  for (const [k, title] of aFaire.slice(0, limit)) {
-    const c = await fetchCover(title, { fetch: fetchImpl, now, country, timeoutMs });
+  for (const [k, title, appid] of aFaire.slice(0, limit)) {
+    const c = (appid && await fetchByAppid(appid, { fetch: fetchImpl, now, timeoutMs })) || await fetchCover(title, { fetch: fetchImpl, now, country, timeoutMs });
     if (c) { out[k] = c; got++; }
   }
   const cles = Object.keys(out);
   if (cles.length > MAX_ENTRIES) {
-    cles.sort((a, b) => (out[b].at || 0) - (out[a].at || 0));
+    // Les « introuvables » sortent d'abord : une image trouvee ne se perd pas.
+    cles.sort((a, b) => Boolean(out[a].none) - Boolean(out[b].none) || (out[b].at || 0) - (out[a].at || 0));
     for (const k of cles.slice(MAX_ENTRIES)) delete out[k];
   }
   return { covers: out, asked: Math.min(aFaire.length, limit), got };
