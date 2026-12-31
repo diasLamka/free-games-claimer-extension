@@ -63,7 +63,7 @@ test('l\'option est coupee par defaut, et seul un vrai « true » ajoute Steam',
     assert.ok(!claimableStoresFor({ steamAutoClaim: presque }).includes(STORES.STEAM), `accepte a tort : ${JSON.stringify(presque)}`);
   }
 
-  const on = { ...DEFAULT_SETTINGS, steamAutoClaim: true };
+  const on = { ...DEFAULT_SETTINGS, steamAutoClaim: true, gogAutoClaim: true };
   assert.deepEqual(claimableStoresFor(on), [...CLAIMABLE_STORES, STORES.STEAM]);
   assert.ok(activeSourcesFor(on).includes('steam'), 'l\'option garde la source qui donne le paquet');
   assert.ok(!CLAIMABLE_STORES.includes(STORES.STEAM), 'la liste de base ne bouge pas');

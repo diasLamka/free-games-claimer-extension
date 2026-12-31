@@ -1838,6 +1838,18 @@
   "steamAutoCancel": {
     "message": "Cancel"
   },
+  "gogAutoLabel": {
+    "message": "GOG too"
+  },
+  "gogAutoHint": {
+    "message": "Off by default: GOG's agreement forbids it"
+  },
+  "gogAutoWarn": {
+    "message": "The GOG User Agreement forbids automation software, bots and scripts that interact with its services. GOG may restrict the account. The risk is yours."
+  },
+  "supportLink": {
+    "message": "Support the project"
+  },
   "storeSteamAuto": {
     "message": "automatic, at your own risk"
   },

@@ -1,7 +1,7 @@
 {
-  "fichier": "reference-v2.153.7.js",
-  "sha256": "42ACA3639B81819B96E082987FE229B99BC2CEDD4979A0926C7E13689CBED44F",
-  "octets": 343600,
-  "version": "2.153.7",
-  "motif": "Image des cartes Luna (2.153.7)"
+  "fichier": "reference-v2.158.0.js",
+  "sha256": "7A0075359DC91B92D63C0A5B5BA7C3BB4C2A87CF32A9A38742D6951A219CD807",
+  "octets": 343987,
+  "version": "2.158.0",
+  "motif": "GOG sur option : la page GOG reste a l'utilisateur quand c'est coupe"
 }

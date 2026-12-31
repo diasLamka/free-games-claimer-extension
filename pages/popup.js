@@ -29,7 +29,8 @@ import { installLinkLocalizer } from '../watch/localizer.js';
 import { claimsMade, tally, mainStore, exportFileName, alreadyYours } from '../watch/tally.js';
 import { band24h, isTrustworthy } from '../watch/schedule/prediction.js';
 import { claimableStoresFor } from '../watch/sources/index.js';
-import { DEFAULT_SETTINGS } from '../watch/storage.js';
+import { DEFAULT_SETTINGS, normaliseSettings } from '../watch/storage.js';
+import { SUPPORT_URL } from '../lib/support.js';
 
 import { HOW, byMonth, claimedGames, claimedLine, gameKey } from '../watch/claimed.js';
 import { ACQUIRED, KEY_LIBRARY, ownedTitles, ownedKeys } from '../watch/library.js';
@@ -2709,7 +2710,7 @@ function renderStores(all, behaviour) {
     const steamAuto = store.id === STORES.STEAM && behaviour.steamAutoClaim === true;
     const state = !on ? t('storeOff')
       : steamAuto ? t('storeSteamAuto')
-      : !store.claim ? t('storeDetectOnly')
+      : !store.claim || (store.id === STORES.GOG && behaviour.gogAutoClaim !== true) ? t('storeDetectOnly')
       : autoOff ? t('storeAutoOff')
       : remaining ? t('storePaused', readableDelay(remaining))
       : claimed ? t('storeReadyCount', String(claimed))
@@ -3355,6 +3356,7 @@ function renderFilters(all, behaviour) {
   renderTasteRules(filters);
   document.getElementById('autonomous').checked = behaviour.autonomousClaim !== false;
   document.getElementById('steam-auto').checked = behaviour.steamAutoClaim === true;
+  document.getElementById('gog-auto').checked = behaviour.gogAutoClaim === true;
   document.getElementById('mobile-auto').checked = behaviour.mobileAutoClaim === true;
 
   // Showing what a setting does BEFORE the slider moves beats letting someone
@@ -3480,7 +3482,7 @@ async function render() {
 
   ui = { ...DEFAULT_UI, ...get(all, KEY_UI, {}) };
   applyFolds();
-  behaviourCache = { ...DEFAULT_BEHAVIOUR, ...get(all, KEY_SETTINGS, {}) };
+  behaviourCache = normaliseSettings(get(all, KEY_SETTINGS, {}));
   ratesCache = get(all, KEY_RATES, null);
 
   /* Le parcours d'accueil (2.129.0) : un utilisateur qui a deja des jeux n'est pas accueilli, une
@@ -3606,7 +3608,7 @@ async function writeUi(patch = {}) {
 
 async function writeBehaviour(patch) {
   const frais = get(await api.storage.local.get(KEY_SETTINGS), KEY_SETTINGS, {});
-  const next = { ...DEFAULT_BEHAVIOUR, ...frais, ...patch, updatedAt: Date.now() };
+  const next = { ...normaliseSettings(frais), ...patch, updatedAt: Date.now() };
   await setValue(KEY_SETTINGS, next);
 
   /* Settings only, and only when asked. Codes and the claimed-games list
@@ -3817,6 +3819,29 @@ document.getElementById('mobile-auto').addEventListener('change', async (e) => {
     : { mobileAutoClaim: false });
   if (on) { await withWorking(requestCycle, { immediate: true }); await load(); }
 });
+
+/* GOG (2.158.0) : la meme demande que Steam. Le reglage et la cle du moteur changent ensemble. */
+async function setGogAuto(on) {
+  await setValue('FGC_gog_auto_mode', on);
+  await writeBehaviour({ gogAutoClaim: on });
+}
+document.getElementById('gog-auto').addEventListener('change', (e) => {
+  const on = e.target.checked;
+  document.getElementById('gog-warn').hidden = !on;
+  if (on) e.target.checked = false;
+  else setGogAuto(false);
+});
+document.getElementById('gog-accept').addEventListener('click', async () => {
+  document.getElementById('gog-warn').hidden = true;
+  await setGogAuto(true);
+  await withWorking(requestCycle, { immediate: true });
+  await load();
+});
+document.getElementById('gog-cancel').addEventListener('click', () => { document.getElementById('gog-warn').hidden = true; });
+
+// Le lien de soutien : absent tant qu'aucune page de don n'existe (lib/support.js).
+document.getElementById('open-support').hidden = !SUPPORT_URL;
+document.getElementById('open-support').addEventListener('click', () => { if (SUPPORT_URL) openTab(SUPPORT_URL); });
 
 document.getElementById('steam-auto').addEventListener('change', (e) => {
   const warn = document.getElementById('steam-warn');

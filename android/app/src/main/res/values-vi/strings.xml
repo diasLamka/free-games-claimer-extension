@@ -252,6 +252,11 @@
     <string name="notif_code_title">Có một mã đang chờ bạn</string>
     <string name="notif_code_text">%1$s (%2$s): mở ứng dụng để đổi mã.</string>
     <string name="about_line">Ứng dụng %1$s · bộ máy nhận của tiện ích v%2$s</string>
+    <string name="set_gog">GOG (tùy chọn)</string>
+    <string name="set_gog_hint">Tắt theo mặc định: điều khoản của GOG cấm việc này</string>
+    <string name="gog_warning_title">Tự động nhận trên GOG?</string>
+    <string name="gog_warning_text">Thỏa thuận của GOG cấm phần mềm tự động, bot và tập lệnh tương tác với dịch vụ của họ. GOG có thể hạn chế tài khoản. Bạn tự chịu rủi ro.</string>
+    <string name="support_link">Ủng hộ dự án</string>
     <string name="steam_warning_title">Tự động nhận trên Steam?</string>
     <string name="steam_warning_text">Thỏa thuận thuê bao Steam (4.C) cấm script và bot, và Valve có thể hạn chế tài khoản mà không báo trước. Rủi ro do bạn chịu.</string>
     <string name="steam_warning_ok">Tôi chấp nhận rủi ro</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Thẻ phong cách trò chơi với góc cắt, giống tiện ích.\n• Hình ảnh lấp đầy khung mà không bị cắt.\n• Mỗi trò chơi đã nhận cho biết thời điểm và thiết bị nhận.</string>
+    <string name="whats_new_text">• Với cài đặt mới, GOG không còn được nhận tự động: điều khoản của họ cấm. Cài đặt hiện tại của bạn không đổi.</string>
     <string name="got_on">Đã nhận ngày %1$s</string>
     <string name="got_by_pc_on">PC đã nhận ngày %1$s</string>
     <string name="got_seen_on">Đã là của bạn, thấy ngày %1$s</string>

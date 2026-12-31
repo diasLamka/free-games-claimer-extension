@@ -252,6 +252,11 @@
     <string name="notif_code_title">Um código espera por você</string>
     <string name="notif_code_text">%1$s (%2$s): abra o app para resgatá-lo.</string>
     <string name="about_line">App %1$s · motor de resgate da extensão v%2$s</string>
+    <string name="set_gog">GOG (opção)</string>
+    <string name="set_gog_hint">Desligado por padrão: os termos da GOG proíbem</string>
+    <string name="gog_warning_title">Resgatar na GOG automaticamente?</string>
+    <string name="gog_warning_text">Os termos da GOG proíbem software de automação, bots e scripts que interajam com seus serviços. A GOG pode restringir a conta. O risco é seu.</string>
+    <string name="support_link">Apoiar o projeto</string>
     <string name="steam_warning_title">Resgatar na Steam automaticamente?</string>
     <string name="steam_warning_text">O Contrato de Assinante da Steam (4.C) proíbe scripts e bots, e a Valve pode restringir a conta sem aviso. O risco é seu.</string>
     <string name="steam_warning_ok">Eu assumo o risco</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">Atualizado para %1$s</string>
     <string name="notif_update_done_text">O app está atualizado.</string>
     <string name="whats_new">O que há de novo?</string>
-    <string name="whats_new_text">• Cartões em estilo de jogo com cantos cortados, como na extensão.\n• A imagem preenche a moldura sem ser cortada.\n• Cada jogo resgatado diz quando e por qual aparelho.</string>
+    <string name="whats_new_text">• Em novas instalações, a GOG não é mais resgatada sozinha: os termos proíbem. Seu ajuste atual não muda.</string>
     <string name="got_on">Resgatado em %1$s</string>
     <string name="got_by_pc_on">Resgatado pelo PC em %1$s</string>
     <string name="got_seen_on">Já é seu, visto em %1$s</string>

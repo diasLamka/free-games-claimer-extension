@@ -252,6 +252,11 @@
     <string name="notif_code_title">Czeka na ciebie kod</string>
     <string name="notif_code_text">%1$s (%2$s): otwórz aplikację, aby go zrealizować.</string>
     <string name="about_line">Aplikacja %1$s · silnik odbierania rozszerzenia v%2$s</string>
+    <string name="set_gog">GOG (opcja)</string>
+    <string name="set_gog_hint">Domyślnie wyłączone: zabrania tego umowa GOG</string>
+    <string name="gog_warning_title">Odbierać na GOG automatycznie?</string>
+    <string name="gog_warning_text">Umowa GOG zabrania oprogramowania automatyzującego, botów i skryptów działających na jego usługach. GOG może ograniczyć konto. Ryzyko ponosi użytkownik.</string>
+    <string name="support_link">Wesprzyj projekt</string>
     <string name="steam_warning_title">Odbierać na Steam automatycznie?</string>
     <string name="steam_warning_text">Umowa subskrybenta Steam (4.C) zabrania skryptów i botów, a Valve może ograniczyć konto bez ostrzeżenia. Ryzyko jest po Twojej stronie.</string>
     <string name="steam_warning_ok">Biorę ryzyko na siebie</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">Zaktualizowano do %1$s</string>
     <string name="notif_update_done_text">Aplikacja jest aktualna.</string>
     <string name="whats_new">Co nowego?</string>
-    <string name="whats_new_text">• Karty w stylu gry ze ściętymi rogami, jak w rozszerzeniu.\n• Obraz wypełnia ramkę bez przycinania.\n• Każda odebrana gra pokazuje, kiedy i przez które urządzenie.</string>
+    <string name="whats_new_text">• W nowych instalacjach GOG nie jest już odbierany automatycznie: zabrania tego umowa. Twoje ustawienie się nie zmienia.</string>
     <string name="got_on">Odebrano: %1$s</string>
     <string name="got_by_pc_on">Odebrane przez komputer: %1$s</string>
     <string name="got_seen_on">Już Twoje, zauważono: %1$s</string>

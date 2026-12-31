@@ -64,6 +64,7 @@ import io.github.diaslamka.freegames.BuildConfig
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Download
 import io.github.diaslamka.freegames.R
+import io.github.diaslamka.freegames.data.Support
 import io.github.diaslamka.freegames.data.Accounts
 import io.github.diaslamka.freegames.data.AppUpdate
 import io.github.diaslamka.freegames.data.RollCall
@@ -123,6 +124,7 @@ fun SettingsScreen(
     val s = state.settings
     val shareScope = rememberCoroutineScope()
     var steamWarning by remember { mutableStateOf(false) }
+    var gogWarning by remember { mutableStateOf(false) }
     var clearConfirm by remember { mutableStateOf(false) }
     var backgroundInfo by remember { mutableStateOf(false) }
     var lastChanceInfo by remember { mutableStateOf(false) }
@@ -180,7 +182,9 @@ fun SettingsScreen(
                     Toggle(Stores.label(Stores.EPIC), null, s.claimEpic) { v -> onSettings { it.copy(claimEpic = v) } }
                     // Les activer les montre aussi : sans la section, il n'y aurait rien a prendre.
                     Toggle(stringResource(R.string.set_claim_mobile), stringResource(R.string.set_claim_mobile_hint), s.claimMobile) { v -> onSettings { it.copy(claimMobile = v, showMobile = it.showMobile || v) } }
-                    Toggle(Stores.label(Stores.GOG), null, s.claimGog) { v -> onSettings { it.copy(claimGog = v) } }
+                    Toggle(stringResource(R.string.set_gog), stringResource(R.string.set_gog_hint), s.claimGog) { v ->
+                        if (v) gogWarning = true else onSettings { it.copy(claimGog = false) }
+                    }
                     Toggle(stringResource(R.string.set_amazon), null, s.claimAmazon) { v -> onSettings { it.copy(claimAmazon = v) } }
                     Toggle(stringResource(R.string.set_steam), stringResource(R.string.set_steam_hint), s.claimSteam) { v ->
                         if (v) steamWarning = true else onSettings { it.copy(claimSteam = false) }
@@ -329,6 +333,17 @@ fun SettingsScreen(
                         Text("> " + stringResource(id), style = MaterialTheme.typography.bodySmall, color = Color.Black)
                     }
                     UpdateGroup(s, onSettings)
+                    if (Support.URL.isNotEmpty()) {
+                        val context = LocalContext.current
+                        BrutButton(stringResource(R.string.support_link), {
+                            runCatching {
+                                context.startActivity(
+                                    android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(Support.URL))
+                                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+                                )
+                            }
+                        }, primary = false)
+                    }
                 }
                     },
     )
@@ -385,6 +400,17 @@ fun SettingsScreen(
         }
     }
 
+    if (gogWarning) {
+        BrutDialog(
+            onDismissRequest = { gogWarning = false },
+            title = { Text(stringResource(R.string.gog_warning_title)) },
+            text = { Text(stringResource(R.string.gog_warning_text)) },
+            confirmButton = {
+                TextButton(onClick = { gogWarning = false; onSettings { it.copy(claimGog = true) } }) { Text(stringResource(R.string.steam_warning_ok)) }
+            },
+            dismissButton = { TextButton(onClick = { gogWarning = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
     if (steamWarning) {
         BrutDialog(
             onDismissRequest = { steamWarning = false },

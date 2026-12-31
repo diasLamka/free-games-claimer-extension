@@ -252,6 +252,11 @@
     <string name="notif_code_title">有一个代码等你兑换</string>
     <string name="notif_code_text">%1$s（%2$s）：打开应用进行兑换。</string>
     <string name="about_line">应用 %1$s · 扩展 v%2$s 的领取引擎</string>
+    <string name="set_gog">GOG（选项）</string>
+    <string name="set_gog_hint">默认关闭：GOG 的协议禁止这样做</string>
+    <string name="gog_warning_title">在 GOG 上自动领取？</string>
+    <string name="gog_warning_text">GOG 用户协议禁止与其服务交互的自动化软件、机器人和脚本。GOG 可能会限制账户。风险由您自行承担。</string>
+    <string name="support_link">支持本项目</string>
     <string name="steam_warning_title">在 Steam 上自动领取？</string>
     <string name="steam_warning_text">Steam 订户协议（4.C）禁止脚本和机器人，Valve 可能不经通知就限制账号。风险由你自己承担。</string>
     <string name="steam_warning_ok">我承担风险</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">已更新到 %1$s</string>
     <string name="notif_update_done_text">应用已是最新版本。</string>
     <string name="whats_new">有什么新内容？</string>
-    <string name="whats_new_text">• 与扩展一致的游戏风格切角卡片。\n• 图片完整填满边框，不再被裁切。\n• 每款已领取的游戏都会显示领取时间和设备。</string>
+    <string name="whats_new_text">• 新安装时不再自动领取 GOG 游戏：其协议禁止这样做。你当前的设置不变。</string>
     <string name="got_on">于 %1$s 领取</string>
     <string name="got_by_pc_on">电脑于 %1$s 领取</string>
     <string name="got_seen_on">已归你所有，%1$s 发现</string>

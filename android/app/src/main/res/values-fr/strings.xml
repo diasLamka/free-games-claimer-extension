@@ -252,6 +252,11 @@
     <string name="notif_code_title">Un code t\'attend</string>
     <string name="notif_code_text">%1$s (%2$s) : ouvre l\'appli pour l\'échanger.</string>
     <string name="about_line">Appli %1$s · moteur de récupération de l\'extension v%2$s</string>
+    <string name="set_gog">GOG (option)</string>
+    <string name="set_gog_hint">Coupé par défaut : les conditions de GOG l\'interdisent</string>
+    <string name="gog_warning_title">Récupérer sur GOG automatiquement ?</string>
+    <string name="gog_warning_text">Les conditions de GOG interdisent les logiciels d\'automatisation, robots et scripts qui agissent sur ses services. GOG peut restreindre le compte. Le risque est le tien.</string>
+    <string name="support_link">Soutenir le projet</string>
     <string name="steam_warning_title">Récupérer sur Steam automatiquement ?</string>
     <string name="steam_warning_text">Le contrat d\'abonné Steam (4.C) interdit scripts et robots, et Valve peut restreindre le compte sans préavis. Le risque est le tien.</string>
     <string name="steam_warning_ok">Je prends le risque</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">Mise à jour %1$s installée</string>
     <string name="notif_update_done_text">L’appli est à jour.</string>
     <string name="whats_new">Quoi de neuf ?</string>
-    <string name="whats_new_text">• Des cartes au style jeu, coins coupés, comme dans l’extension.\n• L’image remplit son cadre sans être coupée.\n• Chaque jeu récupéré dit quand il l’a été, et par quel appareil.</string>
+    <string name="whats_new_text">• Sur une nouvelle installation, GOG n’est plus récupéré tout seul : ses conditions l’interdisent. Ton réglage actuel ne change pas.</string>
     <string name="got_on">Récupéré le %1$s</string>
     <string name="got_by_pc_on">Récupéré par le PC le %1$s</string>
     <string name="got_seen_on">Déjà à toi, vu le %1$s</string>

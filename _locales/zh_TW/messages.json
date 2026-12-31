@@ -1838,6 +1838,18 @@
   "steamAutoCancel": {
     "message": "取消"
   },
+  "gogAutoLabel": {
+    "message": "GOG 也自動領取"
+  },
+  "gogAutoHint": {
+    "message": "預設關閉：GOG 的協議禁止這樣做"
+  },
+  "gogAutoWarn": {
+    "message": "GOG 使用者協議禁止與其服務互動的自動化軟體、機器人和指令碼。GOG 可能會限制帳號。風險由您自行承擔。"
+  },
+  "supportLink": {
+    "message": "支持本專案"
+  },
   "storeSteamAuto": {
     "message": "自動，風險自負"
   },

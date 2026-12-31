@@ -1838,6 +1838,18 @@
   "steamAutoCancel": {
     "message": "İptal"
   },
+  "gogAutoLabel": {
+    "message": "GOG da"
+  },
+  "gogAutoHint": {
+    "message": "Varsayılan olarak kapalı: GOG koşulları bunu yasaklıyor"
+  },
+  "gogAutoWarn": {
+    "message": "GOG kullanıcı sözleşmesi, hizmetleriyle etkileşen otomasyon yazılımlarını, botları ve betikleri yasaklar. GOG hesabı kısıtlayabilir. Risk size aittir."
+  },
+  "supportLink": {
+    "message": "Projeyi destekle"
+  },
   "storeSteamAuto": {
     "message": "otomatik, riski size ait"
   },

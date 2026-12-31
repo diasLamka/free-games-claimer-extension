@@ -4,6 +4,13 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.158.0 et appli 1.71.0 -- 2026-12-31
+
+- **GOG sur option** : sur une installation neuve, les jeux GOG sont annonces mais plus pris tout seuls, parce que les conditions de GOG interdisent l'automatisation. Une installation d'avant garde son reglage. Coupe, le moteur ne clique plus rien non plus sur les pages GOG visitees a la main.
+- **Page d'accueil** refaite, en anglais puis en francais, avec des images ; l'ancienne est dans `docs/fonctionnement.md`. Fiches des magasins et politique de confidentialite a jour.
+- **Licence GPL-3.0** pour tout le depot.
+- **Soutenir le projet** : la place d'un lien de don, cachee tant que la page n'existe pas.
+
 ## Extension 2.157.0 -- 2026-12-31
 
 - **Les logos des magasins** remplacent leurs noms sur les cartes, les listes et les filtres. Les memes dessins que dans l'appli. Fab, IndieGala et Fanatical, sans logo libre, gardent leur nom.

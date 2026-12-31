@@ -9,10 +9,10 @@ Free Games Auto-Claimer
 
 ## Short description
 
-Limit: 132 characters. Current length: 108.
+Limit: 132 characters. Current length: 106.
 
 ```
-Spots free game giveaways on Epic, GOG, Amazon Luna and Steam, and adds them to your account while you do something else.
+Spots free game giveaways on Epic, GOG, Amazon Luna and Steam, and claims them for you where you allow it.
 ```
 
 ## Category
@@ -26,14 +26,15 @@ Free games on Epic Games Store, GOG and Amazon Luna appear on a schedule, stay
 up for a few days, and are gone. Missing one costs nothing but happens every
 time you are away for a week.
 
-This extension watches for them and claims them for you.
+This extension watches for them, and claims them for you where you allow it.
 
 WHAT IT DOES
 
 - Checks Epic Games Store, GOG, Amazon Luna and Steam for games that are free
   to keep, not merely free to play for a weekend.
-- Claims them on its own, in a small window that closes by itself. You can
-  turn this off and keep notifications only.
+- Claims Epic Games Store and Amazon Luna games on its own, in a small window
+  that closes by itself. You can turn this off and keep notifications only.
+- Shows GOG and Steam games, one click away.
 - Collects Amazon Luna redemption codes and tells you how many days each one
   has left before it expires.
 - Gathers what Steam, GOG and Epic say you already own into a single page, so
@@ -45,14 +46,13 @@ WHAT IT DOES NOT DO
 
 - No account, no sign-up, no server of ours. Everything stays in your browser.
 - No telemetry. No install identifier, no crash reports, no usage statistics.
-- It never reads your library on its own initiative. That happens on a click,
-  and only towards the store concerned. Only the sign-in check runs by itself
-  (adjustable): it keeps nothing but "signed in / not".
+- It asks a store which games you already own only to avoid claiming twice and
+  to fill your collection. The answer stays in your browser.
 - It never works around a captcha or a rate limit. A security challenge hands
   control back to you and raises the tab.
-- Steam claiming is off by default and stays off until you turn it on, because
-  the Steam Subscriber Agreement forbids scripted interaction. The extension
-  shows you the offer and puts it one click away. The click is yours.
+- GOG and Steam claiming is off by default and stays off until you turn it on,
+  because their agreements forbid automation. The extension shows you the offer
+  and puts it one click away. The click is yours.
 
 PRIVACY
 
@@ -60,30 +60,30 @@ Everything lives in your browser's local storage: the offer catalogue, your
 settings, your history, your pending codes. Nothing is encrypted by the
 extension and nothing is sent to us, because there is no us to send it to.
 
-One setting can copy pending codes into your browser's synced storage. It is
-off by default, and it is the only thing that can ever leave the machine.
+The extension asks the stores and a few public services for the list of free
+games, ratings and covers. Phone alerts, sync between your computers and price
+watching are off by default. The privacy policy lists every service contacted.
 
 OPEN SOURCE
 
-The engine is generated from 34 readable modules, and the build is verified
+Free software under the GPL-3.0 licence. The engine is generated from readable
+modules, and the build is verified
 byte for byte on every commit. The published archives are reproducible: build
 the same tag and you get the same SHA256.
+
+Not affiliated with Epic Games, GOG, Amazon or Valve.
 ```
 
 ## Support and homepage
 
-- Homepage: `<A REMPLIR : URL du depot>`
-- Support: `<A REMPLIR : URL des issues du depot>`
-- Privacy policy: `<A REMPLIR : URL publique de store/privacy.md>`
+- Homepage: https://github.com/diasLamka/free-games-claimer-extension
+- Support: https://github.com/diasLamka/free-games-claimer-extension/issues
+- Privacy policy: https://github.com/diasLamka/free-games-claimer-extension/blob/main/store/privacy.md
 
-## Screenshots to take
+## Screenshots
 
-Neither store accepts a listing without them, and nothing in this repository
-produces them.
+1280x800, invented games only, in `docs/images/`:
 
-1. The popup, Games tab, with a few offers listed.
-2. The popup, Codes tab, showing a Luna code and its remaining days.
-3. The My Collection page.
-4. The watch journal.
-5. The dashboard: the popup opened full size in a tab (right-click the icon,
-   then Options), games, codes, watch and settings side by side.
+1. `overview-en.png`
+2. `history-en.png`
+3. `dashboard-en.png`

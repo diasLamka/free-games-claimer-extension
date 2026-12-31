@@ -31,7 +31,7 @@ class RecoveryTest {
         keepable: Boolean? = null, source: String = "epic-api", end: Long? = now + 48 * hour,
     ) = Offer(key = "$store:$id", source = source, store = store, storeId = id, title = title, url = url, keepable = keepable, end = end)
 
-    private fun state(vararg offers: Offer, attempts: Map<String, Attempt> = emptyMap(), settings: Settings = Settings(), library: Map<String, LibraryEntry> = emptyMap(), deja: Map<String, Long> = emptyMap()) =
+    private fun state(vararg offers: Offer, attempts: Map<String, Attempt> = emptyMap(), settings: Settings = Settings(claimGog = true), library: Map<String, LibraryEntry> = emptyMap(), deja: Map<String, Long> = emptyMap()) =
         AppState(offers = offers.associateBy { it.key }, attempts = attempts, settings = settings, library = library, deja = deja)
 
     private fun keys(items: List<Recovery.Item>) = items.map { it.offer.key }

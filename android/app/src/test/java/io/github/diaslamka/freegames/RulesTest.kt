@@ -86,7 +86,7 @@ class RulesTest {
     fun anAskedOfferWaitsADayAndIsGivenUpAfterFiveTries() {
         val o = offer(Stores.GOG, "hades", "Hades", end = now + 500 * 24 * 3_600_000L)
         val asked = Rules.afterVerdict(null, Verdicts.TEACH, "x", now)
-        val s = AppState(offers = mapOf(o.key to o), attempts = mapOf(o.key to asked))
+        val s = AppState(settings = Settings(claimGog = true), offers = mapOf(o.key to o), attempts = mapOf(o.key to asked))
         assertTrue("pas avant la fin de la journee", Rules.pending(s, now + 3_600_000L).isEmpty())
         assertEquals(1, Rules.pending(s, now + Verdicts.ASK_WAIT_MS).size)
         assertEquals("un clic sur la carte passe outre", 1, Rules.pending(s, now + 3_600_000L, force = setOf(o.key)).size)
@@ -111,7 +111,7 @@ class RulesTest {
         assertNull(second.nextAt)
         assertEquals(Verdicts.MAX_ATTEMPTS, second.count)
         val o = offer(Stores.GOG, "hades", "Hades", end = now + 500 * 24 * 3_600_000L)
-        val s = AppState(offers = mapOf(o.key to o), attempts = mapOf(o.key to second))
+        val s = AppState(settings = Settings(claimGog = true), offers = mapOf(o.key to o), attempts = mapOf(o.key to second))
         assertTrue(Rules.pending(s, now + 10 * 24 * 3_600_000L).isEmpty())
         assertEquals("« Recuperer » la rouvre", 1, Rules.pending(s, now + 10 * 24 * 3_600_000L, force = setOf(o.key)).size)
 
@@ -151,7 +151,7 @@ class RulesTest {
     @Test
     fun aFamilyMemberDoesNotInheritTheMainAccountsOwnedGames() {
         val hades = offer(Stores.GOG, "hades", "Hades")
-        val s = AppState(offers = mapOf(hades.key to hades), deja = Rules.remember(emptyMap(), hades, now))
+        val s = AppState(settings = Settings(claimGog = true), offers = mapOf(hades.key to hades), deja = Rules.remember(emptyMap(), hades, now))
         assertTrue(Rules.pending(s, now).isEmpty())
         val member = io.github.diaslamka.freegames.model.Member(id = "m", name = "Léo", createdAt = now)
         assertEquals(1, Rules.pending(io.github.diaslamka.freegames.data.Family.view(s, member), now).size)
@@ -221,7 +221,7 @@ class RulesTest {
         for (v in listOf(Verdicts.CODE_PENDING, Verdicts.CODE_COPIED)) {
             val a = Rules.afterVerdict(null, v, null, now)
             assertEquals("ce n'est pas un echec", 0, a.count)
-            val s = AppState(offers = mapOf(o.key to o), attempts = mapOf(o.key to a))
+            val s = AppState(settings = Settings(claimGog = true), offers = mapOf(o.key to o), attempts = mapOf(o.key to a))
             assertTrue(Rules.pending(s, now + 30 * 86_400_000L / 30).isEmpty())
             assertEquals("le geste manuel passe", 1, Rules.pending(s, now, force = setOf(o.key)).size)
         }

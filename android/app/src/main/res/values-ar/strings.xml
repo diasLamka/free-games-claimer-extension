@@ -252,6 +252,11 @@
     <string name="notif_code_title">رمز في انتظارك</string>
     <string name="notif_code_text">%1$s (%2$s): افتح التطبيق لاستبداله.</string>
     <string name="about_line">التطبيق %1$s · محرك الاستلام من الإضافة v%2$s</string>
+    <string name="set_gog">GOG (اختياري)</string>
+    <string name="set_gog_hint">متوقف افتراضياً: شروط GOG تمنع ذلك</string>
+    <string name="gog_warning_title">الاستلام على GOG تلقائياً؟</string>
+    <string name="gog_warning_text">تحظر اتفاقية GOG برامج الأتمتة والبوتات والنصوص البرمجية التي تتفاعل مع خدماتها. وقد تقيّد GOG الحساب. أنت من يتحمل المخاطرة.</string>
+    <string name="support_link">ادعم المشروع</string>
     <string name="steam_warning_title">الاستلام على Steam تلقائياً؟</string>
     <string name="steam_warning_text">تمنع اتفاقية اشتراك Steam (4.C) السكربتات والبوتات، وقد تقيّد Valve الحساب دون إشعار. المخاطرة عليك.</string>
     <string name="steam_warning_ok">أتحمل المخاطرة</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">تم التحديث إلى %1$s</string>
     <string name="notif_update_done_text">التطبيق محدّث.</string>
     <string name="whats_new">ما الجديد؟</string>
-    <string name="whats_new_text">• بطاقات بأسلوب الألعاب بزوايا مقصوصة كما في الإضافة.\n• تملأ الصورة إطارها دون اقتصاص.\n• كل لعبة مستلمة تذكر متى وبأي جهاز استُلمت.</string>
+    <string name="whats_new_text">• في التثبيتات الجديدة لا يتم الاستلام من GOG تلقائياً: شروطه تمنع ذلك. إعدادك الحالي لا يتغير.</string>
     <string name="got_on">تم الاستلام في %1$s</string>
     <string name="got_by_pc_on">استلمها الحاسوب في %1$s</string>
     <string name="got_seen_on">لك بالفعل، شوهدت في %1$s</string>

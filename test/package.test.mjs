@@ -106,8 +106,9 @@ test('rien de l\'atelier ne part : ni source du moteur, ni build, ni test', () =
   assert.deepEqual(atelier, [], 'aucun fichier d\'atelier');
 });
 
-test('ni la documentation, ni le manifeste npm', () => {
+test('la licence voyage avec les deux archives, et le reste de la documentation non', () => {
   const noms = nomsDansLeZip('chrome');
+  assert.ok(noms.has('LICENSE') && nomsDansLeZip('firefox').has('LICENSE'));
 
   for (const hors of ['README.md', 'CHANGELOG.md', 'ROADMAP.md', 'SECURITY.md',
     'package.json', '.gitattributes', 'icons/icon.svg']) {

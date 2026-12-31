@@ -1,8 +1,8 @@
 # Publier l'extension
 
-> **Pas de publication prevue** (decision du 2026-09-26, voir la table « Hors
-> perimetre » de `ROADMAP.md`). Ce dossier reste pour memoire ; l'extension
-> s'installe depuis le dossier du depot.
+> **Publication prevue** (decision du 2026-12-31, qui remplace celle du
+> 2026-09-26). Tout est pret ici ; la creation des comptes et l'envoi final
+> restent a l'auteur.
 
 Ce dossier porte ce qu'un magasin d'extensions demande et que le code ne
 contient pas : une fiche, une justification par permission, une politique de
@@ -28,17 +28,10 @@ deux archives sur une release GitHub.
 
 ## Ce qui reste a faire a la main
 
-Trois choses, et aucune ne peut etre automatisee sans risque.
+Les captures (`docs/images/`, 1280x800, jeux inventes) et les adresses des
+fiches sont pretes. Reste une chose.
 
-**1. Les captures d'ecran.** Les deux magasins en exigent. Rien dans ce depot
-n'en produit : il faut ouvrir le popup, la page Ma collection et le journal,
-et capturer. Chrome demande du 1280x800 ou du 640x400.
-
-**2. L'adresse de contact.** `listing-en.md` et `listing-fr.md` portent un
-`<A REMPLIR>` la ou le magasin exige une adresse joignable. Personne d'autre
-que vous ne peut la choisir.
-
-**3. La soumission elle-meme.** Elle passe par un compte developpeur, des
+**La soumission elle-meme.** Elle passe par un compte developpeur, des
 frais uniques cote Chrome, et une relecture humaine de plusieurs jours. Le
 workflow s'arrete volontairement avant : automatiser l'envoi sans relire ce
 qui part fait publier une erreur plus vite, pas mieux.
@@ -55,6 +48,7 @@ ensuite, dans l'onglet « Confidentialite » :
   `listing-en.md` ;
 - une **justification par permission** : c'est `permissions.md`, a recopier
   champ par champ ;
+- l'**adresse de la politique de confidentialite** : `privacy.md` sur GitHub ;
 - une **declaration d'usage des donnees**. Les trois cases a cocher sont
   « non » : aucune donnee n'est vendue, aucune n'est utilisee a une fin
   etrangere a l'objectif annonce, aucune n'evalue la solvabilite. Voir
@@ -71,7 +65,7 @@ passer par ce magasin plutot que par une archive distribuee a la main.
 
 **Un point propre a AMO, a ne pas decouvrir pendant la relecture.** Le moteur
 livre, `content/free-games-claimer.js`, est **genere** : il est produit par
-concatenation des 34 modules de `src/core`. AMO exige la source et les
+concatenation des modules de `src/core`. AMO exige la source et les
 instructions de construction de tout code genere. Le formulaire « Source
 code » attend donc une archive du depot et ces trois lignes :
 

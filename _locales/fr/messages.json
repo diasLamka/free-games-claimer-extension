@@ -1838,6 +1838,18 @@
   "steamAutoCancel": {
     "message": "Annuler"
   },
+  "gogAutoLabel": {
+    "message": "GOG aussi"
+  },
+  "gogAutoHint": {
+    "message": "Coupé par défaut : les conditions de GOG l'interdisent"
+  },
+  "gogAutoWarn": {
+    "message": "Les conditions de GOG interdisent les logiciels d'automatisation, robots et scripts qui agissent sur ses services. GOG peut restreindre le compte. Le risque est pour vous."
+  },
+  "supportLink": {
+    "message": "Soutenir le projet"
+  },
   "storeSteamAuto": {
     "message": "automatique, à vos risques"
   },

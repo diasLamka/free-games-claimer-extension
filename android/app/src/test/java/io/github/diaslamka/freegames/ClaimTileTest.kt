@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Intent
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.diaslamka.freegames.model.Settings
 import io.github.diaslamka.freegames.model.AppState
 import io.github.diaslamka.freegames.model.Offer
 import io.github.diaslamka.freegames.model.Stores
@@ -28,7 +29,7 @@ class ClaimTileTest {
             end = end, firstSeen = now - h, lastSeen = now,
         )
 
-    private fun state(vararg o: Offer) = AppState(offers = o.associateBy { it.key })
+    private fun state(vararg o: Offer) = AppState(offers = o.associateBy { it.key }, settings = Settings(claimGog = true))
 
     @Test
     fun withNothingFreeTheTileCountsNothing() {

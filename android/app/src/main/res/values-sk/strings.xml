@@ -252,6 +252,11 @@
     <string name="notif_code_title">Čaká na teba kód</string>
     <string name="notif_code_text">%1$s (%2$s): otvor aplikáciu a uplatni ho.</string>
     <string name="about_line">Aplikácia %1$s · získavací engine rozšírenia v%2$s</string>
+    <string name="set_gog">GOG (voliteľné)</string>
+    <string name="set_gog_hint">Predvolene vypnuté: podmienky GOG to zakazujú</string>
+    <string name="gog_warning_title">Získavať na GOG automaticky?</string>
+    <string name="gog_warning_text">Podmienky GOG zakazujú automatizačný softvér, boty a skripty, ktoré pôsobia na jeho služby. GOG môže účet obmedziť. Riziko je na vás.</string>
+    <string name="support_link">Podporiť projekt</string>
     <string name="steam_warning_title">Získavať na Steame automaticky?</string>
     <string name="steam_warning_text">Predplatiteľská zmluva Steamu (4.C) zakazuje skripty a botov a Valve môže účet obmedziť bez upozornenia. Riziko je na vás.</string>
     <string name="steam_warning_ok">Beriem riziko</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">Aktualizované na %1$s</string>
     <string name="notif_update_done_text">Aplikácia je aktuálna.</string>
     <string name="whats_new">Čo je nové?</string>
-    <string name="whats_new_text">• Karty v hernom štýle so zrezanými rohmi, ako v rozšírení.\n• Obrázok vyplní rám bez orezania.\n• Každá získaná hra ukazuje, kedy a ktorým zariadením.</string>
+    <string name="whats_new_text">• Pri novej inštalácii sa GOG už nezískava sám: jeho podmienky to zakazujú. Tvoje nastavenie sa nemení.</string>
     <string name="got_on">Získané %1$s</string>
     <string name="got_by_pc_on">Získané počítačom %1$s</string>
     <string name="got_seen_on">Už vaša, videné %1$s</string>

@@ -1838,6 +1838,18 @@
   "steamAutoCancel": {
     "message": "Cancelar"
   },
+  "gogAutoLabel": {
+    "message": "GOG também"
+  },
+  "gogAutoHint": {
+    "message": "Desligado por padrão: os termos da GOG proíbem"
+  },
+  "gogAutoWarn": {
+    "message": "Os termos da GOG proíbem software de automação, bots e scripts que interajam com seus serviços. A GOG pode restringir a conta. O risco é seu."
+  },
+  "supportLink": {
+    "message": "Apoiar o projeto"
+  },
   "storeSteamAuto": {
     "message": "automático, por sua conta e risco"
   },

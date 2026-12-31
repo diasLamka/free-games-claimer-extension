@@ -22,6 +22,7 @@
     'FGC_kill_switch',
     'FGC_auto_state',
     'FGC_epic_auto_mode',
+    'FGC_gog_auto_mode',
     'FGC_luna_auto_mode',
     'FGC_luna_claim_dlc',
     // Pays et langue de la boutique : lus de facon SYNCHRONE pour construire

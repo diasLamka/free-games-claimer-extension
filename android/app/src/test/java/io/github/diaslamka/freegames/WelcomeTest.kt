@@ -28,7 +28,7 @@ class WelcomeTest {
     private fun etat(
         library: Map<String, LibraryEntry> = emptyMap(),
         comptes: Map<String, String> = emptyMap(),
-        settings: Settings = Settings(),
+        settings: Settings = Settings(claimGog = true),
     ) = AppState(library = library, accounts = comptes.mapValues { AccountState(status = it.value, checkedAt = now) }, settings = settings)
 
     @Test
@@ -64,8 +64,9 @@ class WelcomeTest {
 
     @Test
     fun theStoresAskedAreThoseTheAppClaims() {
-        assertEquals(listOf(Stores.EPIC, Stores.GOG, Stores.AMAZON), Welcome.stores(Settings()))
-        assertEquals(listOf(Stores.EPIC, Stores.GOG, Stores.AMAZON, Stores.STEAM), Welcome.stores(Settings(claimSteam = true)))
+        assertEquals(listOf(Stores.EPIC, Stores.AMAZON), Welcome.stores(Settings()))
+        assertEquals(listOf(Stores.EPIC, Stores.GOG, Stores.AMAZON), Welcome.stores(Settings(claimGog = true)))
+        assertEquals(listOf(Stores.EPIC, Stores.GOG, Stores.AMAZON, Stores.STEAM), Welcome.stores(Settings(claimGog = true, claimSteam = true)))
         assertEquals(listOf(Stores.EPIC), Welcome.stores(Settings(claimGog = false, claimAmazon = false)))
     }
 

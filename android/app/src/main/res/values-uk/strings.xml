@@ -252,6 +252,11 @@
     <string name="notif_code_title">На вас чекає код</string>
     <string name="notif_code_text">%1$s (%2$s): відкрийте застосунок, щоб активувати.</string>
     <string name="about_line">Застосунок %1$s · рушій забирання розширення v%2$s</string>
+    <string name="set_gog">GOG (за бажанням)</string>
+    <string name="set_gog_hint">Типово вимкнено: це забороняють умови GOG</string>
+    <string name="gog_warning_title">Забирати в GOG автоматично?</string>
+    <string name="gog_warning_text">Угода GOG забороняє програми автоматизації, ботів і скрипти, що взаємодіють з його сервісами. GOG може обмежити обліковий запис. Ризик на вас.</string>
+    <string name="support_link">Підтримати проєкт</string>
     <string name="steam_warning_title">Забирати в Steam автоматично?</string>
     <string name="steam_warning_text">Передплатна угода Steam (4.C) забороняє скрипти й ботів, і Valve може обмежити обліковий запис без попередження. Ризик на вас.</string>
     <string name="steam_warning_ok">Беру ризик на себе</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">Оновлено до %1$s</string>
     <string name="notif_update_done_text">Застосунок оновлено.</string>
     <string name="whats_new">Що нового?</string>
-    <string name="whats_new_text">• Картки в ігровому стилі зі зрізаними кутами, як у розширенні.\n• Зображення заповнює рамку без обрізання.\n• Кожна забрана гра показує, коли і яким пристроєм.</string>
+    <string name="whats_new_text">• У нових установках GOG більше не забирається сам: це забороняють його умови. Ваше налаштування не змінюється.</string>
     <string name="got_on">Забрано %1$s</string>
     <string name="got_by_pc_on">Забрано ПК %1$s</string>
     <string name="got_seen_on">Уже ваша, помічено %1$s</string>

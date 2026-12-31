@@ -1838,6 +1838,18 @@
   "steamAutoCancel": {
     "message": "Hủy"
   },
+  "gogAutoLabel": {
+    "message": "Cả GOG"
+  },
+  "gogAutoHint": {
+    "message": "Tắt theo mặc định: điều khoản của GOG cấm việc này"
+  },
+  "gogAutoWarn": {
+    "message": "Thỏa thuận của GOG cấm phần mềm tự động, bot và tập lệnh tương tác với dịch vụ của họ. GOG có thể hạn chế tài khoản. Bạn tự chịu rủi ro."
+  },
+  "supportLink": {
+    "message": "Ủng hộ dự án"
+  },
   "storeSteamAuto": {
     "message": "tự động, tự chịu rủi ro"
   },

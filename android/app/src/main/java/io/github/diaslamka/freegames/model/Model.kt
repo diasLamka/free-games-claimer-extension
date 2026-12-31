@@ -286,7 +286,8 @@ data class Settings(
     val claimEpic: Boolean = true,
     /** Prendre aussi la version Android offerte par Epic (1.66.0). */
     val claimMobile: Boolean = false,
-    val claimGog: Boolean = true,
+    /** Coupe sur une installation neuve depuis la 1.71.0 : les conditions de GOG interdisent l'automatisation. L'etat ecrit tous ses champs, donc un telephone deja installe garde son choix. */
+    val claimGog: Boolean = false,
     val claimAmazon: Boolean = true,
     val claimSteam: Boolean = false,
     /** Recuperer aussi ecran eteint, sans ouvrir l'appli (1.2.0). Coupe par defaut. */

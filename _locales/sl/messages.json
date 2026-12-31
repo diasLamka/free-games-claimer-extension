@@ -1838,6 +1838,18 @@
   "steamAutoCancel": {
     "message": "Prekliči"
   },
+  "gogAutoLabel": {
+    "message": "Tudi GOG"
+  },
+  "gogAutoHint": {
+    "message": "Privzeto izklopljeno: pogoji GOG to prepovedujejo"
+  },
+  "gogAutoWarn": {
+    "message": "Pogoji GOG prepovedujejo programe za avtomatizacijo, bote in skripte, ki delujejo na njegovih storitvah. GOG lahko omeji račun. Tveganje je vaše."
+  },
+  "supportLink": {
+    "message": "Podpri projekt"
+  },
   "storeSteamAuto": {
     "message": "samodejno, na lastno odgovornost"
   },

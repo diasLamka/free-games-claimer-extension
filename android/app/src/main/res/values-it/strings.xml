@@ -252,6 +252,11 @@
     <string name="notif_code_title">Un codice ti aspetta</string>
     <string name="notif_code_text">%1$s (%2$s): apri l\'app per riscattarlo.</string>
     <string name="about_line">App %1$s · motore di riscatto dell\'estensione v%2$s</string>
+    <string name="set_gog">GOG (opzione)</string>
+    <string name="set_gog_hint">Disattivato di default: le condizioni di GOG lo vietano</string>
+    <string name="gog_warning_title">Riscattare su GOG automaticamente?</string>
+    <string name="gog_warning_text">Le condizioni di GOG vietano software di automazione, bot e script che agiscono sui suoi servizi. GOG può limitare l’account. Il rischio è a carico dell’utente.</string>
+    <string name="support_link">Sostieni il progetto</string>
     <string name="steam_warning_title">Riscattare su Steam automaticamente?</string>
     <string name="steam_warning_text">Il Contratto di abbonamento Steam (4.C) vieta script e bot, e Valve può limitare l\'account senza preavviso. Il rischio è tuo.</string>
     <string name="steam_warning_ok">Mi prendo il rischio</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">Aggiornata alla %1$s</string>
     <string name="notif_update_done_text">L’app è aggiornata.</string>
     <string name="whats_new">Novità?</string>
-    <string name="whats_new_text">• Schede in stile gioco con angoli tagliati, come nell’estensione.\n• L’immagine riempie la cornice senza essere tagliata.\n• Ogni gioco riscattato dice quando e da quale dispositivo.</string>
+    <string name="whats_new_text">• Nelle nuove installazioni GOG non viene più riscattato da solo: le sue condizioni lo vietano. La tua impostazione non cambia.</string>
     <string name="got_on">Riscattato il %1$s</string>
     <string name="got_by_pc_on">Riscattato dal PC il %1$s</string>
     <string name="got_seen_on">Già tuo, visto il %1$s</string>

@@ -221,6 +221,12 @@ export const DEFAULT_SETTINGS = Object.freeze({
    * avertissement explicite. Voir watch/steam-claim.js.
    */
   steamAutoClaim: false,
+  /**
+   * Recuperer aussi sur GOG. COUPE par defaut depuis la 2.158.0 : ses conditions
+   * interdisent les logiciels d'automatisation. Une installation d'avant garde ce
+   * qu'elle faisait (normaliseSettings) ; le moteur, lui, lit FGC_gog_auto_mode.
+   */
+  gogAutoClaim: false,
   /** Prendre aussi la version Android offerte par Epic (2.149.0). */
   mobileAutoClaim: false,
 
@@ -378,6 +384,11 @@ export function normaliseSettings(raw) {
   if (raw && raw.alertMode === undefined && settings.notifyMode === 'off') {
     settings.alertMode = 'off';
   }
+
+  /* GOG etait recupere d'office jusqu'a la 2.157.0. Des reglages deja enregistres
+     sans ce champ viennent de la : les couper serait changer d'avis a la place de
+     l'utilisateur. */
+  if (raw && raw.gogAutoClaim === undefined && Object.keys(raw).length) settings.gogAutoClaim = true;
 
   /* Une source livree APRES coup doit s'activer chez ceux qui ont deja des
      reglages enregistres -- sans quoi elle ne tournerait que sur les nouvelles

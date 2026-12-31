@@ -1838,6 +1838,18 @@
   "steamAutoCancel": {
     "message": "Anuluj"
   },
+  "gogAutoLabel": {
+    "message": "Także GOG"
+  },
+  "gogAutoHint": {
+    "message": "Domyślnie wyłączone: zabrania tego umowa GOG"
+  },
+  "gogAutoWarn": {
+    "message": "Umowa GOG zabrania oprogramowania automatyzującego, botów i skryptów działających na jego usługach. GOG może ograniczyć konto. Ryzyko ponosi użytkownik."
+  },
+  "supportLink": {
+    "message": "Wesprzyj projekt"
+  },
   "storeSteamAuto": {
     "message": "automatycznie, na własne ryzyko"
   },

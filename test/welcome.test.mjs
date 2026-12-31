@@ -41,16 +41,16 @@ test('un parcours ferme ne revient pas', () => {
 });
 
 test('les magasins demandes sont ceux qu\'on reclame pour ces reglages', () => {
-  const sans = welcome({ ui: {}, behaviour: {} }).steps[0];
+  const sans = welcome({ ui: {}, behaviour: { gogAutoClaim: true } }).steps[0];
   assert.deepEqual(sans.rows.map((r) => r.store).sort(), ['epic', 'gog']);
-  const avec = welcome({ ui: {}, behaviour: { steamAutoClaim: true } }).steps[0];
+  const avec = welcome({ ui: {}, behaviour: { steamAutoClaim: true, gogAutoClaim: true } }).steps[0];
   assert.deepEqual(avec.rows.map((r) => r.store).sort(), ['epic', 'gog', 'steam']);
   const suivis = welcome({ ui: {}, behaviour: { watchedStores: ['epic'] } }).steps[0];
   assert.deepEqual(suivis.rows.map((r) => r.store), ['epic'], 'un magasin qu\'on ne suit pas n\'est pas demande');
 });
 
 test('connecte = au moins une session mesuree ok et aucune deconnectee', () => {
-  const etape = (sessions) => welcome({ ui: {}, behaviour: {}, sessions }).steps[0];
+  const etape = (sessions) => welcome({ ui: {}, behaviour: { gogAutoClaim: true }, sessions }).steps[0];
   assert.equal(etape({}).done, false, 'jamais mesure : pas fait');
   assert.equal(etape({ epic: session(SESSION.UNKNOWN), gog: session(SESSION.UNKNOWN) }).done, false, 'inconnu n\'est pas connecte');
   assert.equal(etape({ epic: session(SESSION.OK), gog: session(SESSION.UNKNOWN) }).done, true);

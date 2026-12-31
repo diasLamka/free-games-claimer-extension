@@ -1762,6 +1762,18 @@
           <span class="toggle-label"><span data-i18n="mobileAutoLabel"></span><small data-i18n="mobileAutoHint"></small></span>
         </label>
         <label class="toggle">
+          <input type="checkbox" id="gog-auto">
+          <span class="switch"></span>
+          <span class="toggle-label"><span data-i18n="gogAutoLabel"></span><small data-i18n="gogAutoHint"></small></span>
+        </label>
+        <div class="risk" id="gog-warn" role="alertdialog" aria-labelledby="gog-warn-text" hidden>
+          <p id="gog-warn-text" data-i18n="gogAutoWarn"></p>
+          <div class="risk-actions">
+            <button class="primary" id="gog-cancel" data-i18n="steamAutoCancel"></button>
+            <button id="gog-accept" data-i18n="steamAutoAccept"></button>
+          </div>
+        </div>
+        <label class="toggle">
           <input type="checkbox" id="steam-auto">
           <span class="switch"></span>
           <span class="toggle-label"><span data-i18n="steamAutoLabel"></span><small data-i18n="steamAutoHint"></small></span>
@@ -2255,6 +2267,7 @@
   </div>
 
   <footer>
+    <button class="btn-sm" id="open-support" data-i18n="supportLink" hidden></button>
     <span class="grow"></span>
     <button class="btn-sm" id="open-collection" data-i18n="openCollection"></button>
     <button class="btn-sm" id="open-history" data-i18n="openHistory"></button>

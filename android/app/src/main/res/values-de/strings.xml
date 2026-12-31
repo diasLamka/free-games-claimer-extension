@@ -252,6 +252,11 @@
     <string name="notif_code_title">Ein Code wartet auf dich</string>
     <string name="notif_code_text">%1$s (%2$s): Öffne die App, um ihn einzulösen.</string>
     <string name="about_line">App %1$s · Hol-Engine der Erweiterung v%2$s</string>
+    <string name="set_gog">GOG (Option)</string>
+    <string name="set_gog_hint">Standardmäßig aus: Die GOG-Bedingungen verbieten es</string>
+    <string name="gog_warning_title">Automatisch auf GOG holen?</string>
+    <string name="gog_warning_text">Die GOG-Nutzungsvereinbarung verbietet Automatisierungssoftware, Bots und Skripte, die auf ihre Dienste einwirken. GOG kann das Konto einschränken. Das Risiko trägst du.</string>
+    <string name="support_link">Projekt unterstützen</string>
     <string name="steam_warning_title">Automatisch auf Steam holen?</string>
     <string name="steam_warning_text">Der Steam-Abonnementvertrag (4.C) verbietet Skripte und Bots, Valve kann das Konto ohne Vorwarnung einschränken. Das Risiko trägst du.</string>
     <string name="steam_warning_ok">Ich trage das Risiko</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">Auf %1$s aktualisiert</string>
     <string name="notif_update_done_text">Die App ist aktuell.</string>
     <string name="whats_new">Was ist neu?</string>
-    <string name="whats_new_text">• Karten im Spielstil mit abgeschnittenen Ecken, wie in der Erweiterung.\n• Das Bild füllt seinen Rahmen, ohne beschnitten zu werden.\n• Jedes geholte Spiel zeigt, wann und von welchem Gerät es geholt wurde.</string>
+    <string name="whats_new_text">• Bei neuen Installationen wird GOG nicht mehr automatisch geholt: Die Bedingungen verbieten es. Deine Einstellung bleibt gleich.</string>
     <string name="got_on">Geholt am %1$s</string>
     <string name="got_by_pc_on">Vom PC geholt am %1$s</string>
     <string name="got_seen_on">Gehört dir schon, gesehen am %1$s</string>

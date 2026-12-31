@@ -252,6 +252,11 @@
     <string name="notif_code_title">Bir kod seni bekliyor</string>
     <string name="notif_code_text">%1$s (%2$s): kullanmak için uygulamayı aç.</string>
     <string name="about_line">Uygulama %1$s · eklentinin alma motoru v%2$s</string>
+    <string name="set_gog">GOG (seçenek)</string>
+    <string name="set_gog_hint">Varsayılan olarak kapalı: GOG koşulları bunu yasaklıyor</string>
+    <string name="gog_warning_title">GOG\'da otomatik alınsın mı?</string>
+    <string name="gog_warning_text">GOG kullanıcı sözleşmesi, hizmetleriyle etkileşen otomasyon yazılımlarını, botları ve betikleri yasaklar. GOG hesabı kısıtlayabilir. Risk size aittir.</string>
+    <string name="support_link">Projeyi destekle</string>
     <string name="steam_warning_title">Steam\'de otomatik alınsın mı?</string>
     <string name="steam_warning_text">Steam Abone Sözleşmesi (4.C) betikleri ve botları yasaklar ve Valve hesabı önceden haber vermeden kısıtlayabilir. Risk size aittir.</string>
     <string name="steam_warning_ok">Riski alıyorum</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">%1$s sürümüne güncellendi</string>
     <string name="notif_update_done_text">Uygulama güncel.</string>
     <string name="whats_new">Neler yeni?</string>
-    <string name="whats_new_text">• Eklentideki gibi köşeleri kesik, oyun tarzı kartlar.\n• Resim kırpılmadan çerçevesini doldurur.\n• Alınan her oyun ne zaman ve hangi cihazla alındığını söyler.</string>
+    <string name="whats_new_text">• Yeni kurulumlarda GOG artık kendiliğinden alınmaz: koşulları bunu yasaklar. Mevcut ayarın değişmez.</string>
     <string name="got_on">Alındı: %1$s</string>
     <string name="got_by_pc_on">PC tarafından alındı: %1$s</string>
     <string name="got_seen_on">Zaten sizin, görüldü: %1$s</string>

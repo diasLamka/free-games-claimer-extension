@@ -13,10 +13,10 @@ Free Games Auto-Claimer
 
 ## Description courte
 
-Limite : 132 caractères. Longueur actuelle : 118.
+Limite : 132 caractères. Longueur actuelle : 111.
 
 ```
-Repère les jeux offerts sur Epic, GOG, Amazon Luna et Steam, et les ajoute à votre compte pendant que vous faites autre chose.
+Repère les jeux offerts sur Epic, GOG, Amazon Luna et Steam, et les récupère pour vous là où vous le permettez.
 ```
 
 ## Catégorie
@@ -30,15 +30,18 @@ Les jeux offerts sur Epic Games Store, GOG et Amazon Luna paraissent à heure
 à peu près fixe, restent quelques jours, puis disparaissent. En rater un ne
 coûte rien, mais cela arrive à chaque semaine d'absence.
 
-Cette extension les guette et les récupère à votre place.
+Cette extension les guette, et les récupère à votre place là où vous le
+permettez.
 
 CE QU'ELLE FAIT
 
 - Elle surveille Epic Games Store, GOG, Amazon Luna et Steam, et ne retient
   que ce qui est offert POUR DE BON, pas ce qui est jouable gratuitement un
   week-end.
-- Elle récupère toute seule, dans une petite fenêtre qui se referme d'
-  elle-même. Vous pouvez couper cela et ne garder que les notifications.
+- Elle récupère toute seule les jeux d'Epic Games Store et d'Amazon Luna, dans
+  une petite fenêtre qui se referme d'elle-même. Vous pouvez couper cela et ne
+  garder que les notifications.
+- Elle montre les jeux de GOG et de Steam, à un clic.
 - Elle recueille les codes de rachat Amazon Luna et vous dit combien de jours
   il reste à chacun avant expiration.
 - Elle rassemble sur une seule page ce que Steam, GOG et Epic disent que vous
@@ -53,15 +56,14 @@ CE QU'ELLE NE FAIT PAS
   reste dans votre navigateur.
 - Aucune télémétrie. Pas d'identifiant d'installation, pas de rapport
   d'erreur, pas de statistique d'usage.
-- Elle ne lit jamais votre bibliothèque de sa propre initiative. Cela se fait
-  sur un clic, et uniquement vers le magasin concerné. Seule la vérification
-  de connexion part seule (réglable) : elle ne garde que « connecté / non ».
+- Elle ne demande à un magasin quels jeux vous avez déjà que pour ne pas les
+  prendre deux fois et remplir votre collection. La réponse reste dans votre
+  navigateur.
 - Elle ne contourne jamais un captcha ni une limite de débit. Un défi de
   sécurité vous rend la main et remonte l'onglet.
-- La récupération sur Steam est coupée par défaut et le reste tant que vous
-  ne l'activez pas, parce que le contrat d'abonnement Steam interdit les
-  scripts. L'extension vous montre l'offre et la met à un clic. Le clic est
-  le vôtre.
+- La récupération sur GOG et Steam est coupée par défaut et le reste tant que
+  vous ne l'activez pas, parce que leurs contrats interdisent l'automatisation.
+  L'extension vous montre l'offre et la met à un clic. Le clic est le vôtre.
 
 VOS DONNÉES
 
@@ -70,19 +72,23 @@ offres, vos réglages, votre historique, vos codes en attente. Rien n'est
 chiffré par l'extension, et rien ne nous est envoyé, puisqu'il n'y a personne
 à qui l'envoyer.
 
-Un réglage peut recopier les codes en attente dans le stockage synchronisé de
-votre navigateur. Il est coupé par défaut, et c'est la seule chose qui puisse
-quitter la machine.
+L'extension demande aux magasins et à quelques services publics la liste des
+jeux offerts, les notes et les jaquettes. Les alertes sur téléphone, la synchro
+entre ordinateurs et le suivi des prix sont coupés par défaut. La politique de
+confidentialité cite chaque service contacté.
 
 CODE OUVERT
 
-Le moteur est engendré à partir de 34 modules lisibles, et la reconstruction
+Logiciel libre sous licence GPL-3.0. Le moteur est engendré à partir de
+modules lisibles, et la reconstruction
 est vérifiée au bit près à chaque commit. Les archives publiées sont
 reproductibles : reconstruisez le même tag, vous obtenez la même empreinte.
+
+Sans lien avec Epic Games, GOG, Amazon ou Valve.
 ```
 
 ## Assistance et page d'accueil
 
-- Page d'accueil : `<A REMPLIR : URL du dépôt>`
-- Assistance : `<A REMPLIR : URL des issues du dépôt>`
-- Politique de confidentialité : `<A REMPLIR : URL publique de store/privacy.md>`
+- Page d'accueil : https://github.com/diasLamka/free-games-claimer-extension
+- Assistance : https://github.com/diasLamka/free-games-claimer-extension/issues
+- Politique de confidentialité : https://github.com/diasLamka/free-games-claimer-extension/blob/main/store/privacy.md#politique-de-confidentialité

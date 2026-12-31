@@ -252,6 +252,11 @@
     <string name="notif_code_title">Te espera un código</string>
     <string name="notif_code_text">%1$s (%2$s): abre la app para canjearlo.</string>
     <string name="about_line">App %1$s · motor de la extensión v%2$s</string>
+    <string name="set_gog">GOG (opción)</string>
+    <string name="set_gog_hint">Desactivado de forma predeterminada: las condiciones de GOG lo prohíben</string>
+    <string name="gog_warning_title">¿Conseguir en GOG automáticamente?</string>
+    <string name="gog_warning_text">Las condiciones de GOG prohíben el software de automatización, los bots y los scripts que actúan sobre sus servicios. GOG puede restringir la cuenta. El riesgo es tuyo.</string>
+    <string name="support_link">Apoyar el proyecto</string>
     <string name="steam_warning_title">¿Conseguir en Steam automáticamente?</string>
     <string name="steam_warning_text">El acuerdo de suscriptor de Steam (4.C) prohíbe scripts y bots, y Valve puede restringir la cuenta sin aviso. El riesgo es tuyo.</string>
     <string name="steam_warning_ok">Asumo el riesgo</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">Actualizada a %1$s</string>
     <string name="notif_update_done_text">La app está al día.</string>
     <string name="whats_new">¿Qué hay de nuevo?</string>
-    <string name="whats_new_text">• Tarjetas con estilo de juego y esquinas cortadas, como en la extensión.\n• La imagen llena su marco sin recortarse.\n• Cada juego conseguido dice cuándo y con qué dispositivo.</string>
+    <string name="whats_new_text">• En instalaciones nuevas, GOG ya no se consigue solo: sus condiciones lo prohíben. Tu ajuste actual no cambia.</string>
     <string name="got_on">Conseguido el %1$s</string>
     <string name="got_by_pc_on">Conseguido por la PC el %1$s</string>
     <string name="got_seen_on">Ya es tuyo, visto el %1$s</string>

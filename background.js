@@ -1539,7 +1539,19 @@ api.runtime.onStartup.addListener(() => {
 });
 
 // Une mise a jour efface les alarmes : 'update' compte autant que 'install'.
-api.runtime.onInstalled.addListener(() => planifier('installation'));
+api.runtime.onInstalled.addListener((d) => {
+  planifier('installation');
+  settleGog(d && d.reason).catch((e) => record('warn', 'reglage GOG non pose', e));
+});
+
+/* GOG sur option (2.158.0). Le choix est ECRIT, une fois : coupe sur une installation neuve, garde sur une mise a jour --
+   meme chez qui n'a jamais ouvert les reglages. La seconde cle est celle que le moteur lit dans la page. */
+async function settleGog(reason) {
+  if (reason !== 'install' && reason !== 'update') return;
+  const raw = (await readKeys(api, KEYS.SETTINGS))[KEYS.SETTINGS] || {};
+  const on = typeof raw.gogAutoClaim === 'boolean' ? raw.gogAutoClaim : reason === 'update';
+  await write(api, { [KEYS.SETTINGS]: { ...raw, gogAutoClaim: on }, FGC_gog_auto_mode: on });
+}
 
 /* La langue choisie dans les reglages (Apparence -> Langue).
  *

@@ -1838,6 +1838,18 @@
   "steamAutoCancel": {
     "message": "Zrušiť"
   },
+  "gogAutoLabel": {
+    "message": "Aj GOG"
+  },
+  "gogAutoHint": {
+    "message": "Predvolene vypnuté: podmienky GOG to zakazujú"
+  },
+  "gogAutoWarn": {
+    "message": "Podmienky GOG zakazujú automatizačný softvér, boty a skripty, ktoré pôsobia na jeho služby. GOG môže účet obmedziť. Riziko je na vás."
+  },
+  "supportLink": {
+    "message": "Podporiť projekt"
+  },
   "storeSteamAuto": {
     "message": "automaticky, na vlastné riziko"
   },

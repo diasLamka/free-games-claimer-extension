@@ -20,8 +20,8 @@ const H = 3600000;
 /* ------------------------------------------------------------ quoi tester */
 
 test('les magasins testes sont ceux que l\'extension reclame, parmi ceux suivis', () => {
-  assert.deepEqual(storesToTest(DEFAULT_SETTINGS), ['epic', 'gog', 'amazon'], 'Steam coupe par defaut : rien a tester');
-  assert.deepEqual(storesToTest({ ...DEFAULT_SETTINGS, steamAutoClaim: true }), ['epic', 'gog', 'amazon', 'steam']);
+  assert.deepEqual(storesToTest(DEFAULT_SETTINGS), ['epic', 'amazon'], 'GOG et Steam coupes par defaut : rien a tester');
+  assert.deepEqual(storesToTest({ ...DEFAULT_SETTINGS, steamAutoClaim: true, gogAutoClaim: true }), ['epic', 'gog', 'amazon', 'steam']);
   assert.deepEqual(storesToTest({ ...DEFAULT_SETTINGS, watchedStores: ['epic', 'steam'] }), ['epic']);
 });
 

@@ -292,7 +292,7 @@ test('tout reclamer avec un magasin choisi ne touche pas aux autres', async () =
   const { chrome } = fakeChrome();
   const epic = offre('a');
   const gog = offre('g', { source: 'gog', store: STORES.GOG, catalogKey: 'gog:g', url: 'https://www.gog.com/game/g' });
-  await chrome.storage.local.set({ 'veille:offres': cat(epic, gog) });
+  await chrome.storage.local.set({ 'veille:offres': cat(epic, gog), 'veille:reglages': { gogAutoClaim: true } });
   const ouverts = [];
   await claimAllNow({
     chrome, now: T, claimableStores: SUPPORTES, onlyStore: STORES.GOG,
@@ -306,7 +306,7 @@ test('apres une session perdue, les autres offres du magasin attendent et le mag
   const { chrome } = fakeChrome();
   const epics = ['a', 'b', 'c'].map((id) => offre(id, { end: T + 3600000 }));
   const gog = offre('g', { source: 'gog', store: STORES.GOG, catalogKey: 'gog:g', url: 'https://www.gog.com/game/g', end: T + 86400000 });
-  await chrome.storage.local.set({ 'veille:offres': cat(...epics, gog) });
+  await chrome.storage.local.set({ 'veille:offres': cat(...epics, gog), 'veille:reglages': { gogAutoClaim: true } });
   const ouverts = [];
   await claimAllNow({
     chrome, now: T, claimableStores: SUPPORTES,

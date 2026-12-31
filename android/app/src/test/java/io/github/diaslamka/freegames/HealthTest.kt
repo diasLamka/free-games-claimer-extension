@@ -4,6 +4,7 @@ import io.github.diaslamka.freegames.data.Accounts
 import io.github.diaslamka.freegames.data.Health
 import io.github.diaslamka.freegames.data.Rules
 import io.github.diaslamka.freegames.data.Verdicts
+import io.github.diaslamka.freegames.model.Settings
 import io.github.diaslamka.freegames.model.AccountState
 import io.github.diaslamka.freegames.model.AppState
 import io.github.diaslamka.freegames.model.Attempt
@@ -30,7 +31,7 @@ class HealthTest {
             url = "https://example.test/$id", end = now + 5 * day, keepable = true)
 
     private fun state(offers: List<Offer>, attempts: Map<String, Attempt> = emptyMap(), library: Map<String, LibraryEntry> = emptyMap()) =
-        AppState(offers = offers.associateBy { it.key }, attempts = attempts, library = library)
+        AppState(settings = Settings(claimGog = true), offers = offers.associateBy { it.key }, attempts = attempts, library = library)
 
     private fun line(s: AppState, store: String) = Health.overview(s, now).lines.single { it.store == store }
 

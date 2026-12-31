@@ -1838,6 +1838,18 @@
   "steamAutoCancel": {
     "message": "إلغاء"
   },
+  "gogAutoLabel": {
+    "message": "GOG أيضاً"
+  },
+  "gogAutoHint": {
+    "message": "متوقف افتراضياً: شروط GOG تمنع ذلك"
+  },
+  "gogAutoWarn": {
+    "message": "تحظر اتفاقية GOG برامج الأتمتة والبوتات والنصوص البرمجية التي تتفاعل مع خدماتها. وقد تقيّد GOG الحساب. أنت من يتحمل المخاطرة."
+  },
+  "supportLink": {
+    "message": "ادعم المشروع"
+  },
   "storeSteamAuto": {
     "message": "تلقائي، على مسؤوليتك"
   },

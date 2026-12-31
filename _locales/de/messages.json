@@ -1838,6 +1838,18 @@
   "steamAutoCancel": {
     "message": "Abbrechen"
   },
+  "gogAutoLabel": {
+    "message": "Auch GOG"
+  },
+  "gogAutoHint": {
+    "message": "Standardmäßig aus: Die GOG-Bedingungen verbieten es"
+  },
+  "gogAutoWarn": {
+    "message": "Die GOG-Nutzungsvereinbarung verbietet Automatisierungssoftware, Bots und Skripte, die auf ihre Dienste einwirken. GOG kann das Konto einschränken. Das Risiko liegt bei Ihnen."
+  },
+  "supportLink": {
+    "message": "Projekt unterstützen"
+  },
   "storeSteamAuto": {
     "message": "automatisch, auf eigenes Risiko"
   },

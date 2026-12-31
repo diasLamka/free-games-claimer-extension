@@ -252,6 +252,11 @@
     <string name="notif_code_title">Čaka te koda</string>
     <string name="notif_code_text">%1$s (%2$s): odpri aplikacijo in jo unovči.</string>
     <string name="about_line">Aplikacija %1$s · prevzemni mehanizem razširitve v%2$s</string>
+    <string name="set_gog">GOG (možnost)</string>
+    <string name="set_gog_hint">Privzeto izklopljeno: pogoji GOG to prepovedujejo</string>
+    <string name="gog_warning_title">Samodejno prevzemati na GOG?</string>
+    <string name="gog_warning_text">Pogoji GOG prepovedujejo programe za avtomatizacijo, bote in skripte, ki delujejo na njegovih storitvah. GOG lahko omeji račun. Tveganje je vaše.</string>
+    <string name="support_link">Podpri projekt</string>
     <string name="steam_warning_title">Samodejno prevzemati na Steamu?</string>
     <string name="steam_warning_text">Naročniška pogodba Steama (4.C) prepoveduje skripte in bote, Valve pa lahko račun omeji brez opozorila. Tveganje je vaše.</string>
     <string name="steam_warning_ok">Prevzamem tveganje</string>
@@ -628,7 +633,7 @@
     <string name="notif_update_done">Posodobljeno na %1$s</string>
     <string name="notif_update_done_text">Aplikacija je posodobljena.</string>
     <string name="whats_new">Kaj je novega?</string>
-    <string name="whats_new_text">• Kartice v slogu iger z odrezanimi vogali, kot v razširitvi.\n• Slika zapolni okvir brez obrezovanja.\n• Vsaka prevzeta igra pove, kdaj in s katero napravo.</string>
+    <string name="whats_new_text">• Pri novih namestitvah se GOG ne prevzema več sam: pogoji to prepovedujejo. Tvoja nastavitev se ne spremeni.</string>
     <string name="got_on">Prevzeto %1$s</string>
     <string name="got_by_pc_on">Prevzel računalnik %1$s</string>
     <string name="got_seen_on">Že vaša, opaženo %1$s</string>

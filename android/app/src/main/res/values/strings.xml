@@ -253,6 +253,11 @@
     <string name="notif_code_title">A code is waiting for you</string>
     <string name="notif_code_text">%1$s (%2$s): open the app to redeem it.</string>
     <string name="about_line">App %1$s · claiming engine of extension v%2$s</string>
+    <string name="set_gog">GOG (option)</string>
+    <string name="set_gog_hint">Off by default: GOG\'s agreement forbids it</string>
+    <string name="gog_warning_title">Claim on GOG automatically?</string>
+    <string name="gog_warning_text">The GOG User Agreement forbids automation software, bots and scripts that interact with its services. GOG may restrict the account. The risk is yours.</string>
+    <string name="support_link">Support the project</string>
     <string name="steam_warning_title">Claim on Steam automatically?</string>
     <string name="steam_warning_text">The Steam Subscriber Agreement (4.C) forbids scripts and bots, and Valve may restrict the account without notice. The risk is yours.</string>
     <string name="steam_warning_ok">I take the risk</string>
@@ -629,7 +634,7 @@
     <string name="notif_update_done">Updated to %1$s</string>
     <string name="notif_update_done_text">The app is up to date.</string>
     <string name="whats_new">What’s new?</string>
-    <string name="whats_new_text">• Game-style cards with cut corners, as in the extension.\n• The picture fills its frame without being cropped.\n• Each claimed game says when it was claimed, and by which device.</string>
+    <string name="whats_new_text">• On a new install, GOG is no longer claimed automatically: its agreement forbids it. Your current setting does not change.</string>
     <string name="got_on">Claimed on %1$s</string>
     <string name="got_by_pc_on">Claimed by the PC on %1$s</string>
     <string name="got_seen_on">Already yours, seen on %1$s</string>

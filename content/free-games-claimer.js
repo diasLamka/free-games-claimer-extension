@@ -1,6 +1,6 @@
 /*
  * =============================================================================
- * FREE GAMES AUTO-CLAIMER -- v2.157.0
+ * FREE GAMES AUTO-CLAIMER -- v2.158.0
  * =============================================================================
  * FICHIER GENERE -- ne pas editer a la main.
  *
@@ -5751,6 +5751,12 @@
     var result;
     try {
       if (host.indexOf('epicgames.com') !== -1) result = runEpicGamesModule();
+      else if (host.indexOf('gog.com') !== -1 && !GM_getValue('FGC_gog_auto_mode', true)) {
+        // Coupe dans les reglages (2.158.0) : la page GOG reste a l'utilisateur, sans un clic du moteur.
+        log('GOG', 'info', 'Recuperation GOG coupee dans les reglages.');
+        noteOutcome('failed', 'arret', 'recuperation GOG coupee');
+        return Promise.resolve();
+      }
       else if (host.indexOf('gog.com') !== -1) result = isGogRedeemPage(location.pathname) ? runGogRedeemModule() : runGogModule();
       else if (host.indexOf('luna.amazon.') !== -1 || host.indexOf('gaming.amazon.com') !== -1) result = runAmazonLunaModule();
       else {
