@@ -98,7 +98,7 @@ test('les statuts deviennent des tampons, avec leurs mots en infobulle (2.96.0)'
   const popup = lire('pages/popup.js');
   // Dans le popup, chaque etat a son tampon, son mot, et ses mots exacts en infobulle.
   assert.match(popup, /const STAMP_KEYS = Object\.freeze\(\{ ok: 'stampClaimed', own: 'stampOwned', skip: 'stampSkipped', ko: 'stampFailed', wait: 'stampWaiting' \}\);/);
-  assert.match(popup, /el\('span', `stamp \$\{genre\}`/);
+  assert.match(popup, /el\('span', `stamp \$\{genre\} on-art`/);
   assert.match(popup, /tampon\.title = mots;/);
   const code = popup.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(code, /innerHTML/, 'jamais d\'innerHTML');

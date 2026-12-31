@@ -4,6 +4,12 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.153.8 -- 2026-12-31
+
+- **Tampons sur les images** : « Recupere », « Deja a vous », « Rate »... sont poses sur l'image du jeu, dans les cartes, « Deja recupere » et la page Historique. Les images de ces listes sont plus grandes et entieres.
+- **Page Historique** : ses lignes, empilees par erreur depuis la 2.153.5, sont de nouveau a l'horizontale.
+- **Noms complets** : un nom long, comme ceux des jeux mobiles d'Epic, passe a la ligne au lieu d'etre coupe.
+
 ## Extension 2.153.7 -- 2026-12-31
 
 **Les images des jeux, une bonne fois**

@@ -87,6 +87,7 @@ test('le bloc du total s\'aligne sur les volets des deux cotes, et rien ne sort 
 });
 
 test('la jaquette est un bandeau entier, et les DLC sans jeu de base ont leur section repliee', () => {
+  assert.match(CSS, /\.game:has\(> \.art\) \{ flex-direction: column;/, 'la page Historique garde ses lignes');
   assert.match(CSS, /\.art \{ width: 100%; height: auto;/);
   assert.match(CSS, /\.art > img, \.art > \.letter \{ height: auto; aspect-ratio: auto 16 \/ 9;/, 'jamais recadree');
   assert.equal((CSS.match(/^\.art \{/gm) || []).length, 1, 'aucune regle plus bas ne recoupe l\'image');
@@ -96,4 +97,13 @@ test('la jaquette est un bandeau entier, et les DLC sans jeu de base ont leur se
   assert.match(JS, /const rows = ouvertes\.filter\(\(\{ offer \}\) => !baseGameMissing\(offer, possedes\)\);/);
   assert.match(JS, /id !== 'fold-claimed' && id !== 'fold-nobase'/, 'fermee par defaut');
   assert.ok(HTML.indexOf('id="nobase-section"') > HTML.indexOf('id="free-section"'));
+});
+
+test('le tampon est sur l\'image, survit a une image morte, et le nom du jeu est entier', () => {
+  const histo = readFileSync(new URL('../pages/historique.js', import.meta.url), 'utf8');
+  for (const code of [JS, histo]) {
+    assert.match(code, /vignette\.append\(tampon\);/);
+    assert.match(code, /img\.addEventListener\('error', \(\) => img\.replaceWith\(lettre\(\)\)\);/);
+  }
+  assert.match(CSS, /\.game-title, \.log \.what, \.g-info \.title \{ white-space: normal;/);
 });

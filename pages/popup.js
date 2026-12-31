@@ -1137,9 +1137,13 @@ function gameCard({ key, offer }, ctx) {
   const verdict = ctx.owned.get(offer.normalisedTitle || String(offer.title || '').toLowerCase()) ? null : bargainTag(ctx, offer);
   if (verdict) actions.append(verdict);
 
-  // La ligne compacte ne montre qu'une coche : le detail (« A vous sur Epic depuis... ») est dans l'infobulle.
+  // Deja a vous : le tampon est sur l'image (2.153.8), le detail (« A vous sur Epic depuis... ») dans son infobulle.
   const aVous = meta.querySelector('.own');
-  if (aVous) body.title = aVous.textContent;
+  if (aVous) {
+    const tampon = el('span', 'stamp own on-art', t('stampOwned'));
+    tampon.title = aVous.textContent;
+    art.append(tampon);
+  }
 
   body.append(meta);
   body.append(actions);
@@ -2096,7 +2100,7 @@ function coverTile(src, title) {
   const lettre = () => el('span', 'letter', String(title || '?').trim().charAt(0).toUpperCase() || '?');
   if (!src) { art.append(lettre()); return art; }
   const img = thumb(src);
-  img.addEventListener('error', () => { art.textContent = ''; art.append(lettre()); });
+  img.addEventListener('error', () => img.replaceWith(lettre())); // le tampon pose dessus reste
   art.append(img);
   return art;
 }
@@ -2200,7 +2204,8 @@ function renderLog(all) {
       COVERS_ASKED.add(row.label);
       aDemander.push(row.label);
     }
-    li.append(coverTile(image, row.label));
+    const vignette = coverTile(image, row.label);
+    li.append(vignette);
     /* Pas de date (2.60.0). L'heure notee est celle ou le moteur a CONSTATE
        l'etat sur la page du magasin, pas celle ou le jeu a ete pris : deux
        jeux « deja possedes » vus a la meme visite affichaient la meme heure,
@@ -2219,10 +2224,11 @@ function renderLog(all) {
        lecteurs d'ecran. */
     const mots = key ? t(key) : String(row.status || '');
     const genre = statusKind(row, css);
-    const tampon = el('span', `stamp ${genre}`, t(STAMP_KEYS[genre] || STAMP_KEYS.wait));
+    // Pose sur l'image depuis la 2.153.8 : la ligne garde sa place pour le titre entier.
+    const tampon = el('span', `stamp ${genre} on-art`, t(STAMP_KEYS[genre] || STAMP_KEYS.wait));
     tampon.title = mots;
     tampon.setAttribute('aria-label', mots);
-    li.append(tampon);
+    vignette.append(tampon);
     host.append(li);
   }
   // Le worker cherche, ecrit ; le changement de stockage redessine la liste.

@@ -290,7 +290,8 @@ button.primary:hover:not(:disabled) { background: var(--accent); }
 :root[data-vue="onglet"] .game { margin-inline-start: 0; }
 /* L'image en bandeau, ENTIERE (2.153.5) : le titre dessine dessus se lit. Chaque magasin garde ses proportions
    (Steam plus large qu'Epic) ; 16/9 reserve la place le temps du chargement. */
-.game { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+/* `:has(> .art)` : les lignes de la page Historique sont aussi des `.game`, et restent des lignes. */
+.game:has(> .art) { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
 .game-body { flex: none; padding: 8px 9px; }
 .art { width: 100%; height: auto; border-bottom: 2px dashed #000; }
 .art > img, .art > .letter { height: auto; aspect-ratio: auto 16 / 9; border-radius: 0; background: #FFFFFF; }
@@ -298,12 +299,11 @@ button.primary:hover:not(:disabled) { background: var(--accent); }
 /* Au popup, un jeu deja a vous tient sur une ligne : petite image entiere, titre, echeance. Au survol ou au clavier, ses
    boutons prennent la place des infos, a la meme hauteur. Le tableau de bord, lui, a la place des grandes cartes. */
 :root:not([data-vue="onglet"]) .game.mine { flex-direction: row; align-items: center; }
-:root:not([data-vue="onglet"]) .game.mine .art { width: 104px; align-self: stretch; border-bottom: 0; border-inline-end: 2px dashed #000; display: grid; align-items: center; background: #000; }
+:root:not([data-vue="onglet"]) .game.mine .art { width: 104px; align-self: stretch; border-bottom: 0; border-inline-end: 2px dashed #000; display: grid; align-items: center; background: #FFFFFF; }
 :root:not([data-vue="onglet"]) .game.mine .art::before, :root:not([data-vue="onglet"]) .game.mine .art::after { display: none; }
 :root:not([data-vue="onglet"]) .game.mine .art > .letter { font-size: 9px; padding: 4px; }
 :root:not([data-vue="onglet"]) .game.mine .game-body { flex: 1; padding: 5px 8px; }
 :root:not([data-vue="onglet"]) .game.mine .worth.own { display: none; }
-:root:not([data-vue="onglet"]) .game.mine .game-title::before { content: "\2713\00a0"; }
 :root:not([data-vue="onglet"]) .game.mine .game-meta, :root:not([data-vue="onglet"]) .game.mine .game-actions { min-height: 24px; flex-wrap: nowrap; }
 :root:not([data-vue="onglet"]) .game.mine:not(:hover, :focus-within) .game-actions { display: none; }
 :root:not([data-vue="onglet"]) .game.mine:is(:hover, :focus-within) .game-meta { display: none; }
@@ -807,6 +807,21 @@ header.top #open-dashboard { grid-area: dash; }
 .kind-tag.second-chance { background: var(--accent); color: #000; border-color: #000; }
 /* « Pour vous » : l'inverse de « 2e chance », noir et jaune, pour ne pas se confondre. */
 .kind-tag.for-you { background: #000; color: var(--accent); border-color: #000; }
+
+/* Le tampon SUR l'image (2.153.8), dans un coin et toujours sur fond plein : lisible quelle que soit l'image. */
+.stamp.on-art, .game .stamp.on-art { --s-ink: #000; --s-paper: #FFFFFF; position: absolute; bottom: 9px; inset-inline-end: 12px; margin: 0; z-index: 2; font-size: 12px; padding: 2px 7px; background: #FFFFFF; color: #000; border-color: #000; }
+.stamp.own.on-art, .game .stamp.own.on-art, .stamp.ok.on-art, .game .stamp.ok.on-art { background: var(--accent); }
+.stamp.ko.on-art, .stamp.miss.on-art, .game .stamp.miss.on-art { background: #000; color: #FFFFFF; border-color: #FFFFFF; }
+:root:not([data-vue="onglet"]) .game.mine .stamp.on-art, .log .stamp.on-art, .game .cover .stamp.on-art { bottom: 4px; inset-inline-end: 4px; font-size: 8px; letter-spacing: .04em; padding: 1px 4px; border-width: 2px; border-style: solid; box-shadow: none; }
+
+.g-info .meta { flex-wrap: wrap; }
+/* Les listes d'historique : l'image entiere, assez grande pour porter son tampon. */
+.log .soon-art, .cover { position: relative; width: 104px; height: auto; aspect-ratio: 16 / 9; overflow: visible; background: #000; }
+.log .soon-art .mini, .cover img { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.cover .letter { width: 100%; height: 100%; display: grid; place-items: center; background: #EFEFEF; color: #000; }
+
+/* Le nom du jeu en entier (2.153.8) : « Mark of the Deep (Mobile) » perdait sa fin. Il passe a la ligne. */
+.game-title, .log .what, .g-info .title { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.2; }
 
 /* Le tampon qui tombe sur une carte (pages/tampon.js). */
 .game .stamp.slam { position: absolute; inset-inline-end: 14px; top: 30%; margin: 0; font-size: 15px; background: var(--block); z-index: 1; pointer-events: none; }

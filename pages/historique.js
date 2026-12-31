@@ -100,7 +100,7 @@ function coverTile(src, title) {
   img.alt = '';
   img.loading = 'lazy';
   img.referrerPolicy = 'no-referrer';
-  img.addEventListener('error', () => { box.textContent = ''; box.append(lettre()); });
+  img.addEventListener('error', () => img.replaceWith(lettre())); // le tampon pose dessus reste
   box.append(img);
   return box;
 }
@@ -291,7 +291,8 @@ function render() {
 
       const image = r.image || coverFor(covers, nom);
       if (!image && r.title && !DEMANDEES.has(nom) && needsCover(covers, nom, Date.now())) aDemander.push(nom);
-      li.append(coverTile(image, nom));
+      const vignette = coverTile(image, nom);
+      li.append(vignette);
 
       /* Le titre mene a la fiche quand l'URL a survecu au figement. Sans elle,
          du texte : un lien mort serait pire qu'une absence de lien. */
@@ -324,10 +325,10 @@ function render() {
          offre est passee a cote. */
       const issue = outcomeLabel(r.outcome);
       const mots = cap(issue.text) + (r.verdict ? ` (${r.verdict})` : '');
-      const tampon = el('span', `stamp ${issue.stamp}`, issue.word);
+      const tampon = el('span', `stamp ${issue.stamp} on-art`, issue.word);
       tampon.title = mots;
       tampon.setAttribute('aria-label', mots);
-      li.append(tampon);
+      vignette.append(tampon);
 
       /* Le passeport (2.131.0) : tout ce qu'on sait de CE jeu, a la demande. */
       const passages = r.title ? recurrenceFor(index, r.title, normaliseTitle) : null;
