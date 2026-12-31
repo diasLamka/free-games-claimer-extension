@@ -299,7 +299,7 @@ button.primary:hover:not(:disabled) { background: var(--accent); }
 /* Au popup, un jeu deja a vous tient sur une ligne : petite image entiere, titre, echeance. Au survol ou au clavier, ses
    boutons prennent la place des infos, a la meme hauteur. Le tableau de bord, lui, a la place des grandes cartes. */
 :root:not([data-vue="onglet"]) .game.mine { flex-direction: row; align-items: center; }
-:root:not([data-vue="onglet"]) .game.mine .art { width: 104px; align-self: stretch; border-bottom: 0; border-inline-end: 2px dashed #000; display: grid; align-items: center; background: #FFFFFF; }
+:root:not([data-vue="onglet"]) .game.mine .art { width: 116px; align-self: stretch; border-bottom: 0; border-inline-end: 3px solid #000; display: grid; align-items: center; background: #000; overflow: hidden; }
 :root:not([data-vue="onglet"]) .game.mine .art::before, :root:not([data-vue="onglet"]) .game.mine .art::after { display: none; }
 :root:not([data-vue="onglet"]) .game.mine .art > .letter { font-size: 9px; padding: 4px; }
 :root:not([data-vue="onglet"]) .game.mine .game-body { flex: 1; padding: 5px 8px; }
@@ -842,5 +842,10 @@ header.top #open-dashboard { grid-area: dash; }
 .got-when { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 11px; line-height: 1.3; }
 .got-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; }
 .got-foot .worth { color: inherit; }
-/* Au popup, l'image (104 px, 16/9) est centree dans une ligne plus haute qu'elle : le tampon suit l'image, pas la ligne. */
-:root:not([data-vue="onglet"]) .game.mine .stamp.on-art { bottom: calc(50% - 25px); }
+
+/* Le cadre de l'image toujours plein (2.155.0) : l'image entiere devant, la meme en flou derriere. */
+.art > .fond, .soon-art > .fond { display: none; }
+:root:not([data-vue="onglet"]) .game.mine .art > .fond, .got .soon-art > .fond { display: block; position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; filter: blur(8px) brightness(.8); transform: scale(1.25); }
+:root:not([data-vue="onglet"]) .game.mine .art > img:not(.fond), .got .soon-art > .mini { position: relative; background: transparent; }
+.got .soon-art { overflow: hidden; }
+.got .soon-art > .mini { position: absolute; }

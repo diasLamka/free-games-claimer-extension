@@ -635,10 +635,26 @@ function artwork(offer, secours = null) {
       img.replaceWith(letterTile(offer));
     });
     box.append(img);
+    fillAround(box, img);
   } else {
     box.append(letterTile(offer));
   }
   return box;
+}
+
+/* La meme image, agrandie et floue, derriere l'image entiere (2.155.0) : le cadre est plein sans que rien soit coupe.
+   Posee une fois l'image chargee : elle sort du cache, et une image morte n'en a pas. */
+function fillAround(box, img) {
+  img.addEventListener('load', () => {
+    let fond = box.querySelector('.fond');
+    if (!fond) {
+      fond = el('img', 'fond');
+      fond.alt = '';
+      fond.referrerPolicy = 'no-referrer';
+      box.prepend(fond);
+    }
+    fond.src = img.src;
+  });
 }
 
 function letterTile(offer) {
@@ -646,9 +662,9 @@ function letterTile(offer) {
   return el('div', 'letter', displayTitle(offer.title) || '?');
 }
 
-function thumb(src) {
+function thumb(src, largeur = 160) {
   const img = el('img', 'mini');
-  img.src = sizedImage(src, 160);
+  img.src = sizedImage(src, largeur);
   img.alt = '';
   img.loading = 'lazy';
   img.referrerPolicy = 'no-referrer';
@@ -2092,7 +2108,8 @@ function coverTile(src, title) {
   const art = el('span', 'soon-art');
   const lettre = () => el('span', 'letter', String(title || '?').trim().charAt(0).toUpperCase() || '?');
   if (!src) { art.append(lettre()); return art; }
-  const img = thumb(src);
+  const img = thumb(src, 480);
+  fillAround(art, img);
   img.addEventListener('error', () => img.replaceWith(lettre())); // le tampon pose dessus reste
   art.append(img);
   return art;
@@ -2105,9 +2122,11 @@ const COVERS_ASKED = new Set();
 /** Les historiques du moteur, ranges par nom de plateforme. */
 const historiesOf = (all) => Object.fromEntries(Object.entries(HISTORY_KEYS).map(([nom, cle]) => [nom, get(all, cle, {})]));
 
-/** « Recupere le 24 dec. 2026 », « Deja a vous, vu le... » : la date, et ce qu'elle veut dire. */
+/** « Recupere le 24 dec. », « Deja a vous, vu le... » : la date, et ce qu'elle veut dire. L'annee seulement si ce n'est pas celle-ci. */
 function claimedText(game) {
-  return t(claimedLine(game), new Date(game.ts).toLocaleDateString(intlLocale(), { day: 'numeric', month: 'short', year: 'numeric' }));
+  const jour = new Date(game.ts);
+  const annee = jour.getFullYear() === new Date().getFullYear() ? {} : { year: 'numeric' };
+  return t(claimedLine(game), jour.toLocaleDateString(intlLocale(), { day: 'numeric', month: 'short', ...annee }));
 }
 
 /** Le nom a montrer. Un identifiant opaque ou un code ne se deguise pas en titre : on nomme le magasin. */

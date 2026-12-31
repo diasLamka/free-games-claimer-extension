@@ -4,6 +4,11 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.155.0 -- 2026-12-31
+
+- **L'image remplit tout son cadre** : entiere devant, la meme en flou derriere. Plus de bandes blanches ou noires, et le titre dessine dessus n'est jamais coupe. Les images de « Deja recupere » sont aussi plus nettes.
+- La date d'un jeu recupere cette annee ne repete plus l'annee : le texte prend moins de place.
+
 ## Extension 2.154.0 -- 2026-12-31
 
 - **« Deja recupere » en cartes, ranges par mois** : l'image avec son tampon, le nom entier, le magasin et le prix. Tous les jeux sont la, plus seulement les derniers.

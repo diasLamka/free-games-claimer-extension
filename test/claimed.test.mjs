@@ -58,6 +58,14 @@ test('une offre gratuite deja prise garde son tampon a cote de sa date', () => {
   assert.match(popup, /if \(quandPris\) body\.append\(quandPris\);/);
 });
 
+test('le cadre est plein sans couper l\'image : la meme en flou derriere, posee une fois chargee', () => {
+  const popup = readFileSync(new URL('../pages/popup.js', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../pages/brut.css', import.meta.url), 'utf8');
+  assert.equal(popup.match(/fillAround\((box|art), img\);/g).length, 2);
+  assert.match(popup, /img\.addEventListener\('load', \(\) => \{\s+let fond/);
+  assert.match(css, /\.got \.soon-art > \.fond \{ display: block; position: absolute; inset: 0;/);
+});
+
 test('chaque langue a les quatre phrases, avec la date', () => {
   for (const l of readdirSync(new URL('../_locales/', import.meta.url))) {
     const table = JSON.parse(readFileSync(new URL(`../_locales/${l}/messages.json`, import.meta.url), 'utf8'));
