@@ -4,6 +4,10 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.153.2 -- 2026-12-31
+
+- Decocher « Partager souhaits et marques », ou dissocier, arrete aussi un envoi deja commence.
+
 ## Extension 2.153.1 -- 2026-12-31
 
 **Synchro : trois verrous de plus**

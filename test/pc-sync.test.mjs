@@ -688,3 +688,26 @@ test('« un autre compte ici » : ni etat du backlog, ni offre masquee de ce mag
   assert.deepEqual(await vu(a), [['epic:a', 'gog:a', 'gog:b'], ['epic:a', 'gog:a', 'gog:b']]);
   assert.deepEqual(await vu(b), [['epic:b', 'gog:a', 'gog:b'], ['epic:b', 'gog:a', 'gog:b']]);
 });
+
+test('decocher le partage pendant un envoi l\'arrete au paquet suivant', async () => {
+  const { shareSync } = await import('../watch/relay.js');
+  const { KEY_SHARED } = await import('../watch/shared-library.js');
+  const srv = fauxNtfy();
+  let wishes = [];
+  for (let i = 0; i < 150; i++) wishes = addWish(wishes, `Un souhait au titre assez long numero ${i}`, normaliseTitle);
+  const a = await pc(srv, { [KEY_WISHLIST]: wishes });
+  await pairPcs({ chrome: a.chrome, now: srv.now });
+  await a.chrome.storage.local.set({ [KEY_RELAY]: { ...(await lire(a.chrome, KEY_RELAY)), share: true } });
+  const ctx = await relayContext(a.chrome);
+  const coupe = async (u, i) => {
+    const r = await srv.fetch(u, i);
+    await a.chrome.storage.local.set({ [KEY_RELAY]: { ...(await lire(a.chrome, KEY_RELAY)), share: false } });
+    return r;
+  };
+  const r = await shareSync({ chrome: a.chrome, fetch: coupe, ctx, now: srv.now });
+  assert.equal(r.sent, 1);
+  assert.ok(r.left > 0, 'il restait des paquets');
+  assert.equal(await lire(a.chrome, KEY_SHARED), undefined, 'rien n\'est note comme envoye');
+  assert.equal(await shareSync({ chrome: a.chrome, fetch: srv.fetch, ctx, now: srv.now }), null, 'un contexte perime ne passe pas outre');
+  assert.equal(srv.envois, 1);
+});

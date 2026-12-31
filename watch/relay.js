@@ -607,7 +607,9 @@ export async function maybeAlive({ chrome, fetch: fetchImpl, ctx, now, library, 
 export async function shareSync({ chrome, fetch: fetchImpl, ctx, now, record = () => {}, skip = [] }) {
   if (!ctx || !ctx.cfg.share) return null;
   try {
-    if (!await stillPaired(chrome, ctx)) return null;
+    // L'etat du moment, relu avant CHAQUE envoi : decocher le partage ou dissocier l'arrete au paquet suivant (2.153.2).
+    const permis = async () => await stillPaired(chrome, ctx) && readRelay((await chrome.storage.local.get(KEY_RELAY))[KEY_RELAY])?.share === true;
+    if (!await permis()) return null;
     const raw = await chrome.storage.local.get([KEY_WISHLIST, KEY_ANNOTATIONS, KEY_SHARED]);
     const r = reconcile(raw[KEY_SHARED], { wishes: raw[KEY_WISHLIST], annotations: raw[KEY_ANNOTATIONS] }, now);
     const p = pending(r.shared);
@@ -617,6 +619,8 @@ export async function shareSync({ chrome, fetch: fetchImpl, ctx, now, record = (
       const m = { ...message({ type: TYPES.LIB, dev: ctx.cfg.dev, role: ROLES.PC, now, games: [] }), lib: withoutStores(b.lib, skip) };
       const envelope = await seal(m, ctx);
       if (envelope.length > MAX_ENVELOPE) { record('warn', 'relais : un paquet de souhaits et de marques est trop gros, abandonne'); break; }
+      // Rien n'est note comme envoye : une autre association n'a rien recu.
+      if (!await permis()) return { sent, left: p.batches.length - sent };
       const pub = await publish({ fetch: fetchImpl, server: ctx.cfg.server, topic: ctx.topic, envelope });
       if (!pub.ok) {
         record('warn', `relais : envoi des souhaits et des marques refuse (${pub.status || pub.note || '?'})`);
@@ -626,6 +630,7 @@ export async function shareSync({ chrome, fetch: fetchImpl, ctx, now, record = (
       sent++;
       last = b.last;
     }
+    if (!await permis()) return { sent, left: p.batches.length - sent };
     const complete = p.complete && sent === p.batches.length;
     await chrome.storage.local.set({ [KEY_SHARED]: markSent(r.shared, last, complete, now) });
     return { sent, left: p.batches.length - sent };
