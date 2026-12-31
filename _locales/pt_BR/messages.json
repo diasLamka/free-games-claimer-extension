@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "Avançado"
+  },
+  "pcsTitle": {
+    "message": "Sincronizar meus computadores"
+  },
+  "pcsIntro": {
+    "message": "Seus jogos, listas, filtros e configurações, iguais em cada computador. Criptografia de ponta a ponta."
+  },
+  "pcsShow": {
+    "message": "Mostrar o código"
+  },
+  "pcsHave": {
+    "message": "Tenho o código de outro computador"
+  },
+  "pcsJoin": {
+    "message": "Conectar"
+  },
+  "pcsBadCode": {
+    "message": "Este código não é válido. Copie-o por inteiro."
+  },
+  "pcsReplace": {
+    "message": "Este computador já está pareado, provavelmente com seu celular. Clique de novo em “Conectar” para substituir esse pareamento: o celular terá de escanear o novo código."
+  },
+  "pcsCodeHint": {
+    "message": "No outro computador: Configurações → Sincronizar meus computadores, cole este código. Ele adotará as configurações daqui; os jogos e listas dele se somam aos seus."
+  },
+  "pcsCopied": {
+    "message": "Código copiado. Cole-o no outro computador e depois guarde-o para você."
+  },
+  "pcsJoined": {
+    "message": "Conectado. Os dados do outro computador chegam assim que ele estiver ligado."
+  },
+  "pcsWaiting": {
+    "message": "Nenhum outro computador se manifestou ainda."
+  },
+  "pcsSeen": {
+    "message": "$1: visto $2"
+  },
+  "pcsLast": {
+    "message": "Última sincronização $1."
+  },
+  "pcsName": {
+    "message": "Nome deste computador"
+  },
+  "pcsNow": {
+    "message": "Sincronizar agora"
+  },
+  "pcsDone": {
+    "message": "Sincronização concluída."
+  },
+  "pcsFailed": {
+    "message": "A sincronização não foi concluída. Ela será tentada de novo sozinha."
+  },
+  "pcsAccounts": {
+    "message": "Outra conta neste computador"
+  },
+  "pcsAccountsHint": {
+    "message": "Marque uma loja se você usa outra conta nela aqui: os jogos dela não serão enviados nem recebidos."
+  },
+  "pcsFolder": {
+    "message": "Pasta compartilhada"
+  },
+  "pcsFolderHint": {
+    "message": "Para computadores que ficam mais de três dias sem serem ligados um depois do outro. Crie uma pasta no OneDrive, Google Drive ou Dropbox e escolha a mesma em cada um."
+  },
+  "pcsFolderChoose": {
+    "message": "Escolher a pasta"
+  },
+  "pcsFolderAllow": {
+    "message": "Permitir o acesso à pasta"
+  },
+  "pcsFolderForget": {
+    "message": "Parar de usar"
+  },
+  "pcsFolderOk": {
+    "message": "Pasta “$1”, lida $2."
+  },
+  "pcsFolderNeed": {
+    "message": "O navegador fechou o acesso à pasta “$1”. Ele pode ser reaberto no painel."
+  },
+  "pcsFolderFailed": {
+    "message": "Não foi possível ler a pasta. Escolha-a de novo."
+  },
+  "pcsLocal": {
+    "message": "Continuam próprios de cada computador: o resgate automático, os alertas do celular, a coleção importada, os códigos e as notas."
+  },
+  "pcsStop": {
+    "message": "Parar a sincronização"
+  },
+  "pcsStopConfirm": {
+    "message": "Clique de novo para parar"
+  },
+  "pcsStopped": {
+    "message": "Sincronização parada. O que já foi recebido fica aqui."
   }
 }

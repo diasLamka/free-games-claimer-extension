@@ -90,8 +90,10 @@ import {
 import { KEY_TAUGHT, SURFACES, wouldAccept } from '../watch/teaching.js';
 import { KEY_SYNC_CODES } from '../watch/backup.js';
 import {
-  KEY_RELAY, DEFAULT_SERVER as RELAY_SERVER, readRelay, newSecret, newDeviceId, pairingCode, relayContext, maybeAlive, shareSync, syncRelay,
+  KEY_RELAY, DEFAULT_SERVER as RELAY_SERVER, readRelay, newSecret, newDeviceId, pairingCode, relayContext, maybeAlive, shareSync, parsePairingCode,
 } from '../watch/relay.js';
+import { ACCOUNT_STORES, KEY_SYNC, readSync } from '../watch/pc-sync.js';
+import { askFolder, folderAllowed, folderRound, forgetFolder, loadFolder, saveFolder } from '../watch/sync-folder.js';
 import qrcodegen from './vendor/qrcodegen.js';
 import { GUARD_SITES, guardScriptId } from '../watch/owned-guard.js';
 import { readLibraryMirror } from '../watch/library-sync.js';
@@ -288,6 +290,7 @@ const KEYS_READ = [
   KEY_LIBWATCH,
   KEY_COVERS,
   KEY_RELAY,
+  KEY_SYNC,
   KEY_STEAM_DLC,
   KEY_ODDS,
   KEY_GIVERS,
@@ -1541,8 +1544,7 @@ function horizonHeader(host, h, compte, ferme) {
     sep.setAttribute('aria-expanded', String(!replie));
     sep.title = t(replie ? 'horizonUnfold' : 'horizonFold', t(h.label));
     host.classList.toggle(`off-${h.key}`, replie);
-    ui = { ...ui, horizonsOff: { ...(ui.horizonsOff || {}), [h.key]: replie } };
-    setValue(KEY_UI, ui);
+    saveUi({ horizonsOff: { ...(ui.horizonsOff || {}), [h.key]: replie } });
   };
   sep.addEventListener('click', basculer);
   sep.addEventListener('keydown', (e) => {
@@ -1638,8 +1640,7 @@ function tonightPrefs() {
 
 /* Sans recharger tout le popup : l'appelant redessine la section. */
 async function saveTonight(patch) {
-  ui = { ...ui, tonight: { ...tonightPrefs(), ...patch } };
-  await setValue(KEY_UI, ui);
+  await saveUi({ tonight: { ...tonightPrefs(), ...patch } });
 }
 
 /** Tire un jeu et le retient pour la soiree. */
@@ -1879,8 +1880,7 @@ function renderDlc(all) {
     masquer.title = t('dlcHide');
     masquer.setAttribute('aria-label', `${t('dlcHide')} : ${d.name}`);
     masquer.addEventListener('click', () => {
-      ui = { ...ui, hiddenDlc: [...masques, d.id].slice(-2000) };
-      setValue(KEY_UI, ui);
+      saveUi({ hiddenDlc: [...masques, d.id].slice(-2000) });
       renderDlc(all);
     });
     row.append(ouvrir, masquer);
@@ -3471,8 +3471,7 @@ async function render() {
      installation vide l'est une fois. Les marqueurs s'ecrivent ici, avant d'afficher quoi que ce soit. */
   const accueil = welcomeFlags(ui, get(all, KEY_LIBRARY, {}));
   if (accueil) {
-    ui = { ...ui, ...accueil };
-    await setValue(KEY_UI, ui);
+    await saveUi(accueil);
   }
 
   /* Les etoiles posees avant la 2.29.0 deviennent de vraies priorites.
@@ -3546,6 +3545,7 @@ async function render() {
   renderPhone(all);
   renderHome(all);
   renderRelay(all);
+  renderPcs(all);
   if (!guardDrawn) { guardDrawn = true; renderGuard(); }
   renderShield();
   renderShortcuts();
@@ -3569,14 +3569,28 @@ async function render() {
 
 /* ------------------------------------------------------------------ writes */
 
-async function writeUi(patch = {}) {
+/* Seul le champ change est ecrit, sur ce que le stockage porte MAINTENANT (2.153.0). Le tableau de bord reste ouvert des heures :
+   recrire sa copie entiere remettrait les anciennes valeurs par-dessus celles qu'un autre ordinateur vient d'envoyer. Une
+   ecriture a la fois, pour que deux gestes rapproches ne se perdent pas. */
+let uiQueue = Promise.resolve();
+function saveUi(patch) {
+  // Tout de suite en memoire : l'appelant redessine sans attendre.
   ui = { ...ui, ...patch };
-  await setValue(KEY_UI, ui);
+  uiQueue = uiQueue.catch(() => {}).then(async () => {
+    const frais = get(await api.storage.local.get(KEY_UI), KEY_UI, {});
+    await setValue(KEY_UI, { ...frais, ...patch });
+  });
+  return uiQueue;
+}
+
+async function writeUi(patch = {}) {
+  await saveUi(patch);
   await load();
 }
 
 async function writeBehaviour(patch) {
-  const next = { ...behaviourCache, ...patch, updatedAt: Date.now() };
+  const frais = get(await api.storage.local.get(KEY_SETTINGS), KEY_SETTINGS, {});
+  const next = { ...DEFAULT_BEHAVIOUR, ...frais, ...patch, updatedAt: Date.now() };
   await setValue(KEY_SETTINGS, next);
 
   /* Settings only, and only when asked. Codes and the claimed-games list
@@ -4332,8 +4346,13 @@ function drawRelayQr(text) {
   document.getElementById('relay-code').textContent = text;
 }
 
+/** Quand le TELEPHONE a ete entendu : un autre ordinateur parle sur le meme relais, et ne compte pas (2.153.0). */
+const phoneHeard = (r) => r.phoneAt || (r.peer && r.peer.role !== 'pc' ? r.peer.at : null) || null;
+
 function renderRelay(all) {
-  const r = readRelay(all[KEY_RELAY]);
+  const lu = readRelay(all[KEY_RELAY]);
+  // Une cle qui ne relie que des ordinateurs n'est pas un telephone associe.
+  const r = lu && lu.pcs && !phoneHeard(lu) ? null : lu;
   document.getElementById('relay-off').hidden = !!r;
   document.getElementById('relay-on').hidden = !r;
   document.getElementById('relay-pairing').hidden = !(r && relayShowing);
@@ -4345,7 +4364,7 @@ function renderRelay(all) {
   if (relayShowing) drawRelayQr(pairingCode(r.secret, r.server));
   const lignes = [];
   if (r.pairedAt) lignes.push(t('relayPairedOn', shortDateTime(r.pairedAt)));
-  lignes.push(r.peer && typeof r.peer.at === 'number' ? t('relaySeen', since(r.peer.at)) : t('relayNeverSeen'));
+  lignes.push(phoneHeard(r) ? t('relaySeen', since(phoneHeard(r))) : t('relayNeverSeen'));
   if (r.lastError) lignes.push(t('relayLastError', r.lastError));
   document.getElementById('relay-state').textContent = lignes.join(' ');
 }
@@ -4365,9 +4384,10 @@ function relayWatch(on) {
     try {
       const avant = readRelay((await api.storage.local.get(KEY_RELAY))[KEY_RELAY]);
       if (!avant) return;
-      await syncRelay({ chrome: api, fetch: (u, i) => fetch(u, i), now: Date.now() });
+      // Par le worker : lui seul lit le relais, sinon chacun volerait les messages de l'autre.
+      await tell('fgc-sync-now', { force: true });
       const apres = readRelay((await api.storage.local.get(KEY_RELAY))[KEY_RELAY]);
-      if (apres && apres.peer && apres.peer.at && (!avant.peer || apres.peer.at !== avant.peer.at)) {
+      if (apres && phoneHeard(apres) && phoneHeard(apres) !== phoneHeard(avant)) {
         relayShowing = false;
         relaySay(t('relayConfirmed'));
         renderRelay(await readAll());
@@ -4386,18 +4406,25 @@ async function relayHello() {
   } catch { /* le cycle suivant le fera */ }
 }
 
-document.getElementById('relay-pair').addEventListener('click', async () => {
-  // La permission d'abord, dans le geste : voir askPhoneHost.
+/** L'acces au serveur du relais. A appeler dans le geste, avant toute lecture : voir askPhoneHost. */
+async function askRelayHost(server) {
   // En deux morceaux : la barre suivie de l'etoile passerait pour un debut de commentaire au balayage i18n.
-  const origin = `${RELAY_SERVER}/` + '*';
-  let accorde = false;
-  if (declaresOptionalOrigin(api.runtime.getManifest(), origin)) {
-    try { accorde = await api.permissions.request({ origins: [origin] }); } catch { accorde = false; }
+  const origin = `${server}/` + '*';
+  if (!declaresOptionalOrigin(api.runtime.getManifest(), origin)) return false;
+  try { return await api.permissions.request({ origins: [origin] }); } catch { return false; }
+}
+
+document.getElementById('relay-pair').addEventListener('click', async () => {
+  if (!await askRelayHost(RELAY_SERVER)) { relaySay(t('relayDenied')); return; }
+  const raw = (await api.storage.local.get(KEY_RELAY))[KEY_RELAY];
+  if (readRelay(raw)) {
+    // Des ordinateurs sont deja relies : le telephone rejoint la meme cle, une neuve les separerait.
+    await api.storage.local.set({ [KEY_RELAY]: { ...raw, pcs: false, pairedAt: Date.now() } });
+  } else {
+    const secret = newSecret(crypto.getRandomValues(new Uint8Array(32)));
+    const dev = newDeviceId(crypto.getRandomValues(new Uint8Array(4)));
+    await api.storage.local.set({ [KEY_RELAY]: { secret, server: RELAY_SERVER, dev, pairedAt: Date.now() } });
   }
-  if (!accorde) { relaySay(t('relayDenied')); return; }
-  const secret = newSecret(crypto.getRandomValues(new Uint8Array(32)));
-  const dev = newDeviceId(crypto.getRandomValues(new Uint8Array(4)));
-  await api.storage.local.set({ [KEY_RELAY]: { secret, server: RELAY_SERVER, dev, pairedAt: Date.now() } });
   relayShowing = true;
   relaySay('');
   renderRelay(await readAll());
@@ -4446,10 +4473,203 @@ document.getElementById('relay-unpair').addEventListener('click', async (e) => {
   clearTimeout(relayUnpairArmed);
   relayUnpairArmed = null;
   b.textContent = t('relayUnpair');
-  await api.storage.local.remove(KEY_RELAY);
+  // La synchro entre ordinateurs passe par la meme cle : elle s'arrete avec elle.
+  await tell('fgc-sync-stop');
+  await api.storage.local.remove([KEY_RELAY, KEY_SYNC]);
   relayShowing = false;
   relaySay(t('relayUnpaired'));
-  renderRelay(await readAll());
+  const all = await readAll();
+  renderRelay(all);
+  renderPcs(all);
+});
+
+/* ------------------------------------------- la synchro entre ordinateurs (2.153.0) */
+
+/* Le popup affiche et transmet ; le worker relie, envoie et fusionne (background.js, `syncNow`). Le dossier partage est la seule
+   chose que cette page fait elle-meme : le navigateur ne donne l'acces a un dossier que d'un clic, dans une page. */
+let pcsShowing = false;
+let pcsReplaceArmed = false;
+let pcsStopArmed = null;
+let folderTriedAt = 0;
+const FOLDER_RETRY_MS = 30 * 60 * 1000;
+const FOLDERS = typeof window.showDirectoryPicker === 'function';
+const pcsEl = (id) => document.getElementById(`pcs-${id}`);
+const pcsSay = (message) => { pcsEl('note').textContent = message || ''; };
+
+function renderPcs(all) {
+  const r = readRelay(all[KEY_RELAY]);
+  const st = readSync(all[KEY_SYNC]);
+  const on = Boolean(r) && st.on === true;
+  pcsEl('off').hidden = on;
+  pcsEl('on').hidden = !on;
+  pcsEl('code-box').hidden = !(on && pcsShowing);
+  pcsEl('show').hidden = pcsShowing;
+  foldSay('fold-pcs', t(on ? 'relayOnSay' : 'relayOffSay'));
+  if (!on) return;
+  if (pcsShowing) pcsEl('code').textContent = pairingCode(r.secret, r.server);
+
+  const pairs = Object.entries(st.peers).sort((a, b) => b[1].at - a[1].at);
+  pcsEl('list').replaceChildren(...pairs.map(([dev, p]) => el('li', null, t('pcsSeen', p.name || `PC ${dev.slice(0, 4)}`, since(p.at)))));
+  const lignes = [];
+  if (!pairs.length) lignes.push(t('pcsWaiting'));
+  if (st.at) lignes.push(t('pcsLast', since(st.at)));
+  if (st.error || r.lastError) lignes.push(t('relayLastError', st.error || r.lastError));
+  pcsEl('state').textContent = lignes.join(' ');
+
+  const nom = pcsEl('name');
+  if (document.activeElement !== nom) nom.value = st.name;
+  nom.placeholder = `PC ${r.dev.slice(0, 4)}`;
+  const cases = pcsEl('accounts');
+  if (!cases.childElementCount) {
+    for (const store of ACCOUNT_STORES) {
+      const label = el('label', 'check');
+      const box = el('input');
+      box.type = 'checkbox';
+      box.value = store;
+      box.addEventListener('change', () => tell('fgc-sync-set', { skip: [...cases.querySelectorAll('input:checked')].map((b) => b.value) }));
+      label.append(box, el('span', 'box'), el('span', null, STORE_LABELS[store] || store));
+      cases.append(label);
+    }
+  }
+  for (const box of cases.querySelectorAll('input')) box.checked = st.skip.includes(box.value);
+
+  pcsEl('folder').hidden = !FOLDERS;
+  if (FOLDERS) renderPcsFolder(st.folder, r.dev);
+}
+
+function renderPcsFolder(folder, dev) {
+  pcsEl('folder-forget').hidden = !folder;
+  pcsEl('folder-allow').hidden = !(folder && folder.need);
+  pcsEl('folder-state').textContent = !folder ? ''
+    : folder.need ? t('pcsFolderNeed', folder.name)
+      : t('pcsFolderOk', folder.name, folder.at ? since(folder.at) : '—');
+  // Le worker n'a plus l'acces : cette page l'a peut-etre encore. Sans rien demander, et pas a chaque rendu.
+  if (EN_ONGLET && folder && folder.need && Date.now() - folderTriedAt > FOLDER_RETRY_MS) {
+    folderTriedAt = Date.now();
+    folderPass(dev, folder).catch(() => { /* le bouton reste */ });
+  }
+}
+
+/** Lit et ecrit le dossier partage depuis cette page. Rend faux sans l'acces. */
+async function folderPass(dev, folder) {
+  const dir = await loadFolder();
+  if (!await folderAllowed(dir)) return false;
+  const note = await folderRound({
+    dir, dev, now: Date.now(), hash: folder && folder.hash, exchange: (texts) => tell('fgc-sync-folder', { texts }),
+  });
+  if (!note) return false;
+  await tell('fgc-sync-folder', { note });
+  return true;
+}
+
+async function folderPassNow() {
+  const all = await readAll();
+  const r = readRelay(all[KEY_RELAY]);
+  if (!r) return;
+  try {
+    if (!await folderPass(r.dev, readSync(all[KEY_SYNC]).folder)) pcsSay(t('pcsFolderFailed'));
+  } catch { pcsSay(t('pcsFolderFailed')); }
+  renderPcs(await readAll());
+}
+
+async function pcsPair(payload) {
+  const r = await tell('fgc-sync-pair', payload);
+  if (r && r.ok) return true;
+  pcsReplaceArmed = Boolean(r && r.why === 'replace');
+  pcsSay(t(pcsReplaceArmed ? 'pcsReplace' : r && r.why === 'code' ? 'pcsBadCode' : 'pcsFailed'));
+  return false;
+}
+
+pcsEl('start').addEventListener('click', async () => {
+  const actuel = readRelay((await api.storage.local.get(KEY_RELAY))[KEY_RELAY]);
+  if (!await askRelayHost(actuel ? actuel.server : RELAY_SERVER)) { pcsSay(t('relayDenied')); return; }
+  if (!await pcsPair({})) return;
+  pcsShowing = true;
+  pcsSay('');
+  renderPcs(await readAll());
+});
+
+pcsEl('paste').addEventListener('input', () => { pcsReplaceArmed = false; });
+pcsEl('join').addEventListener('click', async () => {
+  const code = pcsEl('paste').value.trim();
+  const lu = parsePairingCode(code);
+  if (!lu) { pcsSay(t('pcsBadCode')); return; }
+  if (!await askRelayHost(lu.server)) { pcsSay(t('relayDenied')); return; }
+  if (!await pcsPair({ code, replace: pcsReplaceArmed })) return;
+  pcsReplaceArmed = false;
+  // Le code est une cle : il ne reste pas a l'ecran.
+  pcsEl('paste').value = '';
+  pcsSay(t('pcsJoined'));
+  renderPcs(await readAll());
+});
+
+pcsEl('show').addEventListener('click', async () => { pcsShowing = true; renderPcs(await readAll()); });
+pcsEl('code-done').addEventListener('click', async () => { pcsShowing = false; pcsSay(''); renderPcs(await readAll()); });
+pcsEl('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(pcsEl('code').textContent); } catch { return; }
+  pcsSay(t('pcsCopied'));
+});
+
+pcsEl('now').addEventListener('click', async (e) => {
+  const b = e.currentTarget;
+  b.disabled = true;
+  const r = await tell('fgc-sync-now', { force: true });
+  b.disabled = false;
+  pcsSay(t(r && r.ok ? 'pcsDone' : 'pcsFailed'));
+  const all = await readAll();
+  renderPcs(all);
+  const { folder } = readSync(all[KEY_SYNC]);
+  if (EN_ONGLET && folder && folder.need) folderPassNow();
+});
+
+pcsEl('name').addEventListener('change', (e) => tell('fgc-sync-set', { name: e.target.value }));
+
+/* La fenetre de choix fait perdre le focus au popup, qui se ferme avant la reponse : le dossier se choisit dans l'onglet. */
+const folderInTab = () => { if (!EN_ONGLET) document.getElementById('open-dashboard').click(); return EN_ONGLET; };
+
+pcsEl('folder-choose').addEventListener('click', async () => {
+  if (!folderInTab()) return;
+  let dir = null;
+  try { dir = await window.showDirectoryPicker({ mode: 'readwrite', id: 'fgc-synchro' }); } catch { return; }
+  await saveFolder(dir);
+  pcsSay('');
+  await tell('fgc-sync-folder', { note: { name: dir.name, at: null, need: false, hash: '' } });
+  await folderPassNow();
+});
+
+pcsEl('folder-allow').addEventListener('click', async () => {
+  if (!folderInTab()) return;
+  try {
+    const dir = await loadFolder();
+    if (!dir || !await askFolder(dir)) { pcsSay(t('pcsFolderFailed')); return; }
+  } catch { pcsSay(t('pcsFolderFailed')); return; }
+  pcsSay('');
+  await folderPassNow();
+});
+
+pcsEl('folder-forget').addEventListener('click', async () => {
+  try { await forgetFolder(); } catch { /* deja oublie */ }
+  await tell('fgc-sync-folder', { note: null });
+  renderPcs(await readAll());
+});
+
+/* En deux temps, comme la dissociation du telephone. */
+pcsEl('stop').addEventListener('click', async (e) => {
+  const b = e.currentTarget;
+  if (!pcsStopArmed) {
+    b.textContent = t('pcsStopConfirm');
+    pcsStopArmed = setTimeout(() => { pcsStopArmed = null; b.textContent = t('pcsStop'); }, 5000);
+    return;
+  }
+  clearTimeout(pcsStopArmed);
+  pcsStopArmed = null;
+  b.textContent = t('pcsStop');
+  await tell('fgc-sync-stop');
+  pcsShowing = false;
+  pcsSay(t('pcsStopped'));
+  const all = await readAll();
+  renderRelay(all);
+  renderPcs(all);
 });
 
 /* ------------------------------------------------- le bouclier anti-arnaque */
@@ -4965,8 +5185,7 @@ for (const id of REMEMBERED_FOLDS) {
     const folds = { ...(ui[FOLDS_KEY] || {}) };
     if (folds[id] === pli.open) return;
     folds[id] = pli.open;
-    ui = { ...ui, [FOLDS_KEY]: folds };
-    setValue(KEY_UI, ui);
+    saveUi({ [FOLDS_KEY]: folds });
   });
 }
 
@@ -5383,3 +5602,5 @@ fillCountries();
 if (EN_ONGLET) document.getElementById('advanced').open = true;
 load();
 showRoll();
+// Ce que les autres ordinateurs ont envoye, sans attendre la demi-heure ; rien si la synchro est coupee ou vient de passer.
+tell('fgc-sync-now');

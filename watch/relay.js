@@ -25,6 +25,9 @@
  * compte. Le secret ne quitte pas le stockage local : jamais synchronise,
  * jamais dans une sauvegarde (il n'est pas dans BACKUP_KEYS).
  *
+ * Entre deux PC, les quinze derniers jeux ne suffisent pas : watch/pc-sync.js publie par ce meme sujet un instantane complet,
+ * sous une autre enveloppe (`fgc2.`) que ce module se contente de rendre telle quelle.
+ *
  * Module pur, sauf les fonctions qui recoivent leur `fetch` ou leur `chrome`.
  */
 
@@ -325,6 +328,12 @@ export function applyMessages(state, messages, { library = {}, now, normalise, l
       }
     }
   }
+  // Le telephone est cense etre toujours allume, un PC non : seul son silence a lui est un signe de panne.
+  for (const m of messages) {
+    if (m && m.v === VERSION && m.dev !== st.dev && m.role === ROLES.PHONE && typeof m.ts === 'number' && m.ts <= now + 5 * 60 * 1000) {
+      st.phoneAt = Math.max(st.phoneAt || 0, m.ts);
+    }
+  }
   // Les verrous passes ne servent plus a rien.
   for (const [k, v] of Object.entries(st.locks)) if (!v || v.until <= now) delete st.locks[k];
   // Une demande d'aide s'eteint a son terme, ou quand le jeu est obtenu -- ici ou la-bas.
@@ -369,6 +378,9 @@ export function readRelay(raw) {
     lastSync: typeof raw.lastSync === 'number' ? raw.lastSync : null,
     lastError: typeof raw.lastError === 'string' ? raw.lastError.slice(0, 200) : null,
     peer: raw.peer && typeof raw.peer === 'object' ? raw.peer : null,
+    phoneAt: typeof raw.phoneAt === 'number' ? raw.phoneAt : null,
+    /* Associe pour relier des PC, sans telephone (2.153.0). */
+    pcs: raw.pcs === true,
     locks: raw.locks && typeof raw.locks === 'object' ? raw.locks : {},
     help: raw.help && typeof raw.help === 'object' ? raw.help : {},
   };
@@ -387,11 +399,11 @@ async function withTimeout(fetchImpl, url, init, timeoutMs = TIMEOUT_MS) {
 }
 
 /** Publie un message chiffre. Rend { ok, status }. */
-export async function publish({ fetch: fetchImpl, server, topic, envelope }) {
+export async function publish({ fetch: fetchImpl, server, topic, envelope, headers = {} }) {
   try {
     const r = await withTimeout(fetchImpl, `${server}/${topic}`, {
       method: 'POST',
-      headers: { 'X-Firebase': 'no', 'Content-Type': 'text/plain' },
+      headers: { 'X-Firebase': 'no', 'Content-Type': 'text/plain', ...headers },
       body: envelope,
     });
     return { ok: r.ok, status: r.status };
@@ -400,25 +412,33 @@ export async function publish({ fetch: fetchImpl, server, topic, envelope }) {
   }
 }
 
-/** Les messages parus depuis `since` (un id ntfy, ou « 12h »). Rend { ok, messages, last }. */
-export async function poll({ fetch: fetchImpl, server, topic, since }) {
+/** Un message date de plus loin que cela dans l'avenir est encore programme : ntfy ne l'a pas livre. */
+const SCHEDULED_MS = 10 * 60 * 1000;
+
+/**
+ * Les messages parus depuis `since` (un id ntfy, ou « 12h »). Rend { ok, messages, items, last } -- `items` : les memes, avec
+ * leur id. `sched` demande aussi les messages PROGRAMMES (les instantanes des PC). Ceux-la n'avancent pas `last` : reprendre
+ * apres un message date de dans trois jours ferait sauter tout ce qui paraitra d'ici la.
+ */
+export async function poll({ fetch: fetchImpl, server, topic, since, sched = false }) {
   try {
-    const r = await withTimeout(fetchImpl, `${server}/${topic}/json?poll=1&since=${encodeURIComponent(since || '12h')}`, { method: 'GET' });
-    if (!r.ok) return { ok: false, status: r.status, messages: [], last: since || null };
+    const r = await withTimeout(fetchImpl, `${server}/${topic}/json?poll=1&since=${encodeURIComponent(since || '12h')}${sched ? '&sched=1' : ''}`, { method: 'GET' });
+    if (!r.ok) return { ok: false, status: r.status, messages: [], items: [], last: since || null };
     const lignes = String(await r.text()).split('\n');
-    const messages = [];
+    const items = [];
     let last = since || null;
     for (const l of lignes) {
       if (!l.trim()) continue;
       let o;
       try { o = JSON.parse(l); } catch { continue; }
       if (!o || o.event !== 'message' || typeof o.message !== 'string') continue;
-      messages.push(o.message);
-      if (typeof o.id === 'string') last = o.id;
+      const id = typeof o.id === 'string' ? o.id : null;
+      items.push({ id, message: o.message });
+      if (id && !(typeof o.time === 'number' && o.time * 1000 > Date.now() + SCHEDULED_MS)) last = id;
     }
-    return { ok: true, status: r.status, messages, last };
+    return { ok: true, status: r.status, messages: items.map((i) => i.message), items, last };
   } catch (e) {
-    return { ok: false, status: 0, messages: [], last: since || null, note: (e && e.message) || String(e) };
+    return { ok: false, status: 0, messages: [], items: [], last: since || null, note: (e && e.message) || String(e) };
   }
 }
 
@@ -464,28 +484,40 @@ export function catalogImageLookup(catalog) {
  * Lit le relais et integre ce qui est arrive. Rend { held, library, ctx, help }
  * -- `held` : les jeux que l'autre appareil est en train de prendre ; `help` :
  * ses demandes d'aide nouvelles -- ou null s'il n'y a pas d'association.
+ * `snaps` : les instantanes de PC, encore fermes (watch/pc-sync.js). `skip` : les magasins ou CE PC utilise un autre compte ;
+ * ce que les autres y prennent ne le regarde pas. `keepHelp` : l'appelant ne recupere rien ; les demandes d'aide restent a
+ * traiter (`todo`), et le prochain cycle les recevra.
  */
-export async function syncRelay({ chrome, fetch: fetchImpl, now, record = () => {}, catalog = null }) {
+export async function syncRelay({ chrome, fetch: fetchImpl, now, record = () => {}, catalog = null, skip = [], keepHelp = false }) {
   const ctx = await relayContext(chrome);
   if (!ctx) return null;
   const { cfg } = ctx;
-  const p = await poll({ fetch: fetchImpl, server: cfg.server, topic: ctx.topic, since: cfg.since });
+  const p = await poll({ fetch: fetchImpl, server: cfg.server, topic: ctx.topic, since: cfg.since, sched: true });
+  const imageFor = catalogImageLookup(catalog);
   if (!p.ok) {
     record('warn', `relais : lecture impossible (${p.status || p.note || '?'})`);
     await patchRelay(chrome, { lastError: `lecture ${p.status || p.note || '?'}` });
     const state = { ...cfg, locks: cfg.locks };
-    return { held: heldKeys(state, now), library: null, ctx, help: [] };
+    return { held: heldKeys(state, now), library: null, ctx, help: [], snaps: [], imageFor };
   }
   const ouverts = [];
   for (const e of p.messages) {
     const m = await open(e, ctx);
-    if (m) ouverts.push(m);
+    if (m) ouverts.push(skip.length && Array.isArray(m.games) ? { ...m, games: m.games.filter((g) => !g || !skip.includes(g.s)) } : m);
   }
   const library0 = (await chrome.storage.local.get(KEY_LIBRARY))[KEY_LIBRARY] || {};
-  const r = applyMessages({ dev: cfg.dev, locks: cfg.locks, peer: cfg.peer, help: cfg.help }, ouverts, {
+  const r = applyMessages({ dev: cfg.dev, locks: cfg.locks, peer: cfg.peer, help: cfg.help, phoneAt: cfg.phoneAt }, ouverts, {
     library: library0, now, normalise: normaliseTitle, libraryKey, makeEntry, mergeEntry,
-    imageFor: catalogImageLookup(catalog),
+    imageFor,
   });
+  const aide = new Set(r.helped);
+  for (const [k, h] of Object.entries(r.state.help)) {
+    if (keepHelp) { if (aide.has(k)) r.state.help[k] = { ...h, todo: true }; continue; }
+    if (!h.todo) continue;
+    const { todo, ...reste } = h;
+    r.state.help[k] = reste;
+    aide.add(k);
+  }
   let library = null;
   if (r.added || r.imaged.length) {
     // Relu juste avant d'ecrire : l'historique du moteur a pu y entrer entre-temps.
@@ -501,6 +533,7 @@ export async function syncRelay({ chrome, fetch: fetchImpl, now, record = () => 
   }
   await patchRelay(chrome, {
     since: p.last, lastSync: now, lastError: null, locks: r.state.locks, peer: r.state.peer || cfg.peer, help: r.state.help,
+    ...(r.state.phoneAt ? { phoneAt: r.state.phoneAt } : {}),
   });
   /* Les souhaits et les marques de l'autre (2.138.0), seulement si CE cote a coche le partage. Une panne ici n'arrete rien. */
   let shared = null;
@@ -517,7 +550,7 @@ export async function syncRelay({ chrome, fetch: fetchImpl, now, record = () => 
       }
     }
   }
-  return { held: heldKeys(r.state, now), library, ctx, help: r.helped.map((k) => ({ key: k, ...r.state.help[k] })), shared };
+  return { held: heldKeys(r.state, now), library, ctx, help: [...aide].map((k) => ({ key: k, ...r.state.help[k] })), shared, snaps: p.items.filter((i) => i.message.startsWith('fgc2.')), imageFor };
 }
 
 /** Publie un message du relais ; une panne est notee, jamais propagee. */

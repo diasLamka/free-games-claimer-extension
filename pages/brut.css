@@ -501,7 +501,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
   padding: 6px 8px;
   margin-bottom: 8px;
 }
-#relay-pairing .actions { margin-bottom: 10px; }
+#relay-pairing .actions, #pcs-off .actions, #pcs-code-box .actions, #pcs-on .actions { margin-bottom: 10px; }
+/* Le seul pli pose hors d'une section : sans marge, son texte collait au trait de la colonne (2.153.0). */
+#pane-codes > details { padding-inline: var(--pad); }
+/* La synchro entre ordinateurs (2.153.0). */
+.pcs-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.pcs-list:empty { display: none; }
+.pcs-list li { padding: 3px 0; overflow-wrap: anywhere; }
+.pcs-sub { margin: 12px 0 4px; font-size: 12px; }
 
 /* ------------------------------------------------------------- survol
    Les pages d'origine eclaircissaient le texte au survol (--paper, --amber) :

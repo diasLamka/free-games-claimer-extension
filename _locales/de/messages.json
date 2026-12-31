@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "Erweitert"
+  },
+  "pcsTitle": {
+    "message": "Meine Computer synchronisieren"
+  },
+  "pcsIntro": {
+    "message": "Ihre Spiele, Listen, Filter und Einstellungen, auf jedem Computer gleich. Ende-zu-Ende-verschlüsselt."
+  },
+  "pcsShow": {
+    "message": "Code anzeigen"
+  },
+  "pcsHave": {
+    "message": "Ich habe den Code eines anderen Computers"
+  },
+  "pcsJoin": {
+    "message": "Verbinden"
+  },
+  "pcsBadCode": {
+    "message": "Dieser Code ist ungültig. Kopieren Sie ihn vollständig."
+  },
+  "pcsReplace": {
+    "message": "Dieser Computer ist bereits gekoppelt, vermutlich mit Ihrem Telefon. Klicken Sie erneut auf „Verbinden“, um diese Kopplung zu ersetzen: Das Telefon muss dann den neuen Code scannen."
+  },
+  "pcsCodeHint": {
+    "message": "Auf dem anderen Computer: Einstellungen → Meine Computer synchronisieren, diesen Code einfügen. Er übernimmt die Einstellungen von hier; seine Spiele und Listen kommen zu Ihren hinzu."
+  },
+  "pcsCopied": {
+    "message": "Code kopiert. Fügen Sie ihn auf dem anderen Computer ein und behalten Sie ihn dann für sich."
+  },
+  "pcsJoined": {
+    "message": "Verbunden. Die Daten des anderen Computers kommen an, sobald er eingeschaltet ist."
+  },
+  "pcsWaiting": {
+    "message": "Bisher hat sich kein anderer Computer gemeldet."
+  },
+  "pcsSeen": {
+    "message": "$1: gesehen $2"
+  },
+  "pcsLast": {
+    "message": "Letzte Synchronisierung $1."
+  },
+  "pcsName": {
+    "message": "Name dieses Computers"
+  },
+  "pcsNow": {
+    "message": "Jetzt synchronisieren"
+  },
+  "pcsDone": {
+    "message": "Synchronisierung abgeschlossen."
+  },
+  "pcsFailed": {
+    "message": "Die Synchronisierung ist nicht gelungen. Sie wird automatisch wiederholt."
+  },
+  "pcsAccounts": {
+    "message": "Ein anderes Konto auf diesem Computer"
+  },
+  "pcsAccountsHint": {
+    "message": "Markieren Sie einen Shop, wenn Sie dort hier ein anderes Konto nutzen: Seine Spiele werden weder gesendet noch empfangen."
+  },
+  "pcsFolder": {
+    "message": "Gemeinsamer Ordner"
+  },
+  "pcsFolderHint": {
+    "message": "Für Computer, die mehr als drei Tage lang nicht nacheinander eingeschaltet werden. Legen Sie einen Ordner in OneDrive, Google Drive oder Dropbox an und wählen Sie auf jedem denselben."
+  },
+  "pcsFolderChoose": {
+    "message": "Ordner wählen"
+  },
+  "pcsFolderAllow": {
+    "message": "Zugriff auf den Ordner erlauben"
+  },
+  "pcsFolderForget": {
+    "message": "Nicht mehr verwenden"
+  },
+  "pcsFolderOk": {
+    "message": "Ordner „$1“, gelesen $2."
+  },
+  "pcsFolderNeed": {
+    "message": "Der Browser hat den Zugriff auf den Ordner „$1“ geschlossen. Er lässt sich im Dashboard wieder öffnen."
+  },
+  "pcsFolderFailed": {
+    "message": "Der Ordner konnte nicht gelesen werden. Wählen Sie ihn erneut."
+  },
+  "pcsLocal": {
+    "message": "Bleibt auf jedem Computer eigenständig: automatisches Abholen, Telefon-Benachrichtigungen, importierte Sammlung, Codes und Notizen."
+  },
+  "pcsStop": {
+    "message": "Synchronisierung beenden"
+  },
+  "pcsStopConfirm": {
+    "message": "Zum Beenden erneut klicken"
+  },
+  "pcsStopped": {
+    "message": "Synchronisierung beendet. Bereits Empfangenes bleibt hier."
   }
 }

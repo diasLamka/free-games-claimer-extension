@@ -109,6 +109,8 @@ export const UI_COMMANDS = Object.freeze([
   'fgc-taste',
   /* « Je suis de retour » (2.84.0) : le resume part tout de suite. */
   'fgc-vacation-back',
+  /* La synchro entre PC (2.153.0). Elle ecrit le secret du relais, les reglages et le registre : pages seulement. */
+  'fgc-sync-now', 'fgc-sync-pair', 'fgc-sync-set', 'fgc-sync-stop', 'fgc-sync-folder',
 ]);
 
 /**

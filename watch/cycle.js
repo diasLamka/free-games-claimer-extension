@@ -16,7 +16,7 @@
  *      "nouveau". Le second se recalcule et double ; le premier est persiste.
  */
 import { integrate, purgeExpired, openOffers } from './catalog.js';
-import { noteOutcomesFromCatalog } from './outcomes.js';
+import { KEY_OUTCOMES, noteOutcomesFromCatalog } from './outcomes.js';
 import { NOTICE } from './notify-actions.js';
 import { markWished } from './wishlist.js';
 import { recurrenceIndex, markSecondChance } from './recurrence.js';
@@ -37,10 +37,11 @@ import { NAME as EPIC_SOURCE } from './sources/epic.js';
 import { KEY_CANARY, observe as observeCanary, newAlerts, alertLine } from './canary.js';
 import { KEY_CODES } from './backup.js';
 import { isNetworkFailure } from './net.js';
-import { ownedKeys, ownedKeyFor } from './library.js';
+import { KEY_LIBRARY, ownedKeys, ownedKeyFor } from './library.js';
 import { KEY_DEJA, VIA as DEJA_VIA, readDeja, remember as rememberDeja, dejaKeys } from './deja.js';
 import { accountOwns } from './owned-check.js';
-import { TYPES as RELAY_TYPES, MAX_HELP_MS, ROLES as RELAY_ROLES, syncRelay, announce, maybeAlive, shareSync, appLink } from './relay.js';
+import { TYPES as RELAY_TYPES, MAX_HELP_MS, ROLES as RELAY_ROLES, announce, maybeAlive, shareSync, appLink } from './relay.js';
+import { KEY_SYNC, holdsLock, readSync, shareAll, syncAll } from './pc-sync.js';
 import { ownedStoreKeys } from './collection.js';
 import { refreshRates } from './rates.js';
 import { currencyFor } from './locale.js';
@@ -308,6 +309,18 @@ export async function runCycle({
   }
 
   const result = await withLease(chrome, 'veille-cycle', async () => {
+    /* Le relais (2.87.0), AVANT toute lecture (2.153.0) : ce que le telephone et les autres PC ont pris entre au registre, et
+       leurs filtres et reglages au stockage, avant que ce cycle ne les lise. Il se lit meme quand la recuperation autonome est
+       coupee -- un PC qui ne fait que regarder doit savoir ce qui est deja pris. Sans association, rien ne change. */
+    let relais = null;
+    if (fetchImpl && !offline()) {
+      try {
+        const { [KEYS.OFFERS]: connu } = await chrome.storage.local.get(KEYS.OFFERS);
+        relais = await syncAll({ chrome, fetch: fetchImpl, now, record, catalog: connu || {} });
+      } catch (e) {
+        record('warn', `relais : ${(e && e.message) || e}`);
+      }
+    }
     const ctx = await readContext(chrome);
 
     /* `force` vaut true -- tout interroger, comme « Verifier maintenant » --
@@ -637,7 +650,10 @@ export async function runCycle({
        sans que rien ne le signale. Le balayage est sur parce que la premiere
        issue gagne : repasser sur une offre deja figee ne coute qu'une
        comparaison. */
-    const issues = noteOutcomesFromCatalog(ctx.outcomes, catalog, { now });
+    const acquis = ownedKeys(ctx.library || {}, normaliseTitle);
+    // Relues ici : une synchro lancee par le popup a pu en apporter pendant que les sources repondaient.
+    const { [KEY_OUTCOMES]: figees } = await chrome.storage.local.get(KEY_OUTCOMES);
+    const issues = noteOutcomesFromCatalog(figees || {}, catalog, { now, obtained: (o) => obtainedHere(o, ctx.library, acquis) });
     if (issues.added) record('info', `${issues.added} issue(s) figee(s)`);
 
     // Persister AVANT de notifier. Une mort du worker entre les deux coute une
@@ -922,18 +938,10 @@ export async function runCycle({
     let cadence = ctx.cadence;
 
     if (autonomousClaim && ctx.settings.autonomousClaim !== false) {
-      /* Le relais (2.87.0) : ce que le telephone a pris entre au registre
-         AVANT de choisir quoi reclamer, et ce qu'il est en train de prendre
-         est laisse de cote. Sans association, rien ne change. */
-      let relais = null;
-      if (fetchImpl) {
-        try {
-          relais = await syncRelay({ chrome, fetch: fetchImpl, now, record, catalog });
-        } catch (e) {
-          record('warn', `relais : ${(e && e.message) || e}`);
-        }
-      }
-      const library = (relais && relais.library) || ctx.library;
+      // Lu en tete de cycle : ce que les autres appareils ont pris y est deja, et ce qu'ils prennent est dans `held`.
+      const library = ctx.library;
+      // Les magasins ou ce PC utilise un autre compte : ses prises n'y regardent que lui.
+      const aPart = relais ? readSync((await chrome.storage.local.get(KEY_SYNC))[KEY_SYNC]).skip : [];
       /* Le telephone demande de l'aide (2.89.0) : une verification humaine
          l'arrete sur ces jeux. Le PC, lui, passe peut-etre : leur recul est
          efface, ils sont tentes des ce cycle. */
@@ -966,24 +974,20 @@ export async function runCycle({
         ...(claim ? { claim } : {}),
         ruleFacts,
         held: relais ? relais.held : null,
-        onClaimStart: relais ? (offer) => announce({
-          chrome, fetch: fetchImpl, ctx: relais.ctx, now: Date.now(), type: RELAY_TYPES.LOCK, record,
-          games: [{ store: offer.store, id: offer.storeId || offer.sourceId || offer.normalisedTitle, title: offer.title, until: Date.now() + 10 * 60 * 1000 }],
-        }) : null,
-        onClaimed: relais ? (offer, r) => announce({
+        onClaimStart: relais ? async (offer) => {
+          if (aPart.includes(offer.store)) return true;
+          const pose = await announce({
+            chrome, fetch: fetchImpl, ctx: relais.ctx, now: Date.now(), type: RELAY_TYPES.LOCK, record,
+            games: [{ store: offer.store, id: offer.storeId || offer.sourceId || offer.normalisedTitle, title: offer.title, until: Date.now() + 10 * 60 * 1000 }],
+          });
+          return pose ? holdsLock({ chrome, fetch: fetchImpl, ctx: relais.ctx, offer }) : true;
+        } : null,
+        onClaimed: relais ? (offer, r) => !aPart.includes(offer.store) && announce({
           chrome, fetch: fetchImpl, ctx: relais.ctx, now: Date.now(), type: RELAY_TYPES.CLAIMED, record,
           games: [{ store: r.store || offer.store, id: offer.storeId || offer.sourceId || offer.normalisedTitle, title: offer.title, ts: Date.now(),
             status: r.verdict, worth: offer.worth, url: offer.url }],
         }) : null,
       });
-      if (relais) {
-        try {
-          await maybeAlive({ chrome, fetch: fetchImpl, ctx: relais.ctx, now, library, record });
-          await shareSync({ chrome, fetch: fetchImpl, ctx: relais.ctx, now, record });
-        } catch (e) {
-          record('warn', `relais : ${(e && e.message) || e}`);
-        }
-      }
       catalog = result.catalog;
       base = result.written;
       cadence = result.cadence;
@@ -1070,6 +1074,21 @@ export async function runCycle({
       }
     }
 
+    /* Ce que ce PC a a dire aux autres, qu'il recupere lui-meme ou non (2.153.0). Un jeu pris a l'instant est deja parti par
+       `onClaimed` ; l'instantane le portera au passage suivant, quand le registre l'aura fige. */
+    if (relais) {
+      try {
+        const { [KEY_LIBRARY]: registre, [KEY_SYNC]: etat } = await chrome.storage.local.get([KEY_LIBRARY, KEY_SYNC]);
+        const { skip } = readSync(etat);
+        const aDire = skip.length ? Object.fromEntries(Object.entries(registre || {}).filter(([, e]) => e && !skip.includes(e.store))) : registre || {};
+        await maybeAlive({ chrome, fetch: fetchImpl, ctx: relais.ctx, now, library: aDire, record });
+        await shareSync({ chrome, fetch: fetchImpl, ctx: relais.ctx, now, record });
+        await shareAll({ chrome, fetch: fetchImpl, ctx: relais.ctx, now, record });
+      } catch (e) {
+        record('warn', `relais : ${(e && e.message) || e}`);
+      }
+    }
+
     /* L'etat (2.116.0) : le capteur « jeux a prendre ». Envoye quand il a
        change -- ou toutes les six heures, pour qu'un capteur qui ne bouge pas ne
        se croie pas mort. Les deux evenements ci-dessus portent deja l'etat : un
@@ -1105,6 +1124,18 @@ export async function runCycle({
     return { ignore: true };
   }
   return result.worth;
+}
+
+/**
+ * Cette offre terminee a-t-elle ete prise par un AUTRE appareil (2.153.0) ? Le registre le dit, a condition que la prise tombe
+ * dans l'offre (un jour de marge). Seules les entrees venues d'ailleurs comptent : pour les siennes, ce PC a un verdict.
+ */
+export function obtainedHere(offer, library, owned) {
+  if (!offer || !offer.title || !owned.has(ownedKeyFor(offer.store, normaliseTitle(offer.title)))) return false;
+  const n = normaliseTitle(offer.title);
+  const debut = Math.min(...[offer.start, offer.seenAt].filter((x) => typeof x === 'number'));
+  return Object.values(library || {}).some((e) => e && e.via && e.store === offer.store && e.title
+    && e.ts >= (Number.isFinite(debut) ? debut : 0) - 86400000 && normaliseTitle(e.title) === n);
 }
 
 /* ------------------------------------------------------- reclamation */
@@ -1454,7 +1485,15 @@ export async function claimWhatCanBe({
         await persist();
 
         if (onClaimStart) {
-          try { await onClaimStart(offer); } catch { /* le relais n'arrete jamais une reclamation */ }
+          let aMoi = true;
+          try { aMoi = (await onClaimStart(offer)) !== false; } catch { /* le relais n'arrete jamais une reclamation */ }
+          // Un autre PC a pose son verrou le premier (2.153.0) : l'offre reprend sa place, sans essai compte.
+          if (!aMoi) {
+            next[offer.catalogKey] = before;
+            await persist();
+            record('info', `${offer.title} : un autre appareil le prend deja`);
+            return { skip: true };
+          }
         }
         const r = await claim(offer, {
           chrome,

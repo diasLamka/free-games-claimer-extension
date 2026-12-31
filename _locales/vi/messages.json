@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "Nâng cao"
+  },
+  "pcsTitle": {
+    "message": "Đồng bộ các máy tính của tôi"
+  },
+  "pcsIntro": {
+    "message": "Trò chơi, danh sách, bộ lọc và cài đặt của bạn giống nhau trên mọi máy tính. Mã hóa đầu cuối."
+  },
+  "pcsShow": {
+    "message": "Hiện mã"
+  },
+  "pcsHave": {
+    "message": "Tôi có mã từ một máy tính khác"
+  },
+  "pcsJoin": {
+    "message": "Kết nối"
+  },
+  "pcsBadCode": {
+    "message": "Mã này không hợp lệ. Hãy sao chép toàn bộ mã."
+  },
+  "pcsReplace": {
+    "message": "Máy tính này đã được ghép nối, có lẽ với điện thoại của bạn. Bấm “Kết nối” lần nữa để thay thế: điện thoại sẽ phải quét mã mới."
+  },
+  "pcsCodeHint": {
+    "message": "Trên máy tính kia: Cài đặt → Đồng bộ các máy tính của tôi, dán mã này. Máy đó sẽ lấy cài đặt từ đây; trò chơi và danh sách của nó được thêm vào của bạn."
+  },
+  "pcsCopied": {
+    "message": "Đã sao chép mã. Dán vào máy tính kia rồi giữ riêng cho bạn."
+  },
+  "pcsJoined": {
+    "message": "Đã kết nối. Dữ liệu từ máy tính kia sẽ đến ngay khi máy được bật."
+  },
+  "pcsWaiting": {
+    "message": "Chưa có máy tính nào khác lên tiếng."
+  },
+  "pcsSeen": {
+    "message": "$1: thấy $2"
+  },
+  "pcsLast": {
+    "message": "Lần đồng bộ gần nhất: $1."
+  },
+  "pcsName": {
+    "message": "Tên máy tính này"
+  },
+  "pcsNow": {
+    "message": "Đồng bộ ngay"
+  },
+  "pcsDone": {
+    "message": "Đã đồng bộ xong."
+  },
+  "pcsFailed": {
+    "message": "Đồng bộ chưa hoàn tất. Hệ thống sẽ tự thử lại."
+  },
+  "pcsAccounts": {
+    "message": "Tài khoản khác trên máy tính này"
+  },
+  "pcsAccountsHint": {
+    "message": "Đánh dấu một cửa hàng nếu bạn dùng tài khoản khác tại đây: trò chơi của cửa hàng đó sẽ không được gửi hay nhận."
+  },
+  "pcsFolder": {
+    "message": "Thư mục dùng chung"
+  },
+  "pcsFolderHint": {
+    "message": "Dành cho các máy tính không được bật lần lượt trong hơn ba ngày. Tạo một thư mục trong OneDrive, Google Drive hoặc Dropbox và chọn cùng thư mục đó trên mỗi máy."
+  },
+  "pcsFolderChoose": {
+    "message": "Chọn thư mục"
+  },
+  "pcsFolderAllow": {
+    "message": "Cho phép truy cập thư mục"
+  },
+  "pcsFolderForget": {
+    "message": "Ngừng sử dụng"
+  },
+  "pcsFolderOk": {
+    "message": "Thư mục “$1”, đã đọc $2."
+  },
+  "pcsFolderNeed": {
+    "message": "Trình duyệt đã đóng quyền truy cập thư mục “$1”. Có thể mở lại từ bảng điều khiển."
+  },
+  "pcsFolderFailed": {
+    "message": "Không đọc được thư mục. Hãy chọn lại."
+  },
+  "pcsLocal": {
+    "message": "Vẫn riêng trên mỗi máy tính: tự động nhận, cảnh báo điện thoại, bộ sưu tập đã nhập, mã và ghi chú."
+  },
+  "pcsStop": {
+    "message": "Dừng đồng bộ"
+  },
+  "pcsStopConfirm": {
+    "message": "Bấm lần nữa để dừng"
+  },
+  "pcsStopped": {
+    "message": "Đã dừng đồng bộ. Những gì đã nhận vẫn ở lại đây."
   }
 }

@@ -162,6 +162,19 @@ message de plus de sept jours, ou venant de soi-meme, est ignore ; un verrou ne
 dure pas plus de dix minutes. Le protocole est ecrit dans
 `docs/specs/2026-09-26-relais-design.md`.
 
+La **synchro entre ordinateurs** (2.153.0, `watch/pc-sync.js`), coupee par defaut, passe par ce meme relais et cette meme cle.
+Quand vous l'activez, il part en plus : les jeux du registre, l'issue des offres, les souhaits, les etats du backlog, et les
+reglages d'une **liste blanche** (`FIELDS`). Un instantane reste **84 heures** chez ntfy, chiffre, contre 12 pour un message
+ordinaire. **Jamais un code de rachat** : une entree qui en porte un part sous son titre, et toute ligne qui contient un code connu
+est retiree avant l'envoi (un test le verifie). Jamais non plus les notes, l'alerte du telephone, ni les interrupteurs qui font
+agir l'extension (recuperation autonome, ajout Steam, jeux mobiles) : un autre appareil ne peut pas les allumer. A la reception,
+chaque champ est valide un par un, les dates futures sont refusees et la decompression est bornee. **Qui a le code lit et ecrit
+ces donnees** : il se garde comme un mot de passe. « Arreter la synchronisation » coupe ce PC ; pour ecarter un appareil perdu,
+arretez partout, puis reliez avec un nouveau code.
+
+Le **dossier partage** (`watch/sync-folder.js`) n'ajoute aucune permission au manifeste : le navigateur vous fait choisir UN
+dossier, et l'extension ne voit que lui. Elle y ecrit un fichier chiffre, et ne lit que les `fgc-synchro-*.txt`.
+
 Rien d'autre ne part tout seul.
 
 **L'agenda (2.46.0) est un fichier que vous telechargez**, pas un envoi : le

@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "Advanced"
+  },
+  "pcsTitle": {
+    "message": "Sync my computers"
+  },
+  "pcsIntro": {
+    "message": "Your games, lists, filters and settings, the same on every computer. End-to-end encrypted."
+  },
+  "pcsShow": {
+    "message": "Show the code"
+  },
+  "pcsHave": {
+    "message": "I have the code from another computer"
+  },
+  "pcsJoin": {
+    "message": "Connect"
+  },
+  "pcsBadCode": {
+    "message": "This code is not valid. Copy it in full."
+  },
+  "pcsReplace": {
+    "message": "This computer is already paired, probably with your phone. Click “Connect” again to replace that pairing: the phone will have to scan the new code."
+  },
+  "pcsCodeHint": {
+    "message": "On the other computer: Settings → Sync my computers, paste this code. It will take the settings from here; its games and lists are added to yours."
+  },
+  "pcsCopied": {
+    "message": "Code copied. Paste it on the other computer, then keep it to yourself."
+  },
+  "pcsJoined": {
+    "message": "Connected. Data from the other computer arrives as soon as it is on."
+  },
+  "pcsWaiting": {
+    "message": "No other computer has been heard from yet."
+  },
+  "pcsSeen": {
+    "message": "$1: seen $2"
+  },
+  "pcsLast": {
+    "message": "Last sync $1."
+  },
+  "pcsName": {
+    "message": "Name of this computer"
+  },
+  "pcsNow": {
+    "message": "Sync now"
+  },
+  "pcsDone": {
+    "message": "Sync done."
+  },
+  "pcsFailed": {
+    "message": "The sync did not complete. It will be retried automatically."
+  },
+  "pcsAccounts": {
+    "message": "A different account on this computer"
+  },
+  "pcsAccountsHint": {
+    "message": "Check a store if you use a different account for it here: its games will be neither sent nor received."
+  },
+  "pcsFolder": {
+    "message": "Shared folder"
+  },
+  "pcsFolderHint": {
+    "message": "For computers that go more than three days without being turned on one after the other. Create a folder in OneDrive, Google Drive or Dropbox, and choose the same one on each."
+  },
+  "pcsFolderChoose": {
+    "message": "Choose the folder"
+  },
+  "pcsFolderAllow": {
+    "message": "Allow access to the folder"
+  },
+  "pcsFolderForget": {
+    "message": "Stop using it"
+  },
+  "pcsFolderOk": {
+    "message": "Folder “$1”, read $2."
+  },
+  "pcsFolderNeed": {
+    "message": "The browser closed access to the folder “$1”. It can be reopened from the dashboard."
+  },
+  "pcsFolderFailed": {
+    "message": "The folder could not be read. Choose it again."
+  },
+  "pcsLocal": {
+    "message": "Kept separate on each computer: automatic claiming, phone alerts, the imported collection, codes and notes."
+  },
+  "pcsStop": {
+    "message": "Stop syncing"
+  },
+  "pcsStopConfirm": {
+    "message": "Click again to stop"
+  },
+  "pcsStopped": {
+    "message": "Syncing stopped. What was already received stays here."
   }
 }

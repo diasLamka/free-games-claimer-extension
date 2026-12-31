@@ -141,6 +141,28 @@ au moment de l'association (permission facultative), comme pour les alertes.
 - Appli : a chaque passage de la veille (fond ou ecran), avant de recuperer ;
   memes messages, memes moments.
 
+## Entre deux PC (2.153.0)
+
+Les quinze derniers jeux d'un `alive` ne suffisent pas a remettre d'accord deux
+ordinateurs. Un PC synchronise publie donc un INSTANTANE complet, decoupe en
+paquets, sous une autre enveloppe que les autres appareils ignorent :
+
+    fgc2. + base64url(iv || AES-256-GCM(deflate-raw(JSON)))
+
+- `X-Delay: 3d` et un `X-Sequence-ID` par paquet : ntfy garde le message 84 h
+  et remplace le precedent. Il se lit avec `&sched=1`, a chaque lecture, quel que
+  soit `since` ; il n'avance jamais le repere `since`.
+- Un paquet inchange repart au bout de 12 h ; 100 envois par jour au plus.
+- Fusion : la premiere date d'une prise gagne, le dernier changement d'un reglage
+  gagne, champ par champ ; un element retire laisse une trace pour ne pas revenir.
+  Le resultat ne depend pas de l'ordre.
+- Course : apres son `lock`, un PC attend 3,5 s et relit ; le premier verrou dans
+  l'ordre de ntfy garde le jeu. Au moindre doute, il recupere.
+- Dossier partage : le meme instantane, en un fichier `fgc-synchro-{dev}.txt`.
+
+Mesure sur ntfy.sh le 31/12/2026. Un autre serveur doit accepter un delai de trois
+jours (`message-delay-max`), sinon l'instantane est refuse et le PC le dit.
+
 ## Ce qui reste local
 
 Le secret vit dans le stockage local de l'extension (jamais synchronise,

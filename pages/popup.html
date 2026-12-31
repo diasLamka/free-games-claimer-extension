@@ -1309,17 +1309,17 @@
   :root[data-vue="onglet"] body {
     max-height: none;
     overflow: visible;
-    /* Un 24 pouces en 1920 est rempli ; au-dela de 2200, les lignes deviennent trop longues. */
-    max-width: 2200px;
-    margin: 0 auto;
+    /* Tout l'ecran, quel qu'il soit (2.153.0) : les colonnes suivent la fenetre, les textes gardent une ligne lisible. */
+    margin: 0;
   }
   :root[data-vue="onglet"] #open-dashboard { display: none; }
+  :root[data-vue="onglet"] .hint { max-width: 90ch; }
 
   @media (min-width: 760px) {
     :root[data-vue="onglet"] .tabs { display: none; }
     :root[data-vue="onglet"] .panes {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+      grid-template-columns: minmax(0, 1fr) clamp(300px, 40vw, 440px);
       grid-template-areas: "games codes" "games settings";
       grid-template-rows: auto 1fr;
     }
@@ -1371,11 +1371,16 @@
 
   @media (min-width: 1240px) {
     :root[data-vue="onglet"] .panes {
-      grid-template-columns: minmax(0, 1fr) clamp(300px, 21vw, 440px) clamp(340px, 23vw, 480px);
+      grid-template-columns: minmax(0, 1fr) max(300px, 21vw) max(340px, 23vw);
       grid-template-areas: "games codes settings";
       grid-template-rows: auto;
     }
     :root[data-vue="onglet"] #pane-settings { border-top: 0; }
+  }
+
+  /* Une fenetre tres basse (telephone couche, fort zoom) : le pied de page suit le contenu au lieu d'en couvrir un cinquieme. */
+  @media (min-width: 760px) and (max-height: 480px) {
+    :root[data-vue="onglet"] footer { position: static; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1947,6 +1952,60 @@
           <summary data-i18n="predictionTitle"></summary>
           <div id="prediction"></div>
         </details>
+      </details>
+    </section>
+    <!-- La synchro entre ordinateurs (2.153.0) : voir watch/pc-sync.js. -->
+    <section>
+      <details class="fold" id="fold-pcs">
+        <summary><h2 data-i18n="pcsTitle"></h2><span class="aside" id="fold-pcs-say"></span></summary>
+        <p class="hint" data-i18n="pcsIntro"></p>
+        <div id="pcs-off">
+          <div class="actions"><button class="primary" id="pcs-start" data-i18n="pcsShow"></button></div>
+          <label class="field stack">
+            <span data-i18n="pcsHave"></span>
+            <input type="text" id="pcs-paste" placeholder="FGC1-…" spellcheck="false" autocomplete="off">
+          </label>
+          <div class="actions"><button id="pcs-join" data-i18n="pcsJoin"></button></div>
+        </div>
+        <div id="pcs-code-box" hidden>
+          <p class="hint" data-i18n="pcsCodeHint"></p>
+          <code class="relay-code" id="pcs-code"></code>
+          <div class="actions">
+            <button id="pcs-copy" data-i18n="relayCopy"></button>
+            <button class="primary" id="pcs-code-done" data-i18n="relayDone"></button>
+          </div>
+          <p class="hint" data-i18n="relaySecretHint"></p>
+        </div>
+        <div id="pcs-on" hidden>
+          <ul class="pcs-list" id="pcs-list"></ul>
+          <p class="hint" id="pcs-state"></p>
+          <div class="actions">
+            <button class="primary" id="pcs-now" data-i18n="pcsNow"></button>
+            <button id="pcs-show" data-i18n="pcsShow"></button>
+          </div>
+          <label class="field stack">
+            <span data-i18n="pcsName"></span>
+            <input type="text" id="pcs-name" maxlength="40" spellcheck="false" autocomplete="off">
+          </label>
+          <div role="group" aria-labelledby="pcs-accounts-title">
+            <h3 class="pcs-sub" id="pcs-accounts-title" data-i18n="pcsAccounts"></h3>
+            <div class="checks" id="pcs-accounts"></div>
+            <p class="hint" data-i18n="pcsAccountsHint"></p>
+          </div>
+          <div id="pcs-folder" hidden>
+            <h3 class="pcs-sub" data-i18n="pcsFolder"></h3>
+            <p class="hint" data-i18n="pcsFolderHint"></p>
+            <p class="hint" id="pcs-folder-state"></p>
+            <div class="actions">
+              <button id="pcs-folder-choose" data-i18n="pcsFolderChoose"></button>
+              <button class="primary" id="pcs-folder-allow" data-i18n="pcsFolderAllow" hidden></button>
+              <button class="btn-sm" id="pcs-folder-forget" data-i18n="pcsFolderForget" hidden></button>
+            </div>
+          </div>
+          <p class="hint" data-i18n="pcsLocal"></p>
+          <div class="actions"><button class="btn-sm danger" id="pcs-stop" data-i18n="pcsStop"></button></div>
+        </div>
+        <p class="hint" id="pcs-note" role="status"></p>
       </details>
     </section>
     <!-- Le relais avec l'appli Android (2.87.0) : voir watch/relay.js. -->

@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "Avanzado"
+  },
+  "pcsTitle": {
+    "message": "Sincronizar mis ordenadores"
+  },
+  "pcsIntro": {
+    "message": "Tus juegos, listas, filtros y ajustes, iguales en cada ordenador. Cifrado de extremo a extremo."
+  },
+  "pcsShow": {
+    "message": "Mostrar el código"
+  },
+  "pcsHave": {
+    "message": "Tengo el código de otro ordenador"
+  },
+  "pcsJoin": {
+    "message": "Conectar"
+  },
+  "pcsBadCode": {
+    "message": "Este código no es válido. Cópialo entero."
+  },
+  "pcsReplace": {
+    "message": "Este ordenador ya está vinculado, seguramente a tu teléfono. Pulsa otra vez «Conectar» para sustituir esa vinculación: el teléfono tendrá que escanear el nuevo código."
+  },
+  "pcsCodeHint": {
+    "message": "En el otro ordenador: Ajustes → Sincronizar mis ordenadores, pega este código. Tomará los ajustes de aquí; sus juegos y listas se suman a los tuyos."
+  },
+  "pcsCopied": {
+    "message": "Código copiado. Pégalo en el otro ordenador y luego guárdalo para ti."
+  },
+  "pcsJoined": {
+    "message": "Conectado. Los datos del otro ordenador llegan en cuanto esté encendido."
+  },
+  "pcsWaiting": {
+    "message": "Todavía no se ha detectado ningún otro ordenador."
+  },
+  "pcsSeen": {
+    "message": "$1: visto $2"
+  },
+  "pcsLast": {
+    "message": "Última sincronización $1."
+  },
+  "pcsName": {
+    "message": "Nombre de este ordenador"
+  },
+  "pcsNow": {
+    "message": "Sincronizar ahora"
+  },
+  "pcsDone": {
+    "message": "Sincronización hecha."
+  },
+  "pcsFailed": {
+    "message": "La sincronización no se ha completado. Se volverá a intentar sola."
+  },
+  "pcsAccounts": {
+    "message": "Otra cuenta en este ordenador"
+  },
+  "pcsAccountsHint": {
+    "message": "Marca una tienda si aquí usas otra cuenta en ella: sus juegos no se enviarán ni se recibirán."
+  },
+  "pcsFolder": {
+    "message": "Carpeta compartida"
+  },
+  "pcsFolderHint": {
+    "message": "Para ordenadores que pasan más de tres días sin encenderse uno después del otro. Crea una carpeta en OneDrive, Google Drive o Dropbox y elige la misma en cada uno."
+  },
+  "pcsFolderChoose": {
+    "message": "Elegir la carpeta"
+  },
+  "pcsFolderAllow": {
+    "message": "Permitir el acceso a la carpeta"
+  },
+  "pcsFolderForget": {
+    "message": "Dejar de usarla"
+  },
+  "pcsFolderOk": {
+    "message": "Carpeta «$1», leída $2."
+  },
+  "pcsFolderNeed": {
+    "message": "El navegador ha cerrado el acceso a la carpeta «$1». Se vuelve a abrir desde el panel."
+  },
+  "pcsFolderFailed": {
+    "message": "No se ha podido leer la carpeta. Elígela de nuevo."
+  },
+  "pcsLocal": {
+    "message": "Siguen siendo propios de cada ordenador: la recogida automática, las alertas del teléfono, la colección importada, los códigos y las notas."
+  },
+  "pcsStop": {
+    "message": "Detener la sincronización"
+  },
+  "pcsStopConfirm": {
+    "message": "Pulsa otra vez para detener"
+  },
+  "pcsStopped": {
+    "message": "Sincronización detenida. Lo ya recibido se queda aquí."
   }
 }

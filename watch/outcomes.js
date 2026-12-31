@@ -173,7 +173,7 @@ function trim(outcomes) {
  *     offre terminee ne doit pas repousser la date, sinon toute la chronologie
  *     glisse a chaque reveil du service worker.
  */
-export function noteOutcomes(outcomes, entries, { now } = {}) {
+export function noteOutcomes(outcomes, entries, { now, obtained = null } = {}) {
   if (typeof now !== 'number') throw new TypeError('noter des issues : "maintenant" est obligatoire');
 
   let next = { ...(outcomes || {}) };
@@ -185,7 +185,11 @@ export function noteOutcomes(outcomes, entries, { now } = {}) {
     const k = outcomeKey(entry);
     if (next[k]) continue;
 
-    next[k] = makeOutcome(entry, { now });
+    const issue = makeOutcome(entry, { now });
+    /* Pris par un autre appareil (2.153.0) : aucun verdict ici, mais le jeu est bien au compte. `obtained(entry)` le dit
+       d'apres le registre, que le relais et la synchro entre PC viennent de completer. */
+    if (issue.outcome !== OUTCOMES.TAKEN && obtained && obtained(entry)) issue.outcome = OUTCOMES.TAKEN;
+    next[k] = issue;
     added++;
   }
 
@@ -211,6 +215,6 @@ export function outcomeEntries(outcomes) {
  * `noteOutcomes` est idempotent : la premiere issue gagne, et repasser sur une
  * offre deja figee ne coute qu'une comparaison.
  */
-export function noteOutcomesFromCatalog(outcomes, catalog, { now } = {}) {
-  return noteOutcomes(outcomes, Object.values(catalog || {}), { now });
+export function noteOutcomesFromCatalog(outcomes, catalog, { now, obtained = null } = {}) {
+  return noteOutcomes(outcomes, Object.values(catalog || {}), { now, obtained });
 }

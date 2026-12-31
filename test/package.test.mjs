@@ -178,6 +178,8 @@ test('le garde ignore l\'atelier, qui n\'a pas vocation a etre publie', () => {
      dans free-games-claimer.js. Le compter pour manquant refuserait tout
      empaquetage a jamais. */
   const candidats = candidatsAEmpaqueter();
+  // Le graphe du code n'existe que sur un poste de travail : present, il ne doit rien bloquer.
+  assert.ok(!candidats.some((c) => c.startsWith('graphify-out/')), 'graphify-out');
 
   assert.ok(candidats.includes('background.js'), 'background.js est un candidat');
   assert.ok(candidats.includes('watch/sources/gog.js'), 'watch/sources/gog.js est un candidat');

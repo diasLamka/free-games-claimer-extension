@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "高级"
+  },
+  "pcsTitle": {
+    "message": "同步我的电脑"
+  },
+  "pcsIntro": {
+    "message": "您的游戏、列表、筛选条件和设置在每台电脑上都相同。端到端加密。"
+  },
+  "pcsShow": {
+    "message": "显示代码"
+  },
+  "pcsHave": {
+    "message": "我有另一台电脑的代码"
+  },
+  "pcsJoin": {
+    "message": "连接"
+  },
+  "pcsBadCode": {
+    "message": "此代码无效。请完整复制。"
+  },
+  "pcsReplace": {
+    "message": "这台电脑已配对，可能是与您的手机。再次点击“连接”以替换该配对：手机需要扫描新代码。"
+  },
+  "pcsCodeHint": {
+    "message": "在另一台电脑上：设置 → 同步我的电脑，粘贴此代码。它将采用这里的设置；它的游戏和列表会添加到您的内容中。"
+  },
+  "pcsCopied": {
+    "message": "代码已复制。粘贴到另一台电脑上，然后请自己保管好。"
+  },
+  "pcsJoined": {
+    "message": "已连接。另一台电脑开机后，数据就会到达。"
+  },
+  "pcsWaiting": {
+    "message": "尚未收到其他电脑的消息。"
+  },
+  "pcsSeen": {
+    "message": "$1：最近出现于$2"
+  },
+  "pcsLast": {
+    "message": "上次同步：$1。"
+  },
+  "pcsName": {
+    "message": "这台电脑的名称"
+  },
+  "pcsNow": {
+    "message": "立即同步"
+  },
+  "pcsDone": {
+    "message": "同步完成。"
+  },
+  "pcsFailed": {
+    "message": "同步未完成。稍后会自动重试。"
+  },
+  "pcsAccounts": {
+    "message": "这台电脑使用其他账号"
+  },
+  "pcsAccountsHint": {
+    "message": "如果您在这里使用某个商店的其他账号，请勾选该商店：其游戏既不会发送也不会接收。"
+  },
+  "pcsFolder": {
+    "message": "共享文件夹"
+  },
+  "pcsFolderHint": {
+    "message": "适用于超过三天没有先后开机的电脑。请在 OneDrive、Google Drive 或 Dropbox 中新建一个文件夹，并在每台电脑上选择同一个。"
+  },
+  "pcsFolderChoose": {
+    "message": "选择文件夹"
+  },
+  "pcsFolderAllow": {
+    "message": "允许访问该文件夹"
+  },
+  "pcsFolderForget": {
+    "message": "不再使用"
+  },
+  "pcsFolderOk": {
+    "message": "文件夹“$1”，读取于$2。"
+  },
+  "pcsFolderNeed": {
+    "message": "浏览器已关闭对文件夹“$1”的访问。可在仪表板中重新打开。"
+  },
+  "pcsFolderFailed": {
+    "message": "无法读取该文件夹。请重新选择。"
+  },
+  "pcsLocal": {
+    "message": "以下内容在每台电脑上各自独立：自动领取、手机提醒、导入的收藏、代码和备注。"
+  },
+  "pcsStop": {
+    "message": "停止同步"
+  },
+  "pcsStopConfirm": {
+    "message": "再次点击以停止"
+  },
+  "pcsStopped": {
+    "message": "同步已停止。已收到的内容会保留在这里。"
   }
 }

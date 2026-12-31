@@ -93,9 +93,13 @@ export function findProblems({ sessions, watchedStores, relay, phoneOn, phoneSta
   if (relay) {
     /* Jamais entendu depuis l'association : on compte depuis l'association, pas depuis toujours. Sans aucune date, on ne
        sait rien, et on ne dit rien (regle 3). */
-    const vu = relay.peer && Number.isFinite(relay.peer.at) ? relay.peer.at : null;
+    /* Un PC eteint n'est pas une panne (2.153.0) : seul le silence du telephone compte. Un pair PC, ou une association faite
+       pour relier des PC, ne dit rien d'un telephone. */
+    const vu = Number.isFinite(relay.phoneAt) ? relay.phoneAt
+      : relay.peer && Number.isFinite(relay.peer.at) && relay.peer.role !== 'pc' ? relay.peer.at : null;
+    const sansTelephone = vu === null && (relay.pcs === true || Boolean(relay.peer && relay.peer.role === 'pc'));
     const depuis = vu !== null ? vu : (Number.isFinite(relay.pairedAt) ? relay.pairedAt : null);
-    if (depuis !== null && now - depuis > PEER_STALE_MS) out.push({ kind: KINDS.RELAY, key: null, detail: null });
+    if (!sansTelephone && depuis !== null && now - depuis > PEER_STALE_MS) out.push({ kind: KINDS.RELAY, key: null, detail: null });
   }
 
   if (phoneOn && phoneState && phoneState.ok === false) {

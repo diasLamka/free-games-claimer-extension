@@ -68,11 +68,15 @@ test('le popup remplit sa fenetre quand elle est plus large que 328 px, et le ta
   assert.match(HTML, /:root\[data-vue="onglet"\] body \{ width: auto; min-width: 0; \}/);
 });
 
-test('un ecran 1920 est rempli, et les pages larges suivent', () => {
-  const largeur = Number(HTML.match(/:root\[data-vue="onglet"\] body \{[^}]*?max-width: (\d+)px;/)[1]);
-  assert.ok(largeur >= 1920, `tableau de bord borne a ${largeur} px`);
-  for (const f of ['collection', 'historique', 'journal']) {
-    assert.ok(Number(lire(`pages/${f}.html`).match(/\.wrap \{ max-width: (\d+)px;/)[1]) >= 1600, f);
+/* « Que ca s'adapte pour tout type d'ecran » (2.153.0) : aucune largeur en dur ne borne plus une page. Mesure dans un vrai
+   navigateur de 320 a 5120 px, en redimensionnant la fenetre ouverte. */
+test('aucun ecran, meme ultra-large, ne laisse le tableau de bord entre deux marges', () => {
+  const corps = HTML.match(/:root\[data-vue="onglet"\] body \{\s*max-height[^}]*\}/)[0];
+  assert.doesNotMatch(corps, /max-width/);
+  assert.match(HTML, /grid-template-columns: minmax\(0, 1fr\) max\(300px, 21vw\) max\(340px, 23vw\);/);
+  assert.match(HTML, /:root\[data-vue="onglet"\] \.hint \{ max-width: 90ch; \}/, 'un texte garde une ligne lisible');
+  for (const f of ['collection', 'historique', 'journal', 'diagnostics', 'sentinel']) {
+    assert.match(lire(`pages/${f}.html`), /\.wrap \{ max-width: max\(\d+px, \d+vw\);/, f);
   }
 });
 

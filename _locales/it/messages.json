@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "Avanzate"
+  },
+  "pcsTitle": {
+    "message": "Sincronizza i miei computer"
+  },
+  "pcsIntro": {
+    "message": "I tuoi giochi, le liste, i filtri e le impostazioni, uguali su ogni computer. Crittografia end-to-end."
+  },
+  "pcsShow": {
+    "message": "Mostra il codice"
+  },
+  "pcsHave": {
+    "message": "Ho il codice di un altro computer"
+  },
+  "pcsJoin": {
+    "message": "Collega"
+  },
+  "pcsBadCode": {
+    "message": "Questo codice non è valido. Copialo per intero."
+  },
+  "pcsReplace": {
+    "message": "Questo computer è già abbinato, probabilmente al telefono. Clicca di nuovo su “Collega” per sostituire l'abbinamento: il telefono dovrà scansionare il nuovo codice."
+  },
+  "pcsCodeHint": {
+    "message": "Sull'altro computer: Impostazioni → Sincronizza i miei computer, incolla questo codice. Prenderà le impostazioni di qui; i suoi giochi e le sue liste si aggiungono ai tuoi."
+  },
+  "pcsCopied": {
+    "message": "Codice copiato. Incollalo sull'altro computer, poi tienilo per te."
+  },
+  "pcsJoined": {
+    "message": "Collegato. I dati dell'altro computer arrivano appena è acceso."
+  },
+  "pcsWaiting": {
+    "message": "Nessun altro computer si è ancora fatto sentire."
+  },
+  "pcsSeen": {
+    "message": "$1: visto $2"
+  },
+  "pcsLast": {
+    "message": "Ultima sincronizzazione $1."
+  },
+  "pcsName": {
+    "message": "Nome di questo computer"
+  },
+  "pcsNow": {
+    "message": "Sincronizza ora"
+  },
+  "pcsDone": {
+    "message": "Sincronizzazione eseguita."
+  },
+  "pcsFailed": {
+    "message": "La sincronizzazione non è riuscita. Verrà ritentata da sola."
+  },
+  "pcsAccounts": {
+    "message": "Un altro account su questo computer"
+  },
+  "pcsAccountsHint": {
+    "message": "Seleziona un negozio se qui usi un altro account: i suoi giochi non saranno né inviati né ricevuti."
+  },
+  "pcsFolder": {
+    "message": "Cartella condivisa"
+  },
+  "pcsFolderHint": {
+    "message": "Per computer che restano più di tre giorni senza essere accesi uno dopo l'altro. Crea una cartella in OneDrive, Google Drive o Dropbox e scegli la stessa su ognuno."
+  },
+  "pcsFolderChoose": {
+    "message": "Scegli la cartella"
+  },
+  "pcsFolderAllow": {
+    "message": "Consenti l'accesso alla cartella"
+  },
+  "pcsFolderForget": {
+    "message": "Non usarla più"
+  },
+  "pcsFolderOk": {
+    "message": "Cartella “$1”, letta $2."
+  },
+  "pcsFolderNeed": {
+    "message": "Il browser ha chiuso l'accesso alla cartella “$1”. Si riapre dalla dashboard."
+  },
+  "pcsFolderFailed": {
+    "message": "Impossibile leggere la cartella. Sceglila di nuovo."
+  },
+  "pcsLocal": {
+    "message": "Restano propri di ogni computer: il riscatto automatico, gli avvisi del telefono, la collezione importata, i codici e le note."
+  },
+  "pcsStop": {
+    "message": "Interrompi la sincronizzazione"
+  },
+  "pcsStopConfirm": {
+    "message": "Clicca di nuovo per interrompere"
+  },
+  "pcsStopped": {
+    "message": "Sincronizzazione interrotta. Ciò che è già arrivato resta qui."
   }
 }

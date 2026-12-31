@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "Pokročilé"
+  },
+  "pcsTitle": {
+    "message": "Synchronizovať moje počítače"
+  },
+  "pcsIntro": {
+    "message": "Vaše hry, zoznamy, filtre a nastavenia, rovnaké na každom počítači. Šifrované end-to-end."
+  },
+  "pcsShow": {
+    "message": "Zobraziť kód"
+  },
+  "pcsHave": {
+    "message": "Mám kód z iného počítača"
+  },
+  "pcsJoin": {
+    "message": "Prepojiť"
+  },
+  "pcsBadCode": {
+    "message": "Tento kód nie je platný. Skopírujte ho celý."
+  },
+  "pcsReplace": {
+    "message": "Tento počítač je už spárovaný, zrejme s vaším telefónom. Kliknite znova na „Prepojiť“ a párovanie sa nahradí: telefón bude musieť naskenovať nový kód."
+  },
+  "pcsCodeHint": {
+    "message": "Na druhom počítači: Nastavenia → Synchronizovať moje počítače, vložte tento kód. Prevezme nastavenia odtiaľto; jeho hry a zoznamy sa pridajú k vašim."
+  },
+  "pcsCopied": {
+    "message": "Kód skopírovaný. Vložte ho na druhom počítači a potom si ho nechajte pre seba."
+  },
+  "pcsJoined": {
+    "message": "Prepojené. Údaje z druhého počítača prídu, hneď ako bude zapnutý."
+  },
+  "pcsWaiting": {
+    "message": "Zatiaľ sa neozval žiadny iný počítač."
+  },
+  "pcsSeen": {
+    "message": "$1: videný $2"
+  },
+  "pcsLast": {
+    "message": "Posledná synchronizácia $1."
+  },
+  "pcsName": {
+    "message": "Názov tohto počítača"
+  },
+  "pcsNow": {
+    "message": "Synchronizovať teraz"
+  },
+  "pcsDone": {
+    "message": "Synchronizácia hotová."
+  },
+  "pcsFailed": {
+    "message": "Synchronizácia sa nepodarila. Zopakuje sa sama."
+  },
+  "pcsAccounts": {
+    "message": "Iný účet na tomto počítači"
+  },
+  "pcsAccountsHint": {
+    "message": "Označte obchod, ak v ňom tu používate iný účet: jeho hry sa nebudú odosielať ani prijímať."
+  },
+  "pcsFolder": {
+    "message": "Zdieľaný priečinok"
+  },
+  "pcsFolderHint": {
+    "message": "Pre počítače, ktoré viac ako tri dni nie sú zapnuté jeden po druhom. Vytvorte priečinok v OneDrive, Google Drive alebo Dropboxe a na každom vyberte ten istý."
+  },
+  "pcsFolderChoose": {
+    "message": "Vybrať priečinok"
+  },
+  "pcsFolderAllow": {
+    "message": "Povoliť prístup k priečinku"
+  },
+  "pcsFolderForget": {
+    "message": "Už nepoužívať"
+  },
+  "pcsFolderOk": {
+    "message": "Priečinok „$1“, načítaný $2."
+  },
+  "pcsFolderNeed": {
+    "message": "Prehliadač zatvoril prístup k priečinku „$1“. Znova sa otvára z nástenky."
+  },
+  "pcsFolderFailed": {
+    "message": "Priečinok sa nepodarilo prečítať. Vyberte ho znova."
+  },
+  "pcsLocal": {
+    "message": "Na každom počítači ostáva vlastné: automatické získavanie, upozornenia telefónu, importovaná zbierka, kódy a poznámky."
+  },
+  "pcsStop": {
+    "message": "Zastaviť synchronizáciu"
+  },
+  "pcsStopConfirm": {
+    "message": "Kliknite znova na zastavenie"
+  },
+  "pcsStopped": {
+    "message": "Synchronizácia zastavená. Čo už prišlo, ostáva tu."
   }
 }

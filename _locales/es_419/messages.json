@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "Avanzado"
+  },
+  "pcsTitle": {
+    "message": "Sincronizar mis computadoras"
+  },
+  "pcsIntro": {
+    "message": "Tus juegos, listas, filtros y configuración, iguales en cada computadora. Cifrado de extremo a extremo."
+  },
+  "pcsShow": {
+    "message": "Mostrar el código"
+  },
+  "pcsHave": {
+    "message": "Tengo el código de otra computadora"
+  },
+  "pcsJoin": {
+    "message": "Conectar"
+  },
+  "pcsBadCode": {
+    "message": "Este código no es válido. Cópialo entero."
+  },
+  "pcsReplace": {
+    "message": "Esta computadora ya está vinculada, seguramente a tu teléfono. Presiona otra vez «Conectar» para sustituir esa vinculación: el teléfono tendrá que escanear el nuevo código."
+  },
+  "pcsCodeHint": {
+    "message": "En la otra computadora: Configuración → Sincronizar mis computadoras, pega este código. Tomará la configuración de aquí; sus juegos y listas se suman a los tuyos."
+  },
+  "pcsCopied": {
+    "message": "Código copiado. Pégalo en la otra computadora y luego guárdalo para ti."
+  },
+  "pcsJoined": {
+    "message": "Conectado. Los datos de la otra computadora llegan en cuanto esté encendida."
+  },
+  "pcsWaiting": {
+    "message": "Todavía no se ha detectado ninguna otra computadora."
+  },
+  "pcsSeen": {
+    "message": "$1: vista $2"
+  },
+  "pcsLast": {
+    "message": "Última sincronización $1."
+  },
+  "pcsName": {
+    "message": "Nombre de esta computadora"
+  },
+  "pcsNow": {
+    "message": "Sincronizar ahora"
+  },
+  "pcsDone": {
+    "message": "Sincronización hecha."
+  },
+  "pcsFailed": {
+    "message": "La sincronización no se ha completado. Se volverá a intentar sola."
+  },
+  "pcsAccounts": {
+    "message": "Otra cuenta en esta computadora"
+  },
+  "pcsAccountsHint": {
+    "message": "Marca una tienda si aquí usas otra cuenta en ella: sus juegos no se enviarán ni se recibirán."
+  },
+  "pcsFolder": {
+    "message": "Carpeta compartida"
+  },
+  "pcsFolderHint": {
+    "message": "Para computadoras que pasan más de tres días sin encenderse una después de la otra. Crea una carpeta en OneDrive, Google Drive o Dropbox y elige la misma en cada una."
+  },
+  "pcsFolderChoose": {
+    "message": "Elegir la carpeta"
+  },
+  "pcsFolderAllow": {
+    "message": "Permitir el acceso a la carpeta"
+  },
+  "pcsFolderForget": {
+    "message": "Dejar de usarla"
+  },
+  "pcsFolderOk": {
+    "message": "Carpeta «$1», leída $2."
+  },
+  "pcsFolderNeed": {
+    "message": "El navegador ha cerrado el acceso a la carpeta «$1». Se vuelve a abrir desde el panel."
+  },
+  "pcsFolderFailed": {
+    "message": "No se ha podido leer la carpeta. Elígela de nuevo."
+  },
+  "pcsLocal": {
+    "message": "Siguen siendo propios de cada computadora: la recogida automática, las alertas del teléfono, la colección importada, los códigos y las notas."
+  },
+  "pcsStop": {
+    "message": "Detener la sincronización"
+  },
+  "pcsStopConfirm": {
+    "message": "Presiona otra vez para detener"
+  },
+  "pcsStopped": {
+    "message": "Sincronización detenida. Lo ya recibido se queda aquí."
   }
 }

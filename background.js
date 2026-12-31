@@ -46,6 +46,11 @@ import { KEY_LIBRARY, PLATFORM_STORES, addedEntries, integrateHistory, falseOwne
 import {
   KEY_SESSIONS, PROBED_STORES, fromImportStatus, recordSession, readSession, dueForProbe, needsPage, settle,
 } from './watch/session.js';
+import { KEY_RELAY, readRelay, relayContext } from './watch/relay.js';
+import {
+  KEY_SYNC, WATCHED_KEYS as SYNC_WATCHED, exchangeFiles, noteFolder, pairPcs, readSync, setSync, shareAll, stopSync, syncAll,
+} from './watch/pc-sync.js';
+import { folderAllowed, folderRound, forgetFolder, loadFolder } from './watch/sync-folder.js';
 import { senderKind, messageAllowed, isOurs, hostMatchers, relayRequest } from './watch/messaging.js';
 import { STORE_LABELS, STATES, isExpired, webUrl } from './watch/offer.js';
 import { KEY_JOURNAL, makeEntry, appendTo, clearJournal } from './watch/journal.js';
@@ -117,6 +122,8 @@ const api = (typeof browser !== 'undefined' && browser.runtime) ? browser : chro
 
 const ALARM_MAIN = 'veille-principale';
 const ALARM_NET = 'veille-filet';
+/** Un reglage ou un jeu vient de changer : les autres PC doivent le savoir (2.153.0). */
+const ALARM_SYNC = 'veille-synchro';
 
 /** Notre plancher, independant de celui du navigateur. */
 const MIN_DELAY_MS = 60 * 1000;
@@ -1434,7 +1441,65 @@ api.alarms.onAlarm.addListener((alarme) => {
   if (alarme.name === ALARM_NET) {
     // Le filet ne travaille pas : il verifie que la principale existe encore.
     planifier('filet');
+    syncNow('filet').catch((e) => record('warn', 'synchro impossible (filet)', e));
+    return;
   }
+  if (alarme.name === ALARM_SYNC) {
+    syncNow('changement').catch((e) => record('warn', 'synchro impossible (changement)', e));
+  }
+});
+
+/* La synchro entre PC (2.153.0), hors des cycles : ils peuvent etre espaces de plusieurs heures, et un reglage change ici doit
+ * se voir la-bas sans attendre. Elle passe toutes les demi-heures avec le filet, une minute apres un changement, et a
+ * l'ouverture du popup. Le worker est le seul a lire et ecrire le relais : deux contextes se voleraient leurs messages. */
+const SYNC_REST_MS = 60 * 1000;
+let lastSync = 0;
+
+async function syncNow(origine, { force = false } = {}) {
+  const now = Date.now();
+  if (!force && now - lastSync < SYNC_REST_MS) return { ok: true, skipped: true };
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return { ok: false, why: 'offline' };
+  const raw = await readKeys(api, [KEY_RELAY, KEYS.OFFERS]);
+  if (!readRelay(raw[KEY_RELAY])) return { ok: false, why: 'off' };
+  lastSync = now;
+  const fetchImpl = (u, i) => fetch(u, i);
+  const lu = await syncAll({ chrome: api, fetch: fetchImpl, now, record, catalog: raw[KEYS.OFFERS] || {}, keepHelp: true });
+  if (!lu) return { ok: false, why: 'off' };
+  await folderFromWorker(lu.ctx, now);
+  const envoi = await shareAll({ chrome: api, fetch: fetchImpl, ctx: lu.ctx, now, record });
+  if (envoi && envoi.sent) record('info', `synchro (${origine}) : ${envoi.sent} paquet(s) envoye(s)`);
+  const { error } = readSync((await readKeys(api, KEY_SYNC))[KEY_SYNC]);
+  const relais = readRelay((await readKeys(api, KEY_RELAY))[KEY_RELAY]);
+  return { ok: !error && !(relais && relais.lastError), why: error || (relais && relais.lastError) || null };
+}
+
+/** Le dossier partage, quand le navigateur laisse le worker y entrer. Sinon il le note, et le tableau de bord s'en charge. */
+async function folderFromWorker(ctx, now) {
+  const { on, folder } = readSync((await readKeys(api, KEY_SYNC))[KEY_SYNC]);
+  if (on !== true || !folder) return;
+  try {
+    const dir = await loadFolder();
+    if (!(await folderAllowed(dir))) {
+      if (!folder.need) await noteFolder(api, { ...folder, need: true });
+      return;
+    }
+    const r = await folderRound({
+      dir, dev: ctx.cfg.dev, now, hash: folder.hash, exchange: (texts) => exchangeFiles({ chrome: api, ctx, texts, now, record }),
+    });
+    if (r) await noteFolder(api, r);
+  } catch (e) {
+    record('warn', 'dossier partage illisible', e);
+    await noteFolder(api, { ...folder, need: true });
+  }
+}
+
+api.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local' || !SYNC_WATCHED.some((k) => changes[k])) return;
+  (async () => {
+    if (readSync((await readKeys(api, KEY_SYNC))[KEY_SYNC]).on !== true) return;
+    // Une alarme deja posee suffit : la repousser a chaque ecriture d'une rafale la ferait ne jamais sonner.
+    if (!(await api.alarms.get(ALARM_SYNC))) await api.alarms.create(ALARM_SYNC, { delayInMinutes: 1 });
+  })().catch((e) => record('warn', 'synchro : alarme impossible', e));
 });
 
 /* Les raccourcis clavier (2.69.0), declares dans `commands` du manifeste.
@@ -1458,7 +1523,10 @@ if (api.commands && api.commands.onCommand) {
   });
 }
 
-api.runtime.onStartup.addListener(() => planifier('demarrage'));
+api.runtime.onStartup.addListener(() => {
+  planifier('demarrage');
+  syncNow('demarrage').catch((e) => record('warn', 'synchro impossible (demarrage)', e));
+});
 
 // Une mise a jour efface les alarmes : 'update' compte autant que 'install'.
 api.runtime.onInstalled.addListener(() => planifier('installation'));
@@ -2610,6 +2678,54 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
 
   if (msg.type === 'fgc-auto-backup') {
     maybeAutoBackup(Date.now(), { force: true }).then(sendResponse);
+    return true;
+  }
+
+  if (msg.type === 'fgc-sync-now') {
+    syncNow('popup', { force: msg.force === true }).then(sendResponse)
+      .catch((e) => { record('warn', 'synchro impossible (popup)', e); sendResponse({ ok: false, why: String((e && e.message) || e) }); });
+    return true;
+  }
+
+  if (msg.type === 'fgc-sync-pair') {
+    pairPcs({ chrome: api, code: typeof msg.code === 'string' ? msg.code : null, replace: msg.replace === true, now: Date.now() })
+      .then((r) => {
+        sendResponse(r);
+        // Tout de suite, dans les deux sens : l'autre PC trouve ce qu'il faut des sa prochaine lecture.
+        if (r.ok) return syncNow('association', { force: true });
+        return null;
+      })
+      .catch((e) => { record('warn', 'association des PC impossible', e); sendResponse({ ok: false, why: 'error' }); });
+    return true;
+  }
+
+  if (msg.type === 'fgc-sync-set') {
+    setSync(api, { name: msg.name, skip: msg.skip }).then(() => sendResponse({ ok: true })).catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+
+  if (msg.type === 'fgc-sync-stop') {
+    (async () => {
+      try { await forgetFolder(); } catch { /* jamais choisi */ }
+      await stopSync(api);
+      sendResponse({ ok: true });
+    })().catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+
+  /* Le tableau de bord a acces au dossier partage quand le worker ne l'a plus : il lit et ecrit les fichiers, le worker fusionne.
+     `note` : ce que la page a fait du dossier (choisi, relu, oublie). */
+  if (msg.type === 'fgc-sync-folder') {
+    (async () => {
+      if (msg.note !== undefined) {
+        const f = msg.note;
+        await noteFolder(api, f && typeof f === 'object' ? f : null);
+        sendResponse({ ok: true });
+        return;
+      }
+      const ctx = await relayContext(api);
+      sendResponse(ctx ? await exchangeFiles({ chrome: api, ctx, texts: msg.texts, now: Date.now(), record }) : null);
+    })().catch((e) => { record('warn', 'dossier partage impossible', e); sendResponse(null); });
     return true;
   }
 

@@ -4,6 +4,20 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.153.0 -- 2026-12-31
+
+**Les memes jeux sur tous vos ordinateurs, et un affichage pour tous les ecrans**
+
+- **Synchroniser mes ordinateurs** (Reglages > Avance) : un ordinateur montre un code, l'autre le saisit. Jeux recuperes, historique des offres, souhaits, etats du backlog, exclusions, filtres, magasins suivis et apparence deviennent les memes partout. Le PC qui saisit le code prend les reglages de l'autre ; ensuite, le dernier changement gagne.
+- Un reglage change ici part au bout d'une minute ; l'autre PC le lit toutes les demi-heures, ou a l'ouverture du popup.
+- **Deux PC allumes en meme temps** ne prennent plus le meme jeu : le premier verrou gagne.
+- **Dossier partage** (facultatif, Chrome et Edge) : pour des PC qui restent plus de trois jours et demi sans se croiser, un dossier OneDrive, Google Drive ou Dropbox prend le relais. Un fichier chiffre par PC.
+- **Un autre compte sur ce PC** : une case par magasin, dont les jeux ne partent pas et n'arrivent pas.
+- **Bilan** : il compte aussi ce que les autres appareils ont pris, telephone compris. Votre total peut donc monter. Une offre prise ailleurs n'est plus notee « ratee ».
+- Restent propres a chaque PC : la recuperation automatique, l'ajout Steam, les alertes, la collection importee, les codes et les notes.
+- **Affichage** : le tableau de bord remplit tout l'ecran, ultra-large compris, et suit la fenetre quand on la redimensionne. Collection, historique, journal et diagnostic aussi.
+- Un tableau de bord reste ouvert ne recrit plus d'anciens reglages par-dessus les nouveaux.
+
 ## Extension 2.152.0 -- 2026-12-31
 
 **L'affichage suit l'ecran, et Luna ne dit plus « pris » a tort**

@@ -16,7 +16,7 @@
  * Module pur.
  */
 import { readWorth, readCurrency, UNKNOWN_CURRENCY } from './filters.js';
-import { STORE_LABELS, STORES, worthSource } from './offer.js';
+import { STORE_LABELS, STORES, normaliseTitle, worthSource } from './offer.js';
 
 /** Statuts qui signifient « le jeu est a moi ». */
 export const ACQUIRED_STATUSES = Object.freeze(['claimed', 'redeemed']);
@@ -39,6 +39,9 @@ export function alreadyYours(entry) {
   const reason = String((entry && entry.reason) || '');
   return ALREADY_REASONS.includes(reason) || LEGACY_ALREADY.test(reason);
 }
+
+/** Le meme titre, chez le meme magasin, a moins d'une semaine : une seule prise, vue par deux appareils. */
+const SAME_CLAIM_MS = 7 * 24 * 3600 * 1000;
 
 /** Cles d'historique du moteur, par nom de plateforme. */
 export const PLATFORMS = Object.freeze({
@@ -95,7 +98,8 @@ export function claimsMade(histories = {}, catalog = {}, { since = 0, library = 
         key,
         store,
         // Puis le titre que le moteur a lu sur la page (2.41.0).
-        title: (known && known.title) || (frozen && frozen.title) || e.title || null,
+        // L'echange d'un code n'a que son motif pour titre : la cle, elle, est le code.
+        title: (known && known.title) || (frozen && frozen.title) || e.title || (/^code:/.test(key) ? e.reason : null) || null,
         worth: readWorth(worth),
         currency: readCurrency(worth),
         /* D'ou vient la valeur (2.103.0) : le catalogue si elle y est encore,
@@ -103,9 +107,29 @@ export function claimsMade(histories = {}, catalog = {}, { since = 0, library = 
         source: (known && known.worth) ? worthSource(known) : ((frozen && frozen.wsrc) || null),
         ts: e.ts,
         status: e.status,
-        already: alreadyYours(e),
+        /* Trouve « deja a vous » ici parce qu'un autre PC venait de le prendre : c'est une prise (2.153.0). */
+        already: alreadyYours(e) && !(frozen && frozen.taken === true),
       });
     }
+  }
+
+  /* Ce que les autres appareils ont pris (2.153.0). L'historique est celui de CE PC : sans cela, deux ordinateurs relies
+     affichaient deux bilans. `via` ne se pose qu'a la reception ; une prise d'ici n'est donc jamais comptee deux fois, et le
+     meme titre a moins d'une semaine est la meme prise sous un autre identifiant. */
+  const ici = new Set(out.map((r) => `${r.store}:${String(r.key).replace(/^(slug|offer|code):/, '')}`));
+  const titres = new Map();
+  for (const r of out) {
+    const n = r.title ? normaliseTitle(r.title) : '';
+    if (n) titres.set(`${r.store}|${n}`, [...(titres.get(`${r.store}|${n}`) || []), r.ts]);
+  }
+  for (const [k, e] of Object.entries(library || {})) {
+    if (!e || !e.via || !e.ts || e.ts < since || ici.has(k) || !ACQUIRED_STATUSES.includes(e.status || 'claimed')) continue;
+    const n = e.title ? normaliseTitle(e.title) : '';
+    if (n && (titres.get(`${e.store}|${n}`) || []).some((ts) => Math.abs(ts - e.ts) < SAME_CLAIM_MS)) continue;
+    out.push({
+      key: `slug:${e.id}`, store: e.store, title: e.title || null, worth: readWorth(e.worth), currency: readCurrency(e.worth),
+      source: e.wsrc || null, ts: e.ts, status: e.status || 'claimed', already: e.already === true,
+    });
   }
 
   return out.sort((a, b) => b.ts - a.ts);

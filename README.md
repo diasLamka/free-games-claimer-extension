@@ -24,6 +24,12 @@ allume recupere, l'autre ne retente pas (`watch/relay.js`, chiffre de bout en
 bout, par ntfy). **L'anti-doublon** previent, sur la fiche d'un jeu payant,
 qu'il est deja a vous ailleurs (`watch/owned-guard.js`).
 
+**La synchro entre ordinateurs** (2.153.0) : memes jeux, memes listes, memes
+filtres et reglages sur chaque PC. Reglages -> Avance -> Synchroniser mes
+ordinateurs : l'un montre un code, l'autre le saisit. Chiffre de bout en bout,
+par le meme relais (`watch/pc-sync.js`), et par un dossier partage pour des PC
+qui ne se croisent jamais (`watch/sync-folder.js`).
+
 **Vos gouts** (2.99.0) : ce que vous jouez, finissez ou ecartez fait un profil
 (les etiquettes des joueurs Steam qui reviennent dans vos jeux) ; les offres
 qui lui ressemblent portent **Pour vous**, la notification dit de quoi elles se
@@ -379,6 +385,8 @@ est declare `"type": "module"`.
 | `checkout-reading.js` | la mesure du total de commande Epic : ce que les frames d'achat ont lu (boutons, lignes Total, montants), nettoye et mis en lignes de journal -- une mesure, jamais une decision |
 | `hotte.js` | la hotte : les codes en double rangees a part, a offrir par QR code -- jamais dans une sauvegarde ni une alerte |
 | `preflight.js` | le compte a rebours : deux heures avant l'ouverture d'Epic, ce qui cloche (session perdue, relais muet, alerte telephone en panne) -- silence quand tout va bien |
+| `pc-sync.js` | la synchro entre PC : ce qui part (une liste blanche), la fusion qui donne le meme resultat dans tous les ordres, la course entre deux PC -- jamais un code de rachat |
+| `sync-folder.js` | le dossier partage choisi par l'utilisateur : un fichier chiffre par PC |
 | `breath.js` | le souffle : les heures ou chaque magasin pose des defis (statistiques locales), et le decalage des recuperations qui peuvent attendre -- jamais un captcha contourne |
 | `shield.js` | le bouclier : reconnaitre une page qui se fait passer pour Epic, Steam ou GOG (adresse imitee, fausse connexion, promesses) -- conservateur, calcule sur la machine |
 | `phone.js` | l'alerte telephone par ntfy, Discord ou Telegram : pannes, defis, jeux attendus, recap -- jamais un code, jamais un cookie |

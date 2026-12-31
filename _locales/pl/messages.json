@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "Zaawansowane"
+  },
+  "pcsTitle": {
+    "message": "Synchronizuj moje komputery"
+  },
+  "pcsIntro": {
+    "message": "Twoje gry, listy, filtry i ustawienia, takie same na każdym komputerze. Szyfrowanie end-to-end."
+  },
+  "pcsShow": {
+    "message": "Pokaż kod"
+  },
+  "pcsHave": {
+    "message": "Mam kod z innego komputera"
+  },
+  "pcsJoin": {
+    "message": "Połącz"
+  },
+  "pcsBadCode": {
+    "message": "Ten kod jest nieprawidłowy. Skopiuj go w całości."
+  },
+  "pcsReplace": {
+    "message": "Ten komputer jest już sparowany, zapewne z telefonem. Kliknij ponownie „Połącz”, aby zastąpić to parowanie: telefon będzie musiał zeskanować nowy kod."
+  },
+  "pcsCodeHint": {
+    "message": "Na drugim komputerze: Ustawienia → Synchronizuj moje komputery, wklej ten kod. Przejmie ustawienia stąd; jego gry i listy zostaną dodane do Twoich."
+  },
+  "pcsCopied": {
+    "message": "Kod skopiowany. Wklej go na drugim komputerze, a potem zachowaj dla siebie."
+  },
+  "pcsJoined": {
+    "message": "Połączono. Dane z drugiego komputera dotrą, gdy tylko będzie włączony."
+  },
+  "pcsWaiting": {
+    "message": "Żaden inny komputer jeszcze się nie odezwał."
+  },
+  "pcsSeen": {
+    "message": "$1: widziany $2"
+  },
+  "pcsLast": {
+    "message": "Ostatnia synchronizacja $1."
+  },
+  "pcsName": {
+    "message": "Nazwa tego komputera"
+  },
+  "pcsNow": {
+    "message": "Synchronizuj teraz"
+  },
+  "pcsDone": {
+    "message": "Synchronizacja zakończona."
+  },
+  "pcsFailed": {
+    "message": "Synchronizacja się nie powiodła. Zostanie ponowiona automatycznie."
+  },
+  "pcsAccounts": {
+    "message": "Inne konto na tym komputerze"
+  },
+  "pcsAccountsHint": {
+    "message": "Zaznacz sklep, jeśli używasz w nim tutaj innego konta: jego gry nie będą wysyłane ani odbierane."
+  },
+  "pcsFolder": {
+    "message": "Folder współdzielony"
+  },
+  "pcsFolderHint": {
+    "message": "Dla komputerów, które przez ponad trzy dni nie są włączane jeden po drugim. Utwórz folder w OneDrive, Google Drive lub Dropbox i wybierz ten sam na każdym."
+  },
+  "pcsFolderChoose": {
+    "message": "Wybierz folder"
+  },
+  "pcsFolderAllow": {
+    "message": "Zezwól na dostęp do folderu"
+  },
+  "pcsFolderForget": {
+    "message": "Przestań używać"
+  },
+  "pcsFolderOk": {
+    "message": "Folder „$1”, odczytany $2."
+  },
+  "pcsFolderNeed": {
+    "message": "Przeglądarka zamknęła dostęp do folderu „$1”. Można go otworzyć ponownie z pulpitu."
+  },
+  "pcsFolderFailed": {
+    "message": "Nie udało się odczytać folderu. Wybierz go ponownie."
+  },
+  "pcsLocal": {
+    "message": "Osobne na każdym komputerze pozostają: automatyczne odbieranie, alerty telefonu, zaimportowana kolekcja, kody i notatki."
+  },
+  "pcsStop": {
+    "message": "Zatrzymaj synchronizację"
+  },
+  "pcsStopConfirm": {
+    "message": "Kliknij ponownie, aby zatrzymać"
+  },
+  "pcsStopped": {
+    "message": "Synchronizacja zatrzymana. To, co już odebrano, zostaje tutaj."
   }
 }

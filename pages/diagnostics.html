@@ -152,7 +152,13 @@
     line-height: 1.55;
   }
 
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px 64px; }
+  .wrap { max-width: max(860px, 90vw); margin: 0 auto; padding: 0 24px 64px; }
+  /* Un ecran large : les mesures cote a cote (2.153.0). */
+  @media (min-width: 1400px) {
+    .wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(580px, 1fr)); column-gap: 28px; align-items: start; }
+    .wrap > :not(section) { grid-column: 1 / -1; }
+    .wrap > section { min-width: 0; }
+  }
 
   header {
     display: flex;

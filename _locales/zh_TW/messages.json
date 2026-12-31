@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "進階"
+  },
+  "pcsTitle": {
+    "message": "同步我的電腦"
+  },
+  "pcsIntro": {
+    "message": "您的遊戲、清單、篩選條件和設定在每台電腦上都相同。端對端加密。"
+  },
+  "pcsShow": {
+    "message": "顯示代碼"
+  },
+  "pcsHave": {
+    "message": "我有另一台電腦的代碼"
+  },
+  "pcsJoin": {
+    "message": "連線"
+  },
+  "pcsBadCode": {
+    "message": "此代碼無效。請完整複製。"
+  },
+  "pcsReplace": {
+    "message": "這台電腦已配對，可能是與您的手機。再次點選「連線」以取代該配對：手機需要掃描新代碼。"
+  },
+  "pcsCodeHint": {
+    "message": "在另一台電腦上：設定 → 同步我的電腦，貼上此代碼。它會採用這裡的設定；它的遊戲和清單會加入您的內容中。"
+  },
+  "pcsCopied": {
+    "message": "代碼已複製。貼到另一台電腦上，然後請自行保管好。"
+  },
+  "pcsJoined": {
+    "message": "已連線。另一台電腦開機後，資料就會送達。"
+  },
+  "pcsWaiting": {
+    "message": "尚未收到其他電腦的消息。"
+  },
+  "pcsSeen": {
+    "message": "$1：最近出現於$2"
+  },
+  "pcsLast": {
+    "message": "上次同步：$1。"
+  },
+  "pcsName": {
+    "message": "這台電腦的名稱"
+  },
+  "pcsNow": {
+    "message": "立即同步"
+  },
+  "pcsDone": {
+    "message": "同步完成。"
+  },
+  "pcsFailed": {
+    "message": "同步未完成。稍後會自動重試。"
+  },
+  "pcsAccounts": {
+    "message": "這台電腦使用其他帳號"
+  },
+  "pcsAccountsHint": {
+    "message": "如果您在這裡使用某個商店的其他帳號，請勾選該商店：其遊戲既不會傳送也不會接收。"
+  },
+  "pcsFolder": {
+    "message": "共用資料夾"
+  },
+  "pcsFolderHint": {
+    "message": "適用於超過三天沒有先後開機的電腦。請在 OneDrive、Google Drive 或 Dropbox 中新增一個資料夾，並在每台電腦上選擇同一個。"
+  },
+  "pcsFolderChoose": {
+    "message": "選擇資料夾"
+  },
+  "pcsFolderAllow": {
+    "message": "允許存取該資料夾"
+  },
+  "pcsFolderForget": {
+    "message": "不再使用"
+  },
+  "pcsFolderOk": {
+    "message": "資料夾「$1」，讀取於$2。"
+  },
+  "pcsFolderNeed": {
+    "message": "瀏覽器已關閉對資料夾「$1」的存取。可在儀表板中重新開啟。"
+  },
+  "pcsFolderFailed": {
+    "message": "無法讀取該資料夾。請重新選擇。"
+  },
+  "pcsLocal": {
+    "message": "以下內容在每台電腦上各自獨立：自動領取、手機提醒、匯入的收藏、代碼和備註。"
+  },
+  "pcsStop": {
+    "message": "停止同步"
+  },
+  "pcsStopConfirm": {
+    "message": "再次點選以停止"
+  },
+  "pcsStopped": {
+    "message": "同步已停止。已收到的內容會保留在這裡。"
   }
 }

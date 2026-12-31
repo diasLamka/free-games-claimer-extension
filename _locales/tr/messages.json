@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "Gelişmiş"
+  },
+  "pcsTitle": {
+    "message": "Bilgisayarlarımı eşitle"
+  },
+  "pcsIntro": {
+    "message": "Oyunlarınız, listeleriniz, filtreleriniz ve ayarlarınız her bilgisayarda aynı. Uçtan uca şifreli."
+  },
+  "pcsShow": {
+    "message": "Kodu göster"
+  },
+  "pcsHave": {
+    "message": "Başka bir bilgisayarın kodu bende"
+  },
+  "pcsJoin": {
+    "message": "Bağla"
+  },
+  "pcsBadCode": {
+    "message": "Bu kod geçerli değil. Tamamını kopyalayın."
+  },
+  "pcsReplace": {
+    "message": "Bu bilgisayar zaten eşleşmiş, büyük olasılıkla telefonunuzla. Bu eşleşmeyi değiştirmek için “Bağla”ya yeniden tıklayın: telefonun yeni kodu taraması gerekecek."
+  },
+  "pcsCodeHint": {
+    "message": "Diğer bilgisayarda: Ayarlar → Bilgisayarlarımı eşitle, bu kodu yapıştırın. Buradaki ayarları alır; oyunları ve listeleri sizinkilere eklenir."
+  },
+  "pcsCopied": {
+    "message": "Kod kopyalandı. Diğer bilgisayara yapıştırın, sonra kendinize saklayın."
+  },
+  "pcsJoined": {
+    "message": "Bağlandı. Diğer bilgisayarın verileri, o açılır açılmaz gelir."
+  },
+  "pcsWaiting": {
+    "message": "Henüz başka bir bilgisayardan haber alınmadı."
+  },
+  "pcsSeen": {
+    "message": "$1: görüldü $2"
+  },
+  "pcsLast": {
+    "message": "Son eşitleme $1."
+  },
+  "pcsName": {
+    "message": "Bu bilgisayarın adı"
+  },
+  "pcsNow": {
+    "message": "Şimdi eşitle"
+  },
+  "pcsDone": {
+    "message": "Eşitleme tamamlandı."
+  },
+  "pcsFailed": {
+    "message": "Eşitleme tamamlanamadı. Kendiliğinden yeniden denenecek."
+  },
+  "pcsAccounts": {
+    "message": "Bu bilgisayarda başka bir hesap"
+  },
+  "pcsAccountsHint": {
+    "message": "Burada başka bir hesap kullandığınız mağazayı işaretleyin: oyunları ne gönderilir ne de alınır."
+  },
+  "pcsFolder": {
+    "message": "Paylaşılan klasör"
+  },
+  "pcsFolderHint": {
+    "message": "Üç günden uzun süre art arda açılmayan bilgisayarlar için. OneDrive, Google Drive veya Dropbox içinde bir klasör oluşturun ve her birinde aynısını seçin."
+  },
+  "pcsFolderChoose": {
+    "message": "Klasörü seç"
+  },
+  "pcsFolderAllow": {
+    "message": "Klasöre erişime izin ver"
+  },
+  "pcsFolderForget": {
+    "message": "Artık kullanma"
+  },
+  "pcsFolderOk": {
+    "message": "“$1” klasörü, okundu $2."
+  },
+  "pcsFolderNeed": {
+    "message": "Tarayıcı “$1” klasörüne erişimi kapattı. Panodan yeniden açılır."
+  },
+  "pcsFolderFailed": {
+    "message": "Klasör okunamadı. Yeniden seçin."
+  },
+  "pcsLocal": {
+    "message": "Her bilgisayarda ayrı kalanlar: otomatik alma, telefon uyarıları, içe aktarılan koleksiyon, kodlar ve notlar."
+  },
+  "pcsStop": {
+    "message": "Eşitlemeyi durdur"
+  },
+  "pcsStopConfirm": {
+    "message": "Durdurmak için yeniden tıklayın"
+  },
+  "pcsStopped": {
+    "message": "Eşitleme durduruldu. Daha önce alınanlar burada kalır."
   }
 }

@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "Avancé"
+  },
+  "pcsTitle": {
+    "message": "Synchroniser mes ordinateurs"
+  },
+  "pcsIntro": {
+    "message": "Vos jeux, vos listes, vos filtres et vos réglages, les mêmes sur chaque ordinateur. Chiffré de bout en bout."
+  },
+  "pcsShow": {
+    "message": "Afficher le code"
+  },
+  "pcsHave": {
+    "message": "J'ai le code d'un autre ordinateur"
+  },
+  "pcsJoin": {
+    "message": "Relier"
+  },
+  "pcsBadCode": {
+    "message": "Ce code n'est pas valable. Recopiez-le en entier."
+  },
+  "pcsReplace": {
+    "message": "Cet ordinateur est déjà associé, sans doute à votre téléphone. Cliquez encore sur « Relier » pour remplacer cette association : le téléphone devra scanner le nouveau code."
+  },
+  "pcsCodeHint": {
+    "message": "Sur l'autre ordinateur : Réglages → Synchroniser mes ordinateurs, collez ce code. Il prendra les réglages d'ici ; ses jeux et ses listes s'ajoutent aux vôtres."
+  },
+  "pcsCopied": {
+    "message": "Code copié. Collez-le sur l'autre ordinateur, puis gardez-le pour vous."
+  },
+  "pcsJoined": {
+    "message": "Relié. Les données de l'autre ordinateur arrivent dès qu'il est allumé."
+  },
+  "pcsWaiting": {
+    "message": "Aucun autre ordinateur ne s'est encore manifesté."
+  },
+  "pcsSeen": {
+    "message": "$1 : vu $2"
+  },
+  "pcsLast": {
+    "message": "Dernière synchronisation $1."
+  },
+  "pcsName": {
+    "message": "Nom de cet ordinateur"
+  },
+  "pcsNow": {
+    "message": "Synchroniser maintenant"
+  },
+  "pcsDone": {
+    "message": "Synchronisation faite."
+  },
+  "pcsFailed": {
+    "message": "La synchronisation n'a pas abouti. Elle sera retentée toute seule."
+  },
+  "pcsAccounts": {
+    "message": "Un autre compte sur cet ordinateur"
+  },
+  "pcsAccountsHint": {
+    "message": "Cochez un magasin si vous y utilisez ici un autre compte : ses jeux ne seront ni envoyés ni reçus."
+  },
+  "pcsFolder": {
+    "message": "Dossier partagé"
+  },
+  "pcsFolderHint": {
+    "message": "Pour des ordinateurs qui restent plus de trois jours sans être allumés l'un après l'autre. Créez un dossier dans OneDrive, Google Drive ou Dropbox, et choisissez le même sur chacun."
+  },
+  "pcsFolderChoose": {
+    "message": "Choisir le dossier"
+  },
+  "pcsFolderAllow": {
+    "message": "Autoriser l'accès au dossier"
+  },
+  "pcsFolderForget": {
+    "message": "Ne plus l'utiliser"
+  },
+  "pcsFolderOk": {
+    "message": "Dossier « $1 », relu $2."
+  },
+  "pcsFolderNeed": {
+    "message": "Le navigateur a refermé l'accès au dossier « $1 ». Il se rouvre depuis le tableau de bord."
+  },
+  "pcsFolderFailed": {
+    "message": "Le dossier n'a pas pu être lu. Choisissez-le à nouveau."
+  },
+  "pcsLocal": {
+    "message": "Restent propres à chaque ordinateur : la récupération automatique, les alertes du téléphone, la collection importée, les codes et les notes."
+  },
+  "pcsStop": {
+    "message": "Arrêter la synchronisation"
+  },
+  "pcsStopConfirm": {
+    "message": "Cliquez encore pour arrêter"
+  },
+  "pcsStopped": {
+    "message": "Synchronisation arrêtée. Ce qui a déjà été reçu reste ici."
   }
 }

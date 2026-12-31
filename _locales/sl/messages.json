@@ -3511,5 +3511,98 @@
   },
   "groupAdvanced": {
     "message": "Napredno"
+  },
+  "pcsTitle": {
+    "message": "Sinhroniziraj moje računalnike"
+  },
+  "pcsIntro": {
+    "message": "Vaše igre, seznami, filtri in nastavitve, enaki na vsakem računalniku. Šifrirano od konca do konca."
+  },
+  "pcsShow": {
+    "message": "Pokaži kodo"
+  },
+  "pcsHave": {
+    "message": "Imam kodo z drugega računalnika"
+  },
+  "pcsJoin": {
+    "message": "Poveži"
+  },
+  "pcsBadCode": {
+    "message": "Ta koda ni veljavna. Kopirajte jo v celoti."
+  },
+  "pcsReplace": {
+    "message": "Ta računalnik je že seznanjen, verjetno z vašim telefonom. Znova kliknite »Poveži«, da zamenjate seznanitev: telefon bo moral skenirati novo kodo."
+  },
+  "pcsCodeHint": {
+    "message": "Na drugem računalniku: Nastavitve → Sinhroniziraj moje računalnike, prilepite to kodo. Prevzel bo nastavitve od tukaj; njegove igre in seznami se dodajo vašim."
+  },
+  "pcsCopied": {
+    "message": "Koda kopirana. Prilepite jo na drugem računalniku, nato jo obdržite zase."
+  },
+  "pcsJoined": {
+    "message": "Povezano. Podatki z drugega računalnika prispejo, takoj ko je vklopljen."
+  },
+  "pcsWaiting": {
+    "message": "Noben drug računalnik se še ni oglasil."
+  },
+  "pcsSeen": {
+    "message": "$1: viden $2"
+  },
+  "pcsLast": {
+    "message": "Zadnja sinhronizacija $1."
+  },
+  "pcsName": {
+    "message": "Ime tega računalnika"
+  },
+  "pcsNow": {
+    "message": "Sinhroniziraj zdaj"
+  },
+  "pcsDone": {
+    "message": "Sinhronizacija končana."
+  },
+  "pcsFailed": {
+    "message": "Sinhronizacija ni uspela. Ponovila se bo sama."
+  },
+  "pcsAccounts": {
+    "message": "Drug račun na tem računalniku"
+  },
+  "pcsAccountsHint": {
+    "message": "Označite trgovino, če v njej tukaj uporabljate drug račun: njene igre se ne bodo ne pošiljale ne prejemale."
+  },
+  "pcsFolder": {
+    "message": "Skupna mapa"
+  },
+  "pcsFolderHint": {
+    "message": "Za računalnike, ki več kot tri dni niso vklopljeni eden za drugim. Ustvarite mapo v OneDrive, Google Drive ali Dropbox in na vsakem izberite isto."
+  },
+  "pcsFolderChoose": {
+    "message": "Izberi mapo"
+  },
+  "pcsFolderAllow": {
+    "message": "Dovoli dostop do mape"
+  },
+  "pcsFolderForget": {
+    "message": "Ne uporabljaj več"
+  },
+  "pcsFolderOk": {
+    "message": "Mapa »$1«, prebrana $2."
+  },
+  "pcsFolderNeed": {
+    "message": "Brskalnik je zaprl dostop do mape »$1«. Znova se odpre na nadzorni plošči."
+  },
+  "pcsFolderFailed": {
+    "message": "Mape ni bilo mogoče prebrati. Izberite jo znova."
+  },
+  "pcsLocal": {
+    "message": "Na vsakem računalniku ostanejo ločeni: samodejno prevzemanje, opozorila telefona, uvožena zbirka, kode in opombe."
+  },
+  "pcsStop": {
+    "message": "Ustavi sinhronizacijo"
+  },
+  "pcsStopConfirm": {
+    "message": "Kliknite znova za ustavitev"
+  },
+  "pcsStopped": {
+    "message": "Sinhronizacija ustavljena. Kar je že prispelo, ostane tukaj."
   }
 }

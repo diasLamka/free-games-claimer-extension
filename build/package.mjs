@@ -208,6 +208,9 @@ const ATELIER = Object.freeze([
      moteur, elle n'en fait pas partie. Ses .js sont la passerelle de la
      WebView et les copies faites par Gradle. */
   'android',
+  /* Le graphe du code (graphify) : un outil local, ignore par git, dont la page
+     graph.html n'est pas une page de l'extension. */
+  'graphify-out',
 ]);
 
 /**
