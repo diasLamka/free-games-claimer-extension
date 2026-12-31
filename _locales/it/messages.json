@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Free Games Auto-Claimer"
+    "message": "ClaimMyGames"
   },
   "appDesc": {
     "message": "Trova i giochi gratis su Epic Games Store, GOG, Amazon Luna e Steam e li riscatta per te."
@@ -561,7 +561,7 @@
     "message": "Già aggiornato ($1)."
   },
   "updatedTitle": {
-    "message": "Free Games Auto-Claimer aggiornato"
+    "message": "ClaimMyGames aggiornato"
   },
   "updatedBody": {
     "message": "La versione $1 è ora in esecuzione."
@@ -885,7 +885,7 @@
     "message": "nell'app Epic"
   },
   "launcherButton": {
-    "message": "Free Games Auto-Claimer: clicca per aprire, trascina per spostare"
+    "message": "ClaimMyGames: clicca per aprire, trascina per spostare"
   },
   "launcherThisPage": {
     "message": "In questa pagina"
@@ -2565,7 +2565,7 @@
     "message": "$1 presi dal telefono"
   },
   "yearFooter": {
-    "message": "Riscattato con Free Games Auto-Claimer"
+    "message": "Riscattato con ClaimMyGames"
   },
   "yearDownload": {
     "message": "Scarica"
@@ -2826,7 +2826,7 @@
     "message": "Non ho riconosciuto il pulsante: la pagina è aperta. Cliccalo una volta, oppure dimmi che hai già il gioco."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: non ho riconosciuto il pulsante che prende il gioco. Cliccalo una volta e lo ricorderò, oppure dimmi che lo hai già o che non è più gratis."
+    "message": "ClaimMyGames: non ho riconosciuto il pulsante che prende il gioco. Cliccalo una volta e lo ricorderò, oppure dimmi che lo hai già o che non è più gratis."
   },
   "verdictTeach": {
     "message": "pulsante da mostrarmi"

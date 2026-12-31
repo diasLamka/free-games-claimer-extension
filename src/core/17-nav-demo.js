@@ -106,7 +106,7 @@
   function teachLearned(platform, label) {
     teachEnd();
     log(platform, 'info', 'Appris : "' + label + '". La recuperation va etre retentee.');
-    notifyUser('Free Games Claimer -- ' + platform, uiText('engNotifyLearned', label, platform));
+    notifyUser('ClaimMyGames -- ' + platform, uiText('engNotifyLearned', label, platform));
     sendToPilot({ type: 'fgc-appris', plateforme: platform, libelle: String(label).slice(0, 60) });
   }
 

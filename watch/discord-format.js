@@ -24,7 +24,7 @@ import {
   DEFAULT_COLOR, DEFAULT_ICON, DEFAULT_SPARK, KIND_COLOR, KIND_ICON, KIND_SPARK, kindOf, parseMessage,
 } from './alert-model.js';
 
-const SIGNATURE = '🕹️ Free Games Claimer';
+const SIGNATURE = '🕹️ ClaimMyGames';
 /** Les limites des cartes Discord. */
 export const MAX_TITLE = 256;
 export const MAX_DESCRIPTION = 4096;
@@ -132,7 +132,7 @@ export function discordRequests(target, msg) {
       init: {
         ...commun,
         body: JSON.stringify({
-          username: 'Free Games Claimer',
+          username: 'ClaimMyGames',
           // Jamais de notification a quelqu'un : un titre de jeu ne mentionne personne.
           allowed_mentions: { parse: [] },
           ...(vide ? { content: SIGNATURE } : { embeds: [embed] }),

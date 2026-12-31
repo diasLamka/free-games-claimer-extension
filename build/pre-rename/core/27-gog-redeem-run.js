@@ -48,7 +48,7 @@
     }).then(function (input) {
       if (isLikelyLoggedOut()) {
         log(PLATFORM, 'warn', 'Session GOG non detectee : connectez-vous sur GOG puis revenez sur ' + CONFIG.gogRedeemUrl + '.');
-        notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogReopen', pending.length));
+        notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogReopen', pending.length));
         updateUiState('error', uiText('engGogLoginNeeded'));
         return Promise.reject('STOP');
       }
@@ -119,7 +119,7 @@
         saveHistoryEntry(PLATFORM, 'code:' + entry.code, 'redeemed', entry.title);
         remaining = getPendingRedeemCodes('gog').filter(function (c) { return (c.attempts || 0) < CONFIG.gogRedeemMaxAttempts; });
         log(PLATFORM, 'info', 'OK "' + entry.title + '" ajoute a votre bibliotheque GOG. ' + remaining.length + ' code(s) restant(s).');
-        notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogAdded', entry.title));
+        notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogAdded', entry.title));
         updateUiState('ok', uiText('engGogAdded', entry.title));
       } else if (outcome.type === 'used') {
         removePendingRedeemCode(entry.code);
@@ -131,7 +131,7 @@
         // Un captcha n'est pas un echec du code : on ne compte pas l'essai.
         updatePendingRedeemCode(entry.code, { attempts: entry.attempts || 0 });
         log(PLATFORM, 'warn', 'Captcha GOG visible : validez-le manuellement puis relancez via le menu Tampermonkey ("Echanger les codes GOG en attente").');
-        notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogCaptcha'));
+        notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogCaptcha'));
         updateUiState('error', uiText('engGogCaptcha'));
         return;
       } else {
@@ -143,7 +143,7 @@
         }
         log(PLATFORM, 'error', 'Echange non confirme pour "' + entry.title + '" (' + outcome.type + (outcome.detail ? ' : ' + outcome.detail : '') + '), essai ' + attempts + '/' + CONFIG.gogRedeemMaxAttempts + '.');
         if (attempts >= CONFIG.gogRedeemMaxAttempts) {
-          notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogManual', entry.title, entry.code), 20000);
+          notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogManual', entry.title, entry.code), 20000);
           copyToClipboard(entry.code);
         }
         updateUiState('error', uiText('engGogUnconfirmed', entry.title));

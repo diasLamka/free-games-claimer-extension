@@ -58,7 +58,7 @@
 
     if (isLikelyLoggedOut()) {
       log(PLATFORM, 'warn', 'Aucune session active detectee. Connectez-vous manuellement puis relancez.');
-      notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicLogin'));
+      notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicLogin'));
       updateUiState('error', uiText('engEpicNotLoggedIn'));
       noteOutcome('needs_login', 'session', 'connexion a Epic demandee');
       return Promise.resolve();
@@ -67,7 +67,7 @@
     var challenge = detectSecurityChallenge();
     if (challenge) {
       log(PLATFORM, 'warn', 'Defi de securite detecte (' + challenge.type + ') avant meme le chargement de la page. Arret.', challenge.detail);
-      notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyCaptcha'));
+      notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyCaptcha'));
       updateUiState('error', uiText('engCaptcha'));
       noteOutcome('challenge', 'session', 'defi de securite');
       return Promise.resolve();
@@ -207,7 +207,7 @@
             var redirectCount = getRedirectCount(game.slug);
             if (redirectCount >= CONFIG.epicMaxRedirectsPerSlug) {
               log(PLATFORM, 'error', 'Trop de redirections deja tentees pour "' + game.title + '" (' + redirectCount + ') sans succes. Abandon automatique : reclamez-le manuellement via ' + game.url + '.');
-              notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicCannotClaim', game.title));
+              notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicCannotClaim', game.title));
               if (!currentSlug) noteOutcome('failed', 'navigation', 'trop de redirections sans atteindre la fiche');
               updateUiState('error', uiText('engRepeatedFailure', game.title));
               return processNext(index + 1);
@@ -295,7 +295,7 @@
       return sleep(CONFIG.epicClaimVerifyDelayMs).then(function () {
         if (result !== 'ALREADY_OWNED' && isEpicGameUnownedOnCurrentPage()) {
           log(PLATFORM, 'warn', 'Verification : "' + game.title + '" affiche encore le bouton d\'achat. Rien enregistre, nouvelle tentative au prochain passage.');
-          notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicUnconfirmed', game.title));
+          notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicUnconfirmed', game.title));
           noteOutcome('failed', 'verification', 'clic fait, achat non confirme');
           updateUiState('error', uiText('engEpicUnconfirmed', game.title));
           return;
@@ -309,7 +309,7 @@
       else noteOutcome('failed', 'recuperation', err.message, true);
       updateUiState('error', uiText('engEpicFailed', game.title, err.message));
       log(PLATFORM, 'error', 'ECHEC de la recuperation pour "' + game.title + '" : ' + err.message + '. Aucune entree "claimed" enregistree.');
-      notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicFailed', game.title, err.message));
+      notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicFailed', game.title, err.message));
     });
   }
 

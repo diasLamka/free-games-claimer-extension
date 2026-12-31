@@ -46,7 +46,7 @@ export function composeEngineText(text, t) {
 
 /** Le titre d'une notification du moteur, avec un vrai tiret. */
 export function engineTitle(title) {
-  return String(title || 'Free Games Claimer').replace(/ -- /g, ' — ').slice(0, 120);
+  return String(title || 'ClaimMyGames').replace(/ -- /g, ' — ').slice(0, 120);
 }
 
 /**

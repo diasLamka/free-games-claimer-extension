@@ -4,6 +4,10 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.159.0 -- 2026-12-31
+
+- **Nouveau nom : ClaimMyGames.** L'extension le porte partout a l'ecran. L'adresse du depot, les donnees et les reglages ne changent pas. L'appli Android suivra.
+
 ## Extension 2.158.0 et appli 1.71.0 -- 2026-12-31
 
 - **GOG sur option** : sur une installation neuve, les jeux GOG sont annonces mais plus pris tout seuls, parce que les conditions de GOG interdisent l'automatisation. Une installation d'avant garde son reglage. Coupe, le moteur ne clique plus rien non plus sur les pages GOG visitees a la main.

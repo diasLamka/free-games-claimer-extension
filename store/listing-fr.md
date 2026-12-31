@@ -9,7 +9,7 @@ Une fiche de magasin est lue par des humains.
 
 ## Nom
 
-Free Games Auto-Claimer
+ClaimMyGames
 
 ## Description courte
 

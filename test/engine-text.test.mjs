@@ -92,8 +92,8 @@ test('une notification se compose piece par piece ; une phrase d\'avant passe te
   ], faux), '[engNotifyLunaCode|Xbox|Halo|AAAA-BBBB] [engNotifyCopied|]', 'une cle hors du moteur est ignoree');
   assert.equal(composeEngineText('Ancienne phrase.', faux), 'Ancienne phrase.');
   assert.equal(composeEngineText(undefined, faux), '');
-  assert.equal(engineTitle('Free Games Claimer -- Epic Games'), 'Free Games Claimer — Epic Games');
-  assert.equal(engineTitle(''), 'Free Games Claimer');
+  assert.equal(engineTitle('ClaimMyGames -- Epic Games'), 'ClaimMyGames — Epic Games');
+  assert.equal(engineTitle(''), 'ClaimMyGames');
 });
 
 test('dans la vraie table : la phrase du lecteur, accents et valeurs compris', () => {

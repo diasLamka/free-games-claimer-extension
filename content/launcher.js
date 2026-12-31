@@ -689,7 +689,7 @@
       + ';color:' + C.texte + ';border:1px solid ' + C.bord + ';font:13px/1.45 ' + POLICE
       + ';box-shadow:0 14px 40px ' + C.ombre + ';overflow-y:auto;overflow-x:hidden;color-scheme:' + C.schema + ';text-align:left;display:none');
     boite.setAttribute('role', 'dialog');
-    boite.setAttribute('aria-label', 'Free Games Auto-Claimer');
+    boite.setAttribute('aria-label', 'ClaimMyGames');
 
     /* L'en-tete : l'icone, le nom, le tableau de bord et la fermeture. */
     var tete = el('div', 'position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 12px;'
@@ -803,7 +803,7 @@
     construire();
     if (!hote) return;
 
-    var nom = libelle('button') || 'Free Games Auto-Claimer';
+    var nom = libelle('button') || 'ClaimMyGames';
     ui.bouton.setAttribute('aria-label', nom);
     ui.bouton.title = nom;
     ui.bouton.setAttribute('aria-expanded', etat.ouvert ? 'true' : 'false');

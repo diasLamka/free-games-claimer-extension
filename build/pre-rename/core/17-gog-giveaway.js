@@ -10,7 +10,7 @@
 
     if (isLikelyLoggedOut()) {
       log(PLATFORM, 'warn', 'Session GOG non detectee.');
-      notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogLogin'));
+      notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogLogin'));
       updateUiState('error', uiText('engGogNotLoggedIn'));
       noteOutcome('needs_login', 'session', 'connexion a GOG demandee');
       return Promise.resolve();
@@ -19,7 +19,7 @@
     var challenge = detectSecurityChallenge();
     if (challenge) {
       log(PLATFORM, 'warn', 'Defi de securite detecte (' + challenge.type + ').', challenge.detail);
-      notifyUser('Free Games Claimer -- GOG', uiText('engNotifySecurityCheck'));
+      notifyUser('ClaimMyGames -- GOG', uiText('engNotifySecurityCheck'));
       updateUiState('error', uiText('engCaptcha'));
       noteOutcome('challenge', 'session', 'defi de securite');
       return Promise.resolve();
@@ -56,13 +56,13 @@
         case 'login':
           noteOutcome('needs_login', 'navigation', 'connexion a GOG demandee');
           log(PLATFORM, 'warn', 'Session GOG non detectee.');
-          notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogLogin'));
+          notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogLogin'));
           updateUiState('error', uiText('engGogNotLoggedIn'));
           return;
         case 'captcha':
           noteOutcome('challenge', 'navigation', 'defi de securite');
           log(PLATFORM, 'warn', 'Defi de securite detecte (' + (r.detail || 'captcha') + ').');
-          notifyUser('Free Games Claimer -- GOG', uiText('engNotifySecurityCheck'));
+          notifyUser('ClaimMyGames -- GOG', uiText('engNotifySecurityCheck'));
           updateUiState('error', uiText('engCaptcha'));
           return;
         default:

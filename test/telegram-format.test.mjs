@@ -78,7 +78,7 @@ test('le titre porte l\'icone du genre, chaque genre a la sienne', () => {
   assert.ok(telegramText({ title: 'T', message: 'x', tags: ['inconnu'] }).startsWith('🎁 <b>T</b>'));
   assert.ok(telegramText({ title: 'T', message: 'x' }).startsWith('🎁 <b>T</b>'));
   const t = telegramText({ title: 'Un jeu attendu est gratuit : Hades', message: 'Hades -- GOG.com', tags: ['video_game'] });
-  assert.match(t, /^🎮 <b>Un jeu attendu est gratuit : Hades<\/b> ✨\n▰+\n🟣 <b>Hades<\/b>\n└ <i>GOG\.com<\/i>\n▰+\n<i>🕹️ Free Games Claimer<\/i>$/);
+  assert.match(t, /^🎮 <b>Un jeu attendu est gratuit : Hades<\/b> ✨\n▰+\n🟣 <b>Hades<\/b>\n└ <i>GOG\.com<\/i>\n▰+\n<i>🕹️ ClaimMyGames<\/i>$/);
 });
 
 test('le lien devient un bouton, seulement en https', () => {

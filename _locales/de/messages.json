@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Free Games Auto-Claimer"
+    "message": "ClaimMyGames"
   },
   "appDesc": {
     "message": "Findet kostenlose Spiele im Epic Games Store, bei GOG, Amazon Luna und Steam und holt sie für dich ab."
@@ -561,7 +561,7 @@
     "message": "Bereits aktuell ($1)."
   },
   "updatedTitle": {
-    "message": "Free Games Auto-Claimer aktualisiert"
+    "message": "ClaimMyGames aktualisiert"
   },
   "updatedBody": {
     "message": "Version $1 läuft jetzt."
@@ -885,7 +885,7 @@
     "message": "in der Epic-App"
   },
   "launcherButton": {
-    "message": "Free Games Auto-Claimer: zum Öffnen klicken, zum Verschieben ziehen"
+    "message": "ClaimMyGames: zum Öffnen klicken, zum Verschieben ziehen"
   },
   "launcherThisPage": {
     "message": "Auf dieser Seite"
@@ -2565,7 +2565,7 @@
     "message": "$1 vom Handy geholt"
   },
   "yearFooter": {
-    "message": "Geholt mit Free Games Auto-Claimer"
+    "message": "Geholt mit ClaimMyGames"
   },
   "yearDownload": {
     "message": "Herunterladen"
@@ -2826,7 +2826,7 @@
     "message": "Ich habe den Button nicht erkannt: Die Seite ist geöffnet. Klicke einmal darauf oder sag, dass du das Spiel schon hast."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: Ich habe den Button zum Abholen nicht erkannt. Klicke einmal darauf, ich merke es mir."
+    "message": "ClaimMyGames: Ich habe den Button zum Abholen nicht erkannt. Klicke einmal darauf, ich merke es mir."
   },
   "verdictTeach": {
     "message": "Button zeigen"

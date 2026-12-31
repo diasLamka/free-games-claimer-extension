@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Free Games Auto-Claimer"
+    "message": "ClaimMyGames"
   },
   "appDesc": {
     "message": "在 Epic Games Store、GOG、Amazon Luna 和 Steam 上發現免費遊戲，並替你領取。"
@@ -561,7 +561,7 @@
     "message": "已是最新（$1）。"
   },
   "updatedTitle": {
-    "message": "Free Games Auto-Claimer 已更新"
+    "message": "ClaimMyGames 已更新"
   },
   "updatedBody": {
     "message": "版本 $1 正在執行。"
@@ -885,7 +885,7 @@
     "message": "在 Epic 應用程式中"
   },
   "launcherButton": {
-    "message": "Free Games Auto-Claimer：點選開啟，拖動移動"
+    "message": "ClaimMyGames：點選開啟，拖動移動"
   },
   "launcherThisPage": {
     "message": "在此頁面"
@@ -2565,7 +2565,7 @@
     "message": "手機領取了 $1 款"
   },
   "yearFooter": {
-    "message": "透過 Free Games Auto-Claimer 領取"
+    "message": "透過 ClaimMyGames 領取"
   },
   "yearDownload": {
     "message": "下載"
@@ -2826,7 +2826,7 @@
     "message": "我沒認出這個按鈕：頁面已開啟。請點一次，或告訴我你已擁有這款遊戲。"
   },
   "teachBanner": {
-    "message": "Free Games Claimer：我沒認出領取遊戲的按鈕。請點一次，我會記住。"
+    "message": "ClaimMyGames：我沒認出領取遊戲的按鈕。請點一次，我會記住。"
   },
   "verdictTeach": {
     "message": "需要給我指出按鈕"

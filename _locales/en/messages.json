@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Free Games Auto-Claimer"
+    "message": "ClaimMyGames"
   },
   "appDesc": {
     "message": "Finds free games on Epic Games Store, GOG, Amazon Luna and Steam, and claims them for you."
@@ -561,7 +561,7 @@
     "message": "Already up to date ($1)."
   },
   "updatedTitle": {
-    "message": "Free Games Auto-Claimer updated"
+    "message": "ClaimMyGames updated"
   },
   "updatedBody": {
     "message": "Version $1 is now running."
@@ -885,7 +885,7 @@
     "message": "in the Epic app"
   },
   "launcherButton": {
-    "message": "Free Games Auto-Claimer: click to open, drag to move"
+    "message": "ClaimMyGames: click to open, drag to move"
   },
   "launcherThisPage": {
     "message": "On this page"
@@ -2565,7 +2565,7 @@
     "message": "$1 taken by the phone"
   },
   "yearFooter": {
-    "message": "Claimed with Free Games Auto-Claimer"
+    "message": "Claimed with ClaimMyGames"
   },
   "yearDownload": {
     "message": "Download"
@@ -2826,7 +2826,7 @@
     "message": "I didn't recognise the button: the page is open. Click it once, or say you already own the game."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: I didn't recognise the button that takes the game. Click it once and I'll remember."
+    "message": "ClaimMyGames: I didn't recognise the button that takes the game. Click it once and I'll remember."
   },
   "verdictTeach": {
     "message": "button to show me"

@@ -98,7 +98,7 @@
     var summaryText = uiText('engLunaSummary', batch.claimed, batch.codes, batch.skipped, batch.failed);
     updateUiState(batch.failed > 0 && batch.claimed + batch.codes === 0 ? 'error' : 'ok', summaryText);
     log(PLATFORM, 'info', 'Serie Luna terminee. ' + summary + '.');
-    if (batch.total > 0) notifyUser('Free Games Claimer -- Amazon Luna', summaryText);
+    if (batch.total > 0) notifyUser('ClaimMyGames -- Amazon Luna', summaryText);
     setAutoCooldown('luna', batch.failed > 0 ? CONFIG.autoFailureCooldownMs : CONFIG.autoIdleCooldownMs);
 
     var gogCodes = getPendingRedeemCodes('gog').filter(function (c) { return (c.attempts || 0) < CONFIG.gogRedeemMaxAttempts; });
@@ -106,7 +106,7 @@
       batch.gogHandoffDone = true;
       saveLunaBatch(batch);
       log(PLATFORM, 'info', gogCodes.length + ' code(s) GOG en attente : ouverture de ' + CONFIG.gogRedeemUrl + ' pour l\'echange automatique.');
-      notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogCodesOpen', gogCodes.length));
+      notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogCodesOpen', gogCodes.length));
       openInTab(gogRedeemUrl(), true);
     }
     saveLunaQueue([]);
@@ -185,7 +185,7 @@
       if (copied) notice.push(uiText('engNotifyCopied'));
       if (deadline) notice.push(uiText('engNotifyDeadline', deadline));
       notice.push(redeemUrl ? uiText('engNotifyPasteAt', redeemUrl) : uiText('engNotifyPasteOnSite', label));
-      notifyUser('Free Games Claimer -- Amazon Luna', notice, 20000);
+      notifyUser('ClaimMyGames -- Amazon Luna', notice, 20000);
       return;
     }
 
@@ -193,7 +193,7 @@
       saveHistoryEntry(PLATFORM, key, 'needs_link', label, title);
       bumpLunaBatch('skipped');
       log(PLATFORM, 'warn', '"' + title + '" : liaison du compte ' + label + ' requise (parametres Luna > Associer un compte). Offre passee.');
-      notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyLunaLink', title, label));
+      notifyUser('ClaimMyGames -- Amazon Luna', uiText('engNotifyLunaLink', title, label));
       updateUiState('error', uiText('engLunaLinkNeeded', label, title));
       return;
     }

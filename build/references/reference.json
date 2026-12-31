@@ -1,7 +1,7 @@
 {
-  "fichier": "reference-v2.158.0.js",
-  "sha256": "7A0075359DC91B92D63C0A5B5BA7C3BB4C2A87CF32A9A38742D6951A219CD807",
-  "octets": 343987,
-  "version": "2.158.0",
-  "motif": "GOG sur option : la page GOG reste a l'utilisateur quand c'est coupe"
+  "fichier": "reference-v2.159.0.js",
+  "sha256": "DDD6923697339FA1F861FA0E881CB083FC43E8AF2158EF31BA801C7DF42376C7",
+  "octets": 343741,
+  "version": "2.159.0",
+  "motif": "nouveau nom : ClaimMyGames"
 }

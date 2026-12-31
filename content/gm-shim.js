@@ -128,7 +128,7 @@
 
   window.GM_notification = function (opts) {
     opts = opts || {};
-    try { api.runtime.sendMessage({ type: 'fgc-notify', title: opts.title || 'Free Games Claimer', text: opts.text || '' }, consumeLastError); } catch (e) {}
+    try { api.runtime.sendMessage({ type: 'fgc-notify', title: opts.title || 'ClaimMyGames', text: opts.text || '' }, consumeLastError); } catch (e) {}
   };
 
   window.GM_openInTab = function (url, opts) {

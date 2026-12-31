@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Free Games Auto-Claimer"
+    "message": "ClaimMyGames"
   },
   "appDesc": {
     "message": "Nájde bezplatné hry v Epic Games Store, GOG, Amazon Luna a Steam a získa ich za vás."
@@ -561,7 +561,7 @@
     "message": "Už je aktuálne ($1)."
   },
   "updatedTitle": {
-    "message": "Free Games Auto-Claimer bol aktualizovaný"
+    "message": "ClaimMyGames bol aktualizovaný"
   },
   "updatedBody": {
     "message": "Teraz beží verzia $1."
@@ -885,7 +885,7 @@
     "message": "v aplikácii Epic"
   },
   "launcherButton": {
-    "message": "Free Games Auto-Claimer: kliknutím otvoríte, presunutím posuniete"
+    "message": "ClaimMyGames: kliknutím otvoríte, presunutím posuniete"
   },
   "launcherThisPage": {
     "message": "Na tejto stránke"
@@ -2565,7 +2565,7 @@
     "message": "Telefónom získané: $1"
   },
   "yearFooter": {
-    "message": "Získané pomocou Free Games Auto-Claimer"
+    "message": "Získané pomocou ClaimMyGames"
   },
   "yearDownload": {
     "message": "Stiahnuť"
@@ -2826,7 +2826,7 @@
     "message": "Tlačidlo som nerozpoznal: stránka je otvorená. Raz naň kliknite alebo povedzte, že hru už vlastníte."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: nerozpoznal som tlačidlo, ktoré hru získa. Raz naň kliknite a zapamätám si ho."
+    "message": "ClaimMyGames: nerozpoznal som tlačidlo, ktoré hru získa. Raz naň kliknite a zapamätám si ho."
   },
   "verdictTeach": {
     "message": "tlačidlo na ukázanie"

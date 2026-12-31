@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Free Games Auto-Claimer"
+    "message": "ClaimMyGames"
   },
   "appDesc": {
     "message": "Знаходить безкоштовні ігри в Epic Games Store, GOG, Amazon Luna та Steam і забирає їх за вас."
@@ -561,7 +561,7 @@
     "message": "Уже актуально ($1)."
   },
   "updatedTitle": {
-    "message": "Free Games Auto-Claimer оновлено"
+    "message": "ClaimMyGames оновлено"
   },
   "updatedBody": {
     "message": "Тепер працює версія $1."
@@ -885,7 +885,7 @@
     "message": "у застосунку Epic"
   },
   "launcherButton": {
-    "message": "Free Games Auto-Claimer: клацніть, щоб відкрити, перетягніть, щоб перемістити"
+    "message": "ClaimMyGames: клацніть, щоб відкрити, перетягніть, щоб перемістити"
   },
   "launcherThisPage": {
     "message": "На цій сторінці"
@@ -2565,7 +2565,7 @@
     "message": "Телефоном забрано: $1"
   },
   "yearFooter": {
-    "message": "Забрано за допомогою Free Games Auto-Claimer"
+    "message": "Забрано за допомогою ClaimMyGames"
   },
   "yearDownload": {
     "message": "Завантажити"
@@ -2826,7 +2826,7 @@
     "message": "Я не розпізнав кнопку: сторінка відкрита. Натисніть її один раз або скажіть, що гра вже у вас."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: я не розпізнав кнопку, що забирає гру. Натисніть її один раз, і я запам’ятаю."
+    "message": "ClaimMyGames: я не розпізнав кнопку, що забирає гру. Натисніть її один раз, і я запам’ятаю."
   },
   "verdictTeach": {
     "message": "кнопку треба показати"

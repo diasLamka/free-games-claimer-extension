@@ -5480,7 +5480,7 @@ async function drawYear(year) {
   if (recap.viaPhone) lignes.push(t('yearPhone', String(recap.viaPhone)));
   await loadFonts();
   drawYearCard(canvas, {
-    kicker: 'Free Games',
+    kicker: 'ClaimMyGames',
     title: t('yearTitle', String(year)),
     subtitle: t('yearSubtitle'),
     valueLabel: t('yearValueLabel'),

@@ -1,4 +1,4 @@
-# Free Games Auto-Claimer -- extension Chrome / Firefox
+# ClaimMyGames -- extension Chrome / Firefox
 
 Recuperation automatique des jeux gratuits sur Epic Games Store, GOG et Amazon
 Luna, et reperage sur Steam. Extension Chrome / Edge / Firefox (Manifest V3),

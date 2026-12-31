@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Free Games Auto-Claimer"
+    "message": "ClaimMyGames"
   },
   "appDesc": {
     "message": "Epic Games Store, GOG, Amazon Luna ve Steam'deki ücretsiz oyunları bulur ve sizin için alır."
@@ -561,7 +561,7 @@
     "message": "Zaten güncel ($1)."
   },
   "updatedTitle": {
-    "message": "Free Games Auto-Claimer güncellendi"
+    "message": "ClaimMyGames güncellendi"
   },
   "updatedBody": {
     "message": "$1 sürümü çalışıyor."
@@ -885,7 +885,7 @@
     "message": "Epic uygulamasında"
   },
   "launcherButton": {
-    "message": "Free Games Auto-Claimer: açmak için tıklayın, taşımak için sürükleyin"
+    "message": "ClaimMyGames: açmak için tıklayın, taşımak için sürükleyin"
   },
   "launcherThisPage": {
     "message": "Bu sayfada"
@@ -2565,7 +2565,7 @@
     "message": "Telefonun aldığı: $1"
   },
   "yearFooter": {
-    "message": "Free Games Auto-Claimer ile alındı"
+    "message": "ClaimMyGames ile alındı"
   },
   "yearDownload": {
     "message": "İndir"
@@ -2826,7 +2826,7 @@
     "message": "Düğmeyi tanıyamadım: sayfa açık. Bir kez tıklayın ya da oyuna zaten sahip olduğunuzu söyleyin."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: Oyunu alan düğmeyi tanıyamadım. Bir kez tıklayın, hatırlarım."
+    "message": "ClaimMyGames: Oyunu alan düğmeyi tanıyamadım. Bir kez tıklayın, hatırlarım."
   },
   "verdictTeach": {
     "message": "bana gösterilecek düğme"

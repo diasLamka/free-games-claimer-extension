@@ -57,7 +57,7 @@ test('une carte : liseré du genre, titre-lien, description en cartes de jeu, pi
   assert.equal(e.color, KIND_COLOR.video_game);
   assert.equal(e.image.url, 'https://images.gog-statics.com/hades.jpg');
   assert.equal(e.description, '🟣 **Hades**\n└ *GOG.com*\n\n[🎁 Voir le jeu](https://www.gog.com/game/hades)');
-  assert.equal(e.footer.text, '🕹️ Free Games Claimer');
+  assert.equal(e.footer.text, '🕹️ ClaimMyGames');
   assert.equal(discordEmbed({ title: 'x', message: 'y' }, { avecImage: false }).image, undefined);
   setLocale(null);
 });
@@ -99,7 +99,7 @@ test('la requete : embed, jamais de mention, et un repli sans image', () => {
   assert.equal(r.init.credentials, 'omit');
   const c = corps(r);
   assert.deepEqual(c.allowed_mentions, { parse: [] });
-  assert.equal(c.username, 'Free Games Claimer');
+  assert.equal(c.username, 'ClaimMyGames');
   assert.equal(c.embeds[0].image.url, 'https://x.org/i.jpg');
   assert.equal(corps(r.fallback).embeds[0].image, undefined);
   assert.equal(discordRequests(cible, { ...msg, image: null }).fallback, undefined);

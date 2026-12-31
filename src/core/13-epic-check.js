@@ -43,13 +43,13 @@
       }
 
       if (!auto) {
-        notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicFound', unclaimed.length, titles.join(', ')));
+        notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicFound', unclaimed.length, titles.join(', ')));
         return;
       }
 
       if (!getEpicAutoModeEnabled()) {
         log('Epic Games', 'info', 'Mode auto hebdo desactive : notification seule, pas de redirection automatique.');
-        notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicAutoOff', unclaimed.length));
+        notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicAutoOff', unclaimed.length));
         return;
       }
 
@@ -60,7 +60,7 @@
 
       if (isLikelyLoggedOut()) {
         log('Epic Games', 'warn', 'Jeux gratuits detectes mais session non connectee : impossible de rediriger/reclamer automatiquement.');
-        notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicRelogin'));
+        notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicRelogin'));
         return;
       }
 
@@ -108,7 +108,7 @@
       sessionStorage.setItem('FGC_epic_redirect_counts', JSON.stringify(counts));
     } catch (e) {}
     log(PLATFORM, 'error', 'La fiche construite pour le slug "' + pendingSlug + '" n\'existe pas (' + location.href + '). Slug bloque pendant ' + Math.round(CONFIG.epicBadUrlTtlMs / 86400000) + ' jour(s), retour sur /free-games.');
-    notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyUrlNotFound', pendingSlug));
+    notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyUrlNotFound', pendingSlug));
     updateUiState('error', uiText('engUrlNotFound', pendingSlug));
     setTimeout(function () { location.assign(epicStoreUrl('/free-games')); }, 1500);
     return true;

@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Free Games Auto-Claimer"
+    "message": "ClaimMyGames"
   },
   "appDesc": {
     "message": "Znajduje darmowe gry w Epic Games Store, GOG, Amazon Luna i Steam i odbiera je za Ciebie."
@@ -561,7 +561,7 @@
     "message": "Już aktualne ($1)."
   },
   "updatedTitle": {
-    "message": "Free Games Auto-Claimer zaktualizowany"
+    "message": "ClaimMyGames zaktualizowany"
   },
   "updatedBody": {
     "message": "Działa teraz wersja $1."
@@ -885,7 +885,7 @@
     "message": "w aplikacji Epic"
   },
   "launcherButton": {
-    "message": "Free Games Auto-Claimer: kliknij, aby otworzyć, przeciągnij, aby przesunąć"
+    "message": "ClaimMyGames: kliknij, aby otworzyć, przeciągnij, aby przesunąć"
   },
   "launcherThisPage": {
     "message": "Na tej stronie"
@@ -2565,7 +2565,7 @@
     "message": "Odebrane przez telefon: $1"
   },
   "yearFooter": {
-    "message": "Odebrane z Free Games Auto-Claimer"
+    "message": "Odebrane z ClaimMyGames"
   },
   "yearDownload": {
     "message": "Pobierz"
@@ -2826,7 +2826,7 @@
     "message": "Nie rozpoznałem przycisku: strona jest otwarta. Kliknij go raz albo powiedz, że już masz grę."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: nie rozpoznałem przycisku, który odbiera grę. Kliknij go raz, a zapamiętam."
+    "message": "ClaimMyGames: nie rozpoznałem przycisku, który odbiera grę. Kliknij go raz, a zapamiętam."
   },
   "verdictTeach": {
     "message": "przycisk do pokazania"

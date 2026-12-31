@@ -10,7 +10,7 @@
     GM_registerMenuCommand('Relancer maintenant (ignorer le delai)', function () {
       clearAutoCooldown('epic');
       clearAutoCooldown('luna');
-      notifyUser('Free Games Claimer', 'Delai de repos remis a zero : la prochaine verification repart immediatement.');
+      notifyUser('ClaimMyGames', 'Delai de repos remis a zero : la prochaine verification repart immediatement.');
       epicForceRecheck = true;
       markEpicClaimOrdered();
       navForceRecheck = true;
@@ -21,7 +21,7 @@
       var l = autoCooldownRemaining('luna');
       var txt = 'Epic : ' + (e ? 'pause ' + formatDelay(e) : 'pret') + ' | Luna : ' + (l ? 'pause ' + formatDelay(l) : 'pret');
       log('CORE', 'info', txt);
-      notifyUser('Free Games Claimer', txt);
+      notifyUser('ClaimMyGames', txt);
     });
     GM_registerMenuCommand('Effacer l\'historique de cette plateforme', function () {
       // L'historique est stocke sous le nom de plateforme ("Epic Games", ...),
@@ -31,12 +31,12 @@
       try { sessionStorage.removeItem('FGC_epic_redirect_counts'); } catch (e) {}
       clearEpicPendingSlug();
       log('CORE', 'info', 'Historique efface pour la cle "' + key + '".');
-      notifyUser('Free Games Claimer', 'Historique local efface pour cette plateforme.');
+      notifyUser('ClaimMyGames', 'Historique local efface pour cette plateforme.');
     });
     if (location.hostname.indexOf('epicgames.com') !== -1) {
       GM_registerMenuCommand('Basculer le mode auto hebdo Epic', function () {
         setEpicAutoModeEnabled(!getEpicAutoModeEnabled());
-        notifyUser('Free Games Claimer -- Epic Games', 'Mode auto hebdo ' + (getEpicAutoModeEnabled() ? 'active' : 'desactive') + '.');
+        notifyUser('ClaimMyGames -- Epic Games', 'Mode auto hebdo ' + (getEpicAutoModeEnabled() ? 'active' : 'desactive') + '.');
       });
       GM_registerMenuCommand('Verifier maintenant les jeux gratuits (API)', function () {
         clearAutoCooldown('epic');
@@ -49,12 +49,12 @@
       });
       GM_registerMenuCommand('Basculer le mode auto Luna', function () {
         setLunaAutoModeEnabled(!getLunaAutoModeEnabled());
-        notifyUser('Free Games Claimer -- Amazon Luna', 'Mode auto Luna ' + (getLunaAutoModeEnabled() ? 'active' : 'desactive') + '.');
+        notifyUser('ClaimMyGames -- Amazon Luna', 'Mode auto Luna ' + (getLunaAutoModeEnabled() ? 'active' : 'desactive') + '.');
       });
       GM_registerMenuCommand('Vider la file Luna en cours', function () {
         saveLunaQueue([]);
         try { sessionStorage.removeItem('FGC_luna_finish_pending'); sessionStorage.removeItem('FGC_luna_batch'); } catch (e) {}
-        notifyUser('Free Games Claimer -- Amazon Luna', 'File Luna videe.');
+        notifyUser('ClaimMyGames -- Amazon Luna', 'File Luna videe.');
       });
     }
     if (location.hostname.indexOf('gog.com') !== -1) {
@@ -69,7 +69,7 @@
       var keys = Object.keys(history);
       if (!keys.length) {
         log('CORE', 'info', 'Historique vide pour ' + platform + '.');
-        notifyUser('Free Games Claimer', 'Aucun historique pour ' + platform + '.');
+        notifyUser('ClaimMyGames', 'Aucun historique pour ' + platform + '.');
         return;
       }
       keys.sort(function (a, b) { return (history[b].ts || 0) - (history[a].ts || 0); });
@@ -78,16 +78,16 @@
         return new Date(e.ts || 0).toLocaleString() + ' | ' + e.status + ' | ' + k + (e.reason ? ' | ' + e.reason : '');
       });
       log('CORE', 'info', 'Historique ' + platform + ' (' + keys.length + ' entree(s)) :\n' + lines.join('\n'));
-      notifyUser('Free Games Claimer', platform + ' : ' + keys.length + ' entree(s) -- detail dans la console (F12).', 15000);
+      notifyUser('ClaimMyGames', platform + ' : ' + keys.length + ' entree(s) -- detail dans la console (F12).', 15000);
     });
     GM_registerMenuCommand('Voir les codes en attente', function () {
       var text = describePendingCodes();
       log('CORE', 'info', 'Codes en attente :\n' + text);
-      notifyUser('Free Games Claimer -- codes en attente', text, 20000);
+      notifyUser('ClaimMyGames -- codes en attente', text, 20000);
     });
     GM_registerMenuCommand('Oublier tous les codes en attente', function () {
       savePendingRedeemCodes([]);
-      notifyUser('Free Games Claimer', 'File des codes videe.');
+      notifyUser('ClaimMyGames', 'File des codes videe.');
     });
   }
 

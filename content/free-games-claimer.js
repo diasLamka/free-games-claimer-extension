@@ -1,6 +1,6 @@
 /*
  * =============================================================================
- * FREE GAMES AUTO-CLAIMER -- v2.158.0
+ * FREE GAMES AUTO-CLAIMER -- v2.159.0
  * =============================================================================
  * FICHIER GENERE -- ne pas editer a la main.
  *
@@ -1875,7 +1875,7 @@
     log(EPIC_PAYMENT_PLATFORM, 'warn', 'La frame d\'achat n\'a pas bouge depuis '
       + Math.round((now - epicPaymentActionAt) / 1000) + 's alors que "' + text
       + '" est toujours a l\'ecran. Ecran : ' + epicPaymentScreen);
-    notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicWaitingClick', text));
+    notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicWaitingClick', text));
   }
 
   /* LA MESURE DU TOTAL DE COMMANDE (2.132.0).
@@ -2080,7 +2080,7 @@
       epicPaymentStopped = true;
       epicPaymentSawSomethingAt = 0;
       log(EPIC_PAYMENT_PLATFORM, 'warn', 'Defi de securite (' + challenge.type + ') dans la frame d\'achat. Sentinelle arretee.', challenge.detail);
-      notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyPaymentCheck'));
+      notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyPaymentCheck'));
       /* Le cadre du dessus ne voit pas un captcha niche dans cette frame
          (origine differente) : sans ce message il attendait cent cinquante
          secondes une confirmation qui ne pouvait venir, puis concluait mal
@@ -2326,13 +2326,13 @@
       }
 
       if (!auto) {
-        notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicFound', unclaimed.length, titles.join(', ')));
+        notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicFound', unclaimed.length, titles.join(', ')));
         return;
       }
 
       if (!getEpicAutoModeEnabled()) {
         log('Epic Games', 'info', 'Mode auto hebdo desactive : notification seule, pas de redirection automatique.');
-        notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicAutoOff', unclaimed.length));
+        notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicAutoOff', unclaimed.length));
         return;
       }
 
@@ -2343,7 +2343,7 @@
 
       if (isLikelyLoggedOut()) {
         log('Epic Games', 'warn', 'Jeux gratuits detectes mais session non connectee : impossible de rediriger/reclamer automatiquement.');
-        notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicRelogin'));
+        notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicRelogin'));
         return;
       }
 
@@ -2391,7 +2391,7 @@
       sessionStorage.setItem('FGC_epic_redirect_counts', JSON.stringify(counts));
     } catch (e) {}
     log(PLATFORM, 'error', 'La fiche construite pour le slug "' + pendingSlug + '" n\'existe pas (' + location.href + '). Slug bloque pendant ' + Math.round(CONFIG.epicBadUrlTtlMs / 86400000) + ' jour(s), retour sur /free-games.');
-    notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyUrlNotFound', pendingSlug));
+    notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyUrlNotFound', pendingSlug));
     updateUiState('error', uiText('engUrlNotFound', pendingSlug));
     setTimeout(function () { location.assign(epicStoreUrl('/free-games')); }, 1500);
     return true;
@@ -2773,7 +2773,7 @@
           if (!epicSettleNoticeSent && elapsed >= CONFIG.epicPurchaseStuckNoticeMs) {
             epicSettleNoticeSent = true;
             updateUiState('running', uiText('engEpicPurchaseWaiting'));
-            notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyPurchaseWaiting', Math.round(elapsed / 1000)));
+            notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyPurchaseWaiting', Math.round(elapsed / 1000)));
           }
           return round();
         }
@@ -2815,7 +2815,7 @@
     }).catch(function () {
       log(PLATFORM, 'warn', 'Fenetre d\'achat toujours ouverte apres '
         + Math.round(CONFIG.epicPurchaseSettleMaxMs / 1000) + 's : on passe au suivant. Terminez-la manuellement.');
-      notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyPurchaseStuck'));
+      notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyPurchaseStuck'));
       updateUiState('error', uiText('engEpicPurchaseStuck'));
       return null;
     });
@@ -2895,7 +2895,7 @@
 
     if (isLikelyLoggedOut()) {
       log(PLATFORM, 'warn', 'Aucune session active detectee. Connectez-vous manuellement puis relancez.');
-      notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicLogin'));
+      notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicLogin'));
       updateUiState('error', uiText('engEpicNotLoggedIn'));
       noteOutcome('needs_login', 'session', 'connexion a Epic demandee');
       return Promise.resolve();
@@ -2904,7 +2904,7 @@
     var challenge = detectSecurityChallenge();
     if (challenge) {
       log(PLATFORM, 'warn', 'Defi de securite detecte (' + challenge.type + ') avant meme le chargement de la page. Arret.', challenge.detail);
-      notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyCaptcha'));
+      notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyCaptcha'));
       updateUiState('error', uiText('engCaptcha'));
       noteOutcome('challenge', 'session', 'defi de securite');
       return Promise.resolve();
@@ -3044,7 +3044,7 @@
             var redirectCount = getRedirectCount(game.slug);
             if (redirectCount >= CONFIG.epicMaxRedirectsPerSlug) {
               log(PLATFORM, 'error', 'Trop de redirections deja tentees pour "' + game.title + '" (' + redirectCount + ') sans succes. Abandon automatique : reclamez-le manuellement via ' + game.url + '.');
-              notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicCannotClaim', game.title));
+              notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicCannotClaim', game.title));
               if (!currentSlug) noteOutcome('failed', 'navigation', 'trop de redirections sans atteindre la fiche');
               updateUiState('error', uiText('engRepeatedFailure', game.title));
               return processNext(index + 1);
@@ -3132,7 +3132,7 @@
       return sleep(CONFIG.epicClaimVerifyDelayMs).then(function () {
         if (result !== 'ALREADY_OWNED' && isEpicGameUnownedOnCurrentPage()) {
           log(PLATFORM, 'warn', 'Verification : "' + game.title + '" affiche encore le bouton d\'achat. Rien enregistre, nouvelle tentative au prochain passage.');
-          notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicUnconfirmed', game.title));
+          notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicUnconfirmed', game.title));
           noteOutcome('failed', 'verification', 'clic fait, achat non confirme');
           updateUiState('error', uiText('engEpicUnconfirmed', game.title));
           return;
@@ -3146,7 +3146,7 @@
       else noteOutcome('failed', 'recuperation', err.message, true);
       updateUiState('error', uiText('engEpicFailed', game.title, err.message));
       log(PLATFORM, 'error', 'ECHEC de la recuperation pour "' + game.title + '" : ' + err.message + '. Aucune entree "claimed" enregistree.');
-      notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicFailed', game.title, err.message));
+      notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicFailed', game.title, err.message));
     });
   }
 
@@ -3982,7 +3982,7 @@
 
     if (isLikelyLoggedOut()) {
       log(PLATFORM, 'warn', 'Session GOG non detectee.');
-      notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogLogin'));
+      notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogLogin'));
       updateUiState('error', uiText('engGogNotLoggedIn'));
       noteOutcome('needs_login', 'session', 'connexion a GOG demandee');
       return Promise.resolve();
@@ -3991,7 +3991,7 @@
     var challenge = detectSecurityChallenge();
     if (challenge) {
       log(PLATFORM, 'warn', 'Defi de securite detecte (' + challenge.type + ').', challenge.detail);
-      notifyUser('Free Games Claimer -- GOG', uiText('engNotifySecurityCheck'));
+      notifyUser('ClaimMyGames -- GOG', uiText('engNotifySecurityCheck'));
       updateUiState('error', uiText('engCaptcha'));
       noteOutcome('challenge', 'session', 'defi de securite');
       return Promise.resolve();
@@ -4028,13 +4028,13 @@
         case 'login':
           noteOutcome('needs_login', 'navigation', 'connexion a GOG demandee');
           log(PLATFORM, 'warn', 'Session GOG non detectee.');
-          notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogLogin'));
+          notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogLogin'));
           updateUiState('error', uiText('engGogNotLoggedIn'));
           return;
         case 'captcha':
           noteOutcome('challenge', 'navigation', 'defi de securite');
           log(PLATFORM, 'warn', 'Defi de securite detecte (' + (r.detail || 'captcha') + ').');
-          notifyUser('Free Games Claimer -- GOG', uiText('engNotifySecurityCheck'));
+          notifyUser('ClaimMyGames -- GOG', uiText('engNotifySecurityCheck'));
           updateUiState('error', uiText('engCaptcha'));
           return;
         default:
@@ -4164,7 +4164,7 @@
   function teachLearned(platform, label) {
     teachEnd();
     log(platform, 'info', 'Appris : "' + label + '". La recuperation va etre retentee.');
-    notifyUser('Free Games Claimer -- ' + platform, uiText('engNotifyLearned', label, platform));
+    notifyUser('ClaimMyGames -- ' + platform, uiText('engNotifyLearned', label, platform));
     sendToPilot({ type: 'fgc-appris', plateforme: platform, libelle: String(label).slice(0, 60) });
   }
 
@@ -4879,7 +4879,7 @@
     var summaryText = uiText('engLunaSummary', batch.claimed, batch.codes, batch.skipped, batch.failed);
     updateUiState(batch.failed > 0 && batch.claimed + batch.codes === 0 ? 'error' : 'ok', summaryText);
     log(PLATFORM, 'info', 'Serie Luna terminee. ' + summary + '.');
-    if (batch.total > 0) notifyUser('Free Games Claimer -- Amazon Luna', summaryText);
+    if (batch.total > 0) notifyUser('ClaimMyGames -- Amazon Luna', summaryText);
     setAutoCooldown('luna', batch.failed > 0 ? CONFIG.autoFailureCooldownMs : CONFIG.autoIdleCooldownMs);
 
     var gogCodes = getPendingRedeemCodes('gog').filter(function (c) { return (c.attempts || 0) < CONFIG.gogRedeemMaxAttempts; });
@@ -4887,7 +4887,7 @@
       batch.gogHandoffDone = true;
       saveLunaBatch(batch);
       log(PLATFORM, 'info', gogCodes.length + ' code(s) GOG en attente : ouverture de ' + CONFIG.gogRedeemUrl + ' pour l\'echange automatique.');
-      notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogCodesOpen', gogCodes.length));
+      notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogCodesOpen', gogCodes.length));
       openInTab(gogRedeemUrl(), true);
     }
     saveLunaQueue([]);
@@ -4966,7 +4966,7 @@
       if (copied) notice.push(uiText('engNotifyCopied'));
       if (deadline) notice.push(uiText('engNotifyDeadline', deadline));
       notice.push(redeemUrl ? uiText('engNotifyPasteAt', redeemUrl) : uiText('engNotifyPasteOnSite', label));
-      notifyUser('Free Games Claimer -- Amazon Luna', notice, 20000);
+      notifyUser('ClaimMyGames -- Amazon Luna', notice, 20000);
       return;
     }
 
@@ -4974,7 +4974,7 @@
       saveHistoryEntry(PLATFORM, key, 'needs_link', label, title);
       bumpLunaBatch('skipped');
       log(PLATFORM, 'warn', '"' + title + '" : liaison du compte ' + label + ' requise (parametres Luna > Associer un compte). Offre passee.');
-      notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyLunaLink', title, label));
+      notifyUser('ClaimMyGames -- Amazon Luna', uiText('engNotifyLunaLink', title, label));
       updateUiState('error', uiText('engLunaLinkNeeded', label, title));
       return;
     }
@@ -5126,7 +5126,7 @@
         if (inQueue || queue.length) return advanceLunaQueue(PLATFORM, offerId);
         var pendingGog = getPendingRedeemCodes('gog').filter(function (c) { return (c.attempts || 0) < CONFIG.gogRedeemMaxAttempts; });
         if (pendingGog.length && store === 'gog') {
-          notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogCodesOpenShort', pendingGog.length));
+          notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogCodesOpenShort', pendingGog.length));
           openInTab(gogRedeemUrl(), true);
         }
       });
@@ -5322,7 +5322,7 @@
       lunaModuleRunSince = 0;
       if (err && err.message === 'MANUAL_LOGIN_REQUIRED') {
         log(PLATFORM, 'warn', 'Amazon demande une reconnexion : arret, aucune manipulation d\'identifiants. La serie reprendra au prochain chargement de /claims apres connexion.');
-        notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyAmazonRelogin'));
+        notifyUser('ClaimMyGames -- Amazon Luna', uiText('engNotifyAmazonRelogin'));
         updateUiState('error', uiText('engLunaRelogin'));
         noteOutcome('needs_login', 'connexion', 'Amazon redemande le mot de passe');
         return;
@@ -5338,7 +5338,7 @@
 
     if (location.hostname.indexOf('gaming.amazon.com') !== -1) {
       log(PLATFORM, 'warn', 'gaming.amazon.com est l\'ancien domaine Prime Gaming, retire depuis le passage a Amazon Luna.');
-      notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyLunaOldDomain', CONFIG.lunaClaimsPath));
+      notifyUser('ClaimMyGames -- Amazon Luna', uiText('engNotifyLunaOldDomain', CONFIG.lunaClaimsPath));
       updateUiState('error', uiText('engLunaOldDomain'));
       noteOutcome('failed', 'page', 'ancien domaine gaming.amazon.com');
       return Promise.resolve();
@@ -5346,7 +5346,7 @@
 
     if (document.querySelector('[data-a-target="sign-in-button"]') || isLikelyLoggedOut()) {
       log(PLATFORM, 'warn', 'Session Amazon/Luna non detectee (bouton "Se connecter" visible).');
-      notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyAmazonLogin'));
+      notifyUser('ClaimMyGames -- Amazon Luna', uiText('engNotifyAmazonLogin'));
       updateUiState('error', uiText('engAmazonNotLoggedIn'));
       noteOutcome('needs_login', 'session', 'connexion a Amazon demandee');
       return Promise.resolve();
@@ -5358,7 +5358,7 @@
     var challenge = detectSecurityChallenge();
     if (challenge) {
       log(PLATFORM, 'warn', 'Defi de securite detecte (' + challenge.type + ').', challenge.detail);
-      notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyAmazonCaptcha'));
+      notifyUser('ClaimMyGames -- Amazon Luna', uiText('engNotifyAmazonCaptcha'));
       updateUiState('error', uiText('engCaptcha'));
       noteOutcome('challenge', 'session', 'defi de securite');
       return Promise.resolve();
@@ -5615,7 +5615,7 @@
     }).then(function (input) {
       if (isLikelyLoggedOut()) {
         log(PLATFORM, 'warn', 'Session GOG non detectee : connectez-vous sur GOG puis revenez sur ' + CONFIG.gogRedeemUrl + '.');
-        notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogReopen', pending.length));
+        notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogReopen', pending.length));
         updateUiState('error', uiText('engGogLoginNeeded'));
         return Promise.reject('STOP');
       }
@@ -5686,7 +5686,7 @@
         saveHistoryEntry(PLATFORM, 'code:' + entry.code, 'redeemed', entry.title);
         remaining = getPendingRedeemCodes('gog').filter(function (c) { return (c.attempts || 0) < CONFIG.gogRedeemMaxAttempts; });
         log(PLATFORM, 'info', 'OK "' + entry.title + '" ajoute a votre bibliotheque GOG. ' + remaining.length + ' code(s) restant(s).');
-        notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogAdded', entry.title));
+        notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogAdded', entry.title));
         updateUiState('ok', uiText('engGogAdded', entry.title));
       } else if (outcome.type === 'used') {
         removePendingRedeemCode(entry.code);
@@ -5698,7 +5698,7 @@
         // Un captcha n'est pas un echec du code : on ne compte pas l'essai.
         updatePendingRedeemCode(entry.code, { attempts: entry.attempts || 0 });
         log(PLATFORM, 'warn', 'Captcha GOG visible : validez-le manuellement puis relancez via le menu Tampermonkey ("Echanger les codes GOG en attente").');
-        notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogCaptcha'));
+        notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogCaptcha'));
         updateUiState('error', uiText('engGogCaptcha'));
         return;
       } else {
@@ -5710,7 +5710,7 @@
         }
         log(PLATFORM, 'error', 'Echange non confirme pour "' + entry.title + '" (' + outcome.type + (outcome.detail ? ' : ' + outcome.detail : '') + '), essai ' + attempts + '/' + CONFIG.gogRedeemMaxAttempts + '.');
         if (attempts >= CONFIG.gogRedeemMaxAttempts) {
-          notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogManual', entry.title, entry.code), 20000);
+          notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogManual', entry.title, entry.code), 20000);
           copyToClipboard(entry.code);
         }
         updateUiState('error', uiText('engGogUnconfirmed', entry.title));
@@ -5832,7 +5832,7 @@
     GM_registerMenuCommand('Relancer maintenant (ignorer le delai)', function () {
       clearAutoCooldown('epic');
       clearAutoCooldown('luna');
-      notifyUser('Free Games Claimer', 'Delai de repos remis a zero : la prochaine verification repart immediatement.');
+      notifyUser('ClaimMyGames', 'Delai de repos remis a zero : la prochaine verification repart immediatement.');
       epicForceRecheck = true;
       markEpicClaimOrdered();
       navForceRecheck = true;
@@ -5843,7 +5843,7 @@
       var l = autoCooldownRemaining('luna');
       var txt = 'Epic : ' + (e ? 'pause ' + formatDelay(e) : 'pret') + ' | Luna : ' + (l ? 'pause ' + formatDelay(l) : 'pret');
       log('CORE', 'info', txt);
-      notifyUser('Free Games Claimer', txt);
+      notifyUser('ClaimMyGames', txt);
     });
     GM_registerMenuCommand('Effacer l\'historique de cette plateforme', function () {
       // L'historique est stocke sous le nom de plateforme ("Epic Games", ...),
@@ -5853,12 +5853,12 @@
       try { sessionStorage.removeItem('FGC_epic_redirect_counts'); } catch (e) {}
       clearEpicPendingSlug();
       log('CORE', 'info', 'Historique efface pour la cle "' + key + '".');
-      notifyUser('Free Games Claimer', 'Historique local efface pour cette plateforme.');
+      notifyUser('ClaimMyGames', 'Historique local efface pour cette plateforme.');
     });
     if (location.hostname.indexOf('epicgames.com') !== -1) {
       GM_registerMenuCommand('Basculer le mode auto hebdo Epic', function () {
         setEpicAutoModeEnabled(!getEpicAutoModeEnabled());
-        notifyUser('Free Games Claimer -- Epic Games', 'Mode auto hebdo ' + (getEpicAutoModeEnabled() ? 'active' : 'desactive') + '.');
+        notifyUser('ClaimMyGames -- Epic Games', 'Mode auto hebdo ' + (getEpicAutoModeEnabled() ? 'active' : 'desactive') + '.');
       });
       GM_registerMenuCommand('Verifier maintenant les jeux gratuits (API)', function () {
         clearAutoCooldown('epic');
@@ -5871,12 +5871,12 @@
       });
       GM_registerMenuCommand('Basculer le mode auto Luna', function () {
         setLunaAutoModeEnabled(!getLunaAutoModeEnabled());
-        notifyUser('Free Games Claimer -- Amazon Luna', 'Mode auto Luna ' + (getLunaAutoModeEnabled() ? 'active' : 'desactive') + '.');
+        notifyUser('ClaimMyGames -- Amazon Luna', 'Mode auto Luna ' + (getLunaAutoModeEnabled() ? 'active' : 'desactive') + '.');
       });
       GM_registerMenuCommand('Vider la file Luna en cours', function () {
         saveLunaQueue([]);
         try { sessionStorage.removeItem('FGC_luna_finish_pending'); sessionStorage.removeItem('FGC_luna_batch'); } catch (e) {}
-        notifyUser('Free Games Claimer -- Amazon Luna', 'File Luna videe.');
+        notifyUser('ClaimMyGames -- Amazon Luna', 'File Luna videe.');
       });
     }
     if (location.hostname.indexOf('gog.com') !== -1) {
@@ -5891,7 +5891,7 @@
       var keys = Object.keys(history);
       if (!keys.length) {
         log('CORE', 'info', 'Historique vide pour ' + platform + '.');
-        notifyUser('Free Games Claimer', 'Aucun historique pour ' + platform + '.');
+        notifyUser('ClaimMyGames', 'Aucun historique pour ' + platform + '.');
         return;
       }
       keys.sort(function (a, b) { return (history[b].ts || 0) - (history[a].ts || 0); });
@@ -5900,16 +5900,16 @@
         return new Date(e.ts || 0).toLocaleString() + ' | ' + e.status + ' | ' + k + (e.reason ? ' | ' + e.reason : '');
       });
       log('CORE', 'info', 'Historique ' + platform + ' (' + keys.length + ' entree(s)) :\n' + lines.join('\n'));
-      notifyUser('Free Games Claimer', platform + ' : ' + keys.length + ' entree(s) -- detail dans la console (F12).', 15000);
+      notifyUser('ClaimMyGames', platform + ' : ' + keys.length + ' entree(s) -- detail dans la console (F12).', 15000);
     });
     GM_registerMenuCommand('Voir les codes en attente', function () {
       var text = describePendingCodes();
       log('CORE', 'info', 'Codes en attente :\n' + text);
-      notifyUser('Free Games Claimer -- codes en attente', text, 20000);
+      notifyUser('ClaimMyGames -- codes en attente', text, 20000);
     });
     GM_registerMenuCommand('Oublier tous les codes en attente', function () {
       savePendingRedeemCodes([]);
-      notifyUser('Free Games Claimer', 'File des codes videe.');
+      notifyUser('ClaimMyGames', 'File des codes videe.');
     });
   }
 

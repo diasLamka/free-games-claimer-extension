@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Free Games Auto-Claimer"
+    "message": "ClaimMyGames"
   },
   "appDesc": {
     "message": "يعثر على الألعاب المجانية في Epic Games Store وGOG وAmazon Luna وSteam ويستلمها نيابةً عنك."
@@ -561,7 +561,7 @@
     "message": "محدّث بالفعل ($1)."
   },
   "updatedTitle": {
-    "message": "تم تحديث Free Games Auto-Claimer"
+    "message": "تم تحديث ClaimMyGames"
   },
   "updatedBody": {
     "message": "الإصدار $1 قيد التشغيل الآن."
@@ -885,7 +885,7 @@
     "message": "في تطبيق Epic"
   },
   "launcherButton": {
-    "message": "Free Games Auto-Claimer: انقر للفتح، واسحب للتحريك"
+    "message": "ClaimMyGames: انقر للفتح، واسحب للتحريك"
   },
   "launcherThisPage": {
     "message": "في هذه الصفحة"
@@ -2565,7 +2565,7 @@
     "message": "استلمها الهاتف: $1"
   },
   "yearFooter": {
-    "message": "استُلمت بواسطة Free Games Auto-Claimer"
+    "message": "استُلمت بواسطة ClaimMyGames"
   },
   "yearDownload": {
     "message": "تنزيل"
@@ -2826,7 +2826,7 @@
     "message": "لم أتعرّف على الزر: الصفحة مفتوحة. انقر عليه مرة واحدة، أو قل إنك تملك اللعبة بالفعل."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: لم أتعرّف على الزر الذي يستلم اللعبة. انقر عليه مرة وسأتذكره."
+    "message": "ClaimMyGames: لم أتعرّف على الزر الذي يستلم اللعبة. انقر عليه مرة وسأتذكره."
   },
   "verdictTeach": {
     "message": "زر يجب أن تريني إياه"

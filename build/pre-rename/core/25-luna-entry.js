@@ -12,7 +12,7 @@
       lunaModuleRunSince = 0;
       if (err && err.message === 'MANUAL_LOGIN_REQUIRED') {
         log(PLATFORM, 'warn', 'Amazon demande une reconnexion : arret, aucune manipulation d\'identifiants. La serie reprendra au prochain chargement de /claims apres connexion.');
-        notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyAmazonRelogin'));
+        notifyUser('ClaimMyGames -- Amazon Luna', uiText('engNotifyAmazonRelogin'));
         updateUiState('error', uiText('engLunaRelogin'));
         noteOutcome('needs_login', 'connexion', 'Amazon redemande le mot de passe');
         return;
@@ -28,7 +28,7 @@
 
     if (location.hostname.indexOf('gaming.amazon.com') !== -1) {
       log(PLATFORM, 'warn', 'gaming.amazon.com est l\'ancien domaine Prime Gaming, retire depuis le passage a Amazon Luna.');
-      notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyLunaOldDomain', CONFIG.lunaClaimsPath));
+      notifyUser('ClaimMyGames -- Amazon Luna', uiText('engNotifyLunaOldDomain', CONFIG.lunaClaimsPath));
       updateUiState('error', uiText('engLunaOldDomain'));
       noteOutcome('failed', 'page', 'ancien domaine gaming.amazon.com');
       return Promise.resolve();
@@ -36,7 +36,7 @@
 
     if (document.querySelector('[data-a-target="sign-in-button"]') || isLikelyLoggedOut()) {
       log(PLATFORM, 'warn', 'Session Amazon/Luna non detectee (bouton "Se connecter" visible).');
-      notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyAmazonLogin'));
+      notifyUser('ClaimMyGames -- Amazon Luna', uiText('engNotifyAmazonLogin'));
       updateUiState('error', uiText('engAmazonNotLoggedIn'));
       noteOutcome('needs_login', 'session', 'connexion a Amazon demandee');
       return Promise.resolve();
@@ -48,7 +48,7 @@
     var challenge = detectSecurityChallenge();
     if (challenge) {
       log(PLATFORM, 'warn', 'Defi de securite detecte (' + challenge.type + ').', challenge.detail);
-      notifyUser('Free Games Claimer -- Amazon Luna', uiText('engNotifyAmazonCaptcha'));
+      notifyUser('ClaimMyGames -- Amazon Luna', uiText('engNotifyAmazonCaptcha'));
       updateUiState('error', uiText('engCaptcha'));
       noteOutcome('challenge', 'session', 'defi de securite');
       return Promise.resolve();

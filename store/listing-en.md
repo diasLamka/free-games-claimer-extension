@@ -5,7 +5,7 @@ shows unless the visitor's browser asks for French.
 
 ## Name
 
-Free Games Auto-Claimer
+ClaimMyGames
 
 ## Short description
 

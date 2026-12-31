@@ -38,7 +38,7 @@ import { DEFAULT_ICON, DEFAULT_SPARK, KIND_ICON as ICONES, KIND_SPARK as ETINCEL
 export { KIND_ICON, KIND_SPARK, STORE_ICON, storeIcon } from './alert-model.js';
 
 const SEPARATOR = '▰▰▰▰▰▰▰▰▰▰';
-const SIGNATURE = '🕹️ Free Games Claimer';
+const SIGNATURE = '🕹️ ClaimMyGames';
 
 /** Les limites de Telegram : 4096 signes un message, 1024 la legende d'une photo. */
 export const MAX_TEXT = 4096;

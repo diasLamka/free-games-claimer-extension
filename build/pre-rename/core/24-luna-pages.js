@@ -139,7 +139,7 @@
         if (inQueue || queue.length) return advanceLunaQueue(PLATFORM, offerId);
         var pendingGog = getPendingRedeemCodes('gog').filter(function (c) { return (c.attempts || 0) < CONFIG.gogRedeemMaxAttempts; });
         if (pendingGog.length && store === 'gog') {
-          notifyUser('Free Games Claimer -- GOG', uiText('engNotifyGogCodesOpenShort', pendingGog.length));
+          notifyUser('ClaimMyGames -- GOG', uiText('engNotifyGogCodesOpenShort', pendingGog.length));
           openInTab(gogRedeemUrl(), true);
         }
       });

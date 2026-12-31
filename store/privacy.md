@@ -1,6 +1,6 @@
 # Privacy policy
 
-**Free Games Auto-Claimer -- last updated 2026-12-31 (extension 2.158.0)**
+**ClaimMyGames -- last updated 2026-12-31 (extension 2.158.0)**
 
 [Version française](#politique-de-confidentialité)
 
@@ -60,7 +60,7 @@ The technical detail, request by request, is in `SECURITY.md` (French).
 
 # Politique de confidentialité
 
-**Free Games Auto-Claimer -- mise à jour le 2026-12-31 (extension 2.158.0)**
+**ClaimMyGames -- mise à jour le 2026-12-31 (extension 2.158.0)**
 
 ## En une phrase
 

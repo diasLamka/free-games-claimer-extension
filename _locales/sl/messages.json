@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Free Games Auto-Claimer"
+    "message": "ClaimMyGames"
   },
   "appDesc": {
     "message": "Poišče brezplačne igre v trgovinah Epic Games Store, GOG, Amazon Luna in Steam ter jih prevzame namesto vas."
@@ -561,7 +561,7 @@
     "message": "Že posodobljeno ($1)."
   },
   "updatedTitle": {
-    "message": "Free Games Auto-Claimer je posodobljen"
+    "message": "ClaimMyGames je posodobljen"
   },
   "updatedBody": {
     "message": "Zdaj teče različica $1."
@@ -885,7 +885,7 @@
     "message": "v aplikaciji Epic"
   },
   "launcherButton": {
-    "message": "Free Games Auto-Claimer: kliknite za odprtje, povlecite za premik"
+    "message": "ClaimMyGames: kliknite za odprtje, povlecite za premik"
   },
   "launcherThisPage": {
     "message": "Na tej strani"
@@ -2565,7 +2565,7 @@
     "message": "Prevzel telefon: $1"
   },
   "yearFooter": {
-    "message": "Prevzeto z Free Games Auto-Claimer"
+    "message": "Prevzeto z ClaimMyGames"
   },
   "yearDownload": {
     "message": "Prenesi"
@@ -2826,7 +2826,7 @@
     "message": "Gumba nisem prepoznal: stran je odprta. Enkrat kliknite nanj ali povejte, da igro že imate."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: nisem prepoznal gumba, ki prevzame igro. Enkrat kliknite nanj in si ga bom zapomnil."
+    "message": "ClaimMyGames: nisem prepoznal gumba, ki prevzame igro. Enkrat kliknite nanj in si ga bom zapomnil."
   },
   "verdictTeach": {
     "message": "gumb za pokazati"

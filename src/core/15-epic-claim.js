@@ -306,7 +306,7 @@
           if (!epicSettleNoticeSent && elapsed >= CONFIG.epicPurchaseStuckNoticeMs) {
             epicSettleNoticeSent = true;
             updateUiState('running', uiText('engEpicPurchaseWaiting'));
-            notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyPurchaseWaiting', Math.round(elapsed / 1000)));
+            notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyPurchaseWaiting', Math.round(elapsed / 1000)));
           }
           return round();
         }
@@ -348,7 +348,7 @@
     }).catch(function () {
       log(PLATFORM, 'warn', 'Fenetre d\'achat toujours ouverte apres '
         + Math.round(CONFIG.epicPurchaseSettleMaxMs / 1000) + 's : on passe au suivant. Terminez-la manuellement.');
-      notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyPurchaseStuck'));
+      notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyPurchaseStuck'));
       updateUiState('error', uiText('engEpicPurchaseStuck'));
       return null;
     });

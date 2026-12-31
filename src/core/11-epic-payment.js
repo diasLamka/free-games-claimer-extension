@@ -161,7 +161,7 @@
     log(EPIC_PAYMENT_PLATFORM, 'warn', 'La frame d\'achat n\'a pas bouge depuis '
       + Math.round((now - epicPaymentActionAt) / 1000) + 's alors que "' + text
       + '" est toujours a l\'ecran. Ecran : ' + epicPaymentScreen);
-    notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyEpicWaitingClick', text));
+    notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicWaitingClick', text));
   }
 
   /* LA MESURE DU TOTAL DE COMMANDE (2.132.0).
@@ -366,7 +366,7 @@
       epicPaymentStopped = true;
       epicPaymentSawSomethingAt = 0;
       log(EPIC_PAYMENT_PLATFORM, 'warn', 'Defi de securite (' + challenge.type + ') dans la frame d\'achat. Sentinelle arretee.', challenge.detail);
-      notifyUser('Free Games Claimer -- Epic Games', uiText('engNotifyPaymentCheck'));
+      notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyPaymentCheck'));
       /* Le cadre du dessus ne voit pas un captcha niche dans cette frame
          (origine differente) : sans ce message il attendait cent cinquante
          secondes une confirmation qui ne pouvait venir, puis concluait mal

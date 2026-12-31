@@ -92,7 +92,7 @@ export function buildReport(offer, { version, now, extra } = {}) {
   const o = offer || {};
   const f = o.failure || null;
   const lines = [
-    'Free Games Claimer -- rapport d\'echec',
+    'ClaimMyGames -- rapport d\'echec',
     `version : ${version || '?'}`,
     `date : ${iso(now)}`,
     `jeu : ${o.title || '?'} (${o.store || '?'})`,

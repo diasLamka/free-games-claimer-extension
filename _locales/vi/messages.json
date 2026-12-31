@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Free Games Auto-Claimer"
+    "message": "ClaimMyGames"
   },
   "appDesc": {
     "message": "Tìm trò chơi miễn phí trên Epic Games Store, GOG, Amazon Luna và Steam, rồi nhận giúp bạn."
@@ -561,7 +561,7 @@
     "message": "Đã mới nhất ($1)."
   },
   "updatedTitle": {
-    "message": "Free Games Auto-Claimer đã được cập nhật"
+    "message": "ClaimMyGames đã được cập nhật"
   },
   "updatedBody": {
     "message": "Hiện đang chạy phiên bản $1."
@@ -885,7 +885,7 @@
     "message": "trong ứng dụng Epic"
   },
   "launcherButton": {
-    "message": "Free Games Auto-Claimer: bấm để mở, kéo để di chuyển"
+    "message": "ClaimMyGames: bấm để mở, kéo để di chuyển"
   },
   "launcherThisPage": {
     "message": "Trên trang này"
@@ -2565,7 +2565,7 @@
     "message": "Điện thoại đã nhận $1"
   },
   "yearFooter": {
-    "message": "Nhận bằng Free Games Auto-Claimer"
+    "message": "Nhận bằng ClaimMyGames"
   },
   "yearDownload": {
     "message": "Tải xuống"
@@ -2826,7 +2826,7 @@
     "message": "Tôi không nhận ra nút: trang đang mở. Hãy bấm nó một lần, hoặc cho tôi biết bạn đã có trò này."
   },
   "teachBanner": {
-    "message": "Free Games Claimer: tôi không nhận ra nút để nhận trò. Hãy bấm nó một lần và tôi sẽ nhớ."
+    "message": "ClaimMyGames: tôi không nhận ra nút để nhận trò. Hãy bấm nó một lần và tôi sẽ nhớ."
   },
   "verdictTeach": {
     "message": "cần chỉ nút bấm"

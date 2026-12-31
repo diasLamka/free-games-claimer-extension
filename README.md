@@ -1,4 +1,4 @@
-# Free Games Auto-Claimer
+# ClaimMyGames
 
 **Free games on Epic, GOG, Amazon Luna and Steam: spotted on time, claimed for you.**
 A browser extension and an Android app. No account, no server, no tracking.

@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Free Games Auto-Claimer"
+    "message": "ClaimMyGames"
   },
   "appDesc": {
     "message": "在 Epic Games Store、GOG、Amazon Luna 和 Steam 上发现免费游戏，并替你领取。"
@@ -561,7 +561,7 @@
     "message": "已是最新（$1）。"
   },
   "updatedTitle": {
-    "message": "Free Games Auto-Claimer 已更新"
+    "message": "ClaimMyGames 已更新"
   },
   "updatedBody": {
     "message": "版本 $1 正在运行。"
@@ -885,7 +885,7 @@
     "message": "在 Epic 应用中"
   },
   "launcherButton": {
-    "message": "Free Games Auto-Claimer：点击打开，拖动移动"
+    "message": "ClaimMyGames：点击打开，拖动移动"
   },
   "launcherThisPage": {
     "message": "在此页面"
@@ -2565,7 +2565,7 @@
     "message": "手机领取了 $1 款"
   },
   "yearFooter": {
-    "message": "通过 Free Games Auto-Claimer 领取"
+    "message": "通过 ClaimMyGames 领取"
   },
   "yearDownload": {
     "message": "下载"
@@ -2826,7 +2826,7 @@
     "message": "我没认出这个按钮：页面已打开。请点一次，或告诉我你已拥有这款游戏。"
   },
   "teachBanner": {
-    "message": "Free Games Claimer：我没认出领取游戏的按钮。请点一次，我会记住。"
+    "message": "ClaimMyGames：我没认出领取游戏的按钮。请点一次，我会记住。"
   },
   "verdictTeach": {
     "message": "需要给我指出按钮"
