@@ -86,9 +86,10 @@ test('le bloc du total s\'aligne sur les volets des deux cotes, et rien ne sort 
   assert.match(HTML, /:root\[data-vue="onglet"\] \.game-actions \{ flex-wrap: wrap; \}/);
 });
 
-test('la jaquette remplit le cadre gauche, et les DLC sans jeu de base ont leur section repliee', () => {
-  assert.match(CSS, /\.art \{ width: var\(--perf\); height: auto;/);
-  assert.match(CSS, /\.art > img, \.art > \.letter \{ position: absolute; inset: 0;/);
+test('la jaquette est un bandeau entier, et les DLC sans jeu de base ont leur section repliee', () => {
+  assert.match(CSS, /\.art \{ width: 100%; height: auto;/);
+  assert.match(CSS, /\.art > img, \.art > \.letter \{ height: auto; aspect-ratio: auto 16 \/ 9;/, 'jamais recadree');
+  assert.equal((CSS.match(/^\.art \{/gm) || []).length, 1, 'aucune regle plus bas ne recoupe l\'image');
   assert.match(CSS, /\.game-actions \{ flex-wrap: wrap; \}/);
   assert.match(JS, /const rows = ouvertes\.filter\(\(\{ offer \}\) => !baseGameMissing\(offer, possedes\)\);/);
   assert.match(JS, /id !== 'fold-claimed' && id !== 'fold-nobase'/, 'fermee par defaut');

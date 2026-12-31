@@ -288,15 +288,16 @@ button.primary:hover:not(:disabled) { background: var(--accent); }
 .game:nth-of-type(even) { margin-inline-start: 5px; }
 /* En grille, une colonne sur deux ne serait plus alignee : l'asymetrie reste au popup. */
 :root[data-vue="onglet"] .game { margin-inline-start: 0; }
-/* L'image prend tout le cadre gauche du billet, du bord a la perforation (2.153.4). */
-.game { align-items: stretch; padding: 0 8px 0 0; }
-.game-body { padding: 6px 0; justify-content: center; }
+/* L'image en bandeau, ENTIERE (2.153.5) : le titre dessine dessus se lit. Chaque magasin garde ses proportions
+   (Steam plus large qu'Epic) ; 16/9 reserve la place le temps du chargement. */
+.game { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+.game-body { flex: none; padding: 8px 9px; }
+.art { width: 100%; height: auto; border-bottom: 2px dashed #000; }
+.art > img, .art > .letter { height: auto; aspect-ratio: auto 16 / 9; border-radius: 0; background: #FFFFFF; }
+.art > .letter { font-family: var(--display); font-size: 44px; color: #000; }
 /* Moins de place a droite : les actions passent a la ligne, rien ne sort de la carte. */
 .game-actions { flex-wrap: wrap; }
 .game-actions .rating { max-width: 100%; white-space: normal; text-align: end; padding-inline-end: 4px; }
-.art { width: var(--perf); height: auto; min-height: 60px; overflow: hidden; }
-.art > img, .art > .letter { position: absolute; inset: 0; border-radius: 0; background: #FFFFFF; }
-.art > .letter { font-family: var(--display); font-size: 30px; color: #000; }
 .ring { display: none; }
 .game-title { font-family: var(--display); font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: 0; }
 .store-tag {
@@ -532,36 +533,26 @@ a.link:hover { background: var(--accent); color: #000; }
 /* -------------------------------------------------------- la signature
    Trois gestes qui n'appartiennent qu'a ce projet (2.88.0), les memes dans
    l'appli Android :
-     - le TICKET : la carte d'un jeu offert est un billet, poinconne en haut
-       et en bas, perfore entre la jaquette et le reste -- comme l'icone ;
+     - le TICKET : la carte d'un jeu offert est un billet, poinconne a
+       gauche et a droite, perfore entre la jaquette et le reste -- comme l'icone ;
      - le TAMPON : ce qui est recupere est tamponne, de travers ;
      - le TIMECODE : la prochaine fin d'offre, en chiffres qui defilent. */
-.game { position: relative; --perf: 100px; }
-:root[data-vue="onglet"] .game { --perf: 132px; }
-.game .notch {
+.game { position: relative; }
+/* Les deux poincons, au bout de la perforation, sous l'image : la moitie interieure seule est dessinee. */
+.art::before, .art::after {
+  content: "";
   position: absolute;
-  left: calc(var(--perf) - 8px);
-  /* 16 px, bordure comprise (box-sizing: border-box) : un poincon de 10 px de vide. */
+  bottom: -9px;
   width: 16px;
   height: 16px;
   border-radius: 50% !important;
   background: var(--base);
   border: 3px solid #000;
   pointer-events: none;
-}
-/* Le centre du poincon sur le bord exterieur ; seule sa moitie interieure
-   est dessinee : elle coupe la bordure, et son arc la prolonge. */
-.game .notch.top { top: -11px; clip-path: inset(50% 0 0 0); }
-.game .notch.bottom { bottom: -11px; clip-path: inset(0 0 50% 0); }
-.game .perf {
-  position: absolute;
-  left: calc(var(--perf) - 1px);
-  top: 0;
-  bottom: 0;
-  border-left: 2px dashed #000;
   z-index: 1;
-  pointer-events: none;
 }
+.art::before { left: -11px; clip-path: inset(0 0 0 50%); }
+.art::after { right: -11px; clip-path: inset(0 50% 0 0); }
 
 .stamp {
   /* L'encre et le papier du tampon : ceux de la page, ou ceux de la carte

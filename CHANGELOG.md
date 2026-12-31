@@ -4,6 +4,10 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.153.5 -- 2026-12-31
+
+- **Cartes des jeux redessinees** : l'image est en bandeau sur toute la largeur, jamais coupee -- le titre du jeu s'y lit. Les infos sont dessous.
+
 ## Extension 2.153.4 -- 2026-12-31
 
 - **Images** : la jaquette d'un jeu remplit tout le cadre gauche de sa carte.

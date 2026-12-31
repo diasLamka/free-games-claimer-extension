@@ -29,7 +29,7 @@ test('toute autre adresse reste telle quelle', () => {
 
 test('le popup retente l\'original puis l\'initiale, sans boucle', () => {
   const popup = readFileSync(new URL('../pages/popup.js', import.meta.url), 'utf8');
-  assert.match(popup, /sizedImage\(offer\.image, 320\)/);
+  assert.match(popup, /sizedImage\(offer\.image, 480\)/);
   assert.match(popup, /sizedImage\(src, 160\)/);
   /* Un drapeau, pas une comparaison d'adresses : le navigateur peut reecrire l'adresse et la boucle ne finirait pas. */
   assert.equal((popup.match(/let original = /g) || []).length, 2);

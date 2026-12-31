@@ -629,7 +629,7 @@ function artwork(offer) {
   if (offer.image) {
     const img = el('img');
     /* L'image d'Epic a la taille de la vignette (2.126.0), l'original si elle echoue, l'initiale ensuite. */
-    img.src = sizedImage(offer.image, 320);
+    img.src = sizedImage(offer.image, 480);
     img.alt = '';
     img.loading = 'lazy';
     img.referrerPolicy = 'no-referrer';
@@ -896,13 +896,6 @@ function gameCard({ key, offer }, ctx) {
   const card = el(link ? 'button' : 'div', 'game');
   card.dataset.key = key;
   if (fresh.has(key)) card.classList.add('fresh');
-  /* Le ticket (2.88.0) : deux encoches et une perforation entre la jaquette
-     et le reste -- la carte d'un jeu offert est un billet, comme l'icone. */
-  for (const c of ['notch top', 'notch bottom', 'perf']) {
-    const n = el('span', c);
-    n.setAttribute('aria-hidden', 'true');
-    card.append(n);
-  }
   if (link) {
     card.title = t('openOfferTitle');
     card.addEventListener('click', (e) => {
