@@ -166,7 +166,7 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
         Perforation()
         Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Row(verticalAlignment = Alignment.Top) {
-                Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleLarge, color = Color.Black, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleLarge, color = Color.Black, modifier = Modifier.weight(1f))
                 if (l.url != null) Text(" ↗", style = MaterialTheme.typography.titleLarge, color = Color.Black)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -197,7 +197,7 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
 
 /* --------------------------------------------------------------------- grille */
 
-/** La tuile de la grille : la jaquette, le titre sur deux lignes, le temps qui reste. Beaucoup de jeux d'un coup d'oeil. */
+/** La tuile de la grille : la jaquette, le titre en entier, le temps qui reste. Beaucoup de jeux d'un coup d'oeil. */
 @Composable
 fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier, onClaim: (() -> Unit)? = null, claiming: Boolean = false, onHide: (() -> Unit)? = null) {
     val b = LocalBrut.current
@@ -212,7 +212,7 @@ fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
             l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 8.dp, bottom = 8.dp).stampStrike(coup).failStrike(rate), small = true) }
         }
         Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.heightIn(min = 40.dp))
+            Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, modifier = Modifier.heightIn(min = 40.dp))
             TimeLeft(o, now, l.urgent)
             if (onClaim != null) BrutButton(stringResource(R.string.rec_claim), onClaim, Modifier.fillMaxWidth(), enabled = !claiming)
         }
@@ -239,7 +239,7 @@ fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mod
             l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 3.dp, bottom = 3.dp).stampStrike(coup).failStrike(rate), small = true) }
         }
         Column(Modifier.weight(1f).padding(horizontal = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 StoreChip(o.store)
                 if (l.wished) Tag("★", b.accent, b.onAccent)

@@ -628,7 +628,7 @@
     <string name="notif_update_done">Оновлено до %1$s</string>
     <string name="notif_update_done_text">Застосунок оновлено.</string>
     <string name="whats_new">Що нового?</string>
-    <string name="whats_new_text">• Налаштування з чотирьох пунктів: Магазини, Сповіщення, Вигляд, Додатково.</string>
+    <string name="whats_new_text">• Назви ігор показано повністю, без обрізання.</string>
     <string name="hidden_one">Приховано: %1$s</string>
     <string name="hidden_restore">Показати приховані (%1$d)</string>
     <string name="verdict_steam_wait">Steam: спробуйте за 20 хвилин</string>

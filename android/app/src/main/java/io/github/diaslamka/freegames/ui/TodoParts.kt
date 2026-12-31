@@ -65,7 +65,7 @@ internal fun CodeCard(p: Codes.Pending, who: String?, onOpen: (String) -> Unit, 
         Modifier.fillMaxWidth().padding(end = 5.dp, bottom = 9.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(p.title, style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(p.title, style = MaterialTheme.typography.titleSmall, color = Color.Black)
         Text(listOfNotNull(Codes.storeLabel(p.store), who).joinToString(" / "), style = MaterialTheme.typography.bodySmall, color = MutedInk)
         // Un code se lit de gauche a droite, meme dans une interface arabe.
         Text(
@@ -142,7 +142,7 @@ internal fun TodoRow(
     ) {
         Cover(offer.image, offer.shownTitle, offer.store, Modifier.width(78.dp).height(44.dp), letterSize = 18)
         Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
-            Text(offer.shownTitle, style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(offer.shownTitle, style = MaterialTheme.typography.titleSmall, color = Color.Black)
             if (support.isNotEmpty()) Text(support, style = MaterialTheme.typography.bodySmall, color = MutedInk, maxLines = 3, overflow = TextOverflow.Ellipsis)
             if (extra != null) BrutButton(extra, onExtra, Modifier.padding(top = 4.dp), primary = false)
         }

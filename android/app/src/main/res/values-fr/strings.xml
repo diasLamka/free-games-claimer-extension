@@ -628,7 +628,7 @@
     <string name="notif_update_done">Mise à jour %1$s installée</string>
     <string name="notif_update_done_text">L’appli est à jour.</string>
     <string name="whats_new">Quoi de neuf ?</string>
-    <string name="whats_new_text">• Réglages en quatre entrées : Magasins, Notifications, Affichage, Avancé.</string>
+    <string name="whats_new_text">• Les noms des jeux s’affichent en entier, sans être coupés.</string>
     <string name="hidden_one">Masqué : %1$s</string>
     <string name="hidden_restore">Réafficher (%1$d)</string>
     <string name="verdict_steam_wait">Steam : réessaie dans 20 minutes</string>

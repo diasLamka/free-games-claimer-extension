@@ -628,7 +628,7 @@
     <string name="notif_update_done">已更新到 %1$s</string>
     <string name="notif_update_done_text">应用已是最新版本。</string>
     <string name="whats_new">有什么新内容？</string>
-    <string name="whats_new_text">• 设置分为四项：商店、通知、显示、高级。</string>
+    <string name="whats_new_text">• 游戏名称完整显示，不再被截断。</string>
     <string name="hidden_one">已隐藏：%1$s</string>
     <string name="hidden_restore">显示已隐藏（%1$d）</string>
     <string name="verdict_steam_wait">Steam：请 20 分钟后重试</string>

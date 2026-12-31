@@ -628,7 +628,7 @@
     <string name="notif_update_done">Zaktualizowano do %1$s</string>
     <string name="notif_update_done_text">Aplikacja jest aktualna.</string>
     <string name="whats_new">Co nowego?</string>
-    <string name="whats_new_text">• Ustawienia w czterech pozycjach: Sklepy, Powiadomienia, Wygląd, Zaawansowane.</string>
+    <string name="whats_new_text">• Nazwy gier są pokazywane w całości, bez ucinania.</string>
     <string name="hidden_one">Ukryto: %1$s</string>
     <string name="hidden_restore">Pokaż ukryte (%1$d)</string>
     <string name="verdict_steam_wait">Steam: spróbuj za 20 minut</string>

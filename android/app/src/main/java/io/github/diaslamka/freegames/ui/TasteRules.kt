@@ -130,7 +130,7 @@ fun SkippedBanner(skipped: List<Offer>, state: AppState, claiming: Boolean, onCl
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.widthIn(min = 140.dp).weight(1f)) {
-                    Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = b.accent, maxLines = 2)
+                    Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = b.accent)
                     Text(skipText(o, state).orEmpty() + " · " + Stores.label(o.store), style = MaterialTheme.typography.labelSmall, color = Color.White)
                 }
                 BrutButton(stringResource(R.string.rules_claim_anyway), { onClaim(o) }, enabled = !claiming)

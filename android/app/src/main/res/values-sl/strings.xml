@@ -628,7 +628,7 @@
     <string name="notif_update_done">Posodobljeno na %1$s</string>
     <string name="notif_update_done_text">Aplikacija je posodobljena.</string>
     <string name="whats_new">Kaj je novega?</string>
-    <string name="whats_new_text">• Nastavitve v štirih vnosih: Trgovine, Obvestila, Prikaz, Napredno.</string>
+    <string name="whats_new_text">• Imena iger so prikazana v celoti, brez rezanja.</string>
     <string name="hidden_one">Skrito: %1$s</string>
     <string name="hidden_restore">Pokaži skrite (%1$d)</string>
     <string name="verdict_steam_wait">Steam: poskusi čez 20 minut</string>

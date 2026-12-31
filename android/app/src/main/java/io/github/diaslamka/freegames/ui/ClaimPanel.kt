@@ -115,7 +115,7 @@ fun ClaimPanelContent(
                 )
                 if (ui.running && ui.title != null) Text(
                     ui.title.uppercase(), style = MaterialTheme.typography.titleMedium,
-                    color = if (ui.needsUser) Color.White else Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    color = if (ui.needsUser) Color.White else Color.Black,
                 )
                 val step = when (ui.step) {
                     ClaimSession.STEP_OPEN -> stringResource(R.string.step_open, Stores.label(ui.store))
@@ -175,7 +175,7 @@ fun ClaimPanelContent(
                 Text(
                     // Le tampon dit l'etat ; le texte ne dit que ce qu'il ajoute (connexion requise, raison de l'echec...).
                     o.title.uppercase() + (if (ok || (o.verdict == Verdicts.SKIPPED && o.details.isNullOrBlank())) "" else " — " + verdictText(o.verdict, o.details)),
-                    style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 6, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(start = 8.dp),
                 )
             }

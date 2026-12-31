@@ -628,7 +628,7 @@
     <string name="notif_update_done">Actualizada a %1$s</string>
     <string name="notif_update_done_text">La app está al día.</string>
     <string name="whats_new">¿Qué hay de nuevo?</string>
-    <string name="whats_new_text">• Ajustes en cuatro entradas: Tiendas, Notificaciones, Pantalla, Avanzado.</string>
+    <string name="whats_new_text">• Los nombres de los juegos se muestran completos, sin cortes.</string>
     <string name="hidden_one">Oculto: %1$s</string>
     <string name="hidden_restore">Mostrar ocultos (%1$d)</string>
     <string name="verdict_steam_wait">Steam: reintenta en 20 minutos</string>

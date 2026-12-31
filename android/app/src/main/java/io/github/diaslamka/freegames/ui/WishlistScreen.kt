@@ -159,7 +159,7 @@ fun WishlistScreen(
                         ) {
                             Cover(state.wishInfo[Wish.key(t.title)]?.image, t.title, null, Modifier.width(108.dp).height(50.dp), letterSize = 20, alt = state.wishInfo[Wish.key(t.title)]?.thumb)
                             Column(Modifier.weight(1f)) {
-                                Text(Titles.display(t.title).uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                Text(Titles.display(t.title).uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black)
                                 OddsReasons(e)
                                 OddsBadge(e.level, Modifier.padding(top = 6.dp))
                             }
@@ -258,7 +258,7 @@ private fun SuggestionRow(r: Wish.Suggestion, mine: Set<String>, onClick: () -> 
     ) {
         Cover(r.image, r.title, null, Modifier.width(108.dp).height(50.dp), letterSize = 20, alt = r.thumb)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(r.title.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(r.title.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 val money = LocalMoney.current
                 val price = r.price?.let { money.show(it, r.currency) } ?: r.best?.let { money.show(it, "USD") }
@@ -290,7 +290,7 @@ private fun WishCard(
     ) {
         Cover(info?.image, title, null, Modifier.width(120.dp).height(56.dp), letterSize = 22, alt = info?.thumb)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text((info?.name ?: Titles.display(title)).uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text((info?.name ?: Titles.display(title)).uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black)
             if (freeStore != null) Text(stringResource(R.string.wish_free_now, Stores.label(freeStore)).uppercase(), style = MaterialTheme.typography.labelSmall, color = Color.Black)
             PriceLines(info)
             if (freeStore == null && info?.best == null && info?.localPrice == null) odds?.let { OddsBadge(it.level) }

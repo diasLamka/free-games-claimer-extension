@@ -631,7 +631,7 @@ M = {
  'notif_update_done': ('Aggiornata alla %1$s', 'Atualizado para %1$s', 'Zaktualizowano do %1$s', 'Обновлено до %1$s', '%1$s sürümüne güncellendi', '已更新到 %1$s'),
  'notif_update_done_text': ('L’app è aggiornata.', 'O app está atualizado.', 'Aplikacja jest aktualna.', 'Приложение обновлено.', 'Uygulama güncel.', '应用已是最新版本。'),
  'whats_new': ('Novità?', 'O que há de novo?', 'Co nowego?', 'Что нового?', 'Neler yeni?', '有什么新内容？'),
- 'whats_new_text': ('• Impostazioni in quattro voci: Negozi, Notifiche, Visualizzazione, Avanzate.', '• Ajustes em quatro itens: Lojas, Notificações, Exibição, Avançado.', '• Ustawienia w czterech pozycjach: Sklepy, Powiadomienia, Wygląd, Zaawansowane.', '• Настройки из четырёх пунктов: Магазины, Уведомления, Вид, Дополнительно.', '• Ayarlar dört başlıkta: Mağazalar, Bildirimler, Görünüm, Gelişmiş.', '• 设置分为四项：商店、通知、显示、高级。'),
+ 'whats_new_text': ('• I nomi dei giochi sono mostrati per intero, mai tagliati.', '• Os nomes dos jogos aparecem por inteiro, sem cortes.', '• Nazwy gier są pokazywane w całości, bez ucinania.', '• Названия игр показаны полностью, без обрезки.', '• Oyun adları kesilmeden, tam olarak gösterilir.', '• 游戏名称完整显示，不再被截断。'),
  'hidden_one': ('Nascosto: %1$s', 'Oculto: %1$s', 'Ukryto: %1$s', 'Скрыто: %1$s', 'Gizlendi: %1$s', '已隐藏：%1$s'),
  'hidden_restore': ('Mostra nascosti (%1$d)', 'Mostrar ocultos (%1$d)', 'Pokaż ukryte (%1$d)', 'Показать скрытые (%1$d)', 'Gizlenenleri göster (%1$d)', '显示已隐藏（%1$d）'),
  'verdict_steam_wait': ('Steam: riprova tra 20 minuti', 'Steam: tente em 20 minutos', 'Steam: spróbuj za 20 minut', 'Steam: повторите через 20 минут', 'Steam: 20 dakika sonra dene', 'Steam：请 20 分钟后重试'),

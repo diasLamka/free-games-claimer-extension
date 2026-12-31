@@ -634,7 +634,7 @@ S = {
  'notif_update_done': ('Updated to %1$s', 'Mise à jour %1$s installée', 'Auf %1$s aktualisiert', 'Actualizada a %1$s'),
  'notif_update_done_text': ('The app is up to date.', 'L’appli est à jour.', 'Die App ist aktuell.', 'La app está al día.'),
  'whats_new': ('What’s new?', 'Quoi de neuf ?', 'Was ist neu?', '¿Qué hay de nuevo?'),
- 'whats_new_text': ('• Settings in four entries: Stores, Notifications, Display, Advanced.', '• Réglages en quatre entrées : Magasins, Notifications, Affichage, Avancé.', '• Einstellungen in vier Bereichen: Shops, Benachrichtigungen, Anzeige, Erweitert.', '• Ajustes en cuatro entradas: Tiendas, Notificaciones, Pantalla, Avanzado.'),
+ 'whats_new_text': ('• Game names are shown in full, never cut off.', '• Les noms des jeux s’affichent en entier, sans être coupés.', '• Spielnamen werden vollständig angezeigt, nie abgeschnitten.', '• Los nombres de los juegos se muestran completos, sin cortes.'),
  'hidden_one': ('Hidden: %1$s', 'Masqué : %1$s', 'Ausgeblendet: %1$s', 'Oculto: %1$s'),
  'hidden_restore': ('Show hidden (%1$d)', 'Réafficher (%1$d)', 'Wieder anzeigen (%1$d)', 'Mostrar ocultos (%1$d)'),
  'verdict_steam_wait': ('Steam: try again in 20 minutes', 'Steam : réessaie dans 20 minutes', 'Steam: in 20 Minuten erneut versuchen', 'Steam: reintenta en 20 minutos'),

@@ -430,7 +430,7 @@ private fun UpcomingRow(w: Upcoming, onOpen: (String) -> Unit, modifier: Modifie
         Cover(w.image, w.title, Stores.EPIC, Modifier.padding(start = 10.dp).width(78.dp).height(44.dp), letterSize = 18)
         Text(
             name.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black,
-            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(horizontal = 10.dp),
+            modifier = Modifier.weight(1f).padding(horizontal = 10.dp),
         )
     }
 }
@@ -446,7 +446,7 @@ private fun CompactRow(o: Offer, now: Long, hint: String, onOpen: (String) -> Un
     ) {
         Cover(o.image, o.shownTitle, o.store, Modifier.width(92.dp).height(52.dp), letterSize = 20)
         Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
-            Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black)
             val extra = listOfNotNull(LocalMoney.current.worth(o.worth), o.end?.let { Fmt.left(context, it, now) }, hint.takeIf { it.isNotBlank() }).joinToString(" / ")
             Text(extra, style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }

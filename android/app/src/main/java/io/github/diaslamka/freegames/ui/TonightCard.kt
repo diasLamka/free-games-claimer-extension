@@ -187,7 +187,7 @@ private fun Kicker() {
 
 @Composable
 private fun Title(text: String) {
-    Text(text.uppercase(), fontFamily = Display, fontSize = 24.sp, lineHeight = 26.sp, color = Color.Black, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(vertical = 2.dp))
+    Text(text.uppercase(), fontFamily = Display, fontSize = 24.sp, lineHeight = 26.sp, color = Color.Black, modifier = Modifier.padding(vertical = 2.dp))
 }
 
 @Composable

@@ -40,7 +40,7 @@
             android:ellipsize="end"
             android:fontFamily="@font/archivo_black"
             android:gravity="center_vertical"
-            android:maxLines="2"
+            android:maxLines="4"
             android:text="@string/widget_free_none_title"
             android:textAllCaps="true"
             android:textColor="#FF000000"

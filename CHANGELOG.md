@@ -4,6 +4,10 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.69.0 -- 2026-12-31
+
+- **Noms complets** : le nom d'un jeu passe a la ligne au lieu d'etre coupe, dans les cartes, la grille, la liste, « Deja recupere », les souhaits, les codes et les widgets.
+
 ## Extension 2.153.8 -- 2026-12-31
 
 - **Tampons sur les images** : « Recupere », « Deja a vous », « Rate »... sont poses sur l'image du jeu, dans les cartes, « Deja recupere » et la page Historique. Les images de ces listes sont plus grandes et entieres.

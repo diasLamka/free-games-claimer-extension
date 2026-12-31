@@ -628,7 +628,7 @@
     <string name="notif_update_done">Aktualizované na %1$s</string>
     <string name="notif_update_done_text">Aplikácia je aktuálna.</string>
     <string name="whats_new">Čo je nové?</string>
-    <string name="whats_new_text">• Nastavenia v štyroch položkách: Obchody, Upozornenia, Zobrazenie, Pokročilé.</string>
+    <string name="whats_new_text">• Názvy hier sa zobrazujú celé, bez skracovania.</string>
     <string name="hidden_one">Skryté: %1$s</string>
     <string name="hidden_restore">Zobraziť skryté (%1$d)</string>
     <string name="verdict_steam_wait">Steam: skús o 20 minút</string>
