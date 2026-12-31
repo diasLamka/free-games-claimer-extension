@@ -711,3 +711,31 @@ test('decocher le partage pendant un envoi l\'arrete au paquet suivant', async (
   assert.equal(await shareSync({ chrome: a.chrome, fetch: srv.fetch, ctx, now: srv.now }), null, 'un contexte perime ne passe pas outre');
   assert.equal(srv.envois, 1);
 });
+
+/* Signale le 31/12 : « j'ai pas les images sur mon autre pc ». */
+test('les jaquettes arrivent avec les jeux, d\'un hote connu seulement, sans echange sans fin', async () => {
+  const { KEY_COVERS, coverFor } = await import('../watch/covers.js');
+  const gp = 'https://www.gamerpower.com/offers/1/1234.jpg';
+  const st = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1/capsule_231x87.jpg';
+  const srv = fauxNtfy();
+  const a = await pc(srv, {
+    [KEY_LIBRARY]: {
+      ...jeu('epic', 'a', 'Image du registre', T0, { image: gp }), ...jeu('gog', 'b', 'Image de Steam', T0 + 1),
+      ...jeu('epic', 'c', 'Image etrangere', T0 + 2, { image: 'https://pirate.test/x.png' }), ...jeu('steam', 'd', 'Autre compte', T0 + 3, { image: gp }),
+    },
+    [KEY_COVERS]: { [normaliseTitle('Image de Steam')]: { image: st, at: 1 }, [normaliseTitle('Jamais partage')]: { image: st, at: 1 } },
+  });
+  const b = await pc(srv, { [KEY_COVERS]: { [normaliseTitle('Image du registre')]: { none: true, at: 1 } } });
+  await relies(srv, a, b);
+  await setSync(a.chrome, { skip: ['steam'] });
+  await a.tour(); await b.tour();
+  const c = await lire(b.chrome, KEY_COVERS);
+  assert.equal(coverFor(c, 'Image du registre'), gp);
+  assert.equal(coverFor(c, 'Image de Steam'), st);
+  for (const t of ['Image etrangere', 'Autre compte', 'Jamais partage']) assert.equal(coverFor(c, t), null, t);
+  await a.tour(); await b.tour();
+  const n = srv.envois;
+  srv.now += 60_000;
+  await a.tour(); await b.tour();
+  assert.equal(srv.envois, n);
+});

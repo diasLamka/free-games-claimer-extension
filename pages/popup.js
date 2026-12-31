@@ -2141,9 +2141,21 @@ function renderLog(all) {
     }
   }
 
+  // Vider n'efface que l'historique de CE PC : le bouton suit ses lignes, pas celles des autres appareils.
+  const dIci = rows.length;
+  /* Ce que les autres appareils ont pris (2.153.3) : cette liste-ci aussi est la meme sur chaque ordinateur. */
+  const nommes = new Set(rows.map((r) => `${r.store}|${normaliseTitle(r.label)}`));
+  for (const e of Object.values(library)) {
+    if (!e || !e.via || !e.ts || !e.title || nommes.has(`${e.store}|${normaliseTitle(displayTitle(e.title))}`)) continue;
+    rows.push({
+      ts: e.ts, status: e.status || 'claimed', reason: e.already === true ? 'ALREADY_CLAIMED' : null, label: displayTitle(e.title),
+      image: e.image || null, store: e.store, searchable: true,
+    });
+  }
+
   rows.sort((a, b) => b.ts - a.ts);
 
-  document.getElementById('reset-log').hidden = !rows.length;
+  document.getElementById('reset-log').hidden = !dIci;
   // Replie, le pli dit encore combien : « 24 », comme les autres sections.
   document.getElementById('claimed-count').textContent = rows.length ? String(rows.length) : '';
 

@@ -33,10 +33,10 @@ export const PER_RUN = 16;
 /** Au-dela, les plus anciennes sortent. */
 export const MAX_ENTRIES = 600;
 
-/** Une image servie par le CDN de Steam, en https : rien d'autre ne s'affiche. */
+/** Une image servie en https par Steam, Epic, GOG, Amazon ou GamerPower -- d'ou viennent nos jaquettes (2.153.3) : rien d'autre ne s'affiche. */
 export function safeImage(u) {
   return typeof u === 'string'
-    && /^https:\/\/([a-z0-9-]+\.)*(steamstatic\.com|akamaihd\.net|steampowered\.com)\/[^\s"'<>]{1,400}$/i.test(u)
+    && /^https:\/\/([a-z0-9-]+\.)*(steamstatic\.com|akamaihd\.net|steampowered\.com|epicgames\.com|unrealengine\.com|gamerpower\.com|gog-statics\.com|gog\.com|media-amazon\.com)\/[^\s"'<>]{1,400}$/i.test(u)
     ? u : null;
 }
 
@@ -63,6 +63,24 @@ export function coverFor(covers, title) {
   const k = normaliseTitle(title);
   const c = k && covers ? covers[k] : null;
   return c && !c.none ? safeImage(c.image) : null;
+}
+
+/**
+ * Range les jaquettes recues d'un autre ordinateur : [[titre, adresse]]. Seulement celles qui manquent ici, et d'un hote connu.
+ * Sans elles, un jeu pris la-bas n'avait ici que son initiale, et pour toujours si Steam ne le connait pas (2.153.3).
+ */
+export function mergeCovers(covers, items, now) {
+  const out = { ...(covers && typeof covers === 'object' ? covers : {}) };
+  let added = 0;
+  for (const it of items) {
+    if (!Array.isArray(it) || typeof it[0] !== 'string' || it[0].length > 140) continue;
+    const k = normaliseTitle(it[0]);
+    const image = safeImage(it[1]);
+    if (!k || k === '__proto__' || !image || (out[k] && !out[k].none) || Object.keys(out).length >= MAX_ENTRIES) continue;
+    out[k] = { image, at: now };
+    added++;
+  }
+  return { covers: out, added };
 }
 
 /** Faut-il la demander ? Jamais demandee, ou introuvable il y a plus d'une semaine. */

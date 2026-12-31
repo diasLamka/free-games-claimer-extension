@@ -21,6 +21,7 @@
  * Module pur, sauf les fonctions qui recoivent leur `chrome` ou leur `fetch`.
  */
 
+import { KEY_COVERS, coverFor, mergeCovers, safeImage } from './covers.js';
 import { ACQUIRED, KEY_LIBRARY, PLATFORM_STORES, enrich, libraryKey, makeEntry, readHistory } from './library.js';
 import { STORES, normaliseTitle } from './offer.js';
 import { KEY_DEJA, mergeDeja, readDeja } from './deja.js';
@@ -454,7 +455,7 @@ export function mergeOutcomes(outcomes, items, { skip = [], now }) {
 /** Tout ce que la synchro lit. */
 export const SYNC_KEYS = Object.freeze([
   KEY_SYNC, KEY_LIBRARY, KEY_DEJA, KEY_OUTCOMES, KEY_WISHLIST, KEY_ANNOTATIONS, KEY_SHARED, KEY_CODES,
-  KEYS.SETTINGS, KEYS.FILTERS, KEY_UI, ...Object.keys(PLATFORM_STORES).map((p) => `FGC_history_${p}`),
+  KEYS.SETTINGS, KEYS.FILTERS, KEY_UI, KEY_COVERS, ...Object.keys(PLATFORM_STORES).map((p) => `FGC_history_${p}`),
 ]);
 
 /** Celles dont un changement merite un envoi. */
@@ -477,6 +478,17 @@ export function snapshotItems(raw, st, shared, now) {
   const deja = Object.entries(readDeja(raw[KEY_DEJA], now)).map(([k, v]) => [k.slice(0, k.indexOf('|')), v.title || k.slice(k.indexOf('|') + 1), v.ts, v.via]);
   for (const it of deja.filter((d) => !st.skip.includes(d[0])).sort((a, b) => a[2] - b[2] || (a[1] < b[1] ? -1 : 1))) out.push(['deja', it]);
   for (const it of outcomeItems(raw, st.skip)) out.push(['iss', it]);
+  /* Les jaquettes de ces memes jeux, et d'eux seuls (2.153.3). En dernier : si la place manque, ce sont elles qui attendent. */
+  const vues = new Set();
+  for (const e of [...Object.values(isObj(raw[KEY_LIBRARY]) ? raw[KEY_LIBRARY] : {}), ...Object.values(isObj(raw[KEY_OUTCOMES]) ? raw[KEY_OUTCOMES] : {})]
+    .filter((x) => isObj(x) && x.title && KNOWN_STORES.has(x.store) && !st.skip.includes(x.store))
+    .sort((a, b) => a.ts - b.ts || (a.title < b.title ? -1 : 1))) {
+    const n = normaliseTitle(e.title);
+    const image = safeImage(e.image) || coverFor(raw[KEY_COVERS], e.title);
+    if (!n || !image || vues.has(n)) continue;
+    vues.add(n);
+    out.push(['img', [text(e.title, 140), image]]);
+  }
   /* Dernier filet : aucune ligne, quelle qu'elle soit, ne part avec un code de rachat dedans. */
   const secrets = [...secretStrings(raw)].filter((c) => c.length >= 5);
   return secrets.length ? out.filter(([, it]) => { const j = JSON.stringify(it); return !secrets.some((c) => j.includes(c)); }) : out;
@@ -615,6 +627,9 @@ export async function applySnapshots({ chrome, messages, now, seen = [], imageFo
 
   const issues = mergeOutcomes(raw[KEY_OUTCOMES], snaps.flatMap((s) => (Array.isArray(s.iss) ? s.iss : [])), { skip: st.skip, now });
   if (issues.changed) patch[KEY_OUTCOMES] = issues.outcomes;
+
+  const jaquettes = mergeCovers(raw[KEY_COVERS], snaps.flatMap((s) => (Array.isArray(s.img) ? s.img : [])), now);
+  if (jaquettes.added) patch[KEY_COVERS] = jaquettes.covers;
 
   const base = reconcile(raw[KEY_SHARED], { wishes: raw[KEY_WISHLIST], annotations: raw[KEY_ANNOTATIONS] }, now);
   const listes = applyLibs({ shared: base.shared, wishes: raw[KEY_WISHLIST], annotations: raw[KEY_ANNOTATIONS] },
