@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import {
-  KEY_COVERS, MAX_ENTRIES, NONE_MS, PER_RUN, coverFor, fetchCover, findEditionItem, needsCover, refreshCovers, safeImage,
+  KEY_COVERS, MAX_ENTRIES, NONE_MS, PER_RUN, SEARCH_V, coverFor, fetchCover, findEditionItem, needsCover, refreshCovers, safeImage,
 } from '../watch/covers.js';
 import { UI_COMMANDS, messageAllowed } from '../watch/messaging.js';
 
@@ -36,7 +36,7 @@ test('la jaquette du titre exact -- ni la bande-son, ni la demo', async () => {
 });
 
 test('inconnu de Steam : on le note ; Steam muet : rien', async () => {
-  assert.deepEqual(await fetchCover('Un jeu inconnu 2026', { fetch: fauxFetch({}), now: NOW }), { none: true, at: NOW });
+  assert.deepEqual(await fetchCover('Un jeu inconnu 2026', { fetch: fauxFetch({}), now: NOW }), { none: true, at: NOW, v: SEARCH_V });
   assert.equal(await fetchCover('X', { fetch: fauxFetch({ X: { status: 503, body: {} } }), now: NOW }), null);
   assert.equal(await fetchCover('X', { fetch: fauxFetch({ X: new Error('reseau') }), now: NOW }), null);
 });
@@ -55,8 +55,8 @@ test('une fois pour toutes ; un introuvable se redemande apres une semaine', () 
   assert.equal(needsCover({}, 'Botany Manor', NOW), true);
   assert.equal(needsCover(connu, 'Botany Manor', NOW), false, 'une jaquette trouvee ne se redemande pas');
   assert.equal(coverFor(connu, 'BOTANY MANOR!'), 'https://shared.akamai.steamstatic.com/a.jpg', 'titre normalise');
-  assert.equal(needsCover({ x: { none: true, at: NOW - NONE_MS + 1000 } }, 'X', NOW), false);
-  assert.equal(needsCover({ x: { none: true, at: NOW - NONE_MS } }, 'X', NOW), true);
+  assert.equal(needsCover({ x: { none: true, v: SEARCH_V, at: NOW - NONE_MS + 1000 } }, 'X', NOW), false);
+  assert.equal(needsCover({ x: { none: true, v: SEARCH_V, at: NOW - NONE_MS } }, 'X', NOW), true);
   assert.equal(coverFor({ x: { none: true, at: NOW } }, 'X'), null);
   assert.equal(needsCover({}, '', NOW), false);
 });
@@ -76,7 +76,7 @@ test('un passage : les titres affiches, chacun une fois, seize au plus', async (
 });
 
 test('le registre ne grossit pas sans fin', async () => {
-  const plein = Object.fromEntries(Array.from({ length: MAX_ENTRIES }, (_, i) => [`jeu ${i}`, { none: true, at: NOW - DAY + i }]));
+  const plein = Object.fromEntries(Array.from({ length: MAX_ENTRIES }, (_, i) => [`jeu ${i}`, { none: true, v: SEARCH_V, at: NOW - DAY + i }]));
   const r = await refreshCovers(plein, ['Botany Manor'], { fetch: fauxFetch({ 'Botany Manor': BOTANY }), now: NOW });
   assert.equal(Object.keys(r.covers).length, MAX_ENTRIES);
   assert.ok(r.covers['botany manor'] && !r.covers['jeu 0']);
@@ -124,4 +124,20 @@ test('une edition garde la jaquette du jeu -- pas une bande-son (2.83.0)', async
   }
   const c = await fetchCover('The Witcher 3: Wild Hunt', { fetch: fauxFetch({ 'The Witcher 3: Wild Hunt': witcher }), now: NOW });
   assert.equal(c.appid, '292030');
+});
+
+test('Construction Simulator 3 : l\'edition Pocket donne son image, un ancien « introuvable » se redemande', async () => {
+  const image = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1370120/capsule_231x87.jpg';
+  const items = [{ type: 'app', name: 'Construction Simulator 3 - Cosmetic Pack', id: 1 }, { type: 'app', name: 'Construction Simulator 3 - Pocket Edition', id: 1370120, tiny_image: image }];
+  const c = await fetchCover('Construction Simulator 3', { fetch: async () => ({ ok: true, json: async () => ({ items }) }), now: NOW });
+  assert.equal(c.image, image);
+  assert.equal(needsCover({ 'construction simulator 3': { none: true, at: NOW } }, 'Construction Simulator 3', NOW), true);
+});
+
+test('un titre que sa ponctuation cache a Steam est redemande sans elle', async () => {
+  const image = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/679110/capsule_231x87.jpg';
+  const vus = [];
+  const f = async (u) => { vus.push(u); return { ok: true, json: async () => ({ items: vus.length > 1 ? [{ type: 'app', name: 'Werewolf: The Apocalypse - Earthblood', id: 679110, tiny_image: image }] : [] }) }; };
+  assert.equal((await fetchCover('Werewolf: The Apocalypse – Earthblood™', { fetch: f, now: NOW })).image, image);
+  assert.equal(vus.length, 2);
 });

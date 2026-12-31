@@ -4,6 +4,11 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.153.6 -- 2026-12-31
+
+- **Popup plus court** : un jeu deja a vous tient sur une ligne, avec son image entiere. Les grandes cartes restent pour les jeux a prendre.
+- **Images manquantes** : la recherche Steam reconnait les editions « Pocket » et « Master Crafted », et reessaie sans la ponctuation du titre (Construction Simulator 3, Werewolf, Vampire Swansong...). Les jeux Luna a prendre ont aussi leur image.
+
 ## Extension 2.153.5 -- 2026-12-31
 
 - **Cartes des jeux redessinees** : l'image est en bandeau sur toute la largeur, jamais coupee -- le titre du jeu s'y lit. Les infos sont dessous.

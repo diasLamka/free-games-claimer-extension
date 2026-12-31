@@ -904,7 +904,14 @@ function gameCard({ key, offer }, ctx) {
     });
   }
 
-  const art = artwork(offer);
+  /* Luna ne donne pas d'image (2.153.6) : celle que Steam connait, demandee une fois si elle manque. */
+  const nomSteam = displayTitle(offer.title);
+  const trouvee = offer.image ? null : coverFor(ctx.covers, nomSteam);
+  if (!offer.image && !trouvee && !COVERS_ASKED.has(nomSteam) && needsCover(ctx.covers, nomSteam, now)) {
+    COVERS_ASKED.add(nomSteam);
+    tell('fgc-covers', { titles: [nomSteam] });
+  }
+  const art = artwork(trouvee ? { ...offer, image: trouvee } : offer);
   const ring = el('span', 'ring');
   if (offer.end == null) {
     ring.classList.add('unknown');
@@ -958,6 +965,8 @@ function gameCard({ key, offer }, ctx) {
   const twins = alsoOn.get(offer.normalisedTitle || String(offer.title || '').toLowerCase());
   const mine = owned.get(offer.normalisedTitle || String(offer.title || '').toLowerCase());
 
+  // Deja a vous : au popup, une ligne compacte (2.153.6). La grande image va aux jeux a prendre.
+  if (mine || offer.alreadyOwned === true) card.classList.add('mine');
   if (mine) {
     /* Le registre le sait, donc on le dit -- meme magasin ou non. La question
        que se pose un joueur avec trois cents jeux est « est-ce que je l'ai
@@ -1125,6 +1134,10 @@ function gameCard({ key, offer }, ctx) {
   if (note) actions.append(ratingTag(note));
   const verdict = ctx.owned.get(offer.normalisedTitle || String(offer.title || '').toLowerCase()) ? null : bargainTag(ctx, offer);
   if (verdict) actions.append(verdict);
+
+  // La ligne compacte ne montre qu'une coche : le detail (« A vous sur Epic depuis... ») est dans l'infobulle.
+  const aVous = meta.querySelector('.own');
+  if (aVous) body.title = aVous.textContent;
 
   body.append(meta);
   body.append(actions);
@@ -1371,6 +1384,7 @@ function renderGames(all, behaviour) {
       // Les regles de gout (2.128.0) : la fiche Steam que la veille a lue, pas une autre.
       facts: factsLookup(get(all, KEY_FACTS, {}), get(all, KEY_RATINGS, {})),
     },
+    covers: get(all, KEY_COVERS, {}),
     fresh: markFresh(rows),
     // Ce que l'histoire de l'utilisateur sait de chaque titre (2.98.0) : la deuxieme chance s'en deduit.
     recurrence: recurrenceIndex({ outcomes: get(all, KEY_OUTCOMES, {}), library, normalise: normaliseTitle }),

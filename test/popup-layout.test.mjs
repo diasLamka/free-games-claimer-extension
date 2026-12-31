@@ -90,6 +90,8 @@ test('la jaquette est un bandeau entier, et les DLC sans jeu de base ont leur se
   assert.match(CSS, /\.art \{ width: 100%; height: auto;/);
   assert.match(CSS, /\.art > img, \.art > \.letter \{ height: auto; aspect-ratio: auto 16 \/ 9;/, 'jamais recadree');
   assert.equal((CSS.match(/^\.art \{/gm) || []).length, 1, 'aucune regle plus bas ne recoupe l\'image');
+  assert.match(JS, /if \(mine \|\| offer\.alreadyOwned === true\) card\.classList\.add\('mine'\);/, 'deja a vous : une ligne au popup');
+  assert.match(CSS, /:root:not\(\[data-vue="onglet"\]\) \.game\.mine \{ flex-direction: row;/);
   assert.match(CSS, /\.game-actions \{ flex-wrap: wrap; \}/);
   assert.match(JS, /const rows = ouvertes\.filter\(\(\{ offer \}\) => !baseGameMissing\(offer, possedes\)\);/);
   assert.match(JS, /id !== 'fold-claimed' && id !== 'fold-nobase'/, 'fermee par defaut');

@@ -19,13 +19,16 @@
 import { normaliseTitle } from './offer.js';
 import { findSearchItem, searchUrl } from './steam-ratings.js';
 
-/** { [titre normalise]: { image, appid, at } | { none: true, at } }. Espace de la veille. */
+/** { [titre normalise]: { image, appid, at } | { none: true, at, v } }. Espace de la veille. */
 export const KEY_COVERS = 'veille:jaquettes';
 
 const DAY_MS = 24 * 3600 * 1000;
 
 /** Un jeu que Steam ne connaissait pas : on redemande une semaine plus tard. */
 export const NONE_MS = 7 * DAY_MS;
+
+/** La version de la recherche : un « introuvable » d'une version plus ancienne se redemande aussitot (2.153.6). */
+export const SEARCH_V = 2;
 
 /** Par demande du popup : ce que le tableau de bord affiche. */
 export const PER_RUN = 16;
@@ -44,7 +47,7 @@ export function safeImage(u) {
    connait plus « The Witcher 3: Wild Hunt » que sous « ... - Complete
    Edition ». Pour une image, l'edition vaut le jeu ; pour la note Steam, non
    -- elle garde le titre exact. */
-const EDITIONS = /^(complete|definitive|enhanced|game of the year|goty|deluxe|ultimate|anniversary|remastered|director s cut)( edition)?$/;
+const EDITIONS = /^(complete|definitive|enhanced|game of the year|goty|deluxe|ultimate|anniversary|remastered|director s cut|pocket|master crafted)( edition)?$/;
 
 /** Le resultat « <titre> - <edition> », quand le titre exact manque. */
 export function findEditionItem(data, title) {
@@ -89,7 +92,7 @@ export function needsCover(covers, title, now) {
   if (!k) return false;
   const c = covers ? covers[k] : null;
   if (!c || typeof c.at !== 'number') return true;
-  return Boolean(c.none) && now - c.at >= NONE_MS;
+  return Boolean(c.none) && (c.v !== SEARCH_V || now - c.at >= NONE_MS);
 }
 
 /**
@@ -100,14 +103,21 @@ export async function fetchCover(title, { fetch: fetchImpl = fetch, now = Date.n
   const arret = typeof AbortController === 'function' ? new AbortController() : null;
   const minuterie = arret ? setTimeout(() => arret.abort(), timeoutMs) : null;
   try {
-    const r = await fetchImpl(searchUrl(title, country), {
-      credentials: 'omit', headers: { Accept: 'application/json' }, signal: arret ? arret.signal : undefined,
-    });
-    if (!r.ok) return null;
-    const data = await r.json();
-    const item = findSearchItem(data, title) || findEditionItem(data, title);
+    /* Le titre tel quel, puis sans sa ponctuation (2.153.6) : « Werewolf: The Apocalypse – Earthblood™ » ne rend rien a la
+       recherche de Steam, « werewolf the apocalypse earthblood » si. */
+    let item = null;
+    const sansSignes = normaliseTitle(title);
+    for (const terme of sansSignes === String(title).trim().toLowerCase() ? [title] : [title, sansSignes]) {
+      const r = await fetchImpl(searchUrl(terme, country), {
+        credentials: 'omit', headers: { Accept: 'application/json' }, signal: arret ? arret.signal : undefined,
+      });
+      if (!r.ok) return null;
+      const data = await r.json();
+      item = findSearchItem(data, title) || findEditionItem(data, title);
+      if (item) break;
+    }
     const image = item ? safeImage(item.tiny_image) : null;
-    return image ? { image, appid: String(item.id), at: now } : { none: true, at: now };
+    return image ? { image, appid: String(item.id), at: now } : { none: true, at: now, v: SEARCH_V };
   } catch {
     return null;
   } finally {

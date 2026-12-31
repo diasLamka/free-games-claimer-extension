@@ -295,6 +295,18 @@ button.primary:hover:not(:disabled) { background: var(--accent); }
 .art { width: 100%; height: auto; border-bottom: 2px dashed #000; }
 .art > img, .art > .letter { height: auto; aspect-ratio: auto 16 / 9; border-radius: 0; background: #FFFFFF; }
 .art > .letter { font-family: var(--display); font-size: 44px; color: #000; }
+/* Au popup, un jeu deja a vous tient sur une ligne : petite image entiere, titre, echeance. Au survol ou au clavier, ses
+   boutons prennent la place des infos, a la meme hauteur. Le tableau de bord, lui, a la place des grandes cartes. */
+:root:not([data-vue="onglet"]) .game.mine { flex-direction: row; align-items: center; }
+:root:not([data-vue="onglet"]) .game.mine .art { width: 104px; align-self: stretch; border-bottom: 0; border-inline-end: 2px dashed #000; display: grid; align-items: center; background: #000; }
+:root:not([data-vue="onglet"]) .game.mine .art::before, :root:not([data-vue="onglet"]) .game.mine .art::after { display: none; }
+:root:not([data-vue="onglet"]) .game.mine .art > .letter { font-size: 24px; }
+:root:not([data-vue="onglet"]) .game.mine .game-body { flex: 1; padding: 5px 8px; }
+:root:not([data-vue="onglet"]) .game.mine .worth.own { display: none; }
+:root:not([data-vue="onglet"]) .game.mine .game-title::before { content: "\2713\00a0"; }
+:root:not([data-vue="onglet"]) .game.mine .game-meta, :root:not([data-vue="onglet"]) .game.mine .game-actions { min-height: 24px; flex-wrap: nowrap; }
+:root:not([data-vue="onglet"]) .game.mine:not(:hover, :focus-within) .game-actions { display: none; }
+:root:not([data-vue="onglet"]) .game.mine:is(:hover, :focus-within) .game-meta { display: none; }
 /* Moins de place a droite : les actions passent a la ligne, rien ne sort de la carte. */
 .game-actions { flex-wrap: wrap; }
 .game-actions .rating { max-width: 100%; white-space: normal; text-align: end; padding-inline-end: 4px; }
