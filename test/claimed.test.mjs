@@ -66,6 +66,13 @@ test('le cadre est plein sans couper l\'image : la meme en flou derriere, posee 
   assert.match(css, /\.got \.soon-art > \.fond \{ display: block; position: absolute; inset: 0;/);
 });
 
+test('les coins coupes passent la charte, et restent des angles droits sans corner-shape', () => {
+  const css = readFileSync(new URL('../pages/brut.css', import.meta.url), 'utf8');
+  const bloc = css.slice(css.indexOf('@supports (corner-shape: bevel)'));
+  assert.match(bloc, /\.game:has\(> \.art\), \.got \{ border-radius: 18px 0 !important; corner-shape: bevel; \}/);
+  for (const r of bloc.match(/border[a-z-]*radius:[^;]+;/g)) assert.match(r, /!important/, r);
+});
+
 test('chaque langue a les quatre phrases, avec la date', () => {
   for (const l of readdirSync(new URL('../_locales/', import.meta.url))) {
     const table = JSON.parse(readFileSync(new URL(`../_locales/${l}/messages.json`, import.meta.url), 'utf8'));

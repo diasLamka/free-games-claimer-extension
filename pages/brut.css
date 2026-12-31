@@ -849,3 +849,17 @@ header.top #open-dashboard { grid-area: dash; }
 :root:not([data-vue="onglet"]) .game.mine .art > img:not(.fond), .got .soon-art > .mini { position: relative; background: transparent; }
 .got .soon-art { overflow: hidden; }
 .got .soon-art > .mini { position: absolute; }
+
+/* Le style jeu (2.156.0) : deux coins coupes net, comme un cadre d'inventaire. Le trait noir et l'ombre jaune suivent la
+   coupe ; aucun arrondi. `!important` : la charte met tous les rayons a zero, et ici le rayon est la taille de la coupe.
+   Un navigateur sans corner-shape garde les angles droits. */
+@supports (corner-shape: bevel) {
+  .game:has(> .art), .got { border-radius: 18px 0 !important; corner-shape: bevel; }
+  .game > .art > img:not(.fond), .game > .art > .letter, .got > .soon-art,
+  :root:not([data-vue="onglet"]) .game.mine > .art { border-top-left-radius: 15px !important; corner-shape: bevel; }
+  /* Une ligne du popup a une coupe plus courte : le compte a rebours est au ras du coin. */
+  :root:not([data-vue="onglet"]) .game.mine { border-radius: 12px 0 !important; }
+  :root:not([data-vue="onglet"]) .game.mine > .art { border-top-left-radius: 9px !important; }
+  /* Au popup, la petite image d'une ligne est coupee par son cadre, pas par elle-meme. */
+  :root:not([data-vue="onglet"]) .game.mine > .art > img:not(.fond) { border-top-left-radius: 0 !important; }
+}

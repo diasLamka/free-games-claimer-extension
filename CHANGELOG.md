@@ -4,6 +4,10 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.156.0 -- 2026-12-31
+
+- **Cartes au style jeu** : deux coins coupes net, comme un cadre d'inventaire. Les traits noirs, l'ombre jaune, la perforation et les tampons ne changent pas.
+
 ## Extension 2.155.0 -- 2026-12-31
 
 - **L'image remplit tout son cadre** : entiere devant, la meme en flou derriere. Plus de bandes blanches ou noires, et le titre dessine dessus n'est jamais coupe. Les images de « Deja recupere » sont aussi plus nettes.
