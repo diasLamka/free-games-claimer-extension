@@ -76,7 +76,8 @@ export function mapLunaList(cards, now) {
       offers.push(make(id, title, url, now, { alreadyOwned: true, storeId: id }));
       continue;
     }
-    if (raw.hasButton === true) {
+    // Une carte a bouton qui a AUSSI une fiche passe par sa fiche : la, le moteur sait dire ce qui s'est passe (2.152.0).
+    if (raw.hasButton === true && !(url && url.includes('/dp/'))) {
       direct.push({ id, title });
       continue;
     }

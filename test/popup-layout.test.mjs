@@ -60,3 +60,24 @@ test('les quatre textes existent dans les quatre langues', () => {
     assert.match(m.horizonFold.message, /\$1/, `${l}: le nom du groupe`);
   }
 });
+
+/* Signale le 31/12 : un vide a droite du popup, et un tableau de bord decale sur un ecran de 24 pouces (2.152.0). */
+test('le popup remplit sa fenetre quand elle est plus large que 328 px, et le tableau de bord n\'herite pas de ce minimum', () => {
+  const base = HTML.match(/html, body \{\s*margin: 0;\s*width: 328px;[\s\S]*?\n {2}\}/)[0];
+  assert.match(base, /min-width: 100%;/, 'la largeur en trop ne reste pas vide');
+  assert.match(HTML, /:root\[data-vue="onglet"\] body \{ width: auto; min-width: 0; \}/);
+});
+
+test('un ecran 1920 est rempli, et les pages larges suivent', () => {
+  const largeur = Number(HTML.match(/:root\[data-vue="onglet"\] body \{[^}]*?max-width: (\d+)px;/)[1]);
+  assert.ok(largeur >= 1920, `tableau de bord borne a ${largeur} px`);
+  for (const f of ['collection', 'historique', 'journal']) {
+    assert.ok(Number(lire(`pages/${f}.html`).match(/\.wrap \{ max-width: (\d+)px;/)[1]) >= 1600, f);
+  }
+});
+
+test('le bloc du total s\'aligne sur les volets des deux cotes, et rien ne sort d\'une carte', () => {
+  assert.match(CSS, /margin: 16px calc\(var\(--pad\) \+ 8px\) 22px var\(--pad\);/);
+  assert.match(HTML, /\.worth\.own \{ flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; \}/, '« a vous sur ... depuis ... » passe a la ligne');
+  assert.match(HTML, /:root\[data-vue="onglet"\] \.game-actions \{ flex-wrap: wrap; \}/);
+});

@@ -191,6 +191,7 @@
           // Deja pris avant ce passage : ALREADY_CLAIMED, pas une reclamation.
           var before = getHistory(PLATFORM)[lunaHistoryKey(o.id)];
           if (before && before.status === 'code_missing') return;
+          if (settleLunaCollected(PLATFORM, o)) return;
           if (!lunaOfferDone(o.id)) saveHistoryEntry(PLATFORM, lunaHistoryKey(o.id), 'claimed', 'ALREADY_CLAIMED', o.knownTitle);
           else named[lunaHistoryKey(o.id)] = o.knownTitle;
           return;
@@ -201,7 +202,8 @@
           log(PLATFORM, 'info', 'Ignore (' + lunaStoreLabel(o.store) + ') : ' + o.title);
           return;
         }
-        if (o.button) internal.push(o);
+        // Une fiche dit ce qui s'est passe (code, compte a lier, succes) ; le bouton de la carte, non.
+        if (o.button && !extractLunaOfferId(o.url)) internal.push(o);
         else if (o.url && o.hasCta) external.push(o);
       });
       rememberHistoryTitles(PLATFORM, named);
@@ -261,14 +263,14 @@
             'Bouton de carte non reconnu pour "' + o.title + '" : "' + actionText(o.button) + '". Rien n\'est clique.');
         }
         log(PLATFORM, 'info', 'Reclamation directe sur la liste : ' + o.title);
+        var taken = lunaCardWatcher(o);
         if (!robustClick(o.button)) {
           return skipInternal('clic refuse par les garde-fous',
             'Clic refuse pour "' + o.title + '" (arret d\'urgence, libelle payant ou reclic). Rien n\'a ete tente.');
         }
         return waitForElement(function () {
           if (isLunaReauthVisible()) throw new Error('MANUAL_LOGIN_REQUIRED');
-          var text = spacedText(o.card);
-          return lunaClaimedText(text) || lunaSuccessVisible(o.card) ? o.card : null;
+          return taken() ? o.card : null;
         }, { timeout: 12000 }).then(function () {
           saveHistoryEntry(PLATFORM, lunaHistoryKey(o.id), 'claimed', 'Amazon Games', o.knownTitle);
           bumpLunaBatch('claimed');
@@ -276,7 +278,7 @@
         }).catch(function (err) {
           if (err && err.message === 'MANUAL_LOGIN_REQUIRED') throw err;
           unconfirmed++;
-          recordLunaFailure(o.id, 'clic fait, achat non confirme (carte)', o.knownTitle);
+          recordLunaFailure(o.id, LUNA_CLICK_UNCONFIRMED, o.knownTitle);
           bumpLunaBatch('failed');
           log(PLATFORM, 'warn', 'Confirmation non detectee pour "' + o.title + '" apres le clic direct.');
         }).then(function () {
@@ -284,11 +286,11 @@
         }).then(function () { return claimInternal(index + 1); });
       }
 
-      var taken = getLunaBatch().claimed || 0;
+      var takenBefore = getLunaBatch().claimed || 0;
       var unconfirmed = 0;
       return claimInternal(0).then(function () {
         if (internal.length) {
-          var missed = internal.length - ((getLunaBatch().claimed || 0) - taken);
+          var missed = internal.length - ((getLunaBatch().claimed || 0) - takenBefore);
           lunaListResult = missed > 0
             ? { verdict: 'failed', reason: (unconfirmed === missed ? 'clic fait, achat non confirme : ' : '') + missed + ' carte(s) non prise(s) sur ' + internal.length }
             : { verdict: 'claimed', reason: 'Amazon Games' };

@@ -35,6 +35,7 @@ import { projectDailyRun, startsOf } from './schedule/seasons.js';
 import { readBreath, recordAttempt, heldKeys, localZone, decide as decideBreath } from './breath.js';
 import { NAME as EPIC_SOURCE } from './sources/epic.js';
 import { KEY_CANARY, observe as observeCanary, newAlerts, alertLine } from './canary.js';
+import { KEY_CODES } from './backup.js';
 import { isNetworkFailure } from './net.js';
 import { ownedKeys, ownedKeyFor } from './library.js';
 import { KEY_DEJA, VIA as DEJA_VIA, readDeja, remember as rememberDeja, dejaKeys } from './deja.js';
@@ -573,6 +574,11 @@ export async function runCycle({
 
     const { catalog: purge } = purgeExpired(catalog, { now });
     catalog = purge;
+
+    // Un code echange depuis le dernier cycle : son offre n'a plus rien a donner.
+    const codes = settleSpentCodes(catalog, (await readKeys(chrome, KEY_CODES))[KEY_CODES], now);
+    catalog = codes.catalog;
+    for (const title of codes.settled) record('info', `${title} : le code n'est plus en attente, offre close`);
 
     /* ---- amorcage : le premier cycle ne notifie pas ---- */
 
@@ -1543,6 +1549,34 @@ export async function claimWhatCanBe({
 
 /** Verdicts qui disent le jeu pris : meme coupes par l'arret, ils sont gardes. */
 const TAKEN_VERDICTS = Object.freeze([VERDICTS.CLAIMED, VERDICTS.REDEEMED, VERDICTS.ALREADY_REDEEMED, VERDICTS.OWNED]);
+
+/**
+ * Les offres dont le jeu passe par un code, et dont le code n'est plus en attente (2.152.0) : echange, ou retire a la
+ * main. L'offre gardait son verdict « code en attente », qui n'est pas definitif : la veille rouvrait la fiche a chaque
+ * recul, pour rien. Le code est rapproche par l'identifiant de l'offre, a defaut par le titre.
+ *
+ * Une liste absente ou illisible ne dit rien : rien n'est clos.
+ */
+export function settleSpentCodes(catalog, rawCodes, now) {
+  let codes = rawCodes;
+  if (typeof codes === 'string') {
+    try { codes = JSON.parse(codes); } catch { codes = null; }
+  }
+  if (!Array.isArray(codes)) return { catalog, settled: [] };
+
+  const ids = new Set(codes.map((c) => c && c.offerId).filter(Boolean));
+  const titles = new Set(codes.map((c) => c && c.title && normaliseTitle(c.title)).filter(Boolean));
+  const next = { ...catalog };
+  const settled = [];
+  for (const [key, o] of Object.entries(catalog || {})) {
+    if (!o || o.state === STATES.RESOLVED || o.state === STATES.EXPIRED) continue;
+    if (o.verdict !== VERDICTS.CODE_PENDING && o.verdict !== VERDICTS.CODE_COPIED) continue;
+    if (ids.has(o.sourceId) || ids.has(o.storeId) || titles.has(normaliseTitle(o.title))) continue;
+    next[key] = { ...o, verdict: VERDICTS.REDEEMED, state: STATES.RESOLVED, nextAttemptAt: null, attemptStartedAt: null, updatedAt: now };
+    settled.push(o.title);
+  }
+  return settled.length ? { catalog: next, settled } : { catalog, settled };
+}
 
 /**
  * L'offre apres un verdict : etat, recul, motif. Le meme code pour une

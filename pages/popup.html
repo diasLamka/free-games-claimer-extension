@@ -99,6 +99,10 @@
   html, body {
     margin: 0;
     width: 328px;
+    /* Si la fenetre est PLUS LARGE que 328 px, la page la remplit : sans cette
+       ligne, la difference restait vide a droite. En pourcentage, la valeur ne
+       compte pas dans la largeur demandee par la page : 328 la fixe. */
+    min-width: 100%;
     background: var(--ink);
     color: var(--paper);
     font-family: var(--body);
@@ -595,6 +599,8 @@
   .deck.verified { color: var(--jade); }
 
   .worth { font-size: 11px; color: var(--mute); font-variant-numeric: tabular-nums; flex: none; }
+  /* « a vous sur Epic Games Store depuis dec. 2026 » : une phrase, pas un prix. Elle passe a la ligne dans la carte. */
+  .worth.own { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
 
   /* La note Steam (2.78.0) : la couleur dit le sens, le chiffre dit combien. */
   .rating { font-size: 10.5px; color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
@@ -612,6 +618,7 @@
   .bargain.none  { opacity: .55; }
   .game-actions .bargain { margin-inline-start: auto; }
   .game-actions .rating + .bargain { margin-inline-start: 4px; }
+  :root[data-vue="onglet"] .game-actions { flex-wrap: wrap; }
 
   /* The countdown reads as a chip, and its colour is the whole message.
      Digits, not words: "3 h 40" is checkable, "soon" is not. */
@@ -1298,11 +1305,12 @@
      a cote, les reglages au bout. */
   .pane-title { display: none; }
 
-  :root[data-vue="onglet"], :root[data-vue="onglet"] body { width: auto; }
+  :root[data-vue="onglet"], :root[data-vue="onglet"] body { width: auto; min-width: 0; }
   :root[data-vue="onglet"] body {
     max-height: none;
     overflow: visible;
-    max-width: 1480px;
+    /* Un 24 pouces en 1920 est rempli ; au-dela de 2200, les lignes deviennent trop longues. */
+    max-width: 2200px;
     margin: 0 auto;
   }
   :root[data-vue="onglet"] #open-dashboard { display: none; }
@@ -1334,7 +1342,7 @@
     :root[data-vue="onglet"] #games,
     :root[data-vue="onglet"] #upcoming {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
       column-gap: 14px;
       align-items: start;
     }
@@ -1363,7 +1371,7 @@
 
   @media (min-width: 1240px) {
     :root[data-vue="onglet"] .panes {
-      grid-template-columns: minmax(0, 1fr) minmax(300px, 360px) minmax(340px, 400px);
+      grid-template-columns: minmax(0, 1fr) clamp(300px, 21vw, 440px) clamp(340px, 23vw, 480px);
       grid-template-areas: "games codes settings";
       grid-template-rows: auto;
     }

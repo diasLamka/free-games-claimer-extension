@@ -47,6 +47,50 @@
     return offers;
   }
 
+  // Le motif d'un clic de carte que rien n'a confirme : relu par settleLunaCollected.
+  var LUNA_CLICK_UNCONFIRMED = 'clic fait, achat non confirme (carte)';
+
+  /* La carte dit "recupere", et l'historique garde un clic de l'extension reste
+     sans confirmation : c'est NOTRE prise, constatee au passage suivant. Sans
+     cela elle serait notee "deja a vous" et manquerait au bilan. La carte prise
+     porte un lien de fiche que la carte a prendre n'avait pas : l'entree est
+     cherchee sous ses deux identites, et une seule est gardee. */
+  function settleLunaCollected(PLATFORM, o) {
+    var history = getHistory(PLATFORM);
+    var keys = [lunaHistoryKey(o.id)];
+    var byTitle = lunaHistoryKey(lunaCardKey(o.knownTitle, ''));
+    if (o.knownTitle && byTitle !== keys[0]) keys.push(byTitle);
+    var clicked = keys.filter(function (k) {
+      return history[k] && history[k].status === 'failed' && history[k].reason === LUNA_CLICK_UNCONFIRMED;
+    });
+    if (!clicked.length) return false;
+    clicked.forEach(function (k) { removeHistoryEntry(PLATFORM, k); });
+    saveHistoryEntry(PLATFORM, keys[0], 'claimed', 'Amazon Games', o.knownTitle);
+    log(PLATFORM, 'info', 'OK Reclame, confirme par la liste : ' + o.title);
+    return true;
+  }
+
+  /* La prise par le bouton d'une carte n'est confirmee que par CETTE carte
+     (relue : la page peut l'avoir redessinee), ou par une fenetre apparue apres
+     le clic et qui nomme le jeu. Un message de succes ailleurs sur la page peut
+     etre celui d'un autre jeu, ou dater d'avant le clic. */
+  function lunaCardWatcher(o) {
+    var alreadySaid = lunaClaimedText(spacedText(o.card));
+    var modalBefore = lunaModalRoot();
+    var name = String(o.knownTitle || '').toLowerCase();
+    return function () {
+      if (!alreadySaid && lunaClaimedText(spacedText(o.card))) return true;
+      var fresh = collectLunaOffers().filter(function (c) {
+        return c.id === o.id || (name && String(c.knownTitle || '').toLowerCase() === name);
+      })[0];
+      if (fresh && fresh.collected) return true;
+      var modal = lunaModalRoot();
+      if (!modal || modal === modalBefore || !name) return false;
+      var said = spacedText(modal);
+      return said.toLowerCase().indexOf(name) !== -1 && lunaClaimedText(said);
+    };
+  }
+
   function finishLunaBatch(PLATFORM) {
     var batch = getLunaBatch();
     var summary = 'Luna : ' + batch.claimed + ' reclame(s), ' + batch.codes + ' code(s), ' + batch.skipped + ' ignore(s), ' + batch.failed + ' echec(s)';

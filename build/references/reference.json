@@ -1,7 +1,7 @@
 {
-  "fichier": "reference-v2.150.0.js",
-  "sha256": "24AF9E476ADBFAB5DCA740ECD4254DAAEF75C77A8E19075D03182D7710886DE1",
-  "octets": 340097,
-  "version": "2.150.0",
-  "motif": "avis appareil non compatible surveille pendant tout l'achat (2.150.0)"
+  "fichier": "reference-v2.152.0.js",
+  "sha256": "04A9AE26F451CFABA7BA09AF16031D2F938CEFAD8CF1DBDF603C5F29E0D4ACCC",
+  "octets": 342688,
+  "version": "2.152.0",
+  "motif": "Luna : une prise directe n'est confirmee que par sa carte (2.152.0)"
 }

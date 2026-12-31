@@ -4,6 +4,16 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.152.0 -- 2026-12-31
+
+**L'affichage suit l'ecran, et Luna ne dit plus « pris » a tort**
+
+- **Popup** : plus de vide a droite quand la fenetre est plus large que son contenu.
+- **Tableau de bord** : il remplit un ecran de 24 pouces (il s'arretait a 1480 px, centre) ; le bloc du total s'aligne sur les colonnes, et rien ne sort plus des cartes. Collection, historique et journal s'elargissent aussi.
+- **Luna, faux « recupere »** : un jeu pris par le bouton de sa carte etait confirme par n'importe quel message de succes de la page. Kiborg, note pris le 29/10, etait encore offert le 5/11. Seule sa carte, ou une fenetre qui le nomme, confirme desormais ; une carte qui a une fiche passe par sa fiche.
+- **Luna, code GOG** : une fois le code echange, l'offre se ferme. La veille rouvrait sa fiche pour rien.
+- La page Luna reelle n'a pas ete rejouee : la correction repose sur l'historique d'un vrai compte et sur des pages factices.
+
 ## Appli 1.68.0 et Extension 2.151.0 -- 2026-12-27
 
 **Un popup epure et des reglages en quatre entrees**

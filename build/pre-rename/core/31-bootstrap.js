@@ -475,7 +475,7 @@
   }
 
   // La liste des offres Luna (2.114.0), pour la source Luna de la veille : ce que la page propose, carte par carte.
-  // AUCUN CLIC, AUCUNE NAVIGATION : seulement des lectures. Les memes arrets nets que la reclamation, dans le meme ordre.
+  // AUCUN CLIC, AUCUNE NAVIGATION : seulement des lectures, et un clic d'avant qu'elles confirment (settleLunaCollected). Les memes arrets nets que la reclamation, dans le meme ordre.
   var LUNA_LIST_MAX = 60;
 
   function readLunaList(then) {
@@ -497,6 +497,7 @@
         if (lootRoot) cards = cards.concat(collectLunaOffers(lootRoot));
       }
       var offers = cards.slice(0, LUNA_LIST_MAX).map(function (o) {
+        if (o.collected) settleLunaCollected(platform, o);
         return {
           id: o.id,
           title: o.knownTitle || o.title,

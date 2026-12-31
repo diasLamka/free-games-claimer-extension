@@ -1,6 +1,6 @@
 /*
  * =============================================================================
- * FREE GAMES AUTO-CLAIMER -- v2.151.0
+ * FREE GAMES AUTO-CLAIMER -- v2.152.0
  * =============================================================================
  * FICHIER GENERE -- ne pas editer a la main.
  *
@@ -4814,6 +4814,50 @@
     return offers;
   }
 
+  // Le motif d'un clic de carte que rien n'a confirme : relu par settleLunaCollected.
+  var LUNA_CLICK_UNCONFIRMED = 'clic fait, achat non confirme (carte)';
+
+  /* La carte dit "recupere", et l'historique garde un clic de l'extension reste
+     sans confirmation : c'est NOTRE prise, constatee au passage suivant. Sans
+     cela elle serait notee "deja a vous" et manquerait au bilan. La carte prise
+     porte un lien de fiche que la carte a prendre n'avait pas : l'entree est
+     cherchee sous ses deux identites, et une seule est gardee. */
+  function settleLunaCollected(PLATFORM, o) {
+    var history = getHistory(PLATFORM);
+    var keys = [lunaHistoryKey(o.id)];
+    var byTitle = lunaHistoryKey(lunaCardKey(o.knownTitle, ''));
+    if (o.knownTitle && byTitle !== keys[0]) keys.push(byTitle);
+    var clicked = keys.filter(function (k) {
+      return history[k] && history[k].status === 'failed' && history[k].reason === LUNA_CLICK_UNCONFIRMED;
+    });
+    if (!clicked.length) return false;
+    clicked.forEach(function (k) { removeHistoryEntry(PLATFORM, k); });
+    saveHistoryEntry(PLATFORM, keys[0], 'claimed', 'Amazon Games', o.knownTitle);
+    log(PLATFORM, 'info', 'OK Reclame, confirme par la liste : ' + o.title);
+    return true;
+  }
+
+  /* La prise par le bouton d'une carte n'est confirmee que par CETTE carte
+     (relue : la page peut l'avoir redessinee), ou par une fenetre apparue apres
+     le clic et qui nomme le jeu. Un message de succes ailleurs sur la page peut
+     etre celui d'un autre jeu, ou dater d'avant le clic. */
+  function lunaCardWatcher(o) {
+    var alreadySaid = lunaClaimedText(spacedText(o.card));
+    var modalBefore = lunaModalRoot();
+    var name = String(o.knownTitle || '').toLowerCase();
+    return function () {
+      if (!alreadySaid && lunaClaimedText(spacedText(o.card))) return true;
+      var fresh = collectLunaOffers().filter(function (c) {
+        return c.id === o.id || (name && String(c.knownTitle || '').toLowerCase() === name);
+      })[0];
+      if (fresh && fresh.collected) return true;
+      var modal = lunaModalRoot();
+      if (!modal || modal === modalBefore || !name) return false;
+      var said = spacedText(modal);
+      return said.toLowerCase().indexOf(name) !== -1 && lunaClaimedText(said);
+    };
+  }
+
   function finishLunaBatch(PLATFORM) {
     var batch = getLunaBatch();
     var summary = 'Luna : ' + batch.claimed + ' reclame(s), ' + batch.codes + ' code(s), ' + batch.skipped + ' ignore(s), ' + batch.failed + ' echec(s)';
@@ -5119,6 +5163,7 @@
           // Deja pris avant ce passage : ALREADY_CLAIMED, pas une reclamation.
           var before = getHistory(PLATFORM)[lunaHistoryKey(o.id)];
           if (before && before.status === 'code_missing') return;
+          if (settleLunaCollected(PLATFORM, o)) return;
           if (!lunaOfferDone(o.id)) saveHistoryEntry(PLATFORM, lunaHistoryKey(o.id), 'claimed', 'ALREADY_CLAIMED', o.knownTitle);
           else named[lunaHistoryKey(o.id)] = o.knownTitle;
           return;
@@ -5129,7 +5174,8 @@
           log(PLATFORM, 'info', 'Ignore (' + lunaStoreLabel(o.store) + ') : ' + o.title);
           return;
         }
-        if (o.button) internal.push(o);
+        // Une fiche dit ce qui s'est passe (code, compte a lier, succes) ; le bouton de la carte, non.
+        if (o.button && !extractLunaOfferId(o.url)) internal.push(o);
         else if (o.url && o.hasCta) external.push(o);
       });
       rememberHistoryTitles(PLATFORM, named);
@@ -5189,14 +5235,14 @@
             'Bouton de carte non reconnu pour "' + o.title + '" : "' + actionText(o.button) + '". Rien n\'est clique.');
         }
         log(PLATFORM, 'info', 'Reclamation directe sur la liste : ' + o.title);
+        var taken = lunaCardWatcher(o);
         if (!robustClick(o.button)) {
           return skipInternal('clic refuse par les garde-fous',
             'Clic refuse pour "' + o.title + '" (arret d\'urgence, libelle payant ou reclic). Rien n\'a ete tente.');
         }
         return waitForElement(function () {
           if (isLunaReauthVisible()) throw new Error('MANUAL_LOGIN_REQUIRED');
-          var text = spacedText(o.card);
-          return lunaClaimedText(text) || lunaSuccessVisible(o.card) ? o.card : null;
+          return taken() ? o.card : null;
         }, { timeout: 12000 }).then(function () {
           saveHistoryEntry(PLATFORM, lunaHistoryKey(o.id), 'claimed', 'Amazon Games', o.knownTitle);
           bumpLunaBatch('claimed');
@@ -5204,7 +5250,7 @@
         }).catch(function (err) {
           if (err && err.message === 'MANUAL_LOGIN_REQUIRED') throw err;
           unconfirmed++;
-          recordLunaFailure(o.id, 'clic fait, achat non confirme (carte)', o.knownTitle);
+          recordLunaFailure(o.id, LUNA_CLICK_UNCONFIRMED, o.knownTitle);
           bumpLunaBatch('failed');
           log(PLATFORM, 'warn', 'Confirmation non detectee pour "' + o.title + '" apres le clic direct.');
         }).then(function () {
@@ -5212,11 +5258,11 @@
         }).then(function () { return claimInternal(index + 1); });
       }
 
-      var taken = getLunaBatch().claimed || 0;
+      var takenBefore = getLunaBatch().claimed || 0;
       var unconfirmed = 0;
       return claimInternal(0).then(function () {
         if (internal.length) {
-          var missed = internal.length - ((getLunaBatch().claimed || 0) - taken);
+          var missed = internal.length - ((getLunaBatch().claimed || 0) - takenBefore);
           lunaListResult = missed > 0
             ? { verdict: 'failed', reason: (unconfirmed === missed ? 'clic fait, achat non confirme : ' : '') + missed + ' carte(s) non prise(s) sur ' + internal.length }
             : { verdict: 'claimed', reason: 'Amazon Games' };
@@ -6323,7 +6369,7 @@
   }
 
   // La liste des offres Luna (2.114.0), pour la source Luna de la veille : ce que la page propose, carte par carte.
-  // AUCUN CLIC, AUCUNE NAVIGATION : seulement des lectures. Les memes arrets nets que la reclamation, dans le meme ordre.
+  // AUCUN CLIC, AUCUNE NAVIGATION : seulement des lectures, et un clic d'avant qu'elles confirment (settleLunaCollected). Les memes arrets nets que la reclamation, dans le meme ordre.
   var LUNA_LIST_MAX = 60;
 
   function readLunaList(then) {
@@ -6345,6 +6391,7 @@
         if (lootRoot) cards = cards.concat(collectLunaOffers(lootRoot));
       }
       var offers = cards.slice(0, LUNA_LIST_MAX).map(function (o) {
+        if (o.collected) settleLunaCollected(platform, o);
         return {
           id: o.id,
           title: o.knownTitle || o.title,
