@@ -439,13 +439,12 @@ private fun UpcomingRow(w: Upcoming, onOpen: (String) -> Unit, modifier: Modifie
 private fun CompactRow(o: Offer, now: Long, hint: String, onOpen: (String) -> Unit, onClaim: (() -> Unit)? = null, claiming: Boolean = false) {
     val context = LocalContext.current
     val b = LocalBrut.current
-    Row(
-        Modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).padding(8.dp)
+    ArtRow(
+        art = { place -> Cover(o.image, o.shownTitle, o.store, place, letterSize = 26) },
+        modifier = Modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp, shape = CutShape(12.dp))
             .then((o.url ?: o.resolveUrl)?.let { u -> Modifier.clickableNoRipple { onOpen(u) } } ?: Modifier),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Cover(o.image, o.shownTitle, o.store, Modifier.width(92.dp).height(52.dp), letterSize = 20)
-        Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+        Column(Modifier.weight(1f).padding(end = 10.dp)) {
             Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black)
             val extra = listOfNotNull(LocalMoney.current.worth(o.worth), o.end?.let { Fmt.left(context, it, now) }, hint.takeIf { it.isNotBlank() }).joinToString(" / ")
             Text(extra, style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A), maxLines = 2, overflow = TextOverflow.Ellipsis)

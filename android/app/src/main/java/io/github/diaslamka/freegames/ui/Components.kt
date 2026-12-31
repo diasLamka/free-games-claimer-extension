@@ -17,7 +17,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -36,7 +38,12 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
@@ -84,7 +91,8 @@ fun Modifier.brut(
     offset: Dp = 5.dp,
     border: Dp = 3.dp,
     line: Color = Color.Black,
-): Modifier = this
+    shape: Shape? = null,
+): Modifier = if (shape != null) ticket(shape, fill, shadow, offset, border) else this
     .drawBehind {
         if (shadow != null) {
             val o = offset.toPx()
@@ -130,6 +138,7 @@ fun storeLogo(store: String?): Int? = when (store) {
     Stores.EA -> R.drawable.logo_ea
     Stores.BLIZZARD -> R.drawable.logo_blizzard
     Stores.LEGACY -> R.drawable.logo_legacy
+    Stores.MICROSOFT -> R.drawable.logo_microsoft
     else -> null
 }
 
@@ -142,12 +151,14 @@ fun StoreChip(store: String?, modifier: Modifier = Modifier, onImage: Boolean = 
         return
     }
     val name = Stores.label(store)
-    androidx.compose.foundation.layout.Box(modifier.background(Color.Black).padding(horizontal = 6.dp, vertical = 4.dp)) {
+    Row(modifier.background(Color.Black).padding(horizontal = 5.dp, vertical = 3.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(
             androidx.compose.ui.res.painterResource(logo), name, tint = Color.White,
             // L'ecusson d'Epic porte son nom : il lui faut plus de place pour rester lisible.
-            modifier = Modifier.size(if (logo == R.drawable.logo_epic) 34.dp else 16.dp),
+            modifier = Modifier.size(if (logo == R.drawable.logo_epic) 26.dp else 18.dp),
         )
+        // Le meme ecusson pour les deux magasins d'Epic : le mot distingue les jeux du telephone (1.70.0).
+        if (store == Stores.EPIC_MOBILE) Text("MOBILE", style = MaterialTheme.typography.labelSmall, color = Color.White, maxLines = 1)
     }
 }
 
@@ -190,6 +201,7 @@ private val COVER_RETRY_MS = listOf(6_000L, 20_000L)
  * pour ce jeu (une autre offre, le registre, l'en-tete Steam) ; l'initiale, en police d'affichage sur blanc, en dernier.
  *
  * Les images d'Epic sont demandees a la taille de la case (1.49.2), l'original en dernier recours : 43 Ko au lieu de 500.
+ * L'image est ENTIERE (1.70.0) : quand elle n'a pas les proportions de la case, la meme en flou remplit le reste.
  * Quand plus aucune adresse ne charge (reseau coupe, delai), l'initiale s'affiche, mais la jaquette est retentee deux
  * fois ensuite : un trou de reseau passager ne la prive plus d'image jusqu'a ce qu'on quitte l'ecran.
  */
@@ -213,12 +225,39 @@ fun Cover(url: String?, title: String, store: String?, modifier: Modifier = Modi
         }
         Text(title.trim().take(1).uppercase(), fontFamily = Display, fontSize = letterSize.sp, color = Color.Black)
         candidates.getOrNull(failed)?.let { shown ->
-            AsyncImage(
+            val cadre = if (constraints.hasBoundedHeight && constraints.maxHeight > 0) constraints.maxWidth.toFloat() / constraints.maxHeight else null
+            var deborde by remember(shown) { mutableStateOf(false) }
+            if (deborde) AsyncImage(
                 model = shown, contentDescription = null, contentScale = ContentScale.Crop,
+                // Sous Android 12, pas de flou : l'assombrissement suffit a detacher l'image entiere.
+                colorFilter = ColorFilter.tint(Color(0x66000000), BlendMode.SrcAtop),
+                modifier = Modifier.fillMaxSize().padding(3.dp).clipToBounds().scale(1.25f).blur(10.dp),
+            )
+            AsyncImage(
+                model = shown, contentDescription = null, contentScale = ContentScale.Fit,
+                onSuccess = {
+                    val image = it.result.image
+                    deborde = cadre != null && image.height > 0 && kotlin.math.abs(image.width.toFloat() / image.height / cadre - 1f) > 0.03f
+                },
                 onError = { failed += 1 },
                 modifier = Modifier.fillMaxSize().padding(3.dp),
             )
         }
+    }
+}
+
+/**
+ * Une ligne de jeu (1.70.0) : l'image prend toute la gauche de la carte, sur toute sa hauteur, et le texte fixe cette
+ * hauteur. La carte est un cadre d'inventaire (CutShape), comme dans l'extension.
+ */
+@Composable
+fun ArtRow(art: @Composable (Modifier) -> Unit, modifier: Modifier = Modifier, artWidth: Dp = 116.dp, content: @Composable RowScope.() -> Unit) {
+    Box(modifier) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(start = artWidth).padding(horizontal = 10.dp, vertical = 9.dp),
+            verticalAlignment = Alignment.CenterVertically, content = content,
+        )
+        Box(Modifier.matchParentSize()) { art(Modifier.width(artWidth).fillMaxHeight()) }
     }
 }
 

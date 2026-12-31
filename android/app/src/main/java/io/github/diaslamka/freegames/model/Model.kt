@@ -126,6 +126,8 @@ data class LibraryEntry(
     val proofUrl: String? = null,
     /** Pris sans toi, par la recuperation de fond (true), ou avec toi, ecran allume (false) ; null avant la 1.38.0 (1.38.0). */
     val alone: Boolean? = null,
+    /** Deja a toi quand la page a ete lue (1.70.0) : `ts` est alors la date du constat, pas celle d'une prise. */
+    val seen: Boolean? = null,
 ) {
     /** Le titre normalise, une fois : Rules le compare a celui de chaque offre. */
     val normalisedTitle: String by lazy(LazyThreadSafetyMode.PUBLICATION) { Titles.normalise(title) }

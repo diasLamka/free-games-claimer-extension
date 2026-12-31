@@ -628,7 +628,10 @@
     <string name="notif_update_done">تم التحديث إلى %1$s</string>
     <string name="notif_update_done_text">التطبيق محدّث.</string>
     <string name="whats_new">ما الجديد؟</string>
-    <string name="whats_new_text">• تظهر أسماء الألعاب كاملة دون اقتطاع.</string>
+    <string name="whats_new_text">• بطاقات بأسلوب الألعاب بزوايا مقصوصة كما في الإضافة.\n• تملأ الصورة إطارها دون اقتصاص.\n• كل لعبة مستلمة تذكر متى وبأي جهاز استُلمت.</string>
+    <string name="got_on">تم الاستلام في %1$s</string>
+    <string name="got_by_pc_on">استلمها الحاسوب في %1$s</string>
+    <string name="got_seen_on">لك بالفعل، شوهدت في %1$s</string>
     <string name="hidden_one">مخفي: %1$s</string>
     <string name="hidden_restore">إظهار المخفي (%1$d)</string>
     <string name="verdict_steam_wait">Steam: أعد المحاولة بعد 20 دقيقة</string>

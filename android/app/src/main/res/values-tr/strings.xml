@@ -628,7 +628,10 @@
     <string name="notif_update_done">%1$s sürümüne güncellendi</string>
     <string name="notif_update_done_text">Uygulama güncel.</string>
     <string name="whats_new">Neler yeni?</string>
-    <string name="whats_new_text">• Oyun adları kesilmeden, tam olarak gösterilir.</string>
+    <string name="whats_new_text">• Eklentideki gibi köşeleri kesik, oyun tarzı kartlar.\n• Resim kırpılmadan çerçevesini doldurur.\n• Alınan her oyun ne zaman ve hangi cihazla alındığını söyler.</string>
+    <string name="got_on">Alındı: %1$s</string>
+    <string name="got_by_pc_on">PC tarafından alındı: %1$s</string>
+    <string name="got_seen_on">Zaten sizin, görüldü: %1$s</string>
     <string name="hidden_one">Gizlendi: %1$s</string>
     <string name="hidden_restore">Gizlenenleri göster (%1$d)</string>
     <string name="verdict_steam_wait">Steam: 20 dakika sonra dene</string>

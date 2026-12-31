@@ -629,7 +629,10 @@
     <string name="notif_update_done">Updated to %1$s</string>
     <string name="notif_update_done_text">The app is up to date.</string>
     <string name="whats_new">What’s new?</string>
-    <string name="whats_new_text">• Game names are shown in full, never cut off.</string>
+    <string name="whats_new_text">• Game-style cards with cut corners, as in the extension.\n• The picture fills its frame without being cropped.\n• Each claimed game says when it was claimed, and by which device.</string>
+    <string name="got_on">Claimed on %1$s</string>
+    <string name="got_by_pc_on">Claimed by the PC on %1$s</string>
+    <string name="got_seen_on">Already yours, seen on %1$s</string>
     <string name="hidden_one">Hidden: %1$s</string>
     <string name="hidden_restore">Show hidden (%1$d)</string>
     <string name="verdict_steam_wait">Steam: try again in 20 minutes</string>

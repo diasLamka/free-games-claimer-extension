@@ -24,6 +24,14 @@ object Fmt {
     /** « 26.09.26 » : court, et sans langue. */
     fun short(ms: Long): String = DateTimeFormatter.ofPattern("dd.MM.yy").format(Instant.ofEpochMilli(ms).atZone(zone))
 
+    /** « 24 dec. », et l'annee seulement si ce n'est pas celle-ci (1.70.0), dans l'ordre de la langue. */
+    fun dayShort(ms: Long, now: Long = System.currentTimeMillis()): String {
+        val jour = Instant.ofEpochMilli(ms).atZone(zone)
+        val cetteAnnee = jour.year == Instant.ofEpochMilli(now).atZone(zone).year
+        val motif = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), if (cetteAnnee) "dMMM" else "dMMMy")
+        return DateTimeFormatter.ofPattern(motif, Locale.getDefault()).format(jour)
+    }
+
     fun month(ms: Long): String = monthInText(ms).replaceFirstChar { it.titlecase(Locale.getDefault()) }
 
     /** Le mois au fil d'une phrase : « en mars 2026 » (la langue decide de la majuscule). */

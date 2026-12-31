@@ -628,7 +628,10 @@
     <string name="notif_update_done">已更新至 %1$s</string>
     <string name="notif_update_done_text">應用程式已是最新版本。</string>
     <string name="whats_new">有什麼新內容？</string>
-    <string name="whats_new_text">• 遊戲名稱完整顯示，不再被截斷。</string>
+    <string name="whats_new_text">• 與擴充功能一致的遊戲風格切角卡片。\n• 圖片完整填滿邊框，不再被裁切。\n• 每款已領取的遊戲都會顯示領取時間和裝置。</string>
+    <string name="got_on">於 %1$s 領取</string>
+    <string name="got_by_pc_on">電腦於 %1$s 領取</string>
+    <string name="got_seen_on">已歸你所有，%1$s 發現</string>
     <string name="hidden_one">已隱藏：%1$s</string>
     <string name="hidden_restore">顯示已隱藏（%1$d）</string>
     <string name="verdict_steam_wait">Steam：請 20 分鐘後重試</string>

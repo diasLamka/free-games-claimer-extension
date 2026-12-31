@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -77,7 +78,7 @@ private class Look(val o: Offer, state: AppState, now: Long) {
 
     /** Le tampon : pris, deja a toi, ou l'issue du dernier essai. */
     val stamp: StampKind? = when {
-        claimed != null -> stampKindOf(claimed.status) ?: StampKind.CLAIMED
+        claimed != null -> stampOf(claimed) ?: StampKind.CLAIMED
         owned -> StampKind.OWNED
         attempt?.verdict != null -> stampKindOf(attempt.verdict)
         else -> null
@@ -122,7 +123,8 @@ private fun TimeLeft(o: Offer, now: Long, urgent: Boolean, modifier: Modifier = 
 @Composable
 private fun CoverTags(l: Look, compact: Boolean = false) {
     val b = LocalBrut.current
-    Row(Modifier.padding(3.dp), horizontalArrangement = Arrangement.spacedBy(0.dp)) {
+    // A droite du coin coupe : il rognait le logo.
+    Row(Modifier.padding(start = 18.dp, top = 3.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(0.dp)) {
         StoreChip(l.o.store)
         if (l.o.isExtra) Tag("DLC", Color.White, Color.Black)
         if (l.wished) Tag(if (compact) "★" else "★ " + stringResource(R.string.wished).uppercase(), b.accent, b.onAccent)
@@ -169,6 +171,7 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
                 Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleLarge, color = Color.Black, modifier = Modifier.weight(1f))
                 if (l.url != null) Text(" ↗", style = MaterialTheme.typography.titleLarge, color = Color.Black)
             }
+            l.claimed?.let { ClaimedLine(it) }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 LocalMoney.current.worth(o.worth)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Color.Black, textDecoration = TextDecoration.LineThrough) }
                 Spacer(Modifier.weight(1f))
@@ -205,7 +208,7 @@ fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
     val coup = rememberStrike(o.key, l.stamp == StampKind.CLAIMED)
     val rate = rememberFailure(o.key, l.failedAt)
     val arrivee = rememberArrival(o.key)
-    Column(modifier.fillMaxWidth().arrive(arrivee).shake(rate).strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).opens(l.url, onOpen, stringResource(R.string.tonight_not_for_me), onHide)) {
+    Column(modifier.fillMaxWidth().arrive(arrivee).shake(rate).strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp, shape = CutShape()).opens(l.url, onOpen, stringResource(R.string.tonight_not_for_me), onHide)) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
             Cover(o.image, o.shownTitle, o.store, Modifier.fillMaxSize().slats(arrivee), letterSize = 40)
             CoverTags(l, compact = true)
@@ -213,6 +216,7 @@ fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
         }
         Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, modifier = Modifier.heightIn(min = 40.dp))
+            l.claimed?.let { ClaimedLine(it) }
             TimeLeft(o, now, l.urgent)
             if (onClaim != null) BrutButton(stringResource(R.string.rec_claim), onClaim, Modifier.fillMaxWidth(), enabled = !claiming)
         }
@@ -221,7 +225,14 @@ fun OfferTile(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
 
 /* ---------------------------------------------------------------------- liste */
 
+/** Quand, et par qui, un jeu deja a toi a ete pris (1.70.0). */
+@Composable
+private fun ClaimedLine(e: io.github.diaslamka.freegames.model.LibraryEntry) {
+    claimedText(e)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Color.Black) }
+}
+
 /** La ligne de la liste : une petite jaquette, le titre, la valeur et le temps qui reste. Le plus compact. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, modifier: Modifier = Modifier, onClaim: (() -> Unit)? = null, claiming: Boolean = false, onHide: (() -> Unit)? = null) {
     val context = LocalContext.current
@@ -230,27 +241,29 @@ fun OfferRow(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mod
     val coup = rememberStrike(o.key, l.stamp == StampKind.CLAIMED)
     val rate = rememberFailure(o.key, l.failedAt)
     val arrivee = rememberArrival(o.key)
-    Row(
-        modifier.fillMaxWidth().arrive(arrivee).shake(rate).strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp).padding(8.dp).opens(l.url, onOpen, stringResource(R.string.tonight_not_for_me), onHide),
-        verticalAlignment = Alignment.CenterVertically,
+    ArtRow(
+        art = { place ->
+            Box(place) {
+                Cover(o.image, o.shownTitle, o.store, Modifier.fillMaxSize().slats(arrivee), letterSize = 26)
+                l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 7.dp, bottom = 7.dp).stampStrike(coup).failStrike(rate), small = true) }
+            }
+        },
+        modifier = modifier.fillMaxWidth().arrive(arrivee).shake(rate).strikeShock(coup).padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp, shape = CutShape(12.dp)).opens(l.url, onOpen, stringResource(R.string.tonight_not_for_me), onHide),
     ) {
-        Box {
-            Cover(o.image, o.shownTitle, o.store, Modifier.width(96.dp).height(54.dp).slats(arrivee), letterSize = 20)
-            l.stamp?.let { KindStamp(it, Modifier.align(Alignment.BottomEnd).padding(end = 3.dp, bottom = 3.dp).stampStrike(coup).failStrike(rate), small = true) }
-        }
-        Column(Modifier.weight(1f).padding(horizontal = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(o.shownTitle.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            l.claimed?.let { ClaimedLine(it) }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                 StoreChip(o.store)
                 if (l.wished) Tag("★", b.accent, b.onAccent)
                 if (l.skipped) Tag("✕", Color.Black, Color.White)
                 LocalMoney.current.worth(o.worth)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Color.Black, textDecoration = TextDecoration.LineThrough, maxLines = 1) }
+                TimeLeft(o, now, l.urgent)
             }
             if (l.attempt?.verdict != null && l.claimed == null && l.attempt.verdict !in Verdicts.ACQUIRED) {
                 Text("! " + verdictText(l.attempt.verdict, null), style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
-        TimeLeft(o, now, l.urgent)
         if (onClaim != null) {
             Spacer(Modifier.width(8.dp))
             SquareButton(Icons.Rounded.Download, stringResource(R.string.rec_claim) + " " + o.shownTitle, onClaim, enabled = !claiming)

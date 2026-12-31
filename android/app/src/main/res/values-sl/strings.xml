@@ -628,7 +628,10 @@
     <string name="notif_update_done">Posodobljeno na %1$s</string>
     <string name="notif_update_done_text">Aplikacija je posodobljena.</string>
     <string name="whats_new">Kaj je novega?</string>
-    <string name="whats_new_text">• Imena iger so prikazana v celoti, brez rezanja.</string>
+    <string name="whats_new_text">• Kartice v slogu iger z odrezanimi vogali, kot v razširitvi.\n• Slika zapolni okvir brez obrezovanja.\n• Vsaka prevzeta igra pove, kdaj in s katero napravo.</string>
+    <string name="got_on">Prevzeto %1$s</string>
+    <string name="got_by_pc_on">Prevzel računalnik %1$s</string>
+    <string name="got_seen_on">Že vaša, opaženo %1$s</string>
     <string name="hidden_one">Skrito: %1$s</string>
     <string name="hidden_restore">Pokaži skrite (%1$d)</string>
     <string name="verdict_steam_wait">Steam: poskusi čez 20 minut</string>

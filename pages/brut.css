@@ -863,3 +863,15 @@ header.top #open-dashboard { grid-area: dash; }
   /* Au popup, la petite image d'une ligne est coupee par son cadre, pas par elle-meme. */
   :root:not([data-vue="onglet"]) .game.mine > .art > img:not(.fond) { border-top-left-radius: 0 !important; }
 }
+
+/* Le magasin par son logo (2.157.0), blanc sur noir comme l'etiquette qu'il remplace. L'ecusson d'Epic porte son nom : plus grand. */
+.store-logo { display: block; width: 14px; height: 14px; flex: none; }
+.store-logo.epic, .store-logo.epic-mobile { width: 22px; height: 22px; }
+.store-tag.has-logo { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 26px; height: 26px; padding: 0 5px; font-size: 9px; }
+.store-tag.has-logo.epic, .store-tag.has-logo.epic-mobile { padding: 0 3px; }
+.store-tag.has-logo::before, .store-tag.has-logo::after { content: none; }
+.chip .has-logo { display: inline-flex; align-items: center; gap: 4px; }
+.chip:has(.has-logo) { display: inline-flex; align-items: center; gap: 5px; }
+.tonight-stores { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+/* Les lignes de l'Historique ont la meme coupe que les autres cartes. */
+@supports (corner-shape: bevel) { .game:has(> .cover) { border-radius: 10px 0 !important; corner-shape: bevel; } }

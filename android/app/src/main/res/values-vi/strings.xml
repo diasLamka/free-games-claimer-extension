@@ -628,7 +628,10 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Tên trò chơi được hiển thị đầy đủ, không bị cắt.</string>
+    <string name="whats_new_text">• Thẻ phong cách trò chơi với góc cắt, giống tiện ích.\n• Hình ảnh lấp đầy khung mà không bị cắt.\n• Mỗi trò chơi đã nhận cho biết thời điểm và thiết bị nhận.</string>
+    <string name="got_on">Đã nhận ngày %1$s</string>
+    <string name="got_by_pc_on">PC đã nhận ngày %1$s</string>
+    <string name="got_seen_on">Đã là của bạn, thấy ngày %1$s</string>
     <string name="hidden_one">Đã ẩn: %1$s</string>
     <string name="hidden_restore">Hiện mục ẩn (%1$d)</string>
     <string name="verdict_steam_wait">Steam: thử lại sau 20 phút</string>

@@ -69,6 +69,7 @@ import { paintRoll } from './appel.js';
 import { coopTitles, compareLists, decodeList, encodeList } from '../watch/together.js';
 import { DASHBOARD_PAGE, isDashboard } from '../lib/dashboard.js';
 import { ALL, byStore, storeChips } from '../lib/store-chips.js';
+import { fillStore } from '../lib/store-logos.js';
 import { barHeight, labelledMonths, monthlySeries, worthDrawing } from '../lib/month-chart.js';
 import { DRY, DRY_ERRORS, KEY_DRY_RUN, recognised, storesToTest } from '../watch/dry-run.js';
 import { welcome, welcomeFlags, STEPS as WELCOME_STEPS } from '../watch/welcome.js';
@@ -612,8 +613,9 @@ function foldOpen(id, alerte) {
 }
 
 function storeTag(store) {
-  const n = el('span', `store-tag ${store}`, TAGS[store] || (STORE_LABELS[store] || store).toUpperCase());
-  n.title = STORE_LABELS[store] || store;
+  const nom = STORE_LABELS[store] || store;
+  const n = fillStore(el('span', `store-tag ${store}`), store, nom, TAGS[store] || nom.toUpperCase());
+  n.title = nom;
   return n;
 }
 
@@ -747,7 +749,9 @@ function renderStoreChips(puces) {
   const puce = (valeur, libelle, n, actif) => {
     const b = el('button', 'chip');
     b.setAttribute('aria-pressed', String(actif));
-    b.append(el('span', null, libelle), el('span', 'n', String(n)));
+    const nom = STORE_LABELS[valeur] || libelle;
+    b.title = nom;
+    b.append(fillStore(el('span'), valeur, nom, libelle), el('span', 'n', String(n)));
     b.addEventListener('click', async () => {
       // Un second clic sur la puce active revient a tout.
       storeFilter = actif ? ALL : valeur;
@@ -1841,8 +1845,12 @@ function renderTonight(all) {
   const corps = el('div', 'tonight-body');
   corps.append(el('p', 'tonight-kicker', t('tonightKicker')));
   corps.append(el('p', 'tonight-name', displayTitle(tire.title)));
-  const magasins = ['steam', 'gog', 'epic', 'amazon'].filter((m) => tire.stores && tire.stores[m]).map((m) => STORE_LABELS[m] || m);
-  if (magasins.length) corps.append(el('p', 'soon-price', magasins.join(' · ')));
+  const magasins = ['steam', 'gog', 'epic', 'amazon'].filter((m) => tire.stores && tire.stores[m]);
+  if (magasins.length) {
+    const ligne = el('p', 'tonight-stores');
+    ligne.append(...magasins.map(storeTag));
+    corps.append(ligne);
+  }
   // Ce que le jeu est, en deux lignes : la description courte de sa fiche Steam.
   if (info.description) corps.append(el('p', 'tonight-desc', info.description));
   const raisons = (tire.reasons || []).map(tonightReason).filter(Boolean);

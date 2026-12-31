@@ -628,7 +628,10 @@
     <string name="notif_update_done">Actualizada a %1$s</string>
     <string name="notif_update_done_text">La app está al día.</string>
     <string name="whats_new">¿Qué hay de nuevo?</string>
-    <string name="whats_new_text">• Los nombres de los juegos se muestran completos, sin cortes.</string>
+    <string name="whats_new_text">• Tarjetas con estilo de juego y esquinas cortadas, como en la extensión.\n• La imagen llena su marco sin recortarse.\n• Cada juego conseguido dice cuándo y con qué dispositivo.</string>
+    <string name="got_on">Conseguido el %1$s</string>
+    <string name="got_by_pc_on">Conseguido por la PC el %1$s</string>
+    <string name="got_seen_on">Ya es tuyo, visto el %1$s</string>
     <string name="hidden_one">Oculto: %1$s</string>
     <string name="hidden_restore">Mostrar ocultos (%1$d)</string>
     <string name="verdict_steam_wait">Steam: reintenta en 20 minutos</string>

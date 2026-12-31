@@ -4,6 +4,17 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.157.0 -- 2026-12-31
+
+- **Les logos des magasins** remplacent leurs noms sur les cartes, les listes et les filtres. Les memes dessins que dans l'appli. Fab, IndieGala et Fanatical, sans logo libre, gardent leur nom.
+
+## Appli 1.70.0 -- 2026-12-31
+
+- **Cartes au style jeu**, comme dans l'extension : deux coins coupes net. Traits noirs, ombre jaune, perforation et tampons ne changent pas.
+- **L'image remplit son cadre sans etre coupee**, et prend toute la gauche des lignes.
+- **La date dit ce qu'elle veut dire** : « Recupere le... », « Recupere par le PC le... », « Deja a toi, vu le... ». Les jeux gratuits deja pris le disent aussi.
+- **Logos des magasins** aussi dans « Ce soir je joue a », et Microsoft a le sien.
+
 ## Extension 2.156.0 -- 2026-12-31
 
 - **Cartes au style jeu** : deux coins coupes net, comme un cadre d'inventaire. Les traits noirs, l'ombre jaune, la perforation et les tampons ne changent pas.

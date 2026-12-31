@@ -61,27 +61,49 @@ import kotlinx.coroutines.delay
  * Un billet : un rectangle poinconne a gauche et a droite, a la hauteur que
  * `notchY` calcule depuis la taille (la ligne de perforation).
  */
-class TicketShape(private val radius: Dp, private val notchY: (Size, Density) -> Float) : Shape {
+class TicketShape(private val radius: Dp, private val cut: Dp = 0.dp, private val notchY: (Size, Density) -> Float) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         val r = with(density) { radius.toPx() }
+        val c = with(density) { cut.toPx() }
         val y = notchY(size, density).coerceIn(r, size.height - r)
         val p = Path().apply {
-            moveTo(0f, 0f)
+            moveTo(c, 0f)
             lineTo(size.width, 0f)
             lineTo(size.width, y - r)
             arcTo(Rect(size.width - r, y - r, size.width + r, y + r), 270f, -180f, false)
-            lineTo(size.width, size.height)
+            lineTo(size.width, size.height - c)
+            lineTo(size.width - c, size.height)
             lineTo(0f, size.height)
             lineTo(0f, y + r)
             arcTo(Rect(-r, y - r, r, y + r), 90f, -180f, false)
+            lineTo(0f, c)
             close()
         }
         return Outline.Generic(p)
     }
 }
 
+/**
+ * Le style jeu (1.70.0) : deux coins coupes net, en haut a gauche et en bas a droite, comme un cadre d'inventaire. Les
+ * memes que dans l'extension (pages/brut.css) ; ils ne se retournent pas en arabe, la-bas non plus.
+ */
+class CutShape(private val cut: Dp = 16.dp) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        val c = with(density) { cut.toPx() }.coerceAtMost(minOf(size.width, size.height) / 2f)
+        return Outline.Generic(Path().apply {
+            moveTo(c, 0f)
+            lineTo(size.width, 0f)
+            lineTo(size.width, size.height - c)
+            lineTo(size.width - c, size.height)
+            lineTo(0f, size.height)
+            lineTo(0f, c)
+            close()
+        })
+    }
+}
+
 /** Un billet 16:9 : la perforation sous la jaquette, qui occupe toute la largeur. */
-fun coverTicket(radius: Dp = 9.dp) = TicketShape(radius) { size, density -> size.width * 9f / 16f + with(density) { 1.5.dp.toPx() } }
+fun coverTicket(radius: Dp = 9.dp) = TicketShape(radius, cut = 18.dp) { size, density -> size.width * 9f / 16f + with(density) { 1.5.dp.toPx() } }
 
 /**
  * Le bloc de la charte, en billet : l'ombre pleine a la forme du billet,
@@ -143,6 +165,20 @@ fun Stamp(text: String, modifier: Modifier = Modifier, fill: Color = LocalBrut.c
 enum class StampKind { CLAIMED, OWNED, SKIPPED, FAILED, WAITING }
 
 /** Le tampon d'un verdict du moteur ; null s'il n'y en a pas. La table de l'extension. */
+/** Le tampon d'un jeu obtenu : pris, ou seulement vu deja a toi (1.70.0). */
+fun stampOf(e: io.github.diaslamka.freegames.model.LibraryEntry): StampKind? = if (e.seen == true) StampKind.OWNED else stampKindOf(e.status)
+
+/** « Recupere le 24 dec. », par qui, ou « Deja a toi, vu le... » : la date, et ce qu'elle veut dire. */
+@Composable
+fun claimedText(e: io.github.diaslamka.freegames.model.LibraryEntry): String? = e.ts?.let {
+    val phrase = when {
+        e.seen == true -> R.string.got_seen_on
+        e.via == "pc" || e.via == "extension" -> R.string.got_by_pc_on
+        else -> R.string.got_on
+    }
+    stringResource(phrase, io.github.diaslamka.freegames.data.Fmt.dayShort(it))
+}
+
 fun stampKindOf(verdict: String?): StampKind? = when (verdict) {
     null -> null
     Verdicts.CLAIMED, Verdicts.REDEEMED -> StampKind.CLAIMED

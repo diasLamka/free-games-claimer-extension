@@ -195,8 +195,8 @@ private fun Body(jeu: Tonight.Scored) {
     val context = LocalContext.current
     Kicker()
     Title(jeu.c.title)
-    val magasins = listOf("steam", "gog", "epic", "amazon").filter { it in jeu.c.stores }.joinToString(" · ") { shortStore(it) }
-    if (magasins.isNotEmpty()) Text(magasins, style = MaterialTheme.typography.labelSmall, color = Color.Black.copy(alpha = .75f))
+    val magasins = listOf("steam", "gog", "epic", "amazon").filter { it in jeu.c.stores }
+    if (magasins.isNotEmpty()) Row(Modifier.padding(top = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) { magasins.forEach { StoreChip(it) } }
     // Ce que le jeu est, en deux ou trois lignes : la description courte de sa fiche Steam.
     jeu.info?.description?.let {
         Text(it, style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp))

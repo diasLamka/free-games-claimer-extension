@@ -33,6 +33,9 @@ object Verdicts {
     const val UNDETERMINED = "undetermined"
     /** Le compte du magasin, ou toi, dit que le jeu est deja a toi (1.24.0) : definitif, rien n'est ouvert. */
     const val OWNED = "owned"
+
+    /** Le moteur dit « claimed » aussi pour un jeu deja au compte ; son motif, lui, le precise (1.70.0). */
+    fun seenOnly(details: String?): Boolean? = if (details == "ALREADY_OWNED" || details == "ALREADY_CLAIMED") true else null
     /** La page ne propose plus rien a prendre (1.24.0) : deux constats espaces le rendent definitif. */
     const val GONE = "gone"
 

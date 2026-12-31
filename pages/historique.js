@@ -10,6 +10,7 @@
  * quelque chose, parce qu'un taux de capture qui s'effondre a toujours une
  * cause qu'on peut corriger.
  */
+import { fillStore } from '../lib/store-logos.js';
 import { t, translateDocument, setLocale, intlLocale } from '../lib/i18n.js';
 import { installLinkLocalizer } from '../watch/localizer.js';
 import { STORE_LABELS } from '../watch/offer.js';
@@ -85,8 +86,9 @@ const cap = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').sli
 const TAGS = { epic: 'EPIC', 'epic-mobile': 'EPIC MOBILE', fab: 'FAB', gog: 'GOG', amazon: 'LUNA', steam: 'STEAM' };
 
 function storeTag(store) {
-  const n = el('span', `store-tag ${store || ''}`, TAGS[store] || String(STORE_LABELS[store] || store || '—').toUpperCase());
-  n.title = STORE_LABELS[store] || store || '';
+  const nom = STORE_LABELS[store] || store || '';
+  const n = fillStore(el('span', `store-tag ${store || ''}`), store, nom, TAGS[store] || String(nom || '—').toUpperCase());
+  n.title = nom;
   return n;
 }
 
@@ -117,7 +119,10 @@ function chipRow(id, valeurs, active, libelle, choisir) {
     const b = el('button', 'chip');
     b.type = 'button';
     b.setAttribute('aria-pressed', String(valeur === active));
-    b.append(document.createTextNode(valeur ? libelle(valeur) : t('historyChipAll')));
+    const nom = valeur ? libelle(valeur) : t('historyChipAll');
+    b.title = nom;
+    // Un magasin se montre par son logo (2.157.0) ; une issue n'en a pas et garde son mot.
+    b.append(fillStore(el('span'), valeur, nom));
     b.append(el('span', 'n', String(compte)));
     b.addEventListener('click', () => { choisir(valeur); render(); });
     hote.append(b);

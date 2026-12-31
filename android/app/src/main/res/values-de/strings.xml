@@ -628,7 +628,10 @@
     <string name="notif_update_done">Auf %1$s aktualisiert</string>
     <string name="notif_update_done_text">Die App ist aktuell.</string>
     <string name="whats_new">Was ist neu?</string>
-    <string name="whats_new_text">• Spielnamen werden vollständig angezeigt, nie abgeschnitten.</string>
+    <string name="whats_new_text">• Karten im Spielstil mit abgeschnittenen Ecken, wie in der Erweiterung.\n• Das Bild füllt seinen Rahmen, ohne beschnitten zu werden.\n• Jedes geholte Spiel zeigt, wann und von welchem Gerät es geholt wurde.</string>
+    <string name="got_on">Geholt am %1$s</string>
+    <string name="got_by_pc_on">Vom PC geholt am %1$s</string>
+    <string name="got_seen_on">Gehört dir schon, gesehen am %1$s</string>
     <string name="hidden_one">Ausgeblendet: %1$s</string>
     <string name="hidden_restore">Wieder anzeigen (%1$d)</string>
     <string name="verdict_steam_wait">Steam: in 20 Minuten erneut versuchen</string>

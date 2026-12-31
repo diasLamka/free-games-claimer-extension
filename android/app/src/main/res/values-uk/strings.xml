@@ -628,7 +628,10 @@
     <string name="notif_update_done">Оновлено до %1$s</string>
     <string name="notif_update_done_text">Застосунок оновлено.</string>
     <string name="whats_new">Що нового?</string>
-    <string name="whats_new_text">• Назви ігор показано повністю, без обрізання.</string>
+    <string name="whats_new_text">• Картки в ігровому стилі зі зрізаними кутами, як у розширенні.\n• Зображення заповнює рамку без обрізання.\n• Кожна забрана гра показує, коли і яким пристроєм.</string>
+    <string name="got_on">Забрано %1$s</string>
+    <string name="got_by_pc_on">Забрано ПК %1$s</string>
+    <string name="got_seen_on">Уже ваша, помічено %1$s</string>
     <string name="hidden_one">Приховано: %1$s</string>
     <string name="hidden_restore">Показати приховані (%1$d)</string>
     <string name="verdict_steam_wait">Steam: спробуйте за 20 хвилин</string>

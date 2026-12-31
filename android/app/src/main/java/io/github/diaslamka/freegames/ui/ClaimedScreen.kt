@@ -106,26 +106,30 @@ private fun ClaimedRow(state: AppState, e: LibraryEntry, onOpen: (String) -> Uni
     val title = e.title ?: e.id
     // La jaquette figee ; sinon celle de l'offre, par identifiant puis par titre (un jeu pris sur l'autre appareil n'en porte pas).
     val image = e.image ?: Relay.findOffer(state, e.store, e.id, title)?.image
-    Row(
-        modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp)
-            .then(if (e.url != null) Modifier.clickableNoRipple { onOpen(e.url) } else Modifier),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box {
-            Cover(image, title, e.store, Modifier.width(96.dp).height(64.dp), letterSize = 26)
-            // Le tampon (1.3.0 ; un par etat depuis la 1.11.0), a cheval sur la jaquette.
-            stampKindOf(e.status)?.let { kind ->
-                KindStamp(kind, Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp), small = true)
+    ArtRow(
+        art = { place ->
+            Box(place) {
+                Cover(image, title, e.store, Modifier.fillMaxSize(), letterSize = 26)
+                // Le tampon (1.3.0 ; un par etat depuis la 1.11.0), sur la jaquette.
+                stampOf(e)?.let { kind ->
+                    KindStamp(kind, Modifier.align(Alignment.BottomEnd).padding(end = 7.dp, bottom = 7.dp), small = true)
+                }
             }
-        }
-        Column(Modifier.weight(1f).padding(horizontal = 10.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        },
+        modifier = modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp, shape = CutShape(12.dp))
+            .then(if (e.url != null) Modifier.clickableNoRipple { onOpen(e.url) } else Modifier),
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black)
+            claimedText(e)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Color.Black) }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 StoreChip(e.store)
-                Text(
-                    listOfNotNull(e.ts?.let { Fmt.short(it) }, if (e.via == "extension") "EXT" else null).joinToString(" / "),
-                    style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A), maxLines = 1, overflow = TextOverflow.Ellipsis,
-                )
+                LocalMoney.current.worth(e.worth)?.let {
+                    Text(
+                        it, style = MaterialTheme.typography.labelLarge, color = b.onAccent,
+                        modifier = Modifier.background(b.accent).padding(horizontal = 6.dp, vertical = 3.dp),
+                    )
+                }
             }
             // La capture de la confirmation, quand on l'a gardee.
             if (e.proof != null) {
@@ -136,12 +140,6 @@ private fun ClaimedRow(state: AppState, e: LibraryEntry, onOpen: (String) -> Uni
                 )
                 if (shown) ProofDialog(e, onOpen, onDismiss = { shown = false })
             }
-        }
-        LocalMoney.current.worth(e.worth)?.let {
-            Text(
-                it, style = MaterialTheme.typography.labelLarge, color = b.onAccent,
-                modifier = Modifier.padding(end = 8.dp).background(b.accent).padding(horizontal = 6.dp, vertical = 3.dp),
-            )
         }
     }
 }

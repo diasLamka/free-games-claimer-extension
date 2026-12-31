@@ -628,7 +628,10 @@
     <string name="notif_update_done">Aktualizované na %1$s</string>
     <string name="notif_update_done_text">Aplikácia je aktuálna.</string>
     <string name="whats_new">Čo je nové?</string>
-    <string name="whats_new_text">• Názvy hier sa zobrazujú celé, bez skracovania.</string>
+    <string name="whats_new_text">• Karty v hernom štýle so zrezanými rohmi, ako v rozšírení.\n• Obrázok vyplní rám bez orezania.\n• Každá získaná hra ukazuje, kedy a ktorým zariadením.</string>
+    <string name="got_on">Získané %1$s</string>
+    <string name="got_by_pc_on">Získané počítačom %1$s</string>
+    <string name="got_seen_on">Už vaša, videné %1$s</string>
     <string name="hidden_one">Skryté: %1$s</string>
     <string name="hidden_restore">Zobraziť skryté (%1$d)</string>
     <string name="verdict_steam_wait">Steam: skús o 20 minút</string>
