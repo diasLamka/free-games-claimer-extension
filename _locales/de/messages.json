@@ -3604,5 +3604,11 @@
   },
   "pcsStopped": {
     "message": "Synchronisierung beendet. Bereits Empfangenes bleibt hier."
+  },
+  "noBaseTitle": {
+    "message": "DLC: Hauptspiel fehlt"
+  },
+  "noBaseHint": {
+    "message": "Auf Steam gratis, aber ohne das Spiel nicht nutzbar. Sie kehren in die Liste zurück, wenn Sie es bekommen."
   }
 }

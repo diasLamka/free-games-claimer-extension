@@ -3604,5 +3604,11 @@
   },
   "pcsStopped": {
     "message": "同步已停止。已收到的內容會保留在這裡。"
+  },
+  "noBaseTitle": {
+    "message": "DLC：缺少主程式"
+  },
+  "noBaseHint": {
+    "message": "在 Steam 上免費，但沒有主程式無法使用。取得後會回到清單中。"
   }
 }

@@ -3604,5 +3604,11 @@
   },
   "pcsStopped": {
     "message": "Sinhronizacija ustavljena. Kar je že prispelo, ostane tukaj."
+  },
+  "noBaseTitle": {
+    "message": "DLC: manjka osnovna igra"
+  },
+  "noBaseHint": {
+    "message": "Na Steamu brezplačni, a brez igre neuporabni. Na seznam se vrnejo, če igro dobite."
   }
 }

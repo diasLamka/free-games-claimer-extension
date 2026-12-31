@@ -85,3 +85,12 @@ test('le bloc du total s\'aligne sur les volets des deux cotes, et rien ne sort 
   assert.match(HTML, /\.worth\.own \{ flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; \}/, '« a vous sur ... depuis ... » passe a la ligne');
   assert.match(HTML, /:root\[data-vue="onglet"\] \.game-actions \{ flex-wrap: wrap; \}/);
 });
+
+test('la jaquette remplit le cadre gauche, et les DLC sans jeu de base ont leur section repliee', () => {
+  assert.match(CSS, /\.art \{ width: var\(--perf\); height: auto;/);
+  assert.match(CSS, /\.art > img, \.art > \.letter \{ position: absolute; inset: 0;/);
+  assert.match(CSS, /\.game-actions \{ flex-wrap: wrap; \}/);
+  assert.match(JS, /const rows = ouvertes\.filter\(\(\{ offer \}\) => !baseGameMissing\(offer, possedes\)\);/);
+  assert.match(JS, /id !== 'fold-claimed' && id !== 'fold-nobase'/, 'fermee par defaut');
+  assert.ok(HTML.indexOf('id="nobase-section"') > HTML.indexOf('id="free-section"'));
+});

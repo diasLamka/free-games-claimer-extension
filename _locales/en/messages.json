@@ -3604,5 +3604,11 @@
   },
   "pcsStopped": {
     "message": "Syncing stopped. What was already received stays here."
+  },
+  "noBaseTitle": {
+    "message": "DLC: base game missing"
+  },
+  "noBaseHint": {
+    "message": "Free on Steam, but unusable without the game. They return to the list if you get it."
   }
 }

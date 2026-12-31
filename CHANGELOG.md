@@ -4,6 +4,11 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.153.4 -- 2026-12-31
+
+- **Images** : la jaquette d'un jeu remplit tout le cadre gauche de sa carte.
+- **DLC Steam sans le jeu de base** : ils quittent « Gratuit maintenant » et « Vous attendent » pour leur propre section, repliee, plus bas. L'option « Ignorer les DLC... » les masque toujours completement.
+
 ## Extension 2.153.3 -- 2026-12-31
 
 **Les jaquettes suivent les jeux d'un ordinateur a l'autre**

@@ -3604,5 +3604,11 @@
   },
   "pcsStopped": {
     "message": "Sincronização parada. O que já foi recebido fica aqui."
+  },
+  "noBaseTitle": {
+    "message": "DLC: falta o jogo base"
+  },
+  "noBaseHint": {
+    "message": "Grátis na Steam, mas inúteis sem o jogo. Voltam à lista se você o obtiver."
   }
 }

@@ -554,7 +554,7 @@ function foldSay(id, texte) {
  * que le popup reparte replie. Relu UNE fois, a la premiere lecture des
  * preferences : un rendu suivant ne rouvre pas sous les doigts ce qu'on vient
  * de fermer. Le compte de chaque section reste dans son titre. */
-const REMEMBERED_FOLDS = Object.freeze(['fold-waiting', 'fold-free', 'fold-weekends', 'fold-tonight', 'fold-dlc', 'fold-wishes', 'fold-upcoming', 'fold-claimed', 'fold-codes']);
+const REMEMBERED_FOLDS = Object.freeze(['fold-waiting', 'fold-free', 'fold-weekends', 'fold-tonight', 'fold-dlc', 'fold-nobase', 'fold-wishes', 'fold-upcoming', 'fold-claimed', 'fold-codes']);
 const FOLDS_KEY = EN_ONGLET ? 'foldsTab' : 'foldsPopup';
 
 function applyFolds() {
@@ -564,7 +564,7 @@ function applyFolds() {
     if (!pli || pli.dataset.init) continue;
     pli.dataset.init = '1';
     // Les jeux a prendre sont ouverts d'entree (2.144.0) : c'est ce qu'on vient voir. Un repli choisi reste retenu.
-    pli.open = typeof memo[id] === 'boolean' ? memo[id] : id === 'fold-free' || (EN_ONGLET && id !== 'fold-claimed');
+    pli.open = typeof memo[id] === 'boolean' ? memo[id] : id === 'fold-free' || (EN_ONGLET && id !== 'fold-claimed' && id !== 'fold-nobase');
   }
 }
 
@@ -629,7 +629,7 @@ function artwork(offer) {
   if (offer.image) {
     const img = el('img');
     /* L'image d'Epic a la taille de la vignette (2.126.0), l'original si elle echoue, l'initiale ensuite. */
-    img.src = sizedImage(offer.image, 160);
+    img.src = sizedImage(offer.image, 320);
     img.alt = '';
     img.loading = 'lazy';
     img.referrerPolicy = 'no-referrer';
@@ -1344,8 +1344,12 @@ function renderGames(all, behaviour) {
   const now = Date.now();
 
   /* Les DLC dont on n'a pas le jeu de base, l'option active (2.113.0) : masques de la liste, des comptes et de « Vous attendent ». */
-  const sansBase = filters.skipNeedsBase === true ? ownedStoreKeys(get(all, KEY_COLLECTION, null)) : null;
-  const rows = openOffers(catalog, behaviour, now).filter(({ offer }) => !sansBase || !baseGameMissing(offer, sansBase));
+  const possedes = ownedStoreKeys(get(all, KEY_COLLECTION, null));
+  const ouvertes = openOffers(catalog, behaviour, now);
+  const rows = ouvertes.filter(({ offer }) => !baseGameMissing(offer, possedes));
+  /* Sans l'option, ils ont leur section, repliee, sous les autres (2.153.4) : on ne peut rien en faire sans le jeu de base, ils
+     n'ont pas a passer devant les jeux a prendre, ni a revenir chaque jour dans « Vous attendent ». */
+  const aPart = filters.skipNeedsBase === true ? [] : sortOffers(ouvertes.filter(({ offer }) => baseGameMissing(offer, possedes)), now);
   const puces = storeChips(rows, storeFilter, [...PRIMARY, ...SECONDARY].map((s) => s.id));
   // Peu de jeux : ni recherche, ni tri, ni puces -- tout se voit d'un coup (2.151.0).
   const peu = !EN_ONGLET && rows.length < 6 && !searchQuery;
@@ -1370,7 +1374,7 @@ function renderGames(all, behaviour) {
        reclamation que la veille ecarte. */
     judging: {
       owned: ownedKeys(library, normaliseTitle),
-      ownedIds: ownedStoreKeys(get(all, KEY_COLLECTION, null)),
+      ownedIds: possedes,
       // Les regles de gout (2.128.0) : la fiche Steam que la veille a lue, pas une autre.
       facts: factsLookup(get(all, KEY_FACTS, {}), get(all, KEY_RATINGS, {})),
     },
@@ -1490,6 +1494,10 @@ function renderGames(all, behaviour) {
     ? t('changedSome', String(nouvelles))
     : (state.lastCycle ? t('changedNone', since(state.lastCycle)) : '');
   change.hidden = !change.textContent;
+
+  document.getElementById('nobase-section').hidden = aPart.length === 0;
+  document.getElementById('nobase-count').textContent = aPart.length || '';
+  document.getElementById('nobase').replaceChildren(...aPart.map((ligne) => gameCard(ligne, ctx)));
 
   /* --- la liste --- */
 

@@ -3604,5 +3604,11 @@
   },
   "pcsStopped": {
     "message": "Eşitleme durduruldu. Daha önce alınanlar burada kalır."
+  },
+  "noBaseTitle": {
+    "message": "DLC: ana oyun eksik"
+  },
+  "noBaseHint": {
+    "message": "Steam'de ücretsiz, ama oyun olmadan kullanılamaz. Oyunu edinirseniz listeye dönerler."
   }
 }

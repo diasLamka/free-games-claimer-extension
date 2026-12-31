@@ -13,6 +13,7 @@ const PLIS = {
   'fold-weekends': ['weekendsTitle', 'weekends-count', false],
   'fold-tonight': ['tonightTitle', 'tonight-count', false],
   'fold-dlc': ['dlcTitle', 'dlc-count', false],
+  'fold-nobase': ['noBaseTitle', 'nobase-count', false],
   'fold-wishes': ['wishesTitle', 'wishes-count', false],
   'fold-upcoming': ['comingUp', 'upcoming-count', false],
   'fold-codes': ['codesToRedeem', 'codes-count', false],
@@ -38,7 +39,7 @@ test('un souvenir par vue, relu une fois', () => {
   assert.match(JS, /foldsTab: \{\},/);
   assert.match(JS, /const FOLDS_KEY = EN_ONGLET \? 'foldsTab' : 'foldsPopup';/, 'chaque vue retient ses plis a part');
   assert.match(JS, /if \(!pli \|\| pli\.dataset\.init\) continue;/, 'relu une fois : un rendu ne rouvre pas ce qu\'on vient de fermer');
-  assert.match(JS, /pli\.open = typeof memo\[id\] === 'boolean' \? memo\[id\] : id === 'fold-free' \|\| \(EN_ONGLET && id !== 'fold-claimed'\);/, 'popup : les jeux ouverts, le reste ferme ; tableau de bord ouvert sauf Deja recupere');
+  assert.match(JS, /pli\.open = typeof memo\[id\] === 'boolean' \? memo\[id\] : id === 'fold-free' \|\| \(EN_ONGLET && id !== 'fold-claimed' && id !== 'fold-nobase'\);/, 'popup : les jeux ouverts, le reste ferme ; tableau de bord ouvert sauf Deja recupere et les DLC sans jeu de base');
   assert.match(JS, /ui = \{ \.\.\.DEFAULT_UI, \.\.\.get\(all, KEY_UI, \{\}\) \};\r?\n  applyFolds\(\);/);
   assert.doesNotMatch(JS, /claimedOpen: false/);
 });

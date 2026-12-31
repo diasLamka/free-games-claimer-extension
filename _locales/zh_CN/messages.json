@@ -3604,5 +3604,11 @@
   },
   "pcsStopped": {
     "message": "同步已停止。已收到的内容会保留在这里。"
+  },
+  "noBaseTitle": {
+    "message": "DLC：缺少本体游戏"
+  },
+  "noBaseHint": {
+    "message": "在 Steam 上免费，但没有本体无法使用。获得本体后会回到列表中。"
   }
 }

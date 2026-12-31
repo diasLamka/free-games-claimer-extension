@@ -288,8 +288,15 @@ button.primary:hover:not(:disabled) { background: var(--accent); }
 .game:nth-of-type(even) { margin-inline-start: 5px; }
 /* En grille, une colonne sur deux ne serait plus alignee : l'asymetrie reste au popup. */
 :root[data-vue="onglet"] .game { margin-inline-start: 0; }
-.art > img, .art > .letter { border: 2px solid #000; background: #FFFFFF; }
-.art > .letter { font-family: var(--display); color: #000; }
+/* L'image prend tout le cadre gauche du billet, du bord a la perforation (2.153.4). */
+.game { align-items: stretch; padding: 0 8px 0 0; }
+.game-body { padding: 6px 0; justify-content: center; }
+/* Moins de place a droite : les actions passent a la ligne, rien ne sort de la carte. */
+.game-actions { flex-wrap: wrap; }
+.game-actions .rating { max-width: 100%; white-space: normal; text-align: end; padding-inline-end: 4px; }
+.art { width: var(--perf); height: auto; min-height: 60px; overflow: hidden; }
+.art > img, .art > .letter { position: absolute; inset: 0; border-radius: 0; background: #FFFFFF; }
+.art > .letter { font-family: var(--display); font-size: 30px; color: #000; }
 .ring { display: none; }
 .game-title { font-family: var(--display); font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: 0; }
 .store-tag {
@@ -529,8 +536,8 @@ a.link:hover { background: var(--accent); color: #000; }
        et en bas, perfore entre la jaquette et le reste -- comme l'icone ;
      - le TAMPON : ce qui est recupere est tamponne, de travers ;
      - le TIMECODE : la prochaine fin d'offre, en chiffres qui defilent. */
-.game { position: relative; --perf: 75px; }
-:root[data-vue="onglet"] .game { --perf: 99px; }
+.game { position: relative; --perf: 100px; }
+:root[data-vue="onglet"] .game { --perf: 132px; }
 .game .notch {
   position: absolute;
   left: calc(var(--perf) - 8px);
@@ -549,9 +556,10 @@ a.link:hover { background: var(--accent); color: #000; }
 .game .perf {
   position: absolute;
   left: calc(var(--perf) - 1px);
-  top: 7px;
-  bottom: 7px;
+  top: 0;
+  bottom: 0;
   border-left: 2px dashed #000;
+  z-index: 1;
   pointer-events: none;
 }
 

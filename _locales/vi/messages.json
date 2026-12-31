@@ -3604,5 +3604,11 @@
   },
   "pcsStopped": {
     "message": "Đã dừng đồng bộ. Những gì đã nhận vẫn ở lại đây."
+  },
+  "noBaseTitle": {
+    "message": "DLC: thiếu trò chơi gốc"
+  },
+  "noBaseHint": {
+    "message": "Miễn phí trên Steam nhưng không dùng được nếu thiếu trò chơi. Chúng trở lại danh sách khi bạn có trò chơi."
   }
 }

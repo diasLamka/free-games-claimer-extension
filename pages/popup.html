@@ -1340,6 +1340,7 @@
     /* Les jeux en grille : une carte par case, et les reperes d'echeance
        sur toute la largeur. */
     :root[data-vue="onglet"] #games,
+    :root[data-vue="onglet"] #nobase,
     :root[data-vue="onglet"] #upcoming {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -1349,7 +1350,6 @@
     :root[data-vue="onglet"] #games > .horizon,
     :root[data-vue="onglet"] #games > .empty { grid-column: 1 / -1; }
     :root[data-vue="onglet"] #upcoming .row:last-child { border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
-    :root[data-vue="onglet"] .art { width: 88px; height: 55px; }
     :root[data-vue="onglet"] .log { columns: 300px; column-gap: 24px; }
     :root[data-vue="onglet"] .log li { break-inside: avoid; }
     :root[data-vue="onglet"] .toolbar input[type="search"] { max-width: 420px; }
@@ -1572,6 +1572,15 @@
       <summary><h2><span data-i18n="dlcTitle"></span><span class="count" id="dlc-count"></span></h2></summary>
       <p class="hint dlc-hint" data-i18n="dlcHint"></p>
       <div id="dlc-list"></div>
+      </details>
+    </section>
+
+    <!-- Les DLC dont le jeu de base manque (2.153.4) : a part, replies, jamais en tete. -->
+    <section id="nobase-section" hidden>
+      <details class="fold" id="fold-nobase">
+      <summary><h2><span data-i18n="noBaseTitle"></span><span class="count" id="nobase-count"></span></h2></summary>
+      <p class="hint" data-i18n="noBaseHint"></p>
+      <div id="nobase"></div>
       </details>
     </section>
 
