@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Envoyer ClaimMyGames sur Chrome</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:820px;margin:0 auto;padding:32px 20px 80px;background:#fff;color:#111}h1{font-size:30px;line-height:1.15}h2{font-size:21px;border-top:4px solid #111;padding-top:16px;margin-top:40px}h3{font-size:17px}li{margin:7px 0}code{background:#eee;padding:1px 5px;overflow-wrap:anywhere}.champ{border:2px solid #111;padding:12px 14px;margin:14px 0}.tete{display:flex;justify-content:space-between;align-items:center;gap:12px}button{font:600 14px system-ui;background:#e6ff00;color:#111;border:2px solid #111;padding:7px 14px;cursor:pointer;min-width:92px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #0057ff;outline-offset:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,Consolas,monospace;background:#f4f4f4;padding:10px;max-height:220px;overflow:auto;margin:10px 0 0}.note{color:#444;font-size:14px;margin:6px 0 0}.val{background:#e6ff00;padding:2px 8px;font-weight:600}.img{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}.img img{width:100%;border:1px solid #111}summary{cursor:pointer;font-weight:600}a{color:#0045c9}</style></head><body>
+<h1>Envoyer ClaimMyGames sur Chrome</h1>
+<p>Chaque bouton « Copier » prend le texte exact de la case. Les textes sont en anglais, car c'est la langue principale de la fiche.</p>
+<section><h2>1. Ton compte</h2><ol>
+<li>Ouvre la <a href="https://chrome.google.com/webstore/devconsole" target="_blank">console développeur</a>, puis <b>Account</b> à gauche.</li>
+<li><b>Publisher name</b> : ce nom est <b>public</b>. Mets un pseudo, par exemple <code>diasLamka</code>.</li>
+<li><b>Contact email</b> : cette adresse est <b>affichée sur la fiche</b>. Crée plutôt une adresse réservée au projet, puis clique sur le lien de vérification reçu.</li>
+<li><b>Trader / non-trader</b> : c'est à toi de le déclarer. Pour un projet de loisir, sans vente, c'est en principe « non-trader ». Un « trader » voit ses coordonnées affichées.</li>
+<li><b>Physical address</b> : demandée seulement si l'extension vend quelque chose. Ce n'est pas le cas.</li></ol></section>
+<section><h2>2. Le fichier</h2><ol><li>Clique sur <b>New item</b>.</li><li>Choisis ce fichier, dans le dossier <code>dist</code> du projet :<br><code>free-games-claimer-chrome-v2.159.1.zip</code></li><li>Ne le décompresse pas.</li></ol></section>
+<section><h2>3. Onglet « Store listing »</h2>
+<div class="champ"><div class="tete"><b>Description</b><button data-c="c1">Copier</button></div><pre id="c1">Free games on Epic Games Store, GOG and Amazon Luna appear on a schedule, stay up for a few days, and are gone. Missing one costs nothing but happens every time you are away for a week.
+
+This extension watches for them, and claims them for you where you allow it.
+
+WHAT IT DOES
+
+- Checks Epic Games Store, GOG, Amazon Luna and Steam for games that are free to keep, not merely free to play for a weekend.
+- Claims Epic Games Store and Amazon Luna games on its own, in a small window that closes by itself. You can turn this off and keep notifications only.
+- Shows GOG and Steam games, one click away.
+- Collects Amazon Luna redemption codes and tells you how many days each one has left before it expires.
+- Gathers what Steam, GOG and Epic say you already own into a single page, so you stop opening a store page for a game you have had for years.
+- Learns when each store tends to rotate its offers, and looks more often around those hours instead of polling all day.
+
+WHAT IT DOES NOT DO
+
+- No account, no sign-up, no server of ours. Everything stays in your browser.
+- No telemetry. No install identifier, no crash reports, no usage statistics.
+- It asks a store which games you already own only to avoid claiming twice and to fill your collection. The answer stays in your browser.
+- It never works around a captcha or a rate limit. A security challenge hands control back to you and raises the tab.
+- GOG and Steam claiming is off by default and stays off until you turn it on, because their agreements forbid automation. The extension shows you the offer and puts it one click away. The click is yours.
+
+PRIVACY
+
+Everything lives in your browser&#x27;s local storage: the offer catalogue, your settings, your history, your pending codes. Nothing is encrypted by the extension and nothing is sent to us, because there is no us to send it to.
+
+The extension asks the stores and a few public services for the list of free games, ratings and covers. Phone alerts, sync between your computers and price watching are off by default. The privacy policy lists every service contacted.
+
+OPEN SOURCE
+
+Free software under the GPL-3.0 licence. The engine is generated from readable modules, and the build is verified byte for byte on every commit. The published archives are reproducible: build the same tag and you get the same SHA256.
+
+Not affiliated with Epic Games, GOG, Amazon or Valve.</pre></div>
+<div class="champ"><b>Category</b> <span class="val">Tools</span><p class="note">Si « Tools » n’est pas proposé, prends « Workflow &amp; Planning ».</p></div>
+<div class="champ"><b>Language</b> <span class="val">English</span></div>
+<div class="champ"><b>Images</b><p class="note">Dans le dossier <code>docs/images</code> du projet.</p><ul><li>Store icon : <code>icons/icon128.png</code></li><li>Screenshots, dans cet ordre : <code>overview-en.png</code>, <code>history-en.png</code>, <code>dashboard-en.png</code></li><li>Small promo tile : <code>tile-440x280.png</code></li></ul><div class="img"><img src="../docs/images/overview-en.png" alt="Capture 1"><img src="../docs/images/history-en.png" alt="Capture 2"><img src="../docs/images/dashboard-en.png" alt="Capture 3"><img src="../docs/images/tile-440x280.png" alt="Vignette"></div></div>
+<div class="champ"><div class="tete"><b>Homepage URL</b><button data-c="c2">Copier</button></div><pre id="c2">https://github.com/diasLamka/free-games-claimer-extension</pre></div>
+<div class="champ"><div class="tete"><b>Support URL</b><button data-c="c3">Copier</button></div><pre id="c3">https://github.com/diasLamka/free-games-claimer-extension/issues</pre></div>
+<div class="champ"><b>Mature content</b> <span class="val">Non</span></div>
+<details><summary>Ajouter le français (facultatif)</summary><p class="note">En haut de l’onglet, passe la langue sur « French », colle ce texte et ajoute les images qui finissent par <code>-fr</code>.</p><div class="champ"><div class="tete"><b>Description en français</b><button data-c="c4">Copier</button></div><pre id="c4">Les jeux offerts sur Epic Games Store, GOG et Amazon Luna paraissent à heure à peu près fixe, restent quelques jours, puis disparaissent. En rater un ne coûte rien, mais cela arrive à chaque semaine d&#x27;absence.
+
+Cette extension les guette, et les récupère à votre place là où vous le permettez.
+
+CE QU&#x27;ELLE FAIT
+
+- Elle surveille Epic Games Store, GOG, Amazon Luna et Steam, et ne retient que ce qui est offert POUR DE BON, pas ce qui est jouable gratuitement un week-end.
+- Elle récupère toute seule les jeux d&#x27;Epic Games Store et d&#x27;Amazon Luna, dans une petite fenêtre qui se referme d&#x27;elle-même. Vous pouvez couper cela et ne garder que les notifications.
+- Elle montre les jeux de GOG et de Steam, à un clic.
+- Elle recueille les codes de rachat Amazon Luna et vous dit combien de jours il reste à chacun avant expiration.
+- Elle rassemble sur une seule page ce que Steam, GOG et Epic disent que vous possédez, pour cesser d&#x27;ouvrir la fiche d&#x27;un jeu que vous avez depuis des années.
+- Elle apprend à quelles heures chaque magasin renouvelle ses offres, et regarde plus souvent autour de ces heures-là plutôt que toute la journée.
+
+CE QU&#x27;ELLE NE FAIT PAS
+
+- Aucun compte, aucune inscription, aucun serveur qui nous appartienne. Tout reste dans votre navigateur.
+- Aucune télémétrie. Pas d&#x27;identifiant d&#x27;installation, pas de rapport d&#x27;erreur, pas de statistique d&#x27;usage.
+- Elle ne demande à un magasin quels jeux vous avez déjà que pour ne pas les prendre deux fois et remplir votre collection. La réponse reste dans votre navigateur.
+- Elle ne contourne jamais un captcha ni une limite de débit. Un défi de sécurité vous rend la main et remonte l&#x27;onglet.
+- La récupération sur GOG et Steam est coupée par défaut et le reste tant que vous ne l&#x27;activez pas, parce que leurs contrats interdisent l&#x27;automatisation. L&#x27;extension vous montre l&#x27;offre et la met à un clic. Le clic est le vôtre.
+
+VOS DONNÉES
+
+Tout vit dans le stockage local de votre navigateur : le catalogue des offres, vos réglages, votre historique, vos codes en attente. Rien n&#x27;est chiffré par l&#x27;extension, et rien ne nous est envoyé, puisqu&#x27;il n&#x27;y a personne à qui l&#x27;envoyer.
+
+L&#x27;extension demande aux magasins et à quelques services publics la liste des jeux offerts, les notes et les jaquettes. Les alertes sur téléphone, la synchro entre ordinateurs et le suivi des prix sont coupés par défaut. La politique de confidentialité cite chaque service contacté.
+
+CODE OUVERT
+
+Logiciel libre sous licence GPL-3.0. Le moteur est engendré à partir de modules lisibles, et la reconstruction est vérifiée au bit près à chaque commit. Les archives publiées sont reproductibles : reconstruisez le même tag, vous obtenez la même empreinte.
+
+Sans lien avec Epic Games, GOG, Amazon ou Valve.</pre></div></details>
+</section>
+<section><h2>4. Onglet « Privacy practices »</h2>
+<div class="champ"><div class="tete"><b>Single purpose description</b><button data-c="c5">Copier</button></div><pre id="c5">Finds games that are temporarily free to keep on Epic Games Store, GOG, Amazon Luna and Steam, and adds them to the user&#x27;s own account on the stores where the user allows it.</pre></div>
+<h3>Une case par permission</h3><p class="note">Si une case n’apparaît pas, passe à la suivante.</p>
+<div class="champ"><div class="tete"><b>storage</b><button data-c="c6">Copier</button></div><pre id="c6">Stores the free game offers found, the user&#x27;s settings, claim history and pending redemption codes. It stays on the user&#x27;s machine, unless they turn on the optional browser sync.</pre></div><div class="champ"><div class="tete"><b>notifications</b><button data-c="c7">Copier</button></div><pre id="c7">Tells the user about a new free game, an offer about to end, or a store page that needs them (for example a security check).</pre></div><div class="champ"><div class="tete"><b>clipboardWrite</b><button data-c="c8">Copier</button></div><pre id="c8">Copies a redemption code to the clipboard so the user can paste it on the store&#x27;s redeem page.</pre></div><div class="champ"><div class="tete"><b>scripting</b><button data-c="c9">Copier</button></div><pre id="c9">Runs the claim step on the page of the store concerned, limited to the declared store hosts. Also reads the page the user is on when they click &quot;This page&quot; in the popup.</pre></div><div class="champ"><div class="tete"><b>activeTab</b><button data-c="c10">Copier</button></div><pre id="c10">Used by the &quot;This page&quot; button: on that click only, reads the open page once to tell which games it mentions and whether the user already owns them. Nothing read is kept or sent.</pre></div><div class="champ"><div class="tete"><b>offscreen</b><button data-c="c11">Copier</button></div><pre id="c11">Parses HTML fetched from store pages to find offers. A Manifest V3 service worker has no DOMParser. Scripts from the parsed page never run.</pre></div><div class="champ"><div class="tete"><b>alarms</b><button data-c="c12">Copier</button></div><pre id="c12">Wakes the extension periodically to check for new free games. A Manifest V3 service worker is stopped between events.</pre></div><div class="champ"><div class="tete"><b>contextMenus</b><button data-c="c13">Copier</button></div><pre id="c13">Adds one right-click entry, &quot;Tell me when this game is free&quot;, only on Steam, Epic and GOG game pages and links to them.</pre></div><div class="champ"><div class="tete"><b>background</b><button data-c="c14">Copier</button></div><pre id="c14">Optional, off by default, requested when the user enables it: keeps checking for free games after the last browser window is closed.</pre></div><div class="champ"><div class="tete"><b>nativeMessaging</b><button data-c="c15">Copier</button></div><pre id="c15">Optional, off by default: shares a snapshot of the user&#x27;s game library with a local companion program that the user installed themselves.</pre></div><div class="champ"><div class="tete"><b>downloads</b><button data-c="c16">Copier</button></div><pre id="c16">Optional, off by default: saves a weekly backup of the user&#x27;s data to the Downloads folder and removes the oldest one. Only files created by the extension are touched.</pre></div><div class="champ"><div class="tete"><b>Host permission</b><button data-c="c17">Copier</button></div><pre id="c17">Epic Games, GOG, Amazon Luna and Steam hosts: read the lists of free games, add the extension&#x27;s button on game pages, and run the claim step where the user allows it (GOG and Steam claiming is off by default). gamerpower.com: public list of giveaways. api.frankfurter.dev: currency rates, once a day, no personal data. Optional hosts are never granted at install: steamcommunity.com reads play time on a click; https://*/* and http://*/* only exist because the user can type the address of their own notification or Home Assistant server, and the extension then requests that single host. The optional scam shield, off by default, also uses them to check page titles for fake store pages, on the device only.</pre></div>
+<div class="champ"><b>Are you using remote code?</b> <span class="val">No, I am not using remote code</span></div>
+<div class="champ"><b>Data usage : coche ces deux cases</b><ul><li><b>Website content</b> : l’extension lit les pages des magasins.</li><li><b>Authentication information</b> : elle garde sur la machine les clés saisies pour les services optionnels, comme Telegram.</li></ul><p class="note">Google demande de déclarer même ce qui reste sur la machine. Coche ensuite les <b>trois certifications</b> du bas.</p></div>
+<div class="champ"><div class="tete"><b>Privacy policy URL</b><button data-c="c18">Copier</button></div><pre id="c18">https://github.com/diasLamka/free-games-claimer-extension/blob/main/store/privacy.md</pre></div>
+</section>
+<section><h2>5. Onglet « Distribution »</h2>
+<div class="champ"><b>Payments</b> <span class="val">Free of charge</span></div>
+<div class="champ"><b>Visibility</b> <span class="val">Unlisted</span><p class="note">Seuls ceux qui ont le lien peuvent l’installer. Tu passeras en « Public » quand tout marche.</p></div>
+<div class="champ"><b>Distribution</b> <span class="val">All regions</span></div>
+</section>
+<section><h2>6. Envoyer</h2><ol><li>Clique sur <b>Save draft</b>, puis <b>Submit for review</b>.</li><li>Si le bouton est gris, clique sur <b>Why can’t I submit?</b> : Chrome dit quelle case manque.</li><li>La relecture peut prendre plusieurs jours, surtout avec autant de permissions. Si Google refuse, envoie-moi le texte de son message.</li></ol></section>
+<section><h2>7. Une fois acceptée, sur chaque PC</h2><ol><li>Dans l’ancienne extension : <b>Réglages → Sauvegarde</b>, et exporte.</li><li>Installe la nouvelle avec le lien, puis restaure la sauvegarde.</li><li>Vérifie que tes jeux sont là, puis retire l’ancienne.</li><li>Réactive GOG et Steam si tu les veux, ainsi que la synchro entre PC et avec le téléphone.</li></ol></section>
+<script>document.addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;const p=document.getElementById(b.dataset.c);try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copié'}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=document.execCommand('copy')?'Copié':'Ctrl+C'}setTimeout(()=>b.textContent='Copier',1800)})</script></body></html>

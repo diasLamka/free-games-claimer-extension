@@ -1,6 +1,6 @@
 # Privacy policy
 
-**ClaimMyGames -- last updated 2027-01-01 (extension 2.159.0)**
+**ClaimMyGames -- last updated 2027-01-01 (extension 2.159.1)**
 
 [Version française](#politique-de-confidentialité)
 
@@ -10,7 +10,7 @@ The author receives nothing: there is no account, no server of ours, no telemetr
 
 ## What is stored, and where
 
-Everything lives in your browser's local storage, on your machine: the offers found, your settings, your history, your library, the wish lists you imported and your pending redemption codes. The extension does not encrypt it: whoever can read your browser profile can read it.
+Everything lives in your browser's local storage, on your machine: the offers found, your settings, your history, your library, the wish lists you imported and your pending redemption codes. If you use an optional service, the key or address you typed for it is stored there too, and sent only to that service. The extension does not encrypt it: whoever can read your browser profile can read it.
 
 ## Requests made by default
 
@@ -46,6 +46,8 @@ Turning an option off stops its requests.
 - No password kept. The extension does not have the permission to read cookies.
 - No use of data for anything but finding and claiming free games.
 
+The use of information received from Google APIs and browser APIs adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements.
+
 ## Deleting your data
 
 Uninstalling the extension erases its local storage. *Settings -> Backup* lets you export your data first.
@@ -60,7 +62,7 @@ The technical detail, request by request, is in `SECURITY.md` (French).
 
 # Politique de confidentialité
 
-**ClaimMyGames -- mise à jour le 2027-01-01 (extension 2.159.0)**
+**ClaimMyGames -- mise à jour le 2027-01-01 (extension 2.159.1)**
 
 ## En une phrase
 
@@ -68,7 +70,7 @@ L'auteur ne reçoit rien : pas de compte, pas de serveur à nous, pas de télém
 
 ## Ce qui est gardé, et où
 
-Tout reste dans le stockage local de votre navigateur, sur votre machine : les offres trouvées, vos réglages, votre historique, votre bibliothèque, les listes de souhaits importées et vos codes en attente. L'extension ne chiffre pas ce stockage : qui peut lire votre profil de navigateur peut le lire.
+Tout reste dans le stockage local de votre navigateur, sur votre machine : les offres trouvées, vos réglages, votre historique, votre bibliothèque, les listes de souhaits importées et vos codes en attente. Si vous utilisez un service optionnel, la clé ou l'adresse que vous avez saisie y est gardée aussi, et n'est envoyée qu'à ce service. L'extension ne chiffre pas ce stockage : qui peut lire votre profil de navigateur peut le lire.
 
 ## Les requêtes faites par défaut
 
@@ -103,6 +105,8 @@ Couper une option arrête ses requêtes.
 - Aucune vente, aucune publicité, aucun profilage, aucun partage avec l'auteur.
 - Aucun mot de passe gardé. L'extension n'a pas la permission de lire les cookies.
 - Aucun usage des données autre que trouver et récupérer des jeux gratuits.
+
+L'usage des données respecte les [règles du Chrome Web Store sur les données des utilisateurs](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), y compris l'usage limité (« Limited Use »).
 
 ## Effacer vos données
 

@@ -655,7 +655,9 @@ header.top {
   row-gap: 1px;
 }
 header.top img { grid-area: logo; }
-header.top .wordmark { grid-area: word; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* ClaimMyGames (2.159.1) : en minuscules et capitales, le nom se lit mieux et tient entier a 328 px dans les 17 langues. */
+header.top .wordmark { grid-area: word; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-transform: none; line-height: 1.3; }
+@media (max-width: 380px) { header.top .wordmark { font-size: 15px; } }
 header.top .version { grid-area: ver; margin-inline-start: 0; font-size: 10.5px; line-height: 1.2; }
 header.top .scan-button { grid-area: scan; }
 header.top #open-dashboard { grid-area: dash; }

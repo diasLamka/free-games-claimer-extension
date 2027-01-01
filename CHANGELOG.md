@@ -4,6 +4,11 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.159.1 -- 2027-01-01
+
+- **Le nom tient en entier** en haut du menu : « ClaimMyGames » y etait coupe en francais et dans quelques autres langues.
+- Guide d'envoi au Chrome Web Store, avec les textes a copier : `store/guide-chrome.html`. La fiche declare les donnees gardees sur la machine, comme Google le demande.
+
 ## Appli 1.72.0 -- 2027-01-01
 
 - **Nouveau nom : ClaimMyGames**, comme l'extension. Meme appli, memes jeux, memes reglages : elle se met a jour par-dessus l'ancienne. Le fichier garde son nom (`free-games-claimer-android-X.Y.Z.apk`), celui que les applis deja installees cherchent.

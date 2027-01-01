@@ -49,10 +49,13 @@ ensuite, dans l'onglet « Confidentialite » :
 - une **justification par permission** : c'est `permissions.md`, a recopier
   champ par champ ;
 - l'**adresse de la politique de confidentialite** : `privacy.md` sur GitHub ;
-- une **declaration d'usage des donnees**. Les trois cases a cocher sont
-  « non » : aucune donnee n'est vendue, aucune n'est utilisee a une fin
-  etrangere a l'objectif annonce, aucune n'evalue la solvabilite. Voir
-  `privacy.md`.
+- une **declaration d'usage des donnees** : « Website content » et
+  « Authentication information ». Google demande de declarer meme ce qui reste
+  sur la machine (les pages des magasins lues, les cles saisies pour les
+  services optionnels). Les trois certifications du bas sont a cocher.
+
+Le pas a pas, avec chaque texte a copier : `guide-chrome.html`, a ouvrir dans
+le navigateur.
 
 ## Firefox Add-ons
 
