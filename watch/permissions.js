@@ -89,3 +89,29 @@ export function declaresOptionalOrigin(manifest, origin) {
     return m[2].startsWith('*.') && (hote === m[2].slice(2) || hote.endsWith(m[2].slice(1)));
   });
 }
+
+/**
+ * L'accord de Firefox pour ce qui part d'ici (2.161.0).
+ *
+ * Firefox 140 demande a part l'envoi de donnees. Le pays, la langue et les jeux lus sont declares `required` : Firefox les
+ * annonce a l'installation. Une cle ou un jeton saisi (Telegram, Home Assistant, IsThereAnyDeal) est `optional`, donc a
+ * demander au moment ou l'option s'allume. Chrome ne connait pas `data_collection` et rejette une demande qui en porte :
+ * le manifeste decide, jamais le nom du navigateur.
+ */
+export const SECRET_DATA = 'authenticationInfo';
+
+export function asksDataConsent(manifest) {
+  const gecko = manifest && manifest.browser_specific_settings && manifest.browser_specific_settings.gecko;
+  const facultatif = gecko && gecko.data_collection_permissions && gecko.data_collection_permissions.optional;
+  return Array.isArray(facultatif) && facultatif.includes(SECRET_DATA);
+}
+
+/** La meme demande, avec l'envoi d'une cle ou d'un jeton quand le navigateur le demande a part. */
+export function withSecretConsent(manifest, request = {}) {
+  return asksDataConsent(manifest) ? { ...request, data_collection: [SECRET_DATA] } : request;
+}
+
+/** L'utilisateur vient-il de retirer cet accord dans la page des modules ? */
+export function secretConsentRemoved(removed) {
+  return Boolean(removed && Array.isArray(removed.data_collection) && removed.data_collection.includes(SECRET_DATA));
+}

@@ -139,11 +139,19 @@
   // n'y a rien a prendre. Sans ce controle le moteur ouvrait sa page a chaque
   // passage sur le magasin.
   //
+  // Une exception, relevee le 2027-01-01 : le jeu mystere des fetes (PAYDAY 3) est
+  // publie a 0 EUR d'origine, alors que sa page dit -100 %. Epic le range dans
+  // "freegames/vaulted", que le cosmetique permanent n'a pas.
+  //
   // Rend null quand l'API ne donne pas de prix : on ne devine pas.
+  function isEpicVaulted(el) {
+    return !!el && el.offerType !== 'ADD_ON' && (el.categories || []).some(function (c) { return !!c && c.path === 'freegames/vaulted'; });
+  }
+
   function isEpicFreeToKeep(el) {
     var total = el && el.price && el.price.totalPrice;
     if (!total || typeof total.originalPrice !== 'number') return null;
-    if (total.originalPrice <= 0) return false;
+    if (total.originalPrice <= 0) return isEpicVaulted(el) && total.discountPrice === 0;
     return total.discountPrice === 0;
   }
 

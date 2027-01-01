@@ -210,6 +210,20 @@ test('les deux implementations s\'accordent sur ce qu\'il y a a garder', () => {
   }
 });
 
+test('le jeu mystere des fetes, publie a 0 EUR d\'origine, est bien a prendre', () => {
+  // Capture reelle du 2027-01-01 : PAYDAY 3, offert du 31 decembre au 7 janvier, ecarte comme « gratuit en permanence ».
+  const mystere = JSON.parse(readFileSync(new URL('./fixtures/epic-mystere-2027-01-01.json', import.meta.url), 'utf8')).data.Catalog.searchStore.elements;
+  const T = Date.parse('2027-01-01T11:00:00Z');
+  const { offers, dropped } = epic.mapElements(mystere, T);
+  assert.deepEqual(dropped, []);
+  assert.deepEqual(offers.map((o) => [o.title, o.storeId, o.keepable, o.publisher]), [['PAYDAY 3', 'payday-3', true, null]]);
+  assert.equal(offers[0].end, Date.parse('2027-01-07T16:00:00Z'));
+  assert.equal(fgc.isEpicFreeToKeep(mystere[0]), true, 'le moteur dit pareil');
+  // Un cosmetique gratuit pour tous le reste, meme range la.
+  assert.equal(epic.isFreeToKeep({ ...mystere[0], offerType: 'ADD_ON' }), false);
+  assert.equal(epic.isFreeToKeep({ ...mystere[0], categories: [{ path: 'freegames' }] }), false);
+});
+
 test('isFreeToKeep distingue les trois cas', () => {
   assert.equal(epic.isFreeToKeep({ price: { totalPrice: { originalPrice: 2399, discountPrice: 0 } } }), true);
   assert.equal(epic.isFreeToKeep({ price: { totalPrice: { originalPrice: 0, discountPrice: 0 } } }), false);

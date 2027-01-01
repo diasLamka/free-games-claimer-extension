@@ -142,11 +142,15 @@ object EpicSource {
         return out
     }
 
+    /** Le jeu mystere des fetes (1.73.1) : publie a 0 d'origine, mais range par Epic dans « freegames/vaulted ». */
+    fun isVaulted(el: JsonElement?): Boolean =
+        el["offerType"].str != "ADD_ON" && el["categories"].arr.orEmpty().any { it["path"].str == "freegames/vaulted" }
+
     /** true : payant, offert un temps. false : gratuit de toute facon. null : on ne sait pas. */
     fun isFreeToKeep(el: JsonElement?): Boolean? {
         val total = el["price"]["totalPrice"]
         val original = total["originalPrice"].num ?: return null
-        if (original <= 0) return false
+        if (original <= 0) return isVaulted(el) && total["discountPrice"].num == 0.0
         return total["discountPrice"].num == 0.0
     }
 
@@ -200,7 +204,7 @@ object EpicSource {
                 keepable = isFreeToKeep(el),
                 category = category(el),
                 // Le vendeur (1.7.0) : « Attends, il sera offert » retient qui offre.
-                publisher = el["seller"]["name"].str,
+                publisher = if (isVaulted(el)) null else el["seller"]["name"].str,
                 firstSeen = now,
                 lastSeen = now,
             )

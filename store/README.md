@@ -66,17 +66,11 @@ depuis `about:debugging` est temporaire et disparait au redemarrage ; c'est la
 signature AMO qui rend l'installation permanente, et c'est la vraie raison de
 passer par ce magasin plutot que par une archive distribuee a la main.
 
-**Un point propre a AMO, a ne pas decouvrir pendant la relecture.** Le moteur
-livre, `content/free-games-claimer.js`, est **genere** : il est produit par
-concatenation des modules de `src/core`. AMO exige la source et les
-instructions de construction de tout code genere. Le formulaire « Source
-code » attend donc une archive du depot et ces trois lignes :
+**Le code source est obligatoire.** Le moteur livre, `content/free-games-claimer.js`, est **genere** par concatenation des
+modules de `src/core`. Mozilla demande alors les sources et de quoi les reconstruire : `npm run package` ecrit
+`dist/claimmygames-source-vX.Y.Z.zip`, avec `BUILD.md` a sa racine sous le nom `README.md`. A joindre a CHAQUE version.
 
-```
-Node.js 22 ou superieur, aucune dependance a installer.
-  npm run build     regenere content/free-games-claimer.js depuis src/core/*.js
-  npm run check     verifie que la reconstruction est identique au bit pres
-```
+**La declaration de donnees est dans `manifest.firefox.json`** (`data_collection_permissions`), et elle doit rester exacte :
+une option qui enverrait un nouveau type de donnees s'y ajoute, et demande l'accord quand on l'allume (`watch/permissions.js`).
 
-Le code n'est ni minifie ni obfusque : il est lisible tel quel, et la
-concatenation est verifiable par le controle de non-regression ci-dessus.
+Textes propres a Firefox : `firefox.md`. Pas a pas : `guide-firefox.html`.

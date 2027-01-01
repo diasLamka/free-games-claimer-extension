@@ -74,7 +74,8 @@ chiffré par l'extension, et rien ne nous est envoyé, puisqu'il n'y a personne
 à qui l'envoyer.
 
 L'extension demande aux magasins et à quelques services publics la liste des
-jeux offerts, les notes et les jaquettes. Les alertes sur téléphone, la synchro
+jeux offerts, les notes et les jaquettes. Ces demandes portent votre pays, votre
+langue et des titres de jeux. Les alertes sur téléphone, la synchro
 entre ordinateurs et le suivi des prix sont coupés par défaut. La politique de
 confidentialité cite chaque service contacté.
 

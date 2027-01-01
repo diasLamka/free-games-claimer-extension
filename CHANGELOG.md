@@ -4,6 +4,14 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.161.0 et appli 1.73.1 -- 2027-01-01
+
+- **Corrige : le jeu mystere d'Epic etait ignore.** PAYDAY 3 est publie a 0 EUR d'origine, donc pris pour un jeu gratuit en permanence. Epic le range dans `freegames/vaulted` : la veille, le moteur et l'appli le reconnaissent.
+- **Essaye dans un vrai Firefox (162)**, et pret a envoyer a Mozilla : fiche, notes de relecture, pas a pas (`store/guide-firefox.html`) et archive des sources, ecrite par `npm run package` et reconstruite a l'identique.
+- **Firefox : « Synchroniser mes ordinateurs » ne marchait pas.** La permission se demandait apres une lecture, et Firefox ne tenait plus le clic pour un geste.
+- **Firefox dit ce qui part** : pays, langue et titres de jeux a l'installation ; une cle ou un jeton saisi, au moment d'allumer l'option. Retirer cet accord coupe les alertes, la maison et les prix des souhaits. Demande Firefox 140.
+- Firefox : le bouton de la passerelle locale, qui n'y existe pas, ne s'affiche plus.
+
 ## Extension 2.160.1 -- 2027-01-01
 
 - **La cle a outils disparait du bas du popup** : elle ouvrait des mesures de developpement, pas des journaux. Le Journal et « Signaler » restent, ce sont eux qui servent en cas de probleme.

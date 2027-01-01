@@ -43,6 +43,17 @@ class SourcesTest {
         for (i in 1 until up.size) assertTrue(up[i - 1].start <= up[i].start)
     }
 
+    /** Capture reelle du 2027-01-01 : PAYDAY 3, offert a -100 %, mais publie a 0 EUR d'origine. */
+    @Test
+    fun epicKeepsTheHolidayMysteryGame() {
+        val o = EpicSource.parse(fixture("epic-mystere-2027-01-01.json"), at("2027-01-01T11:00:00Z"))!!.offers.single()
+        assertEquals("PAYDAY 3", o.title)
+        assertEquals("payday-3", o.storeId)
+        assertEquals(true, o.keepable)
+        assertEquals(at("2027-01-07T16:00:00Z"), o.end)
+        assertNull(o.publisher)
+    }
+
     @Test
     fun epicSlugRules() {
         assertEquals("cardpocalypse", EpicSource.normaliseSlug("cardpocalypse/home"))

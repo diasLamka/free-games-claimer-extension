@@ -227,11 +227,18 @@ export function promoActiveNow(el, now) {
  * Le prix d'origine est prefere a offerType : Epic offre parfois de vrais DLC
  * payants, que le reglage « inclure les DLC » doit pouvoir accepter. Ce qui se
  * decide ici, c'est « y a-t-il quelque chose a garder », pas « est-ce un jeu ».
+ *
+ * Une exception, relevee le 2027-01-01 : le jeu mystere des fetes (PAYDAY 3) est publie a 0 EUR d'origine, offerType
+ * OTHERS, alors que sa page dit -100 %. Epic le range dans `freegames/vaulted` ; le cosmetique permanent n'y est pas.
  */
+export function isVaulted(el) {
+  return Boolean(el) && el.offerType !== 'ADD_ON' && (el.categories || []).some((c) => c && c.path === 'freegames/vaulted');
+}
+
 export function isFreeToKeep(el) {
   const total = el && el.price && el.price.totalPrice;
   if (!total || typeof total.originalPrice !== 'number') return null;   // on ne sait pas
-  if (total.originalPrice <= 0) return false;                           // gratuit de toute facon
+  if (total.originalPrice <= 0) return isVaulted(el) && total.discountPrice === 0;   // gratuit de toute facon, sauf jeu mystere
   return total.discountPrice === 0;
 }
 
@@ -318,7 +325,8 @@ export function mapElements(elements, now) {
       keepable: isFreeToKeep(el),
       category: epicCategory(el),
       // Le vendeur (2.94.0) : « Attendez, il sera offert » retient qui offre.
-      publisher: (el.seller && el.seller.name) || null,
+      // Un jeu mystere porte un compte de test d'Epic a la place du vendeur.
+      publisher: (!isVaulted(el) && el.seller && el.seller.name) || null,
       seenAt: now,
       updatedAt: now,
     }));

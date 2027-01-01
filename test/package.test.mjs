@@ -28,6 +28,7 @@ import {
   candidatsAEmpaqueter,
   fichiersDuPaquet,
   fichiersOublies,
+  fichiersSources,
   HORS_PAQUET,
   manquants,
   construireZip,
@@ -332,4 +333,14 @@ test('les deux archives portent le meme numero de version que package.json', () 
     );
     assert.equal(manifeste.version, attendue, variante);
   }
+});
+
+test('les sources pour Mozilla : de quoi reconstruire, et pas l\'appli Android', () => {
+  const noms = new Set(fichiersSources().map((e) => e.dansLeZip));
+  for (const n of ['README.md', 'LICENSE', 'package.json', 'manifest.firefox.json', 'build/build.mjs', 'build/package.mjs', 'background.js', 'store/BUILD.md']) {
+    assert.equal(noms.has(n), n !== 'store/BUILD.md', n);
+  }
+  // Tout ce que porte l'archive livree s'y trouve, sous son nom du depot.
+  for (const { surDisque } of fichiersDuPaquet('firefox')) assert.ok(noms.has(surDisque), surDisque);
+  assert.ok(![...noms].some((n) => /^(android|docs|dist|graphify-out)\//.test(n)));
 });

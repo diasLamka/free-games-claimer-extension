@@ -62,7 +62,8 @@ settings, your history, your pending codes. Nothing is encrypted by the
 extension and nothing is sent to us, because there is no us to send it to.
 
 The extension asks the stores and a few public services for the list of free
-games, ratings and covers. Phone alerts, sync between your computers and price
+games, ratings and covers. These requests carry your country, your language
+and game titles. Phone alerts, sync between your computers and price
 watching are off by default. The privacy policy lists every service contacted.
 
 OPEN SOURCE

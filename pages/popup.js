@@ -54,7 +54,7 @@ import { KEY_INCIDENTS, KINDS as INCIDENT_KINDS, openIncidents } from '../watch/
 import { KEY_WISHLIST, KEY_STEAM_WISHLIST, KEY_GOG_WISHLIST, WISH_ORIGIN, wishOrigin } from '../watch/wishlist.js';
 import { DECK } from '../watch/deck.js';
 import { CODE_STATUS, REDEEM_URLS, addCodes, codeStatus, deadlineDay, parseCodes, redeemUrlFor } from '../watch/codes.js';
-import { OPTIONAL, declaresOptional, declaresOptionalOrigin, describeBackground } from '../watch/permissions.js';
+import { OPTIONAL, asksDataConsent, declaresOptional, declaresOptionalOrigin, describeBackground, withSecretConsent } from '../watch/permissions.js';
 import {
   KEY_PHONE, KEY_PHONE_STATE, SERVICES, newTopicUrl, originPattern, readPhone, serviceUrl, topicUrl,
 } from '../watch/phone.js';
@@ -2037,6 +2037,8 @@ function sayItad(text) {
   itadNoteTimer = setTimeout(() => { itadNote = ''; scheduleRefresh(); }, 10000);
 }
 
+let itadKept = false;
+
 function renderWishPrices(all) {
   const box = document.getElementById('wish-prices-on');
   if (!box) return;
@@ -2045,6 +2047,7 @@ function renderWishPrices(all) {
   document.getElementById('wish-prices-fields').hidden = !on;
   const stored = get(all, KEY_ITAD, null);
   const hasKey = !!(stored && typeof stored.key === 'string' && stored.key);
+  itadKept = hasKey;
   document.getElementById('itad-key').placeholder = hasKey ? t('itadKeyStored') : t('itadKeyPlaceholder');
   document.getElementById('itad-clear').hidden = !hasKey;
   document.getElementById('itad-test').hidden = !hasKey;
@@ -3892,7 +3895,15 @@ document.getElementById('preflight-on').addEventListener('change', (e) => writeB
 document.getElementById('breathe-on').addEventListener('change', (e) => writeBehaviour({ breathe: e.target.checked }));
 
 // Les prix des souhaits (2.124.0). La cle ne quitte jamais cet ordinateur que vers IsThereAnyDeal ; voir watch/prices.js.
+/** L'accord de Firefox pour envoyer la cle a IsThereAnyDeal. Dans le geste, avant toute lecture ; ailleurs, rien a demander. */
+async function askItadConsent() {
+  const manifeste = api.runtime.getManifest();
+  if (!asksDataConsent(manifeste)) return true;
+  try { return await api.permissions.request(withSecretConsent(manifeste)); } catch { return false; }
+}
+
 document.getElementById('wish-prices-on').addEventListener('change', async (e) => {
+  if (e.target.checked && itadKept && !await askItadConsent()) { e.target.checked = false; return; }
   await writeBehaviour({ wishPrices: e.target.checked });
   if (e.target.checked) await tell('fgc-prices-refresh');
 });
@@ -3904,6 +3915,7 @@ async function saveTypedItadKey() {
   if (!typed) return false;
   const k = cleanKey(typed);
   if (!k) { sayItad(t('itadBadKey')); await load(); return null; }
+  if (!await askItadConsent()) { sayItad(t('itadNoKey')); await load(); return null; }
   await setValue(KEY_ITAD, { key: k });
   input.value = '';
   sayItad(t('itadSaved'));
@@ -3932,6 +3944,7 @@ document.getElementById('itad-save').addEventListener('click', async () => {
 document.getElementById('itad-test').addEventListener('click', async () => {
   const saved = await saveTypedItadKey();
   if (saved === null) return;
+  if (!saved && !await askItadConsent()) return;
   await testItadKey();
 });
 
@@ -4218,9 +4231,10 @@ async function writeHome(patch) {
    local en http n'est accorde que pour l'adresse saisie, et lui seul. */
 async function askHomeHost(url) {
   const origin = homeOriginPattern(url);
-  if (!origin || !declaresOptionalOrigin(api.runtime.getManifest(), origin)) return false;
+  const manifeste = api.runtime.getManifest();
+  if (!origin || !declaresOptionalOrigin(manifeste, origin)) return false;
   try {
-    return await api.permissions.request({ origins: [origin] });
+    return await api.permissions.request(withSecretConsent(manifeste, { origins: [origin] }));
   } catch { return false; }
 }
 
@@ -4531,6 +4545,8 @@ document.getElementById('relay-unpair').addEventListener('click', async (e) => {
    chose que cette page fait elle-meme : le navigateur ne donne l'acces a un dossier que d'un clic, dans une page. */
 let pcsShowing = false;
 let pcsReplaceArmed = false;
+/* Le serveur deja associe, retenu au rendu : le relire au clic ferait perdre le geste a Firefox (voir askPhoneHost). */
+let pcsServer = RELAY_SERVER;
 let pcsStopArmed = null;
 let folderTriedAt = 0;
 const FOLDER_RETRY_MS = 30 * 60 * 1000;
@@ -4540,6 +4556,7 @@ const pcsSay = (message) => { pcsEl('note').textContent = message || ''; };
 
 function renderPcs(all) {
   const r = readRelay(all[KEY_RELAY]);
+  pcsServer = r ? r.server : RELAY_SERVER;
   const st = readSync(all[KEY_SYNC]);
   const on = Boolean(r) && st.on === true;
   pcsEl('off').hidden = on;
@@ -4625,8 +4642,7 @@ async function pcsPair(payload) {
 }
 
 pcsEl('start').addEventListener('click', async () => {
-  const actuel = readRelay((await api.storage.local.get(KEY_RELAY))[KEY_RELAY]);
-  if (!await askRelayHost(actuel ? actuel.server : RELAY_SERVER)) { pcsSay(t('relayDenied')); return; }
+  if (!await askRelayHost(pcsServer)) { pcsSay(t('relayDenied')); return; }
   if (!await pcsPair({})) return;
   pcsShowing = true;
   pcsSay('');
@@ -4860,9 +4876,10 @@ async function writePhone(patch) {
    champ, que le rendu tient a jour, et l'ecriture vient APRES la demande. */
 async function askPhoneHost(url) {
   const origin = originPattern(url);
-  if (!origin || !declaresOptionalOrigin(api.runtime.getManifest(), origin)) return false;
+  const manifeste = api.runtime.getManifest();
+  if (!origin || !declaresOptionalOrigin(manifeste, origin)) return false;
   try {
-    return await api.permissions.request({ origins: [origin] });
+    return await api.permissions.request(withSecretConsent(manifeste, { origins: [origin] }));
   } catch { return false; }
 }
 

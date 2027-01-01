@@ -73,6 +73,7 @@ import { normaliseTitle } from './watch/offer.js';
 import { KEY_GOG_WISHLIST, KEY_STEAM_WISHLIST, KEY_WISHLIST, makeImportedWishlist } from './watch/wishlist.js';
 import { escapeXml, omniSuggestions, omniTarget } from './watch/omnibox.js';
 import { MENU_LINK, MENU_PAGE, menuItems, wishFromClick } from './watch/context-wish.js';
+import { secretConsentRemoved } from './watch/permissions.js';
 import { KEY_PHONE, PRIORITY, phoneTarget, pushToPhone } from './watch/phone.js';
 import { EVENTS as HOME_EVENTS, KEY_HOME, homeEvent, homeTarget, pushHome } from './watch/homeassistant.js';
 import { currentLocale, intlLocale, keysWith, setLocale, t } from './lib/i18n.js';
@@ -1568,6 +1569,23 @@ async function appliquerLangue() {
 }
 
 const langue = appliquerLangue().catch(() => {});
+
+/* Firefox : l'accord d'envoyer une cle ou un jeton se retire dans la page des modules. Ce qui en depend s'eteint aussitot ;
+   les adresses et les cles restent ici, pretes si l'option est rallumee. */
+if (api.permissions && api.permissions.onRemoved) {
+  api.permissions.onRemoved.addListener((retire) => {
+    if (!secretConsentRemoved(retire)) return;
+    (async () => {
+      const raw = await readKeys(api, [KEY_PHONE, KEY_HOME, KEYS.SETTINGS]);
+      const patch = {};
+      if (raw[KEY_PHONE]) patch[KEY_PHONE] = { ...raw[KEY_PHONE], on: false };
+      if (raw[KEY_HOME]) patch[KEY_HOME] = { ...raw[KEY_HOME], on: false };
+      if (raw[KEYS.SETTINGS]) patch[KEYS.SETTINGS] = { ...raw[KEYS.SETTINGS], wishPrices: false, updatedAt: Date.now() };
+      await write(api, patch);
+      record('info', 'accord d\'envoi retire : alertes, maison et prix des souhaits coupes');
+    })().catch((e) => record('warn', 'accord retire : reglages non ecrits', e));
+  });
+}
 
 /* Le bot s'arme et se desarme avec ses reglages, et a chaque demarrage du worker. */
 api.storage.onChanged.addListener((changes, area) => {

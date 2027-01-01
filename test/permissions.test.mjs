@@ -136,3 +136,37 @@ test('les hotes optionnels ne sont pas des hotes d\'office', () => {
     assert.ok(!manifeste(f).host_permissions.includes('https://*/*'), f);
   }
 });
+
+/* ------------------------------------------- l'accord de Firefox (2.161.0) */
+
+import { asksDataConsent, secretConsentRemoved, withSecretConsent } from '../watch/permissions.js';
+
+test('Firefox declare ce qui part, et demande a part l\'envoi d\'une cle', () => {
+  const gecko = manifeste('manifest.firefox.json').browser_specific_settings.gecko;
+  // Pays, langue et titres partent vers les magasins des la premiere veille : « none » serait faux.
+  assert.deepEqual(gecko.data_collection_permissions, { required: ['locationInfo', 'websiteContent'], optional: ['authenticationInfo'] });
+  assert.ok(Number.parseInt(gecko.strict_min_version, 10) >= 140, 'avant 140, Firefox n\'affiche pas cette declaration');
+  assert.deepEqual(withSecretConsent(manifeste('manifest.firefox.json'), { origins: ['https://ntfy.sh/*'] }),
+    { origins: ['https://ntfy.sh/*'], data_collection: ['authenticationInfo'] });
+});
+
+test('Chrome recoit la demande telle quelle : data_collection la ferait rejeter', () => {
+  const m = manifeste('manifest.json');
+  assert.equal(asksDataConsent(m), false);
+  assert.deepEqual(withSecretConsent(m, { origins: ['https://ntfy.sh/*'] }), { origins: ['https://ntfy.sh/*'] });
+  assert.equal(asksDataConsent(null), false);
+});
+
+test('l\'accord retire se reconnait, et le worker coupe ce qui en depend', () => {
+  assert.equal(secretConsentRemoved({ data_collection: ['authenticationInfo'] }), true);
+  assert.equal(secretConsentRemoved({ origins: ['https://ntfy.sh/*'] }), false);
+  assert.equal(secretConsentRemoved(undefined), false);
+  const worker = readFileSync(new URL('../background.js', import.meta.url), 'utf8');
+  assert.match(worker, /permissions\.onRemoved\.addListener/);
+  assert.match(worker, /\[KEY_PHONE\] = \{ \.\.\.raw\[KEY_PHONE\], on: false \}/);
+});
+
+test('associer un ordinateur demande l\'acces avant toute lecture', () => {
+  const popup = readFileSync(new URL('../pages/popup.js', import.meta.url), 'utf8');
+  assert.match(popup, /pcsEl\('start'\)\.addEventListener\('click', async \(\) => \{\s*if \(!await askRelayHost\(pcsServer\)\)/);
+});

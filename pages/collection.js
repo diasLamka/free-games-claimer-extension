@@ -17,6 +17,7 @@ import {
 } from '../watch/annotations.js';
 import { GAMES_ORIGIN, KEY_PLAYTIME, mirror } from '../watch/playtime.js';
 import { BRIDGE_PERMISSION } from '../watch/bridge.js';
+import { declaresOptional } from '../watch/permissions.js';
 import {
   KEY_COLLECTION,
   COLLECTION_STORES,
@@ -423,6 +424,8 @@ boot();
  * La permission est demandee ICI parce que Chrome refuse la demande hors d'un
  * clic. Un refus n'est pas une erreur, c'est un silence : on relit donc ce que
  * le navigateur a reellement accorde. */
+// Firefox ne declare pas la passerelle : un bouton qui ne peut qu'echouer ne s'affiche pas.
+document.getElementById('bridge').hidden = !declaresOptional(api.runtime.getManifest(), BRIDGE_PERMISSION);
 document.getElementById('bridge').addEventListener('click', async () => {
   let accorde = false;
   try {

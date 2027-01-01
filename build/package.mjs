@@ -403,6 +403,28 @@ export function archive(variante) {
   })));
 }
 
+/* ------------------------------------------------- les sources pour Mozilla */
+
+/** Ce qu'il faut pour reconstruire l'extension, et rien d'autre : ni appli Android, ni documentation. Le build relit les tests, ils en sont. */
+const SOURCES = Object.freeze([
+  '_locales', 'build', 'content', 'icons', 'lib', 'pages', 'src', 'test', 'watch',
+  'background.js', 'manifest.json', 'manifest.firefox.json', 'package.json', 'LICENSE',
+]);
+
+/**
+ * L'archive des sources (2.161.0). Mozilla la demande des qu'un fichier est genere -- le moteur l'est --, avec de quoi
+ * refaire la construction : store/BUILD.md, pose a la racine sous le nom README.md.
+ */
+export function fichiersSources() {
+  const vus = [{ dansLeZip: 'README.md', surDisque: 'store/BUILD.md' }];
+  const parcourir = (chemin) => {
+    if (!statSync(join(ROOT, chemin)).isDirectory()) { vus.push({ dansLeZip: chemin, surDisque: chemin }); return; }
+    for (const nom of readdirSync(join(ROOT, chemin))) parcourir(`${chemin}/${nom}`);
+  };
+  SOURCES.forEach(parcourir);
+  return vus.sort((a, b) => (a.dansLeZip < b.dansLeZip ? -1 : 1));
+}
+
 /* ----------------------------------------------------- ligne de commande */
 
 /**
@@ -432,6 +454,16 @@ function principal() {
     console.log(`  octets   : ${octets.length}`);
     console.log(`  sha256   : ${empreinte}`);
   }
+
+  // Absent d'une archive de sources deja extraite : il y est devenu README.md.
+  if (!existe('store/BUILD.md')) return;
+  const sources = fichiersSources();
+  const nom = `claimmygames-source-v${version}.zip`;
+  writeFileSync(join(dist, nom), construireZip(sources.map(({ dansLeZip, surDisque }) => ({
+    nom: dansLeZip, octets: readFileSync(join(ROOT, surDisque)),
+  }))));
+  console.log(`dist/${nom}`);
+  console.log(`  fichiers : ${sources.length}`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) principal();
