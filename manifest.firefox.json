@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "default_locale": "en",
   "name": "__MSG_appName__",
-  "version": "2.161.2",
+  "version": "2.161.3",
   "description": "__MSG_appDesc__",
   "permissions": [
     "storage",
@@ -138,7 +138,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "free-games-claimer@local",
+      "id": "claimmygames@diaslamka.github.io",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [
