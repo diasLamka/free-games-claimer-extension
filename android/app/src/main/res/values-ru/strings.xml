@@ -66,7 +66,6 @@
     <string name="section_fab">Бесплатные ассеты Fab</string>
     <string name="section_others">Другие магазины</string>
     <string name="mobile_hint">в приложении Epic Games Store</string>
-    <string name="fab_hint">добавьте на fab.com</string>
     <string name="tab_recovery">Забрать</string>
     <string name="rec_title">Центр получения</string>
     <string name="rec_status_busy">Идёт получение…</string>
@@ -135,7 +134,6 @@
     <string name="aut_settings">Настройки</string>
     <string name="rec_proofs_clear">Удалить доказательства</string>
     <string name="set_keep_proofs">Хранить доказательство каждого получения</string>
-    <string name="set_keep_proofs_hint">Хранится только на этом телефоне.</string>
     <string name="first_check">Идёт первая проверка…</string>
     <string name="nothing_free">Сейчас ничего бесплатного не подходит.</string>
     <string name="checked_ago">Проверено %1$s</string>
@@ -191,7 +189,6 @@
     <string name="set_notify_ending">Напоминать в последний день</string>
     <string name="set_mobile">Показывать мобильные игры Epic</string>
     <string name="set_fab">Показывать бесплатные ассеты Fab</string>
-    <string name="set_fab_hint">3D-модели и ассеты Unreal/Unity.</string>
     <string name="set_dlc">Показывать DLC и дополнения</string>
     <string name="set_needs_base">Показывать то, что требует базовую игру</string>
     <string name="set_others">Показывать другие магазины</string>
@@ -251,7 +248,6 @@
     <string name="codes_before">Использовать до %1$s</string>
     <string name="notif_code_title">Вас ждёт код</string>
     <string name="notif_code_text">%1$s (%2$s): откройте приложение, чтобы активировать.</string>
-    <string name="about_line">Приложение %1$s · движок получения расширения v%2$s</string>
     <string name="set_gog">GOG (опция)</string>
     <string name="set_gog_hint">По умолчанию выключено: это запрещают условия GOG</string>
     <string name="gog_warning_title">Забирать в GOG автоматически?</string>
@@ -343,8 +339,8 @@
     <string name="tonight_rating">%1$d %% положительных в Steam</string>
     <string name="tonight_deck_verified">Проверено для Steam Deck</string>
     <string name="tonight_deck_playable">Можно играть на Steam Deck</string>
-    <string name="set_tonight">«Сегодня вечером играю в…»: читать страницу Steam игр из вашей стопки</string>
-    <string name="set_taste">Ваш вкус: находить предложения, похожие на ваши игры</string>
+    <string name="set_tonight">«Сегодня вечером играю в…»</string>
+    <string name="set_taste">Находить предложения, похожие на ваши игры</string>
     <string name="set_taste_quiet">Умная тишина</string>
     <string name="tag_for_you">Для вас</string>
     <string name="notif_taste_line">Близко к вашему вкусу: %1$s.</string>
@@ -398,7 +394,6 @@
     <string name="relay_pair">Связать</string>
     <string name="relay_heard">ПК отозвался %1$s</string>
     <string name="relay_not_heard">Связано, ПК ещё не отзывался</string>
-    <string name="relay_paired_on">Связано %1$s</string>
     <string name="relay_error">Последняя проблема: %1$s</string>
     <string name="relay_sync">Синхронизировать сейчас</string>
     <string name="relay_synced">Ретранслятор прочитан: игр с ПК: %1$d.</string>
@@ -409,7 +404,7 @@
     <string name="relay_not_stored">Не удалось надёжно сохранить секрет связывания. Повторите или перезапустите.</string>
     <string name="relay_scan_failed">Сканер недоступен: вставьте код.</string>
     <string name="relay_share">Делиться желаниями и отметками игр с компьютером</string>
-    <string name="relay_share_hint">Ваши вручную добавленные желания и отметки игр следуют за вами между телефоном и компьютером со сквозным шифрованием. Включите это и в расширении.</string>
+    <string name="relay_share_hint">Включите это и в расширении.</string>
     <string name="section_about">О приложении</string>
     <string name="section_privacy">Конфиденциальность</string>
     <string name="privacy_1">Сессии магазинов остаются на этом телефоне и отправляются только в свой магазин.</string>
@@ -486,12 +481,10 @@
     <string name="update_banner">Доступна версия %1$s</string>
     <string name="update_now">Обновить сейчас</string>
     <string name="set_auto_update">Автообновление</string>
-    <string name="set_auto_update_hint">Само устанавливает новые версии в фоне.</string>
     <string name="claim_now">Забрать сейчас</string>
     <string name="section_health">Состояние</string>
     <string name="health_last_check">Последняя проверка: %1$s</string>
     <string name="health_never_checked">Проверок ещё не было</string>
-    <string name="health_notifications_on">Уведомления включены.</string>
     <string name="health_notifications_off">Уведомления выключены: оповещения до вас не дойдут.</string>
     <string name="health_notifications_open">Открыть настройки уведомлений</string>
     <string name="health_passes_title">Проходы наблюдения</string>
@@ -510,13 +503,11 @@
     <string name="notif_watchdog_text">Нет проходов уже %1$s.</string>
     <string name="action_app_settings">Настройки приложения</string>
     <string name="set_watchdog">Предупреждать, если наблюдение остановится</string>
-    <string name="set_watchdog_hint">Перезапускает запоздавшую проверку и предупреждает, если этого мало.</string>
     <string name="health_watch_stalled">Наблюдение не работало %1$s (ожидалось каждые %2$d ч).</string>
     <string name="all_sources_down">Ни один источник не ответил: проверьте соединение. Ничего не изменено.</string>
     <string name="set_charge">Зарядка</string>
     <string name="charge_preferred">По возможности при зарядке (не дольше 24 ч)</string>
     <string name="charge_any">Неважно</string>
-    <string name="battery_exempt_yes">Исключено из оптимизации батареи.</string>
     <string name="battery_exempt_no">Не исключено: Android может задерживать наблюдение.</string>
     <string name="battery_exempt_open">Снять ограничения батареи с приложения</string>
     <string name="sentinel_cause_restricted">Android ограничивает батарею приложения: разрешите в его настройках.</string>
@@ -542,7 +533,6 @@
     <string name="notif_test_claim_off">Получение в фоне отключено в настройках.</string>
     <string name="notif_test_claimed">Забрано в фоне игр: %1$d.</string>
     <string name="set_wifi_only">Наблюдать только по Wi-Fi</string>
-    <string name="set_wifi_only_hint">Открытие приложения всё равно проверяет.</string>
     <string name="set_charging_only">Наблюдать только при зарядке</string>
     <string name="set_charging_only_hint">Проверки по времени всё равно проходят вовремя.</string>
     <string name="health_cost">Последние 24 ч: проходов — %1$d, работы — %2$s</string>
@@ -579,7 +569,6 @@
     <string name="restore_vault_failed">Неверная парольная фраза, либо это не копия этого приложения.</string>
     <string name="backup_vault_working">Выполняется…</string>
     <string name="auto_backup_enable">Копировать автоматически</string>
-    <string name="auto_backup_hint">Раз в день зашифрованная копия отправляется в выбранную вами папку.</string>
     <string name="auto_backup_on">Автокопирование: %1$s</string>
     <string name="auto_backup_last">Последняя: %1$s</string>
     <string name="auto_backup_never">Копий пока нет.</string>
@@ -590,16 +579,12 @@
     <string name="auto_backup_now">Сделать копию сейчас</string>
     <string name="auto_backup_off">Выключить</string>
     <string name="health_auto_backup_overdue">Автокопирование больше не работает. Последняя удачная: %1$s.</string>
-    <string name="health_sources_ok">Все источники отвечают.</string>
     <string name="health_sources_down">Источники с ошибкой: %1$s</string>
     <string name="health_no_claim">Пока ничего не забрано</string>
     <string name="health_last_claim">Последнее получение: %2$s (%1$s)</string>
     <string name="health_failure">Сбой %1$s: %2$s — %3$s</string>
     <string name="health_waiting">Ждут получения: %1$d</string>
-    <string name="update_silence_always">Следующее обновление: в этой версии Android всегда спрашивает (до Android 12).</string>
     <string name="update_silence_permission">Следующее обновление: сначала разрешите «Установку неизвестных приложений».</string>
-    <string name="update_silence_first">Следующее обновление: Android спросит один раз.</string>
-    <string name="update_silence_ok">Следующее обновление: подтверждение не ожидается (решает Android).</string>
     <string name="notif_update_confirm_title">Обновление готово</string>
     <string name="notif_update_confirm_text">Нажмите, чтобы установить новую версию.</string>
     <string name="set_tiles">Вид списка игр</string>
@@ -633,7 +618,7 @@
     <string name="notif_update_done">Обновлено до %1$s</string>
     <string name="notif_update_done_text">Приложение обновлено.</string>
     <string name="whats_new">Что нового?</string>
-    <string name="whats_new_text">• Новое название: ClaimMyGames.\n• То же приложение, те же игры, те же настройки.</string>
+    <string name="whats_new_text">• Настройки короче: нажмите на заголовок, чтобы открыть его.\n• Добыча: сначала ваши игры.</string>
     <string name="got_on">Забрано %1$s</string>
     <string name="got_by_pc_on">Забрано ПК %1$s</string>
     <string name="got_seen_on">Уже ваше, замечено %1$s</string>
@@ -657,7 +642,6 @@
     <string name="together_go">Сравнить</string>
     <string name="todo_title">Ваш ход</string>
     <string name="set_claim_mobile">Получать мобильные игры Epic (Android)</string>
-    <string name="set_claim_mobile_hint">Забирает и бесплатную версию для Android каждую неделю.</string>
     <string name="hub_stores">Магазины</string>
     <string name="hub_advanced">Дополнительно</string>
     <string name="update_section">Обновление</string>

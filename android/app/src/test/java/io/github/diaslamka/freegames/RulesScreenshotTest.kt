@@ -20,7 +20,8 @@ import io.github.diaslamka.freegames.model.Settings
 import io.github.diaslamka.freegames.model.Stores
 import io.github.diaslamka.freegames.ui.AdaptiveFrame
 import io.github.diaslamka.freegames.ui.GamesScreen
-import io.github.diaslamka.freegames.ui.TasteRulesGroup
+import io.github.diaslamka.freegames.ui.Group
+import io.github.diaslamka.freegames.ui.TasteRules
 import io.github.diaslamka.freegames.ui.theme.FreeGamesTheme
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -99,7 +100,7 @@ class RulesScreenshotTest {
     @Test
     @Config(qualifiers = "fr-rFR-w411dp-h1100dp-xxhdpi")
     fun reglage() = shoot("R-1-reglage", 3, dark = false) {
-        Column(Modifier.padding(14.dp)) { TasteRulesGroup(reglages, onSettings = {}) }
+        Column(Modifier.padding(14.dp)) { Group { TasteRules(reglages, onSettings = {}) } }
     }
 
     @Test
@@ -111,6 +112,6 @@ class RulesScreenshotTest {
     @Test
     @Config(qualifiers = "fr-rFR-w411dp-h1100dp-night-xxhdpi")
     fun reglageSombre() = shoot("R-3-reglage-sombre", 3, dark = true) {
-        Column(Modifier.padding(14.dp)) { TasteRulesGroup(reglages, onSettings = {}) }
+        Column(Modifier.padding(14.dp)) { Group { TasteRules(reglages, onSettings = {}) } }
     }
 }

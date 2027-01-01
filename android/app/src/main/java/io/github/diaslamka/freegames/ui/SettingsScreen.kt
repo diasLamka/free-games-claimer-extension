@@ -136,6 +136,8 @@ fun SettingsScreen(
        Avant, tout etait une longue liste de sections repliables : on cherchait un interrupteur en defilant. */
     val lost = Accounts.STORES.any { state.accounts[it]?.status == Accounts.LOGGED_OUT }
     var shown by rememberSaveable { mutableStateOf(open) }
+    // Une page de plusieurs rubriques les montre pliees (1.73.0) : « Avance » en empilait six ouvertes.
+    var unfolded by rememberSaveable { mutableStateOf(open) }
     BackHandler(enabled = shown.isNotEmpty()) { shown = emptyList() }
     val health = io.github.diaslamka.freegames.data.Health.overview(state, now)
     val connected = Accounts.STORES.count { state.accounts[it]?.status == Accounts.OK || state.accounts[it]?.status == Accounts.PRESENT }
@@ -181,17 +183,18 @@ fun SettingsScreen(
                     }
                     Toggle(Stores.label(Stores.EPIC), null, s.claimEpic) { v -> onSettings { it.copy(claimEpic = v) } }
                     // Les activer les montre aussi : sans la section, il n'y aurait rien a prendre.
-                    Toggle(stringResource(R.string.set_claim_mobile), stringResource(R.string.set_claim_mobile_hint), s.claimMobile) { v -> onSettings { it.copy(claimMobile = v, showMobile = it.showMobile || v) } }
-                    Toggle(stringResource(R.string.set_gog), stringResource(R.string.set_gog_hint), s.claimGog) { v ->
+                    Toggle(stringResource(R.string.set_claim_mobile), null, s.claimMobile) { v -> onSettings { it.copy(claimMobile = v, showMobile = it.showMobile || v) } }
+                    // Le risque se dit en entier dans la fenetre, au moment d'activer ; ensuite, une ligne le rappelle.
+                    Toggle(stringResource(R.string.set_gog), if (s.claimGog) stringResource(R.string.set_gog_hint) else null, s.claimGog) { v ->
                         if (v) gogWarning = true else onSettings { it.copy(claimGog = false) }
                     }
                     Toggle(stringResource(R.string.set_amazon), null, s.claimAmazon) { v -> onSettings { it.copy(claimAmazon = v) } }
-                    Toggle(stringResource(R.string.set_steam), stringResource(R.string.set_steam_hint), s.claimSteam) { v ->
+                    Toggle(stringResource(R.string.set_steam), if (s.claimSteam) stringResource(R.string.set_steam_hint) else null, s.claimSteam) { v ->
                         if (v) steamWarning = true else onSettings { it.copy(claimSteam = false) }
                     }
+                    // Les regles d'ecart Steam (1.50.0) : une note minimale, le contenu adulte, des etiquettes a eviter.
+                    Fold(stringResource(R.string.rules_title)) { TasteRules(s, onSettings) }
                 }
-                // Les regles d'ecart Steam (1.50.0) : une note minimale, le contenu adulte, des etiquettes a eviter.
-                TasteRulesGroup(s, onSettings)
                     },
         Entry(
             SECTION_WATCH, stringResource(R.string.section_watch), Icons.Rounded.Autorenew,
@@ -203,35 +206,36 @@ fun SettingsScreen(
                     listOf(1, 3, 6, 12).map { it to stringResource(R.string.every_hours, it) },
                     s.checkHours,
                 ) { v -> onSettings { it.copy(checkHours = v) } }
-                Toggle(stringResource(R.string.set_wifi_only), stringResource(R.string.set_wifi_only_hint), s.wifiOnly) { v -> onSettings { it.copy(wifiOnly = v) } }
-                Choice(
-                    stringResource(R.string.set_charge),
-                    listOf(
-                        Charge.ONLY to stringResource(R.string.set_charging_only),
-                        Charge.PREFERRED to stringResource(R.string.charge_preferred),
-                        Charge.ANY to stringResource(R.string.charge_any),
-                    ),
-                    Charge.of(s),
-                    stacked = true,
-                ) { v -> onSettings { v.applyTo(it) } }
-                // Un passage a heure fixe n'attend jamais la charge : a dire a qui choisit de l'attendre.
-                if (Charge.of(s) != Charge.ANY) {
-                    Text(stringResource(R.string.set_charging_only_hint), style = MaterialTheme.typography.bodySmall, color = MutedInk)
-                }
-                BatteryExemption()
                 Choice(
                     stringResource(R.string.set_country),
                     Countries.ALL.map { it.code to it.label },
                     s.country,
                 ) { v -> onSettings { it.copy(country = v) } }
-                Toggle(stringResource(R.string.set_watchdog), stringResource(R.string.set_watchdog_hint), s.watchdog) { v -> onSettings { it.copy(watchdog = v) } }
                 Toggle(stringResource(R.string.set_last_chance), null, s.lastChance) { v ->
                     if (v) lastChanceInfo = true else onSettings { it.copy(lastChance = false) }
                 }
                 Box(Modifier.padding(top = 6.dp)) { BrutButton(stringResource(R.string.check_now), onCheckNow, primary = false) }
                 val roll by RollCall.state.collectAsStateWithLifecycle()
                 if (roll.active) Box(Modifier.padding(top = 10.dp).background(LocalBrut.current.base).border(3.dp, Color.Black).padding(top = 10.dp)) { RollCallPanel() }
-                ItadGroup(state)
+                Fold(stringResource(R.string.hub_advanced)) {
+                    Toggle(stringResource(R.string.set_wifi_only), null, s.wifiOnly) { v -> onSettings { it.copy(wifiOnly = v) } }
+                    Choice(
+                        stringResource(R.string.set_charge),
+                        listOf(
+                            Charge.ONLY to stringResource(R.string.set_charging_only),
+                            Charge.PREFERRED to stringResource(R.string.charge_preferred),
+                            Charge.ANY to stringResource(R.string.charge_any),
+                        ),
+                        Charge.of(s),
+                        stacked = true,
+                    ) { v -> onSettings { v.applyTo(it) } }
+                    // Un passage a heure fixe n'attend jamais la charge : a dire a qui choisit de l'attendre.
+                    if (Charge.of(s) != Charge.ANY) {
+                        Text(stringResource(R.string.set_charging_only_hint), style = MaterialTheme.typography.bodySmall, color = MutedInk)
+                    }
+                    Toggle(stringResource(R.string.set_watchdog), null, s.watchdog) { v -> onSettings { it.copy(watchdog = v) } }
+                }
+                Fold(stringResource(R.string.itad_title), openAtStart = state.itadRefusedAt != null) { ItadGroup(state) }
             }
         },
         Entry(
@@ -266,14 +270,16 @@ fun SettingsScreen(
                     Tiles.of(s.tiles),
                 ) { v -> onSettings { it.copy(tiles = v) } }
                 Toggle(stringResource(R.string.set_mobile), null, s.showMobile) { v -> onSettings { it.copy(showMobile = v) } }
-                Toggle(stringResource(R.string.set_fab), stringResource(R.string.set_fab_hint), s.showFab) { v -> onSettings { it.copy(showFab = v) } }
+                Toggle(stringResource(R.string.set_fab), null, s.showFab) { v -> onSettings { it.copy(showFab = v) } }
                 Toggle(stringResource(R.string.set_others), null, s.showOthers) { v -> onSettings { it.copy(showOthers = v) } }
                 Toggle(stringResource(R.string.set_dlc), null, s.showDlc) { v -> onSettings { it.copy(showDlc = v) } }
-                Toggle(stringResource(R.string.set_needs_base), null, s.showNeedsBase) { v -> onSettings { it.copy(showNeedsBase = v) } }
-                Toggle(stringResource(R.string.set_ratings), null, s.steamRatings) { v -> onSettings { it.copy(steamRatings = v) } }
-                Toggle(stringResource(R.string.set_tonight), null, s.tonight) { v -> onSettings { it.copy(tonight = v) } }
-                Toggle(stringResource(R.string.set_taste), null, s.taste) { v -> onSettings { it.copy(taste = v) } }
-                if (s.taste) Toggle(stringResource(R.string.set_taste_quiet), null, s.tasteQuiet) { v -> onSettings { it.copy(tasteQuiet = v) } }
+                Fold(stringResource(R.string.hub_advanced)) {
+                    Toggle(stringResource(R.string.set_needs_base), null, s.showNeedsBase) { v -> onSettings { it.copy(showNeedsBase = v) } }
+                    Toggle(stringResource(R.string.set_ratings), null, s.steamRatings) { v -> onSettings { it.copy(steamRatings = v) } }
+                    Toggle(stringResource(R.string.set_tonight), null, s.tonight) { v -> onSettings { it.copy(tonight = v) } }
+                    Toggle(stringResource(R.string.set_taste), null, s.taste) { v -> onSettings { it.copy(taste = v) } }
+                    if (s.taste) Toggle(stringResource(R.string.set_taste_quiet), null, s.tasteQuiet) { v -> onSettings { it.copy(tasteQuiet = v) } }
+                }
             }
         },
         Entry(
@@ -297,20 +303,20 @@ fun SettingsScreen(
                         BrutButton(stringResource(R.string.import_backup), onImport)
                         BrutButton(stringResource(R.string.export_backup), onExport, primary = false)
                     }
-                    Toggle(stringResource(R.string.set_keep_proofs), stringResource(R.string.set_keep_proofs_hint), s.keepProofs) { v -> onSettings { it.copy(keepProofs = v) } }
+                    Toggle(stringResource(R.string.set_keep_proofs), null, s.keepProofs) { v -> onSettings { it.copy(keepProofs = v) } }
                     val context = LocalContext.current
                     val scope = rememberCoroutineScope()
                     if (state.library.values.any { it.proof != null }) BrutButton(stringResource(R.string.rec_proofs_clear), { scope.launch(kotlinx.coroutines.Dispatchers.IO) { io.github.diaslamka.freegames.data.Proofs.forget(context) } }, primary = false)
                     state.importedAt?.let {
                         Text("> " + stringResource(R.string.imported_on, Fmt.date(it)), style = MaterialTheme.typography.bodySmall, color = Color.Black, modifier = Modifier.padding(top = 6.dp))
                     }
+                    AutoBackupBlock(s, now, onAutoEnable, onAutoNow, onAutoDisable)
                     // La sauvegarde complete et chiffree (1.28.0) : changer de telephone sans tout refaire.
-                    Text(stringResource(R.string.backup_vault_hint), style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A), modifier = Modifier.padding(top = 12.dp))
-                    Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Fold(stringResource(R.string.backup_vault_title)) {
+                        Text(stringResource(R.string.backup_vault_hint), style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A))
                         BrutButton(stringResource(R.string.backup_vault_export), onVaultExport)
                         BrutButton(stringResource(R.string.backup_vault_restore), onVaultRestore, primary = false)
                     }
-                    AutoBackupBlock(s, now, onAutoEnable, onAutoNow, onAutoDisable)
                     val clearName = stringResource(R.string.clear_sessions)
                     Text(
                         "✕ " + stringResource(R.string.clear_sessions).uppercase(),
@@ -325,14 +331,15 @@ fun SettingsScreen(
         ) {
                 Group {
                     Text(
-                        stringResource(R.string.about_line, BuildConfig.VERSION_NAME, BuildConfig.ENGINE_VERSION),
+                        stringResource(R.string.app_name) + " " + BuildConfig.VERSION_NAME,
                         style = MaterialTheme.typography.titleSmall, color = Color.Black,
                     )
-                    Text(stringResource(R.string.section_privacy).uppercase(), style = MaterialTheme.typography.labelLarge, color = Color.Black, modifier = Modifier.padding(top = 6.dp))
-                    listOf(R.string.privacy_1, R.string.privacy_2, R.string.privacy_3, R.string.privacy_4, R.string.privacy_5, R.string.privacy_6, R.string.privacy_7).forEach { id ->
-                        Text("> " + stringResource(id), style = MaterialTheme.typography.bodySmall, color = Color.Black)
-                    }
                     UpdateGroup(s, onSettings)
+                    Fold(stringResource(R.string.section_privacy)) {
+                        listOf(R.string.privacy_1, R.string.privacy_2, R.string.privacy_3, R.string.privacy_4, R.string.privacy_5, R.string.privacy_6, R.string.privacy_7).forEach { id ->
+                            Text("> " + stringResource(id), style = MaterialTheme.typography.bodySmall, color = Color.Black)
+                        }
+                    }
                     if (Support.URL.isNotEmpty()) {
                         val context = LocalContext.current
                         BrutButton(stringResource(R.string.support_link), {
@@ -376,7 +383,13 @@ fun SettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
-                items(hubs, key = { "hub:" + it.keys.first() }) { h -> HubRow(h) { shown = h.keys } }
+                items(hubs, key = { "hub:" + it.keys.first() }) { h ->
+                    HubRow(h) {
+                        shown = h.keys
+                        // Ce qui demande un regard est deja ouvert, et les comptes aussi ; le reste attend qu'on le touche.
+                        unfolded = h.keys.filter { it == SECTION_ACCOUNTS || byKey[it]?.alert == true }
+                    }
+                }
             }
         } else {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -393,8 +406,9 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxSize(),
             ) {
                 page.forEach { e ->
-                    if (page.size > 1) item("h:" + e.key) { SectionHeader(e.title, e.badge) }
-                    item("b:" + e.key) { e.body() }
+                    val open = page.size == 1 || e.key in unfolded
+                    if (page.size > 1) item("h:" + e.key) { SectionHeader(e.title, e.badge, open, { unfolded = if (open) unfolded - e.key else unfolded + e.key }) }
+                    if (open) item("b:" + e.key) { e.body() }
                 }
             }
         }
@@ -476,15 +490,8 @@ private fun ItadGroup(state: AppState) {
     var hasKey by remember { mutableStateOf(ItadKey.present(context)) }
     var input by remember { mutableStateOf("") }
     var note by remember { mutableStateOf<Int?>(null) }
-    var open by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(false) }
 
-    Text(
-        (if (open) "▾ " else "▸ ") + stringResource(R.string.itad_title).uppercase(),
-        style = MaterialTheme.typography.labelLarge, color = Color.Black,
-        modifier = Modifier.padding(top = 8.dp).clickableNoRipple { open = !open },
-    )
-    if (!open) return
     Text(stringResource(R.string.itad_hint), style = MaterialTheme.typography.bodySmall, color = Color.Black)
     if (hasKey) {
         Text(
@@ -547,7 +554,6 @@ private fun UpdateGroup(settings: Settings, onSettings: ((Settings) -> Settings)
     var tokenInput by remember { mutableStateOf("") }
     var hasToken by remember { mutableStateOf(UpdateToken.present(context)) }
     var tokenNote by remember { mutableStateOf<Int?>(null) }
-    var tokenOpen by remember { mutableStateOf(false) }
     var allowDialog by remember { mutableStateOf(false) }
 
     fun search() { scope.launch { UpdateRunner.search(context) } }
@@ -585,27 +591,16 @@ private fun UpdateGroup(settings: Settings, onSettings: ((Settings) -> Settings)
             else -> BrutButton(stringResource(R.string.update_check), { search() }, primary = false)
         }
     }
-    Toggle(stringResource(R.string.set_auto_update), stringResource(R.string.set_auto_update_hint), settings.autoUpdate) { v -> onSettings { it.copy(autoUpdate = v) } }
-    // Ce qu'Android fera de la prochaine mise a jour (1.26.0) : on le lit, on ne le promet pas.
-    Text(
-        stringResource(
-            when (Install.silence(context)) {
-                Install.Silence.ASKS_ALWAYS -> R.string.update_silence_always
-                Install.Silence.NEEDS_PERMISSION -> R.string.update_silence_permission
-                Install.Silence.FIRST_TIME -> R.string.update_silence_first
-                Install.Silence.SILENT -> R.string.update_silence_ok
-            },
-        ),
-        style = MaterialTheme.typography.bodySmall, color = Color.Black,
-    )
+    Toggle(stringResource(R.string.set_auto_update), null, settings.autoUpdate) { v -> onSettings { it.copy(autoUpdate = v) } }
+    // Seulement ce qui demande un geste (1.73.0) : le reste, Android le montre le moment venu.
+    if (settings.autoUpdate && Install.silence(context) == Install.Silence.NEEDS_PERMISSION) {
+        Text(stringResource(R.string.update_silence_permission), style = MaterialTheme.typography.bodySmall, color = Color.Black)
+    }
     Toggle(stringResource(R.string.set_notify_update), null, settings.notifyUpdate) { v -> onSettings { it.copy(notifyUpdate = v) } }
 
-    Text(
-        (if (tokenOpen) "▾ " else "▸ ") + stringResource(R.string.update_token_title).uppercase(),
-        style = MaterialTheme.typography.labelLarge, color = Color.Black,
-        modifier = Modifier.padding(top = 8.dp).clickableNoRipple { tokenOpen = !tokenOpen },
-    )
-    if (tokenOpen) {
+    // Le depot est public : le jeton ne se montre qu'a qui en a pose un, ou quand GitHub repond que rien n'est visible.
+    val hidden = (status as? AppUpdate.Status.Failed)?.reason == AppUpdate.Reason.PRIVATE
+    if (hasToken || hidden) Fold(stringResource(R.string.update_token_title)) {
         Text(stringResource(R.string.update_token_hint), style = MaterialTheme.typography.bodySmall, color = Color.Black)
         if (hasToken) {
             Text("> " + stringResource(R.string.update_token_saved), style = MaterialTheme.typography.bodySmall, color = Color.Black)
@@ -675,7 +670,6 @@ private fun RelayGroup(
                 if (r.peerAt != null) LocalBrut.current.accent else Color.White, Color.Black,
                 bordered = r.peerAt == null, maxLines = 3,
             )
-            Text("> " + stringResource(R.string.relay_paired_on, Fmt.date(r.pairedAt)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
             r.lastError?.let { Text("> " + stringResource(R.string.relay_error, it), style = MaterialTheme.typography.bodySmall, color = Color.Black) }
             Toggle(stringResource(R.string.relay_share), stringResource(R.string.relay_share_hint), r.share, onShare)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 6.dp)) {

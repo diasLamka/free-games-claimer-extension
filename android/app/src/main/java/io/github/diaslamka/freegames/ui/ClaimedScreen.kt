@@ -43,7 +43,7 @@ import io.github.diaslamka.freegames.ui.theme.LocalBrut
 
 /** Ce qui a ete recupere, par l'appli ou par l'extension, mois par mois. */
 @Composable
-fun ClaimedScreen(state: AppState, onOpen: (String) -> Unit, now: Long = System.currentTimeMillis(), tonight: TonightActions = TonightActions()) {
+fun ClaimedScreen(state: AppState, onOpen: (String) -> Unit, now: Long = System.currentTimeMillis(), tonight: TonightActions = TonightActions(), tonightOpen: Boolean? = null) {
     val b = LocalBrut.current
     val entries = state.library.values.sortedByDescending { it.ts ?: 0 }
     val groups = entries.groupBy { e -> e.ts?.let { Fmt.month(it) } ?: "—" }
@@ -79,7 +79,7 @@ fun ClaimedScreen(state: AppState, onOpen: (String) -> Unit, now: Long = System.
                 item("verified", span = full) { VerifiedLine(state) }
                 // Ce soir je joue a... (1.8.0) : un jeu de la pile, pour le temps qu'on a.
                 if (entries.isNotEmpty() || state.owned.isNotEmpty()) item("tonight", span = full) {
-                    TonightCard(state, now, tonight, onOpen)
+                    TonightCard(state, now, tonight, onOpen, tonightOpen)
                 }
                 if (entries.isEmpty()) item("empty", span = full) {
                     Text(stringResource(R.string.claimed_empty), style = MaterialTheme.typography.bodyMedium, color = b.ink)

@@ -66,7 +66,6 @@
     <string name="section_fab">Ücretsiz Fab varlıkları</string>
     <string name="section_others">Diğer mağazalar</string>
     <string name="mobile_hint">Epic Games Store uygulamasında</string>
-    <string name="fab_hint">fab.com\'da ekleyin</string>
     <string name="tab_recovery">Alma</string>
     <string name="rec_title">Alma merkezi</string>
     <string name="rec_status_busy">Alma sürüyor…</string>
@@ -135,7 +134,6 @@
     <string name="aut_settings">Ayarlar</string>
     <string name="rec_proofs_clear">Kanıtları sil</string>
     <string name="set_keep_proofs">Her almanın kanıtını sakla</string>
-    <string name="set_keep_proofs_hint">Yalnızca bu telefonda kalır.</string>
     <string name="first_check">İlk kontrol sürüyor…</string>
     <string name="nothing_free">Şu anda ücretsiz ve eşleşen bir şey yok.</string>
     <string name="checked_ago">Kontrol edildi: %1$s</string>
@@ -191,7 +189,6 @@
     <string name="set_notify_ending">Son gün hatırlat</string>
     <string name="set_mobile">Epic mobil oyunlarını göster</string>
     <string name="set_fab">Ücretsiz Fab varlıklarını göster</string>
-    <string name="set_fab_hint">3B modeller ve Unreal/Unity varlıkları.</string>
     <string name="set_dlc">DLC ve ekstraları göster</string>
     <string name="set_needs_base">Temel oyun gerektirenleri göster</string>
     <string name="set_others">Diğer mağazaları göster</string>
@@ -251,7 +248,6 @@
     <string name="codes_before">%1$s tarihinden önce kullan</string>
     <string name="notif_code_title">Bir kod seni bekliyor</string>
     <string name="notif_code_text">%1$s (%2$s): kullanmak için uygulamayı aç.</string>
-    <string name="about_line">Uygulama %1$s · eklentinin alma motoru v%2$s</string>
     <string name="set_gog">GOG (seçenek)</string>
     <string name="set_gog_hint">Varsayılan olarak kapalı: GOG koşulları bunu yasaklıyor</string>
     <string name="gog_warning_title">GOG\'da otomatik alınsın mı?</string>
@@ -343,8 +339,8 @@
     <string name="tonight_rating">Steam\'de %%%1$d olumlu</string>
     <string name="tonight_deck_verified">Steam Deck Doğrulandı</string>
     <string name="tonight_deck_playable">Steam Deck\'te oynanabilir</string>
-    <string name="set_tonight">“Bu akşam şunu oynuyorum…”: yığınınızdaki oyunların Steam sayfasını oku</string>
-    <string name="set_taste">Zevkiniz: oyunlarınıza benzeyen fırsatları fark et</string>
+    <string name="set_tonight">“Bu akşam şunu oynuyorum…”</string>
+    <string name="set_taste">Oyunlarınıza benzeyen fırsatları fark et</string>
     <string name="set_taste_quiet">Akıllı sessizlik</string>
     <string name="tag_for_you">Sizin için</string>
     <string name="notif_taste_line">Zevkinize yakın: %1$s.</string>
@@ -398,7 +394,6 @@
     <string name="relay_pair">Eşleştir</string>
     <string name="relay_heard">PC %1$s konuştu</string>
     <string name="relay_not_heard">Eşleşti, PC henüz konuşmadı</string>
-    <string name="relay_paired_on">%1$s tarihinde eşleşti</string>
     <string name="relay_error">Son sorun: %1$s</string>
     <string name="relay_sync">Şimdi eşitle</string>
     <string name="relay_synced">Aktarım okundu: PC\'den %1$d oyun.</string>
@@ -409,7 +404,7 @@
     <string name="relay_not_stored">Eşleştirme sırrı güvenle saklanamadı. Yeniden deneyin veya yeniden başlatın.</string>
     <string name="relay_scan_failed">Tarayıcı kullanılamıyor: kodu yapıştırın.</string>
     <string name="relay_share">İstekleri ve oyun işaretlerini bilgisayarla paylaş</string>
-    <string name="relay_share_hint">Elle yazdığın istekler ve oyun işaretlerin telefon ile bilgisayar arasında uçtan uca şifreli olarak seninle gelir. Uzantıda da aç.</string>
+    <string name="relay_share_hint">Uzantıda da aç.</string>
     <string name="section_about">Hakkında</string>
     <string name="section_privacy">Gizlilik</string>
     <string name="privacy_1">Mağaza oturumları bu telefonda kalır ve yalnızca kendi mağazasına gider.</string>
@@ -486,12 +481,10 @@
     <string name="update_banner">%1$s sürümü hazır</string>
     <string name="update_now">Şimdi güncelle</string>
     <string name="set_auto_update">Otomatik güncelleme</string>
-    <string name="set_auto_update_hint">Yeni sürümleri arka planda kendi kendine kurar.</string>
     <string name="claim_now">Şimdi al</string>
     <string name="section_health">Sağlık</string>
     <string name="health_last_check">Son kontrol: %1$s</string>
     <string name="health_never_checked">Henüz kontrol yok</string>
-    <string name="health_notifications_on">Bildirimler açık.</string>
     <string name="health_notifications_off">Bildirimler kapalı: uyarılar size ulaşamaz.</string>
     <string name="health_notifications_open">Bildirim ayarlarını aç</string>
     <string name="health_passes_title">İzleme geçişleri</string>
@@ -510,13 +503,11 @@
     <string name="notif_watchdog_text">%1$s boyunca geçiş yok.</string>
     <string name="action_app_settings">Uygulama ayarları</string>
     <string name="set_watchdog">İzleme durursa beni uyar</string>
-    <string name="set_watchdog_hint">Geciken kontrolü yeniden başlatır, yetmezse sizi uyarır.</string>
     <string name="health_watch_stalled">İzleme %1$s boyunca çalışmadı (her %2$d saatte bir bekleniyordu).</string>
     <string name="all_sources_down">Hiçbir kaynak yanıt vermedi: bağlantıyı kontrol edin. Hiçbir şey değişmedi.</string>
     <string name="set_charge">Şarj</string>
     <string name="charge_preferred">Tercihen şarjdayken (en fazla 24 saat)</string>
     <string name="charge_any">Fark etmez</string>
-    <string name="battery_exempt_yes">Pil optimizasyonundan muaf.</string>
     <string name="battery_exempt_no">Muaf değil: Android izlemeyi geciktirebilir.</string>
     <string name="battery_exempt_open">Uygulamayı pil kısıtlamalarından muaf tut</string>
     <string name="sentinel_cause_restricted">Android uygulamanın pilini kısıtlıyor: ayarlarından izin ver.</string>
@@ -542,7 +533,6 @@
     <string name="notif_test_claim_off">Arka planda alma ayarlarda kapalı.</string>
     <string name="notif_test_claimed">Arka planda %1$d oyun alındı.</string>
     <string name="set_wifi_only">Yalnızca Wi-Fi\'de izle</string>
-    <string name="set_wifi_only_hint">Uygulamayı açmak yine de kontrol eder.</string>
     <string name="set_charging_only">Yalnızca şarj olurken izle</string>
     <string name="set_charging_only_hint">Saati belirlenmiş kontroller yine de zamanında çalışır.</string>
     <string name="health_cost">Son 24 sa: %1$d geçiş, %2$s çalışma</string>
@@ -579,7 +569,6 @@
     <string name="restore_vault_failed">Yanlış parola veya bu uygulamanın yedeği değil.</string>
     <string name="backup_vault_working">Çalışıyor…</string>
     <string name="auto_backup_enable">Otomatik yedekle</string>
-    <string name="auto_backup_hint">Günde bir kez, şifreli bir kopya seçtiğiniz klasöre gider.</string>
     <string name="auto_backup_on">Otomatik yedek: %1$s</string>
     <string name="auto_backup_last">Sonuncusu: %1$s</string>
     <string name="auto_backup_never">Henüz yedek yok.</string>
@@ -590,16 +579,12 @@
     <string name="auto_backup_now">Şimdi yedekle</string>
     <string name="auto_backup_off">Kapat</string>
     <string name="health_auto_backup_overdue">Otomatik yedek artık çalışmıyor. Son sağlam yedek: %1$s.</string>
-    <string name="health_sources_ok">Her kaynak yanıt veriyor.</string>
     <string name="health_sources_down">Hatalı kaynaklar: %1$s</string>
     <string name="health_no_claim">Henüz bir şey alınmadı</string>
     <string name="health_last_claim">Son alma: %2$s (%1$s)</string>
     <string name="health_failure">Başarısız %1$s: %2$s — %3$s</string>
     <string name="health_waiting">Alınmayı bekleyen: %1$d</string>
-    <string name="update_silence_always">Sonraki güncelleme: Android bu sürümde her zaman sorar (Android 12 öncesi).</string>
     <string name="update_silence_permission">Sonraki güncelleme: önce “Bilinmeyen uygulamaları yükle”ye izin verin.</string>
-    <string name="update_silence_first">Sonraki güncelleme: Android bir kez soracak.</string>
-    <string name="update_silence_ok">Sonraki güncelleme: onay beklenmiyor (Android karar verir).</string>
     <string name="notif_update_confirm_title">Güncelleme hazır</string>
     <string name="notif_update_confirm_text">Yeni sürümü yüklemek için dokunun.</string>
     <string name="set_tiles">Oyun düzeni</string>
@@ -633,7 +618,7 @@
     <string name="notif_update_done">%1$s sürümüne güncellendi</string>
     <string name="notif_update_done_text">Uygulama güncel.</string>
     <string name="whats_new">Neler yeni?</string>
-    <string name="whats_new_text">• Yeni ad: ClaimMyGames.\n• Aynı uygulama, aynı oyunlar, aynı ayarlar.</string>
+    <string name="whats_new_text">• Daha kısa ayarlar: açmak için bir başlığa dokunun.\n• Ganimet: oyunlarınız önce gelir.</string>
     <string name="got_on">Alındı: %1$s</string>
     <string name="got_by_pc_on">PC tarafından alındı: %1$s</string>
     <string name="got_seen_on">Zaten sizin, görüldü: %1$s</string>
@@ -657,7 +642,6 @@
     <string name="together_go">Karşılaştır</string>
     <string name="todo_title">Sıra sende</string>
     <string name="set_claim_mobile">Epic mobil oyunlarını al (Android)</string>
-    <string name="set_claim_mobile_hint">Haftalık ücretsiz Android sürümünü de alır.</string>
     <string name="hub_stores">Mağazalar</string>
     <string name="hub_advanced">Gelişmiş</string>
     <string name="update_section">Güncelleme</string>

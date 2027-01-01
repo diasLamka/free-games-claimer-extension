@@ -66,7 +66,6 @@
     <string name="section_fab">Asset Fab gratis</string>
     <string name="section_others">Altri negozi</string>
     <string name="mobile_hint">nell\'app Epic Games Store</string>
-    <string name="fab_hint">aggiungilo su fab.com</string>
     <string name="tab_recovery">Riscatto</string>
     <string name="rec_title">Centro riscatti</string>
     <string name="rec_status_busy">Riscatto in corso…</string>
@@ -135,7 +134,6 @@
     <string name="aut_settings">Impostazioni</string>
     <string name="rec_proofs_clear">Elimina le prove</string>
     <string name="set_keep_proofs">Conserva una prova di ogni riscatto</string>
-    <string name="set_keep_proofs_hint">Resta solo su questo telefono.</string>
     <string name="first_check">Primo controllo in corso…</string>
     <string name="nothing_free">Niente di gratuito adesso corrisponde.</string>
     <string name="checked_ago">Controllato %1$s</string>
@@ -191,7 +189,6 @@
     <string name="set_notify_ending">Ricorda l\'ultimo giorno</string>
     <string name="set_mobile">Mostra i giochi mobile di Epic</string>
     <string name="set_fab">Mostra gli asset Fab gratis</string>
-    <string name="set_fab_hint">Modelli 3D e asset Unreal/Unity.</string>
     <string name="set_dlc">Mostra DLC ed extra</string>
     <string name="set_needs_base">Mostra ciò che richiede il gioco base</string>
     <string name="set_others">Mostra gli altri negozi</string>
@@ -251,7 +248,6 @@
     <string name="codes_before">Da usare entro il %1$s</string>
     <string name="notif_code_title">Un codice ti aspetta</string>
     <string name="notif_code_text">%1$s (%2$s): apri l\'app per riscattarlo.</string>
-    <string name="about_line">App %1$s · motore di riscatto dell\'estensione v%2$s</string>
     <string name="set_gog">GOG (opzione)</string>
     <string name="set_gog_hint">Disattivato di default: le condizioni di GOG lo vietano</string>
     <string name="gog_warning_title">Riscattare su GOG automaticamente?</string>
@@ -343,8 +339,8 @@
     <string name="tonight_rating">%1$d %% positive su Steam</string>
     <string name="tonight_deck_verified">Verificato per Steam Deck</string>
     <string name="tonight_deck_playable">Giocabile su Steam Deck</string>
-    <string name="set_tonight">«Stasera gioco a…»: leggi la pagina Steam dei giochi della tua pila</string>
-    <string name="set_taste">I tuoi gusti: individua le offerte simili ai tuoi giochi</string>
+    <string name="set_tonight">«Stasera gioco a…»</string>
+    <string name="set_taste">Individua le offerte simili ai tuoi giochi</string>
     <string name="set_taste_quiet">Silenzio intelligente</string>
     <string name="tag_for_you">Per te</string>
     <string name="notif_taste_line">Vicino ai tuoi gusti: %1$s.</string>
@@ -398,7 +394,6 @@
     <string name="relay_pair">Abbina</string>
     <string name="relay_heard">Il PC ha parlato %1$s</string>
     <string name="relay_not_heard">Abbinato, il PC non ha ancora parlato</string>
-    <string name="relay_paired_on">Abbinato il %1$s</string>
     <string name="relay_error">Ultimo problema: %1$s</string>
     <string name="relay_sync">Sincronizza ora</string>
     <string name="relay_synced">Relay letto: %1$d gioco/i dal PC.</string>
@@ -409,7 +404,7 @@
     <string name="relay_not_stored">Impossibile salvare in sicurezza il segreto di abbinamento. Riprova o riavvia.</string>
     <string name="relay_scan_failed">Lo scanner non è disponibile: incolla il codice.</string>
     <string name="relay_share">Condividi desideri e segni dei giochi con il PC</string>
-    <string name="relay_share_hint">I tuoi desideri scritti a mano e i segni sui giochi ti seguono tra telefono e PC, cifrati end-to-end. Attivalo anche nell’estensione.</string>
+    <string name="relay_share_hint">Attivalo anche nell’estensione.</string>
     <string name="section_about">Informazioni</string>
     <string name="section_privacy">Privacy</string>
     <string name="privacy_1">Le sessioni dei negozi restano su questo telefono e vanno solo al loro negozio.</string>
@@ -486,12 +481,10 @@
     <string name="update_banner">Versione %1$s disponibile</string>
     <string name="update_now">Aggiorna ora</string>
     <string name="set_auto_update">Aggiornamento automatico</string>
-    <string name="set_auto_update_hint">Installa da solo le nuove versioni, in background.</string>
     <string name="claim_now">Riscatta ora</string>
     <string name="section_health">Salute</string>
     <string name="health_last_check">Ultimo controllo: %1$s</string>
     <string name="health_never_checked">Nessun controllo ancora</string>
-    <string name="health_notifications_on">Le notifiche sono attive.</string>
     <string name="health_notifications_off">Le notifiche sono disattivate: gli avvisi non possono raggiungerti.</string>
     <string name="health_notifications_open">Apri le impostazioni delle notifiche</string>
     <string name="health_passes_title">Passaggi di controllo</string>
@@ -510,13 +503,11 @@
     <string name="notif_watchdog_text">Nessun passaggio da %1$s.</string>
     <string name="action_app_settings">Impostazioni app</string>
     <string name="set_watchdog">Avvisami se il controllo si ferma</string>
-    <string name="set_watchdog_hint">Rilancia il controllo in ritardo e ti avvisa se non basta.</string>
     <string name="health_watch_stalled">Il controllo non gira da %1$s (previsto ogni %2$d h).</string>
     <string name="all_sources_down">Nessuna fonte ha risposto: controlla la connessione. Non è cambiato nulla.</string>
     <string name="set_charge">Ricarica</string>
     <string name="charge_preferred">Di preferenza in carica (24 h al massimo)</string>
     <string name="charge_any">Indifferente</string>
-    <string name="battery_exempt_yes">Esclusa dall’ottimizzazione della batteria.</string>
     <string name="battery_exempt_no">Non esclusa: Android può ritardare il controllo.</string>
     <string name="battery_exempt_open">Escludi l’app dai limiti della batteria</string>
     <string name="sentinel_cause_restricted">Android limita la batteria dell’app: consentila nelle sue impostazioni.</string>
@@ -542,7 +533,6 @@
     <string name="notif_test_claim_off">Il riscatto in background è disattivato nelle impostazioni.</string>
     <string name="notif_test_claimed">%1$d gioco/i riscattato/i in background.</string>
     <string name="set_wifi_only">Controlla solo con il Wi-Fi</string>
-    <string name="set_wifi_only_hint">Aprire l\'app controlla comunque.</string>
     <string name="set_charging_only">Controlla solo in carica</string>
     <string name="set_charging_only_hint">I controlli a orario fisso partono comunque in orario.</string>
     <string name="health_cost">Ultime 24 h: %1$d passaggio/i, %2$s di lavoro</string>
@@ -579,7 +569,6 @@
     <string name="restore_vault_failed">Passphrase sbagliata, o non è un backup di questa app.</string>
     <string name="backup_vault_working">In corso…</string>
     <string name="auto_backup_enable">Backup automatico</string>
-    <string name="auto_backup_hint">Una volta al giorno, una copia cifrata va in una cartella a tua scelta.</string>
     <string name="auto_backup_on">Backup automatico: %1$s</string>
     <string name="auto_backup_last">L\'ultimo: %1$s</string>
     <string name="auto_backup_never">Nessun backup ancora.</string>
@@ -590,16 +579,12 @@
     <string name="auto_backup_now">Esegui il backup ora</string>
     <string name="auto_backup_off">Disattiva</string>
     <string name="health_auto_backup_overdue">Il backup automatico non funziona più. Ultimo riuscito: %1$s.</string>
-    <string name="health_sources_ok">Ogni fonte risponde.</string>
     <string name="health_sources_down">Fonti in errore: %1$s</string>
     <string name="health_no_claim">Ancora nulla di riscattato</string>
     <string name="health_last_claim">Ultimo riscatto: %2$s (%1$s)</string>
     <string name="health_failure">Fallito %1$s: %2$s — %3$s</string>
     <string name="health_waiting">In attesa di riscatto: %1$d</string>
-    <string name="update_silence_always">Prossimo aggiornamento: Android chiede sempre conferma su questa versione (prima di Android 12).</string>
     <string name="update_silence_permission">Prossimo aggiornamento: consenti prima «Installa app sconosciute».</string>
-    <string name="update_silence_first">Prossimo aggiornamento: Android chiederà una volta.</string>
-    <string name="update_silence_ok">Prossimo aggiornamento: nessuna conferma prevista (decide Android).</string>
     <string name="notif_update_confirm_title">Aggiornamento pronto</string>
     <string name="notif_update_confirm_text">Tocca per installare la nuova versione.</string>
     <string name="set_tiles">Layout dei giochi</string>
@@ -633,7 +618,7 @@
     <string name="notif_update_done">Aggiornata alla %1$s</string>
     <string name="notif_update_done_text">L’app è aggiornata.</string>
     <string name="whats_new">Novità?</string>
-    <string name="whats_new_text">• Nuovo nome: ClaimMyGames.\n• Stessa app, stessi giochi, stesse impostazioni.</string>
+    <string name="whats_new_text">• Impostazioni più corte: tocca un titolo per aprirlo.\n• Bottino: i tuoi giochi vengono prima.</string>
     <string name="got_on">Riscattato il %1$s</string>
     <string name="got_by_pc_on">Riscattato dal PC il %1$s</string>
     <string name="got_seen_on">Già tuo, visto il %1$s</string>
@@ -657,7 +642,6 @@
     <string name="together_go">Confronta</string>
     <string name="todo_title">Tocca a te</string>
     <string name="set_claim_mobile">Riscatta i giochi mobile Epic (Android)</string>
-    <string name="set_claim_mobile_hint">Prende anche la versione Android gratis ogni settimana.</string>
     <string name="hub_stores">Negozi</string>
     <string name="hub_advanced">Avanzate</string>
     <string name="update_section">Aggiornamento</string>

@@ -80,5 +80,5 @@ class EveningScreenshotTest {
 
     @Test
     @Config(qualifiers = "fr-rFR-w411dp-h1100dp-night-xxhdpi")
-    fun soireeAgenda() = shoot("C-1-soiree-agenda", 1, dark = true) { ClaimedScreen(state, onOpen = {}, now = now) }
+    fun soireeAgenda() = shoot("C-1-soiree-agenda", 1, dark = true) { ClaimedScreen(state, onOpen = {}, now = now, tonightOpen = true) }
 }

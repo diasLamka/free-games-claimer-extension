@@ -73,9 +73,8 @@ internal fun skipText(o: Offer, s: AppState): String? {
 /** Reglages > Recuperation : la note minimale, le contenu adulte, l'IA generative declaree, les etiquettes a eviter. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TasteRulesGroup(s: Settings, onSettings: ((Settings) -> Settings) -> Unit) {
-    Group {
-        Text(stringResource(R.string.rules_title).uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, modifier = Modifier.semantics { heading() })
+fun TasteRules(s: Settings, onSettings: ((Settings) -> Settings) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.rules_hint), style = MaterialTheme.typography.bodySmall, color = Color(0xFF4A4A4A))
         Choice(
             stringResource(R.string.rules_min_score),

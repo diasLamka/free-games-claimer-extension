@@ -44,9 +44,8 @@ class HealthNotificationsTest {
     }
 
     @Test
-    fun allowedNotificationsSayItWithoutAButton() {
+    fun allowedNotificationsSayNothing() {
         compose.setContent { FreeGamesTheme(dark = false) { HealthGroup(AppState(), now, notificationsAllowed = true, onNotificationSettings = {}) } }
-        compose.onNodeWithText(str(R.string.health_notifications_on), substring = true).assertIsDisplayed()
         compose.onNodeWithText(str(R.string.health_notifications_off), ignoreCase = true).assertDoesNotExist()
         compose.onNodeWithText(str(R.string.health_notifications_open), ignoreCase = true).assertDoesNotExist()
     }

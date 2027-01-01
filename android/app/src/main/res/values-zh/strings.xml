@@ -66,7 +66,6 @@
     <string name="section_fab">免费 Fab 资源</string>
     <string name="section_others">其他商店</string>
     <string name="mobile_hint">在 Epic Games Store 应用中</string>
-    <string name="fab_hint">请在 fab.com 添加</string>
     <string name="tab_recovery">领取</string>
     <string name="rec_title">领取中心</string>
     <string name="rec_status_busy">正在领取…</string>
@@ -135,7 +134,6 @@
     <string name="aut_settings">设置</string>
     <string name="rec_proofs_clear">删除凭证</string>
     <string name="set_keep_proofs">保留每次领取的凭证</string>
-    <string name="set_keep_proofs_hint">仅保存在这部手机上。</string>
     <string name="first_check">正在进行首次检查…</string>
     <string name="nothing_free">目前没有匹配的免费内容。</string>
     <string name="checked_ago">已检查 %1$s</string>
@@ -191,7 +189,6 @@
     <string name="set_notify_ending">最后一天提醒</string>
     <string name="set_mobile">显示 Epic 手游</string>
     <string name="set_fab">显示免费 Fab 资源</string>
-    <string name="set_fab_hint">3D 模型以及 Unreal/Unity 资源。</string>
     <string name="set_dlc">显示 DLC 和附加内容</string>
     <string name="set_needs_base">显示需要基础游戏的内容</string>
     <string name="set_others">显示其他商店</string>
@@ -251,7 +248,6 @@
     <string name="codes_before">请在 %1$s 前使用</string>
     <string name="notif_code_title">有一个代码等你兑换</string>
     <string name="notif_code_text">%1$s（%2$s）：打开应用进行兑换。</string>
-    <string name="about_line">应用 %1$s · 扩展 v%2$s 的领取引擎</string>
     <string name="set_gog">GOG（选项）</string>
     <string name="set_gog_hint">默认关闭：GOG 的协议禁止这样做</string>
     <string name="gog_warning_title">在 GOG 上自动领取？</string>
@@ -343,8 +339,8 @@
     <string name="tonight_rating">Steam 上 %1$d %% 好评</string>
     <string name="tonight_deck_verified">Steam Deck 已验证</string>
     <string name="tonight_deck_playable">可在 Steam Deck 上游玩</string>
-    <string name="set_tonight">“今晚我玩……”：读取你游戏堆中游戏的 Steam 页面</string>
-    <string name="set_taste">你的口味：发现与你的游戏相似的优惠</string>
+    <string name="set_tonight">“今晚我玩……”</string>
+    <string name="set_taste">发现与你的游戏相似的优惠</string>
     <string name="set_taste_quiet">智能静音</string>
     <string name="tag_for_you">为你推荐</string>
     <string name="notif_taste_line">接近你的口味：%1$s。</string>
@@ -398,7 +394,6 @@
     <string name="relay_pair">配对</string>
     <string name="relay_heard">电脑 %1$s 有回应</string>
     <string name="relay_not_heard">已配对，电脑还没有回应</string>
-    <string name="relay_paired_on">配对于 %1$s</string>
     <string name="relay_error">最近的问题：%1$s</string>
     <string name="relay_sync">立即同步</string>
     <string name="relay_synced">中继已读取：来自电脑的游戏 %1$d 款。</string>
@@ -409,7 +404,7 @@
     <string name="relay_not_stored">无法安全保存配对密钥。请重试或重启。</string>
     <string name="relay_scan_failed">扫描器不可用：请改为粘贴代码。</string>
     <string name="relay_share">与电脑共享愿望和游戏标记</string>
-    <string name="relay_share_hint">你手动输入的愿望和游戏标记会在手机和电脑之间同步，端到端加密。请在扩展程序中也开启。</string>
+    <string name="relay_share_hint">请在扩展程序中也开启。</string>
     <string name="section_about">关于</string>
     <string name="section_privacy">隐私</string>
     <string name="privacy_1">商店会话留在这部手机上，只发送给各自的商店。</string>
@@ -486,12 +481,10 @@
     <string name="update_banner">有新版本 %1$s 可用</string>
     <string name="update_now">立即更新</string>
     <string name="set_auto_update">自动更新</string>
-    <string name="set_auto_update_hint">在后台自己安装新版本。</string>
     <string name="claim_now">立即领取</string>
     <string name="section_health">健康</string>
     <string name="health_last_check">上次检查：%1$s</string>
     <string name="health_never_checked">尚未检查</string>
-    <string name="health_notifications_on">通知已开启。</string>
     <string name="health_notifications_off">通知已关闭：提醒无法送达你。</string>
     <string name="health_notifications_open">打开通知设置</string>
     <string name="health_passes_title">监视轮次</string>
@@ -510,13 +503,11 @@
     <string name="notif_watchdog_text">%1$s 没有轮次了。</string>
     <string name="action_app_settings">应用设置</string>
     <string name="set_watchdog">监视停止时提醒我</string>
-    <string name="set_watchdog_hint">重新启动迟到的检查，若仍不行则提醒你。</string>
     <string name="health_watch_stalled">监视已有 %1$s 没有运行（预期每 %2$d 小时一次）。</string>
     <string name="all_sources_down">所有来源都没有响应：请检查网络连接。没有任何改动。</string>
     <string name="set_charge">充电</string>
     <string name="charge_preferred">尽量在充电时（最长 24 小时）</string>
     <string name="charge_any">不限</string>
-    <string name="battery_exempt_yes">已不受电池优化限制。</string>
     <string name="battery_exempt_no">未豁免：Android 可能会推迟监视。</string>
     <string name="battery_exempt_open">让应用不受电池限制</string>
     <string name="sentinel_cause_restricted">Android 限制了应用的耗电：请在应用设置中允许。</string>
@@ -542,7 +533,6 @@
     <string name="notif_test_claim_off">后台领取在设置中已关闭。</string>
     <string name="notif_test_claimed">已在后台领取 %1$d 款游戏。</string>
     <string name="set_wifi_only">仅在 Wi-Fi 下监视</string>
-    <string name="set_wifi_only_hint">打开应用时仍会检查。</string>
     <string name="set_charging_only">仅在充电时监视</string>
     <string name="set_charging_only_hint">定时的检查仍会按时运行。</string>
     <string name="health_cost">最近 24 小时：%1$d 个轮次，工作 %2$s</string>
@@ -579,7 +569,6 @@
     <string name="restore_vault_failed">口令错误，或不是此应用的备份。</string>
     <string name="backup_vault_working">处理中…</string>
     <string name="auto_backup_enable">自动备份</string>
-    <string name="auto_backup_hint">每天一次，把加密副本保存到你选择的文件夹。</string>
     <string name="auto_backup_on">自动备份：%1$s</string>
     <string name="auto_backup_last">上一次：%1$s</string>
     <string name="auto_backup_never">还没有备份。</string>
@@ -590,16 +579,12 @@
     <string name="auto_backup_now">立即备份</string>
     <string name="auto_backup_off">关闭</string>
     <string name="health_auto_backup_overdue">自动备份已不再工作。上一次成功：%1$s。</string>
-    <string name="health_sources_ok">所有来源都有响应。</string>
     <string name="health_sources_down">出错的来源：%1$s</string>
     <string name="health_no_claim">尚未领取任何游戏</string>
     <string name="health_last_claim">上次领取：%2$s（%1$s）</string>
     <string name="health_failure">失败 %1$s：%2$s — %3$s</string>
     <string name="health_waiting">等待领取：%1$d</string>
-    <string name="update_silence_always">下次更新：在此版本上 Android 总会询问（Android 12 之前）。</string>
     <string name="update_silence_permission">下次更新：请先允许“安装未知应用”。</string>
-    <string name="update_silence_first">下次更新：Android 会询问一次。</string>
-    <string name="update_silence_ok">下次更新：预计无需确认（由 Android 决定）。</string>
     <string name="notif_update_confirm_title">更新已就绪</string>
     <string name="notif_update_confirm_text">点按以安装新版本。</string>
     <string name="set_tiles">游戏布局</string>
@@ -633,7 +618,7 @@
     <string name="notif_update_done">已更新到 %1$s</string>
     <string name="notif_update_done_text">应用已是最新版本。</string>
     <string name="whats_new">有什么新内容？</string>
-    <string name="whats_new_text">• 新名称：ClaimMyGames。\n• 应用、游戏和设置都保持不变。</string>
+    <string name="whats_new_text">• 设置更简短：点按标题即可展开。\n• 战利品：你的游戏排在最前。</string>
     <string name="got_on">于 %1$s 领取</string>
     <string name="got_by_pc_on">电脑于 %1$s 领取</string>
     <string name="got_seen_on">已归你所有，%1$s 发现</string>
@@ -657,7 +642,6 @@
     <string name="together_go">比较</string>
     <string name="todo_title">待你处理</string>
     <string name="set_claim_mobile">领取 Epic 手机游戏（Android）</string>
-    <string name="set_claim_mobile_hint">同时领取每周免费的安卓版。</string>
     <string name="hub_stores">商店</string>
     <string name="hub_advanced">高级</string>
     <string name="update_section">更新</string>

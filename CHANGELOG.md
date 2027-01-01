@@ -4,6 +4,14 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.73.0 -- 2027-01-01
+
+- **Reglages plus courts** : « Avance » et « Magasins » s'ouvrent plies, une rubrique par ligne ; ce qui demande un regard est deja ouvert. Dans chaque rubrique, le rare est replie (Wi-Fi et charge, cle IsThereAnyDeal, regles Steam, sauvegarde chiffree, confidentialite, detail de la sante).
+- **Textes retires** : les phrases qui repetaient leur titre ou disaient que tout va bien. Les notifications coupees, un magasin en panne ou une batterie limitee se disent toujours.
+- **Butin** : « Ce soir je joue a... » est plie, tes jeux passent devant ; l'ouvrir se retient. « Sur Steam Deck » et « A plusieurs » sont des pastilles.
+- GOG et Steam : le risque se dit en entier au moment d'activer, puis en une ligne tant que c'est actif.
+- Le jeton GitHub ne se montre plus que s'il sert.
+
 ## Extension 2.159.1 -- 2027-01-01
 
 - **Le nom tient en entier** en haut du menu : « ClaimMyGames » y etait coupe en francais et dans quelques autres langues.

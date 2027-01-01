@@ -48,7 +48,6 @@ class AutoBackupUiTest {
     fun whenItIsOffTheSettingsOfferToTurnItOn() {
         var enabled = 0
         settings(AppState(), onEnable = { enabled++ })
-        compose.onNodeWithText(str(R.string.auto_backup_hint), substring = true, ignoreCase = true).assertExists()
         compose.onNodeWithText(str(R.string.auto_backup_enable), ignoreCase = true).performClick()
         assertEquals(1, enabled)
     }

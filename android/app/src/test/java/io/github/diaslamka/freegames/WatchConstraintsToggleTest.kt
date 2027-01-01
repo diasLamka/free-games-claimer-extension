@@ -36,17 +36,21 @@ class WatchConstraintsToggleTest {
     private val context: Context get() = ApplicationProvider.getApplicationContext()
     private fun str(id: Int) = context.getString(id)
 
-    private fun show(onSettings: ((Settings) -> Settings) -> Unit) = compose.setContent {
-        FreeGamesTheme(dark = false) {
-            SettingsScreen(AppState(), 1_790_000_000_000L, onLogin = {}, onSettings = onSettings, onImport = {}, onExport = {}, onClearSessions = {}, onCheckNow = {}, open = listOf(SECTION_WATCH))
+    /** Le Wi-Fi et la charge sont plies sous « Avance » depuis la 1.73.0. */
+    private fun show(onSettings: ((Settings) -> Settings) -> Unit) {
+        compose.setContent {
+            FreeGamesTheme(dark = false) {
+                SettingsScreen(AppState(), 1_790_000_000_000L, onLogin = {}, onSettings = onSettings, onImport = {}, onExport = {}, onClearSessions = {}, onCheckNow = {}, open = listOf(SECTION_WATCH))
+            }
         }
+        compose.onNodeWithText(str(R.string.hub_advanced), ignoreCase = true).performClick()
     }
 
-    /** L'interrupteur n'est pas la ligne : c'est la paire « ON / OFF » a sa droite, a la hauteur du titre et de son explication. */
-    private fun turnOn(title: Int, hint: Int) {
-        val top = compose.onNodeWithText(str(title), ignoreCase = true).fetchSemanticsNode().boundsInRoot.top
-        val bottom = compose.onNodeWithText(str(hint), ignoreCase = true).fetchSemanticsNode().boundsInRoot.bottom
-        val inRow = SemanticsMatcher("a la hauteur de la ligne") { node: SemanticsNode -> node.boundsInRoot.center.y in top..bottom }
+    /** L'interrupteur n'est pas la ligne : c'est la paire « ON / OFF » a sa droite, a la hauteur du titre. */
+    private fun turnOn(title: Int) {
+        val row = compose.onNodeWithText(str(title), ignoreCase = true).fetchSemanticsNode().boundsInRoot
+        // Au pixel pres, le titre et la paire ont le meme milieu ; une marge d'une demi-ligne suffit.
+        val inRow = SemanticsMatcher("a la hauteur de la ligne") { node: SemanticsNode -> node.boundsInRoot.center.y in (row.top - 20f)..(row.bottom + 20f) }
         compose.onAllNodes(hasText(str(R.string.toggle_on), ignoreCase = true) and inRow).onFirst().performClick()
     }
 
@@ -54,7 +58,7 @@ class WatchConstraintsToggleTest {
     fun theWatchCanBeLimitedToWifi() {
         var applied: Settings? = null
         show { change -> applied = change(Settings()) }
-        turnOn(R.string.set_wifi_only, R.string.set_wifi_only_hint)
+        turnOn(R.string.set_wifi_only)
         assertTrue(applied!!.wifiOnly)
         assertEquals(false, applied!!.chargingOnly)
     }

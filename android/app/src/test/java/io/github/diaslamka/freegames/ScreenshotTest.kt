@@ -8,6 +8,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import coil3.ImageLoader
@@ -149,7 +151,7 @@ class ScreenshotTest {
         }
     }
 
-    private fun shoot(name: String, accent: Accent = Accent.JAUNE, dark: Boolean = true, tabs: Int? = null, scrollTo: String? = null, content: @Composable () -> Unit) {
+    private fun shoot(name: String, accent: Accent = Accent.JAUNE, dark: Boolean = true, tabs: Int? = null, scrollTo: String? = null, touch: List<String> = emptyList(), content: @Composable () -> Unit) {
         compose.setContent {
             FreeGamesTheme(accent = accent, dark = dark) {
                 Column(Modifier.fillMaxSize().background(LocalBrut.current.base)) {
@@ -159,6 +161,8 @@ class ScreenshotTest {
             }
         }
         settle()
+        // Ce qui est plie s'ouvre comme au doigt, dans l'ordre.
+        touch.forEach { compose.onAllNodes(androidx.compose.ui.test.hasText(it, ignoreCase = true)).onLast().performClick(); settle(800) }
         if (scrollTo != null) {
             compose.onNode(androidx.compose.ui.test.hasScrollAction())
                 .performScrollToNode(androidx.compose.ui.test.hasText(scrollTo, substring = true, ignoreCase = true))
@@ -241,9 +245,37 @@ class ScreenshotTest {
     }
 
     @Test
-    fun reglagesConfidentialite() = shoot("C-reglages-confidentialite", Accent.JAUNE, dark = true, tabs = 3, scrollTo = "IsThereAnyDeal et n’est jamais") {
-        SettingsScreen(paired, now, onLogin = {}, onSettings = {}, onImport = {}, onExport = {}, onClearSessions = {}, onCheckNow = {}, open = TOUT_OUVERT)
+    @Config(qualifiers = "+h1400dp")
+    fun reglagesConfidentialite() = shoot("C-reglages-confidentialite", Accent.JAUNE, dark = true, tabs = 3, touch = listOf("Confidentialité")) {
+        SettingsScreen(paired, now, onLogin = {}, onSettings = {}, onImport = {}, onExport = {}, onClearSessions = {}, onCheckNow = {}, open = listOf(SECTION_ABOUT))
     }
+
+    /* 1.73.0 : les pages pliees, telles qu'on les ouvre, puis une rubrique depliee. */
+    private fun menu(name: String, vararg touch: String) = shoot(name, Accent.JAUNE, dark = true, tabs = 3, touch = touch.toList()) {
+        SettingsScreen(paired, now, onLogin = {}, onSettings = {}, onImport = {}, onExport = {}, onClearSessions = {}, onCheckNow = {})
+    }
+
+    @Test
+    fun pliAvance() = menu("F-1-avance", "Avancé")
+
+    @Test
+    fun pliVeille() = menu("F-2-veille", "Avancé", "// Veille")
+
+    @Test
+    fun pliMagasins() = menu("F-3-magasins", "Magasins")
+
+    @Test
+    @Config(qualifiers = "+h1400dp")
+    fun pliRecuperation() = menu("F-4-recuperation", "Magasins", "// Récupération")
+
+    @Test
+    fun pliAffichage() = menu("F-5-affichage", "Affichage")
+
+    @Test
+    fun pliSauvegarde() = menu("F-6-sauvegarde", "Avancé", "// Sauvegarde et données de l'extension")
+
+    @Test
+    fun pliSante() = menu("F-7-sante", "Santé")
 
     @Test
     fun claimPanel() = shoot("A-recuperation", Accent.JAUNE, dark = true) {

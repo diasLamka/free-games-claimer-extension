@@ -231,9 +231,9 @@ class AdaptiveScreenshotTest {
 
     @Test
     @Config(qualifiers = "fr-rFR-w411dp-h891dp-night-xxhdpi")
-    fun ceSoir() = shoot("D-11-ce-soir", 1, dark = true) { ClaimedScreen(soir, onOpen = {}, now = now) }
+    fun ceSoir() = shoot("D-11-ce-soir", 1, dark = true) { ClaimedScreen(soir, onOpen = {}, now = now, tonightOpen = true) }
 
     @Test
     @Config(qualifiers = "fr-rFR-w1280dp-h800dp-land-xhdpi")
-    fun ceSoirTablette() = shoot("D-12-ce-soir-tablette", 1, dark = false) { ClaimedScreen(soir, onOpen = {}, now = now) }
+    fun ceSoirTablette() = shoot("D-12-ce-soir-tablette", 1, dark = false) { ClaimedScreen(soir, onOpen = {}, now = now, tonightOpen = true) }
 }

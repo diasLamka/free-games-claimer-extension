@@ -66,7 +66,6 @@
     <string name="section_fab">Bezplatné zdroje Fab</string>
     <string name="section_others">Iné obchody</string>
     <string name="mobile_hint">v aplikácii Epic Games Store</string>
-    <string name="fab_hint">pridajte na fab.com</string>
     <string name="tab_recovery">Získať</string>
     <string name="rec_title">Centrum získavania</string>
     <string name="rec_status_busy">Prebieha získavanie…</string>
@@ -135,7 +134,6 @@
     <string name="aut_settings">Nastavenia</string>
     <string name="rec_proofs_clear">Odstrániť dôkazy</string>
     <string name="set_keep_proofs">Uchovávať dôkaz o každom získaní</string>
-    <string name="set_keep_proofs_hint">Uložená iba v tomto telefóne.</string>
     <string name="first_check">Prebieha prvá kontrola…</string>
     <string name="nothing_free">Momentálne nič zadarmo nezodpovedá.</string>
     <string name="checked_ago">Skontrolované %1$s</string>
@@ -191,7 +189,6 @@
     <string name="set_notify_ending">Pripomenúť v posledný deň</string>
     <string name="set_mobile">Zobrazovať mobilné hry Epic</string>
     <string name="set_fab">Zobrazovať bezplatné zdroje Fab</string>
-    <string name="set_fab_hint">3D modely a zdroje Unreal/Unity.</string>
     <string name="set_dlc">Zobrazovať DLC a doplnky</string>
     <string name="set_needs_base">Zobrazovať, čo vyžaduje základnú hru</string>
     <string name="set_others">Zobrazovať iné obchody</string>
@@ -251,7 +248,6 @@
     <string name="codes_before">Použi do %1$s</string>
     <string name="notif_code_title">Čaká na teba kód</string>
     <string name="notif_code_text">%1$s (%2$s): otvor aplikáciu a uplatni ho.</string>
-    <string name="about_line">Aplikácia %1$s · získavací engine rozšírenia v%2$s</string>
     <string name="set_gog">GOG (voliteľné)</string>
     <string name="set_gog_hint">Predvolene vypnuté: podmienky GOG to zakazujú</string>
     <string name="gog_warning_title">Získavať na GOG automaticky?</string>
@@ -343,8 +339,8 @@
     <string name="tonight_rating">%1$d %% pozitívnych na Steame</string>
     <string name="tonight_deck_verified">Overené pre Steam Deck</string>
     <string name="tonight_deck_playable">Hrateľné na Steam Deck</string>
-    <string name="set_tonight">„Dnes večer hrám…“: čítať stránku Steamu hier vo vašej hromade</string>
-    <string name="set_taste">Váš vkus: všímať si ponuky podobné vašim hrám</string>
+    <string name="set_tonight">„Dnes večer hrám…“</string>
+    <string name="set_taste">Všímať si ponuky podobné vašim hrám</string>
     <string name="set_taste_quiet">Múdre ticho</string>
     <string name="tag_for_you">Pre vás</string>
     <string name="notif_taste_line">Blízke vášmu vkusu: %1$s.</string>
@@ -398,7 +394,6 @@
     <string name="relay_pair">Spárovať</string>
     <string name="relay_heard">PC sa ozvalo %1$s</string>
     <string name="relay_not_heard">Spárované, PC sa ešte neozvalo</string>
-    <string name="relay_paired_on">Spárované %1$s</string>
     <string name="relay_error">Posledný problém: %1$s</string>
     <string name="relay_sync">Synchronizovať teraz</string>
     <string name="relay_synced">Prepojenie prečítané: hier z PC — %1$d.</string>
@@ -409,7 +404,7 @@
     <string name="relay_not_stored">Párovacie tajomstvo sa nepodarilo bezpečne uložiť. Skúste znova alebo reštartujte.</string>
     <string name="relay_scan_failed">Skener nie je dostupný: vložte kód.</string>
     <string name="relay_share">Zdieľať priania a značky hier s počítačom</string>
-    <string name="relay_share_hint">Vaše ručne zadané priania a značky hier vás sprevádzajú medzi telefónom a počítačom, s koncovým šifrovaním. Zapnite to aj v rozšírení.</string>
+    <string name="relay_share_hint">Zapnite to aj v rozšírení.</string>
     <string name="section_about">O aplikácii</string>
     <string name="section_privacy">Súkromie</string>
     <string name="privacy_1">Relácie obchodov zostávajú v tomto telefóne a odchádzajú len do svojho obchodu.</string>
@@ -486,12 +481,10 @@
     <string name="update_banner">K dispozícii je verzia %1$s</string>
     <string name="update_now">Aktualizovať teraz</string>
     <string name="set_auto_update">Automatická aktualizácia</string>
-    <string name="set_auto_update_hint">Inštaluje nové verzie samo, na pozadí.</string>
     <string name="claim_now">Získať teraz</string>
     <string name="section_health">Stav</string>
     <string name="health_last_check">Posledná kontrola: %1$s</string>
     <string name="health_never_checked">Zatiaľ žiadna kontrola</string>
-    <string name="health_notifications_on">Upozornenia sú zapnuté.</string>
     <string name="health_notifications_off">Upozornenia sú vypnuté: výstrahy sa k vám nedostanú.</string>
     <string name="health_notifications_open">Otvoriť nastavenia upozornení</string>
     <string name="health_passes_title">Kontrolné prechody</string>
@@ -510,13 +503,11 @@
     <string name="notif_watchdog_text">Žiadny prechod už %1$s.</string>
     <string name="action_app_settings">Nastavenia aplikácie</string>
     <string name="set_watchdog">Upozorniť, ak sa sledovanie zastaví</string>
-    <string name="set_watchdog_hint">Znova spustí oneskorenú kontrolu a upozorní vás, ak to nestačí.</string>
     <string name="health_watch_stalled">Sledovanie nebežalo %1$s (očakáva sa každých %2$d h).</string>
     <string name="all_sources_down">Žiadny zdroj neodpovedal: skontrolujte pripojenie. Nič sa nezmenilo.</string>
     <string name="set_charge">Nabíjanie</string>
     <string name="charge_preferred">Radšej počas nabíjania (najviac 24 h)</string>
     <string name="charge_any">Nezáleží</string>
-    <string name="battery_exempt_yes">Vyňatá z optimalizácie batérie.</string>
     <string name="battery_exempt_no">Nie je vyňatá: Android môže sledovanie zdržať.</string>
     <string name="battery_exempt_open">Vyňať aplikáciu z obmedzení batérie</string>
     <string name="sentinel_cause_restricted">Android obmedzuje batériu aplikácie: povoľte ju v jej nastaveniach.</string>
@@ -542,7 +533,6 @@
     <string name="notif_test_claim_off">Získavanie na pozadí je vypnuté v nastaveniach.</string>
     <string name="notif_test_claimed">Získané hry na pozadí: %1$d.</string>
     <string name="set_wifi_only">Sledovať len cez Wi-Fi</string>
-    <string name="set_wifi_only_hint">Otvorenie aplikácie aj tak skontroluje.</string>
     <string name="set_charging_only">Sledovať len počas nabíjania</string>
     <string name="set_charging_only_hint">Kontroly naplánované na čas bežia aj tak načas.</string>
     <string name="health_cost">Za 24 h: prechodov %1$d, práce %2$s</string>
@@ -579,7 +569,6 @@
     <string name="restore_vault_failed">Nesprávna prístupová fráza alebo nejde o zálohu z tejto aplikácie.</string>
     <string name="backup_vault_working">Pracujem…</string>
     <string name="auto_backup_enable">Zálohovať automaticky</string>
-    <string name="auto_backup_hint">Raz denne sa šifrovaná kópia uloží do vami zvoleného priečinka.</string>
     <string name="auto_backup_on">Automatická záloha: %1$s</string>
     <string name="auto_backup_last">Posledná: %1$s</string>
     <string name="auto_backup_never">Zatiaľ žiadna záloha.</string>
@@ -590,16 +579,12 @@
     <string name="auto_backup_now">Zálohovať teraz</string>
     <string name="auto_backup_off">Vypnúť</string>
     <string name="health_auto_backup_overdue">Automatická záloha už nefunguje. Posledná úspešná: %1$s.</string>
-    <string name="health_sources_ok">Všetky zdroje odpovedajú.</string>
     <string name="health_sources_down">Zdroje s chybou: %1$s</string>
     <string name="health_no_claim">Zatiaľ nič nezískané</string>
     <string name="health_last_claim">Posledné získanie: %2$s (%1$s)</string>
     <string name="health_failure">Zlyhanie %1$s: %2$s — %3$s</string>
     <string name="health_waiting">Čaká na získanie: %1$d</string>
-    <string name="update_silence_always">Ďalšia aktualizácia: Android na tejto verzii vždy žiada potvrdenie (pred Androidom 12).</string>
     <string name="update_silence_permission">Ďalšia aktualizácia: najprv povoľte „Inštalovať neznáme aplikácie“.</string>
-    <string name="update_silence_first">Ďalšia aktualizácia: Android sa opýta raz.</string>
-    <string name="update_silence_ok">Ďalšia aktualizácia: potvrdenie sa neočakáva (rozhoduje Android).</string>
     <string name="notif_update_confirm_title">Aktualizácia pripravená</string>
     <string name="notif_update_confirm_text">Ťuknutím nainštalujete novú verziu.</string>
     <string name="set_tiles">Rozloženie hier</string>
@@ -633,7 +618,7 @@
     <string name="notif_update_done">Aktualizované na %1$s</string>
     <string name="notif_update_done_text">Aplikácia je aktuálna.</string>
     <string name="whats_new">Čo je nové?</string>
-    <string name="whats_new_text">• Nový názov: ClaimMyGames.\n• Rovnaká aplikácia, rovnaké hry, rovnaké nastavenia.</string>
+    <string name="whats_new_text">• Kratšie nastavenia: ťuknite na nadpis a otvorí sa.\n• Korisť: najprv vaše hry.</string>
     <string name="got_on">Získané %1$s</string>
     <string name="got_by_pc_on">Získané počítačom %1$s</string>
     <string name="got_seen_on">Už vaša, videné %1$s</string>
@@ -657,7 +642,6 @@
     <string name="together_go">Porovnať</string>
     <string name="todo_title">Si na rade</string>
     <string name="set_claim_mobile">Získavať mobilné hry Epic (Android)</string>
-    <string name="set_claim_mobile_hint">Vezme aj týždennú bezplatnú verziu pre Android.</string>
     <string name="hub_stores">Obchody</string>
     <string name="hub_advanced">Pokročilé</string>
     <string name="update_section">Aktualizácia</string>

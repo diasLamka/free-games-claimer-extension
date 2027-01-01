@@ -71,7 +71,7 @@ data class TonightActions(
  * qu'on a, le Steam Deck, puis UN jeu, ses raisons et quatre gestes.
  */
 @Composable
-fun TonightCard(state: AppState, now: Long, actions: TonightActions, onOpen: (String) -> Unit) {
+fun TonightCard(state: AppState, now: Long, actions: TonightActions, onOpen: (String) -> Unit, openAtStart: Boolean? = null) {
     val b = LocalBrut.current
     val context = LocalContext.current
     val p = state.tonight
@@ -96,8 +96,11 @@ fun TonightCard(state: AppState, now: Long, actions: TonightActions, onOpen: (St
     }
 
     Column(Modifier.fillMaxWidth().padding(top = 6.dp)) {
-        SectionHeader(stringResource(R.string.tonight_title), pile.size.takeIf { it > 0 })
-        TogetherRow(state, now)
+        // Pliee tant qu'on ne l'a pas ouverte (1.73.0) : tes jeux passent devant. Le choix se retient d'une fois sur l'autre.
+        val ui = remember { context.getSharedPreferences("ui", android.content.Context.MODE_PRIVATE) }
+        var open by remember { mutableStateOf(openAtStart ?: ui.getBoolean("tonight", false)) }
+        SectionHeader(stringResource(R.string.tonight_title), pile.size.takeIf { it > 0 }, open, { open = !open; ui.edit().putBoolean("tonight", open).apply() })
+        if (!open) return@Column
         if (pile.isEmpty() && !playing) {
             Text(stringResource(R.string.tonight_empty), style = MaterialTheme.typography.bodyMedium, color = b.ink, modifier = Modifier.padding(top = 6.dp))
             return@Column
@@ -121,16 +124,12 @@ fun TonightCard(state: AppState, now: Long, actions: TonightActions, onOpen: (St
                         .padding(horizontal = 10.dp, vertical = 10.dp),
                 )
             }
+            // Deux filtres qui s'ajoutent au temps : des pastilles comme les autres, cochees quand elles comptent.
+            FilterChip(R.string.tonight_deck, p.deckOnly) { actions.onSettings(p.time, !p.deckOnly, p.coop) }
+            FilterChip(R.string.tonight_coop_only, p.coop) { actions.onSettings(p.time, p.deckOnly, !p.coop) }
         }
         if (p.time == Tonight.CALENDAR) EveningLine(state.evening, now, calendarOk)
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 10.dp, bottom = 12.dp)) {
-            Text(stringResource(R.string.tonight_deck), style = MaterialTheme.typography.bodyMedium, color = b.ink, modifier = Modifier.weight(1f))
-            BrutToggle(p.deckOnly) { actions.onSettings(p.time, it, p.coop) }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 12.dp)) {
-            Text(stringResource(R.string.tonight_coop_only), style = MaterialTheme.typography.bodyMedium, color = b.ink, modifier = Modifier.weight(1f))
-            BrutToggle(p.coop) { actions.onSettings(p.time, p.deckOnly, it) }
-        }
+        Spacer(Modifier.height(10.dp))
 
         when {
             playing -> {
@@ -177,7 +176,21 @@ fun TonightCard(state: AppState, now: Long, actions: TonightActions, onOpen: (St
                 }
             }
         }
+        TogetherRow(state, now)
     }
+}
+
+@Composable
+private fun FilterChip(label: Int, on: Boolean, onToggle: () -> Unit) {
+    val b = LocalBrut.current
+    Text(
+        (if (on) "✓ " else "") + stringResource(label).uppercase(),
+        style = MaterialTheme.typography.labelLarge, color = Color.Black, maxLines = 1,
+        modifier = Modifier.padding(end = 3.dp, bottom = 3.dp).heightIn(min = 40.dp)
+            .brutButton(if (on) b.accent else Color.White, shadow = if (b.dark) Color.White else Color.Black, offset = 3.dp, border = 2.dp, role = Role.Checkbox, onClick = onToggle)
+            .semantics { selected = on }
+            .padding(horizontal = 10.dp, vertical = 10.dp),
+    )
 }
 
 @Composable

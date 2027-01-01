@@ -66,7 +66,6 @@
     <string name="section_fab">Brezplačna sredstva Fab</string>
     <string name="section_others">Druge trgovine</string>
     <string name="mobile_hint">v aplikaciji Epic Games Store</string>
-    <string name="fab_hint">dodajte na fab.com</string>
     <string name="tab_recovery">Prevzem</string>
     <string name="rec_title">Središče za prevzem</string>
     <string name="rec_status_busy">Prevzemanje poteka…</string>
@@ -135,7 +134,6 @@
     <string name="aut_settings">Nastavitve</string>
     <string name="rec_proofs_clear">Izbriši dokaze</string>
     <string name="set_keep_proofs">Shrani dokaz o vsakem prevzemu</string>
-    <string name="set_keep_proofs_hint">Shranjen samo v tem telefonu.</string>
     <string name="first_check">Poteka prvo preverjanje…</string>
     <string name="nothing_free">Trenutno nobena brezplačna igra ne ustreza.</string>
     <string name="checked_ago">Preverjeno %1$s</string>
@@ -191,7 +189,6 @@
     <string name="set_notify_ending">Opomni zadnji dan</string>
     <string name="set_mobile">Prikaži mobilne igre Epic</string>
     <string name="set_fab">Prikaži brezplačna sredstva Fab</string>
-    <string name="set_fab_hint">3D-modeli in sredstva Unreal/Unity.</string>
     <string name="set_dlc">Prikaži DLC in dodatke</string>
     <string name="set_needs_base">Prikaži, kar zahteva osnovno igro</string>
     <string name="set_others">Prikaži druge trgovine</string>
@@ -251,7 +248,6 @@
     <string name="codes_before">Uporabi do %1$s</string>
     <string name="notif_code_title">Čaka te koda</string>
     <string name="notif_code_text">%1$s (%2$s): odpri aplikacijo in jo unovči.</string>
-    <string name="about_line">Aplikacija %1$s · prevzemni mehanizem razširitve v%2$s</string>
     <string name="set_gog">GOG (možnost)</string>
     <string name="set_gog_hint">Privzeto izklopljeno: pogoji GOG to prepovedujejo</string>
     <string name="gog_warning_title">Samodejno prevzemati na GOG?</string>
@@ -343,8 +339,8 @@
     <string name="tonight_rating">%1$d %% pozitivnih na Steamu</string>
     <string name="tonight_deck_verified">Preverjeno za Steam Deck</string>
     <string name="tonight_deck_playable">Igrljivo na Steam Deck</string>
-    <string name="set_tonight">»Nocoj igram…«: preberi stran Steam iger v vašem kupu</string>
-    <string name="set_taste">Vaš okus: opazi ponudbe, podobne vašim igram</string>
+    <string name="set_tonight">»Nocoj igram…«</string>
+    <string name="set_taste">Opazi ponudbe, podobne vašim igram</string>
     <string name="set_taste_quiet">Pametna tišina</string>
     <string name="tag_for_you">Za vas</string>
     <string name="notif_taste_line">Blizu vašemu okusu: %1$s.</string>
@@ -398,7 +394,6 @@
     <string name="relay_pair">Seznani</string>
     <string name="relay_heard">PC se je oglasil %1$s</string>
     <string name="relay_not_heard">Seznanjeno, PC se še ni oglasil</string>
-    <string name="relay_paired_on">Seznanjeno %1$s</string>
     <string name="relay_error">Zadnja težava: %1$s</string>
     <string name="relay_sync">Sinhroniziraj zdaj</string>
     <string name="relay_synced">Povezava prebrana: iger iz PC — %1$d.</string>
@@ -409,7 +404,7 @@
     <string name="relay_not_stored">Skrivnosti seznanitve ni bilo mogoče varno shraniti. Poskusite znova ali znova zaženite.</string>
     <string name="relay_scan_failed">Optični bralnik ni na voljo: prilepite kodo.</string>
     <string name="relay_share">Deli želje in oznake iger z računalnikom</string>
-    <string name="relay_share_hint">Vaše ročno vnesene želje in oznake iger vas spremljajo med telefonom in računalnikom, s šifriranjem od konca do konca. Vklopite to tudi v razširitvi.</string>
+    <string name="relay_share_hint">Vklopite to tudi v razširitvi.</string>
     <string name="section_about">O aplikaciji</string>
     <string name="section_privacy">Zasebnost</string>
     <string name="privacy_1">Seje trgovin ostanejo v tem telefonu in gredo samo v svojo trgovino.</string>
@@ -486,12 +481,10 @@
     <string name="update_banner">Na voljo je različica %1$s</string>
     <string name="update_now">Posodobi zdaj</string>
     <string name="set_auto_update">Samodejna posodobitev</string>
-    <string name="set_auto_update_hint">Nove različice namesti samodejno, v ozadju.</string>
     <string name="claim_now">Prevzemi zdaj</string>
     <string name="section_health">Stanje</string>
     <string name="health_last_check">Zadnje preverjanje: %1$s</string>
     <string name="health_never_checked">Še ni preverjanja</string>
-    <string name="health_notifications_on">Obvestila so vklopljena.</string>
     <string name="health_notifications_off">Obvestila so izklopljena: opozorila do vas ne pridejo.</string>
     <string name="health_notifications_open">Odpri nastavitve obvestil</string>
     <string name="health_passes_title">Kontrolni prehodi</string>
@@ -510,13 +503,11 @@
     <string name="notif_watchdog_text">Ni prehoda že %1$s.</string>
     <string name="action_app_settings">Nastavitve aplikacije</string>
     <string name="set_watchdog">Opozori me, če se spremljanje ustavi</string>
-    <string name="set_watchdog_hint">Znova zažene zapoznelo preverjanje in opozori vas, če to ne zadošča.</string>
     <string name="health_watch_stalled">Spremljanje ni delovalo %1$s (pričakovano vsakih %2$d h).</string>
     <string name="all_sources_down">Noben vir se ni odzval: preverite povezavo. Nič se ni spremenilo.</string>
     <string name="set_charge">Polnjenje</string>
     <string name="charge_preferred">Po možnosti med polnjenjem (največ 24 h)</string>
     <string name="charge_any">Vseeno</string>
-    <string name="battery_exempt_yes">Izvzeta iz optimizacije baterije.</string>
     <string name="battery_exempt_no">Ni izvzeta: Android lahko zakasni spremljanje.</string>
     <string name="battery_exempt_open">Izvzemi aplikacijo iz omejitev baterije</string>
     <string name="sentinel_cause_restricted">Android omejuje baterijo aplikacije: dovoli jo v nastavitvah.</string>
@@ -542,7 +533,6 @@
     <string name="notif_test_claim_off">Prevzemanje v ozadju je v nastavitvah izklopljeno.</string>
     <string name="notif_test_claimed">Iger prevzetih v ozadju: %1$d.</string>
     <string name="set_wifi_only">Spremljaj samo prek Wi-Fi</string>
-    <string name="set_wifi_only_hint">Odprtje aplikacije vseeno preveri.</string>
     <string name="set_charging_only">Spremljaj samo med polnjenjem</string>
     <string name="set_charging_only_hint">Preverjanja ob določeni uri vseeno tečejo pravočasno.</string>
     <string name="health_cost">Zadnjih 24 h: prehodov: %1$d, dela: %2$s</string>
@@ -579,7 +569,6 @@
     <string name="restore_vault_failed">Napačno geslo ali pa to ni kopija iz te aplikacije.</string>
     <string name="backup_vault_working">Delam …</string>
     <string name="auto_backup_enable">Samodejno varnostno kopiraj</string>
-    <string name="auto_backup_hint">Enkrat na dan se šifrirana kopija shrani v mapo, ki jo izberete.</string>
     <string name="auto_backup_on">Samodejna kopija: %1$s</string>
     <string name="auto_backup_last">Zadnja: %1$s</string>
     <string name="auto_backup_never">Še ni kopije.</string>
@@ -590,16 +579,12 @@
     <string name="auto_backup_now">Kopiraj zdaj</string>
     <string name="auto_backup_off">Izklopi</string>
     <string name="health_auto_backup_overdue">Samodejna kopija ne deluje več. Zadnja uspešna: %1$s.</string>
-    <string name="health_sources_ok">Vsi viri odgovarjajo.</string>
     <string name="health_sources_down">Viri z napako: %1$s</string>
     <string name="health_no_claim">Še nič prevzetega</string>
     <string name="health_last_claim">Zadnji prevzem: %2$s (%1$s)</string>
     <string name="health_failure">Neuspeh %1$s: %2$s — %3$s</string>
     <string name="health_waiting">Čaka na prevzem: %1$d</string>
-    <string name="update_silence_always">Naslednja posodobitev: Android na tej različici vedno vpraša (pred Androidom 12).</string>
     <string name="update_silence_permission">Naslednja posodobitev: najprej dovolite »Namestitev neznanih aplikacij«.</string>
-    <string name="update_silence_first">Naslednja posodobitev: Android bo vprašal enkrat.</string>
-    <string name="update_silence_ok">Naslednja posodobitev: potrditev ni pričakovana (odloča Android).</string>
     <string name="notif_update_confirm_title">Posodobitev pripravljena</string>
     <string name="notif_update_confirm_text">Tapnite za namestitev nove različice.</string>
     <string name="set_tiles">Postavitev iger</string>
@@ -633,7 +618,7 @@
     <string name="notif_update_done">Posodobljeno na %1$s</string>
     <string name="notif_update_done_text">Aplikacija je posodobljena.</string>
     <string name="whats_new">Kaj je novega?</string>
-    <string name="whats_new_text">• Novo ime: ClaimMyGames.\n• Ista aplikacija, iste igre, iste nastavitve.</string>
+    <string name="whats_new_text">• Krajše nastavitve: tapnite naslov, da ga odprete.\n• Plen: najprej vaše igre.</string>
     <string name="got_on">Prevzeto %1$s</string>
     <string name="got_by_pc_on">Prevzel računalnik %1$s</string>
     <string name="got_seen_on">Že vaša, opaženo %1$s</string>
@@ -657,7 +642,6 @@
     <string name="together_go">Primerjaj</string>
     <string name="todo_title">Na vrsti si</string>
     <string name="set_claim_mobile">Prevzemi mobilne igre Epic (Android)</string>
-    <string name="set_claim_mobile_hint">Vzame tudi tedensko brezplačno različico za Android.</string>
     <string name="hub_stores">Trgovine</string>
     <string name="hub_advanced">Napredno</string>
     <string name="update_section">Posodobitev</string>

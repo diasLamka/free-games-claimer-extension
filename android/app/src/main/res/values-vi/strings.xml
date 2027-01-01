@@ -66,7 +66,6 @@
     <string name="section_fab">Tài nguyên Fab miễn phí</string>
     <string name="section_others">Cửa hàng khác</string>
     <string name="mobile_hint">trong ứng dụng Epic Games Store</string>
-    <string name="fab_hint">thêm trên fab.com</string>
     <string name="tab_recovery">Nhận</string>
     <string name="rec_title">Trung tâm nhận</string>
     <string name="rec_status_busy">Đang nhận…</string>
@@ -135,7 +134,6 @@
     <string name="aut_settings">Cài đặt</string>
     <string name="rec_proofs_clear">Xóa bằng chứng</string>
     <string name="set_keep_proofs">Giữ bằng chứng cho mỗi lần nhận</string>
-    <string name="set_keep_proofs_hint">Chỉ lưu trên điện thoại này.</string>
     <string name="first_check">Đang kiểm tra lần đầu…</string>
     <string name="nothing_free">Hiện không có trò miễn phí nào phù hợp.</string>
     <string name="checked_ago">Đã kiểm tra %1$s</string>
@@ -191,7 +189,6 @@
     <string name="set_notify_ending">Nhắc vào ngày cuối</string>
     <string name="set_mobile">Hiện trò chơi di động của Epic</string>
     <string name="set_fab">Hiện tài nguyên Fab miễn phí</string>
-    <string name="set_fab_hint">Mô hình 3D và tài nguyên Unreal/Unity.</string>
     <string name="set_dlc">Hiện DLC và nội dung thêm</string>
     <string name="set_needs_base">Hiện những thứ cần trò chơi gốc</string>
     <string name="set_others">Hiện các cửa hàng khác</string>
@@ -251,7 +248,6 @@
     <string name="codes_before">Dùng trước %1$s</string>
     <string name="notif_code_title">Có một mã đang chờ bạn</string>
     <string name="notif_code_text">%1$s (%2$s): mở ứng dụng để đổi mã.</string>
-    <string name="about_line">Ứng dụng %1$s · bộ máy nhận của tiện ích v%2$s</string>
     <string name="set_gog">GOG (tùy chọn)</string>
     <string name="set_gog_hint">Tắt theo mặc định: điều khoản của GOG cấm việc này</string>
     <string name="gog_warning_title">Tự động nhận trên GOG?</string>
@@ -343,8 +339,8 @@
     <string name="tonight_rating">%1$d %% tích cực trên Steam</string>
     <string name="tonight_deck_verified">Đã xác minh cho Steam Deck</string>
     <string name="tonight_deck_playable">Chơi được trên Steam Deck</string>
-    <string name="set_tonight">“Tối nay mình chơi…”: đọc trang Steam của các trò trong chồng game của bạn</string>
-    <string name="set_taste">Gu của bạn: nhận ra ưu đãi giống các trò của bạn</string>
+    <string name="set_tonight">“Tối nay mình chơi…”</string>
+    <string name="set_taste">Nhận ra ưu đãi giống các trò của bạn</string>
     <string name="set_taste_quiet">Im lặng thông minh</string>
     <string name="tag_for_you">Dành cho bạn</string>
     <string name="notif_taste_line">Gần với gu của bạn: %1$s.</string>
@@ -398,7 +394,6 @@
     <string name="relay_pair">Ghép đôi</string>
     <string name="relay_heard">PC liên lạc %1$s</string>
     <string name="relay_not_heard">Đã ghép đôi, PC chưa liên lạc lần nào</string>
-    <string name="relay_paired_on">Đã ghép đôi %1$s</string>
     <string name="relay_error">Sự cố gần nhất: %1$s</string>
     <string name="relay_sync">Đồng bộ ngay</string>
     <string name="relay_synced">Đã đọc kênh chuyển tiếp: %1$d trò chơi từ PC.</string>
@@ -409,7 +404,7 @@
     <string name="relay_not_stored">Không thể lưu bí mật ghép đôi một cách an toàn. Hãy thử lại hoặc khởi động lại.</string>
     <string name="relay_scan_failed">Trình quét không khả dụng: hãy dán mã.</string>
     <string name="relay_share">Chia sẻ mong muốn và dấu game với máy tính</string>
-    <string name="relay_share_hint">Mong muốn bạn tự nhập và dấu game đi theo bạn giữa điện thoại và máy tính, mã hóa đầu cuối. Hãy bật cả trong tiện ích mở rộng.</string>
+    <string name="relay_share_hint">Hãy bật cả trong tiện ích mở rộng.</string>
     <string name="section_about">Giới thiệu</string>
     <string name="section_privacy">Quyền riêng tư</string>
     <string name="privacy_1">Phiên đăng nhập cửa hàng ở lại trên điện thoại này và chỉ được gửi đến đúng cửa hàng của nó.</string>
@@ -486,12 +481,10 @@
     <string name="update_banner">Đã có phiên bản %1$s</string>
     <string name="update_now">Cập nhật ngay</string>
     <string name="set_auto_update">Tự động cập nhật</string>
-    <string name="set_auto_update_hint">Tự cài phiên bản mới, chạy nền.</string>
     <string name="claim_now">Nhận ngay</string>
     <string name="section_health">Tình trạng</string>
     <string name="health_last_check">Lần kiểm tra gần nhất: %1$s</string>
     <string name="health_never_checked">Chưa kiểm tra lần nào</string>
-    <string name="health_notifications_on">Thông báo đang bật.</string>
     <string name="health_notifications_off">Thông báo đang tắt: cảnh báo sẽ không đến được với bạn.</string>
     <string name="health_notifications_open">Mở cài đặt thông báo</string>
     <string name="health_passes_title">Các lượt kiểm tra giám sát</string>
@@ -510,13 +503,11 @@
     <string name="notif_watchdog_text">Không có lượt kiểm tra nào trong %1$s.</string>
     <string name="action_app_settings">Cài đặt ứng dụng</string>
     <string name="set_watchdog">Cảnh báo tôi nếu việc theo dõi dừng</string>
-    <string name="set_watchdog_hint">Chạy lại lần kiểm tra bị trễ, và báo cho bạn nếu vẫn không được.</string>
     <string name="health_watch_stalled">Việc theo dõi đã không chạy trong %1$s (dự kiến mỗi %2$d giờ).</string>
     <string name="all_sources_down">Không nguồn nào trả lời: hãy kiểm tra kết nối. Không có gì thay đổi.</string>
     <string name="set_charge">Sạc</string>
     <string name="charge_preferred">Ưu tiên khi đang sạc (tối đa 24 giờ)</string>
     <string name="charge_any">Lúc nào cũng được</string>
-    <string name="battery_exempt_yes">Đã được miễn tối ưu hóa pin.</string>
     <string name="battery_exempt_no">Chưa được miễn: Android có thể làm chậm việc theo dõi.</string>
     <string name="battery_exempt_open">Miễn giới hạn pin cho ứng dụng</string>
     <string name="sentinel_cause_restricted">Android đang hạn chế pin của ứng dụng: hãy cho phép trong cài đặt.</string>
@@ -542,7 +533,6 @@
     <string name="notif_test_claim_off">Tính năng nhận ở chế độ nền đang tắt trong cài đặt.</string>
     <string name="notif_test_claimed">Đã nhận %1$d trò chơi ở chế độ nền.</string>
     <string name="set_wifi_only">Chỉ theo dõi qua Wi-Fi</string>
-    <string name="set_wifi_only_hint">Mở ứng dụng vẫn kiểm tra như thường.</string>
     <string name="set_charging_only">Chỉ theo dõi khi đang sạc</string>
     <string name="set_charging_only_hint">Các lần kiểm tra theo giờ vẫn chạy đúng giờ.</string>
     <string name="health_cost">24 giờ qua: %1$d lượt, hoạt động %2$s</string>
@@ -579,7 +569,6 @@
     <string name="restore_vault_failed">Sai cụm mật khẩu, hoặc đây không phải bản sao lưu của ứng dụng này.</string>
     <string name="backup_vault_working">Đang xử lý…</string>
     <string name="auto_backup_enable">Tự động sao lưu</string>
-    <string name="auto_backup_hint">Mỗi ngày một lần, một bản sao được mã hóa sẽ được lưu vào thư mục bạn chọn.</string>
     <string name="auto_backup_on">Sao lưu tự động: %1$s</string>
     <string name="auto_backup_last">Lần gần nhất: %1$s</string>
     <string name="auto_backup_never">Chưa có bản sao lưu nào.</string>
@@ -590,16 +579,12 @@
     <string name="auto_backup_now">Sao lưu ngay</string>
     <string name="auto_backup_off">Tắt</string>
     <string name="health_auto_backup_overdue">Sao lưu tự động không còn hoạt động. Lần tốt gần nhất: %1$s.</string>
-    <string name="health_sources_ok">Mọi nguồn đều phản hồi.</string>
     <string name="health_sources_down">Nguồn bị lỗi: %1$s</string>
     <string name="health_no_claim">Chưa nhận gì cả</string>
     <string name="health_last_claim">Lần nhận gần nhất: %2$s (%1$s)</string>
     <string name="health_failure">Thất bại %1$s: %2$s — %3$s</string>
     <string name="health_waiting">Đang chờ nhận: %1$d</string>
-    <string name="update_silence_always">Lần cập nhật tới: trên phiên bản này, Android luôn hỏi (trước Android 12).</string>
     <string name="update_silence_permission">Lần cập nhật tới: trước hết hãy cho phép “Cài đặt ứng dụng không rõ nguồn gốc”.</string>
-    <string name="update_silence_first">Lần cập nhật tới: Android sẽ hỏi một lần.</string>
-    <string name="update_silence_ok">Lần cập nhật tới: không cần xác nhận (do Android quyết định).</string>
     <string name="notif_update_confirm_title">Bản cập nhật đã sẵn sàng</string>
     <string name="notif_update_confirm_text">Chạm để cài phiên bản mới.</string>
     <string name="set_tiles">Bố cục trò chơi</string>
@@ -633,7 +618,7 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Tên mới: ClaimMyGames.\n• Vẫn ứng dụng, trò chơi và cài đặt như cũ.</string>
+    <string name="whats_new_text">• Cài đặt ngắn hơn: chạm vào tiêu đề để mở.\n• Đã nhận: game của bạn lên đầu.</string>
     <string name="got_on">Đã nhận ngày %1$s</string>
     <string name="got_by_pc_on">PC đã nhận ngày %1$s</string>
     <string name="got_seen_on">Đã là của bạn, thấy ngày %1$s</string>
@@ -657,7 +642,6 @@
     <string name="together_go">So sánh</string>
     <string name="todo_title">Đến lượt bạn</string>
     <string name="set_claim_mobile">Nhận trò chơi di động Epic (Android)</string>
-    <string name="set_claim_mobile_hint">Nhận cả bản Android miễn phí hằng tuần.</string>
     <string name="hub_stores">Cửa hàng</string>
     <string name="hub_advanced">Nâng cao</string>
     <string name="update_section">Cập nhật</string>

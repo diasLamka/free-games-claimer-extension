@@ -66,7 +66,6 @@
     <string name="section_fab">Assets grátis da Fab</string>
     <string name="section_others">Outras lojas</string>
     <string name="mobile_hint">no app da Epic Games Store</string>
-    <string name="fab_hint">adicione em fab.com</string>
     <string name="tab_recovery">Resgate</string>
     <string name="rec_title">Central de resgates</string>
     <string name="rec_status_busy">Resgate em andamento…</string>
@@ -135,7 +134,6 @@
     <string name="aut_settings">Configurações</string>
     <string name="rec_proofs_clear">Apagar as provas</string>
     <string name="set_keep_proofs">Guardar uma prova de cada resgate</string>
-    <string name="set_keep_proofs_hint">Fica só neste celular.</string>
     <string name="first_check">Primeira verificação em andamento…</string>
     <string name="nothing_free">Nada grátis agora corresponde.</string>
     <string name="checked_ago">Verificado %1$s</string>
@@ -191,7 +189,6 @@
     <string name="set_notify_ending">Lembrar no último dia</string>
     <string name="set_mobile">Mostrar jogos mobile da Epic</string>
     <string name="set_fab">Mostrar assets grátis da Fab</string>
-    <string name="set_fab_hint">Modelos 3D e assets Unreal/Unity.</string>
     <string name="set_dlc">Mostrar DLC e extras</string>
     <string name="set_needs_base">Mostrar o que precisa do jogo base</string>
     <string name="set_others">Mostrar outras lojas</string>
@@ -251,7 +248,6 @@
     <string name="codes_before">Usar antes de %1$s</string>
     <string name="notif_code_title">Um código espera por você</string>
     <string name="notif_code_text">%1$s (%2$s): abra o app para resgatá-lo.</string>
-    <string name="about_line">App %1$s · motor de resgate da extensão v%2$s</string>
     <string name="set_gog">GOG (opção)</string>
     <string name="set_gog_hint">Desligado por padrão: os termos da GOG proíbem</string>
     <string name="gog_warning_title">Resgatar na GOG automaticamente?</string>
@@ -343,8 +339,8 @@
     <string name="tonight_rating">%1$d %% positivas na Steam</string>
     <string name="tonight_deck_verified">Verificado para Steam Deck</string>
     <string name="tonight_deck_playable">Jogável no Steam Deck</string>
-    <string name="set_tonight">“Hoje à noite vou jogar…”: ler a página da Steam dos jogos da sua pilha</string>
-    <string name="set_taste">Seu gosto: identifica ofertas parecidas com seus jogos</string>
+    <string name="set_tonight">“Hoje à noite vou jogar…”</string>
+    <string name="set_taste">Identifica ofertas parecidas com seus jogos</string>
     <string name="set_taste_quiet">Silêncio inteligente</string>
     <string name="tag_for_you">Para você</string>
     <string name="notif_taste_line">Perto do seu gosto: %1$s.</string>
@@ -398,7 +394,6 @@
     <string name="relay_pair">Parear</string>
     <string name="relay_heard">O PC falou %1$s</string>
     <string name="relay_not_heard">Pareado, o PC ainda não falou</string>
-    <string name="relay_paired_on">Pareado em %1$s</string>
     <string name="relay_error">Último problema: %1$s</string>
     <string name="relay_sync">Sincronizar agora</string>
     <string name="relay_synced">Relay lido: %1$d jogo(s) do PC.</string>
@@ -409,7 +404,7 @@
     <string name="relay_not_stored">Não foi possível guardar o segredo do pareamento com segurança. Tente de novo ou reinicie.</string>
     <string name="relay_scan_failed">O leitor não está disponível: cole o código.</string>
     <string name="relay_share">Compartilhar desejos e marcas de jogos com o PC</string>
-    <string name="relay_share_hint">Seus desejos digitados à mão e suas marcas de jogos acompanham você entre o celular e o PC, criptografados de ponta a ponta. Ative também na extensão.</string>
+    <string name="relay_share_hint">Ative também na extensão.</string>
     <string name="section_about">Sobre</string>
     <string name="section_privacy">Privacidade</string>
     <string name="privacy_1">As sessões das lojas ficam neste celular e só vão para a própria loja.</string>
@@ -486,12 +481,10 @@
     <string name="update_banner">Versão %1$s disponível</string>
     <string name="update_now">Atualizar agora</string>
     <string name="set_auto_update">Atualização automática</string>
-    <string name="set_auto_update_hint">Instala as novas versões sozinho, em segundo plano.</string>
     <string name="claim_now">Resgatar agora</string>
     <string name="section_health">Saúde</string>
     <string name="health_last_check">Última verificação: %1$s</string>
     <string name="health_never_checked">Nenhuma verificação ainda</string>
-    <string name="health_notifications_on">As notificações estão ativadas.</string>
     <string name="health_notifications_off">As notificações estão desativadas: os alertas não chegam até você.</string>
     <string name="health_notifications_open">Abrir as configurações de notificação</string>
     <string name="health_passes_title">Passagens de vigilância</string>
@@ -510,13 +503,11 @@
     <string name="notif_watchdog_text">Nenhuma passagem há %1$s.</string>
     <string name="action_app_settings">Configurações do app</string>
     <string name="set_watchdog">Avisar se a vigilância parar</string>
-    <string name="set_watchdog_hint">Relança a vigilância atrasada e avisa se não bastar.</string>
     <string name="health_watch_stalled">A vigilância não roda há %1$s (esperado a cada %2$d h).</string>
     <string name="all_sources_down">Nenhuma fonte respondeu: verifique a conexão. Nada mudou.</string>
     <string name="set_charge">Carregamento</string>
     <string name="charge_preferred">De preferência carregando (24 h no máximo)</string>
     <string name="charge_any">Tanto faz</string>
-    <string name="battery_exempt_yes">Isento da otimização de bateria.</string>
     <string name="battery_exempt_no">Não isento: o Android pode atrasar a vigilância.</string>
     <string name="battery_exempt_open">Isentar o app dos limites de bateria</string>
     <string name="sentinel_cause_restricted">O Android restringe a bateria do app: permita nas configurações dele.</string>
@@ -542,7 +533,6 @@
     <string name="notif_test_claim_off">O resgate em segundo plano está desligado nas configurações.</string>
     <string name="notif_test_claimed">%1$d jogo(s) resgatado(s) em segundo plano.</string>
     <string name="set_wifi_only">Vigiar só no Wi-Fi</string>
-    <string name="set_wifi_only_hint">Abrir o app verifica de qualquer jeito.</string>
     <string name="set_charging_only">Vigiar só carregando</string>
     <string name="set_charging_only_hint">As verificações com hora marcada rodam no horário mesmo assim.</string>
     <string name="health_cost">Últimas 24 h: %1$d passagem(ns), %2$s de trabalho</string>
@@ -579,7 +569,6 @@
     <string name="restore_vault_failed">Senha-frase errada, ou não é um backup deste app.</string>
     <string name="backup_vault_working">Trabalhando…</string>
     <string name="auto_backup_enable">Fazer backup automaticamente</string>
-    <string name="auto_backup_hint">Uma vez por dia, uma cópia criptografada vai para uma pasta que você escolhe.</string>
     <string name="auto_backup_on">Backup automático: %1$s</string>
     <string name="auto_backup_last">O último: %1$s</string>
     <string name="auto_backup_never">Nenhum backup ainda.</string>
@@ -590,16 +579,12 @@
     <string name="auto_backup_now">Fazer backup agora</string>
     <string name="auto_backup_off">Desligar</string>
     <string name="health_auto_backup_overdue">O backup automático não está mais funcionando. Último bom: %1$s.</string>
-    <string name="health_sources_ok">Todas as fontes respondem.</string>
     <string name="health_sources_down">Fontes com erro: %1$s</string>
     <string name="health_no_claim">Nada resgatado ainda</string>
     <string name="health_last_claim">Último resgate: %2$s (%1$s)</string>
     <string name="health_failure">Falhou %1$s: %2$s — %3$s</string>
     <string name="health_waiting">Aguardando resgate: %1$d</string>
-    <string name="update_silence_always">Próxima atualização: o Android sempre pergunta nesta versão (antes do Android 12).</string>
     <string name="update_silence_permission">Próxima atualização: permita antes “Instalar apps desconhecidos”.</string>
-    <string name="update_silence_first">Próxima atualização: o Android vai perguntar uma vez.</string>
-    <string name="update_silence_ok">Próxima atualização: nenhuma confirmação prevista (o Android decide).</string>
     <string name="notif_update_confirm_title">Atualização pronta</string>
     <string name="notif_update_confirm_text">Toque para instalar a nova versão.</string>
     <string name="set_tiles">Layout dos jogos</string>
@@ -633,7 +618,7 @@
     <string name="notif_update_done">Atualizado para %1$s</string>
     <string name="notif_update_done_text">O app está atualizado.</string>
     <string name="whats_new">O que há de novo?</string>
-    <string name="whats_new_text">• Novo nome: ClaimMyGames.\n• Mesmo app, mesmos jogos, mesmas configurações.</string>
+    <string name="whats_new_text">• Configurações mais curtas: toque em um título para abri-lo.\n• Butim: seus jogos vêm primeiro.</string>
     <string name="got_on">Resgatado em %1$s</string>
     <string name="got_by_pc_on">Resgatado pelo PC em %1$s</string>
     <string name="got_seen_on">Já é seu, visto em %1$s</string>
@@ -657,7 +642,6 @@
     <string name="together_go">Comparar</string>
     <string name="todo_title">Sua vez</string>
     <string name="set_claim_mobile">Resgatar jogos mobile da Epic (Android)</string>
-    <string name="set_claim_mobile_hint">Pega também a versão Android grátis da semana.</string>
     <string name="hub_stores">Lojas</string>
     <string name="hub_advanced">Avançado</string>
     <string name="update_section">Atualização</string>

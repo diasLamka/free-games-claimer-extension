@@ -67,7 +67,6 @@
     <string name="section_fab">Free Fab assets</string>
     <string name="section_others">Other stores</string>
     <string name="mobile_hint">in the Epic Games Store app</string>
-    <string name="fab_hint">add it on fab.com</string>
     <string name="tab_recovery">Claiming</string>
     <string name="rec_title">Claiming center</string>
     <string name="rec_status_busy">Claiming in progress…</string>
@@ -136,7 +135,6 @@
     <string name="aut_settings">Settings</string>
     <string name="rec_proofs_clear">Delete proofs</string>
     <string name="set_keep_proofs">Keep a proof of each claim</string>
-    <string name="set_keep_proofs_hint">Kept on this phone only.</string>
     <string name="first_check">First check in progress…</string>
     <string name="nothing_free">Nothing free right now matches.</string>
     <string name="checked_ago">Checked %1$s</string>
@@ -192,7 +190,6 @@
     <string name="set_notify_ending">Remind on the last day</string>
     <string name="set_mobile">Show Epic mobile games</string>
     <string name="set_fab">Show free Fab assets</string>
-    <string name="set_fab_hint">3D models and Unreal/Unity assets.</string>
     <string name="set_dlc">Show DLC and extras</string>
     <string name="set_needs_base">Show what needs the base game</string>
     <string name="set_others">Show other stores</string>
@@ -252,7 +249,6 @@
     <string name="codes_before">Redeem before %1$s</string>
     <string name="notif_code_title">A code is waiting for you</string>
     <string name="notif_code_text">%1$s (%2$s): open the app to redeem it.</string>
-    <string name="about_line">App %1$s · claiming engine of extension v%2$s</string>
     <string name="set_gog">GOG (option)</string>
     <string name="set_gog_hint">Off by default: GOG\'s agreement forbids it</string>
     <string name="gog_warning_title">Claim on GOG automatically?</string>
@@ -344,8 +340,8 @@
     <string name="tonight_rating">%1$d %% positive on Steam</string>
     <string name="tonight_deck_verified">Steam Deck Verified</string>
     <string name="tonight_deck_playable">Playable on Steam Deck</string>
-    <string name="set_tonight">“Tonight I\'m playing…”: read the Steam page of games in your pile</string>
-    <string name="set_taste">Your taste: spot offers that resemble your games</string>
+    <string name="set_tonight">“Tonight I\'m playing…”</string>
+    <string name="set_taste">Spot offers that resemble your games</string>
     <string name="set_taste_quiet">Smart quiet</string>
     <string name="tag_for_you">For you</string>
     <string name="notif_taste_line">Close to your taste: %1$s.</string>
@@ -399,7 +395,6 @@
     <string name="relay_pair">Pair</string>
     <string name="relay_heard">PC heard %1$s</string>
     <string name="relay_not_heard">Paired, the PC has not spoken yet</string>
-    <string name="relay_paired_on">Paired on %1$s</string>
     <string name="relay_error">Last issue: %1$s</string>
     <string name="relay_sync">Sync now</string>
     <string name="relay_synced">Relay read: %1$d game(s) from the PC.</string>
@@ -410,7 +405,7 @@
     <string name="relay_not_stored">Could not store the pairing secret safely. Try again or restart.</string>
     <string name="relay_scan_failed">The scanner is unavailable: paste the code instead.</string>
     <string name="relay_share">Share wishes and game marks with the PC</string>
-    <string name="relay_share_hint">Your hand-typed wishes and your game marks follow you between the phone and the PC, end-to-end encrypted. Turn it on in the extension too.</string>
+    <string name="relay_share_hint">Turn it on in the extension too.</string>
     <string name="section_about">About</string>
     <string name="section_privacy">Privacy</string>
     <string name="privacy_1">Store sessions stay on this phone and only go to their own store.</string>
@@ -487,12 +482,10 @@
     <string name="update_banner">Version %1$s available</string>
     <string name="update_now">Update now</string>
     <string name="set_auto_update">Automatic update</string>
-    <string name="set_auto_update_hint">Installs new versions by itself, in the background.</string>
     <string name="claim_now">Claim now</string>
     <string name="section_health">Health</string>
     <string name="health_last_check">Last check: %1$s</string>
     <string name="health_never_checked">No check yet</string>
-    <string name="health_notifications_on">Notifications are on.</string>
     <string name="health_notifications_off">Notifications are off: alerts cannot reach you.</string>
     <string name="health_notifications_open">Open notification settings</string>
     <string name="health_passes_title">Watch passes</string>
@@ -511,13 +504,11 @@
     <string name="notif_watchdog_text">No pass for %1$s.</string>
     <string name="action_app_settings">App settings</string>
     <string name="set_watchdog">Warn me if the watch stops</string>
-    <string name="set_watchdog_hint">Runs a late check again, and warns you if that does not work.</string>
     <string name="health_watch_stalled">The watch has not run for %1$s (expected every %2$d h).</string>
     <string name="all_sources_down">No source answered: check the connection. Nothing was changed.</string>
     <string name="set_charge">Charging</string>
     <string name="charge_preferred">Preferably while charging (24 h at most)</string>
     <string name="charge_any">Any time</string>
-    <string name="battery_exempt_yes">Exempt from battery optimisation.</string>
     <string name="battery_exempt_no">Not exempt: Android may delay the watch.</string>
     <string name="battery_exempt_open">Exempt the app from battery limits</string>
     <string name="sentinel_cause_restricted">Android restricts the app’s battery use: allow it in the app settings.</string>
@@ -543,7 +534,6 @@
     <string name="notif_test_claim_off">Background claiming is off in the settings.</string>
     <string name="notif_test_claimed">%1$d game(s) claimed in the background.</string>
     <string name="set_wifi_only">Watch on Wi-Fi only</string>
-    <string name="set_wifi_only_hint">Opening the app still checks.</string>
     <string name="set_charging_only">Watch only while charging</string>
     <string name="set_charging_only_hint">Checks set for a time still run on time.</string>
     <string name="health_cost">Last 24 h: %1$d pass(es), %2$s of work</string>
@@ -580,7 +570,6 @@
     <string name="restore_vault_failed">Wrong passphrase, or not a backup from this app.</string>
     <string name="backup_vault_working">Working…</string>
     <string name="auto_backup_enable">Back up automatically</string>
-    <string name="auto_backup_hint">Once a day, an encrypted copy goes to a folder you choose.</string>
     <string name="auto_backup_on">Automatic backup: %1$s</string>
     <string name="auto_backup_last">Last one: %1$s</string>
     <string name="auto_backup_never">No backup yet.</string>
@@ -591,16 +580,12 @@
     <string name="auto_backup_now">Back up now</string>
     <string name="auto_backup_off">Turn off</string>
     <string name="health_auto_backup_overdue">The automatic backup is no longer working. Last good one: %1$s.</string>
-    <string name="health_sources_ok">Every source answers.</string>
     <string name="health_sources_down">Sources in error: %1$s</string>
     <string name="health_no_claim">Nothing claimed yet</string>
     <string name="health_last_claim">Last claim: %2$s (%1$s)</string>
     <string name="health_failure">Failed %1$s: %2$s — %3$s</string>
     <string name="health_waiting">Waiting to be claimed: %1$d</string>
-    <string name="update_silence_always">Next update: Android always asks on this version (before Android 12).</string>
     <string name="update_silence_permission">Next update: allow “Install unknown apps” first.</string>
-    <string name="update_silence_first">Next update: Android will ask once.</string>
-    <string name="update_silence_ok">Next update: no confirmation expected (Android decides).</string>
     <string name="notif_update_confirm_title">Update ready</string>
     <string name="notif_update_confirm_text">Tap to install the new version.</string>
     <string name="set_tiles">Games layout</string>
@@ -634,7 +619,7 @@
     <string name="notif_update_done">Updated to %1$s</string>
     <string name="notif_update_done_text">The app is up to date.</string>
     <string name="whats_new">What’s new?</string>
-    <string name="whats_new_text">• New name: ClaimMyGames.\n• Same app, same games, same settings.</string>
+    <string name="whats_new_text">• Shorter settings: tap a title to open it.\n• Loot: your games come first.</string>
     <string name="got_on">Claimed on %1$s</string>
     <string name="got_by_pc_on">Claimed by the PC on %1$s</string>
     <string name="got_seen_on">Already yours, seen on %1$s</string>
@@ -658,7 +643,6 @@
     <string name="together_go">Compare</string>
     <string name="todo_title">Your move</string>
     <string name="set_claim_mobile">Claim Epic mobile games (Android)</string>
-    <string name="set_claim_mobile_hint">Also takes the free Android version each week.</string>
     <string name="hub_stores">Stores</string>
     <string name="hub_advanced">Advanced</string>
     <string name="update_section">Update</string>

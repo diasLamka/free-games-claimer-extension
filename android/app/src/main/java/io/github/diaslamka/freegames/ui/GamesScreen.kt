@@ -355,7 +355,7 @@ fun GamesScreen(
                 }
                 if (fab.isNotEmpty()) {
                     item("fab-h", span = full) { SectionHeader(stringResource(R.string.section_fab), fab.size, openFab, { openFab = !openFab }) }
-                    if (openFab) itemsIndexed(fab, key = { _, o -> "f:" + o.key }) { _, o -> CompactRow(o, now, stringResource(R.string.fab_hint), onOpen) }
+                    if (openFab) itemsIndexed(fab, key = { _, o -> "f:" + o.key }) { _, o -> CompactRow(o, now, "", onOpen) }
                 }
                 if (others.isNotEmpty()) {
                     item("oth-h", span = full) { SectionHeader(stringResource(R.string.section_others), others.size, openOthers, { openOthers = !openOthers }) }

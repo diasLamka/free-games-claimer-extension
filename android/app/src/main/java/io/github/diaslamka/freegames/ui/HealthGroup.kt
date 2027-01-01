@@ -1,9 +1,6 @@
 package io.github.diaslamka.freegames.ui
 
 import androidx.compose.ui.Alignment
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -61,9 +58,7 @@ fun HealthGroup(state: AppState, now: Long, notificationsAllowed: Boolean = true
     Group {
         // Notifications refusees : les alertes « derniere chance », l'aide du PC, les defis et les connexions disparaissent
         // sans un mot (Notifier.allowed). C'est ici qu'on le voit, avec le chemin pour y remedier.
-        if (notificationsAllowed) {
-            Text("> " + stringResource(R.string.health_notifications_on), style = MaterialTheme.typography.labelLarge, color = Color.Black)
-        } else {
+        if (!notificationsAllowed) {
             Notice(stringResource(R.string.health_notifications_off), b.accent) {
                 BrutButton(stringResource(R.string.health_notifications_open), onNotificationSettings)
             }
@@ -72,9 +67,9 @@ fun HealthGroup(state: AppState, now: Long, notificationsAllowed: Boolean = true
             "> " + (overview.lastCheck?.let { stringResource(R.string.health_last_check, Fmt.ago(context, it, now)) } ?: stringResource(R.string.health_never_checked)).uppercase(),
             style = MaterialTheme.typography.labelLarge, color = Color.Black,
         )
-        Text(
-            if (overview.sourcesDown.isEmpty()) stringResource(R.string.health_sources_ok)
-            else stringResource(R.string.health_sources_down, overview.sourcesDown.map { rollLabel(it) }.joinToString(", ")),
+        // Ce qui va bien ne se dit plus (1.73.0) : la page ne montre que ce qui demande un regard.
+        if (overview.sourcesDown.isNotEmpty()) Text(
+            stringResource(R.string.health_sources_down, overview.sourcesDown.map { rollLabel(it) }.joinToString(", ")),
             style = MaterialTheme.typography.bodySmall, color = Color.Black,
         )
         // La sentinelle (1.27.0) : la veille ne tourne plus -- Android la bride sans doute en arriere-plan.
@@ -98,8 +93,10 @@ fun HealthGroup(state: AppState, now: Long, notificationsAllowed: Boolean = true
         }
         BrutButton(stringResource(R.string.health_guide_open), { guideOpen = true }, primary = false)
         if (guideOpen) LimitsGuide(maker, manufacturer, onAppSettings, onBatterySettings) { guideOpen = false }
-        overview.lines.forEach { line ->
-            Box(Modifier.fillMaxWidth().height(2.dp).background(Color.Black))
+        // L'exemption de batterie, en un appui, tant qu'elle manque.
+        BatteryExemption()
+        Fold(stringResource(R.string.hub_stores), openAtStart = overview.lines.any { it.lastFailure != null }) { overview.lines.forEachIndexed { i, line ->
+            if (i > 0) Box(Modifier.fillMaxWidth().height(2.dp).background(Color.Black))
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     (if (line.store == Stores.AMAZON) stringResource(R.string.set_amazon) else Stores.label(line.store)).uppercase(),
@@ -132,21 +129,9 @@ fun HealthGroup(state: AppState, now: Long, notificationsAllowed: Boolean = true
                 }
                 if (line.waiting > 0) Text(stringResource(R.string.health_waiting, line.waiting), style = MaterialTheme.typography.bodySmall, color = Color.Black)
             }
-        }
-        // L'exemption de batterie, en un appui : en bas, pour ne pas repousser l'etat de la veille.
-        Box(Modifier.fillMaxWidth().height(2.dp).background(Color.Black))
-        BatteryExemption()
+        } }
         // Les derniers passages de la veille : la preuve qu'une passe de fond a tourne, et comment elle a fini.
-        Box(Modifier.fillMaxWidth().height(2.dp).background(Color.Black))
-        var details by rememberSaveable { mutableStateOf(false) }
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 40.dp).clickable { details = !details },
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(stringResource(R.string.health_passes_title).uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, modifier = Modifier.weight(1f))
-            Text(if (details) "\u2212" else "+", style = MaterialTheme.typography.titleMedium, color = Color.Black)
-        }
-        if (details) {
+        Fold(stringResource(R.string.health_passes_title)) {
         if (state.watchLog.isEmpty()) {
             Text(stringResource(R.string.health_passes_none), style = MaterialTheme.typography.bodySmall, color = Color.Black)
         } else {
@@ -232,11 +217,9 @@ fun BatteryExemption() {
         owner.lifecycle.addObserver(observer)
         onDispose { owner.lifecycle.removeObserver(observer) }
     }
-    Text(
-        "> " + stringResource(if (exempt) R.string.battery_exempt_yes else R.string.battery_exempt_no),
-        style = MaterialTheme.typography.bodySmall, color = Color.Black,
-    )
-    if (!exempt) BrutButton(stringResource(R.string.battery_exempt_open), { openBatterySettings(context) }, primary = false)
+    if (exempt) return
+    Text("> " + stringResource(R.string.battery_exempt_no), style = MaterialTheme.typography.bodySmall, color = Color.Black)
+    BrutButton(stringResource(R.string.battery_exempt_open), { openBatterySettings(context) }, primary = false)
 }
 
 /** L'ecran de l'economiseur de batterie. */

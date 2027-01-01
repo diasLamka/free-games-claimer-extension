@@ -73,7 +73,6 @@ fun AutoBackupBlock(settings: Settings, now: Long, onEnable: () -> Unit, onNow: 
     val folder = settings.backupFolder
     Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (folder == null) {
-            Text(stringResource(R.string.auto_backup_hint), style = MaterialTheme.typography.bodySmall, color = ink)
             BrutButton(stringResource(R.string.auto_backup_enable), onEnable, primary = false)
         } else {
             Text(

@@ -49,6 +49,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.progressBarRangeInfo
@@ -270,7 +272,7 @@ fun SectionHeader(title: String, count: Int?, open: Boolean? = null, onToggle: (
     val b = LocalBrut.current
     Row(
         modifier.fillMaxWidth().padding(top = 10.dp, bottom = 2.dp)
-            .then(if (onToggle != null) Modifier.heightIn(min = 48.dp).clickableNoRipple(onClick = onToggle) else Modifier),
+            .then(if (onToggle != null) Modifier.heightIn(min = 48.dp).clickableNoRipple(onClick = onToggle).folds(open == true, onToggle) else Modifier),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // Sur une ligne, quitte a rapetisser : « // BIENTOT GRATUIT SUR EP... » etait coupe sur un telephone de 360 dp (2026-12-18).
@@ -500,5 +502,30 @@ fun ReadableColumn(content: @Composable androidx.compose.foundation.layout.Colum
     Box(Modifier.fillMaxSize().background(b.base), contentAlignment = Alignment.TopCenter) {
         // La borne d'abord : remplir ensuite s'arrete a 760 dp.
         Column(Modifier.widthIn(max = 760.dp).fillMaxSize(), content = content)
+    }
+}
+
+/** Dit a un lecteur d'ecran qu'une ligne se deplie, et si elle l'est. */
+internal fun Modifier.folds(open: Boolean, onToggle: () -> Unit): Modifier = semantics {
+    if (open) collapse { onToggle(); true } else expand { onToggle(); true }
+}
+
+/**
+ * Une partie repliee dans un cadre (1.73.0) : un trait, un titre, un « + ». Ce qui ne sert pas tous les jours attend la,
+ * sans allonger la page. `openAtStart` : quand ce qu'elle contient demande un regard.
+ */
+@Composable
+internal fun Fold(title: String, openAtStart: Boolean = false, content: @Composable () -> Unit) {
+    var open by androidx.compose.runtime.saveable.rememberSaveable(title) { mutableStateOf(openAtStart) }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(Modifier.fillMaxWidth().height(2.dp).background(Color.Black))
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickableNoRipple { open = !open }.folds(open) { open = !open },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(title.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black, modifier = Modifier.weight(1f))
+            Text(if (open) "\u2212" else "+", style = MaterialTheme.typography.titleMedium, color = Color.Black, modifier = Modifier.padding(start = 10.dp))
+        }
+        if (open) content()
     }
 }

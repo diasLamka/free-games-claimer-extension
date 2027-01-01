@@ -66,7 +66,6 @@
     <string name="section_fab">أصول Fab المجانية</string>
     <string name="section_others">متاجر أخرى</string>
     <string name="mobile_hint">في تطبيق Epic Games Store</string>
-    <string name="fab_hint">أضفها على fab.com</string>
     <string name="tab_recovery">استلام</string>
     <string name="rec_title">مركز الاستلام</string>
     <string name="rec_status_busy">الاستلام جارٍ…</string>
@@ -135,7 +134,6 @@
     <string name="aut_settings">الإعدادات</string>
     <string name="rec_proofs_clear">حذف الأدلة</string>
     <string name="set_keep_proofs">احتفظ بدليل لكل استلام</string>
-    <string name="set_keep_proofs_hint">تبقى على هذا الهاتف فقط.</string>
     <string name="first_check">الفحص الأول جارٍ…</string>
     <string name="nothing_free">لا توجد حالياً لعبة مجانية مطابقة.</string>
     <string name="checked_ago">تم الفحص %1$s</string>
@@ -191,7 +189,6 @@
     <string name="set_notify_ending">تذكير في اليوم الأخير</string>
     <string name="set_mobile">عرض ألعاب Epic للهاتف</string>
     <string name="set_fab">عرض أصول Fab المجانية</string>
-    <string name="set_fab_hint">نماذج ثلاثية الأبعاد وأصول Unreal/Unity.</string>
     <string name="set_dlc">عرض DLC والإضافات</string>
     <string name="set_needs_base">عرض ما يتطلب اللعبة الأساسية</string>
     <string name="set_others">عرض المتاجر الأخرى</string>
@@ -251,7 +248,6 @@
     <string name="codes_before">استخدمه قبل %1$s</string>
     <string name="notif_code_title">رمز في انتظارك</string>
     <string name="notif_code_text">%1$s (%2$s): افتح التطبيق لاستبداله.</string>
-    <string name="about_line">التطبيق %1$s · محرك الاستلام من الإضافة v%2$s</string>
     <string name="set_gog">GOG (اختياري)</string>
     <string name="set_gog_hint">متوقف افتراضياً: شروط GOG تمنع ذلك</string>
     <string name="gog_warning_title">الاستلام على GOG تلقائياً؟</string>
@@ -343,8 +339,8 @@
     <string name="tonight_rating">%1$d %% إيجابية على Steam</string>
     <string name="tonight_deck_verified">موثّقة لـ Steam Deck</string>
     <string name="tonight_deck_playable">قابلة للعب على Steam Deck</string>
-    <string name="set_tonight">«الليلة ألعب…»: قراءة صفحة Steam للألعاب في كومتك</string>
-    <string name="set_taste">ذوقك: رصد العروض الشبيهة بألعابك</string>
+    <string name="set_tonight">«الليلة ألعب…»</string>
+    <string name="set_taste">رصد العروض الشبيهة بألعابك</string>
     <string name="set_taste_quiet">الهدوء الذكي</string>
     <string name="tag_for_you">لأجلك</string>
     <string name="notif_taste_line">قريبة من ذوقك: %1$s.</string>
@@ -398,7 +394,6 @@
     <string name="relay_pair">إقران</string>
     <string name="relay_heard">تواصل الحاسوب %1$s</string>
     <string name="relay_not_heard">تم الإقران، ولم يتواصل الحاسوب بعد</string>
-    <string name="relay_paired_on">تم الإقران %1$s</string>
     <string name="relay_error">آخر مشكلة: %1$s</string>
     <string name="relay_sync">مزامنة الآن</string>
     <string name="relay_synced">قُرئ الترحيل: %1$d لعبة من الحاسوب.</string>
@@ -409,7 +404,7 @@
     <string name="relay_not_stored">تعذّر حفظ سرّ الإقران بأمان. حاول مجدداً أو أعد التشغيل.</string>
     <string name="relay_scan_failed">الماسح غير متاح: الصق الرمز بدلاً من ذلك.</string>
     <string name="relay_share">شارك الأمنيات وعلامات الألعاب مع الحاسوب</string>
-    <string name="relay_share_hint">أمنياتك التي كتبتها بنفسك وعلامات ألعابك تتبعك بين الهاتف والحاسوب، بتشفير من طرف إلى طرف. فعّل هذا في الإضافة أيضاً.</string>
+    <string name="relay_share_hint">فعّل هذا في الإضافة أيضاً.</string>
     <string name="section_about">حول التطبيق</string>
     <string name="section_privacy">الخصوصية</string>
     <string name="privacy_1">تبقى جلسات المتاجر على هذا الهاتف ولا تذهب إلا إلى متجرها.</string>
@@ -486,12 +481,10 @@
     <string name="update_banner">الإصدار %1$s متاح</string>
     <string name="update_now">حدّث الآن</string>
     <string name="set_auto_update">التحديث التلقائي</string>
-    <string name="set_auto_update_hint">يثبّت الإصدارات الجديدة بنفسه، في الخلفية.</string>
     <string name="claim_now">استلم الآن</string>
     <string name="section_health">الحالة</string>
     <string name="health_last_check">آخر فحص: %1$s</string>
     <string name="health_never_checked">لا فحص بعد</string>
-    <string name="health_notifications_on">الإشعارات مفعّلة.</string>
     <string name="health_notifications_off">الإشعارات متوقفة: لن تصلك التنبيهات.</string>
     <string name="health_notifications_open">فتح إعدادات الإشعارات</string>
     <string name="health_passes_title">تمريرات المراقبة</string>
@@ -510,13 +503,11 @@
     <string name="notif_watchdog_text">لا تمريرة منذ %1$s.</string>
     <string name="action_app_settings">إعدادات التطبيق</string>
     <string name="set_watchdog">نبّهني إذا توقفت المراقبة</string>
-    <string name="set_watchdog_hint">يعيد تشغيل الفحص المتأخر، وينبّهك إن لم يكفِ ذلك.</string>
     <string name="health_watch_stalled">لم تعمل المراقبة منذ %1$s (المتوقع كل %2$d س).</string>
     <string name="all_sources_down">لم يستجب أي مصدر: تحقّق من الاتصال. لم يتغيّر شيء.</string>
     <string name="set_charge">الشحن</string>
     <string name="charge_preferred">يُفضَّل أثناء الشحن (24 ساعة كحد أقصى)</string>
     <string name="charge_any">في أي وقت</string>
-    <string name="battery_exempt_yes">مستثنى من تحسين البطارية.</string>
     <string name="battery_exempt_no">غير مستثنى: قد يؤخّر Android المراقبة.</string>
     <string name="battery_exempt_open">استثناء التطبيق من قيود البطارية</string>
     <string name="sentinel_cause_restricted">يقيّد Android بطارية التطبيق: اسمح له من إعداداته.</string>
@@ -542,7 +533,6 @@
     <string name="notif_test_claim_off">الاستلام في الخلفية متوقف في الإعدادات.</string>
     <string name="notif_test_claimed">الألعاب المستلمة في الخلفية: %1$d.</string>
     <string name="set_wifi_only">المراقبة عبر Wi-Fi فقط</string>
-    <string name="set_wifi_only_hint">فتح التطبيق يفحص على أي حال.</string>
     <string name="set_charging_only">المراقبة أثناء الشحن فقط</string>
     <string name="set_charging_only_hint">الفحوص المحددة بوقت تعمل في موعدها على أي حال.</string>
     <string name="health_cost">آخر 24 ساعة: %1$d تمريرة، العمل %2$s</string>
@@ -579,7 +569,6 @@
     <string name="restore_vault_failed">عبارة مرور خاطئة، أو أنها ليست نسخة من هذا التطبيق.</string>
     <string name="backup_vault_working">جارٍ العمل…</string>
     <string name="auto_backup_enable">نسخ احتياطي تلقائي</string>
-    <string name="auto_backup_hint">مرة في اليوم، تُحفظ نسخة مشفّرة في مجلد تختاره.</string>
     <string name="auto_backup_on">النسخ التلقائي: %1$s</string>
     <string name="auto_backup_last">آخر نسخة: %1$s</string>
     <string name="auto_backup_never">لا نسخة احتياطية بعد.</string>
@@ -590,16 +579,12 @@
     <string name="auto_backup_now">انسخ الآن</string>
     <string name="auto_backup_off">إيقاف</string>
     <string name="health_auto_backup_overdue">لم يعد النسخ التلقائي يعمل. آخر نسخة ناجحة: %1$s.</string>
-    <string name="health_sources_ok">كل المصادر تستجيب.</string>
     <string name="health_sources_down">مصادر بها خطأ: %1$s</string>
     <string name="health_no_claim">لم يُستلم شيء بعد</string>
     <string name="health_last_claim">آخر استلام: %2$s (%1$s)</string>
     <string name="health_failure">فشل %1$s: %2$s — %3$s</string>
     <string name="health_waiting">بانتظار الاستلام: %1$d</string>
-    <string name="update_silence_always">التحديث القادم: يسأل Android دائماً في هذا الإصدار (قبل Android 12).</string>
     <string name="update_silence_permission">التحديث القادم: اسمح أولاً بـ«تثبيت التطبيقات غير المعروفة».</string>
-    <string name="update_silence_first">التحديث القادم: سيسأل Android مرة واحدة.</string>
-    <string name="update_silence_ok">التحديث القادم: لا يُتوقع تأكيد (Android هو الذي يقرّر).</string>
     <string name="notif_update_confirm_title">التحديث جاهز</string>
     <string name="notif_update_confirm_text">المس لتثبيت الإصدار الجديد.</string>
     <string name="set_tiles">تخطيط الألعاب</string>
@@ -633,7 +618,7 @@
     <string name="notif_update_done">تم التحديث إلى %1$s</string>
     <string name="notif_update_done_text">التطبيق محدّث.</string>
     <string name="whats_new">ما الجديد؟</string>
-    <string name="whats_new_text">• الاسم الجديد: ClaimMyGames.\n• التطبيق نفسه والألعاب نفسها والإعدادات نفسها.</string>
+    <string name="whats_new_text">• إعدادات أقصر: المس عنواناً لفتحه.\n• الغنائم: ألعابك أولاً.</string>
     <string name="got_on">تم الاستلام في %1$s</string>
     <string name="got_by_pc_on">استلمها الحاسوب في %1$s</string>
     <string name="got_seen_on">لك بالفعل، شوهدت في %1$s</string>
@@ -657,7 +642,6 @@
     <string name="together_go">قارن</string>
     <string name="todo_title">دورك</string>
     <string name="set_claim_mobile">استلام ألعاب Epic للهاتف (Android)</string>
-    <string name="set_claim_mobile_hint">يستلم أيضًا نسخة Android المجانية كل أسبوع.</string>
     <string name="hub_stores">المتاجر</string>
     <string name="hub_advanced">متقدّم</string>
     <string name="update_section">تحديث</string>

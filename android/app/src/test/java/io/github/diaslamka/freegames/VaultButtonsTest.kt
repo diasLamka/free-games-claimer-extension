@@ -41,6 +41,7 @@ class VaultButtonsTest {
                 )
             }
         }
+        compose.onNodeWithText(str(R.string.backup_vault_title), ignoreCase = true).performClick()
         compose.onNodeWithText(str(R.string.backup_vault_hint), substring = true, ignoreCase = true).assertExists()
         compose.onNodeWithText(str(R.string.backup_vault_export), ignoreCase = true).performClick()
         compose.onNodeWithText(str(R.string.backup_vault_restore), ignoreCase = true).performClick()
