@@ -2355,7 +2355,7 @@
     "message": "Partager souhaits et marques avec l’autre appareil"
   },
   "relayShareHint": {
-    "message": "Vos souhaits saisis à la main et vos marques de jeu vous suivent entre le PC et le téléphone, chiffrés de bout en bout. À activer aussi dans l’appli."
+    "message": "À activer aussi dans l’appli."
   },
   "relayPair": {
     "message": "Associer mon téléphone"
@@ -3210,7 +3210,7 @@
     "message": "La hotte"
   },
   "hotteHint": {
-    "message": "Les codes en double deviennent un stock à offrir. Un code est un porteur : la hotte reste sur cet ordinateur, jamais dans une sauvegarde, une alerte ni le relais."
+    "message": "Les codes en double deviennent un stock à offrir."
   },
   "hotteEmpty": {
     "message": "La hotte est vide. Un code que vous ne comptez pas échanger se range ici avec « À offrir »."
@@ -3523,6 +3523,9 @@
   },
   "groupAdvanced": {
     "message": "Avancé"
+  },
+  "groupFilters": {
+    "message": "Filtres"
   },
   "pcsTitle": {
     "message": "Synchroniser mes ordinateurs"

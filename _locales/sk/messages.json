@@ -2355,7 +2355,7 @@
     "message": "Zdieľať priania a značky hier s druhým zariadením"
   },
   "relayShareHint": {
-    "message": "Vaše ručne zadané priania a značky hier vás sprevádzajú medzi počítačom a telefónom, s koncovým šifrovaním. Zapnite to aj v aplikácii."
+    "message": "Zapnite to aj v aplikácii."
   },
   "relayPair": {
     "message": "Spárovať môj telefón"
@@ -3210,7 +3210,7 @@
     "message": "Darčekové vrece"
   },
   "hotteHint": {
-    "message": "Duplicitné kódy sa stanú zásobou na rozdávanie. Kód funguje pre každého, kto ho má: vrece zostáva v tomto počítači a nikdy sa nedostane do zálohy, upozornenia ani prepojenia."
+    "message": "Duplicitné kódy sa stanú zásobou na rozdávanie."
   },
   "hotteEmpty": {
     "message": "Vrece je prázdne. Kód, ktorý neplánujete uplatniť, sa sem dostane cez „Darovať“."
@@ -3523,6 +3523,9 @@
   },
   "groupAdvanced": {
     "message": "Pokročilé"
+  },
+  "groupFilters": {
+    "message": "Filtre"
   },
   "pcsTitle": {
     "message": "Synchronizovať moje počítače"

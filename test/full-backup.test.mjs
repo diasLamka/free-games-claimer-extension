@@ -157,6 +157,6 @@ test('la restauration passe par le worker, et seulement depuis une page', () => 
   assert.match(js, /exportFromStorage\(await api\.storage\.local\.get\(EXPORT_KEYS\)/);
   assert.doesNotMatch(js, /setValue\(KEY_CODES, JSON\.stringify\(\[\.\.\.existing/, 'le popup n\'ecrit plus lui-meme');
   const html = lire('pages/popup.html');
-  assert.match(html, /data-i18n="backupHint"/);
+  assert.match(html, /<summary data-i18n-attr="title:backupHint"><h2 data-i18n="backup">/);
   assert.match(html, /<b data-i18n="shortcutsInPopup"><\/b> <span data-i18n="shortcutsBody"><\/span>/, 'l\'aide du clavier a rejoint les raccourcis');
 });

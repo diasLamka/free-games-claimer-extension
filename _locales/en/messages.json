@@ -2355,7 +2355,7 @@
     "message": "Share wishes and game marks with the other device"
   },
   "relayShareHint": {
-    "message": "Your hand-typed wishes and your game marks follow you between the PC and the phone, end-to-end encrypted. Turn it on in the app too."
+    "message": "Turn it on in the app too."
   },
   "relayPair": {
     "message": "Pair my phone"
@@ -3210,7 +3210,7 @@
     "message": "The gift sack"
   },
   "hotteHint": {
-    "message": "Duplicate codes become stock to give away. A code is a bearer token: the sack stays on this computer, never in a backup, an alert or the relay."
+    "message": "Duplicate codes become stock to give away."
   },
   "hotteEmpty": {
     "message": "The sack is empty. A code you do not plan to redeem goes here with “Give away”."
@@ -3523,6 +3523,9 @@
   },
   "groupAdvanced": {
     "message": "Advanced"
+  },
+  "groupFilters": {
+    "message": "Filters"
   },
   "pcsTitle": {
     "message": "Sync my computers"

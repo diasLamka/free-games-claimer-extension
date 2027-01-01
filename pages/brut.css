@@ -527,7 +527,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 .pcs-list { list-style: none; margin: 8px 0 0; padding: 0; }
 .pcs-list:empty { display: none; }
 .pcs-list li { padding: 3px 0; overflow-wrap: anywhere; }
-.pcs-sub { margin: 12px 0 4px; font-size: 12px; }
 
 /* ------------------------------------------------------------- survol
    Les pages d'origine eclaircissaient le texte au survol (--paper, --amber) :

@@ -2355,7 +2355,7 @@
     "message": "Deli želje in oznake iger z drugo napravo"
   },
   "relayShareHint": {
-    "message": "Vaše ročno vnesene želje in oznake iger vas spremljajo med računalnikom in telefonom, s šifriranjem od konca do konca. Vklopite to tudi v aplikaciji."
+    "message": "Vklopite to tudi v aplikaciji."
   },
   "relayPair": {
     "message": "Seznani moj telefon"
@@ -3210,7 +3210,7 @@
     "message": "Darilna vreča"
   },
   "hotteHint": {
-    "message": "Podvojene kode postanejo zaloga za podarjanje. Koda deluje za vsakogar, ki jo ima: vreča ostane v tem računalniku in nikoli ne pride v varnostno kopijo, obvestilo ali povezavo."
+    "message": "Podvojene kode postanejo zaloga za podarjanje."
   },
   "hotteEmpty": {
     "message": "Vreča je prazna. Koda, ki je ne nameravate unovčiti, pride sem prek »Podari«."
@@ -3523,6 +3523,9 @@
   },
   "groupAdvanced": {
     "message": "Napredno"
+  },
+  "groupFilters": {
+    "message": "Filtri"
   },
   "pcsTitle": {
     "message": "Sinhroniziraj moje računalnike"

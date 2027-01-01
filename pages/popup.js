@@ -4582,6 +4582,8 @@ function renderPcs(all) {
 function renderPcsFolder(folder, dev) {
   pcsEl('folder-forget').hidden = !folder;
   pcsEl('folder-allow').hidden = !(folder && folder.need);
+  // Le dossier est replie (2.160.0) : il s'ouvre de lui-meme quand le navigateur redemande l'accord.
+  if (folder && folder.need) pcsEl('folder').open = true;
   pcsEl('folder-state').textContent = !folder ? ''
     : folder.need ? t('pcsFolderNeed', folder.name)
       : t('pcsFolderOk', folder.name, folder.at ? since(folder.at) : '—');
@@ -5636,8 +5638,8 @@ document.getElementById('scan-close').addEventListener('click', () => { document
 /* --- boot */
 
 showTab('games');
-/* Pourquoi sauvegarder est ecrit dans le volet (data-i18n="backupHint",
-   2.74.0) : la ligne d'etat reste vide jusqu'au premier geste. Y reposer la
+/* Pourquoi sauvegarder est dit dans la bulle du titre (backupHint, 2.160.0) :
+   la ligne d'etat reste vide jusqu'au premier geste. Y reposer la
    meme phrase au demarrage l'affichait deux fois (corrige en 2.77.0). */
 fillCountries();
 // Le tableau de bord a la place : « Avance » y est ouvert.

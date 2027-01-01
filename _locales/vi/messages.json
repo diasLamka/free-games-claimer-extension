@@ -2355,7 +2355,7 @@
     "message": "Chia sẻ mong muốn và dấu game với thiết bị kia"
   },
   "relayShareHint": {
-    "message": "Mong muốn bạn tự nhập và dấu game đi theo bạn giữa máy tính và điện thoại, mã hóa đầu cuối. Hãy bật cả trong ứng dụng."
+    "message": "Hãy bật cả trong ứng dụng."
   },
   "relayPair": {
     "message": "Ghép nối điện thoại của tôi"
@@ -3210,7 +3210,7 @@
     "message": "Túi quà"
   },
   "hotteHint": {
-    "message": "Các mã trùng sẽ thành kho quà để tặng. Ai có mã đều dùng được: túi chỉ nằm trên máy tính này, không bao giờ nằm trong bản sao lưu, thông báo hay chuyển tiếp."
+    "message": "Các mã trùng sẽ thành kho quà để tặng."
   },
   "hotteEmpty": {
     "message": "Túi đang trống. Mã bạn không định đổi sẽ vào đây qua nút “Tặng”."
@@ -3523,6 +3523,9 @@
   },
   "groupAdvanced": {
     "message": "Nâng cao"
+  },
+  "groupFilters": {
+    "message": "Bộ lọc"
   },
   "pcsTitle": {
     "message": "Đồng bộ các máy tính của tôi"

@@ -2355,7 +2355,7 @@
     "message": "Compartir deseos y marcas de juego con el otro dispositivo"
   },
   "relayShareHint": {
-    "message": "Tus deseos escritos a mano y tus marcas de juego te acompañan entre la computadora y el celular, cifrados de extremo a extremo. Actívalo también en la app."
+    "message": "Actívalo también en la app."
   },
   "relayPair": {
     "message": "Vincular mi teléfono"
@@ -3210,7 +3210,7 @@
     "message": "El saco de regalos"
   },
   "hotteHint": {
-    "message": "Los códigos duplicados se convierten en un stock para regalar. Un código es un valor al portador: el saco se queda en esta computadora, nunca en una copia de seguridad, una alerta ni el relé."
+    "message": "Los códigos duplicados se convierten en un stock para regalar."
   },
   "hotteEmpty": {
     "message": "El saco está vacío. Un código que no piensa canjear se guarda aquí con « Regalar »."
@@ -3523,6 +3523,9 @@
   },
   "groupAdvanced": {
     "message": "Avanzado"
+  },
+  "groupFilters": {
+    "message": "Filtros"
   },
   "pcsTitle": {
     "message": "Sincronizar mis computadoras"

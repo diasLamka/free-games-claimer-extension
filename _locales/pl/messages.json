@@ -2355,7 +2355,7 @@
     "message": "Udostępniaj życzenia i oznaczenia gier drugiemu urządzeniu"
   },
   "relayShareHint": {
-    "message": "Twoje ręcznie wpisane życzenia i oznaczenia gier podążają za tobą między komputerem a telefonem, szyfrowane end-to-end. Włącz to także w aplikacji."
+    "message": "Włącz to także w aplikacji."
   },
   "relayPair": {
     "message": "Sparuj mój telefon"
@@ -3210,7 +3210,7 @@
     "message": "Worek prezentów"
   },
   "hotteHint": {
-    "message": "Zduplikowane kody stają się zapasem do rozdania. Kod jest dokumentem na okaziciela: worek zostaje na tym komputerze, nigdy w kopii zapasowej, alercie ani przekaźniku."
+    "message": "Zduplikowane kody stają się zapasem do rozdania."
   },
   "hotteEmpty": {
     "message": "Worek jest pusty. Kod, którego nie zamierzasz realizować, trafia tu przez „Podaruj”."
@@ -3523,6 +3523,9 @@
   },
   "groupAdvanced": {
     "message": "Zaawansowane"
+  },
+  "groupFilters": {
+    "message": "Filtry"
   },
   "pcsTitle": {
     "message": "Synchronizuj moje komputery"

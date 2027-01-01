@@ -4,6 +4,13 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.160.0 -- 2027-01-01
+
+- **Reglages plus courts**, comme dans l'appli : l'explication de chaque interrupteur passe dans sa bulle (au survol), et le rare est replie dans chaque rubrique (Steam, Filtres, Avance).
+- **Restent ecrits** : ce qui envoie des donnees, demande une permission ou garde un secret. Le risque GOG et Steam se dit en entier au moment d'activer, puis en une ligne tant que c'est actif.
+- Synchro et relais : la presentation ne se montre qu'avant d'associer ; comptes et dossier partage sont replies.
+- Corrige : la case « Continuer la veille apres la fermeture du navigateur » ne se voyait pas.
+
 ## Appli 1.73.0 -- 2027-01-01
 
 - **Reglages plus courts** : « Avance » et « Magasins » s'ouvrent plies, une rubrique par ligne ; ce qui demande un regard est deja ouvert. Dans chaque rubrique, le rare est replie (Wi-Fi et charge, cle IsThereAnyDeal, regles Steam, sauvegarde chiffree, confidentialite, detail de la sante).

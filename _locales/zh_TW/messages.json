@@ -2355,7 +2355,7 @@
     "message": "與另一台裝置共享願望和遊戲標記"
   },
   "relayShareHint": {
-    "message": "你手動輸入的願望和遊戲標記會在電腦和手機之間同步，端對端加密。請在應用程式中也開啟。"
+    "message": "請在應用程式中也開啟。"
   },
   "relayPair": {
     "message": "配對我的手機"
@@ -3210,7 +3210,7 @@
     "message": "禮物袋"
   },
   "hotteHint": {
-    "message": "重複的兌換碼會成為可贈送的庫存。兌換碼相當於無記名憑證：禮物袋留在這台電腦上，絕不會進入備份、提醒或中繼。"
+    "message": "重複的兌換碼會成為可贈送的庫存。"
   },
   "hotteEmpty": {
     "message": "禮物袋是空的。你不打算兌換的兌換碼會透過「贈送」放到這裡。"
@@ -3523,6 +3523,9 @@
   },
   "groupAdvanced": {
     "message": "進階"
+  },
+  "groupFilters": {
+    "message": "篩選"
   },
   "pcsTitle": {
     "message": "同步我的電腦"

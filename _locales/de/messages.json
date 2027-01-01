@@ -2355,7 +2355,7 @@
     "message": "Wünsche und Spielmarkierungen mit dem anderen Gerät teilen"
   },
   "relayShareHint": {
-    "message": "Deine von Hand eingegebenen Wünsche und deine Spielmarkierungen folgen dir zwischen PC und Handy, Ende-zu-Ende-verschlüsselt. Schalte es auch in der App ein."
+    "message": "Schalte es auch in der App ein."
   },
   "relayPair": {
     "message": "Mein Handy koppeln"
@@ -3210,7 +3210,7 @@
     "message": "Der Geschenksack"
   },
   "hotteHint": {
-    "message": "Doppelte Codes werden zu einem Vorrat zum Verschenken. Ein Code ist ein Inhaberwert: Der Sack bleibt auf diesem Computer, nie in einer Sicherung, einer Benachrichtigung oder dem Relais."
+    "message": "Doppelte Codes werden zu einem Vorrat zum Verschenken."
   },
   "hotteEmpty": {
     "message": "Der Sack ist leer. Ein Code, den Sie nicht einlösen wollen, kommt mit „Verschenken“ hierher."
@@ -3523,6 +3523,9 @@
   },
   "groupAdvanced": {
     "message": "Erweitert"
+  },
+  "groupFilters": {
+    "message": "Filter"
   },
   "pcsTitle": {
     "message": "Meine Computer synchronisieren"

@@ -478,6 +478,8 @@
   .actions .btn-sm { flex: none; min-width: 0; }
 
   .actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  /* Sous des boutons, une phrase laisse la place de leur ombre. */
+  .actions + .hint { margin-top: 12px; }
   .actions button:not(.btn-sm) { flex: 1; min-width: 92px; }
 
   /* --------------------------------------- signature: the depleting ring */
@@ -1043,6 +1045,8 @@
   .toggle input:focus-visible + .switch { outline: 2px solid var(--amber); outline-offset: 2px; }
   .toggle-label { font-size: 12px; line-height: 1.35; }
   .toggle-label small { display: block; color: var(--mute); font-size: 10.5px; }
+  /* GOG et Steam (2.160.0) : le risque se dit en entier au moment d'activer, puis en une ligne tant que c'est actif. */
+  #gog-auto:not(:checked) ~ .toggle-label small, #steam-auto:not(:checked) ~ .toggle-label small { display: none; }
 
   /* --------------------------------------------------------- checkboxes */
   .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
@@ -1168,6 +1172,8 @@
    * Voir `fold` dans popup.js. Sans cela, replier les magasins et la veille
    * aurait enterre les deux seuls endroits ou l'extension crie. */
   .fold { border-top: 0; }
+  /* Une sous-partie repliee dans une rubrique (2.160.0) : le rare attend la. */
+  .sub { margin-top: 8px; }
   .fold > summary { padding: 0; }
   .fold > summary > h2 { margin: 0; }
   .fold[open] > summary > h2 { margin-bottom: 10px; }
@@ -1530,8 +1536,7 @@
     <!-- Ce soir je joue a... (2.95.0) : un jeu de la pile, pour le temps qu'on a. -->
     <section id="tonight-section" hidden>
       <details class="fold" id="fold-tonight">
-      <summary><h2><span data-i18n="tonightTitle"></span><span class="count" id="tonight-count"></span></h2></summary>
-      <p class="hint" data-i18n="tonightHint"></p>
+      <summary data-i18n-attr="title:tonightHint"><h2><span data-i18n="tonightTitle"></span><span class="count" id="tonight-count"></span></h2></summary>
       <div class="tonight-controls">
         <div class="tonight-times" role="group" data-i18n-attr="aria-label:tonightTimeLabel">
           <button type="button" class="chip" data-time="hour" data-i18n="tonightHour"></button>
@@ -1564,8 +1569,7 @@
     <!-- Les DLC dont le jeu de base manque (2.153.4) : a part, replies, jamais en tete. -->
     <section id="nobase-section" hidden>
       <details class="fold" id="fold-nobase">
-      <summary><h2><span data-i18n="noBaseTitle"></span><span class="count" id="nobase-count"></span></h2></summary>
-      <p class="hint" data-i18n="noBaseHint"></p>
+      <summary data-i18n-attr="title:noBaseHint"><h2><span data-i18n="noBaseTitle"></span><span class="count" id="nobase-count"></span></h2></summary>
       <div id="nobase"></div>
       </details>
     </section>
@@ -1664,47 +1668,50 @@
           <button class="btn-sm" id="session-probe" data-i18n="sessionsCheck"></button>
           <span class="aside" id="sessions-when"></span>
         </div>
-        <label class="toggle">
-          <input type="checkbox" id="session-auto">
+        <label class="toggle" data-i18n-attr="title:sessionAutoHint">
+          <input type="checkbox" id="session-auto" data-i18n-attr="title:sessionAutoHint">
           <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="sessionAutoLabel"></span><small data-i18n="sessionAutoHint"></small></span>
+          <span class="toggle-label"><span data-i18n="sessionAutoLabel"></span></span>
         </label>
         <div class="sessions-head">
           <button class="btn-sm" id="dry-run" data-i18n="dryRunButton" data-i18n-attr="title:dryRunHint"></button>
           <span class="aside" id="dry-run-when"></span>
         </div>
         <div id="dry-run-results"></div>
-        <label class="toggle">
-          <input type="checkbox" id="steam-weekends">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="weekendsLabel"></span><small data-i18n="weekendsToggleHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="steam-dlc">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="dlcLabel"></span><small data-i18n="dlcToggleHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="tonight-ratings">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="tonightLabel"></span><small data-i18n="tonightToggleHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="taste-toggle">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="tasteLabel"></span><small data-i18n="tasteHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="taste-quiet">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="tasteQuietLabel"></span><small data-i18n="tasteQuietHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="steam-ratings">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="ratingsLabel"></span><small data-i18n="ratingsHint"></small></span>
-        </label>
-        <details id="more-stores">
+        <details class="sub">
+          <summary>Steam</summary>
+          <label class="toggle" data-i18n-attr="title:ratingsHint">
+            <input type="checkbox" id="steam-ratings" data-i18n-attr="title:ratingsHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="ratingsLabel"></span></span>
+          </label>
+          <label class="toggle" data-i18n-attr="title:weekendsToggleHint">
+            <input type="checkbox" id="steam-weekends" data-i18n-attr="title:weekendsToggleHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="weekendsLabel"></span></span>
+          </label>
+          <label class="toggle" data-i18n-attr="title:dlcToggleHint">
+            <input type="checkbox" id="steam-dlc" data-i18n-attr="title:dlcToggleHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="dlcLabel"></span></span>
+          </label>
+          <label class="toggle" data-i18n-attr="title:tonightToggleHint">
+            <input type="checkbox" id="tonight-ratings" data-i18n-attr="title:tonightToggleHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="tonightLabel"></span></span>
+          </label>
+          <label class="toggle" data-i18n-attr="title:tasteHint">
+            <input type="checkbox" id="taste-toggle" data-i18n-attr="title:tasteHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="tasteLabel"></span></span>
+          </label>
+          <label class="toggle" data-i18n-attr="title:tasteQuietHint">
+            <input type="checkbox" id="taste-quiet" data-i18n-attr="title:tasteQuietHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="tasteQuietLabel"></span></span>
+          </label>
+        </details>
+        <details class="sub" id="more-stores">
           <summary><span data-i18n="moreStores"></span><span class="aside" id="more-stores-count"></span></summary>
           <p class="hint" data-i18n="moreStoresHint"></p>
           <div class="checks" id="extra-stores"></div>
@@ -1715,51 +1722,15 @@
     <section>
       <details class="fold" id="fold-claim">
         <summary><h2 data-i18n="claimForMe"></h2><span class="aside" id="fold-claim-say"></span></summary>
-        <label class="toggle">
-          <input type="checkbox" id="autonomous">
+        <label class="toggle" data-i18n-attr="title:autonomousHint">
+          <input type="checkbox" id="autonomous" data-i18n-attr="title:autonomousHint">
           <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="autonomousLabel"></span><small data-i18n="autonomousHint"></small></span>
+          <span class="toggle-label"><span data-i18n="autonomousLabel"></span></span>
         </label>
-        <label class="range">
-          <span class="range-label"><span data-i18n="minWorthLabel"></span> <b id="min-worth-value"></b></span>
-          <input type="range" id="min-worth" min="0" max="30" step="1" value="0">
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="include-dlc">
+        <label class="toggle" data-i18n-attr="title:mobileAutoHint">
+          <input type="checkbox" id="mobile-auto" data-i18n-attr="title:mobileAutoHint">
           <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="includeDlcLabel"></span><small data-i18n="includeDlcHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="skip-needs-base">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="skipNeedsBaseLabel"></span><small data-i18n="skipNeedsBaseHint"></small></span>
-        </label>
-        <label class="range">
-          <span class="range-label"><span data-i18n="minScoreLabel"></span> <b id="min-score-value"></b></span>
-          <input type="range" id="min-score" min="0" max="95" step="5" value="0">
-        </label>
-        <p class="hint" data-i18n="minScoreHint"></p>
-        <label class="toggle">
-          <input type="checkbox" id="skip-adult">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="skipAdultLabel"></span><small data-i18n="skipAdultHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="skip-ai">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="skipAiLabel"></span><small data-i18n="skipAiHint"></small></span>
-        </label>
-        <p class="hint" data-i18n="skipTagsLabel"></p>
-        <div class="checks" id="tag-presets" role="group" data-i18n-attr="aria-label:skipTagsLabel"></div>
-        <label class="toggle">
-          <input type="checkbox" id="keepable-only">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="keepableOnlyLabel"></span><small data-i18n="keepableOnlyHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="mobile-auto">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="mobileAutoLabel"></span><small data-i18n="mobileAutoHint"></small></span>
+          <span class="toggle-label"><span data-i18n="mobileAutoLabel"></span></span>
         </label>
         <label class="toggle">
           <input type="checkbox" id="gog-auto">
@@ -1785,6 +1756,44 @@
             <button id="steam-accept" data-i18n="steamAutoAccept"></button>
           </div>
         </div>
+        <details class="sub">
+          <summary data-i18n="groupFilters"></summary>
+          <label class="range">
+            <span class="range-label"><span data-i18n="minWorthLabel"></span> <b id="min-worth-value"></b></span>
+            <input type="range" id="min-worth" min="0" max="30" step="1" value="0">
+          </label>
+          <label class="toggle" data-i18n-attr="title:keepableOnlyHint">
+            <input type="checkbox" id="keepable-only" data-i18n-attr="title:keepableOnlyHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="keepableOnlyLabel"></span></span>
+          </label>
+          <label class="toggle" data-i18n-attr="title:includeDlcHint">
+            <input type="checkbox" id="include-dlc" data-i18n-attr="title:includeDlcHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="includeDlcLabel"></span></span>
+          </label>
+          <label class="toggle" data-i18n-attr="title:skipNeedsBaseHint">
+            <input type="checkbox" id="skip-needs-base" data-i18n-attr="title:skipNeedsBaseHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="skipNeedsBaseLabel"></span></span>
+          </label>
+          <label class="range">
+            <span class="range-label"><span data-i18n="minScoreLabel"></span> <b id="min-score-value"></b></span>
+            <input type="range" id="min-score" data-i18n-attr="title:minScoreHint" min="0" max="95" step="5" value="0">
+          </label>
+          <label class="toggle" data-i18n-attr="title:skipAdultHint">
+            <input type="checkbox" id="skip-adult" data-i18n-attr="title:skipAdultHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="skipAdultLabel"></span></span>
+          </label>
+          <label class="toggle" data-i18n-attr="title:skipAiHint">
+            <input type="checkbox" id="skip-ai" data-i18n-attr="title:skipAiHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="skipAiLabel"></span></span>
+          </label>
+          <p class="hint" data-i18n="skipTagsLabel"></p>
+          <div class="checks" id="tag-presets" role="group" data-i18n-attr="aria-label:skipTagsLabel"></div>
+        </details>
         <p class="hint" id="filters-preview"></p>
       </details>
     </section>
@@ -1799,10 +1808,10 @@
             <option value="off" data-i18n="notifyOff"></option>
           </select>
         </div>
-        <label class="toggle">
-          <input type="checkbox" id="quiet-on">
+        <label class="toggle" data-i18n-attr="title:quietHint">
+          <input type="checkbox" id="quiet-on" data-i18n-attr="title:quietHint">
           <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="quietLabel"></span><small data-i18n="quietHint"></small></span>
+          <span class="toggle-label"><span data-i18n="quietLabel"></span></span>
         </label>
         <div class="field" id="quiet-range">
           <span data-i18n="quietFrom"></span>
@@ -1816,29 +1825,18 @@
           <span class="range-label"><span data-i18n="reminderLabel"></span> <b id="reminder-value">6</b></span>
           <input type="range" id="reminder" min="0" max="24" step="1" value="6">
         </label>
-        <label class="toggle">
-          <input type="checkbox" id="preflight-on">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="preflightSetting"></span><small data-i18n="preflightSettingHint"></small></span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="weekly-recap">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="recapLabel"></span><small data-i18n="recapHint"></small></span>
-        </label>
         <!-- Le mode vacances (2.84.0). -->
-        <div class="field" id="vacation-row">
+        <div class="field" id="vacation-row" data-i18n-attr="title:vacationHint">
           <span data-i18n="vacationLabel"></span>
           <span class="pair">
             <select id="vacation-days" data-i18n-attr="aria-label:vacationLabel"></select>
             <button class="btn-sm" id="vacation-go" data-i18n="vacationGo"></button>
           </span>
         </div>
-        <p class="hint" data-i18n="vacationHint"></p>
-        <label class="toggle">
-          <input type="checkbox" id="phone-on">
+        <label class="toggle" data-i18n-attr="title:phoneHint">
+          <input type="checkbox" id="phone-on" data-i18n-attr="title:phoneHint">
           <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="phoneLabel"></span><small data-i18n="phoneHint"></small></span>
+          <span class="toggle-label"><span data-i18n="phoneLabel"></span></span>
         </label>
         <div id="phone-fields" hidden>
           <div class="field">
@@ -1890,23 +1888,36 @@
           <p class="hint" id="phone-secret-hint" data-i18n="phoneSecretHint"></p>
           <p class="hint" id="phone-state" role="status"></p>
         </div>
-        <!-- La maison : Home Assistant (2.116.0). Voir watch/homeassistant.js. -->
-        <label class="toggle">
-          <input type="checkbox" id="home-on">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="homeLabel"></span><small data-i18n="homeHint"></small></span>
-        </label>
-        <div id="home-fields" hidden>
-          <label class="field stack">
-            <span data-i18n="homeUrlLabel"></span>
-            <input type="url" id="home-url" placeholder="http://homeassistant.local:8123/api/webhook/…" spellcheck="false" autocomplete="off">
+        <details class="sub">
+          <summary data-i18n="groupAdvanced"></summary>
+          <label class="toggle" data-i18n-attr="title:preflightSettingHint">
+            <input type="checkbox" id="preflight-on" data-i18n-attr="title:preflightSettingHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="preflightSetting"></span></span>
           </label>
-          <div class="actions">
-            <button id="home-test" data-i18n="homeTest"></button>
+          <label class="toggle" data-i18n-attr="title:recapHint">
+            <input type="checkbox" id="weekly-recap" data-i18n-attr="title:recapHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="recapLabel"></span></span>
+          </label>
+          <!-- La maison : Home Assistant (2.116.0). Voir watch/homeassistant.js. -->
+          <label class="toggle" data-i18n-attr="title:homeHint">
+            <input type="checkbox" id="home-on" data-i18n-attr="title:homeHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="homeLabel"></span></span>
+          </label>
+          <div id="home-fields" hidden>
+            <label class="field stack">
+              <span data-i18n="homeUrlLabel"></span>
+              <input type="url" id="home-url" placeholder="http://homeassistant.local:8123/api/webhook/…" spellcheck="false" autocomplete="off">
+            </label>
+            <div class="actions">
+              <button id="home-test" data-i18n="homeTest"></button>
+            </div>
+            <p class="hint" data-i18n="homeSecretHint"></p>
+            <p class="hint" id="home-state" role="status"></p>
           </div>
-          <p class="hint" data-i18n="homeSecretHint"></p>
-          <p class="hint" id="home-state" role="status"></p>
-        </div>
+        </details>
       </details>
     </section>
     <!-- Le reste (2.151.0) : rien n'a disparu, c'est range. -->
@@ -1921,29 +1932,6 @@
           <span class="range-label"><span data-i18n="floorLabel"></span> <b id="floor-value">3</b></span>
           <input type="range" id="floor" min="1" max="24" step="1" value="3">
         </label>
-        <!-- Les grandes saisons (2.117.0) : voir watch/schedule/seasons.js. -->
-        <label class="toggle">
-          <input type="checkbox" id="seasons-on">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="seasonsLabel"></span><small data-i18n="seasonsHint"></small></span>
-        </label>
-        <div id="seasons-fields" hidden>
-          <label class="field stack">
-            <span data-i18n="seasonsFrom"></span>
-            <input type="date" id="seasons-from">
-          </label>
-          <label class="field stack">
-            <span data-i18n="seasonsUntil"></span>
-            <input type="date" id="seasons-until">
-          </label>
-        </div>
-        <p class="hint" id="seasons-state" role="status"></p>
-        <!-- Le souffle (2.121.0) : voir watch/breath.js. -->
-        <label class="toggle">
-          <input type="checkbox" id="breathe-on">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="breatheLabel"></span><small data-i18n="breatheHint"></small></span>
-        </label>
         <div class="actions">
           <button class="primary" id="check-now" data-i18n="checkNow"></button>
         </div>
@@ -1951,11 +1939,38 @@
              depend d'une permission qu'on peut accorder et retirer. -->
         <label class="check" id="background-row" hidden>
           <input type="checkbox" id="background-permission">
+          <span class="box"></span>
           <span data-i18n="backgroundLabel"></span>
         </label>
         <p class="hint" id="watch-note"></p>
 
-        <details>
+        <details class="sub">
+          <summary data-i18n="groupAdvanced"></summary>
+          <!-- Les grandes saisons (2.117.0) : voir watch/schedule/seasons.js. -->
+          <label class="toggle" data-i18n-attr="title:seasonsHint">
+            <input type="checkbox" id="seasons-on" data-i18n-attr="title:seasonsHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="seasonsLabel"></span></span>
+          </label>
+          <div id="seasons-fields" hidden>
+            <label class="field stack">
+              <span data-i18n="seasonsFrom"></span>
+              <input type="date" id="seasons-from">
+            </label>
+            <label class="field stack">
+              <span data-i18n="seasonsUntil"></span>
+              <input type="date" id="seasons-until">
+            </label>
+          </div>
+          <p class="hint" id="seasons-state" role="status"></p>
+          <!-- Le souffle (2.121.0) : voir watch/breath.js. -->
+          <label class="toggle" data-i18n-attr="title:breatheHint">
+            <input type="checkbox" id="breathe-on" data-i18n-attr="title:breatheHint">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="breatheLabel"></span></span>
+          </label>
+        </details>
+        <details class="sub">
           <summary data-i18n="predictionTitle"></summary>
           <div id="prediction"></div>
         </details>
@@ -1965,8 +1980,8 @@
     <section>
       <details class="fold" id="fold-pcs">
         <summary><h2 data-i18n="pcsTitle"></h2><span class="aside" id="fold-pcs-say"></span></summary>
-        <p class="hint" data-i18n="pcsIntro"></p>
         <div id="pcs-off">
+          <p class="hint" data-i18n="pcsIntro"></p>
           <div class="actions"><button class="primary" id="pcs-start" data-i18n="pcsShow"></button></div>
           <label class="field stack">
             <span data-i18n="pcsHave"></span>
@@ -1994,13 +2009,14 @@
             <span data-i18n="pcsName"></span>
             <input type="text" id="pcs-name" maxlength="40" spellcheck="false" autocomplete="off">
           </label>
-          <div role="group" aria-labelledby="pcs-accounts-title">
-            <h3 class="pcs-sub" id="pcs-accounts-title" data-i18n="pcsAccounts"></h3>
-            <div class="checks" id="pcs-accounts"></div>
+          <details class="sub">
+            <summary id="pcs-accounts-title" data-i18n="pcsAccounts"></summary>
+            <div class="checks" id="pcs-accounts" role="group" aria-labelledby="pcs-accounts-title"></div>
             <p class="hint" data-i18n="pcsAccountsHint"></p>
-          </div>
-          <div id="pcs-folder" hidden>
-            <h3 class="pcs-sub" data-i18n="pcsFolder"></h3>
+            <p class="hint" data-i18n="pcsLocal"></p>
+          </details>
+          <details class="sub" id="pcs-folder" hidden>
+            <summary data-i18n="pcsFolder"></summary>
             <p class="hint" data-i18n="pcsFolderHint"></p>
             <p class="hint" id="pcs-folder-state"></p>
             <div class="actions">
@@ -2008,8 +2024,7 @@
               <button class="primary" id="pcs-folder-allow" data-i18n="pcsFolderAllow" hidden></button>
               <button class="btn-sm" id="pcs-folder-forget" data-i18n="pcsFolderForget" hidden></button>
             </div>
-          </div>
-          <p class="hint" data-i18n="pcsLocal"></p>
+          </details>
           <div class="actions"><button class="btn-sm danger" id="pcs-stop" data-i18n="pcsStop"></button></div>
         </div>
         <p class="hint" id="pcs-note" role="status"></p>
@@ -2019,8 +2034,8 @@
     <section>
       <details class="fold" id="fold-relay">
         <summary><h2 data-i18n="relayTitle"></h2><span class="aside" id="fold-relay-say"></span></summary>
-        <p class="hint" data-i18n="relayIntro"></p>
         <div id="relay-off">
+          <p class="hint" data-i18n="relayIntro"></p>
           <div class="actions"><button class="primary" id="relay-pair" data-i18n="relayPair"></button></div>
         </div>
         <div id="relay-pairing" hidden>
@@ -2126,9 +2141,8 @@
         </div>
         <div class="field">
           <span data-i18n="countryLabel"></span>
-          <select id="epic-country"></select>
+          <select id="epic-country" data-i18n-attr="title:countryHint"></select>
         </div>
-        <p class="hint" data-i18n="countryHint"></p>
         <label class="toggle">
           <input type="checkbox" id="hide-owned">
           <span class="switch"></span>
@@ -2138,16 +2152,15 @@
     </section>
     <section>
       <details class="fold" id="fold-keys">
-        <summary><h2 data-i18n="shortcutsTitle"></h2><span class="aside" id="fold-keys-say"></span></summary>
+        <summary data-i18n-attr="title:shortcutsHint"><h2 data-i18n="shortcutsTitle"></h2><span class="aside" id="fold-keys-say"></span></summary>
         <div id="shortcuts"></div>
-        <p class="hint" data-i18n="shortcutsHint"></p>
         <p class="hint"><b data-i18n="shortcutsInPopup"></b> <span data-i18n="shortcutsBody"></span></p>
         <div class="log-foot"><button class="btn-sm" id="shortcuts-edit" data-i18n="shortcutsEdit" hidden></button></div>
       </details>
     </section>
     <section>
       <details class="fold">
-        <summary><h2 data-i18n="backup"></h2></summary>
+        <summary data-i18n-attr="title:backupHint"><h2 data-i18n="backup"></h2></summary>
         <div class="actions">
           <button id="export-json" data-i18n="exportJson"></button>
           <button id="export-csv" data-i18n="exportCsv"></button>
@@ -2156,8 +2169,6 @@
         <div class="actions">
           <button id="import" data-i18n="import"></button>
         </div>
-        <p class="hint" data-i18n="backupHint"></p>
-
         <label class="toggle" id="auto-backup-row" hidden>
           <input type="checkbox" id="auto-backup">
           <span class="switch"></span>
@@ -2166,20 +2177,21 @@
         <p class="hint" id="auto-backup-state" hidden></p>
         <div class="log-foot"><button class="btn-sm" id="auto-backup-show" data-i18n="autoBackupShow" hidden></button></div>
 
-        <label class="toggle">
-          <input type="checkbox" id="sync-codes">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="syncCodesLabel"></span><small data-i18n="syncCodesHint"></small></span>
-        </label>
-        <p class="hint" id="sync-state"></p>
-
-        <label class="toggle">
-          <input type="checkbox" id="sync-library">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="syncLibraryLabel"></span><small data-i18n="syncLibraryHint"></small></span>
-        </label>
-        <p class="hint" id="sync-library-state"></p>
-
+        <details class="sub">
+          <summary data-i18n="groupAdvanced"></summary>
+          <label class="toggle">
+            <input type="checkbox" id="sync-codes">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="syncCodesLabel"></span><small data-i18n="syncCodesHint"></small></span>
+          </label>
+          <p class="hint" id="sync-state"></p>
+          <label class="toggle">
+            <input type="checkbox" id="sync-library">
+            <span class="switch"></span>
+            <span class="toggle-label"><span data-i18n="syncLibraryLabel"></span><small data-i18n="syncLibraryHint"></small></span>
+          </label>
+          <p class="hint" id="sync-library-state"></p>
+        </details>
         <p class="hint" id="backup-state"></p>
         <input type="file" id="import-file" accept="application/json,.json" hidden>
       </details>
@@ -2207,8 +2219,7 @@
     <!-- Le carnet et le gardien de bibliotheque (2.105.0) : voir watch/ledger.js et watch/library-watch.js. -->
     <section>
       <details class="fold" id="fold-ledger">
-        <summary><h2 data-i18n="ledgerTitle"></h2><span class="aside" id="fold-ledger-say"></span></summary>
-        <p class="hint" data-i18n="ledgerHint"></p>
+        <summary data-i18n-attr="title:ledgerHint"><h2 data-i18n="ledgerTitle"></h2><span class="aside" id="fold-ledger-say"></span></summary>
         <p class="hint" id="ledger-count"></p>
         <div class="actions">
           <button class="btn-sm" id="ledger-verify" data-i18n="ledgerVerify"></button>
@@ -2217,10 +2228,10 @@
           <input type="file" id="ledger-file" accept="application/json,.json" hidden>
         </div>
         <p class="hint" id="ledger-result" role="status"></p>
-        <label class="toggle">
-          <input type="checkbox" id="lib-watch">
+        <label class="toggle" data-i18n-attr="title:libWatchHint">
+          <input type="checkbox" id="lib-watch" data-i18n-attr="title:libWatchHint">
           <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="libWatchLabel"></span><small data-i18n="libWatchHint"></small></span>
+          <span class="toggle-label"><span data-i18n="libWatchLabel"></span></span>
         </label>
         <p class="hint" id="lib-watch-state" role="status" hidden></p>
       </details>
@@ -2228,9 +2239,8 @@
     </details>
     <section>
       <h2 data-i18n="emergency"></h2>
-      <p class="hint" data-i18n="emergencyHint"></p>
       <div class="actions">
-        <button id="stop-all" data-i18n="stopAll"></button>
+        <button id="stop-all" data-i18n="stopAll" data-i18n-attr="title:emergencyHint"></button>
       </div>
     </section>
     <!-- Seulement pour une installation depuis un dossier (2.54.0). -->

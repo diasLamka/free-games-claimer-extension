@@ -2355,7 +2355,7 @@
     "message": "İstekleri ve oyun işaretlerini diğer cihazla paylaş"
   },
   "relayShareHint": {
-    "message": "Elle yazdığın istekler ve oyun işaretlerin bilgisayar ile telefon arasında uçtan uca şifreli olarak seninle gelir. Uygulamada da aç."
+    "message": "Uygulamada da aç."
   },
   "relayPair": {
     "message": "Telefonumu eşleştir"
@@ -3210,7 +3210,7 @@
     "message": "Hediye çuvalı"
   },
   "hotteHint": {
-    "message": "Yinelenen kodlar hediye edilecek stok olur. Kod hamiline yazılı bir senet gibidir: çuval bu bilgisayarda kalır, asla bir yedekte, uyarıda veya aktarımda olmaz."
+    "message": "Yinelenen kodlar hediye edilecek stok olur."
   },
   "hotteEmpty": {
     "message": "Çuval boş. Kullanmayı düşünmediğiniz bir kod “Hediye et” ile buraya gelir."
@@ -3523,6 +3523,9 @@
   },
   "groupAdvanced": {
     "message": "Gelişmiş"
+  },
+  "groupFilters": {
+    "message": "Filtreler"
   },
   "pcsTitle": {
     "message": "Bilgisayarlarımı eşitle"

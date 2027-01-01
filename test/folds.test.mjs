@@ -22,7 +22,7 @@ const PLIS = {
 
 test('chaque section est un pli, son compte dans le titre ; toutes partent fermees dans le HTML', () => {
   for (const [id, [cle, compte, ouvert]] of Object.entries(PLIS)) {
-    const re = new RegExp(`<details class="fold" id="${id}"( open)?>\\s*<summary><h2><span data-i18n="${cle}"></span><span class="count" id="${compte}"></span></h2></summary>`);
+    const re = new RegExp(`<details class="fold" id="${id}"( open)?>\\s*<summary(?: data-i18n-attr="title:\\w+")?><h2><span data-i18n="${cle}"></span><span class="count" id="${compte}"></span></h2></summary>`);
     const m = re.exec(HTML);
     assert.ok(m, id);
     assert.equal(Boolean(m[1]), ouvert, `${id} ouvert par defaut`);
@@ -48,4 +48,34 @@ test('les comptes se remplissent', () => {
   assert.match(JS, /document\.getElementById\('free-count'\)\.textContent = visible\.length \? String\(visible\.length\) : '';/);
   assert.match(JS, /document\.getElementById\('upcoming-count'\)\.textContent = String\(Math\.min\(next\.length, 6\)\);/);
   assert.match(JS, /document\.getElementById\('claimed-count'\)\.textContent = games\.length \? String\(games\.length\) : '';/);
+});
+
+/* 2.160.0 : des reglages courts. L'explication d'un interrupteur vit dans sa bulle ; ce qui envoie, autorise ou expose se dit toujours. */
+test('une explication en bulle est aussi sur la case, pour un lecteur d\'ecran', () => {
+  const lignes = [...HTML.matchAll(/<label class="toggle" data-i18n-attr="title:(\w+)">\s*<input type="checkbox" id="[\w-]+" data-i18n-attr="title:(\w+)">/g)];
+  assert.equal(lignes.length, (HTML.match(/<label class="toggle" data-i18n-attr="title:/g) || []).length);
+  assert.ok(lignes.length >= 20);
+  for (const [, ligne, boite] of lignes) assert.equal(ligne, boite);
+});
+
+test('ce qui envoie des donnees, demande une permission ou garde un secret reste ecrit', () => {
+  for (const cle of ['wishPricesHint', 'shieldHint', 'autoBackupHint', 'syncCodesHint', 'syncLibraryHint', 'phoneSecretHint', 'homeSecretHint', 'relaySecretHint', 'gogAutoHint', 'steamAutoHint']) {
+    assert.match(HTML, new RegExp(` data-i18n="${cle}"`), cle);
+  }
+  assert.match(HTML, /#gog-auto:not\(:checked\) ~ \.toggle-label small, #steam-auto:not\(:checked\) ~ \.toggle-label small \{ display: none; \}/);
+});
+
+test('le rare est replie dans sa rubrique, ferme au depart', () => {
+  const sous = HTML.match(/<details class="sub"[^>]*>/g) || [];
+  assert.equal(sous.length, 9);
+  for (const d of sous) assert.doesNotMatch(d, / open/);
+  assert.match(JS, /if \(folder && folder\.need\) pcsEl\('folder'\)\.open = true;/, 'un accord a redonner ouvre sa partie');
+});
+
+test('toute case a cocher a son carre visible', () => {
+  for (const [bloc] of HTML.matchAll(/<label class="check"[\s\S]*?<\/label>/g)) assert.match(bloc, /<span class="box"><\/span>/);
+});
+
+test('la cle a outils reste en bas du popup', () => {
+  assert.match(HTML.slice(HTML.indexOf('<footer>')), /id="open-diagnostics"/);
 });

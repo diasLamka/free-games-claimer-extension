@@ -2355,7 +2355,7 @@
     "message": "Condividi desideri e segni dei giochi con l’altro dispositivo"
   },
   "relayShareHint": {
-    "message": "I tuoi desideri scritti a mano e i segni sui giochi ti seguono tra PC e telefono, cifrati end-to-end. Attivalo anche nell’app."
+    "message": "Attivalo anche nell’app."
   },
   "relayPair": {
     "message": "Abbina il mio telefono"
@@ -3210,7 +3210,7 @@
     "message": "Il sacco dei regali"
   },
   "hotteHint": {
-    "message": "I codici doppi diventano scorta da regalare. Un codice è un titolo al portatore: il sacco resta su questo computer, mai in un backup, in un avviso o nel relay."
+    "message": "I codici doppi diventano scorta da regalare."
   },
   "hotteEmpty": {
     "message": "Il sacco è vuoto. Un codice che non pensi di riscattare finisce qui con «Regala»."
@@ -3523,6 +3523,9 @@
   },
   "groupAdvanced": {
     "message": "Avanzate"
+  },
+  "groupFilters": {
+    "message": "Filtri"
   },
   "pcsTitle": {
     "message": "Sincronizza i miei computer"
