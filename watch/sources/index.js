@@ -218,6 +218,8 @@ export const SOURCES = Object.freeze({
      */
     completeList: true,
     authoritativeFor: STORES.AMAZON,
+    // Lue dans une page du magasin, pas par une requete : voir l'ordre du cycle.
+    opensPage: true,
     /** Une page de compte, lue dans une vraie fenetre : pas plus d'une fois par heure. */
     minIntervalMs: 60 * 60 * 1000,
     /** Jamais interrogee pour un magasin qu'on ne suit pas, meme par « Verifier maintenant ». */

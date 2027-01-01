@@ -438,8 +438,13 @@ export async function runCycle({
     const echecs = [];
 
     if (roll) roll.open(toQuery);
-    for (const name of toQuery) {
+    /* Une source qui ouvre une page du magasin (Luna) peut attendre deux minutes : elle passe
+       en dernier, et ce que les autres ont trouve s'affiche sans l'attendre (2.161.2). */
+    const lente = (name) => Boolean(sources[name] && sources[name].opensPage);
+    const ordre = [...toQuery.filter((n) => !lente(n)), ...toQuery.filter(lente)];
+    for (const name of ordre) {
       const source = sources[name];
+      if (lente(name)) await persist();
       let state = sourceStates[name] || {};
 
       let r;

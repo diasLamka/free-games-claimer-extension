@@ -4,6 +4,11 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.161.2 -- 2027-01-01
+
+- **Les jeux s'affichent sans attendre Amazon.** La liste de Luna se lit en ouvrant une page du compte, parfois deux minutes quand Amazon traine, et rien ne s'affichait avant sa reponse : a la premiere ouverture, l'ecran restait vide. Luna passe maintenant en dernier, et ce que les autres magasins ont donne est enregistre avant.
+- Guide de publication de l'appli Android (`store/guide-android.html`) et fabrication des APK de preuve que demande Google (`android/tools/preuve-google.py`).
+
 ## Appli 1.74.0 -- 2027-01-01
 
 Tour complet des parcours de base sur un telephone simule, avec les vraies offres du jour.

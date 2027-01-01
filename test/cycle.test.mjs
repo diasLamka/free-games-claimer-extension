@@ -1286,3 +1286,28 @@ test('souffle : l\'offre retenue ne met pas la source en poursuite, et le cycle 
   const poursuite = await souffleCycle({ settings: { breathe: false } });
   assert.equal(new Date(poursuite.res.nextWake).toISOString(), '2026-08-28T12:05:00.000Z');
 });
+
+/* ------------------------------------------------ une source lente (2.161.2) */
+
+test('une source qui ouvre une page passe en dernier, et les jeux deja lus sont enregistres avant elle', async () => {
+  const ordre = [];
+  const note = (nom, r) => () => { ordre.push(nom); return r; };
+  let vus = null;
+  const lente = sourceFactice('lente', [async () => {
+    ordre.push('lente');
+    vus = Object.values((await c.faux.chrome.storage.local.get(KEYS.OFFERS))[KEYS.OFFERS] || {}).map((o) => o.title);
+    return response([offer('Jeu Lent')]);
+  }]);
+  lente.opensPage = true;
+  const c = await contexteDeTest({
+    avant: sourceFactice('avant', [note('avant', response([offer('Jeu A')]))]),
+    lente,
+    apres: sourceFactice('apres', [note('apres', response([offer('Jeu B')]))]),
+  });
+  await c.cycle(T);
+  assert.deepEqual(ordre, ['avant', 'apres', 'lente']);
+  assert.deepEqual(vus.sort(), ['Jeu A', 'Jeu B']);
+  assert.equal(c.notifications.length, 0, 'l\'amorcage reste muet');
+  const fin = (await c.faux.chrome.storage.local.get(KEYS.OFFERS))[KEYS.OFFERS];
+  assert.equal(Object.keys(fin).length, 3);
+});
