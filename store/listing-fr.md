@@ -52,8 +52,9 @@ CE QU'ELLE FAIT
 
 CE QU'ELLE NE FAIT PAS
 
-- Aucun compte, aucune inscription, aucun serveur qui nous appartienne. Tout
-  reste dans votre navigateur.
+- Aucun compte, aucune inscription, aucun serveur qui nous appartienne. Vos
+  données restent dans votre navigateur, sauf si vous activez une option qui
+  les envoie.
 - Aucune télémétrie. Pas d'identifiant d'installation, pas de rapport
   d'erreur, pas de statistique d'usage.
 - Elle ne demande à un magasin quels jeux vous avez déjà que pour ne pas les

@@ -44,7 +44,8 @@ WHAT IT DOES
 
 WHAT IT DOES NOT DO
 
-- No account, no sign-up, no server of ours. Everything stays in your browser.
+- No account, no sign-up, no server of ours. Your data stays in your
+  browser unless you turn on an option that sends it.
 - No telemetry. No install identifier, no crash reports, no usage statistics.
 - It asks a store which games you already own only to avoid claiming twice and
   to fill your collection. The answer stays in your browser.
