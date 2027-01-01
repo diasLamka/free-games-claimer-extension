@@ -111,6 +111,20 @@ export function withSecretConsent(manifest, request = {}) {
   return asksDataConsent(manifest) ? { ...request, data_collection: [SECRET_DATA] } : request;
 }
 
+/**
+ * L'accord est-il la, maintenant ? Relu a CHAQUE envoi d'une cle, d'un jeton ou d'une adresse privee (2.161.1) : un reglage
+ * reste allume -- refus au milieu d'une saisie, sauvegarde restauree, worker endormi pendant le retrait -- ne vaut pas accord.
+ * Dans le doute, rien ne part. La ou le navigateur ne demande rien a part (Chrome), la question ne se pose pas.
+ */
+export async function secretConsentGiven(chrome) {
+  const runtime = chrome && chrome.runtime;
+  if (!asksDataConsent(runtime && runtime.getManifest ? runtime.getManifest() : null)) return true;
+  try { return await chrome.permissions.contains({ data_collection: [SECRET_DATA] }) === true; } catch { return false; }
+}
+
+/** Ce que rend un envoi retenu faute d'accord. */
+export const NO_CONSENT = Object.freeze({ ok: false, status: 0, note: 'accord de Firefox retire ou refuse' });
+
 /** L'utilisateur vient-il de retirer cet accord dans la page des modules ? */
 export function secretConsentRemoved(removed) {
   return Boolean(removed && Array.isArray(removed.data_collection) && removed.data_collection.includes(SECRET_DATA));

@@ -85,6 +85,7 @@ export const RETRY_MS = 60 * 60 * 1000;
 
 import { discordRequests } from './discord-format.js';
 import { telegramRequests } from './telegram-format.js';
+import { NO_CONSENT, secretConsentGiven } from './permissions.js';
 
 /** Le lien de l'appli Android, tel que watch/relay.js l'ecrit (appLink). */
 const APP_LINK_RE = /^fgclaimer:\/\/finir\?[A-Za-z0-9%+&=._~-]{1,600}$/;
@@ -410,7 +411,7 @@ export function describeStatus(status, service = SERVICES.NTFY, raison = null) {
  * le defaut que ce canal existe pour corriger.
  */
 export async function pushToPhone({ chrome, fetch: fetchImpl, target, msg, now, record = () => {}, why = 'alerte' }) {
-  const r = await sendPhone({ fetch: fetchImpl, target, msg });
+  const r = await secretConsentGiven(chrome) ? await sendPhone({ fetch: fetchImpl, target, msg }) : NO_CONSENT;
   record(r.ok ? 'info' : 'warn', r.ok ? `telephone : ${why} envoyee` : `telephone : ${why} non envoyee -- ${r.note}`);
   try {
     await chrome.storage.local.set({ [KEY_PHONE_STATE]: { at: now, ok: r.ok, status: r.status, note: r.note, why } });

@@ -4,6 +4,11 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.161.1 -- 2027-01-01
+
+- **Firefox : l'accord d'envoyer une cle ou un jeton se relit a chaque envoi** (alertes, bot Telegram, maison, IsThereAnyDeal). Sans lui, rien ne part, meme si l'option est restee allumee.
+- Une permission refusee pendant la saisie d'une adresse coupe vraiment l'alerte, comme l'ecran le disait.
+
 ## Extension 2.161.0 et appli 1.73.1 -- 2027-01-01
 
 - **Corrige : le jeu mystere d'Epic etait ignore.** PAYDAY 3 est publie a 0 EUR d'origine, donc pris pour un jeu gratuit en permanence. Epic le range dans `freegames/vaulted` : la veille, le moteur et l'appli le reconnaissent.

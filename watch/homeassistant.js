@@ -31,6 +31,7 @@
 /** La configuration. Ecrite par le popup seul ; jamais synchronisee (l'adresse est un secret). */
 import { readWorth, readCurrency } from './filters.js';
 import { toBase, baseOf } from './rates.js';
+import { NO_CONSENT, secretConsentGiven } from './permissions.js';
 
 export const KEY_HOME = 'veille:maison';
 
@@ -289,7 +290,7 @@ export async function sendHome({ fetch: fetchImpl, target, corps, timeoutMs = TI
  * dit pourquoi (`note`), jamais ou.
  */
 export async function pushHome({ chrome, fetch: fetchImpl, target, corps, now, record = () => {}, why = 'evenement' }) {
-  const r = await sendHome({ fetch: fetchImpl, target, corps });
+  const r = await secretConsentGiven(chrome) ? await sendHome({ fetch: fetchImpl, target, corps }) : NO_CONSENT;
   record(r.ok ? 'info' : 'warn', r.ok ? `maison : ${why} envoye` : `maison : ${why} non envoye -- ${r.note}`);
   try {
     const prev = (await chrome.storage.local.get(KEY_HOME_STATE))[KEY_HOME_STATE] || {};

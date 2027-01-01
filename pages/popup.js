@@ -3895,11 +3895,17 @@ document.getElementById('preflight-on').addEventListener('change', (e) => writeB
 document.getElementById('breathe-on').addEventListener('change', (e) => writeBehaviour({ breathe: e.target.checked }));
 
 // Les prix des souhaits (2.124.0). La cle ne quitte jamais cet ordinateur que vers IsThereAnyDeal ; voir watch/prices.js.
+/** Demande dans le geste ; si le navigateur ne tient plus ceci pour un geste, un accord deja donne compte encore. */
+async function askAccess(demande) {
+  try { return await api.permissions.request(demande); } catch { /* hors d'un geste */ }
+  try { return await api.permissions.contains(demande); } catch { return false; }
+}
+
 /** L'accord de Firefox pour envoyer la cle a IsThereAnyDeal. Dans le geste, avant toute lecture ; ailleurs, rien a demander. */
 async function askItadConsent() {
   const manifeste = api.runtime.getManifest();
   if (!asksDataConsent(manifeste)) return true;
-  try { return await api.permissions.request(withSecretConsent(manifeste)); } catch { return false; }
+  return askAccess(withSecretConsent(manifeste));
 }
 
 document.getElementById('wish-prices-on').addEventListener('change', async (e) => {
@@ -4233,9 +4239,7 @@ async function askHomeHost(url) {
   const origin = homeOriginPattern(url);
   const manifeste = api.runtime.getManifest();
   if (!origin || !declaresOptionalOrigin(manifeste, origin)) return false;
-  try {
-    return await api.permissions.request(withSecretConsent(manifeste, { origins: [origin] }));
-  } catch { return false; }
+  return askAccess(withSecretConsent(manifeste, { origins: [origin] }));
 }
 
 document.getElementById('home-on').addEventListener('change', async (e) => {
@@ -4260,7 +4264,7 @@ document.getElementById('home-on').addEventListener('change', async (e) => {
 document.getElementById('home-url').addEventListener('change', async (e) => {
   const adresse = e.target.value.trim();
   const accorde = homeUrl(adresse) ? await askHomeHost(adresse) : false;
-  await writeHome({ url: adresse });
+  await writeHome(homeUrl(adresse) && !accorde ? { url: adresse, on: false } : { url: adresse });
   if (!homeUrl(adresse)) homeSay(t('homeInvalid'));
   else if (!accorde) homeSay(t('homeDenied'));
 });
@@ -4878,9 +4882,7 @@ async function askPhoneHost(url) {
   const origin = originPattern(url);
   const manifeste = api.runtime.getManifest();
   if (!origin || !declaresOptionalOrigin(manifeste, origin)) return false;
-  try {
-    return await api.permissions.request(withSecretConsent(manifeste, { origins: [origin] }));
-  } catch { return false; }
+  return askAccess(withSecretConsent(manifeste, { origins: [origin] }));
 }
 
 /* Meme regle pour un magasin que le manifeste ne couvre pas (Fab, 2.108.0) : le
@@ -4937,7 +4939,8 @@ async function phoneFieldChanged(patch) {
   const champs = { ...phoneFromFields(), ...patch };
   const cible = serviceUrl(champs);
   const accorde = cible ? await askPhoneHost(cible) : false;
-  await writePhone(patch);
+  // Refuse : l'alerte se coupe vraiment, comme le dit la phrase affichee.
+  await writePhone(cible && !accorde ? { ...patch, on: false } : patch);
   if (!cible) phoneSay(phoneInvalid(champs.service));
   else if (!accorde) phoneSay(t('phoneDenied'));
 }
@@ -4952,7 +4955,7 @@ document.getElementById('phone-service').addEventListener('change', (e) => {
 document.getElementById('phone-new').addEventListener('click', async () => {
   const url = freshTopic();
   document.getElementById('phone-url').value = url;
-  if (!await askPhoneHost(url)) { phoneSay(t('phoneDenied')); return; }
+  if (!await askPhoneHost(url)) { await writePhone({ on: false }); phoneSay(t('phoneDenied')); return; }
   await writePhone({ url });
 });
 

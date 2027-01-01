@@ -139,7 +139,9 @@ test('les hotes optionnels ne sont pas des hotes d\'office', () => {
 
 /* ------------------------------------------- l'accord de Firefox (2.161.0) */
 
-import { asksDataConsent, secretConsentRemoved, withSecretConsent } from '../watch/permissions.js';
+import { asksDataConsent, secretConsentGiven, secretConsentRemoved, withSecretConsent } from '../watch/permissions.js';
+import { pushToPhone } from '../watch/phone.js';
+import { pushHome } from '../watch/homeassistant.js';
 
 test('Firefox declare ce qui part, et demande a part l\'envoi d\'une cle', () => {
   const gecko = manifeste('manifest.firefox.json').browser_specific_settings.gecko;
@@ -169,4 +171,38 @@ test('l\'accord retire se reconnait, et le worker coupe ce qui en depend', () =>
 test('associer un ordinateur demande l\'acces avant toute lecture', () => {
   const popup = readFileSync(new URL('../pages/popup.js', import.meta.url), 'utf8');
   assert.match(popup, /pcsEl\('start'\)\.addEventListener\('click', async \(\) => \{\s*if \(!await askRelayHost\(pcsServer\)\)/);
+});
+
+/** Un navigateur de test : le manifeste, et l'accord qu'il a (ou l'erreur qu'il jette). */
+const navigateur = (fichier, contient) => ({
+  runtime: { getManifest: () => manifeste(fichier) },
+  permissions: { contains: contient },
+  storage: { local: { get: async () => ({}), set: async () => {} } },
+});
+
+test('sans l\'accord, aucune cle ni adresse privee ne part, meme si l\'option est restee allumee', async () => {
+  const envois = [];
+  const fetch = async (u) => { envois.push(u); return { ok: true, status: 200, text: async () => '', json: async () => ({}) }; };
+  const tel = { service: 'ntfy', url: 'https://ntfy.sh/essai', token: '' };
+  for (const contient of [async () => false, async () => { throw new Error('inconnu'); }, async () => undefined]) {
+    const chrome = navigateur('manifest.firefox.json', contient);
+    assert.equal(await secretConsentGiven(chrome), false);
+    assert.equal((await pushToPhone({ chrome, fetch, target: tel, msg: { title: 'a', message: 'b' }, now: 1 })).ok, false);
+    assert.equal((await pushHome({ chrome, fetch, target: { url: 'http://maison.local/api/webhook/x' }, corps: { event: 'test' }, now: 1 })).ok, false);
+  }
+  assert.deepEqual(envois, []);
+
+  // Accord donne, ou navigateur qui ne demande rien a part : l'envoi a lieu.
+  await pushToPhone({ chrome: navigateur('manifest.firefox.json', async () => true), fetch, target: tel, msg: { title: 'a', message: 'b' }, now: 1 });
+  await pushToPhone({ chrome: navigateur('manifest.json', async () => { throw new Error('data_collection inconnu'); }), fetch, target: tel, msg: { title: 'a', message: 'b' }, now: 1 });
+  assert.equal(envois.length, 2);
+});
+
+test('le bot et la cle IsThereAnyDeal relisent l\'accord avant de partir, et un refus coupe l\'option', () => {
+  const worker = readFileSync(new URL('../background.js', import.meta.url), 'utf8');
+  assert.equal((worker.match(/await secretConsentGiven\(api\)/g) || []).length, 3);
+  assert.equal((worker.match(/itadKey\(raw\[KEY_ITAD\]\)/g) || []).length, 2, 'un nouvel usage de la cle passe par le meme controle');
+  const popup = readFileSync(new URL('../pages/popup.js', import.meta.url), 'utf8');
+  assert.match(popup, /writePhone\(cible && !accorde \? \{ \.\.\.patch, on: false \} : patch\)/);
+  assert.match(popup, /writeHome\(homeUrl\(adresse\) && !accorde \? \{ url: adresse, on: false \}/);
 });

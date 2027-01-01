@@ -1,6 +1,6 @@
 # Privacy policy
 
-**ClaimMyGames -- last updated 2027-01-01 (extension 2.161.0)**
+**ClaimMyGames -- last updated 2027-01-01 (extension 2.161.1)**
 
 [Version française](#politique-de-confidentialité)
 
@@ -62,7 +62,7 @@ The technical detail, request by request, is in `SECURITY.md` (French).
 
 # Politique de confidentialité
 
-**ClaimMyGames -- mise à jour le 2027-01-01 (extension 2.161.0)**
+**ClaimMyGames -- mise à jour le 2027-01-01 (extension 2.161.1)**
 
 ## En une phrase
 

@@ -73,7 +73,7 @@ import { normaliseTitle } from './watch/offer.js';
 import { KEY_GOG_WISHLIST, KEY_STEAM_WISHLIST, KEY_WISHLIST, makeImportedWishlist } from './watch/wishlist.js';
 import { escapeXml, omniSuggestions, omniTarget } from './watch/omnibox.js';
 import { MENU_LINK, MENU_PAGE, menuItems, wishFromClick } from './watch/context-wish.js';
-import { secretConsentRemoved } from './watch/permissions.js';
+import { secretConsentGiven, secretConsentRemoved } from './watch/permissions.js';
 import { KEY_PHONE, PRIORITY, phoneTarget, pushToPhone } from './watch/phone.js';
 import { EVENTS as HOME_EVENTS, KEY_HOME, homeEvent, homeTarget, pushHome } from './watch/homeassistant.js';
 import { currentLocale, intlLocale, keysWith, setLocale, t } from './lib/i18n.js';
@@ -689,7 +689,8 @@ function maybePrices(now = Date.now(), { force = false } = {}) {
       wishlist: raw[KEY_WISHLIST] || [], steamWishlist: raw[KEY_STEAM_WISHLIST] || null, gogWishlist: raw[KEY_GOG_WISHLIST] || null,
     }).map((x) => ({ ...x, appid: x.appid || (odds[x.key] && odds[x.key].appid) || null }));
     if (!targets.length) return null;
-    const key = itadKey(raw[KEY_ITAD]);
+    // Sans l'accord d'envoyer la cle (Firefox), les prix viennent de CheapShark, qui n'en demande pas.
+    const key = await secretConsentGiven(api) ? itadKey(raw[KEY_ITAD]) : null;
     const r = await refreshPrices({
       targets, cache, key, country: normaliseCountry(raw[KEY_COUNTRY]) || 'FR', fetch: (u, i) => fetch(u, i), now, record,
     });
@@ -1011,7 +1012,7 @@ async function pollBotNow() {
   try {
     const raw = await readKeys(api, [KEY_PHONE, KEY_BOT]);
     const target = botTarget(raw[KEY_PHONE]);
-    if (!target) return { skipped: 'off' };
+    if (!target || !await secretConsentGiven(api)) return { skipped: 'off' };
     await langue;
     return await pollBot({
       fetch: (u, i) => fetch(u, i),
@@ -2512,7 +2513,9 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
 
   if (msg.type === 'fgc-itad-test') {
     readKeys(api, [KEY_ITAD])
-      .then((raw) => testItad({ key: itadKey(raw[KEY_ITAD]), fetch: (u, i) => fetch(u, i) }))
+      .then(async (raw) => (await secretConsentGiven(api)
+        ? testItad({ key: itadKey(raw[KEY_ITAD]), fetch: (u, i) => fetch(u, i) })
+        : { ok: false, status: 0, note: 'refused' }))
       .then(sendResponse)
       .catch(() => sendResponse({ ok: false, status: 0, note: 'net' }));
     return true;
