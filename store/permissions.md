@@ -22,7 +22,6 @@ celui-ci l'a autorise.
 | `scripting` | Executer l'etape de recuperation dans la page du magasin concerne, et rien d'autre. Bornee aux hotes declares ci-dessous. |
 | `activeTab` | Le bouton « Cette page » du popup : lire UNE fois, sur ce clic, la page ouverte (ses liens, ses titres, son texte) pour dire quels jeux elle cite et si l'utilisateur les possede, les attend, ou peut les recuperer gratuitement. Aucun acces permanent a un site ; rien de ce qui est lu ne quitte la machine ni n'est garde. |
 | `contextMenus` | Ajouter au clic droit « Me prevenir quand ce jeu sera gratuit », sur les seules fiches de jeux Steam, Epic et GOG et les liens qui y menent. Rien ne tourne sans ce clic. |
-| `offscreen` | Lire une page HTML distante afin d'y reperer une offre. Un service worker MV3 n'a pas de `DOMParser` ; le document hors ecran est le seul moyen d'analyser du HTML. Le document est inerte, les scripts de la page lue ne s'executent jamais. |
 
 ## Permissions d'hote
 

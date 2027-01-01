@@ -1049,9 +1049,6 @@
   "claimAllDone": {
     "message": "Готово: забрано $1, вам осталось $2."
   },
-  "diagnostics": {
-    "message": "Диагностика"
-  },
   "verdictClaimed": {
     "message": "забрано"
   },

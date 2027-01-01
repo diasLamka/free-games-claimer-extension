@@ -1049,9 +1049,6 @@
   "claimAllDone": {
     "message": "Fertig: $1 abgeholt, $2 bleiben für dich."
   },
-  "diagnostics": {
-    "message": "Diagnose"
-  },
   "verdictClaimed": {
     "message": "abgeholt"
   },

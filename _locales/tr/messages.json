@@ -1049,9 +1049,6 @@
   "claimAllDone": {
     "message": "Bitti: $1 alındı, $2 sizin için kaldı."
   },
-  "diagnostics": {
-    "message": "Tanılama"
-  },
   "verdictClaimed": {
     "message": "alındı"
   },

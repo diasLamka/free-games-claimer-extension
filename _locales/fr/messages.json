@@ -1049,9 +1049,6 @@
   "claimAllDone": {
     "message": "Terminé : $1 récupérées, $2 vous restent."
   },
-  "diagnostics": {
-    "message": "Diagnostic"
-  },
   "verdictClaimed": {
     "message": "récupéré"
   },

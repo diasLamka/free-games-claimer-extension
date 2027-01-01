@@ -28,6 +28,7 @@ import {
   candidatsAEmpaqueter,
   fichiersDuPaquet,
   fichiersOublies,
+  HORS_PAQUET,
   manquants,
   construireZip,
   archive,
@@ -62,15 +63,24 @@ test('la fermeture suit les imports du service worker jusqu\'a la veille', () =>
   assert.ok(noms.has('watch/sources/epic.js'), 'watch/sources/epic.js');
 });
 
-test('les six pages ouvertes a l\'execution sont du voyage', () => {
+test('les pages ouvertes a l\'execution sont du voyage', () => {
   const noms = nomsDansLeZip('chrome');
 
   /* Aucune n'est citee par un manifeste : elles s'ouvrent par
      chrome.tabs.create ou chrome.offscreen.createDocument, depuis une
      chaine litterale. C'est exactement le cas qu'une fermeture naive rate. */
   for (const page of ['pages/journal.html', 'pages/collection.html', 'pages/sentinel.html',
-    'pages/diagnostics.html', 'pages/offscreen-html.html', 'pages/probe-offscreen.html']) {
+    'pages/historique.html']) {
     assert.ok(noms.has(page), page);
+  }
+  // Les mesures de developpement restent dans le depot (2.160.1).
+  for (const variante of ['chrome', 'firefox']) {
+    const dedans = nomsDansLeZip(variante);
+    for (const page of HORS_PAQUET) assert.ok(!dedans.has(page), `${variante} : ${page}`);
+  }
+  // Une permission que rien n'utilise est un motif de refus du store : `offscreen` est partie avec elles.
+  for (const f of ['manifest.json', 'manifest.firefox.json']) {
+    assert.ok(!JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')).permissions.includes('offscreen'), f);
   }
 });
 

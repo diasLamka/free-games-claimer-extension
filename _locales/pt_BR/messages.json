@@ -1049,9 +1049,6 @@
   "claimAllDone": {
     "message": "Pronto: $1 resgatados, $2 ficaram para você."
   },
-  "diagnostics": {
-    "message": "Diagnóstico"
-  },
   "verdictClaimed": {
     "message": "resgatado"
   },

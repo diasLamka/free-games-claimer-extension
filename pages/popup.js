@@ -5293,13 +5293,6 @@ document.getElementById('open-journal').addEventListener('click', (e) => {
   openTab(api.runtime.getURL('pages/journal.html'));
 });
 
-/* --- diagnostics stays in the foreground during its measurements */
-
-document.getElementById('open-diagnostics').addEventListener('click', (e) => {
-  e.preventDefault();
-  openTab(api.runtime.getURL('pages/diagnostics.html'));
-});
-
 /* --- tabs and keyboard */
 
 TAB_NAMES.forEach((name, i) => {

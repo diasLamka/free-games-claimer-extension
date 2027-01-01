@@ -28,13 +28,13 @@ test('plus aucun texte souligne qui fasse office de bouton', () => {
   }
 });
 
-test('le pied de page : trois boutons et le diagnostic en icone, plus de liens', () => {
+test('le pied de page : trois boutons, plus de liens, et plus d\'outil de developpement', () => {
   const pied = HTML.slice(HTML.indexOf('<footer>'), HTML.indexOf('</footer>'));
   assert.doesNotMatch(pied, /<a\b/);
   for (const id of ['open-collection', 'open-history', 'open-journal']) {
     assert.match(pied, new RegExp(`<button class="btn-sm" id="${id}"`), id);
   }
-  assert.match(pied, /<button class="icon-button" id="open-diagnostics" data-i18n-attr="title:diagnostics,aria-label:diagnostics">/);
+  assert.doesNotMatch(HTML + JS, /open-diagnostics|pages\/diagnostics/);
 });
 
 test('« Deja recupere » : une date qui dit ce qu\'elle veut dire, ni « Tout voir »', () => {

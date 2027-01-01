@@ -1049,9 +1049,6 @@
   "claimAllDone": {
     "message": "Hotovo: získané $1, pre vás zostáva $2."
   },
-  "diagnostics": {
-    "message": "Diagnostika"
-  },
   "verdictClaimed": {
     "message": "získané"
   },

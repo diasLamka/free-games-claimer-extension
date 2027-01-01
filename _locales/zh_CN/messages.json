@@ -1049,9 +1049,6 @@
   "claimAllDone": {
     "message": "完成：已领取 $1 款，还有 $2 款留给你。"
   },
-  "diagnostics": {
-    "message": "诊断"
-  },
   "verdictClaimed": {
     "message": "已领取"
   },

@@ -417,9 +417,8 @@ vous qui decidez.
 | `storage` | Tout ce qui precede |
 | `notifications` | Annoncer une offre, un defi de securite |
 | `clipboardWrite` | Copier un code. **C'est aussi par la qu'un code arrive dans le presse-papiers systeme** |
-| `scripting` | Le clic Steam, les sondes de diagnostic. Bornee aux hotes ci-dessous |
+| `scripting` | Le clic Steam, l'etape de recuperation dans la page du magasin. Bornee aux hotes ci-dessous |
 | `activeTab` | Le scanner de page (2.91.0) : « Cette page » dans le popup lit l'onglet ouvert -- ses liens, ses titres, son texte -- UNE fois, sur ce clic, pour dire quels jeux il cite et ce que vous en avez. Aucun acces permanent a aucun site, aucune installation de script ; Chrome ne l'annonce pas. Rien de ce qui est lu ne quitte la machine ni n'est garde |
-| `offscreen` | Lire du HTML : un service worker MV3 n'a pas de `DOMParser`. Absente sur Firefox |
 | `alarms` | Se reveiller pour verifier |
 | `contextMenus` | Le clic droit « Me prevenir quand ce jeu sera gratuit » (2.79.0), sur les seules fiches Steam, Epic et GOG et les liens qui y menent. N'ouvre l'acces a rien -- Chrome ne l'annonce meme pas. Sur une fiche, le titre est lu par `scripting` sur un hote deja autorise ; sur un lien, rien n'est lu dans la page qui le porte : le nom vient de l'adresse |
 | `steamcommunity.com` (hote) | **Optionnel** (`optional_host_permissions`). Lire VOTRE temps de jeu Steam, sur un clic, par l adresse /my/ qui se resout cote serveur -- aucun identifiant de profil n est demande ni stocke. Demande au moment du geste, retirable ensuite. De la 2.39.0 a la 2.46.0 il n etait declare nulle part, et Chrome refusait la demande : le temps de jeu ne s est jamais lu |

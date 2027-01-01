@@ -39,15 +39,25 @@ const PAGES_A_L_EXECUTION = Object.freeze([
   'pages/journal.html',
   'pages/collection.html',
   'pages/sentinel.html',
-  'pages/diagnostics.html',
   'pages/historique.html',
-  'pages/offscreen-html.html',
-  'pages/probe-offscreen.html',
   /* Le script du bouclier (2.122.0) : enregistre a l'execution, apres la permission facultative, jamais declare au manifeste
      (ce serait une permission a l'installation). Il doit pourtant etre DANS l'archive. */
   'content/shield.js',
   /* La GPL demande que son texte accompagne chaque copie (2.158.0). */
   'LICENSE',
+]);
+
+/**
+ * Les mesures de developpement (2.160.1) : elles restent dans le depot, ouvertes a la main,
+ * et ne partent plus chez l'utilisateur. Les journaux utiles sont dans pages/journal.html.
+ */
+export const HORS_PAQUET = Object.freeze([
+  'pages/diagnostics.html', 'pages/diagnostics.js',
+  'pages/probe-offscreen.html', 'pages/probe-offscreen.js',
+  /* Le document hors ecran ne servait qu'a elles. La permission `offscreen` est sortie du manifeste avec lui :
+     pour rejouer V0-3 ou V6-V7, la remettre le temps de la mesure. */
+  'pages/offscreen-html.html', 'pages/offscreen-html.js', 'watch/offscreen.js',
+  'watch/epic-mobile.js',
 ]);
 
 /** Les manifestes, par variante. La cle est le nom DANS l'archive. */
@@ -258,7 +268,7 @@ export function manquants(candidats, empaquetes) {
  */
 export function fichiersOublies(variante) {
   const empaquetes = new Set(fichiersDuPaquet(variante).map((e) => e.surDisque));
-  return manquants(candidatsAEmpaqueter(), empaquetes);
+  return manquants(candidatsAEmpaqueter(), empaquetes).filter((c) => !HORS_PAQUET.includes(c));
 }
 
 /* ------------------------------------------------------------- l'archive */

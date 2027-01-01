@@ -75,7 +75,3 @@ test('le rare est replie dans sa rubrique, ferme au depart', () => {
 test('toute case a cocher a son carre visible', () => {
   for (const [bloc] of HTML.matchAll(/<label class="check"[\s\S]*?<\/label>/g)) assert.match(bloc, /<span class="box"><\/span>/);
 });
-
-test('la cle a outils reste en bas du popup', () => {
-  assert.match(HTML.slice(HTML.indexOf('<footer>')), /id="open-diagnostics"/);
-});

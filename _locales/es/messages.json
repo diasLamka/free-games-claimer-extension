@@ -1049,9 +1049,6 @@
   "claimAllDone": {
     "message": "Hecho: $1 reclamados, $2 quedan para ti."
   },
-  "diagnostics": {
-    "message": "Diagnóstico"
-  },
   "verdictClaimed": {
     "message": "reclamado"
   },

@@ -439,7 +439,7 @@ pages/                      les pages de l'extension, une paire .html / .js chac
   historique                  ce qui est passe, pris ou rate, et ce que cela valait
   journal                     le journal de la veille, 500 entrees persistees
   sentinel                    le mode repli : reessayer une source en panne, sous surveillance
-  diagnostics                 mesures V0-2, V0-3, V6-V7 et V8 (jeux mobiles Epic)
+  diagnostics                 mesures V0-2, V0-3, V6-V7 et V8 : developpement seulement, hors des archives (remettre la permission offscreen pour V0-3 et V6-V7)
   offscreen-html              lecture de HTML pour le service worker, qui n'a pas de DOM
   probe-offscreen             la sonde hors ecran des diagnostics
 content/                    ce qui s'injecte dans les pages de magasin

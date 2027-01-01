@@ -1049,9 +1049,6 @@
   "claimAllDone": {
     "message": "تم: استلام $1، وبقي لك $2."
   },
-  "diagnostics": {
-    "message": "التشخيص"
-  },
   "verdictClaimed": {
     "message": "تم الاستلام"
   },

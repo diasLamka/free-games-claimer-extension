@@ -4,6 +4,12 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.160.1 -- 2027-01-01
+
+- **La cle a outils disparait du bas du popup** : elle ouvrait des mesures de developpement, pas des journaux. Le Journal et « Signaler » restent, ce sont eux qui servent en cas de probleme.
+- Ces mesures restent dans le depot, mais ne partent plus dans les archives Chrome et Firefox.
+- **Une permission de moins sur Chrome** : `offscreen` ne servait qu'a ces mesures.
+
 ## Extension 2.160.0 -- 2027-01-01
 
 - **Reglages plus courts**, comme dans l'appli : l'explication de chaque interrupteur passe dans sa bulle (au survol), et le rare est replie dans chaque rubrique (Steam, Filtres, Avance).

@@ -1049,9 +1049,6 @@
   "claimAllDone": {
     "message": "Končano: prevzeto $1, vam ostane $2."
   },
-  "diagnostics": {
-    "message": "Diagnostika"
-  },
   "verdictClaimed": {
     "message": "prevzeto"
   },

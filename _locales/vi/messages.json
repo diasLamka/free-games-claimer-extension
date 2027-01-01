@@ -1049,9 +1049,6 @@
   "claimAllDone": {
     "message": "Xong: đã nhận $1, còn $2 dành cho bạn."
   },
-  "diagnostics": {
-    "message": "Chẩn đoán"
-  },
   "verdictClaimed": {
     "message": "đã nhận"
   },
