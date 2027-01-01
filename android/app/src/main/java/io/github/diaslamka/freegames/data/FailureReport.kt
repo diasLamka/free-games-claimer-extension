@@ -76,7 +76,7 @@ object FailureReport {
     fun report(offer: Offer, attempt: Attempt?, version: String, now: Long): String {
         val f = attempt?.failure
         val lines = mutableListOf(
-            "Free Games Claimer -- rapport d'echec",
+            "ClaimMyGames -- rapport d'echec",
             "version : $version (appli)",
             "date : ${iso(now)}",
             "jeu : ${offer.shownTitle} (${offer.store})",

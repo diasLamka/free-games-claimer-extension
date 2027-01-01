@@ -308,7 +308,7 @@
     <string name="year_best_month">En iyi ay: %1$s, %2$d oyun</string>
     <string name="year_best_rated">En iyi puanlı: %1$s, Steam\'de %%%2$d</string>
     <string name="year_by_pc">PC\'nin aldığı: %1$d</string>
-    <string name="year_footer">Free Games Claimer ile alındı</string>
+    <string name="year_footer">ClaimMyGames ile alındı</string>
     <string name="year_share">Paylaş</string>
     <string name="year_empty">O yıl hiç oyun alınmadı.</string>
     <string name="tonight_title">Bu akşam şunu oynuyorum…</string>
@@ -530,7 +530,7 @@
     <string name="health_app_settings_open">Uygulama ayarlarını aç</string>
     <string name="health_diag_share">Tanılamayı paylaş</string>
     <string name="health_diag_hint">Çerez veya hesap adı yok.</string>
-    <string name="diag_subject">Free Games Claimer tanılaması</string>
+    <string name="diag_subject">ClaimMyGames tanılaması</string>
     <string name="health_test_run">Arka plan izlemeyi şimdi test et</string>
     <string name="health_test_hint">Arka planda gerçek bir geçiş çalıştırır. Telefonu kilitleyin: sonuç bildirim olarak gelir.</string>
     <string name="health_test_started">Test başladı: telefonu kilitleyin.</string>
@@ -557,12 +557,12 @@
     <string name="health_guide_title">İzlemeyi çalışır tutun</string>
     <string name="health_guide_intro">Telefonunuz için adımlar (%1$s). Menü adları değişebilir.</string>
     <string name="health_battery_open">Pil ayarlarını aç</string>
-    <string name="guide_oplus">1. Ayarlar › Pil (veya Uygulamalar › Uygulama yönetimi) › Free Games Claimer › arka plan etkinliğine izin verin ve « Otomatik başlatmaya izin ver »i açın.\n2. Son uygulamalar listesinde uygulamayı kilitleyin (kartının menüsü › Kilitle), böylece « tümünü temizle » onu atlasın.\n3. Uygulamayı kapatmak için kaydırıp atmayın: bu sistemde onu ve alarmlarını durdurur.</string>
-    <string name="guide_xiaomi">1. Ayarlar › Uygulamalar › Uygulamaları yönet › Free Games Claimer › « Otomatik başlat »ı açın.\n2. Aynı ekran › Pil tasarrufu › « Kısıtlama yok ».\n3. Son uygulamalar listesinde uygulamayı kilitleyin (kartına uzun basın › kilit simgesi).</string>
-    <string name="guide_samsung">1. Ayarlar › Pil › Arka plan kullanım sınırları › Hiç uyumayan uygulamalar › Free Games Claimer\'ı ekleyin.\n2. Ayarlar › Uygulamalar › Free Games Claimer › Pil › « Kısıtlanmamış ».</string>
-    <string name="guide_huawei">1. Ayarlar › Pil › Uygulama başlatma › Free Games Claimer › « Elle yönet »e geçin.\n2. « Otomatik başlat », « İkincil başlat » ve « Arka planda çalıştır »ı açın.</string>
-    <string name="guide_google">Ayarlar › Uygulamalar › Free Games Claimer › Uygulama pil kullanımı › « Kısıtlanmamış ». Pixel telefonlar uygulamayı başka türlü durdurmaz.</string>
-    <string name="guide_other">Ayarlar › Uygulamalar › Free Games Claimer › Pil: « Kısıtlanmamış »ı (veya « Optimize etme »yi) seçin. Telefonunuzda « Otomatik başlat » veya « Arka plan etkinliği » seçenekleri varsa açın ve varsa son uygulamalar listesinde uygulamayı kilitleyin.</string>
+    <string name="guide_oplus">1. Ayarlar › Pil (veya Uygulamalar › Uygulama yönetimi) › ClaimMyGames › arka plan etkinliğine izin verin ve « Otomatik başlatmaya izin ver »i açın.\n2. Son uygulamalar listesinde uygulamayı kilitleyin (kartının menüsü › Kilitle), böylece « tümünü temizle » onu atlasın.\n3. Uygulamayı kapatmak için kaydırıp atmayın: bu sistemde onu ve alarmlarını durdurur.</string>
+    <string name="guide_xiaomi">1. Ayarlar › Uygulamalar › Uygulamaları yönet › ClaimMyGames › « Otomatik başlat »ı açın.\n2. Aynı ekran › Pil tasarrufu › « Kısıtlama yok ».\n3. Son uygulamalar listesinde uygulamayı kilitleyin (kartına uzun basın › kilit simgesi).</string>
+    <string name="guide_samsung">1. Ayarlar › Pil › Arka plan kullanım sınırları › Hiç uyumayan uygulamalar › ClaimMyGames\'ı ekleyin.\n2. Ayarlar › Uygulamalar › ClaimMyGames › Pil › « Kısıtlanmamış ».</string>
+    <string name="guide_huawei">1. Ayarlar › Pil › Uygulama başlatma › ClaimMyGames › « Elle yönet »e geçin.\n2. « Otomatik başlat », « İkincil başlat » ve « Arka planda çalıştır »ı açın.</string>
+    <string name="guide_google">Ayarlar › Uygulamalar › ClaimMyGames › Uygulama pil kullanımı › « Kısıtlanmamış ». Pixel telefonlar uygulamayı başka türlü durdurmaz.</string>
+    <string name="guide_other">Ayarlar › Uygulamalar › ClaimMyGames › Pil: « Kısıtlanmamış »ı (veya « Optimize etme »yi) seçin. Telefonunuzda « Otomatik başlat » veya « Arka plan etkinliği » seçenekleri varsa açın ve varsa son uygulamalar listesinde uygulamayı kilitleyin.</string>
     <string name="backup_vault_title">Şifreli yedek</string>
     <string name="backup_vault_hint">İçinde mağaza oturumu yok.</string>
     <string name="backup_vault_export">Şifreli yedeği dışa aktar</string>
@@ -633,7 +633,7 @@
     <string name="notif_update_done">%1$s sürümüne güncellendi</string>
     <string name="notif_update_done_text">Uygulama güncel.</string>
     <string name="whats_new">Neler yeni?</string>
-    <string name="whats_new_text">• Yeni kurulumlarda GOG artık kendiliğinden alınmaz: koşulları bunu yasaklar. Mevcut ayarın değişmez.</string>
+    <string name="whats_new_text">• Yeni ad: ClaimMyGames.\n• Aynı uygulama, aynı oyunlar, aynı ayarlar.</string>
     <string name="got_on">Alındı: %1$s</string>
     <string name="got_by_pc_on">PC tarafından alındı: %1$s</string>
     <string name="got_seen_on">Zaten sizin, görüldü: %1$s</string>

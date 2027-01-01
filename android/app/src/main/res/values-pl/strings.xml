@@ -308,7 +308,7 @@
     <string name="year_best_month">Najlepszy miesiąc: %1$s, %2$d gier</string>
     <string name="year_best_rated">Najlepiej oceniona: %1$s, %2$d %% na Steam</string>
     <string name="year_by_pc">%1$d odebranych przez komputer</string>
-    <string name="year_footer">Odebrano z Free Games Claimer</string>
+    <string name="year_footer">Odebrano z ClaimMyGames</string>
     <string name="year_share">Udostępnij</string>
     <string name="year_empty">W tym roku nie odebrano żadnej gry.</string>
     <string name="tonight_title">Dziś wieczorem gram w…</string>
@@ -530,7 +530,7 @@
     <string name="health_app_settings_open">Otwórz ustawienia aplikacji</string>
     <string name="health_diag_share">Udostępnij diagnostykę</string>
     <string name="health_diag_hint">Bez ciasteczek i nazw kont.</string>
-    <string name="diag_subject">Diagnostyka Free Games Claimer</string>
+    <string name="diag_subject">Diagnostyka ClaimMyGames</string>
     <string name="health_test_run">Przetestuj teraz obserwację w tle</string>
     <string name="health_test_hint">Uruchamia prawdziwy przebieg w tle. Zablokuj telefon: wynik przyjdzie jako powiadomienie.</string>
     <string name="health_test_started">Test rozpoczęty: zablokuj telefon.</string>
@@ -557,12 +557,12 @@
     <string name="health_guide_title">Utrzymaj obserwację przy życiu</string>
     <string name="health_guide_intro">Kroki dla Twojego telefonu (%1$s). Nazwy menu się różnią.</string>
     <string name="health_battery_open">Otwórz ustawienia baterii</string>
-    <string name="guide_oplus">1. Ustawienia › Bateria (lub Aplikacje › Zarządzanie aplikacjami) › Free Games Claimer › zezwól na aktywność w tle i włącz « Zezwalaj na autostart ».\n2. Na liście ostatnich aplikacji zablokuj aplikację (menu jej karty › Zablokuj), aby « wyczyść wszystko » ją oszczędziło.\n3. Nie zamykaj aplikacji przesunięciem: w tym systemie to ją zatrzymuje, a wraz z nią jej alarmy.</string>
-    <string name="guide_xiaomi">1. Ustawienia › Aplikacje › Zarządzaj aplikacjami › Free Games Claimer › włącz « Autostart ».\n2. Ten sam ekran › Oszczędzanie baterii › « Bez ograniczeń ».\n3. Na liście ostatnich aplikacji zablokuj aplikację (przytrzymaj jej kartę › ikona kłódki).</string>
-    <string name="guide_samsung">1. Ustawienia › Bateria › Limity użycia w tle › Aplikacje nigdy nie usypiane › dodaj Free Games Claimer.\n2. Ustawienia › Aplikacje › Free Games Claimer › Bateria › « Bez ograniczeń ».</string>
-    <string name="guide_huawei">1. Ustawienia › Bateria › Uruchamianie aplikacji › Free Games Claimer › przełącz na « Zarządzaj ręcznie ».\n2. Włącz « Autostart », « Uruchamianie dodatkowe » i « Działaj w tle ».</string>
-    <string name="guide_google">Ustawienia › Aplikacje › Free Games Claimer › Użycie baterii przez aplikację › « Bez ograniczeń ». Telefony Pixel inaczej nie zatrzymują aplikacji.</string>
-    <string name="guide_other">Ustawienia › Aplikacje › Free Games Claimer › Bateria: wybierz « Bez ograniczeń » (lub « Nie optymalizuj »). Jeśli telefon ma opcje « Autostart » lub « Aktywność w tle », włącz je i zablokuj aplikację na liście ostatnich aplikacji, jeśli jest taka możliwość.</string>
+    <string name="guide_oplus">1. Ustawienia › Bateria (lub Aplikacje › Zarządzanie aplikacjami) › ClaimMyGames › zezwól na aktywność w tle i włącz « Zezwalaj na autostart ».\n2. Na liście ostatnich aplikacji zablokuj aplikację (menu jej karty › Zablokuj), aby « wyczyść wszystko » ją oszczędziło.\n3. Nie zamykaj aplikacji przesunięciem: w tym systemie to ją zatrzymuje, a wraz z nią jej alarmy.</string>
+    <string name="guide_xiaomi">1. Ustawienia › Aplikacje › Zarządzaj aplikacjami › ClaimMyGames › włącz « Autostart ».\n2. Ten sam ekran › Oszczędzanie baterii › « Bez ograniczeń ».\n3. Na liście ostatnich aplikacji zablokuj aplikację (przytrzymaj jej kartę › ikona kłódki).</string>
+    <string name="guide_samsung">1. Ustawienia › Bateria › Limity użycia w tle › Aplikacje nigdy nie usypiane › dodaj ClaimMyGames.\n2. Ustawienia › Aplikacje › ClaimMyGames › Bateria › « Bez ograniczeń ».</string>
+    <string name="guide_huawei">1. Ustawienia › Bateria › Uruchamianie aplikacji › ClaimMyGames › przełącz na « Zarządzaj ręcznie ».\n2. Włącz « Autostart », « Uruchamianie dodatkowe » i « Działaj w tle ».</string>
+    <string name="guide_google">Ustawienia › Aplikacje › ClaimMyGames › Użycie baterii przez aplikację › « Bez ograniczeń ». Telefony Pixel inaczej nie zatrzymują aplikacji.</string>
+    <string name="guide_other">Ustawienia › Aplikacje › ClaimMyGames › Bateria: wybierz « Bez ograniczeń » (lub « Nie optymalizuj »). Jeśli telefon ma opcje « Autostart » lub « Aktywność w tle », włącz je i zablokuj aplikację na liście ostatnich aplikacji, jeśli jest taka możliwość.</string>
     <string name="backup_vault_title">Szyfrowana kopia zapasowa</string>
     <string name="backup_vault_hint">Bez sesji sklepów.</string>
     <string name="backup_vault_export">Eksportuj szyfrowaną kopię</string>
@@ -633,7 +633,7 @@
     <string name="notif_update_done">Zaktualizowano do %1$s</string>
     <string name="notif_update_done_text">Aplikacja jest aktualna.</string>
     <string name="whats_new">Co nowego?</string>
-    <string name="whats_new_text">• W nowych instalacjach GOG nie jest już odbierany automatycznie: zabrania tego umowa. Twoje ustawienie się nie zmienia.</string>
+    <string name="whats_new_text">• Nowa nazwa: ClaimMyGames.\n• Ta sama aplikacja, te same gry, te same ustawienia.</string>
     <string name="got_on">Odebrano: %1$s</string>
     <string name="got_by_pc_on">Odebrane przez komputer: %1$s</string>
     <string name="got_seen_on">Już Twoje, zauważono: %1$s</string>

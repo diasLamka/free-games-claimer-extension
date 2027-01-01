@@ -308,7 +308,7 @@
     <string name="year_best_month">Najlepší mesiac: %1$s, hier: %2$d</string>
     <string name="year_best_rated">Najlepšie hodnotená: %1$s, %2$d %% na Steame</string>
     <string name="year_by_pc">%1$d získal PC</string>
-    <string name="year_footer">Získané pomocou Free Games Claimer</string>
+    <string name="year_footer">Získané pomocou ClaimMyGames</string>
     <string name="year_share">Zdieľať</string>
     <string name="year_empty">V tom roku žiadna získaná hra.</string>
     <string name="tonight_title">Dnes večer hrám…</string>
@@ -530,7 +530,7 @@
     <string name="health_app_settings_open">Otvoriť nastavenia aplikácie</string>
     <string name="health_diag_share">Zdieľať diagnostiku</string>
     <string name="health_diag_hint">Bez cookies a mien účtov.</string>
-    <string name="diag_subject">Diagnostika Free Games Claimer</string>
+    <string name="diag_subject">Diagnostika ClaimMyGames</string>
     <string name="health_test_run">Otestovať sledovanie na pozadí teraz</string>
     <string name="health_test_hint">Spustí skutočný prechod na pozadí. Zamknite telefón: výsledok príde ako upozornenie.</string>
     <string name="health_test_started">Test spustený: zamknite telefón.</string>
@@ -557,12 +557,12 @@
     <string name="health_guide_title">Udržať sledovanie v chode</string>
     <string name="health_guide_intro">Kroky pre váš telefón (%1$s). Názvy ponúk sa môžu líšiť.</string>
     <string name="health_battery_open">Otvoriť nastavenia batérie</string>
-    <string name="guide_oplus">1. Nastavenia › Batéria (alebo Aplikácie › Správa aplikácií) › Free Games Claimer › povoľte aktivitu na pozadí a zapnite „Povoliť automatické spustenie“.\n2. V zozname nedávnych aplikácií aplikáciu zamknite (ponuka jej karty › Zamknúť), aby ju „vymazať všetko“ ušetrilo.\n3. Aplikáciu nezatvárajte potiahnutím: v tomto systéme ju to zastaví, aj s jej budíkmi.</string>
-    <string name="guide_xiaomi">1. Nastavenia › Aplikácie › Spravovať aplikácie › Free Games Claimer › zapnite „Automatické spustenie“.\n2. Rovnaká obrazovka › Šetrič batérie › „Bez obmedzení“.\n3. V zozname nedávnych aplikácií aplikáciu zamknite (dlho podržte jej kartu › ikona zámku).</string>
-    <string name="guide_samsung">1. Nastavenia › Batéria › Obmedzenia používania na pozadí › Aplikácie, ktoré nikdy nespia › pridajte Free Games Claimer.\n2. Nastavenia › Aplikácie › Free Games Claimer › Batéria › „Bez obmedzení“.</string>
-    <string name="guide_huawei">1. Nastavenia › Batéria › Spúšťanie aplikácií › Free Games Claimer › prepnite na „Spravovať ručne“.\n2. Zapnite „Automatické spustenie“, „Sekundárne spustenie“ a „Beh na pozadí“.</string>
-    <string name="guide_google">Nastavenia › Aplikácie › Free Games Claimer › Využitie batérie aplikáciou › „Bez obmedzení“. Telefóny Pixel aplikáciu inak nezastavujú.</string>
-    <string name="guide_other">Nastavenia › Aplikácie › Free Games Claimer › Batéria: vyberte „Bez obmedzení“ (alebo „Neoptimalizovať“). Ak váš telefón ponúka možnosti „Automatické spustenie“ alebo „Aktivita na pozadí“, zapnite ich a aplikáciu zamknite v zozname nedávnych aplikácií, ak to ponúka.</string>
+    <string name="guide_oplus">1. Nastavenia › Batéria (alebo Aplikácie › Správa aplikácií) › ClaimMyGames › povoľte aktivitu na pozadí a zapnite „Povoliť automatické spustenie“.\n2. V zozname nedávnych aplikácií aplikáciu zamknite (ponuka jej karty › Zamknúť), aby ju „vymazať všetko“ ušetrilo.\n3. Aplikáciu nezatvárajte potiahnutím: v tomto systéme ju to zastaví, aj s jej budíkmi.</string>
+    <string name="guide_xiaomi">1. Nastavenia › Aplikácie › Spravovať aplikácie › ClaimMyGames › zapnite „Automatické spustenie“.\n2. Rovnaká obrazovka › Šetrič batérie › „Bez obmedzení“.\n3. V zozname nedávnych aplikácií aplikáciu zamknite (dlho podržte jej kartu › ikona zámku).</string>
+    <string name="guide_samsung">1. Nastavenia › Batéria › Obmedzenia používania na pozadí › Aplikácie, ktoré nikdy nespia › pridajte ClaimMyGames.\n2. Nastavenia › Aplikácie › ClaimMyGames › Batéria › „Bez obmedzení“.</string>
+    <string name="guide_huawei">1. Nastavenia › Batéria › Spúšťanie aplikácií › ClaimMyGames › prepnite na „Spravovať ručne“.\n2. Zapnite „Automatické spustenie“, „Sekundárne spustenie“ a „Beh na pozadí“.</string>
+    <string name="guide_google">Nastavenia › Aplikácie › ClaimMyGames › Využitie batérie aplikáciou › „Bez obmedzení“. Telefóny Pixel aplikáciu inak nezastavujú.</string>
+    <string name="guide_other">Nastavenia › Aplikácie › ClaimMyGames › Batéria: vyberte „Bez obmedzení“ (alebo „Neoptimalizovať“). Ak váš telefón ponúka možnosti „Automatické spustenie“ alebo „Aktivita na pozadí“, zapnite ich a aplikáciu zamknite v zozname nedávnych aplikácií, ak to ponúka.</string>
     <string name="backup_vault_title">Šifrovaná záloha</string>
     <string name="backup_vault_hint">Bez relácií obchodov.</string>
     <string name="backup_vault_export">Exportovať šifrovanú zálohu</string>
@@ -633,7 +633,7 @@
     <string name="notif_update_done">Aktualizované na %1$s</string>
     <string name="notif_update_done_text">Aplikácia je aktuálna.</string>
     <string name="whats_new">Čo je nové?</string>
-    <string name="whats_new_text">• Pri novej inštalácii sa GOG už nezískava sám: jeho podmienky to zakazujú. Tvoje nastavenie sa nemení.</string>
+    <string name="whats_new_text">• Nový názov: ClaimMyGames.\n• Rovnaká aplikácia, rovnaké hry, rovnaké nastavenia.</string>
     <string name="got_on">Získané %1$s</string>
     <string name="got_by_pc_on">Získané počítačom %1$s</string>
     <string name="got_seen_on">Už vaša, videné %1$s</string>

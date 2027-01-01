@@ -308,7 +308,7 @@
     <string name="year_best_month">最佳月份：%1$s，%2$d 款游戏</string>
     <string name="year_best_rated">评价最高：%1$s，Steam %2$d %%</string>
     <string name="year_by_pc">电脑领取了 %1$d 款</string>
-    <string name="year_footer">由 Free Games Claimer 领取</string>
+    <string name="year_footer">由 ClaimMyGames 领取</string>
     <string name="year_share">分享</string>
     <string name="year_empty">那一年没有领取游戏。</string>
     <string name="tonight_title">今晚我玩……</string>
@@ -530,7 +530,7 @@
     <string name="health_app_settings_open">打开应用设置</string>
     <string name="health_diag_share">分享诊断信息</string>
     <string name="health_diag_hint">不含 Cookie 或账号名称。</string>
-    <string name="diag_subject">Free Games Claimer 诊断信息</string>
+    <string name="diag_subject">ClaimMyGames 诊断信息</string>
     <string name="health_test_run">立即测试后台监视</string>
     <string name="health_test_hint">在后台运行一次真正的轮次。锁定手机：结果会以通知形式送达。</string>
     <string name="health_test_started">测试已开始：锁定手机。</string>
@@ -557,12 +557,12 @@
     <string name="health_guide_title">让监视保持运行</string>
     <string name="health_guide_intro">适用于你手机的步骤（%1$s）。菜单名称可能不同。</string>
     <string name="health_battery_open">打开电池设置</string>
-    <string name="guide_oplus">1. 设置 › 电池（或应用 › 应用管理）› Free Games Claimer › 允许后台活动，并开启“允许自启动”。\n2. 在最近任务列表中锁定该应用（其卡片菜单 › 锁定），这样“全部清除”就会放过它。\n3. 不要用划掉的方式关闭应用：在这个系统上，那会停止它以及它的闹钟。</string>
-    <string name="guide_xiaomi">1. 设置 › 应用 › 应用管理 › Free Games Claimer › 开启“自启动”。\n2. 同一屏幕 › 省电模式 › “无限制”。\n3. 在最近任务列表中锁定该应用（长按其卡片 › 锁图标）。</string>
-    <string name="guide_samsung">1. 设置 › 电池 › 后台使用限制 › 永不休眠的应用 › 添加 Free Games Claimer。\n2. 设置 › 应用 › Free Games Claimer › 电池 › “无限制”。</string>
-    <string name="guide_huawei">1. 设置 › 电池 › 应用启动管理 › Free Games Claimer › 切换为“手动管理”。\n2. 开启“自启动”“关联启动”和“后台活动”。</string>
-    <string name="guide_google">设置 › 应用 › Free Games Claimer › 应用电池使用情况 › “无限制”。Pixel 手机在其他情况下不会停止应用。</string>
-    <string name="guide_other">设置 › 应用 › Free Games Claimer › 电池：选择“无限制”（或“不优化”）。如果你的手机有“自启动”或“后台活动”选项，请开启；如果最近任务列表中可以锁定应用，也请锁定。</string>
+    <string name="guide_oplus">1. 设置 › 电池（或应用 › 应用管理）› ClaimMyGames › 允许后台活动，并开启“允许自启动”。\n2. 在最近任务列表中锁定该应用（其卡片菜单 › 锁定），这样“全部清除”就会放过它。\n3. 不要用划掉的方式关闭应用：在这个系统上，那会停止它以及它的闹钟。</string>
+    <string name="guide_xiaomi">1. 设置 › 应用 › 应用管理 › ClaimMyGames › 开启“自启动”。\n2. 同一屏幕 › 省电模式 › “无限制”。\n3. 在最近任务列表中锁定该应用（长按其卡片 › 锁图标）。</string>
+    <string name="guide_samsung">1. 设置 › 电池 › 后台使用限制 › 永不休眠的应用 › 添加 ClaimMyGames。\n2. 设置 › 应用 › ClaimMyGames › 电池 › “无限制”。</string>
+    <string name="guide_huawei">1. 设置 › 电池 › 应用启动管理 › ClaimMyGames › 切换为“手动管理”。\n2. 开启“自启动”“关联启动”和“后台活动”。</string>
+    <string name="guide_google">设置 › 应用 › ClaimMyGames › 应用电池使用情况 › “无限制”。Pixel 手机在其他情况下不会停止应用。</string>
+    <string name="guide_other">设置 › 应用 › ClaimMyGames › 电池：选择“无限制”（或“不优化”）。如果你的手机有“自启动”或“后台活动”选项，请开启；如果最近任务列表中可以锁定应用，也请锁定。</string>
     <string name="backup_vault_title">加密备份</string>
     <string name="backup_vault_hint">其中没有商店会话。</string>
     <string name="backup_vault_export">导出加密备份</string>
@@ -633,7 +633,7 @@
     <string name="notif_update_done">已更新到 %1$s</string>
     <string name="notif_update_done_text">应用已是最新版本。</string>
     <string name="whats_new">有什么新内容？</string>
-    <string name="whats_new_text">• 新安装时不再自动领取 GOG 游戏：其协议禁止这样做。你当前的设置不变。</string>
+    <string name="whats_new_text">• 新名称：ClaimMyGames。\n• 应用、游戏和设置都保持不变。</string>
     <string name="got_on">于 %1$s 领取</string>
     <string name="got_by_pc_on">电脑于 %1$s 领取</string>
     <string name="got_seen_on">已归你所有，%1$s 发现</string>

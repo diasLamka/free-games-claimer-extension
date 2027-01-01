@@ -308,7 +308,7 @@
     <string name="year_best_month">最佳月份：%1$s，%2$d 款遊戲</string>
     <string name="year_best_rated">評價最高：%1$s，Steam %2$d %%</string>
     <string name="year_by_pc">電腦領取了 %1$d 款</string>
-    <string name="year_footer">由 Free Games Claimer 領取</string>
+    <string name="year_footer">由 ClaimMyGames 領取</string>
     <string name="year_share">分享</string>
     <string name="year_empty">那一年沒有領取遊戲。</string>
     <string name="tonight_title">今晚我玩……</string>
@@ -530,7 +530,7 @@
     <string name="health_app_settings_open">開啟應用程式設定</string>
     <string name="health_diag_share">分享診斷資訊</string>
     <string name="health_diag_hint">不含 Cookie 或帳號名稱。</string>
-    <string name="diag_subject">Free Games Claimer 診斷資訊</string>
+    <string name="diag_subject">ClaimMyGames 診斷資訊</string>
     <string name="health_test_run">立即測試背景監視</string>
     <string name="health_test_hint">在背景執行一次真正的輪次。鎖定手機：結果會以通知形式送達。</string>
     <string name="health_test_started">測試已開始：鎖定手機。</string>
@@ -557,12 +557,12 @@
     <string name="health_guide_title">讓監視保持執行</string>
     <string name="health_guide_intro">適用於你手機的步驟（%1$s）。選單名稱可能不同。</string>
     <string name="health_battery_open">開啟電池設定</string>
-    <string name="guide_oplus">1. 設定 › 電池（或應用程式 › 應用程式管理）› Free Games Claimer › 允許背景活動，並開啟「允許自啟動」。\n2. 在最近任務清單中鎖定該應用程式（其卡片選單 › 鎖定），這樣「全部清除」就會放過它。\n3. 不要用劃掉的方式關閉應用程式：在這個系統上，那會停止它以及它的鬧鐘。</string>
-    <string name="guide_xiaomi">1. 設定 › 應用程式 › 應用程式管理 › Free Games Claimer › 開啟「自啟動」。\n2. 同一螢幕 › 省電模式 › 「無限制」。\n3. 在最近任務清單中鎖定該應用程式（長按其卡片 › 鎖圖示）。</string>
-    <string name="guide_samsung">1. 設定 › 電池 › 背景使用限制 › 永不休眠的應用程式 › 新增 Free Games Claimer。\n2. 設定 › 應用程式 › Free Games Claimer › 電池 › 「無限制」。</string>
-    <string name="guide_huawei">1. 設定 › 電池 › 應用程式啟動管理 › Free Games Claimer › 切換為「手動管理」。\n2. 開啟「自啟動」「連結啟動」和「背景活動」。</string>
-    <string name="guide_google">設定 › 應用程式 › Free Games Claimer › 應用程式電池使用情況 › 「無限制」。Pixel 手機在其他情況下不會停止應用程式。</string>
-    <string name="guide_other">設定 › 應用程式 › Free Games Claimer › 電池：選擇「無限制」（或「不最佳化」）。如果你的手機有「自啟動」或「背景活動」選項，請開啟；如果最近任務清單中可以鎖定應用程式，也請鎖定。</string>
+    <string name="guide_oplus">1. 設定 › 電池（或應用程式 › 應用程式管理）› ClaimMyGames › 允許背景活動，並開啟「允許自啟動」。\n2. 在最近任務清單中鎖定該應用程式（其卡片選單 › 鎖定），這樣「全部清除」就會放過它。\n3. 不要用劃掉的方式關閉應用程式：在這個系統上，那會停止它以及它的鬧鐘。</string>
+    <string name="guide_xiaomi">1. 設定 › 應用程式 › 應用程式管理 › ClaimMyGames › 開啟「自啟動」。\n2. 同一螢幕 › 省電模式 › 「無限制」。\n3. 在最近任務清單中鎖定該應用程式（長按其卡片 › 鎖圖示）。</string>
+    <string name="guide_samsung">1. 設定 › 電池 › 背景使用限制 › 永不休眠的應用程式 › 新增 ClaimMyGames。\n2. 設定 › 應用程式 › ClaimMyGames › 電池 › 「無限制」。</string>
+    <string name="guide_huawei">1. 設定 › 電池 › 應用程式啟動管理 › ClaimMyGames › 切換為「手動管理」。\n2. 開啟「自啟動」「連結啟動」和「背景活動」。</string>
+    <string name="guide_google">設定 › 應用程式 › ClaimMyGames › 應用程式電池使用情況 › 「無限制」。Pixel 手機在其他情況下不會停止應用程式。</string>
+    <string name="guide_other">設定 › 應用程式 › ClaimMyGames › 電池：選擇「無限制」（或「不最佳化」）。如果你的手機有「自啟動」或「背景活動」選項，請開啟；如果最近任務清單中可以鎖定應用程式，也請鎖定。</string>
     <string name="backup_vault_title">加密備份</string>
     <string name="backup_vault_hint">其中沒有商店會話。</string>
     <string name="backup_vault_export">匯出加密備份</string>
@@ -633,7 +633,7 @@
     <string name="notif_update_done">已更新至 %1$s</string>
     <string name="notif_update_done_text">應用程式已是最新版本。</string>
     <string name="whats_new">有什麼新內容？</string>
-    <string name="whats_new_text">• 新安裝時不再自動領取 GOG 遊戲：其協議禁止這樣做。你目前的設定不變。</string>
+    <string name="whats_new_text">• 新名稱：ClaimMyGames。\n• 應用程式、遊戲和設定都維持不變。</string>
     <string name="got_on">於 %1$s 領取</string>
     <string name="got_by_pc_on">電腦於 %1$s 領取</string>
     <string name="got_seen_on">已歸你所有，%1$s 發現</string>

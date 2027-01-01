@@ -308,7 +308,7 @@
     <string name="year_best_month">Melhor mês: %1$s, %2$d jogos</string>
     <string name="year_best_rated">Mais bem avaliado: %1$s, %2$d %% na Steam</string>
     <string name="year_by_pc">%1$d pegos pelo PC</string>
-    <string name="year_footer">Resgatado com o Free Games Claimer</string>
+    <string name="year_footer">Resgatado com o ClaimMyGames</string>
     <string name="year_share">Compartilhar</string>
     <string name="year_empty">Nenhum jogo pego nesse ano.</string>
     <string name="tonight_title">Hoje à noite vou jogar…</string>
@@ -530,7 +530,7 @@
     <string name="health_app_settings_open">Abrir as configurações do app</string>
     <string name="health_diag_share">Compartilhar o diagnóstico</string>
     <string name="health_diag_hint">Sem cookies nem nomes de conta.</string>
-    <string name="diag_subject">Diagnóstico do Free Games Claimer</string>
+    <string name="diag_subject">Diagnóstico do ClaimMyGames</string>
     <string name="health_test_run">Testar a vigilância em segundo plano agora</string>
     <string name="health_test_hint">Executa uma passagem real em segundo plano. Bloqueie o celular: o resultado chega como notificação.</string>
     <string name="health_test_started">Teste iniciado: bloqueie o celular.</string>
@@ -557,12 +557,12 @@
     <string name="health_guide_title">Mantenha a vigilância rodando</string>
     <string name="health_guide_intro">Passos para o seu celular (%1$s). Os nomes dos menus variam.</string>
     <string name="health_battery_open">Abrir as configurações da bateria</string>
-    <string name="guide_oplus">1. Configurações › Bateria (ou Apps › Gerenciar apps) › Free Games Claimer › permita atividade em segundo plano e ative « Permitir início automático ».\n2. Na lista de apps recentes, bloqueie o app (menu do cartão › Bloquear) para que « limpar tudo » o poupe.\n3. Não deslize o app para fechá-lo: neste sistema isso o para, e seus alarmes junto.</string>
-    <string name="guide_xiaomi">1. Configurações › Apps › Gerenciar apps › Free Games Claimer › ative « Início automático ».\n2. Mesma tela › Economia de bateria › « Sem restrições ».\n3. Na lista de apps recentes, bloqueie o app (toque longo no cartão › ícone de cadeado).</string>
-    <string name="guide_samsung">1. Configurações › Bateria › Limites de uso em segundo plano › Apps que nunca dormem › adicione o Free Games Claimer.\n2. Configurações › Apps › Free Games Claimer › Bateria › « Sem restrições ».</string>
-    <string name="guide_huawei">1. Configurações › Bateria › Início de apps › Free Games Claimer › mude para « Gerenciar manualmente ».\n2. Ative « Início automático », « Início secundário » e « Executar em segundo plano ».</string>
-    <string name="guide_google">Configurações › Apps › Free Games Claimer › Uso da bateria do app › « Sem restrições ». Os Pixel não param o app de outro jeito.</string>
-    <string name="guide_other">Configurações › Apps › Free Games Claimer › Bateria: escolha « Sem restrições » (ou « Não otimizar »). Se o seu celular tiver opções « Início automático » ou « Atividade em segundo plano », ative-as e bloqueie o app na lista de apps recentes, se houver essa opção.</string>
+    <string name="guide_oplus">1. Configurações › Bateria (ou Apps › Gerenciar apps) › ClaimMyGames › permita atividade em segundo plano e ative « Permitir início automático ».\n2. Na lista de apps recentes, bloqueie o app (menu do cartão › Bloquear) para que « limpar tudo » o poupe.\n3. Não deslize o app para fechá-lo: neste sistema isso o para, e seus alarmes junto.</string>
+    <string name="guide_xiaomi">1. Configurações › Apps › Gerenciar apps › ClaimMyGames › ative « Início automático ».\n2. Mesma tela › Economia de bateria › « Sem restrições ».\n3. Na lista de apps recentes, bloqueie o app (toque longo no cartão › ícone de cadeado).</string>
+    <string name="guide_samsung">1. Configurações › Bateria › Limites de uso em segundo plano › Apps que nunca dormem › adicione o ClaimMyGames.\n2. Configurações › Apps › ClaimMyGames › Bateria › « Sem restrições ».</string>
+    <string name="guide_huawei">1. Configurações › Bateria › Início de apps › ClaimMyGames › mude para « Gerenciar manualmente ».\n2. Ative « Início automático », « Início secundário » e « Executar em segundo plano ».</string>
+    <string name="guide_google">Configurações › Apps › ClaimMyGames › Uso da bateria do app › « Sem restrições ». Os Pixel não param o app de outro jeito.</string>
+    <string name="guide_other">Configurações › Apps › ClaimMyGames › Bateria: escolha « Sem restrições » (ou « Não otimizar »). Se o seu celular tiver opções « Início automático » ou « Atividade em segundo plano », ative-as e bloqueie o app na lista de apps recentes, se houver essa opção.</string>
     <string name="backup_vault_title">Backup criptografado</string>
     <string name="backup_vault_hint">Sem sessões das lojas.</string>
     <string name="backup_vault_export">Exportar um backup criptografado</string>
@@ -633,7 +633,7 @@
     <string name="notif_update_done">Atualizado para %1$s</string>
     <string name="notif_update_done_text">O app está atualizado.</string>
     <string name="whats_new">O que há de novo?</string>
-    <string name="whats_new_text">• Em novas instalações, a GOG não é mais resgatada sozinha: os termos proíbem. Seu ajuste atual não muda.</string>
+    <string name="whats_new_text">• Novo nome: ClaimMyGames.\n• Mesmo app, mesmos jogos, mesmas configurações.</string>
     <string name="got_on">Resgatado em %1$s</string>
     <string name="got_by_pc_on">Resgatado pelo PC em %1$s</string>
     <string name="got_seen_on">Já é seu, visto em %1$s</string>

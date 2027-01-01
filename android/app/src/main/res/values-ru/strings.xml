@@ -308,7 +308,7 @@
     <string name="year_best_month">Лучший месяц: %1$s, игр: %2$d</string>
     <string name="year_best_rated">Лучшая по оценкам: %1$s, %2$d %% в Steam</string>
     <string name="year_by_pc">%1$d забрано ПК</string>
-    <string name="year_footer">Забрано с Free Games Claimer</string>
+    <string name="year_footer">Забрано с ClaimMyGames</string>
     <string name="year_share">Поделиться</string>
     <string name="year_empty">В этом году не забрано ни одной игры.</string>
     <string name="tonight_title">Сегодня вечером играю в…</string>
@@ -530,7 +530,7 @@
     <string name="health_app_settings_open">Открыть настройки приложения</string>
     <string name="health_diag_share">Поделиться диагностикой</string>
     <string name="health_diag_hint">Без cookie и имён аккаунтов.</string>
-    <string name="diag_subject">Диагностика Free Games Claimer</string>
+    <string name="diag_subject">Диагностика ClaimMyGames</string>
     <string name="health_test_run">Проверить фоновое наблюдение сейчас</string>
     <string name="health_test_hint">Запускает настоящий проход в фоне. Заблокируйте телефон: результат придёт уведомлением.</string>
     <string name="health_test_started">Тест запущен: заблокируйте телефон.</string>
@@ -557,12 +557,12 @@
     <string name="health_guide_title">Сохраните наблюдение рабочим</string>
     <string name="health_guide_intro">Шаги для вашего телефона (%1$s). Названия меню могут отличаться.</string>
     <string name="health_battery_open">Открыть настройки батареи</string>
-    <string name="guide_oplus">1. Настройки › Батарея (или Приложения › Управление приложениями) › Free Games Claimer › разрешите фоновую активность и включите « Разрешить автозапуск ».\n2. В списке недавних приложений заблокируйте приложение (меню его карточки › Заблокировать), чтобы « очистить всё » его не трогало.\n3. Не закрывайте приложение смахиванием: в этой системе это останавливает его вместе с его будильниками.</string>
-    <string name="guide_xiaomi">1. Настройки › Приложения › Управление приложениями › Free Games Claimer › включите « Автозапуск ».\n2. Тот же экран › Экономия заряда › « Без ограничений ».\n3. В списке недавних приложений заблокируйте приложение (долгое нажатие на карточку › значок замка).</string>
-    <string name="guide_samsung">1. Настройки › Батарея › Ограничения работы в фоне › Приложения, которые никогда не спят › добавьте Free Games Claimer.\n2. Настройки › Приложения › Free Games Claimer › Батарея › « Без ограничений ».</string>
-    <string name="guide_huawei">1. Настройки › Батарея › Запуск приложений › Free Games Claimer › переключите на « Управлять вручную ».\n2. Включите « Автозапуск », « Вторичный запуск » и « Работа в фоновом режиме ».</string>
-    <string name="guide_google">Настройки › Приложения › Free Games Claimer › Расход заряда приложением › « Без ограничений ». На телефонах Pixel приложение иначе не останавливается.</string>
-    <string name="guide_other">Настройки › Приложения › Free Games Claimer › Батарея: выберите « Без ограничений » (или « Не оптимизировать »). Если в вашем телефоне есть пункты « Автозапуск » или « Фоновая активность », включите их и заблокируйте приложение в списке недавних, если такая возможность есть.</string>
+    <string name="guide_oplus">1. Настройки › Батарея (или Приложения › Управление приложениями) › ClaimMyGames › разрешите фоновую активность и включите « Разрешить автозапуск ».\n2. В списке недавних приложений заблокируйте приложение (меню его карточки › Заблокировать), чтобы « очистить всё » его не трогало.\n3. Не закрывайте приложение смахиванием: в этой системе это останавливает его вместе с его будильниками.</string>
+    <string name="guide_xiaomi">1. Настройки › Приложения › Управление приложениями › ClaimMyGames › включите « Автозапуск ».\n2. Тот же экран › Экономия заряда › « Без ограничений ».\n3. В списке недавних приложений заблокируйте приложение (долгое нажатие на карточку › значок замка).</string>
+    <string name="guide_samsung">1. Настройки › Батарея › Ограничения работы в фоне › Приложения, которые никогда не спят › добавьте ClaimMyGames.\n2. Настройки › Приложения › ClaimMyGames › Батарея › « Без ограничений ».</string>
+    <string name="guide_huawei">1. Настройки › Батарея › Запуск приложений › ClaimMyGames › переключите на « Управлять вручную ».\n2. Включите « Автозапуск », « Вторичный запуск » и « Работа в фоновом режиме ».</string>
+    <string name="guide_google">Настройки › Приложения › ClaimMyGames › Расход заряда приложением › « Без ограничений ». На телефонах Pixel приложение иначе не останавливается.</string>
+    <string name="guide_other">Настройки › Приложения › ClaimMyGames › Батарея: выберите « Без ограничений » (или « Не оптимизировать »). Если в вашем телефоне есть пункты « Автозапуск » или « Фоновая активность », включите их и заблокируйте приложение в списке недавних, если такая возможность есть.</string>
     <string name="backup_vault_title">Зашифрованная резервная копия</string>
     <string name="backup_vault_hint">Без сессий магазинов.</string>
     <string name="backup_vault_export">Экспортировать зашифрованную копию</string>
@@ -633,7 +633,7 @@
     <string name="notif_update_done">Обновлено до %1$s</string>
     <string name="notif_update_done_text">Приложение обновлено.</string>
     <string name="whats_new">Что нового?</string>
-    <string name="whats_new_text">• В новых установках GOG больше не забирается сам: это запрещают его условия. Ваша настройка не меняется.</string>
+    <string name="whats_new_text">• Новое название: ClaimMyGames.\n• То же приложение, те же игры, те же настройки.</string>
     <string name="got_on">Забрано %1$s</string>
     <string name="got_by_pc_on">Забрано ПК %1$s</string>
     <string name="got_seen_on">Уже ваше, замечено %1$s</string>

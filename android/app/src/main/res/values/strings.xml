@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Genere : une seule table pour toutes les langues, comme les _locales de l'extension. -->
 <resources>
-    <string name="app_name" translatable="false">Free Games Claimer</string>
+    <string name="app_name" translatable="false">ClaimMyGames</string>
     <string name="share_target">Check or wish for this game</string>
     <string name="tab_games">Free games</string>
     <string name="tab_games_short">Games</string>
@@ -309,7 +309,7 @@
     <string name="year_best_month">Best month: %1$s, %2$d games</string>
     <string name="year_best_rated">Best rated: %1$s, %2$d %% on Steam</string>
     <string name="year_by_pc">%1$d taken by the PC</string>
-    <string name="year_footer">Claimed with Free Games Claimer</string>
+    <string name="year_footer">Claimed with ClaimMyGames</string>
     <string name="year_share">Share</string>
     <string name="year_empty">No game taken that year.</string>
     <string name="tonight_title">Tonight I\'m playing…</string>
@@ -531,7 +531,7 @@
     <string name="health_app_settings_open">Open the app settings</string>
     <string name="health_diag_share">Share the diagnostic</string>
     <string name="health_diag_hint">No cookies or account names.</string>
-    <string name="diag_subject">Free Games Claimer diagnostic</string>
+    <string name="diag_subject">ClaimMyGames diagnostic</string>
     <string name="health_test_run">Test the background watch now</string>
     <string name="health_test_hint">Runs a real pass in the background. Lock the phone: the result comes as a notification.</string>
     <string name="health_test_started">Test started: lock the phone.</string>
@@ -558,12 +558,12 @@
     <string name="health_guide_title">Keep the watch running</string>
     <string name="health_guide_intro">Steps for your phone (%1$s). Menu names vary.</string>
     <string name="health_battery_open">Open battery settings</string>
-    <string name="guide_oplus">1. Settings › Battery (or Apps › App management) › Free Games Claimer › allow background activity, and turn on « Allow auto-launch ».\n2. In the recent apps list, lock the app (menu of its card › Lock) so « clear all » spares it.\n3. Do not swipe the app away to close it: on this system that stops it, and its alarms with it.</string>
-    <string name="guide_xiaomi">1. Settings › Apps › Manage apps › Free Games Claimer › turn on « Autostart ».\n2. Same screen › Battery saver › « No restrictions ».\n3. In the recent apps list, lock the app (long press its card › lock icon).</string>
-    <string name="guide_samsung">1. Settings › Battery › Background usage limits › Never sleeping apps › add Free Games Claimer.\n2. Settings › Apps › Free Games Claimer › Battery › « Unrestricted ».</string>
-    <string name="guide_huawei">1. Settings › Battery › App launch › Free Games Claimer › switch to « Manage manually ».\n2. Turn on « Auto-launch », « Secondary launch » and « Run in background ».</string>
-    <string name="guide_google">Settings › Apps › Free Games Claimer › App battery usage › « Unrestricted ». Pixel phones do not stop the app otherwise.</string>
-    <string name="guide_other">Settings › Apps › Free Games Claimer › Battery: choose « Unrestricted » (or « Don\'t optimise »). If your phone has « Autostart » or « Background activity » options, turn them on, and lock the app in the recent apps list if it offers that.</string>
+    <string name="guide_oplus">1. Settings › Battery (or Apps › App management) › ClaimMyGames › allow background activity, and turn on « Allow auto-launch ».\n2. In the recent apps list, lock the app (menu of its card › Lock) so « clear all » spares it.\n3. Do not swipe the app away to close it: on this system that stops it, and its alarms with it.</string>
+    <string name="guide_xiaomi">1. Settings › Apps › Manage apps › ClaimMyGames › turn on « Autostart ».\n2. Same screen › Battery saver › « No restrictions ».\n3. In the recent apps list, lock the app (long press its card › lock icon).</string>
+    <string name="guide_samsung">1. Settings › Battery › Background usage limits › Never sleeping apps › add ClaimMyGames.\n2. Settings › Apps › ClaimMyGames › Battery › « Unrestricted ».</string>
+    <string name="guide_huawei">1. Settings › Battery › App launch › ClaimMyGames › switch to « Manage manually ».\n2. Turn on « Auto-launch », « Secondary launch » and « Run in background ».</string>
+    <string name="guide_google">Settings › Apps › ClaimMyGames › App battery usage › « Unrestricted ». Pixel phones do not stop the app otherwise.</string>
+    <string name="guide_other">Settings › Apps › ClaimMyGames › Battery: choose « Unrestricted » (or « Don\'t optimise »). If your phone has « Autostart » or « Background activity » options, turn them on, and lock the app in the recent apps list if it offers that.</string>
     <string name="backup_vault_title">Encrypted backup</string>
     <string name="backup_vault_hint">No store sessions in it.</string>
     <string name="backup_vault_export">Export an encrypted backup</string>
@@ -634,7 +634,7 @@
     <string name="notif_update_done">Updated to %1$s</string>
     <string name="notif_update_done_text">The app is up to date.</string>
     <string name="whats_new">What’s new?</string>
-    <string name="whats_new_text">• On a new install, GOG is no longer claimed automatically: its agreement forbids it. Your current setting does not change.</string>
+    <string name="whats_new_text">• New name: ClaimMyGames.\n• Same app, same games, same settings.</string>
     <string name="got_on">Claimed on %1$s</string>
     <string name="got_by_pc_on">Claimed by the PC on %1$s</string>
     <string name="got_seen_on">Already yours, seen on %1$s</string>

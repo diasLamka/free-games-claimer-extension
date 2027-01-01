@@ -1,4 +1,4 @@
-# Free Games Claimer -- l'appli Android
+# ClaimMyGames -- l'appli Android
 
 La meme chose que l'extension, sur le telephone, en **vraie appli** : ecrans
 natifs (Kotlin, Jetpack Compose), veille de fond, notifications. Pas une page

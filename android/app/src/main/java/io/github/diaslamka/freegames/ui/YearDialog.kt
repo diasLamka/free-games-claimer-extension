@@ -50,7 +50,7 @@ fun yearTexts(context: Context, r: Year.Recap): YearCard.Texts {
         if (r.byPc > 0) add(context.getString(R.string.year_by_pc, r.byPc))
     }
     return YearCard.Texts(
-        kicker = "Free Games",
+        kicker = "ClaimMyGames",
         title = context.getString(R.string.year_title, r.year),
         subtitle = context.getString(R.string.year_subtitle),
         valueLabel = context.getString(R.string.year_value),

@@ -308,7 +308,7 @@
     <string name="year_best_month">Mois record : %1$s, %2$d jeux</string>
     <string name="year_best_rated">Le mieux noté : %1$s, %2$d %% sur Steam</string>
     <string name="year_by_pc">%1$d pris par le PC</string>
-    <string name="year_footer">Pris avec Free Games Claimer</string>
+    <string name="year_footer">Pris avec ClaimMyGames</string>
     <string name="year_share">Partager</string>
     <string name="year_empty">Aucun jeu pris cette année-là.</string>
     <string name="tonight_title">Ce soir je joue à…</string>
@@ -530,7 +530,7 @@
     <string name="health_app_settings_open">Ouvrir les réglages de l\'appli</string>
     <string name="health_diag_share">Partager le diagnostic</string>
     <string name="health_diag_hint">Ni cookie, ni nom de compte.</string>
-    <string name="diag_subject">Diagnostic Free Games Claimer</string>
+    <string name="diag_subject">Diagnostic ClaimMyGames</string>
     <string name="health_test_run">Tester la veille de fond maintenant</string>
     <string name="health_test_hint">Lance un vrai passage en fond. Verrouille le téléphone : le résultat arrive en notification.</string>
     <string name="health_test_started">Test lancé : verrouille le téléphone.</string>
@@ -557,12 +557,12 @@
     <string name="health_guide_title">Garder la veille en marche</string>
     <string name="health_guide_intro">Marche à suivre pour ton téléphone (%1$s). Les noms de menus varient.</string>
     <string name="health_battery_open">Ouvrir les réglages de batterie</string>
-    <string name="guide_oplus">1. Réglages › Batterie (ou Applis › Gestion des applis) › Free Games Claimer › autoriser l\'activité en arrière-plan, et activer « Autoriser le lancement automatique ».\n2. Dans la liste des applis récentes, verrouille l\'appli (menu de sa carte › Verrouiller) pour que « Tout effacer » l\'épargne.\n3. Ne ferme pas l\'appli en la balayant : sur ce système, cela l\'arrête, et ses alarmes avec.</string>
-    <string name="guide_xiaomi">1. Réglages › Applications › Gérer les applications › Free Games Claimer › activer « Démarrage automatique ».\n2. Même écran › Économiseur de batterie › « Aucune restriction ».\n3. Dans la liste des applis récentes, verrouille l\'appli (appui long sur sa carte › icône de cadenas).</string>
-    <string name="guide_samsung">1. Réglages › Batterie › Limites d\'utilisation en arrière-plan › Applis jamais en veille › ajouter Free Games Claimer.\n2. Réglages › Applications › Free Games Claimer › Batterie › « Sans restriction ».</string>
-    <string name="guide_huawei">1. Réglages › Batterie › Lancement des applications › Free Games Claimer › passer en « Gérer manuellement ».\n2. Activer « Lancement automatique », « Lancement secondaire » et « Exécution en arrière-plan ».</string>
-    <string name="guide_google">Réglages › Applications › Free Games Claimer › Utilisation de la batterie de l\'appli › « Sans restriction ». Les Pixel n\'arrêtent pas l\'appli autrement.</string>
-    <string name="guide_other">Réglages › Applications › Free Games Claimer › Batterie : choisis « Sans restriction » (ou « Ne pas optimiser »). Si ton téléphone propose « Démarrage automatique » ou « Activité en arrière-plan », active-les, et verrouille l\'appli dans la liste des applis récentes s\'il le permet.</string>
+    <string name="guide_oplus">1. Réglages › Batterie (ou Applis › Gestion des applis) › ClaimMyGames › autoriser l\'activité en arrière-plan, et activer « Autoriser le lancement automatique ».\n2. Dans la liste des applis récentes, verrouille l\'appli (menu de sa carte › Verrouiller) pour que « Tout effacer » l\'épargne.\n3. Ne ferme pas l\'appli en la balayant : sur ce système, cela l\'arrête, et ses alarmes avec.</string>
+    <string name="guide_xiaomi">1. Réglages › Applications › Gérer les applications › ClaimMyGames › activer « Démarrage automatique ».\n2. Même écran › Économiseur de batterie › « Aucune restriction ».\n3. Dans la liste des applis récentes, verrouille l\'appli (appui long sur sa carte › icône de cadenas).</string>
+    <string name="guide_samsung">1. Réglages › Batterie › Limites d\'utilisation en arrière-plan › Applis jamais en veille › ajouter ClaimMyGames.\n2. Réglages › Applications › ClaimMyGames › Batterie › « Sans restriction ».</string>
+    <string name="guide_huawei">1. Réglages › Batterie › Lancement des applications › ClaimMyGames › passer en « Gérer manuellement ».\n2. Activer « Lancement automatique », « Lancement secondaire » et « Exécution en arrière-plan ».</string>
+    <string name="guide_google">Réglages › Applications › ClaimMyGames › Utilisation de la batterie de l\'appli › « Sans restriction ». Les Pixel n\'arrêtent pas l\'appli autrement.</string>
+    <string name="guide_other">Réglages › Applications › ClaimMyGames › Batterie : choisis « Sans restriction » (ou « Ne pas optimiser »). Si ton téléphone propose « Démarrage automatique » ou « Activité en arrière-plan », active-les, et verrouille l\'appli dans la liste des applis récentes s\'il le permet.</string>
     <string name="backup_vault_title">Sauvegarde chiffrée</string>
     <string name="backup_vault_hint">Sans les sessions des magasins.</string>
     <string name="backup_vault_export">Exporter une sauvegarde chiffrée</string>
@@ -633,7 +633,7 @@
     <string name="notif_update_done">Mise à jour %1$s installée</string>
     <string name="notif_update_done_text">L’appli est à jour.</string>
     <string name="whats_new">Quoi de neuf ?</string>
-    <string name="whats_new_text">• Sur une nouvelle installation, GOG n’est plus récupéré tout seul : ses conditions l’interdisent. Ton réglage actuel ne change pas.</string>
+    <string name="whats_new_text">• Nouveau nom : ClaimMyGames.\n• Même appli, mêmes jeux, mêmes réglages.</string>
     <string name="got_on">Récupéré le %1$s</string>
     <string name="got_by_pc_on">Récupéré par le PC le %1$s</string>
     <string name="got_seen_on">Déjà à toi, vu le %1$s</string>

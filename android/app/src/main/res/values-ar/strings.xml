@@ -308,7 +308,7 @@
     <string name="year_best_month">أفضل شهر: %1$s، الألعاب: %2$d</string>
     <string name="year_best_rated">الأعلى تقييماً: %1$s، %2$d %% على Steam</string>
     <string name="year_by_pc">%1$d استلمها الحاسوب</string>
-    <string name="year_footer">استُلمت بواسطة Free Games Claimer</string>
+    <string name="year_footer">استُلمت بواسطة ClaimMyGames</string>
     <string name="year_share">مشاركة</string>
     <string name="year_empty">لم تُستلم أي لعبة في ذلك العام.</string>
     <string name="tonight_title">الليلة ألعب…</string>
@@ -530,7 +530,7 @@
     <string name="health_app_settings_open">فتح إعدادات التطبيق</string>
     <string name="health_diag_share">مشاركة التشخيص</string>
     <string name="health_diag_hint">دون ملفات تعريف الارتباط أو أسماء الحسابات.</string>
-    <string name="diag_subject">تشخيص Free Games Claimer</string>
+    <string name="diag_subject">تشخيص ClaimMyGames</string>
     <string name="health_test_run">اختبر المراقبة في الخلفية الآن</string>
     <string name="health_test_hint">يشغّل تمريرة حقيقية في الخلفية. اقفل الهاتف: تصلك النتيجة كإشعار.</string>
     <string name="health_test_started">بدأ الاختبار: اقفل الهاتف.</string>
@@ -557,12 +557,12 @@
     <string name="health_guide_title">إبقاء المراقبة تعمل</string>
     <string name="health_guide_intro">خطوات لهاتفك (%1$s). قد تختلف أسماء القوائم.</string>
     <string name="health_battery_open">فتح إعدادات البطارية</string>
-    <string name="guide_oplus">1. الإعدادات › البطارية (أو التطبيقات › إدارة التطبيقات) › Free Games Claimer › اسمح بالنشاط في الخلفية وفعّل «السماح بالتشغيل التلقائي».\n2. في قائمة التطبيقات الأخيرة، اقفل التطبيق (قائمة بطاقته › قفل) كي لا يمسحه «مسح الكل».\n3. لا تسحب التطبيق لإغلاقه: في هذا النظام يؤدي ذلك إلى إيقافه ومعه منبّهاته.</string>
-    <string name="guide_xiaomi">1. الإعدادات › التطبيقات › إدارة التطبيقات › Free Games Claimer › فعّل «التشغيل التلقائي».\n2. الشاشة نفسها › موفّر البطارية › «بلا قيود».\n3. في قائمة التطبيقات الأخيرة، اقفل التطبيق (اضغط مطولاً على بطاقته › أيقونة القفل).</string>
-    <string name="guide_samsung">1. الإعدادات › البطارية › حدود الاستخدام في الخلفية › التطبيقات التي لا تنام أبداً › أضف Free Games Claimer.\n2. الإعدادات › التطبيقات › Free Games Claimer › البطارية › «بلا قيود».</string>
-    <string name="guide_huawei">1. الإعدادات › البطارية › تشغيل التطبيقات › Free Games Claimer › بدّل إلى «إدارة يدوية».\n2. فعّل «التشغيل التلقائي» و«التشغيل الثانوي» و«التشغيل في الخلفية».</string>
-    <string name="guide_google">الإعدادات › التطبيقات › Free Games Claimer › استخدام البطارية للتطبيق › «بلا قيود». هواتف Pixel لا توقف التطبيق بخلاف ذلك.</string>
-    <string name="guide_other">الإعدادات › التطبيقات › Free Games Claimer › البطارية: اختر «بلا قيود» (أو «عدم التحسين»). إذا كان في هاتفك خيارا «التشغيل التلقائي» أو «النشاط في الخلفية»، ففعّلهما، واقفل التطبيق في قائمة التطبيقات الأخيرة إن أتاح ذلك.</string>
+    <string name="guide_oplus">1. الإعدادات › البطارية (أو التطبيقات › إدارة التطبيقات) › ClaimMyGames › اسمح بالنشاط في الخلفية وفعّل «السماح بالتشغيل التلقائي».\n2. في قائمة التطبيقات الأخيرة، اقفل التطبيق (قائمة بطاقته › قفل) كي لا يمسحه «مسح الكل».\n3. لا تسحب التطبيق لإغلاقه: في هذا النظام يؤدي ذلك إلى إيقافه ومعه منبّهاته.</string>
+    <string name="guide_xiaomi">1. الإعدادات › التطبيقات › إدارة التطبيقات › ClaimMyGames › فعّل «التشغيل التلقائي».\n2. الشاشة نفسها › موفّر البطارية › «بلا قيود».\n3. في قائمة التطبيقات الأخيرة، اقفل التطبيق (اضغط مطولاً على بطاقته › أيقونة القفل).</string>
+    <string name="guide_samsung">1. الإعدادات › البطارية › حدود الاستخدام في الخلفية › التطبيقات التي لا تنام أبداً › أضف ClaimMyGames.\n2. الإعدادات › التطبيقات › ClaimMyGames › البطارية › «بلا قيود».</string>
+    <string name="guide_huawei">1. الإعدادات › البطارية › تشغيل التطبيقات › ClaimMyGames › بدّل إلى «إدارة يدوية».\n2. فعّل «التشغيل التلقائي» و«التشغيل الثانوي» و«التشغيل في الخلفية».</string>
+    <string name="guide_google">الإعدادات › التطبيقات › ClaimMyGames › استخدام البطارية للتطبيق › «بلا قيود». هواتف Pixel لا توقف التطبيق بخلاف ذلك.</string>
+    <string name="guide_other">الإعدادات › التطبيقات › ClaimMyGames › البطارية: اختر «بلا قيود» (أو «عدم التحسين»). إذا كان في هاتفك خيارا «التشغيل التلقائي» أو «النشاط في الخلفية»، ففعّلهما، واقفل التطبيق في قائمة التطبيقات الأخيرة إن أتاح ذلك.</string>
     <string name="backup_vault_title">نسخة احتياطية مشفّرة</string>
     <string name="backup_vault_hint">بلا جلسات المتاجر.</string>
     <string name="backup_vault_export">تصدير نسخة احتياطية مشفّرة</string>
@@ -633,7 +633,7 @@
     <string name="notif_update_done">تم التحديث إلى %1$s</string>
     <string name="notif_update_done_text">التطبيق محدّث.</string>
     <string name="whats_new">ما الجديد؟</string>
-    <string name="whats_new_text">• في التثبيتات الجديدة لا يتم الاستلام من GOG تلقائياً: شروطه تمنع ذلك. إعدادك الحالي لا يتغير.</string>
+    <string name="whats_new_text">• الاسم الجديد: ClaimMyGames.\n• التطبيق نفسه والألعاب نفسها والإعدادات نفسها.</string>
     <string name="got_on">تم الاستلام في %1$s</string>
     <string name="got_by_pc_on">استلمها الحاسوب في %1$s</string>
     <string name="got_seen_on">لك بالفعل، شوهدت في %1$s</string>

@@ -308,7 +308,7 @@
     <string name="year_best_month">Tháng tốt nhất: %1$s, %2$d trò</string>
     <string name="year_best_rated">Được đánh giá cao nhất: %1$s, %2$d %% trên Steam</string>
     <string name="year_by_pc">%1$d trò do PC nhận</string>
-    <string name="year_footer">Nhận bằng Free Games Claimer</string>
+    <string name="year_footer">Nhận bằng ClaimMyGames</string>
     <string name="year_share">Chia sẻ</string>
     <string name="year_empty">Năm đó chưa nhận trò nào.</string>
     <string name="tonight_title">Tối nay mình chơi…</string>
@@ -530,7 +530,7 @@
     <string name="health_app_settings_open">Mở cài đặt ứng dụng</string>
     <string name="health_diag_share">Chia sẻ chẩn đoán</string>
     <string name="health_diag_hint">Không có cookie hay tên tài khoản.</string>
-    <string name="diag_subject">Chẩn đoán Free Games Claimer</string>
+    <string name="diag_subject">Chẩn đoán ClaimMyGames</string>
     <string name="health_test_run">Thử theo dõi nền ngay bây giờ</string>
     <string name="health_test_hint">Chạy một lượt kiểm tra thật ở chế độ nền. Hãy khóa điện thoại: kết quả sẽ đến dưới dạng thông báo.</string>
     <string name="health_test_started">Đã bắt đầu thử nghiệm: hãy khóa điện thoại.</string>
@@ -557,12 +557,12 @@
     <string name="health_guide_title">Giữ cho việc theo dõi luôn chạy</string>
     <string name="health_guide_intro">Các bước cho điện thoại của bạn (%1$s). Tên menu có thể khác.</string>
     <string name="health_battery_open">Mở cài đặt pin</string>
-    <string name="guide_oplus">1. Cài đặt › Pin (hoặc Ứng dụng › Quản lý ứng dụng) › Free Games Claimer › cho phép hoạt động nền và bật “Cho phép tự khởi chạy”.\n2. Trong danh sách ứng dụng gần đây, khóa ứng dụng (menu của thẻ › Khóa) để “xóa tất cả” bỏ qua nó.\n3. Đừng vuốt ứng dụng để đóng: trên hệ thống này, làm vậy sẽ dừng nó cùng các báo thức của nó.</string>
-    <string name="guide_xiaomi">1. Cài đặt › Ứng dụng › Quản lý ứng dụng › Free Games Claimer › bật “Tự khởi chạy”.\n2. Cùng màn hình › Tiết kiệm pin › “Không hạn chế”.\n3. Trong danh sách ứng dụng gần đây, khóa ứng dụng (nhấn giữ thẻ của nó › biểu tượng khóa).</string>
-    <string name="guide_samsung">1. Cài đặt › Pin › Giới hạn sử dụng nền › Ứng dụng không bao giờ ngủ › thêm Free Games Claimer.\n2. Cài đặt › Ứng dụng › Free Games Claimer › Pin › “Không hạn chế”.</string>
-    <string name="guide_huawei">1. Cài đặt › Pin › Khởi chạy ứng dụng › Free Games Claimer › chuyển sang “Quản lý thủ công”.\n2. Bật “Tự khởi chạy”, “Khởi chạy phụ” và “Chạy ngầm”.</string>
-    <string name="guide_google">Cài đặt › Ứng dụng › Free Games Claimer › Mức sử dụng pin của ứng dụng › “Không hạn chế”. Điện thoại Pixel không dừng ứng dụng theo cách khác.</string>
-    <string name="guide_other">Cài đặt › Ứng dụng › Free Games Claimer › Pin: chọn “Không hạn chế” (hoặc “Không tối ưu hóa”). Nếu điện thoại có tùy chọn “Tự khởi chạy” hoặc “Hoạt động nền”, hãy bật chúng, và khóa ứng dụng trong danh sách ứng dụng gần đây nếu có tùy chọn này.</string>
+    <string name="guide_oplus">1. Cài đặt › Pin (hoặc Ứng dụng › Quản lý ứng dụng) › ClaimMyGames › cho phép hoạt động nền và bật “Cho phép tự khởi chạy”.\n2. Trong danh sách ứng dụng gần đây, khóa ứng dụng (menu của thẻ › Khóa) để “xóa tất cả” bỏ qua nó.\n3. Đừng vuốt ứng dụng để đóng: trên hệ thống này, làm vậy sẽ dừng nó cùng các báo thức của nó.</string>
+    <string name="guide_xiaomi">1. Cài đặt › Ứng dụng › Quản lý ứng dụng › ClaimMyGames › bật “Tự khởi chạy”.\n2. Cùng màn hình › Tiết kiệm pin › “Không hạn chế”.\n3. Trong danh sách ứng dụng gần đây, khóa ứng dụng (nhấn giữ thẻ của nó › biểu tượng khóa).</string>
+    <string name="guide_samsung">1. Cài đặt › Pin › Giới hạn sử dụng nền › Ứng dụng không bao giờ ngủ › thêm ClaimMyGames.\n2. Cài đặt › Ứng dụng › ClaimMyGames › Pin › “Không hạn chế”.</string>
+    <string name="guide_huawei">1. Cài đặt › Pin › Khởi chạy ứng dụng › ClaimMyGames › chuyển sang “Quản lý thủ công”.\n2. Bật “Tự khởi chạy”, “Khởi chạy phụ” và “Chạy ngầm”.</string>
+    <string name="guide_google">Cài đặt › Ứng dụng › ClaimMyGames › Mức sử dụng pin của ứng dụng › “Không hạn chế”. Điện thoại Pixel không dừng ứng dụng theo cách khác.</string>
+    <string name="guide_other">Cài đặt › Ứng dụng › ClaimMyGames › Pin: chọn “Không hạn chế” (hoặc “Không tối ưu hóa”). Nếu điện thoại có tùy chọn “Tự khởi chạy” hoặc “Hoạt động nền”, hãy bật chúng, và khóa ứng dụng trong danh sách ứng dụng gần đây nếu có tùy chọn này.</string>
     <string name="backup_vault_title">Bản sao lưu được mã hóa</string>
     <string name="backup_vault_hint">Không chứa phiên đăng nhập cửa hàng.</string>
     <string name="backup_vault_export">Xuất bản sao lưu được mã hóa</string>
@@ -633,7 +633,7 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Với cài đặt mới, GOG không còn được nhận tự động: điều khoản của họ cấm. Cài đặt hiện tại của bạn không đổi.</string>
+    <string name="whats_new_text">• Tên mới: ClaimMyGames.\n• Vẫn ứng dụng, trò chơi và cài đặt như cũ.</string>
     <string name="got_on">Đã nhận ngày %1$s</string>
     <string name="got_by_pc_on">PC đã nhận ngày %1$s</string>
     <string name="got_seen_on">Đã là của bạn, thấy ngày %1$s</string>

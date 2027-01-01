@@ -308,7 +308,7 @@
     <string name="year_best_month">Najboljši mesec: %1$s, iger: %2$d</string>
     <string name="year_best_rated">Najbolje ocenjena: %1$s, %2$d %% na Steamu</string>
     <string name="year_by_pc">%1$d jih je prevzel PC</string>
-    <string name="year_footer">Prevzeto s Free Games Claimer</string>
+    <string name="year_footer">Prevzeto s ClaimMyGames</string>
     <string name="year_share">Deli</string>
     <string name="year_empty">Tisto leto ni bila prevzeta nobena igra.</string>
     <string name="tonight_title">Nocoj igram…</string>
@@ -530,7 +530,7 @@
     <string name="health_app_settings_open">Odpri nastavitve aplikacije</string>
     <string name="health_diag_share">Deli diagnostiko</string>
     <string name="health_diag_hint">Brez piškotkov in imen računov.</string>
-    <string name="diag_subject">Diagnostika Free Games Claimer</string>
+    <string name="diag_subject">Diagnostika ClaimMyGames</string>
     <string name="health_test_run">Preizkusi spremljanje v ozadju zdaj</string>
     <string name="health_test_hint">Zažene pravi prehod v ozadju. Zaklenite telefon: rezultat pride kot obvestilo.</string>
     <string name="health_test_started">Preizkus se je začel: zaklenite telefon.</string>
@@ -557,12 +557,12 @@
     <string name="health_guide_title">Ohrani spremljanje v teku</string>
     <string name="health_guide_intro">Koraki za vaš telefon (%1$s). Imena menijev se lahko razlikujejo.</string>
     <string name="health_battery_open">Odpri nastavitve baterije</string>
-    <string name="guide_oplus">1. Nastavitve › Baterija (ali Aplikacije › Upravljanje aplikacij) › Free Games Claimer › dovolite dejavnost v ozadju in vklopite »Dovoli samodejni zagon«.\n2. Na seznamu nedavnih aplikacij aplikacijo zaklenite (meni njene kartice › Zakleni), da jo »počisti vse« prizanese.\n3. Aplikacije ne zapirajte z vlečenjem: v tem sistemu jo to ustavi, skupaj z njenimi budilkami.</string>
-    <string name="guide_xiaomi">1. Nastavitve › Aplikacije › Upravljanje aplikacij › Free Games Claimer › vklopite »Samodejni zagon«.\n2. Isti zaslon › Varčevanje z baterijo › »Brez omejitev«.\n3. Na seznamu nedavnih aplikacij aplikacijo zaklenite (dolg pritisk na njeno kartico › ikona ključavnice).</string>
-    <string name="guide_samsung">1. Nastavitve › Baterija › Omejitve uporabe v ozadju › Aplikacije, ki nikoli ne spijo › dodajte Free Games Claimer.\n2. Nastavitve › Aplikacije › Free Games Claimer › Baterija › »Brez omejitev«.</string>
-    <string name="guide_huawei">1. Nastavitve › Baterija › Zagon aplikacij › Free Games Claimer › preklopite na »Upravljaj ročno«.\n2. Vklopite »Samodejni zagon«, »Sekundarni zagon« in »Izvajanje v ozadju«.</string>
-    <string name="guide_google">Nastavitve › Aplikacije › Free Games Claimer › Poraba baterije aplikacije › »Brez omejitev«. Telefoni Pixel aplikacije drugače ne ustavijo.</string>
-    <string name="guide_other">Nastavitve › Aplikacije › Free Games Claimer › Baterija: izberite »Brez omejitev« (ali »Ne optimiraj«). Če ima vaš telefon možnosti »Samodejni zagon« ali »Dejavnost v ozadju«, ju vklopite in aplikacijo zaklenite na seznamu nedavnih aplikacij, če to omogoča.</string>
+    <string name="guide_oplus">1. Nastavitve › Baterija (ali Aplikacije › Upravljanje aplikacij) › ClaimMyGames › dovolite dejavnost v ozadju in vklopite »Dovoli samodejni zagon«.\n2. Na seznamu nedavnih aplikacij aplikacijo zaklenite (meni njene kartice › Zakleni), da jo »počisti vse« prizanese.\n3. Aplikacije ne zapirajte z vlečenjem: v tem sistemu jo to ustavi, skupaj z njenimi budilkami.</string>
+    <string name="guide_xiaomi">1. Nastavitve › Aplikacije › Upravljanje aplikacij › ClaimMyGames › vklopite »Samodejni zagon«.\n2. Isti zaslon › Varčevanje z baterijo › »Brez omejitev«.\n3. Na seznamu nedavnih aplikacij aplikacijo zaklenite (dolg pritisk na njeno kartico › ikona ključavnice).</string>
+    <string name="guide_samsung">1. Nastavitve › Baterija › Omejitve uporabe v ozadju › Aplikacije, ki nikoli ne spijo › dodajte ClaimMyGames.\n2. Nastavitve › Aplikacije › ClaimMyGames › Baterija › »Brez omejitev«.</string>
+    <string name="guide_huawei">1. Nastavitve › Baterija › Zagon aplikacij › ClaimMyGames › preklopite na »Upravljaj ročno«.\n2. Vklopite »Samodejni zagon«, »Sekundarni zagon« in »Izvajanje v ozadju«.</string>
+    <string name="guide_google">Nastavitve › Aplikacije › ClaimMyGames › Poraba baterije aplikacije › »Brez omejitev«. Telefoni Pixel aplikacije drugače ne ustavijo.</string>
+    <string name="guide_other">Nastavitve › Aplikacije › ClaimMyGames › Baterija: izberite »Brez omejitev« (ali »Ne optimiraj«). Če ima vaš telefon možnosti »Samodejni zagon« ali »Dejavnost v ozadju«, ju vklopite in aplikacijo zaklenite na seznamu nedavnih aplikacij, če to omogoča.</string>
     <string name="backup_vault_title">Šifrirana varnostna kopija</string>
     <string name="backup_vault_hint">Brez sej trgovin.</string>
     <string name="backup_vault_export">Izvozi šifrirano kopijo</string>
@@ -633,7 +633,7 @@
     <string name="notif_update_done">Posodobljeno na %1$s</string>
     <string name="notif_update_done_text">Aplikacija je posodobljena.</string>
     <string name="whats_new">Kaj je novega?</string>
-    <string name="whats_new_text">• Pri novih namestitvah se GOG ne prevzema več sam: pogoji to prepovedujejo. Tvoja nastavitev se ne spremeni.</string>
+    <string name="whats_new_text">• Novo ime: ClaimMyGames.\n• Ista aplikacija, iste igre, iste nastavitve.</string>
     <string name="got_on">Prevzeto %1$s</string>
     <string name="got_by_pc_on">Prevzel računalnik %1$s</string>
     <string name="got_seen_on">Že vaša, opaženo %1$s</string>

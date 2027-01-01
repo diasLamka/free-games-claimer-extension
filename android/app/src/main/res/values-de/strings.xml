@@ -308,7 +308,7 @@
     <string name="year_best_month">Rekordmonat: %1$s, %2$d Spiele</string>
     <string name="year_best_rated">Am besten bewertet: %1$s, %2$d %% auf Steam</string>
     <string name="year_by_pc">%1$d vom PC geholt</string>
-    <string name="year_footer">Geholt mit Free Games Claimer</string>
+    <string name="year_footer">Geholt mit ClaimMyGames</string>
     <string name="year_share">Teilen</string>
     <string name="year_empty">In diesem Jahr kein Spiel geholt.</string>
     <string name="tonight_title">Heute Abend spiele ich…</string>
@@ -530,7 +530,7 @@
     <string name="health_app_settings_open">App-Einstellungen öffnen</string>
     <string name="health_diag_share">Diagnose teilen</string>
     <string name="health_diag_hint">Keine Cookies oder Kontonamen.</string>
-    <string name="diag_subject">Free-Games-Claimer-Diagnose</string>
+    <string name="diag_subject">ClaimMyGames-Diagnose</string>
     <string name="health_test_run">Hintergrund-Überwachung jetzt testen</string>
     <string name="health_test_hint">Startet einen echten Durchlauf im Hintergrund. Sperre das Handy: das Ergebnis kommt als Benachrichtigung.</string>
     <string name="health_test_started">Test gestartet: Sperre das Telefon.</string>
@@ -557,12 +557,12 @@
     <string name="health_guide_title">Die Überwachung am Laufen halten</string>
     <string name="health_guide_intro">Schritte für dein Handy (%1$s). Menünamen variieren.</string>
     <string name="health_battery_open">Akku-Einstellungen öffnen</string>
-    <string name="guide_oplus">1. Einstellungen › Akku (oder Apps › App-Verwaltung) › Free Games Claimer › Aktivität im Hintergrund erlauben und „Automatischen Start erlauben“ einschalten.\n2. Sperre die App in der Liste der letzten Apps (Menü ihrer Karte › Sperren), damit „Alle löschen“ sie verschont.\n3. Schließe die App nicht durch Wegwischen: Auf diesem System beendet das sie samt ihren Alarmen.</string>
-    <string name="guide_xiaomi">1. Einstellungen › Apps › Apps verwalten › Free Games Claimer › „Autostart“ einschalten.\n2. Gleicher Bildschirm › Energiesparmodus › „Keine Einschränkungen“.\n3. Sperre die App in der Liste der letzten Apps (Karte lange drücken › Schloss-Symbol).</string>
-    <string name="guide_samsung">1. Einstellungen › Akku › Hintergrundnutzungsbeschränkungen › Apps, die nie in den Ruhezustand wechseln › Free Games Claimer hinzufügen.\n2. Einstellungen › Apps › Free Games Claimer › Akku › „Unbeschränkt“.</string>
-    <string name="guide_huawei">1. Einstellungen › Akku › App-Start › Free Games Claimer › auf „Manuell verwalten“ stellen.\n2. „Automatischer Start“, „Sekundärer Start“ und „Im Hintergrund ausführen“ einschalten.</string>
-    <string name="guide_google">Einstellungen › Apps › Free Games Claimer › Akkunutzung der App › „Unbeschränkt“. Pixel-Telefone beenden die App sonst nicht.</string>
-    <string name="guide_other">Einstellungen › Apps › Free Games Claimer › Akku: „Unbeschränkt“ (oder „Nicht optimieren“) wählen. Bietet dein Telefon „Autostart“ oder „Hintergrundaktivität“, schalte sie ein und sperre die App in der Liste der letzten Apps, falls möglich.</string>
+    <string name="guide_oplus">1. Einstellungen › Akku (oder Apps › App-Verwaltung) › ClaimMyGames › Aktivität im Hintergrund erlauben und „Automatischen Start erlauben“ einschalten.\n2. Sperre die App in der Liste der letzten Apps (Menü ihrer Karte › Sperren), damit „Alle löschen“ sie verschont.\n3. Schließe die App nicht durch Wegwischen: Auf diesem System beendet das sie samt ihren Alarmen.</string>
+    <string name="guide_xiaomi">1. Einstellungen › Apps › Apps verwalten › ClaimMyGames › „Autostart“ einschalten.\n2. Gleicher Bildschirm › Energiesparmodus › „Keine Einschränkungen“.\n3. Sperre die App in der Liste der letzten Apps (Karte lange drücken › Schloss-Symbol).</string>
+    <string name="guide_samsung">1. Einstellungen › Akku › Hintergrundnutzungsbeschränkungen › Apps, die nie in den Ruhezustand wechseln › ClaimMyGames hinzufügen.\n2. Einstellungen › Apps › ClaimMyGames › Akku › „Unbeschränkt“.</string>
+    <string name="guide_huawei">1. Einstellungen › Akku › App-Start › ClaimMyGames › auf „Manuell verwalten“ stellen.\n2. „Automatischer Start“, „Sekundärer Start“ und „Im Hintergrund ausführen“ einschalten.</string>
+    <string name="guide_google">Einstellungen › Apps › ClaimMyGames › Akkunutzung der App › „Unbeschränkt“. Pixel-Telefone beenden die App sonst nicht.</string>
+    <string name="guide_other">Einstellungen › Apps › ClaimMyGames › Akku: „Unbeschränkt“ (oder „Nicht optimieren“) wählen. Bietet dein Telefon „Autostart“ oder „Hintergrundaktivität“, schalte sie ein und sperre die App in der Liste der letzten Apps, falls möglich.</string>
     <string name="backup_vault_title">Verschlüsselte Sicherung</string>
     <string name="backup_vault_hint">Ohne Shop-Sitzungen.</string>
     <string name="backup_vault_export">Verschlüsselte Sicherung exportieren</string>
@@ -633,7 +633,7 @@
     <string name="notif_update_done">Auf %1$s aktualisiert</string>
     <string name="notif_update_done_text">Die App ist aktuell.</string>
     <string name="whats_new">Was ist neu?</string>
-    <string name="whats_new_text">• Bei neuen Installationen wird GOG nicht mehr automatisch geholt: Die Bedingungen verbieten es. Deine Einstellung bleibt gleich.</string>
+    <string name="whats_new_text">• Neuer Name: ClaimMyGames.\n• Gleiche App, gleiche Spiele, gleiche Einstellungen.</string>
     <string name="got_on">Geholt am %1$s</string>
     <string name="got_by_pc_on">Vom PC geholt am %1$s</string>
     <string name="got_seen_on">Gehört dir schon, gesehen am %1$s</string>

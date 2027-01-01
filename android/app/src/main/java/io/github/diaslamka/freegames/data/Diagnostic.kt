@@ -147,7 +147,7 @@ object Diagnostic {
 
     fun build(s: AppState, env: Env, now: Long): String = buildString {
         fun line(text: String = "") = append(text).append('\n')
-        line("Free Games Claimer - diagnostic")
+        line("ClaimMyGames - diagnostic")
         line("generated: ${iso(now)}")
         line()
         line("== app")
