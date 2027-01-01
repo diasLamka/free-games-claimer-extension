@@ -1,4 +1,5 @@
 # Les archives publiables. Reproductibles a partir d'un commit -- `npm run
 # package` rend le meme octet pour le meme code -- donc les versionner
-# n'ajouterait rien et ferait grossir le depot d'un tiers de mega par version.
+# n'ajouterait rien et ferait grossir le depot. Exception voulue (2.161.2) : les
+# archives a envoyer aux magasins, ajoutees par `git add -f` pour un autre PC.
 dist/

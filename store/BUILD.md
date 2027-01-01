@@ -18,7 +18,7 @@ node build/build.mjs
 node build/package.mjs
 ```
 
-The add-on is written to `dist/free-games-claimer-firefox-vX.Y.Z.zip`. Its files are identical to the
+The add-on is written to `dist/claimmygames-firefox-vX.Y.Z.zip`. Its files are identical to the
 submitted ones. The script also writes the Chrome package, which differs only by its `manifest.json`.
 
 ## What is generated

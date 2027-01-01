@@ -13,7 +13,7 @@ l'ecarte explicitement.
 
 ```
 npm run check      # controle de non-regression, obligatoire avant publication
-npm run package    # ecrit dist/free-games-claimer-{chrome,firefox}-vX.Y.Z.zip
+npm run package    # ecrit dist/claimmygames-{chrome,firefox}-vX.Y.Z.zip
 ```
 
 Les archives sont **reproductibles** : l'horodatage interne est fige a
@@ -41,7 +41,7 @@ qui part fait publier une erreur plus vite, pas mieux.
 Console : <https://chrome.google.com/webstore/devconsole>. Compte developpeur
 payant, frais uniques.
 
-Deposer `dist/free-games-claimer-chrome-vX.Y.Z.zip`. La console demande
+Deposer `dist/claimmygames-chrome-vX.Y.Z.zip`. La console demande
 ensuite, dans l'onglet « Confidentialite » :
 
 - l'**objectif unique** de l'extension : la premiere phrase de
@@ -61,14 +61,14 @@ le navigateur.
 
 Console : <https://addons.mozilla.org/developers/>. Compte gratuit.
 
-Deposer `dist/free-games-claimer-firefox-vX.Y.Z.zip`. Une extension chargee
+Deposer `dist/claimmygames-firefox-vX.Y.Z.zip`. Une extension chargee
 depuis `about:debugging` est temporaire et disparait au redemarrage ; c'est la
 signature AMO qui rend l'installation permanente, et c'est la vraie raison de
 passer par ce magasin plutot que par une archive distribuee a la main.
 
 **Le code source est obligatoire.** Le moteur livre, `content/free-games-claimer.js`, est **genere** par concatenation des
 modules de `src/core`. Mozilla demande alors les sources et de quoi les reconstruire : `npm run package` ecrit
-`dist/claimmygames-source-vX.Y.Z.zip`, avec `BUILD.md` a sa racine sous le nom `README.md`. A joindre a CHAQUE version.
+`dist/claimmygames-firefox-code-source-vX.Y.Z.zip`, avec `BUILD.md` a sa racine sous le nom `README.md`. A joindre a CHAQUE version.
 
 **La declaration de donnees est dans `manifest.firefox.json`** (`data_collection_permissions`), et elle doit rester exacte :
 une option qui enverrait un nouveau type de donnees s'y ajoute, et demande l'accord quand on l'allume (`watch/permissions.js`).

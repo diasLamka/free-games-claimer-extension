@@ -72,8 +72,8 @@ jobs:
 
           | Archive | Pour |
           |---|---|
-          | \`free-games-claimer-chrome-$GITHUB_REF_NAME.zip\` | Chrome, Edge |
-          | \`free-games-claimer-firefox-$GITHUB_REF_NAME.zip\` | Firefox |
+          | \`claimmygames-chrome-$GITHUB_REF_NAME.zip\` | Chrome, Edge |
+          | \`claimmygames-firefox-$GITHUB_REF_NAME.zip\` | Firefox |
 
           Les archives sont reproductibles : \`npm run package\` sur ce tag rend le meme octet, donc la meme empreinte SHA256." \
             dist/*.zip

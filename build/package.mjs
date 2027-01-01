@@ -21,7 +21,7 @@
  */
 import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crc32, deflateRawSync } from 'node:zlib';
@@ -441,10 +441,14 @@ function principal() {
   const version = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
   const dist = join(ROOT, 'dist');
   mkdirSync(dist, { recursive: true });
+  // Les archives des versions d'avant partent : dist/ ne garde que celles a envoyer.
+  for (const nom of readdirSync(dist)) {
+    if (/^(claimmygames|free-games-claimer)-.*-v[\d.]+\.zip$/.test(nom)) rmSync(join(dist, nom));
+  }
 
   for (const variante of Object.keys(MANIFESTE)) {
     const octets = archive(variante);
-    const nom = `free-games-claimer-${variante}-v${version}.zip`;
+    const nom = `claimmygames-${variante}-v${version}.zip`;
     writeFileSync(join(dist, nom), octets);
 
     const empreinte = createHash('sha256').update(octets).digest('hex').toUpperCase();
@@ -458,7 +462,7 @@ function principal() {
   // Absent d'une archive de sources deja extraite : il y est devenu README.md.
   if (!existe('store/BUILD.md')) return;
   const sources = fichiersSources();
-  const nom = `claimmygames-source-v${version}.zip`;
+  const nom = `claimmygames-firefox-code-source-v${version}.zip`;
   writeFileSync(join(dist, nom), construireZip(sources.map(({ dansLeZip, surDisque }) => ({
     nom: dansLeZip, octets: readFileSync(join(ROOT, surDisque)),
   }))));
