@@ -103,7 +103,7 @@ class TilesScreenshotTest {
     }
 
     private fun games(s: AppState) = @Composable {
-        GamesScreen(s, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {})
+        GamesScreen(s, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {})
     }
 
     @Test

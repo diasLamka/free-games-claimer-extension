@@ -100,7 +100,7 @@ class AccessibilityTest {
         show {
             GamesScreen(
                 state = AppState(settings = io.github.diaslamka.freegames.model.Settings(welcomeClosed = true)), now = now, refreshing = false, claiming = false,
-                onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {},
+                onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {},
             )
         }
         compose.onNodeWithText(str(R.string.filter_all).uppercase()).assertIsSelected()

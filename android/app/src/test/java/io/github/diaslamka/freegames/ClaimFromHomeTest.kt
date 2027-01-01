@@ -39,7 +39,7 @@ class ClaimFromHomeTest {
 
     private fun show(state: AppState) = compose.setContent {
         FreeGamesTheme(dark = false) {
-            GamesScreen(state, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = { asked += it }, onOpen = {}, onShare = {}, onAccounts = {})
+            GamesScreen(state, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = { asked += it }, onOpen = {}, onShare = {})
         }
     }
 
@@ -87,7 +87,7 @@ class ClaimFromHomeTest {
         val s = state(offer("hades", "Hades"), offer("tunic", "Tunic"))
         compose.setContent {
             FreeGamesTheme(dark = false) {
-                GamesScreen(s, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {}, onHidden = { kept = it })
+                GamesScreen(s, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onHidden = { kept = it })
             }
         }
         compose.onNodeWithContentDescription(context.getString(R.string.tonight_not_for_me) + " Hades").performClick()

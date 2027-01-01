@@ -75,6 +75,9 @@ fun LoginScreen(store: String, country: String, onClose: () -> Unit, member: Str
     }
     val web = remember(attempt) {
         WebView(context).apply {
+            // Sans cela la vue est « a la taille de son contenu », et la page se croit haute de ZERO : ce que le magasin centre
+            // (verification humaine, fenetre d'achat) sortait du cadre, un rectangle noir a la place (1.74.0).
+            layoutParams = android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT)
             // Toute la famille (1.9.0) : la session du membre vit dans son profil, avant tout autre usage.
             if (member != null) Family.attach(this, member)
             settings.javaScriptEnabled = true
@@ -131,7 +134,7 @@ fun LoginScreen(store: String, country: String, onClose: () -> Unit, member: Str
     val storeName = if (store == Stores.AMAZON) stringResource(R.string.set_amazon) else Stores.label(store)
     // Bord a bord (enableEdgeToEdge) : sans cela le titre et « Terminé » passaient sous la barre d'etat, et le bas sous la barre de navigation ou le clavier.
     Column(Modifier.fillMaxSize().background(b.base).windowInsetsPadding(WindowInsets.safeDrawing)) {
-        TopBlock(stringResource(R.string.login_title, storeName) + (memberName?.let { " · " + it } ?: "")) {
+        TopBlock(stringResource(R.string.login_title, storeName) + (memberName?.let { " · " + it } ?: ""), lines = 2) {
             BrutButton(stringResource(R.string.done), onClose)
             SquareButton(Icons.Rounded.Close, stringResource(R.string.close), onClose)
         }

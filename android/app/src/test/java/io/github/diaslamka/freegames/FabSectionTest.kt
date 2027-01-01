@@ -46,7 +46,7 @@ class FabSectionTest {
             FreeGamesTheme(dark = false) {
                 GamesScreen(
                     state = state, now = now, refreshing = false, claiming = false,
-                    onRefresh = {}, onClaim = {}, onOpen = { opened += it }, onShare = {}, onAccounts = {},
+                    onRefresh = {}, onClaim = {}, onOpen = { opened += it }, onShare = {},
                 )
             }
         }

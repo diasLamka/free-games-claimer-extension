@@ -33,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
@@ -424,13 +425,13 @@ data class WholeWords(val min: TextUnit, val max: TextUnit, val step: TextUnit =
 
 /** Le haut d'un ecran : un titre massif, a gauche, sur deux lignes au besoin. */
 @Composable
-fun TopBlock(title: String, modifier: Modifier = Modifier, actions: @Composable () -> Unit = {}) {
+fun TopBlock(title: String, modifier: Modifier = Modifier, lines: Int = 1, actions: @Composable () -> Unit = {}) {
     val b = LocalBrut.current
     Row(modifier.fillMaxWidth().padding(start = 14.dp, end = 10.dp, top = 12.dp, bottom = 10.dp), verticalAlignment = Alignment.Top) {
         val style = MaterialTheme.typography.displaySmall
         // Sur une ligne (1.49.2) : « JEUX GRATUITS » en deux lignes prenait la place d'une carte avant le premier jeu.
         // Le titre retrecit pour tenir ; en grande police (accessibilite), il retrouve ses deux lignes.
-        val oneLine = androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.15f
+        val oneLine = lines == 1 && androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.15f
         BasicText(
             title.uppercase(),
             style = style.copy(color = b.ink),
@@ -471,7 +472,10 @@ fun BrutToggle(checked: Boolean, onChange: (Boolean) -> Unit) {
 
 /** Un champ de saisie : un rectangle cerne, texte monospace. */
 @Composable
-fun BrutField(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, onDone: (() -> Unit)? = null, secret: Boolean = false) {
+fun BrutField(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, onDone: (() -> Unit)? = null, secret: Boolean = false, focused: Boolean = false) {
+    // `focused` : le clavier s'ouvre avec le champ, sans second toucher.
+    val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+    if (focused) androidx.compose.runtime.LaunchedEffect(Unit) { focus.requestFocus() }
     Box(modifier.padding(end = 4.dp, bottom = 4.dp).brut(Color.White, shadow = Color.Black, offset = 4.dp).padding(horizontal = 12.dp, vertical = 12.dp)) {
         if (value.isEmpty()) Text(placeholder, style = MaterialTheme.typography.bodyMedium, color = MutedInk)
         BasicTextField(
@@ -486,7 +490,7 @@ fun BrutField(value: String, onChange: (String) -> Unit, placeholder: String, mo
                 autoCorrectEnabled = !secret,
             ),
             keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { onDone?.invoke() }),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().focusRequester(focus),
         )
     }
 }

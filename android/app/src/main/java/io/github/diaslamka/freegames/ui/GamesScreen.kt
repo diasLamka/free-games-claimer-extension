@@ -137,7 +137,6 @@ fun GamesScreen(
     onClaim: (Set<String>) -> Unit,
     onOpen: (String) -> Unit,
     onShare: (List<Offer>) -> Unit,
-    onAccounts: () -> Unit,
     /** Ecarter une demande d'aide du PC (1.4.0). */
     onHelpDismiss: (String) -> Unit = {},
     /** Choisir comment les jeux sont poses (1.25.0) : « cards », « list » ou « grid ». */
@@ -209,7 +208,9 @@ fun GamesScreen(
             SquareButton(Icons.Rounded.Share, stringResource(R.string.share_list), { onShare(pc) }, enabled = pc.isNotEmpty())
             SquareButton(Icons.Rounded.Refresh, stringResource(R.string.refresh), onRefresh, enabled = !refreshing)
         }
-        if (searching) BrutField(query, { query = it }, stringResource(R.string.search_hint), Modifier.padding(horizontal = 14.dp).padding(bottom = 8.dp))
+        // « Retour » ferme la recherche avant de quitter l'appli.
+        androidx.activity.compose.BackHandler(enabled = searching) { searching = false; query = "" }
+        if (searching) BrutField(query, { query = it }, stringResource(R.string.search_hint), Modifier.padding(horizontal = 14.dp).padding(bottom = 8.dp), focused = true)
         // Le chargement (1.59.0) : l'appel des magasins pousse la liste, au lieu d'un rond pose dessus.
         if (refreshing) RollCallPanel()
         CompositionLocalProvider(LocalStampEvents provides stamps, LocalTileEvents provides events) {
@@ -368,6 +369,16 @@ fun GamesScreen(
           }
         }
         }
+    }
+    reportOf?.let { ReportDialog(it, now, onDismiss = { reportOf = null }) }
+    doneCode?.let { p ->
+        BrutDialog(
+            onDismissRequest = { doneCode = null },
+            title = { Text(p.title) },
+            text = { Text(stringResource(R.string.codes_done_confirm)) },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { doneCode = null }) { Text(stringResource(R.string.cancel)) } },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { doneCode = null; onCodeDone(p) }) { Text(stringResource(R.string.codes_done)) } },
+        )
     }
 }
 

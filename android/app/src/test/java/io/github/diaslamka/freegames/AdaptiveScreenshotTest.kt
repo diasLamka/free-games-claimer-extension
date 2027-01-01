@@ -119,7 +119,7 @@ class AdaptiveScreenshotTest {
     }
 
     private val games: @Composable () -> Unit = {
-        GamesScreen(live, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {})
+        GamesScreen(live, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {})
     }
     private val settings: @Composable () -> Unit = {
         SettingsScreen(live, now, onLogin = {}, onSettings = {}, onImport = {}, onExport = {}, onClearSessions = {}, onCheckNow = {}, open = TOUT_OUVERT)
@@ -173,7 +173,7 @@ class AdaptiveScreenshotTest {
             help = mapOf("epic|x" to io.github.diaslamka.freegames.model.HelpRequest(Stores.EPIC, o.storeId ?: "", o.title, o.url, now + 3_600_000L, now - 60_000L)),
         ))
         shoot("D-9-aide-du-pc", 0, dark = false) {
-            GamesScreen(s, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {})
+            GamesScreen(s, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {})
         }
     }
 

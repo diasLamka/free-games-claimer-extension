@@ -93,12 +93,12 @@ class WelcomeScreenshotTest {
     @Test
     @Config(qualifiers = "fr-rFR-w411dp-h1500dp-xxhdpi")
     fun installationVide() = shoot("W-1-vide", 0, dark = false) {
-        GamesScreen(vide, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {})
+        GamesScreen(vide, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {})
     }
 
     @Test
     @Config(qualifiers = "fr-rFR-w411dp-h1500dp-night-xxhdpi")
     fun toutEstFait() = shoot("W-2-fini", 0, dark = true) {
-        GamesScreen(fini, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {})
+        GamesScreen(fini, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {})
     }
 }

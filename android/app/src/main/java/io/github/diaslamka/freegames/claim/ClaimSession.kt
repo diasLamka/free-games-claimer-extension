@@ -152,6 +152,7 @@ class ClaimSession(
     internal var evaluating: CompletableDeferred<String?>? = null
     private var mainProxy: JavaScriptReplyProxy? = null
     @Volatile private var currentUrl: String? = null
+    @Volatile private var currentTitle: String? = null
 
     val engineInjected: Boolean
         get() = WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) &&
@@ -199,6 +200,9 @@ class ClaimSession(
 
     @SuppressLint("SetJavaScriptEnabled")
     private fun build(): WebView = WebView(context).apply {
+        // Sans cela la vue est « a la taille de son contenu », et la page se croit haute de ZERO : ce que le magasin centre
+        // (verification humaine, fenetre d'achat) sortait du cadre, un rectangle noir a la place (1.74.0).
+        layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         // Avant tout autre usage de la page : ses cookies seront ceux du membre.
         if (member != null) Family.attach(this, member)
         settings.javaScriptEnabled = true
@@ -229,10 +233,12 @@ class ClaimSession(
 
             override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
                 currentUrl = url
+                currentTitle = null
             }
 
             override fun onPageFinished(view: WebView, url: String) {
                 currentUrl = url
+                currentTitle = view.title
                 if (!engineInjected && piloting && Titles.storeFromUrl(url) in Stores.ENGINE) {
                     view.evaluateJavascript(engineScript(), null)
                 }
@@ -785,7 +791,7 @@ class ClaimSession(
         val order = orderMessage(id, budget, forced, teach)
         sent = SentOrder(id, pret, System.currentTimeMillis(), budget, teach)
         withContext(Dispatchers.Main) { mainProxy?.postMessage(order) }
-        val v = withTimeoutOrNull(budget + 10_000) { verdict!!.await() }
+        val v = awaitVerdict(verdict!!, budget + 10_000) { Accounts.pageVerdict(o.store, currentUrl, currentTitle) == Accounts.LOGGED_OUT }
             ?: return Verdicts.FAILURE to "aucun verdict en ${budget / 1000} s"
         val name = v["verdict"].str ?: Verdicts.UNDETERMINED
         // Ce que la page montrait (1.37.0) : jointe par le moteur aux seuls verdicts d'echec.
@@ -873,6 +879,8 @@ class ClaimSession(
         const val LIST_WAIT_MS = 75_000L
         const val READY_WAIT_MS = 60_000L
         const val BUDGET_MS = 5 * 60_000L
+        /** Rester ce temps sur la page de connexion du magasin dit « pas connecte » ; y passer ne dit rien. */
+        const val LOGIN_SETTLE_MS = 8_000L
         /** Un humain qui ne vient pas ne garde pas le verrou. */
         const val HUMAN_WAIT_MS = 30 * 60_000L
         const val EVAL_WAIT_MS = 15_000L
@@ -930,6 +938,23 @@ class ClaimSession(
 
         const val MAX_RESENDS = 2
         const val RESEND_WINDOW_MS = 15_000L
+
+        /**
+         * Le verdict du moteur -- ou « pas connecte » quand le magasin a renvoye vers sa page de connexion ET y reste : un
+         * compte connecte n'y fait que passer. Sans cela, « Recuperer » sans compte tournait cinq minutes sans rien dire.
+         */
+        internal suspend fun awaitVerdict(asked: CompletableDeferred<JsonElement>, timeoutMs: Long, settleMs: Long = LOGIN_SETTLE_MS, onLogin: () -> Boolean): JsonElement? =
+            kotlinx.coroutines.coroutineScope {
+                val watch = launch {
+                    var stayed = 0L
+                    while (stayed < settleMs) {
+                        kotlinx.coroutines.delay(1_000)
+                        stayed = if (onLogin()) stayed + 1_000 else 0
+                    }
+                    asked.complete(buildJsonObject { put("verdict", Verdicts.LOGIN) })
+                }
+                try { withTimeoutOrNull(timeoutMs) { asked.await() } } finally { watch.cancel() }
+            }
 
         internal suspend fun awaitHuman(done: CompletableDeferred<Boolean>, timeoutMs: Long = HUMAN_WAIT_MS): Boolean? = withTimeoutOrNull(timeoutMs) { done.await() }
 

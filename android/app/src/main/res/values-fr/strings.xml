@@ -263,7 +263,7 @@
     <string name="account_unknown">Pas encore vérifié</string>
     <string name="open_store">Ouvrir</string>
     <string name="login">Se connecter</string>
-    <string name="login_title">Connexion : %1$s</string>
+    <string name="login_title">Connexion : %1$s</string>
     <string name="login_hint">Connecte-toi comme d’habitude, puis touche Terminé.</string>
     <string name="login_hint_epic">Compte Google ? Pose d’abord un mot de passe Epic.</string>
     <string name="set_background">Aussi écran éteint</string>

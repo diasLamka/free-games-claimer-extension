@@ -269,7 +269,7 @@ S = {
  'account_unknown': ('Not checked yet', 'Pas encore vérifié', 'Noch nicht geprüft', 'Aún sin comprobar'),
  'open_store': ('Open', 'Ouvrir', 'Öffnen', 'Abrir'),
  'login': ('Sign in', 'Se connecter', 'Anmelden', 'Iniciar sesión'),
- 'login_title': ('Sign in: %1$s', 'Connexion : %1$s', 'Anmelden: %1$s', 'Iniciar sesión: %1$s'),
+ 'login_title': ('Sign in: %1$s', 'Connexion\u00a0: %1$s', 'Anmelden: %1$s', 'Iniciar sesión: %1$s'),
  'login_hint': ('Sign in as usual, then tap Done.', 'Connecte-toi comme d’habitude, puis touche Terminé.', 'Wie gewohnt anmelden, dann auf Fertig tippen.', 'Inicia sesión como siempre y toca Listo.'),
  'login_hint_epic': ('Signed up with Google? Set an Epic password first.', 'Compte Google ? Pose d’abord un mot de passe Epic.', 'Mit Google angemeldet? Lege zuerst ein Epic-Passwort fest.', '¿Cuenta de Google? Crea primero una contraseña de Epic.'),
  'set_background': ('Also with the screen off', 'Aussi écran éteint', 'Auch bei ausgeschaltetem Bildschirm', 'También con la pantalla apagada'),

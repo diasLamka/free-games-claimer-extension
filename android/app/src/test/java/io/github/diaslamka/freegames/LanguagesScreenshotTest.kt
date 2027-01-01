@@ -92,7 +92,7 @@ class LanguagesScreenshotTest {
     }
 
     private fun home(name: String) = shoot(name, 0, dark = false) {
-        GamesScreen(vide, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {})
+        GamesScreen(vide, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {})
     }
 
     @Test @Config(qualifiers = "ru-w360dp-h1500dp-xxhdpi") fun russian() = home("L-ru")

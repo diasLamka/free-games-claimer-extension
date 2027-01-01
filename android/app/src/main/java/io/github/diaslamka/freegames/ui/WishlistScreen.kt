@@ -266,7 +266,9 @@ private fun SuggestionRow(r: Wish.Suggestion, mine: Set<String>, onClick: () -> 
                 if (r.discount > 0) Tag(stringResource(R.string.wl_off, r.discount), b.accent, b.onAccent)
             }
         }
-        Tag(stringResource(if (already) R.string.wl_in_list else R.string.wl_tap_to_add).uppercase(), if (already) Color.White else Color.Black, if (already) Color(0xFF4A4A4A) else Color.White, bordered = already)
+        // Un « + » plutot qu'une phrase : elle prenait la moitie de la ligne, coupait le titre et cachait la reduction.
+        if (already) Tag(stringResource(R.string.wl_in_list).uppercase(), Color.White, Color(0xFF4A4A4A), bordered = true)
+        else SquareButton(Icons.Rounded.Add, stringResource(R.string.wl_tap_to_add) + " : " + r.title, onClick)
     }
 }
 

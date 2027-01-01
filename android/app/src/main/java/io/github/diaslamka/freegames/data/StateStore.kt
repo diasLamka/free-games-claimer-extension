@@ -195,7 +195,11 @@ class StateStore(
     /** Ecrit l'etat d'un bloc, et rend la taille du fichier ecrit (octets). */
     private fun save(s: AppState): Long {
         val tmp = temp
-        tmp.writeText(JSON.encodeToString(AppState.serializer(), s))
+        // Sur le disque AVANT de prendre la place de l'ancien : sans cela, une coupure (batterie) laissait un fichier vide.
+        java.io.FileOutputStream(tmp).use { out ->
+            out.write(JSON.encodeToString(AppState.serializer(), s).toByteArray())
+            out.fd.sync()
+        }
         val bytes = tmp.length()
         // La generation precedente reste a cote : si le nouveau fichier se revele illisible, on repart d'elle plutot que de zero.
         if (file.exists()) runCatching { Files.move(file.toPath(), backup.toPath(), StandardCopyOption.REPLACE_EXISTING) }

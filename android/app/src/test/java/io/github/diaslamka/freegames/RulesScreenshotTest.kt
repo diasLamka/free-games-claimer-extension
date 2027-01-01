@@ -106,7 +106,7 @@ class RulesScreenshotTest {
     @Test
     @Config(qualifiers = "fr-rFR-w411dp-h1500dp-xxhdpi")
     fun accueil() = shoot("R-2-accueil", 0, dark = false) {
-        GamesScreen(state, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {})
+        GamesScreen(state, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {})
     }
 
     @Test

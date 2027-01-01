@@ -43,7 +43,7 @@ class WelcomeFitTest {
         compose.setContent {
             FreeGamesTheme(dark = false) {
                 AdaptiveFrame(0, {}) {
-                    GamesScreen(vide(), now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {})
+                    GamesScreen(vide(), now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {})
                 }
             }
         }

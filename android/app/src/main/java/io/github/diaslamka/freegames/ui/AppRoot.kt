@@ -348,6 +348,15 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
         onIntentHandled()
     }
 
+    // La connexion remplace tout l'ecran : ce qu'il montrait (la page des reglages, le defilement) est garde et revient avec lui.
+    val kept = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    fun goTo(next: Int) {
+        if (next != tab) kept.removeState(tab)
+        tab = next
+    }
+    // « Retour » ramene aux jeux avant de quitter l'appli ; une page ouverte (reglages, recherche) passe d'abord.
+    androidx.activity.compose.BackHandler(enabled = tab != 0 && login == null) { goTo(0) }
+
     val current = login
     val pour = loginMember
     if (current != null && pour != null) {
@@ -429,7 +438,6 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                             Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null),
                         )
                     },
-                    onAccounts = { tab = 3 },
                     onLogin = { login = it },
                     onWelcomeClose = { updateSettings { it.copy(welcomeClosed = true) } },
                     onHidden = { list ->
@@ -563,7 +571,7 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
         )
     }
     androidx.compose.runtime.CompositionLocalProvider(LocalImages provides images, LocalMoney provides money) {
-        AdaptiveFrame(tab, { tab = it }, top = {
+        AdaptiveFrame(tab, { goTo(it) }, top = {
             val fs = familySession
             if (fs != null) ClaimPanel(
                 fs,
@@ -571,7 +579,7 @@ fun AppRoot(session: ClaimSession, intents: StateFlow<Intent?>, onIntentHandled:
                 onDismissed = { fs.release(); familySession = null },
             ) else ClaimPanel(session)
             UpdateBanner(Modifier.padding(start = 14.dp, end = 10.dp, top = 10.dp))
-        }, updateWaiting = updateStatus is io.github.diaslamka.freegames.data.AppUpdate.Status.Available) { screen() }
+        }, updateWaiting = updateStatus is io.github.diaslamka.freegames.data.AppUpdate.Status.Available) { kept.SaveableStateProvider(tab) { screen() } }
     }
 
     helpLink?.let { link ->

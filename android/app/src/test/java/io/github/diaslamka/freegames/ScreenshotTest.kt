@@ -172,7 +172,7 @@ class ScreenshotTest {
     }
 
     private val games: @Composable () -> Unit = {
-        GamesScreen(live, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {})
+        GamesScreen(live, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {})
     }
 
     @Test
@@ -346,7 +346,7 @@ class ScreenshotTest {
             ratings = live.ratings + (Ratings.key(o) to Rating(now, percent = 96, total = 900, score = 9, appid = id("Dead Cells"))),
             taste = TasteState(at = now, imported = profil, games = jeux, names = noms),
         )
-        GamesScreen(s, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {}, onAccounts = {})
+        GamesScreen(s, now, refreshing = false, claiming = false, onRefresh = {}, onClaim = {}, onOpen = {}, onShare = {})
     }
 
     /** Les Reglages tels qu'on les ouvre (1.17.0) : un sommaire, tout est plie. */

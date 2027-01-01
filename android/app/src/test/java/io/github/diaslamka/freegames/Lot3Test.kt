@@ -15,6 +15,10 @@ import io.github.diaslamka.freegames.model.Stores
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -120,6 +124,18 @@ class Lot3Test {
     fun aHumanWhoNeverComesDoesNotHoldTheLock() = runBlocking {
         withTimeout(2_000) { assertNull(ClaimSession.awaitHuman(CompletableDeferred(), 20)) }
         assertEquals(true, ClaimSession.awaitHuman(CompletableDeferred(true), 20))
+    }
+
+    /** « Recuperer » sans compte tournait cinq minutes sur la page de connexion d'Epic (1.74.0). */
+    @Test
+    fun aStoreThatStaysOnItsSignInPageSaysSo() = runBlocking {
+        suspend fun said(settleMs: Long, onLogin: () -> Boolean) = ClaimSession.awaitVerdict(CompletableDeferred(), 2_500, settleMs, onLogin)
+        assertEquals("needs_login", (said(1_000) { true } as JsonObject)["verdict"]?.jsonPrimitive?.content)
+        // Un compte connecte ne fait que passer par cette page : ca ne dit rien.
+        var reads = 0
+        assertNull(said(2_000) { reads++ % 2 == 0 })
+        // Le verdict du moteur, quand il vient, gagne.
+        assertEquals(JsonPrimitive("fait"), ClaimSession.awaitVerdict(CompletableDeferred<JsonElement>(JsonPrimitive("fait")), 1_000) { true })
     }
 
     @Test

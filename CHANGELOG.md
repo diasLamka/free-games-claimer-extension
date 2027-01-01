@@ -4,6 +4,17 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.74.0 -- 2027-01-01
+
+Tour complet des parcours de base sur un telephone simule, avec les vraies offres du jour.
+
+- **« C'est fait » sur un code marche de nouveau**, comme le bouton « Rapport » d'un echec : leurs fenetres avaient disparu en 1.64.0. Un test cherche maintenant tout bouton sans effet dans les ecrans.
+- **La verification humaine d'Epic s'affiche** : la page se croyait haute de zero, et ce que le magasin centrait (verification, connexion GOG) sortait du cadre.
+- **« Recuperer » sans compte** dit « Connexion requise » en une dizaine de secondes, au lieu de tourner cinq minutes.
+- Apres une connexion, on revient a la liste des magasins ; « Retour » ferme la recherche puis ramene aux jeux avant de quitter.
+- La recherche s'ouvre avec le clavier ; les suggestions de souhaits montrent leur titre et leur reduction en entier.
+- Les donnees sont sur le disque avant de remplacer les precedentes : une coupure ne laisse plus un fichier vide.
+
 ## Extension 2.161.1 -- 2027-01-01
 
 - **Firefox : l'accord d'envoyer une cle ou un jeton se relit a chaque envoi** (alertes, bot Telegram, maison, IsThereAnyDeal). Sans lui, rien ne part, meme si l'option est restee allumee.
