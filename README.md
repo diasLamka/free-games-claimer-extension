@@ -5,7 +5,7 @@ A browser extension and an Android app. No account, no server, no tracking.
 
 [Français](#en-français) · [Download the Android app](https://github.com/diasLamka/free-games-claimer-extension/releases?q=app-v) · [How it works (French)](docs/fonctionnement.md) · [Privacy](store/privacy.md)
 
-![The extension: the free games of the moment and the time left for each](docs/images/overview-en.png)
+![The extension: the free games of the moment and the time left for each](docs/images/capture-1-en.png)
 
 ## What it does
 
@@ -16,7 +16,7 @@ A browser extension and an Android app. No account, no server, no tracking.
 - **Keeps your redemption codes** and tells you before they expire.
 - 17 languages.
 
-![History: every past offer, claimed or missed](docs/images/history-en.png)
+![The offer that ends first, its time left and its price](docs/images/capture-3-en.png)
 
 ## Install
 
@@ -63,7 +63,7 @@ L'extension et l'appli Android repèrent les jeux offerts sur Epic, GOG, Amazon 
 - **Android** : prenez le fichier `.apk` de la dernière version `app-v…`, ouvrez-le et autorisez l'installation.
 - **Tout le détail** : [docs/fonctionnement.md](docs/fonctionnement.md).
 
-![Le tableau de bord](docs/images/dashboard-fr.png)
+![L’extension : les jeux offerts du moment](docs/images/capture-1-fr.png)
 
 ## License
 

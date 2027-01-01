@@ -86,6 +86,6 @@ Not affiliated with Epic Games, GOG, Amazon or Valve.
 
 1280x800, invented games only, in `docs/images/`:
 
-1. `overview-en.png`
-2. `history-en.png`
-3. `dashboard-en.png`
+`capture-1-en.png` to `capture-5-en.png`, in that order (`-fr` for the French listing). Chrome also takes
+`icone-fiche-128.png` (icon), `tuile-440x280.png` and `tuile-1400x560.png` (promo tiles).
+Rebuild them with `node store/visuels/faire.mjs`, or save them from `store/visuels/visuels.html`.
