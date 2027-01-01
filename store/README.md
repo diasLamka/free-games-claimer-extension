@@ -74,3 +74,5 @@ modules de `src/core`. Mozilla demande alors les sources et de quoi les reconstr
 une option qui enverrait un nouveau type de donnees s'y ajoute, et demande l'accord quand on l'allume (`watch/permissions.js`).
 
 Textes propres a Firefox : `firefox.md`. Pas a pas : `guide-firefox.html`.
+
+L'appli Android se distribue hors Google Play : `guide-android.html`.

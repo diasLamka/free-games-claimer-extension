@@ -154,13 +154,9 @@ une detection : c'est l'absence d'historique. Deux choses le reduisent :
 2. **Enregistrer l'appli** aupres de Google (verification des developpeurs
    Android). En France, ce n'est pas encore obligatoire ; ca le deviendra en
    2027 pour installer sur un telephone certifie sans le « parcours avance »
-   (24 heures d'attente). Le compte **distribution limitee** est gratuit, sans
-   piece d'identite, pour 20 appareils au plus :
-   - creer le compte dans l'Android Developer Console (compte Google avec
-     validation en deux etapes) ;
-   - enregistrer le nom de paquet `io.github.diaslamka.freegames` et
-     l'empreinte SHA-256 de la cle de signature :
-     `72:1A:F7:EA:41:FE:5C:AF:96:A8:A7:6B:7D:70:42:74:2C:A5:37:E4:04:A4:A5:7F:23:27:17:BA:47:55:45:C5`
-   - la console fournit un petit fichier a mettre dans `app/src/main/assets/`
-     pour prouver la possession de la cle : l'y deposer, reconstruire, envoyer
-     l'APK signe.
+   (24 heures d'attente). Le compte **distribution limitee** est gratuit mais
+   s'arrete a 50 appareils ; pour tout le monde il faut le compte **distribution
+   complete** (25 $ une fois, piece d'identite, justificatif d'adresse). Le pas a
+   pas est dans `store/guide-android.html`. Deux empreintes a enregistrer, car la
+   cle a change en 1.26.1 (voir le README) ; `tools/preuve-google.py` fabrique
+   l'APK de preuve de chacune.

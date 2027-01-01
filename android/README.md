@@ -279,16 +279,14 @@ a la nouvelle (Android 13+) ; elle reste valable pour les Android 9 a 12.
 ## Installer
 
 1. Telecharger l'APK sur le telephone : **github.com/diasLamka/free-games-claimer-extension/releases**,
-   la derniere release `app-v...`, section *Assets*, le fichier `.apk`. Le
-   depot est prive : il faut etre connecte a GitHub dans le navigateur du
-   telephone. Chrome previent qu'un APK « peut etre dangereux » : c'est vrai
+   la derniere release `app-v...`, section *Assets*, le fichier `.apk`.
+   Chrome previent qu'un APK « peut etre dangereux » : c'est vrai
    de tout APK, il suffit de le conserver.
 2. L'ouvrir sur le telephone ; Android demande d'autoriser l'installation
    depuis cette source, la premiere fois. **Play Protect** peut dire qu'il ne
    connait pas l'appli et proposer de l'analyser : accepter l'analyse, puis
    installer. Ce n'est pas une detection, c'est l'absence d'historique -- voir
-   `CONFORMITE.md` pour le faire disparaitre (enregistrement gratuit aupres de
-   Google).
+   `CONFORMITE.md` pour le reduire (enregistrement aupres de Google).
 3. Ouvrir l'appli, autoriser les notifications, puis **Reglages → Comptes des
    magasins** : se connecter a Epic, GOG, Amazon (et Steam si l'option est
    activee).
@@ -307,13 +305,13 @@ sans rien perdre (sessions, historique, reglages). Une notification previent
 (une fois par version, au plus une recherche par jour) ; rien ne s'installe en
 arriere-plan.
 
-Deux reglages, une seule fois :
+Un reglage, une seule fois (et un second pour un depot prive) :
 
 - **Autoriser l'appli a installer des applis** : Android ouvre son ecran
   (« Installer des applis inconnues »), on active *Autoriser depuis cette
   source*, puis on revient appuyer a nouveau.
-- **Le depot est prive**, et GitHub ne montre pas les versions d'un depot prive
-  sans jeton : *A propos → Depot prive ? Jeton GitHub*. Un jeton a grain fin
+- **Seulement pour une copie privee du depot** (celui-ci est public) : GitHub n'en
+  montre pas les versions sans jeton : *A propos → Depot prive ? Jeton GitHub*. Un jeton a grain fin
   (GitHub → Settings → Developer settings → Fine-grained tokens), **pour ce
   depot seulement**, avec *Contents : Read-only* et rien d'autre. Il est
   chiffre par le Keystore Android, ne part que vers `api.github.com`, n'est ni
