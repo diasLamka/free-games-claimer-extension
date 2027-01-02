@@ -182,12 +182,16 @@ jobs:
             exit 1
           fi
           sha="$(sha256sum "$apk" | cut -d' ' -f1)"
+          depot="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/main"
           {
-            echo "L'appli Android $v, signee : a ouvrir sur le telephone (autoriser l'installation depuis cette source la premiere fois). Elle s'installe par-dessus la version precedente sans rien perdre."
+            echo "**ClaimMyGames for Android $v.** Download the \`.apk\` below and open it on your phone. The first time, allow your browser to install apps. It installs over the previous version and keeps your data."
             echo
-            echo "Installation, Play Protect, mise a jour : android/README.md. Nouveautes : CHANGELOG.md."
+            echo "**En français :** téléchargez le fichier \`.apk\` ci-dessous et ouvrez-le sur le téléphone. La première fois, autorisez l'installation. Il s'installe par-dessus la version précédente sans rien perdre."
             echo
-            echo "- SHA-256 de l'APK : \`$sha\`"
-            echo "- Certificat de signature (SHA-256) : \`$SIGNING_SHA256\` (nouvelle cle, par rotation depuis \`$SIGNING_ORIGIN_SHA256\`)"
+            echo "More, in French: [installation and updates]($depot/android/README.md), [what changed]($depot/CHANGELOG.md)."
+            echo
+            # « SHA-256 » puis l'empreinte entre accents graves : l'appli la lit ici (AppUpdate.kt, BODY_HASH).
+            echo "- APK SHA-256: \`$sha\`"
+            echo "- Signing certificate (SHA-256): \`$SIGNING_SHA256\` (new key, rotated from \`$SIGNING_ORIGIN_SHA256\`)"
           } > notes.md
-          gh release create "$tag" --target "$GITHUB_SHA" --title "Appli Android $v" --notes-file notes.md "$apk"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Android app $v" --notes-file notes.md "$apk"
