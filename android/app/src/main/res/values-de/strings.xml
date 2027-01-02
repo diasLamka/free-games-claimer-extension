@@ -593,6 +593,7 @@
     <string name="tiles_grid">Raster</string>
     <string name="verdict_owned">schon in deiner Bibliothek</string>
     <string name="verdict_gone">nichts mehr abzuholen</string>
+    <string name="verdict_unconfirmed">noch nicht bestätigt, wird erneut geprüft</string>
     <string name="teach_owned">Gehört mir schon</string>
     <string name="teach_gone">Nicht mehr gratis</string>
     <string name="notif_teach_title">%1$s: zeig mir den Button</string>
@@ -618,7 +619,7 @@
     <string name="notif_update_done">Auf %1$s aktualisiert</string>
     <string name="notif_update_done_text">Die App ist aktuell.</string>
     <string name="whats_new">Was ist neu?</string>
-    <string name="whats_new_text">• Vor dem Update siehst du, was sich ändert.\n• Codes: „Erledigt“ funktioniert wieder.\n• Epic: Die Prüfung „Ich bin ein Mensch“ wird jetzt angezeigt.</string>
+    <string name="whats_new_text">• Ein Spiel gilt erst als abgeholt, wenn der Shop es in deinem Konto zeigt.\n• Im Zweifel wird automatisch noch einmal geprüft.</string>
     <string name="got_on">Geholt am %1$s</string>
     <string name="got_by_pc_on">Vom PC geholt am %1$s</string>
     <string name="got_seen_on">Gehört dir schon, gesehen am %1$s</string>

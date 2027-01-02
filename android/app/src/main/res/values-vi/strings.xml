@@ -593,6 +593,7 @@
     <string name="tiles_grid">Lưới</string>
     <string name="verdict_owned">đã là của bạn</string>
     <string name="verdict_gone">không còn gì để nhận</string>
+    <string name="verdict_unconfirmed">chưa xác nhận, sẽ kiểm tra lại</string>
     <string name="teach_owned">Mình đã có rồi</string>
     <string name="teach_gone">Không còn miễn phí</string>
     <string name="notif_teach_title">%1$s: chỉ cho mình nút</string>
@@ -618,7 +619,7 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Xem có gì thay đổi trước khi cập nhật.\n• Mã: “Xong rồi” hoạt động trở lại.\n• Epic: bước xác minh con người nay hiện trên màn hình.</string>
+    <string name="whats_new_text">• Trò chơi chỉ được ghi là đã nhận khi cửa hàng cho thấy nó trong tài khoản của bạn.\n• Nếu chưa chắc, việc kiểm tra sẽ tự lặp lại.</string>
     <string name="got_on">Đã nhận ngày %1$s</string>
     <string name="got_by_pc_on">PC đã nhận ngày %1$s</string>
     <string name="got_seen_on">Đã là của bạn, thấy ngày %1$s</string>

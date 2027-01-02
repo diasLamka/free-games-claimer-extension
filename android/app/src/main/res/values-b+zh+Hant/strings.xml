@@ -593,6 +593,7 @@
     <string name="tiles_grid">網格</string>
     <string name="verdict_owned">已歸你所有</string>
     <string name="verdict_gone">沒有可領取的了</string>
+    <string name="verdict_unconfirmed">尚未確認，將再次檢查</string>
     <string name="teach_owned">我已經擁有</string>
     <string name="teach_gone">不再免費</string>
     <string name="notif_teach_title">%1$s：請給我看看按鈕</string>
@@ -618,7 +619,7 @@
     <string name="notif_update_done">已更新至 %1$s</string>
     <string name="notif_update_done_text">應用程式已是最新版本。</string>
     <string name="whats_new">有什麼新內容？</string>
-    <string name="whats_new_text">• 更新前即可查看變更內容。\n• 兌換碼：「已完成」恢復正常。\n• Epic：真人驗證現在會顯示在螢幕上。</string>
+    <string name="whats_new_text">• 只有商店顯示遊戲已在您的帳戶中，才會標示為已領取。\n• 如有疑問，會自動再次檢查。</string>
     <string name="got_on">於 %1$s 領取</string>
     <string name="got_by_pc_on">電腦於 %1$s 領取</string>
     <string name="got_seen_on">已歸你所有，%1$s 發現</string>

@@ -4,6 +4,17 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.163.0 et appli 1.76.0 -- 2027-01-02
+
+Un jeu n'est dit « recupere » que si c'est prouve.
+
+- **Epic : la fiche du jeu doit dire « Dans la bibliotheque »** avant que quoi que ce soit soit ecrit. Une fiche muette passait pour un succes, et les jeux pris depuis la liste n'etaient pas verifies. Un « thank you » lu dans la page ne prouve plus rien.
+- **Sans preuve, on demande au compte** (historique des commandes Epic, bibliotheque GOG), tout de suite puis au passage suivant. Il confirme, il n'accuse jamais : en son absence le jeu reste « pas encore confirme » et se reverifie seul.
+- **Une vieille ligne fausse ne fait plus foi** quand la fiche Epic propose encore le jeu.
+- **Amazon Luna** : une phrase deja affichee avant le clic ne vaut plus confirmation, et une offre qui a sa propre fiche n'est plus comptee prise par la liste.
+- **Codes** : retirer un code ou l'offrir a un ami ne le dit plus « echange ».
+- « Deja a vous » n'est plus annonce comme une nouvelle recuperation.
+
 ## Extension 2.162.0 -- 2027-01-02
 
 - **« Quoi de neuf ? »**, comme dans l'appli : apres une mise a jour, le popup dit quelle version est en place et ce qu'elle change, jusqu'a ce qu'on ferme le bandeau. Valable aussi pour une version venue d'un magasin d'extensions.

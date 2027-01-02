@@ -1098,7 +1098,7 @@
     "message": "henüz açılmadı"
   },
   "verdictUndetermined": {
-    "message": "belirsiz, dokunulmadı"
+    "message": "henüz doğrulanmadı, yeniden denetlenecek"
   },
   "verdictQuota": {
     "message": "mağaza sınırına ulaşıldı"

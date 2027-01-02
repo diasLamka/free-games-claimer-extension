@@ -37,7 +37,7 @@ import { NAME as EPIC_SOURCE } from './sources/epic.js';
 import { KEY_CANARY, observe as observeCanary, newAlerts, alertLine } from './canary.js';
 import { KEY_CODES } from './backup.js';
 import { isNetworkFailure } from './net.js';
-import { KEY_LIBRARY, ownedKeys, ownedKeyFor } from './library.js';
+import { KEY_LIBRARY, PLATFORM_STORES, ownedKeys, ownedKeyFor, readHistory } from './library.js';
 import { KEY_DEJA, VIA as DEJA_VIA, readDeja, remember as rememberDeja, dejaKeys } from './deja.js';
 import { accountOwns } from './owned-check.js';
 import { TYPES as RELAY_TYPES, MAX_HELP_MS, ROLES as RELAY_ROLES, announce, maybeAlive, shareSync, appLink } from './relay.js';
@@ -594,7 +594,8 @@ export async function runCycle({
     catalog = purge;
 
     // Un code echange depuis le dernier cycle : son offre n'a plus rien a donner.
-    const codes = settleSpentCodes(catalog, (await readKeys(chrome, KEY_CODES))[KEY_CODES], now);
+    const lus = await readKeys(chrome, [KEY_CODES, 'FGC_history_GOG']);
+    const codes = settleSpentCodes(catalog, lus[KEY_CODES], now, lus['FGC_history_GOG']);
     catalog = codes.catalog;
     for (const title of codes.settled) record('info', `${title} : le code n'est plus en attente, offre close`);
 
@@ -1010,11 +1011,11 @@ export async function runCycle({
             id: `rembourse-${c.catalogKey}`, url: 'https://www.epicgames.com/account/transactions',
           });
         }
-        const succeeded = claims.filter((x) => x.verdict === VERDICTS.CLAIMED).length;
+        const succeeded = claims.filter(justTaken).length;
         const manual = claims.filter((x) => x.verdict === VERDICTS.CHALLENGE).length;
         if (succeeded && ctx.settings.notifyMode !== 'off') await notify({
           title: t(succeeded === 1 ? 'notifyClaimedOne' : 'notifyClaimedMany', String(succeeded)),
-          text: claims.filter((x) => x.verdict === VERDICTS.CLAIMED).map((x) => x.title).join(', '),
+          text: claims.filter(justTaken).map((x) => x.title).join(', '),
           id: `reclame-${now}`,
         });
         if (succeeded && maison && fetchImpl) {
@@ -1022,7 +1023,7 @@ export async function runCycle({
             chrome, fetch: fetchImpl, target: maison, now, record, why: 'jeux recuperes',
             corps: homeEvent(HOME_EVENTS.CLAIMED, {
               offers: aPrendre(), now, quiet: quietNow, labels: STORE_LABELS, rates: ctx.rates,
-              claimed: claims.filter((x) => x.verdict === VERDICTS.CLAIMED).map((x) => x.title),
+              claimed: claims.filter(justTaken).map((x) => x.title),
             }),
           });
         }
@@ -1412,6 +1413,16 @@ export async function claimWhatCanBe({
     if (offer.store !== STORES.STEAM) {
       let preuve = null;
       try { preuve = await askOwner(offer); } catch { preuve = null; }
+      if (preuve && preuve.owns === true && isUnproven(next[offer.catalogKey])) {
+        // Notre clic d'un passage precedent, reste sans preuve : le compte vient de la donner (2.163.0).
+        const r = { verdict: VERDICTS.CLAIMED, details: null, touched: false };
+        next[offer.catalogKey] = settleClaim(next[offer.catalogKey], r, { commence: Date.now(), forced, store: offer.store, counted: false });
+        await recordProven(chrome, offer, record);
+        claims.push({ title: offer.title, catalogKey: offer.catalogKey, verdict: r.verdict, details: null });
+        if (onClaimed) { try { await onClaimed(offer, r); } catch { /* idem */ } }
+        record('info', `${offer.title} -> ${r.verdict} (confirme par le compte)`);
+        continue;
+      }
       if (preuve && preuve.owns === true) {
         next[offer.catalogKey] = {
           ...next[offer.catalogKey],
@@ -1500,7 +1511,7 @@ export async function claimWhatCanBe({
             return { skip: true };
           }
         }
-        const r = await claim(offer, {
+        let r = await claim(offer, {
           chrome,
           now: commence,
           supportedStores: claimableStores,
@@ -1511,6 +1522,17 @@ export async function claimWhatCanBe({
              l'utilisateur est la et vient de le demander (`forced`). */
           teach: forced || !alreadyAsked(next[offer.catalogKey]),
         });
+
+        /* Clic fait, et la page n'a rien prouve : on demande au compte, avec une lecture NEUVE (celle du cycle date
+           d'avant le clic). Il ne sert qu'a confirmer : son silence n'accuse pas, l'offre sera revue. */
+        if (isUnproven(r) && offer.store !== STORES.STEAM) {
+          let dit = null;
+          try { dit = await (ownerCheck || ((o) => accountOwns(o, { fetch: fetchImpl })))(offer); } catch { dit = null; }
+          if (dit && dit.owns === true) {
+            r = { ...r, verdict: VERDICTS.CLAIMED, details: null, page: null };
+            await recordProven(chrome, offer, record);
+          }
+        }
 
         /* Rien n'a ete envoye au magasin -- un DLC dont le jeu de base manque,
            lu dans la bibliotheque (2.80.1) : ni le plafond horaire ni le rythme de
@@ -1591,6 +1613,31 @@ export async function claimWhatCanBe({
   return { catalog: next, written: known, cadence: timestamps, claims, canary: canaryNext, breath: breathNext };
 }
 
+/** Un clic parti sans que rien ne prouve l'achat : le motif du moteur (src/core/16-epic-run.js, 17-gog-giveaway.js). */
+export const isUnproven = (o) => Boolean(o) && (o.verdict === VERDICTS.UNDETERMINED || o.verdict === VERDICTS.FAILURE)
+  && /clic fait, achat non confirme/.test(String(o.details || ''));
+
+/** « Deja a vous » n'est pas « on vient de le prendre » : ni annonce, ni felicitations. */
+const ALREADY_THERE = /^ALREADY_|deja dans la bibliotheque/;
+export const justTaken = (x) => x.verdict === VERDICTS.CLAIMED && !ALREADY_THERE.test(String(x.details || ''));
+
+/**
+ * Une prise que le COMPTE a prouvee : la ligne que le moteur n'a pas ecrite, faute de preuve sur la page. Le registre,
+ * le bilan et les autres appareils lisent cet historique.
+ */
+async function recordProven(chrome, offer, record) {
+  const platform = Object.keys(PLATFORM_STORES).find((p) => PLATFORM_STORES[p] === offer.store);
+  const slug = /\/(?:p|bundles)\/([^/?#]+)/i.exec(String(offer.url || ''));
+  const key = offer.store === STORES.EPIC ? slug && `slug:${slug[1].toLowerCase()}` : offer.title;
+  if (!platform || !key) return;
+  const cle = `FGC_history_${platform}`;
+  try {
+    const history = { ...readHistory((await chrome.storage.local.get(cle))[cle]) };
+    history[key] = { status: VERDICTS.CLAIMED, reason: 'CLAIMED', ts: Date.now(), title: displayTitle(offer.title) };
+    await chrome.storage.local.set({ [cle]: JSON.stringify(history) });
+  } catch (e) { record('warn', 'prise confirmee non inscrite', e); }
+}
+
 /** Verdicts qui disent le jeu pris : meme coupes par l'arret, ils sont gardes. */
 const TAKEN_VERDICTS = Object.freeze([VERDICTS.CLAIMED, VERDICTS.REDEEMED, VERDICTS.ALREADY_REDEEMED, VERDICTS.OWNED]);
 
@@ -1600,8 +1647,11 @@ const TAKEN_VERDICTS = Object.freeze([VERDICTS.CLAIMED, VERDICTS.REDEEMED, VERDI
  * recul, pour rien. Le code est rapproche par l'identifiant de l'offre, a defaut par le titre.
  *
  * Une liste absente ou illisible ne dit rien : rien n'est clos.
+ *
+ * « Echange » se prouve (2.163.0) : GOG l'a dit au moteur. Un code retire a la main ou offert a un ami clot l'offre
+ * sans la dire prise.
  */
-export function settleSpentCodes(catalog, rawCodes, now) {
+export function settleSpentCodes(catalog, rawCodes, now, gogHistory = null) {
   let codes = rawCodes;
   if (typeof codes === 'string') {
     try { codes = JSON.parse(codes); } catch { codes = null; }
@@ -1610,13 +1660,17 @@ export function settleSpentCodes(catalog, rawCodes, now) {
 
   const ids = new Set(codes.map((c) => c && c.offerId).filter(Boolean));
   const titles = new Set(codes.map((c) => c && c.title && normaliseTitle(c.title)).filter(Boolean));
+  const echanges = new Set(Object.entries(readHistory(gogHistory))
+    .filter(([k, e]) => k.startsWith('code:') && e && e.status === VERDICTS.REDEEMED)
+    .map(([, e]) => normaliseTitle(e.title || e.reason || '')).filter(Boolean));
   const next = { ...catalog };
   const settled = [];
   for (const [key, o] of Object.entries(catalog || {})) {
     if (!o || o.state === STATES.RESOLVED || o.state === STATES.EXPIRED) continue;
     if (o.verdict !== VERDICTS.CODE_PENDING && o.verdict !== VERDICTS.CODE_COPIED) continue;
     if (ids.has(o.sourceId) || ids.has(o.storeId) || titles.has(normaliseTitle(o.title))) continue;
-    next[key] = { ...o, verdict: VERDICTS.REDEEMED, state: STATES.RESOLVED, nextAttemptAt: null, attemptStartedAt: null, updatedAt: now };
+    const verdict = echanges.has(normaliseTitle(o.title)) ? VERDICTS.REDEEMED : VERDICTS.SKIPPED;
+    next[key] = { ...o, verdict, state: STATES.RESOLVED, nextAttemptAt: null, attemptStartedAt: null, updatedAt: now };
     settled.push(o.title);
   }
   return settled.length ? { catalog: next, settled } : { catalog, settled };

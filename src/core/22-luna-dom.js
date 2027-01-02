@@ -90,7 +90,22 @@
   // Le code d'un magasin a code peut tarder apres le message de succes.
   var LUNA_CODE_WAIT_MS = 20000;
 
-  function watchLunaClaimOutcome(buyBox, timeout, store, linkBefore) {
+  /* before : ce que la fiche disait AVANT le clic (2.163.0). "Peut etre reclame jusqu'au..." ressemble a un succes :
+     s'il etait deja la, il faut que le bouton soit parti, ou qu'une fenetre neuve le dise. */
+  function lunaReadBefore(buyBox, cta) {
+    return { said: lunaSuccessVisible(buyBox), modal: lunaModalRoot(), cta: cta };
+  }
+
+  function lunaNewSuccess(buyBox, before) {
+    if (!lunaSuccessVisible(buyBox)) return false;
+    if (!before || !before.said) return true;
+    var modal = lunaModalRoot();
+    if (modal && modal !== before.modal && lunaClaimedText(spacedText(modal))) return true;
+    var cta = before.cta;
+    return !cta || cta.isConnected === false || !(cta.offsetWidth || cta.offsetHeight) || !lunaClaimLabelAllowed(cta);
+  }
+
+  function watchLunaClaimOutcome(buyBox, timeout, store, linkBefore, before) {
     var started = Date.now();
     var completeClicked = false;
     var completeBlocked = false;
@@ -129,7 +144,7 @@
             }
           }
 
-          if (lunaSuccessVisible(buyBox)) {
+          if (lunaNewSuccess(buyBox, before)) {
             if (!LUNA_CODE_STORES[store]) { resolve({ type: 'claimed' }); return; }
             // Magasin a code : on laisse au code le temps d'apparaitre apres le succes.
             if (!successSince) successSince = Date.now();

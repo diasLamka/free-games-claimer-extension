@@ -593,6 +593,7 @@
     <string name="tiles_grid">Izgara</string>
     <string name="verdict_owned">zaten sizin</string>
     <string name="verdict_gone">alınacak bir şey kalmadı</string>
+    <string name="verdict_unconfirmed">henüz doğrulanmadı, yeniden denetlenecek</string>
     <string name="teach_owned">Zaten sahibim</string>
     <string name="teach_gone">Artık ücretsiz değil</string>
     <string name="notif_teach_title">%1$s: düğmeyi göster</string>
@@ -618,7 +619,7 @@
     <string name="notif_update_done">%1$s sürümüne güncellendi</string>
     <string name="notif_update_done_text">Uygulama güncel.</string>
     <string name="whats_new">Neler yeni?</string>
-    <string name="whats_new_text">• Güncellemeden önce neyin değiştiğini görün.\n• Kodlar: “Tamam” yeniden çalışıyor.\n• Epic: insan doğrulaması artık ekranda görünüyor.</string>
+    <string name="whats_new_text">• Bir oyun ancak mağaza onu hesabınızda gösterince alındı sayılır.\n• Şüphe varsa denetim kendiliğinden yinelenir.</string>
     <string name="got_on">Alındı: %1$s</string>
     <string name="got_by_pc_on">PC tarafından alındı: %1$s</string>
     <string name="got_seen_on">Zaten sizin, görüldü: %1$s</string>

@@ -1098,7 +1098,7 @@
     "message": "noch nicht offen"
   },
   "verdictUndetermined": {
-    "message": "unklar, in Ruhe gelassen"
+    "message": "noch nicht bestätigt, wird erneut geprüft"
   },
   "verdictQuota": {
     "message": "Shop-Limit erreicht"

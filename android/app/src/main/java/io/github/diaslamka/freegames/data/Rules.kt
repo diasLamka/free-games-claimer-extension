@@ -54,6 +54,12 @@ object Verdicts {
     /** Un motif qui ne dit rien : il n'ecrase pas un motif utile. */
     private val GENERIC = Regex("sans rien noter|aucun verdict|ne s'est pas annonce", RegexOption.IGNORE_CASE)
 
+    private val UNPROVEN = Regex("clic fait, achat non confirme")
+
+    /** Un clic parti sans que rien ne prouve l'achat (1.76.0) : le motif du moteur. Ni un succes, ni un refus du magasin. */
+    fun isUnproven(verdict: String?, details: String?): Boolean =
+        (verdict == FAILURE || verdict == UNDETERMINED) && details != null && UNPROVEN.containsMatchIn(details)
+
     fun isGeneric(verdict: String, details: String?): Boolean =
         (verdict == FAILURE || verdict == UNDETERMINED) && (details.isNullOrBlank() || GENERIC.containsMatchIn(details))
 

@@ -165,7 +165,8 @@ const enAttente = (extra = {}) => ({
 const cat = (o) => ({ [o.catalogKey]: o });
 
 test('le code n\'est plus en attente : l\'offre est close, plus aucun essai', () => {
-  const r = settleSpentCodes(cat(enAttente()), '[]', 1000);
+  const gog = JSON.stringify({ 'code:X': { status: 'redeemed', reason: 'Construction Simulator 3', ts: 1 } });
+  const r = settleSpentCodes(cat(enAttente()), '[]', 1000, gog);
   const o = r.catalog['amazon:amzn1.pg.item.c'];
   assert.equal(r.settled.length, 1);
   assert.equal(o.state, STATES.RESOLVED);

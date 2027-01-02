@@ -593,6 +593,7 @@
     <string name="tiles_grid">Griglia</string>
     <string name="verdict_owned">già tuo</string>
     <string name="verdict_gone">non resta nulla da prendere</string>
+    <string name="verdict_unconfirmed">non ancora confermato, nuova verifica in arrivo</string>
     <string name="teach_owned">Lo possiedo già</string>
     <string name="teach_gone">Non più gratis</string>
     <string name="notif_teach_title">%1$s: mostrami il pulsante</string>
@@ -618,7 +619,7 @@
     <string name="notif_update_done">Aggiornata alla %1$s</string>
     <string name="notif_update_done_text">L’app è aggiornata.</string>
     <string name="whats_new">Novità?</string>
-    <string name="whats_new_text">• Prima di aggiornare vedi cosa cambia.\n• Codici: «Fatto» funziona di nuovo.\n• Epic: la verifica umana ora compare sullo schermo.</string>
+    <string name="whats_new_text">• Un gioco risulta riscattato solo quando il negozio lo mostra nel tuo account.\n• In caso di dubbio, la verifica si ripete da sola.</string>
     <string name="got_on">Riscattato il %1$s</string>
     <string name="got_by_pc_on">Riscattato dal PC il %1$s</string>
     <string name="got_seen_on">Già tuo, visto il %1$s</string>

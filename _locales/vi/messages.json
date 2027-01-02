@@ -1098,7 +1098,7 @@
     "message": "chưa mở"
   },
   "verdictUndetermined": {
-    "message": "chưa rõ, để nguyên"
+    "message": "chưa xác nhận, sẽ kiểm tra lại"
   },
   "verdictQuota": {
     "message": "đã chạm giới hạn của cửa hàng"

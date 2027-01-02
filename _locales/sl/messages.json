@@ -1098,7 +1098,7 @@
     "message": "še ni odprta"
   },
   "verdictUndetermined": {
-    "message": "nejasno, pustili smo pri miru"
+    "message": "še ni potrjeno, preverili bomo znova"
   },
   "verdictQuota": {
     "message": "dosežena omejitev trgovine"

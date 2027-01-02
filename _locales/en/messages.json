@@ -1098,7 +1098,7 @@
     "message": "not open yet"
   },
   "verdictUndetermined": {
-    "message": "unclear, left alone"
+    "message": "not confirmed yet, checking again"
   },
   "verdictQuota": {
     "message": "store limit reached"

@@ -1098,7 +1098,7 @@
     "message": "non ancora aperta"
   },
   "verdictUndetermined": {
-    "message": "poco chiaro, lasciato stare"
+    "message": "non ancora confermato, nuova verifica in arrivo"
   },
   "verdictQuota": {
     "message": "limite del negozio raggiunto"

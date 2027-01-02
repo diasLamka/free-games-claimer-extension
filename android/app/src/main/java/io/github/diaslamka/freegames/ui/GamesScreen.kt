@@ -405,6 +405,8 @@ fun verdictText(verdict: String, details: String?): String {
         Verdicts.TEACH -> stringResource(R.string.verdict_teach)
         Verdicts.OWNED -> stringResource(R.string.verdict_owned)
         Verdicts.GONE -> stringResource(R.string.verdict_gone)
+        // Le motif technique n'ajoute rien : on reverifie, c'est tout.
+        Verdicts.UNDETERMINED -> return stringResource(R.string.verdict_unconfirmed)
         io.github.diaslamka.freegames.claim.STEAM_WAIT -> stringResource(R.string.verdict_steam_wait)
         Verdicts.NEEDS_BASE -> stringResource(R.string.verdict_base)
         Verdicts.LINK_ACCOUNT -> stringResource(R.string.verdict_link)

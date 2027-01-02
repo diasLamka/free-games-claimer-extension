@@ -517,6 +517,13 @@ class ClaimSession(
                 if (!family && offer.store in OwnedCheck.ORACLE_STORES) {
                     val preuve = OwnedCheck.accountOwns(Graph.http, offer, st.owned, ownerMemo) { reading -> noteReading(offer.store, reading) }
                     if (preuve != null) {
+                        // Notre clic d'un passage precedent, reste sans preuve : le compte vient de la donner (1.76.0).
+                        if (st.attempts[offer.key].let { Verdicts.isUnproven(it?.verdict, it?.details) }) {
+                            record(offer, Verdicts.CLAIMED, null)
+                            won += offer.shownTitle
+                            runCatchingSuspend { RelayLink.claimed(context, offer, Verdicts.CLAIMED, System.currentTimeMillis()) }
+                            continue
+                        }
                         recordOwned(offer, preuve.note)
                         preuve.boughtAt?.let { Notifier.refund(context, offer, it) }
                         continue
@@ -582,6 +589,10 @@ class ClaimSession(
                         if (retry) result = runOne(offer, steamDone)
                     }
                 }
+                // Clic fait, et la page n'a rien prouve : le compte peut le faire, avec une lecture NEUVE. Son silence n'accuse pas.
+                if (!family && offer.store in OwnedCheck.ORACLE_STORES && Verdicts.isUnproven(result.first, result.second) &&
+                    OwnedCheck.accountOwns(Graph.http, offer) != null
+                ) result = Verdicts.CLAIMED to null
                 if (offer.store == Stores.STEAM && result.first != "steam-gate" && !untouched) steamDone++
                 if (result.first == "steam-gate") continue
                 record(offer, result.first, result.second)
@@ -590,7 +601,8 @@ class ClaimSession(
                     announceLogin(offer.store, m)
                 }
                 if (result.first in Verdicts.ACQUIRED) {
-                    won += offer.shownTitle
+                    // « Deja dans ta bibliotheque » n'est pas « on vient de le prendre » : aucune annonce.
+                    if (Verdicts.seenOnly(result.second) != true) won += offer.shownTitle
                     if (!family && result.first != Verdicts.ALREADY_REDEEMED) {
                         runCatchingSuspend { RelayLink.claimed(context, offer, result.first, System.currentTimeMillis()) }
                     }

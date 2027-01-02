@@ -141,6 +141,8 @@
     if (!key) return null;
     var e = getHistory(platform)[key];
     if (!e || !PILOT_DONE_STATUSES[e.status]) return null;
+    // La fiche ouverte propose encore de l'obtenir : elle a raison contre une vieille ligne (2.163.0).
+    if (platform === 'Epic Games' && isEpicGameUnownedOnCurrentPage()) return null;
     return {
       key: key,
       statusLine: e.status,

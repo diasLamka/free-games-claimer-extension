@@ -28,6 +28,67 @@
     return fresh;
   }
 
+  /* LA PREUVE AVANT L'ECRITURE (2.163.0).
+   *
+   * "claimed" dans l'historique part partout : registre, bilan, notification, telephone, autres PC. Une ligne fausse
+   * n'est donc jamais ecrite : apres la confirmation, la fiche de CE jeu doit dire "Dans la bibliotheque". Jusqu'ici une
+   * fiche muette (bouton pas encore rendu, libelle inconnu) passait pour un succes, et les jeux pris depuis la liste
+   * n'etaient pas verifies du tout.
+   *
+   *   'owned'   : ecrit ;
+   *   'unowned' : la fiche propose encore de l'obtenir -- echec ;
+   *   'unknown' : elle ne dit rien -- ni succes ni echec, on reverifiera.
+   *
+   * Le clic reste note (FGC_epic_unconfirmed) : si la fiche dit "a vous" au passage suivant, c'est bien nous qui
+   * l'avons pris, et non un jeu qu'on avait deja. */
+  var EPIC_UNPROVEN = 'clic fait, achat non confirme';
+  var EPIC_UNCONFIRMED_KEY = 'FGC_epic_unconfirmed';
+  var EPIC_UNCONFIRMED_TTL_MS = 30 * 86400000;
+
+  function epicUnconfirmed() {
+    var all;
+    try { all = JSON.parse(GM_getValue(EPIC_UNCONFIRMED_KEY, '{}')) || {}; } catch (e) { all = {}; }
+    Object.keys(all).forEach(function (k) { if (!(Date.now() - all[k] < EPIC_UNCONFIRMED_TTL_MS)) delete all[k]; });
+    return all;
+  }
+
+  function saveEpicOwned(PLATFORM, slug, title, result) {
+    var waiting = epicUnconfirmed();
+    var ours = result === 'ALREADY_OWNED' && !!waiting[slug];
+    if (waiting[slug]) {
+      delete waiting[slug];
+      GM_setValue(EPIC_UNCONFIRMED_KEY, JSON.stringify(waiting));
+    }
+    saveHistoryEntry(PLATFORM, epicHistoryKeyForSlug(slug), 'claimed', ours ? 'CLAIMED' : result, title);
+  }
+
+  function settleEpicProof(PLATFORM, slug, title, result) {
+    return sleep(CONFIG.epicClaimVerifyDelayMs).then(function () {
+      return waitForElement(function () {
+        return extractEpicSlug(location.href) === slug ? epicOwnedHere() : null;
+      }, { timeout: CONFIG.epicClaimProofTimeoutMs, interval: 500 }).catch(function () { return null; });
+    }).then(function (owned) {
+      if (owned) {
+        saveEpicOwned(PLATFORM, slug, title, result);
+        log(PLATFORM, 'info', 'OK Recupere, la fiche le confirme : ' + title + ' (' + result + ')');
+        return 'owned';
+      }
+      if (result !== 'ALREADY_OWNED') {
+        var waiting = epicUnconfirmed();
+        waiting[slug] = Date.now();
+        GM_setValue(EPIC_UNCONFIRMED_KEY, JSON.stringify(waiting));
+      }
+      var proof = extractEpicSlug(location.href) === slug && isEpicGameUnownedOnCurrentPage() ? 'unowned' : 'unknown';
+      log(PLATFORM, 'warn', 'Verification : "' + title + '" ' + (proof === 'unowned' ? 'affiche encore le bouton d\'achat' : 'ne dit pas s\'il est a vous')
+        + '. Rien enregistre, nouvelle verification au prochain passage.');
+      return proof;
+    });
+  }
+
+  function noteEpicProof(proof) {
+    noteOutcome(proof === 'unowned' ? 'failed' : 'undetermined', 'verification', EPIC_UNPROVEN);
+  }
+
   function runEpicGamesModule() {
     var PLATFORM = 'Epic Games';
 
@@ -189,9 +250,10 @@
               return withRetry(function () {
                 return claimEpicGame(anchor, game.title, PLATFORM);
               }, { label: 'recuperation Epic (' + game.title + ')', retries: 2, baseDelay: 2000 }).then(function (result) {
-                saveHistoryEntry(PLATFORM, epicHistoryKeyForSlug(game.slug), 'claimed', result, game.title);
-                successCount++;
-                log(PLATFORM, 'info', 'OK Recupere avec succes : ' + game.title + ' (' + result + ')');
+                return settleEpicProof(PLATFORM, game.slug, game.title, result);
+              }).then(function (proof) {
+                if (proof === 'owned') successCount++;
+                else if (!currentSlug) noteEpicProof(proof);
               }).catch(function (err) {
                 // Sur la fiche d'un AUTRE jeu, cet echec ne concerne pas la cible.
                 if (!currentSlug) noteOutcome('failed', 'recuperation', (epicCtaClicked ? 'clic fait, achat non confirme : ' : '') + err.message);
@@ -263,11 +325,12 @@
         return withRetry(function () {
           return claimEpicGame(card, title, PLATFORM);
         }, { label: 'recuperation Epic (' + title + ')', retries: 2, baseDelay: 2000 }).then(function (result) {
-          saveHistoryEntry(PLATFORM, gameKey, 'claimed', result, title);
-          successCount2++;
-          log(PLATFORM, 'info', 'OK Recupere avec succes : ' + title);
+          return settleEpicProof(PLATFORM, slug, title, result);
+        }).then(function (proof) {
+          if (proof === 'owned') successCount2++;
+          else if (!currentSlug) noteEpicProof(proof);
         }).catch(function (err) {
-          if (!extractEpicSlug(location.href)) noteOutcome('failed', 'recuperation', (epicCtaClicked ? 'clic fait, achat non confirme : ' : '') + err.message);
+          if (!currentSlug) noteOutcome('failed', 'recuperation', (epicCtaClicked ? 'clic fait, achat non confirme : ' : '') + err.message);
           log(PLATFORM, 'error', 'ECHEC de la recuperation pour "' + title + '" : ' + err.message);
         }).then(function () {
           return randomDelay(CONFIG.claimDelayMin, CONFIG.claimDelayMax);
@@ -290,19 +353,16 @@
     return withRetry(function () {
       return claimEpicGame(document, game.title, PLATFORM);
     }, { label: 'recuperation Epic (' + game.title + ')', retries: 2, baseDelay: 2000 }).then(function (result) {
-      // On ne se fie pas au seul enchainement des clics : si le bouton
-      // "Obtenir" est encore la, la reclamation n'a pas abouti.
-      return sleep(CONFIG.epicClaimVerifyDelayMs).then(function () {
-        if (result !== 'ALREADY_OWNED' && isEpicGameUnownedOnCurrentPage()) {
-          log(PLATFORM, 'warn', 'Verification : "' + game.title + '" affiche encore le bouton d\'achat. Rien enregistre, nouvelle tentative au prochain passage.');
-          notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicUnconfirmed', game.title));
-          noteOutcome('failed', 'verification', 'clic fait, achat non confirme');
-          updateUiState('error', uiText('engEpicUnconfirmed', game.title));
+      // On ne se fie pas au seul enchainement des clics : la fiche doit dire que le jeu est la.
+      return settleEpicProof(PLATFORM, game.slug, game.title, result).then(function (proof) {
+        if (proof === 'owned') {
+          updateUiState('ok', uiText('engEpicClaimed', game.title));
           return;
         }
-        saveHistoryEntry(PLATFORM, epicHistoryKeyForSlug(game.slug), 'claimed', result, game.title);
-        updateUiState('ok', uiText('engEpicClaimed', game.title));
-        log(PLATFORM, 'info', 'OK Recupere avec succes : ' + game.title + ' (' + result + ')');
+        // Une fiche muette n'est pas un echec : seul le bouton d'achat encore la vaut une alerte.
+        if (proof === 'unowned') notifyUser('ClaimMyGames -- Epic Games', uiText('engNotifyEpicUnconfirmed', game.title));
+        noteEpicProof(proof);
+        updateUiState('error', uiText('engEpicUnconfirmed', game.title));
       });
     }).catch(function (err) {
       if (epicCtaClicked) noteOutcome('failed', 'recuperation', 'clic fait, achat non confirme (' + err.message + ')');
@@ -338,7 +398,7 @@
     updateUiState('running', uiText('engEpicWorking', title));
     return waitForEpicOffFeedState(12000).then(function (state) {
       if (state === 'owned') {
-        saveHistoryEntry(PLATFORM, key, 'claimed', 'ALREADY_OWNED', title);
+        saveEpicOwned(PLATFORM, slug, title, 'ALREADY_OWNED');
         updateUiState('ok', uiText('engEpicClaimed', title));
         log(PLATFORM, 'info', '"' + title + '" est deja dans la bibliotheque (' + 'fiche hors flux).');
         return;

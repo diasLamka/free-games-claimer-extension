@@ -19,7 +19,7 @@ import java.util.Locale
  */
 object WhatsNew {
     /** La version que decrit `R.string.whats_new_text` : pour une autre, on annonce la mise a jour sans nouveautes perimees. Un test la tient a la version de l'appli. */
-    const val VERSION = "1.75.0"
+    const val VERSION = "1.76.0"
 
     private val PUBLISHED = Regex("""<!-- whats-new:(\{.*\}) -->""")
     private const val MAX_NEWS = 1200

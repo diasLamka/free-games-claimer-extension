@@ -93,6 +93,7 @@
       var desc = navDescribe(btn);
 
       log(PLATFORM, 'info', 'Clic sur "' + text + '"' + (adaptive ? ' (libelle inconnu, retenu pour son sens)' : '') + (direct ? ' (parcours direct bibliotheque).' : ' (parcours panier).'));
+      rememberEpicThanks();
       if (robustClick(btn)) epicCtaClicked = true;
 
       return (direct ? claimEpicDirect(PLATFORM) : claimEpicViaCart(PLATFORM)).then(function () {

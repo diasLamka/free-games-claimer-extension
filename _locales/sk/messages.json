@@ -1098,7 +1098,7 @@
     "message": "ešte nie je otvorená"
   },
   "verdictUndetermined": {
-    "message": "nejasné, nechané tak"
+    "message": "zatiaľ nepotvrdené, skontroluje sa znova"
   },
   "verdictQuota": {
     "message": "dosiahnutý limit obchodu"

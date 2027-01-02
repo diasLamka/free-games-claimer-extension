@@ -1098,7 +1098,7 @@
     "message": "لم يُفتح بعد"
   },
   "verdictUndetermined": {
-    "message": "غير واضح، تُرك كما هو"
+    "message": "لم يتأكد بعد، سيُعاد التحقق"
   },
   "verdictQuota": {
     "message": "بلغ حد المتجر"

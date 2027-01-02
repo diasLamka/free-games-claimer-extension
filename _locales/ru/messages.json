@@ -1098,7 +1098,7 @@
     "message": "ещё не открыта"
   },
   "verdictUndetermined": {
-    "message": "неясно, оставлено"
+    "message": "пока не подтверждено, проверим ещё раз"
   },
   "verdictQuota": {
     "message": "достигнут лимит магазина"

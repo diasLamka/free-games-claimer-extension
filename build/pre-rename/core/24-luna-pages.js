@@ -122,6 +122,7 @@
          bouton d'arret d'urgence ne pouvait pas interrompre une serie Luna. */
       var linkBefore = findLunaLinkAccountElement();
       var ctaSignature = navDescribe(cta);
+      var readBefore = lunaReadBefore(buyBox, cta);
       if (!robustClick(cta)) {
         recordLunaFailure(offerId, 'clic refuse par les garde-fous', title);
         if (partOfSeries) bumpLunaBatch('failed');
@@ -129,7 +130,7 @@
         return proceed(uiText('engLunaClickRefused', title));
       }
 
-      return watchLunaClaimOutcome(buyBox, CONFIG.lunaClaimOutcomeTimeout, store, linkBefore).then(function (outcome) {
+      return watchLunaClaimOutcome(buyBox, CONFIG.lunaClaimOutcomeTimeout, store, linkBefore, readBefore).then(function (outcome) {
         // Le libelle qui vient de prendre un jeu pese plus la prochaine fois ; un echec, moins.
         if (outcome.type === 'claimed' || outcome.type === 'code') navLearn(PLATFORM, 'claim', ctaSignature, true);
         else if (outcome.type === 'timeout') navLearn(PLATFORM, 'claim', ctaSignature, false);
@@ -215,14 +216,15 @@
         var entries = getHistory(PLATFORM);
         var statuses = offers.map(function (o) {
           if (o.collected) return 'claimed';
-          if (o.url && o.hasCta) return 'claimed';
+          // Sa fiche est une offre a part, pas encore prise : la liste n'a rien a faire, mais ne dit pas "recupere".
+          if (o.url && o.hasCta) return 'skipped';
           var e = entries[lunaHistoryKey(o.id)];
           return e && LUNA_DONE_STATUSES[e.status] ? e.status : 'open';
         });
         lunaListResult = statuses.indexOf('open') !== -1
           ? { verdict: 'failed', reason: 'carte sans bouton reconnu' }
           : statuses.indexOf('skipped') !== -1
-            ? { verdict: 'skipped', reason: 'plateforme ignoree' }
+            ? { verdict: 'skipped', reason: 'rien a prendre sur la liste elle-meme' }
             : { verdict: 'claimed', reason: 'ALREADY_CLAIMED' };
       }
 

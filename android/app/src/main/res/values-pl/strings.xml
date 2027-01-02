@@ -593,6 +593,7 @@
     <string name="tiles_grid">Siatka</string>
     <string name="verdict_owned">już Twoja</string>
     <string name="verdict_gone">nic więcej do odebrania</string>
+    <string name="verdict_unconfirmed">jeszcze niepotwierdzone, sprawdzimy ponownie</string>
     <string name="teach_owned">Już ją mam</string>
     <string name="teach_gone">Już nie darmowa</string>
     <string name="notif_teach_title">%1$s: pokaż mi przycisk</string>
@@ -618,7 +619,7 @@
     <string name="notif_update_done">Zaktualizowano do %1$s</string>
     <string name="notif_update_done_text">Aplikacja jest aktualna.</string>
     <string name="whats_new">Co nowego?</string>
-    <string name="whats_new_text">• Przed aktualizacją widzisz, co się zmienia.\n• Kody: „Gotowe” znów działa.\n• Epic: weryfikacja człowieka jest teraz widoczna na ekranie.</string>
+    <string name="whats_new_text">• Gra jest oznaczana jako odebrana dopiero, gdy sklep pokaże ją na koncie.\n• W razie wątpliwości sprawdzenie powtarza się samo.</string>
     <string name="got_on">Odebrano: %1$s</string>
     <string name="got_by_pc_on">Odebrane przez komputer: %1$s</string>
     <string name="got_seen_on">Już Twoje, zauważono: %1$s</string>

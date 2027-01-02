@@ -41,6 +41,22 @@
     }
   }
 
+  /* Un remerciement ne PROUVE rien (2.163.0) : "thank you" se lit dans la description d'un jeu comme dans une vraie
+     confirmation. Ceux qui etaient la avant le clic ne comptent pas, et aucun ne compte tant que la fenetre d'achat est
+     ouverte. Il met fin a l'attente ; c'est settleEpicProof (16-epic-run.js) qui decide. */
+  var EPIC_THANKS_PATTERN = /thank you|merci pour votre commande|order confirm|commande confirmee|ajoute(e)? a votre bibliotheque|added to your library/i;
+  var epicThanksBefore = [];
+
+  function epicThanksTexts() {
+    return Array.prototype.slice.call(document.querySelectorAll('h1,h2,h3,p'))
+      .map(function (n) { return n.textContent || ''; })
+      .filter(function (t) { return EPIC_THANKS_PATTERN.test(t); });
+  }
+
+  function rememberEpicThanks() {
+    epicThanksBefore = epicThanksTexts();
+  }
+
   function waitForEpicPaymentCompletion() {
     epicLauncherModalSeen = false;
     return waitForElement(function () {
@@ -54,11 +70,9 @@
       var ownershipBtn = epicOwnedHere();
       if (ownershipBtn) return ownershipBtn;
 
-      var nodes = Array.prototype.slice.call(document.querySelectorAll('h1,h2,h3,p'));
-      var thankYou = nodes.find(function (n) {
-        return /thank you|merci pour votre commande|order confirm|commande confirmee|ajoute(e)? a votre bibliotheque|added to your library/i.test(n.textContent || '');
-      });
-      return thankYou || null;
+      if (epicPurchaseOverlayOpen()) return null;
+      var thanked = epicThanksTexts().some(function (t) { return epicThanksBefore.indexOf(t) === -1; });
+      return thanked ? document.body : null;
     }, { timeout: CONFIG.epicPaymentCompletionTimeout, interval: 500, label: 'Epic: confirmation de paiement (iframe)' });
   }
 

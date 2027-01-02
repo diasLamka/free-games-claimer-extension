@@ -1098,7 +1098,7 @@
     "message": "pas encore ouverte"
   },
   "verdictUndetermined": {
-    "message": "incertain, laissé tel quel"
+    "message": "pas encore confirmé, nouvelle vérification à venir"
   },
   "verdictQuota": {
     "message": "limite du magasin atteinte"

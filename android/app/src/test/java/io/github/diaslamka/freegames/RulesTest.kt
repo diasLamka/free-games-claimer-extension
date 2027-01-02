@@ -251,4 +251,17 @@ class RulesTest {
         assertEquals(now + 15 * 60_000, a.nextAt)
         assertFalse("pas de page jointe", io.github.diaslamka.freegames.data.FailureReport.isFailure(v))
     }
+
+    /** Un clic sans preuve n'est pas une prise : il est revu plus tard, et le compte peut le confirmer (1.76.0). */
+    @Test
+    fun anUnprovenClickIsNeitherClaimedNorFinal() {
+        val motif = "verification : clic fait, achat non confirme"
+        assertTrue(Verdicts.isUnproven(Verdicts.UNDETERMINED, motif))
+        assertTrue(Verdicts.isUnproven(Verdicts.FAILURE, motif))
+        assertFalse(Verdicts.isUnproven(Verdicts.CLAIMED, motif))
+        assertFalse(Verdicts.isUnproven(Verdicts.FAILURE, "clic refuse"))
+        assertFalse(Verdicts.isUnproven(null, null))
+        assertFalse(Verdicts.UNDETERMINED in Verdicts.ACQUIRED || Verdicts.UNDETERMINED in Verdicts.FINAL)
+        assertTrue((Rules.afterVerdict(null, Verdicts.UNDETERMINED, motif, now).nextAt ?: 0L) > now)
+    }
 }

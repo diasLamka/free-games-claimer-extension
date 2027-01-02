@@ -593,6 +593,7 @@
     <string name="tiles_grid">Сітка</string>
     <string name="verdict_owned">уже ваша</string>
     <string name="verdict_gone">нічого більше брати</string>
+    <string name="verdict_unconfirmed">ще не підтверджено, перевіримо знову</string>
     <string name="teach_owned">Вона вже моя</string>
     <string name="teach_gone">Більше не безкоштовна</string>
     <string name="notif_teach_title">%1$s: покажіть мені кнопку</string>
@@ -618,7 +619,7 @@
     <string name="notif_update_done">Оновлено до %1$s</string>
     <string name="notif_update_done_text">Застосунок оновлено.</string>
     <string name="whats_new">Що нового?</string>
-    <string name="whats_new_text">• Перед оновленням видно, що зміниться.\n• Коди: «Готово» знову працює.\n• Epic: перевірка «я не робот» тепер видна на екрані.</string>
+    <string name="whats_new_text">• Гра вважається отриманою, лише коли магазин показує її в акаунті.\n• Якщо є сумніви, перевірка повториться сама.</string>
     <string name="got_on">Забрано %1$s</string>
     <string name="got_by_pc_on">Забрано ПК %1$s</string>
     <string name="got_seen_on">Уже ваша, помічено %1$s</string>

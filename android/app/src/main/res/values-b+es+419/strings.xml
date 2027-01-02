@@ -593,6 +593,7 @@
     <string name="tiles_grid">Cuadrícula</string>
     <string name="verdict_owned">ya es tuyo</string>
     <string name="verdict_gone">nada que conseguir</string>
+    <string name="verdict_unconfirmed">aún sin confirmar, se volverá a revisar</string>
     <string name="teach_owned">Ya lo tengo</string>
     <string name="teach_gone">Ya no es gratis</string>
     <string name="notif_teach_title">%1$s: enséñame el botón</string>
@@ -618,7 +619,7 @@
     <string name="notif_update_done">Actualizada a %1$s</string>
     <string name="notif_update_done_text">La app está al día.</string>
     <string name="whats_new">¿Qué hay de nuevo?</string>
-    <string name="whats_new_text">• Antes de actualizar, ves qué cambia.\n• Códigos: “Ya está” vuelve a funcionar.\n• Epic: la verificación humana ya aparece en pantalla.</string>
+    <string name="whats_new_text">• Un juego solo aparece como obtenido cuando la tienda lo muestra en tu cuenta.\n• Si hay dudas, se vuelve a revisar automáticamente.</string>
     <string name="got_on">Conseguido el %1$s</string>
     <string name="got_by_pc_on">Conseguido por la PC el %1$s</string>
     <string name="got_seen_on">Ya es tuyo, visto el %1$s</string>

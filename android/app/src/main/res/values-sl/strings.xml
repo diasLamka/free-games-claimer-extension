@@ -593,6 +593,7 @@
     <string name="tiles_grid">Mreža</string>
     <string name="verdict_owned">že vaša</string>
     <string name="verdict_gone">nič več za prevzeti</string>
+    <string name="verdict_unconfirmed">še ni potrjeno, preverili bomo znova</string>
     <string name="teach_owned">Že jo imam</string>
     <string name="teach_gone">Ni več brezplačna</string>
     <string name="notif_teach_title">%1$s: pokažite mi gumb</string>
@@ -618,7 +619,7 @@
     <string name="notif_update_done">Posodobljeno na %1$s</string>
     <string name="notif_update_done_text">Aplikacija je posodobljena.</string>
     <string name="whats_new">Kaj je novega?</string>
-    <string name="whats_new_text">• Pred posodobitvijo vidite, kaj se spremeni.\n• Kode: »Opravljeno« spet deluje.\n• Epic: preverjanje človeka je zdaj vidno na zaslonu.</string>
+    <string name="whats_new_text">• Igra je označena kot prevzeta šele, ko jo trgovina pokaže v vašem računu.\n• Ob dvomu se preverjanje samo ponovi.</string>
     <string name="got_on">Prevzeto %1$s</string>
     <string name="got_by_pc_on">Prevzel računalnik %1$s</string>
     <string name="got_seen_on">Že vaša, opaženo %1$s</string>

@@ -1098,7 +1098,7 @@
     "message": "ainda não abriu"
   },
   "verdictUndetermined": {
-    "message": "incerto, deixado de lado"
+    "message": "ainda não confirmado, será verificado de novo"
   },
   "verdictQuota": {
     "message": "limite da loja atingido"

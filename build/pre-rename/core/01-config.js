@@ -92,6 +92,8 @@
     epicModalWatchDurationMs: 3 * 60 * 1000,
     // Delai avant de verifier que la reclamation Epic a bien abouti.
     epicClaimVerifyDelayMs: 2500,
+    // Puis attente du bouton "Dans la bibliotheque" sur la fiche du jeu : la seule preuve qui vaille une ecriture.
+    epicClaimProofTimeoutMs: 12000,
     // Reclamer aussi le contenu en jeu (DLC) propose sur Amazon Luna.
     lunaClaimDlc: true,
     // Amazon Luna : attente du rendu des offres / de la fiche, observation du

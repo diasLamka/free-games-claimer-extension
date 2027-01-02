@@ -593,6 +593,7 @@
     <string name="tiles_grid">شبكة</string>
     <string name="verdict_owned">لك بالفعل</string>
     <string name="verdict_gone">لا شيء آخر للاستلام</string>
+    <string name="verdict_unconfirmed">لم يتأكد بعد، سيُعاد التحقق</string>
     <string name="teach_owned">أملكها بالفعل</string>
     <string name="teach_gone">لم تعد مجانية</string>
     <string name="notif_teach_title">%1$s: أرِني الزر</string>
@@ -618,7 +619,7 @@
     <string name="notif_update_done">تم التحديث إلى %1$s</string>
     <string name="notif_update_done_text">التطبيق محدّث.</string>
     <string name="whats_new">ما الجديد؟</string>
-    <string name="whats_new_text">• اطّلع على ما سيتغير قبل التحديث.\n• الرموز: زر «تم» يعمل من جديد.\n• Epic: يظهر الآن التحقق البشري على الشاشة.</string>
+    <string name="whats_new_text">• لا تُعدّ اللعبة مستلمة إلا عندما يعرضها المتجر في حسابك.\n• عند الشك، يُعاد التحقق تلقائيًا.</string>
     <string name="got_on">تم الاستلام في %1$s</string>
     <string name="got_by_pc_on">استلمها الحاسوب في %1$s</string>
     <string name="got_seen_on">لك بالفعل، شوهدت في %1$s</string>

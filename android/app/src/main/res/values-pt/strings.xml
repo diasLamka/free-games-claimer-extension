@@ -593,6 +593,7 @@
     <string name="tiles_grid">Grade</string>
     <string name="verdict_owned">já é seu</string>
     <string name="verdict_gone">nada mais para pegar</string>
+    <string name="verdict_unconfirmed">ainda não confirmado, será verificado de novo</string>
     <string name="teach_owned">Eu já tenho</string>
     <string name="teach_gone">Não está mais grátis</string>
     <string name="notif_teach_title">%1$s: mostre o botão</string>
@@ -618,7 +619,7 @@
     <string name="notif_update_done">Atualizado para %1$s</string>
     <string name="notif_update_done_text">O app está atualizado.</string>
     <string name="whats_new">O que há de novo?</string>
-    <string name="whats_new_text">• Antes de atualizar, você vê o que muda.\n• Códigos: “Já fiz” voltou a funcionar.\n• Epic: a verificação humana agora aparece na tela.</string>
+    <string name="whats_new_text">• Um jogo só aparece como resgatado quando a loja o mostra na sua conta.\n• Em caso de dúvida, a verificação se repete sozinha.</string>
     <string name="got_on">Resgatado em %1$s</string>
     <string name="got_by_pc_on">Resgatado pelo PC em %1$s</string>
     <string name="got_seen_on">Já é seu, visto em %1$s</string>

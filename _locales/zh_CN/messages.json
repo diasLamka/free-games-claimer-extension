@@ -1098,7 +1098,7 @@
     "message": "尚未开放"
   },
   "verdictUndetermined": {
-    "message": "不明确，未处理"
+    "message": "尚未确认，将再次检查"
   },
   "verdictQuota": {
     "message": "已达商店限额"

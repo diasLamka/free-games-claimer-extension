@@ -1098,7 +1098,7 @@
     "message": "jeszcze nieotwarta"
   },
   "verdictUndetermined": {
-    "message": "niejasne, pozostawiono"
+    "message": "jeszcze niepotwierdzone, sprawdzimy ponownie"
   },
   "verdictQuota": {
     "message": "osiągnięto limit sklepu"

@@ -594,6 +594,7 @@
     <string name="tiles_grid">Grid</string>
     <string name="verdict_owned">already yours</string>
     <string name="verdict_gone">nothing left to take</string>
+    <string name="verdict_unconfirmed">not confirmed yet, checking again</string>
     <string name="teach_owned">I already own it</string>
     <string name="teach_gone">No longer free</string>
     <string name="notif_teach_title">%1$s: show me the button</string>
@@ -619,7 +620,7 @@
     <string name="notif_update_done">Updated to %1$s</string>
     <string name="notif_update_done_text">The app is up to date.</string>
     <string name="whats_new">What’s new?</string>
-    <string name="whats_new_text">• See what changes before you update.\n• Codes: “Done” works again.\n• Epic: the human check now shows on screen.</string>
+    <string name="whats_new_text">• A game is marked as claimed only once the store shows it in your account.\n• When in doubt, it is checked again on its own.</string>
     <string name="got_on">Claimed on %1$s</string>
     <string name="got_by_pc_on">Claimed by the PC on %1$s</string>
     <string name="got_seen_on">Already yours, seen on %1$s</string>

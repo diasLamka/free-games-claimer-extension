@@ -593,6 +593,7 @@
     <string name="tiles_grid">Сетка</string>
     <string name="verdict_owned">уже ваша</string>
     <string name="verdict_gone">больше нечего забирать</string>
+    <string name="verdict_unconfirmed">пока не подтверждено, проверим ещё раз</string>
     <string name="teach_owned">Она у меня уже есть</string>
     <string name="teach_gone">Больше не бесплатна</string>
     <string name="notif_teach_title">%1$s: покажите мне кнопку</string>
@@ -618,7 +619,7 @@
     <string name="notif_update_done">Обновлено до %1$s</string>
     <string name="notif_update_done_text">Приложение обновлено.</string>
     <string name="whats_new">Что нового?</string>
-    <string name="whats_new_text">• Перед обновлением видно, что изменится.\n• Коды: «Готово» снова работает.\n• Epic: проверка «я не робот» теперь видна на экране.</string>
+    <string name="whats_new_text">• Игра считается полученной, только когда магазин показывает её в аккаунте.\n• Если есть сомнения, проверка повторится сама.</string>
     <string name="got_on">Забрано %1$s</string>
     <string name="got_by_pc_on">Забрано ПК %1$s</string>
     <string name="got_seen_on">Уже ваше, замечено %1$s</string>
