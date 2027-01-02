@@ -3637,5 +3637,8 @@
   },
   "gotSeenOn": {
     "message": "Уже ваше, замечено $1"
+  },
+  "gotAccount": {
+    "message": "аккаунт: $1"
   }
 }

@@ -48,8 +48,8 @@ object BackupVault {
 
     /** Ce qui merite d'etre garde, et rien d'autre : une liste blanche, pour qu'un champ ajoute demain ne parte pas par megarde. */
     fun snapshot(state: AppState): AppState = AppState(
-        // L'image d'une preuve reste sur ce telephone : la sauvegarde n'en garde pas le nom.
-        library = state.library.mapValues { it.value.copy(proof = null) },
+        // L'image d'une preuve et le pseudo du compte restent sur ce telephone : la sauvegarde ne les garde pas.
+        library = state.library.mapValues { it.value.copy(proof = null, account = null) },
         wishlist = state.wishlist,
         importedWishes = state.importedWishes,
         deja = state.deja,

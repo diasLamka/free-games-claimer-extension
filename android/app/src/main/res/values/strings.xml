@@ -620,8 +620,9 @@
     <string name="notif_update_done">Updated to %1$s</string>
     <string name="notif_update_done_text">The app is up to date.</string>
     <string name="whats_new">What’s new?</string>
-    <string name="whats_new_text">• A game is marked as claimed only once the store shows it in your account.\n• When in doubt, it is checked again on its own.</string>
+    <string name="whats_new_text">• See which account is signed in on Epic, GOG and Steam.\n• Each game you claim shows the account it went to.</string>
     <string name="got_on">Claimed on %1$s</string>
+    <string name="got_account">account: %1$s</string>
     <string name="got_by_pc_on">Claimed by the PC on %1$s</string>
     <string name="got_seen_on">Already yours, seen on %1$s</string>
     <string name="hidden_one">Hidden: %1$s</string>

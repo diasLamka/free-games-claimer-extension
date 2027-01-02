@@ -692,6 +692,10 @@ class ClaimSession(
             Graph.store.update { Family.record(it, member, o, verdictName, details, now, unattended = headless, count = count, confirmed = confirmed) }
             return
         }
+        // Sur quel compte (1.77.0) : le pseudo que montre la page du magasin encore ouverte.
+        val name = if (verdictName in Verdicts.ACQUIRED && web != null && Titles.storeFromUrl(currentUrl) == o.store) {
+            Accounts.nameScript(o.store)?.let { Accounts.cleanName(eval(it)) }
+        } else null
         // La preuve (1.34.0) : la page de confirmation, tant qu'elle est affichee -- avant de passer a l'offre suivante.
         val settings = Graph.store.value.settings
         var proof: String? = null
@@ -722,9 +726,10 @@ class ClaimSession(
                     store = o.store, id = o.storeId ?: o.sourceId ?: o.normalisedTitle, title = o.shownTitle,
                     url = o.url, worth = o.worth, image = o.image, ts = now, status = verdictName,
                     wsrc = Bargain.worthSource(o), proof = proof, proofUrl = proofUrl, alone = headless, seen = Verdicts.seenOnly(details),
+                    account = name.takeIf { Verdicts.seenOnly(details) != true },
                 )
                 lib = lib + (Rules.libraryKeyOf(o) to entry)
-                accounts = accounts + (o.store to AccountState(Accounts.OK, now, via = Accounts.PAGE, probedAt = s.accounts[o.store]?.probedAt))
+                accounts = accounts + (o.store to AccountState(Accounts.OK, now, name = name ?: s.accounts[o.store]?.name, via = Accounts.PAGE, probedAt = s.accounts[o.store]?.probedAt))
             }
             if (verdictName == Verdicts.LOGIN) accounts = accounts + (o.store to AccountState(Accounts.LOGGED_OUT, now, via = Accounts.CLAIM, probedAt = s.accounts[o.store]?.probedAt))
             s.copy(attempts = if (att != null) s.attempts + (o.key to att) else s.attempts, library = lib, accounts = accounts,

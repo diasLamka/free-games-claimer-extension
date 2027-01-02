@@ -1,6 +1,6 @@
 # Privacy policy
 
-**ClaimMyGames -- last updated 2027-01-01 (extension 2.163.0)**
+**ClaimMyGames -- last updated 2027-01-02 (extension 2.164.0)**
 
 [Version française](#politique-de-confidentialité)
 
@@ -11,6 +11,8 @@ The author receives nothing: there is no account, no server of ours, no telemetr
 ## What is stored, and where
 
 Everything lives in your browser's local storage, on your machine: the offers found, your settings, your history, your library, the wish lists you imported and your pending redemption codes. If you use an optional service, the key or address you typed for it is stored there too, and sent only to that service. The extension does not encrypt it: whoever can read your browser profile can read it.
+
+The display name each store shows for your account is read on its page, to tell you which account a game went to. It stays on your machine: it is in no message, no backup and no report.
 
 ## Requests made by default
 
@@ -62,7 +64,7 @@ The technical detail, request by request, is in `SECURITY.md` (French).
 
 # Politique de confidentialité
 
-**ClaimMyGames -- mise à jour le 2027-01-01 (extension 2.162.0)**
+**ClaimMyGames -- mise à jour le 2027-01-02 (extension 2.164.0)**
 
 ## En une phrase
 
@@ -71,6 +73,8 @@ L'auteur ne reçoit rien : pas de compte, pas de serveur à nous, pas de télém
 ## Ce qui est gardé, et où
 
 Tout reste dans le stockage local de votre navigateur, sur votre machine : les offres trouvées, vos réglages, votre historique, votre bibliothèque, les listes de souhaits importées et vos codes en attente. Si vous utilisez un service optionnel, la clé ou l'adresse que vous avez saisie y est gardée aussi, et n'est envoyée qu'à ce service. L'extension ne chiffre pas ce stockage : qui peut lire votre profil de navigateur peut le lire.
+
+Le pseudo que chaque magasin affiche pour votre compte est lu sur sa page, pour vous dire sur quel compte un jeu est allé. Il reste sur votre machine : ni message, ni sauvegarde, ni rapport.
 
 ## Les requêtes faites par défaut
 

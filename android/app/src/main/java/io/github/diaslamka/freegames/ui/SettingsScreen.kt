@@ -749,7 +749,7 @@ private fun AccountRow(store: String, state: AppState, now: Long, onLogin: (Stri
     val a = state.accounts[store]
     val (text, ok) = when (a?.status) {
         Accounts.OK -> (a.name?.let { stringResource(R.string.account_ok_named, it) } ?: stringResource(R.string.account_ok)) to true
-        Accounts.PRESENT -> stringResource(R.string.account_present) to true
+        Accounts.PRESENT -> (a.name?.let { stringResource(R.string.account_ok_named, it) } ?: stringResource(R.string.account_present)) to true
         Accounts.LOGGED_OUT -> stringResource(R.string.account_logged_out) to false
         else -> stringResource(R.string.account_unknown) to null
     }

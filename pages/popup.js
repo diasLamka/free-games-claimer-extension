@@ -32,6 +32,7 @@ import { claimableStoresFor } from '../watch/sources/index.js';
 import { DEFAULT_SETTINGS, normaliseSettings } from '../watch/storage.js';
 import { SUPPORT_URL } from '../lib/support.js';
 
+import { ACCOUNT_KEYS, KEY_TAKEN_ON, accountName, takenOn } from '../watch/account-name.js';
 import { HOW, byMonth, claimedGames, claimedLine, gameKey } from '../watch/claimed.js';
 import { ACQUIRED, KEY_LIBRARY, ownedTitles, ownedKeys } from '../watch/library.js';
 import { KEY_COLLECTION, offerStoreKeys, ownedStoreKeys } from '../watch/collection.js';
@@ -265,6 +266,8 @@ const KEYS_READ = [
   KEY_CANARY,
   KEY_COUNTRY, KEY_LANG,
   KEY_SESSIONS,
+  ...ACCOUNT_KEYS,
+  KEY_TAKEN_ON,
   KEY_INCIDENTS,
   KEY_WISHLIST,
   KEY_STEAM_WISHLIST,
@@ -2154,7 +2157,7 @@ function claimedName(game) {
 const MONTHS_OPEN = new Map();
 
 /** Une carte de « Deja recupere » : l'image et son tampon, le nom entier, la date et ce qu'elle dit, le magasin, le prix. */
-function claimedCard(game, covers, now, aDemander) {
+function claimedCard(game, covers, now, aDemander, comptes = {}) {
   const nom = claimedName(game);
   const li = el('li', 'got');
   const image = game.image || (game.title ? coverFor(covers, nom) : null);
@@ -2166,7 +2169,9 @@ function claimedCard(game, covers, now, aDemander) {
   const vu = game.how === HOW.SEEN;
   vignette.append(el('span', `stamp ${vu ? 'own' : 'ok'} on-art`, t(vu ? 'stampOwned' : 'stampClaimed')));
   const corps = el('div', 'got-body');
+  const compte = game.how === HOW.TAKEN && !game.by && game.title ? takenOn(comptes, game.store, game.title) : null;
   corps.append(el('span', 'what', nom), el('span', 'got-when', claimedText(game)));
+  if (compte) corps.append(el('span', 'got-when', t('gotAccount', compte)));
   const bas = el('span', 'got-foot');
   bas.append(storeTag(game.store));
   if (game.worth) {
@@ -2186,6 +2191,7 @@ function renderLog(all) {
   host.textContent = '';
   const histories = historiesOf(all);
   const covers = get(all, KEY_COVERS, {});
+  const comptes = get(all, KEY_TAKEN_ON, {});
   const games = claimedGames(histories, get(all, KEY_CATALOG, {}), get(all, KEY_LIBRARY, {}));
   const now = Date.now();
 
@@ -2209,7 +2215,7 @@ function renderLog(all) {
     const remplir = () => {
       if (grille.childElementCount) return;
       const aDemander = [];
-      for (const g of mois.games) grille.append(claimedCard(g, covers, now, aDemander));
+      for (const g of mois.games) grille.append(claimedCard(g, covers, now, aDemander, comptes));
       // Le worker cherche, ecrit ; le changement de stockage redessine la liste.
       if (aDemander.length) tell('fgc-covers', { titles: aDemander });
     };
@@ -2570,9 +2576,9 @@ function renderSessionsHead(sessions, watched) {
   quand.classList.toggle('hi', isStale({ at: plusAncienne }, Date.now()));
 }
 
-function sessionLine(entry, storeId) {
+function sessionLine(entry, storeId, name = null) {
   const line = el('div', 'session');
-  const etat = entry.status === SESSION.OK ? t('sessionIn')
+  const etat = entry.status === SESSION.OK ? (name ? `${t('sessionIn')} : ${name}` : t('sessionIn'))
     : entry.status === SESSION.OUT ? t('sessionOut')
     : t('sessionUnknown');
   const teinte = entry.status === SESSION.OK ? 'ok' : entry.status === SESSION.OUT ? 'out' : '';
@@ -2731,7 +2737,7 @@ function renderStores(all, behaviour) {
      * sont suivis -- afficher l'etat d'un magasin decoche reviendrait a avoir
      * lu un compte que personne n'a demande. */
     if (on && PROBED_STORES.includes(store.id)) {
-      host.append(sessionLine(readSession(sessions, store.id), store.id));
+      host.append(sessionLine(readSession(sessions, store.id), store.id, accountName(all, store.id)));
     }
   }
 

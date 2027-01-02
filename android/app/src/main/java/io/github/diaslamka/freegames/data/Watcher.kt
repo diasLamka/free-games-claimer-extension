@@ -182,7 +182,7 @@ object Watcher {
                 accounts = s.accounts + accounts.mapValues { (k, v) ->
                     // Une recuperation a pu trouver la session perdue pendant que les sources se lisaient : son constat est le plus neuf.
                     val prev = s.accounts[k]
-                    if (prev?.status == Accounts.LOGGED_OUT && prev.checkedAt > now) prev else v.first
+                    if (prev?.status == Accounts.LOGGED_OUT && prev.checkedAt > now) prev else Accounts.keepName(v.first, prev)
                 },
                 sources = s.sources + results.associate { it.name to SourceStatus(now, it.ok, it.offers.size, it.errors.firstOrNull()) },
                 lastCheck = now,

@@ -3637,5 +3637,8 @@
   },
   "gotSeenOn": {
     "message": "ملكك بالفعل، شوهدت في $1"
+  },
+  "gotAccount": {
+    "message": "الحساب: $1"
   }
 }

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "default_locale": "en",
   "name": "__MSG_appName__",
-  "version": "2.163.0",
+  "version": "2.164.0",
   "description": "__MSG_appDesc__",
   "permissions": [
     "storage",
@@ -111,6 +111,7 @@
         "https://store.steampowered.com/*"
       ],
       "js": [
+        "content/account-name.js",
         "content/launcher.js"
       ],
       "run_at": "document_idle",

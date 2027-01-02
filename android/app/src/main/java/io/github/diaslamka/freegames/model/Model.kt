@@ -128,6 +128,8 @@ data class LibraryEntry(
     val alone: Boolean? = null,
     /** Deja a toi quand la page a ete lue (1.70.0) : `ts` est alors la date du constat, pas celle d'une prise. */
     val seen: Boolean? = null,
+    /** Le pseudo du compte sur lequel il a ete pris (1.77.0). Il reste sur ce telephone : ni relais, ni sauvegarde. */
+    val account: String? = null,
 ) {
     /** Le titre normalise, une fois : Rules le compare a celui de chaque offre. */
     val normalisedTitle: String by lazy(LazyThreadSafetyMode.PUBLICATION) { Titles.normalise(title) }

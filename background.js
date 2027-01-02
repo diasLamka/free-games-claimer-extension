@@ -44,7 +44,7 @@ import {
 } from './watch/commands.js';
 import { KEY_LIBRARY, PLATFORM_STORES, addedEntries, integrateHistory, falseOwnership, libraryKey, ownedKeys } from './watch/library.js';
 import {
-  KEY_SESSIONS, PROBED_STORES, fromImportStatus, recordSession, readSession, dueForProbe, needsPage, settle,
+  KEY_SESSIONS, PROBED_STORES, SESSION, fromImportStatus, recordSession, readSession, dueForProbe, needsPage, settle,
 } from './watch/session.js';
 import { KEY_RELAY, readRelay, relayContext } from './watch/relay.js';
 import {
@@ -59,6 +59,7 @@ import { KEY_CODES, mirrorCodes, restoreCodes, hasSync } from './watch/backup.js
 import { mirrorLibrary, restoreLibrary, clearLibraryMirror } from './watch/library-sync.js';
 import { KEY_SENTINEL, writeBeat, clearBeat } from './watch/sentinel.js';
 import { KEY_COLLECTION, IMPORTABLE_STORES, IMPORT_STATUS, applyImport, markRunning, ownedStoreKeys } from './watch/collection.js';
+import { ACCOUNT_KEYS, KEY_TAKEN_ON, accountKey, cleanName, noteTakenOn } from './watch/account-name.js';
 import { importStore, probeSession } from './watch/collection-import.js';
 import { landOnPage } from './watch/session-page.js';
 import { KEY_COUNTRY, normaliseCountry } from './watch/locale.js';
@@ -1370,7 +1371,18 @@ async function probeSessions(stores) {
   }
 
   await write(api, { [KEY_SESSIONS]: etat });
+  if (stores.includes('gog') && readSession(etat, 'gog').status === SESSION.OK) await readGogName();
   return etat;
+}
+
+/** Le pseudo GOG, que sa propre API donne (2.164.0) ; Epic et Steam le montrent sur leurs pages. Jamais au journal. */
+async function readGogName() {
+  try {
+    const r = await fetch('https://www.gog.com/userData.json', { credentials: 'include' });
+    const j = r.ok ? await r.json() : null;
+    const name = j && j.isLoggedIn === true ? cleanName(j.username) : null;
+    if (name) await write(api, { [accountKey('gog')]: { name, at: Date.now() } });
+  } catch { /* sans nom, l'ecran dit « connecte », rien de plus */ }
 }
 
 /**
@@ -1828,7 +1840,7 @@ api.storage.onChanged.addListener((changes, area) => {
 /** Integre des lots d'historique au registre, et l'ecrit s'il a change. */
 async function integrateIntoLibrary(lots, verbe) {
   try {
-    const raw = await readKeys(api, [KEY_LIBRARY, KEYS.OFFERS]);
+    const raw = await readKeys(api, [KEY_LIBRARY, KEYS.OFFERS, KEY_TAKEN_ON, ...ACCOUNT_KEYS]);
     let library = raw[KEY_LIBRARY] || {};
     let total = 0;
     const touched = [];
@@ -1845,7 +1857,8 @@ async function integrateIntoLibrary(lots, verbe) {
     }
 
     if (total) {
-      await write(api, { [KEY_LIBRARY]: library });
+      const comptes = noteTakenOn(raw[KEY_TAKEN_ON], touched, raw, Date.now());
+      await write(api, { [KEY_LIBRARY]: library, ...(comptes ? { [KEY_TAKEN_ON]: comptes } : {}) });
       record('info', `bibliotheque : ${total} entree(s) ${verbe}`);
     }
     /* Le carnet (2.105.0) : une ligne par jeu NOUVEAU, dans l'ordre des dates. */

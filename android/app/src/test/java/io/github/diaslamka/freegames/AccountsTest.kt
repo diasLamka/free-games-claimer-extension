@@ -1,6 +1,7 @@
 package io.github.diaslamka.freegames
 
 import io.github.diaslamka.freegames.data.Accounts
+import io.github.diaslamka.freegames.model.AccountState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -25,5 +26,21 @@ class AccountsTest {
         assertNull(Accounts.refusedProvider("https://www.facebook.com/epicgames"))
         assertNull(Accounts.refusedProvider("not a url"))
         assertNull(Accounts.refusedProvider(null))
+    }
+
+    /** Sur quel compte (1.77.0) : ce que rend la page est du JSON, et une adresse n'est pas un pseudo. */
+    @Test
+    fun aStorePageNameIsCleanedAndNeverAnAddress() {
+        assertEquals("Kira", Accounts.cleanName("\"  Kira \\n\""))
+        for (bad in listOf(null, "null", "\"null\"", "\"\"", "\"a@b.fr\"", "\"" + "x".repeat(41) + "\"")) assertNull(bad, Accounts.cleanName(bad))
+        assertNull(Accounts.nameScript("amazon"))
+    }
+
+    @Test
+    fun aReadingWithoutANameKeepsTheOneBeforeUnlessTheSessionIsLost() {
+        val prev = AccountState(Accounts.OK, 1, name = "Kira")
+        assertEquals("Kira", Accounts.keepName(AccountState(Accounts.PRESENT, 2), prev).name)
+        assertEquals("Bob", Accounts.keepName(AccountState(Accounts.OK, 2, name = "Bob"), prev).name)
+        assertNull(Accounts.keepName(AccountState(Accounts.LOGGED_OUT, 2), prev).name)
     }
 }

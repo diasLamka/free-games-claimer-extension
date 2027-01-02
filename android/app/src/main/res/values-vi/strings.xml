@@ -619,8 +619,9 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Trò chơi chỉ được ghi là đã nhận khi cửa hàng cho thấy nó trong tài khoản của bạn.\n• Nếu chưa chắc, việc kiểm tra sẽ tự lặp lại.</string>
+    <string name="whats_new_text">• Xem tài khoản nào đang đăng nhập trên Epic, GOG và Steam.\n• Mỗi trò chơi đã nhận ghi rõ nó vào tài khoản nào.</string>
     <string name="got_on">Đã nhận ngày %1$s</string>
+    <string name="got_account">tài khoản: %1$s</string>
     <string name="got_by_pc_on">PC đã nhận ngày %1$s</string>
     <string name="got_seen_on">Đã là của bạn, thấy ngày %1$s</string>
     <string name="hidden_one">Đã ẩn: %1$s</string>

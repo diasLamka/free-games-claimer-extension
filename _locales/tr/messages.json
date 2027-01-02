@@ -3637,5 +3637,8 @@
   },
   "gotSeenOn": {
     "message": "Zaten sizin, görüldü: $1"
+  },
+  "gotAccount": {
+    "message": "hesap: $1"
   }
 }

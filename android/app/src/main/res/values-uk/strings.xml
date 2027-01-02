@@ -619,8 +619,9 @@
     <string name="notif_update_done">Оновлено до %1$s</string>
     <string name="notif_update_done_text">Застосунок оновлено.</string>
     <string name="whats_new">Що нового?</string>
-    <string name="whats_new_text">• Гра вважається отриманою, лише коли магазин показує її в акаунті.\n• Якщо є сумніви, перевірка повториться сама.</string>
+    <string name="whats_new_text">• Видно, який акаунт відкрито в Epic, GOG і Steam.\n• Біля кожної отриманої гри вказано, на який акаунт вона потрапила.</string>
     <string name="got_on">Забрано %1$s</string>
+    <string name="got_account">акаунт: %1$s</string>
     <string name="got_by_pc_on">Забрано ПК %1$s</string>
     <string name="got_seen_on">Уже ваша, помічено %1$s</string>
     <string name="hidden_one">Приховано: %1$s</string>

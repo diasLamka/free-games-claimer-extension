@@ -244,4 +244,11 @@ class BackupVaultTest {
         }
         assertEquals(3_000, BackupVault.readAtMost(slow, 8_000).size)
     }
+
+    /** Le pseudo du compte reste sur ce telephone (1.77.0). */
+    @Test
+    fun theAccountNameIsNeverBackedUp() {
+        val s = BackupVault.snapshot(lived.copy(library = mapOf("epic:hades" to entry("Hades").copy(account = "Kira"))))
+        assertEquals(null, s.library["epic:hades"]?.account)
+    }
 }

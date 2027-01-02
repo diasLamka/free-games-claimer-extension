@@ -3637,5 +3637,8 @@
   },
   "gotSeenOn": {
     "message": "Déjà à vous, vu le $1"
+  },
+  "gotAccount": {
+    "message": "compte : $1"
   }
 }

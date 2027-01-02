@@ -284,7 +284,7 @@ const { useBeforeDeclaration } = await import('./tdz.mjs');
 
 for (const fichier of ['pages/popup.js', 'pages/journal.js', 'pages/sentinel.js', 'background.js', 'pages/diagnostics.js',
   'lib/i18n.js', 'pages/probe-offscreen.js', 'pages/offscreen-html.js', 'pages/collection.js', 'pages/historique.js',
-  'content/launcher.js', 'lib/money.js']) {
+  'content/launcher.js', 'content/account-name.js', 'lib/money.js']) {
   for (const { mot, ligne } of undefinedRefs(join(ROOT, fichier))) {
     problems.push(`${fichier} ligne ~${ligne} : « ${mot} » n'est defini nulle part`);
   }

@@ -3637,5 +3637,8 @@
   },
   "gotSeenOn": {
     "message": "Už vaša, videné $1"
+  },
+  "gotAccount": {
+    "message": "účet: $1"
   }
 }

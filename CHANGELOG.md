@@ -4,6 +4,12 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.164.0 et appli 1.77.0 -- 2027-01-02
+
+- **Sur quel compte ?** Le pseudo connecte s'affiche a cote de chaque magasin (Epic, GOG, Steam), et chaque jeu recupere dit sur quel compte il est alle.
+- Le nom se lit sur la page du magasin, et reste sur l'appareil : ni relais, ni synchronisation, ni sauvegarde, ni rapport, ni journal.
+- Amazon n'est pas concerne : aucune lecture verifiee de son pseudo.
+
 ## Extension 2.163.0 et appli 1.76.0 -- 2027-01-02
 
 Un jeu n'est dit « recupere » que si c'est prouve.

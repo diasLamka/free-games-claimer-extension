@@ -619,8 +619,9 @@
     <string name="notif_update_done">已更新到 %1$s</string>
     <string name="notif_update_done_text">应用已是最新版本。</string>
     <string name="whats_new">有什么新内容？</string>
-    <string name="whats_new_text">• 只有商店显示游戏已在您的账户中，才会标记为已领取。\n• 如有疑问，会自动再次检查。</string>
+    <string name="whats_new_text">• 可查看 Epic、GOG 和 Steam 当前登录的账户。\n• 每个已领取的游戏都会显示领到了哪个账户。</string>
     <string name="got_on">于 %1$s 领取</string>
+    <string name="got_account">账户：%1$s</string>
     <string name="got_by_pc_on">电脑于 %1$s 领取</string>
     <string name="got_seen_on">已归你所有，%1$s 发现</string>
     <string name="hidden_one">已隐藏：%1$s</string>

@@ -120,6 +120,28 @@ object Accounts {
         }
     }
 
+    /**
+     * Le pseudo que la page d'un magasin montre dans sa barre (1.77.0). Le meme que lit `content/account-name.js`, l'extension.
+     * Une adresse n'est pas un pseudo : ignoree.
+     */
+    fun nameScript(store: String): String? = when (store) {
+        Stores.EPIC -> "(function(){var n=document.querySelector('egs-navigation');return n&&n.getAttribute('isloggedin')==='true'?n.getAttribute('displayname'):null})()"
+        Stores.GOG -> "(function(){var n=document.querySelector('#menuUsername');return n?n.textContent:null})()"
+        Stores.STEAM -> "(function(){var n=document.querySelector('#account_pulldown');return n?n.textContent:null})()"
+        else -> null
+    }
+
+    /** Ce que `evaluateJavascript` a rendu (du JSON), devenu un pseudo montrable, ou null. Pure. */
+    fun cleanName(json: String?): String? {
+        val raw = runCatching { kotlinx.serialization.json.Json.parseToJsonElement(json ?: return null).str }.getOrNull() ?: return null
+        val s = raw.replace(Regex("\\s+"), " ").trim()
+        return s.takeIf { it.isNotEmpty() && it != "null" && it.length <= 40 && '@' !in it }
+    }
+
+    /** Une lecture sans nom garde celui d'avant, tant que le compte n'est pas declare perdu. */
+    fun keepName(fresh: AccountState, prev: AccountState?): AccountState =
+        if (fresh.name == null && fresh.status != LOGGED_OUT && prev?.name != null) fresh.copy(name = prev.name) else fresh
+
     private fun hasCookie(cookies: (String) -> String?, url: String, vararg names: String): Boolean {
         val jar = cookies(url).orEmpty()
         return names.any { n -> jar.split(';').any { it.trim().startsWith("$n=") && it.trim().length > n.length + 1 } }

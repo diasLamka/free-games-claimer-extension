@@ -3637,5 +3637,8 @@
   },
   "gotSeenOn": {
     "message": "Đã là của bạn, thấy ngày $1"
+  },
+  "gotAccount": {
+    "message": "tài khoản: $1"
   }
 }

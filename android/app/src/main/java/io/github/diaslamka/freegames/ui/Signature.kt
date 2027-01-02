@@ -176,7 +176,8 @@ fun claimedText(e: io.github.diaslamka.freegames.model.LibraryEntry): String? = 
         e.via == "pc" || e.via == "extension" -> R.string.got_by_pc_on
         else -> R.string.got_on
     }
-    stringResource(phrase, io.github.diaslamka.freegames.data.Fmt.dayShort(it))
+    val quand = stringResource(phrase, io.github.diaslamka.freegames.data.Fmt.dayShort(it))
+    e.account?.let { nom -> quand + " · " + stringResource(R.string.got_account, nom) } ?: quand
 }
 
 fun stampKindOf(verdict: String?): StampKind? = when (verdict) {

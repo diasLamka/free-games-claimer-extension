@@ -619,8 +619,9 @@
     <string name="notif_update_done">Mise à jour %1$s installée</string>
     <string name="notif_update_done_text">L’appli est à jour.</string>
     <string name="whats_new">Quoi de neuf ?</string>
-    <string name="whats_new_text">• Un jeu n\'est dit récupéré que si le magasin le montre dans ton compte.\n• Dans le doute, la vérification se refait toute seule.</string>
+    <string name="whats_new_text">• Tu vois quel compte est connecté sur Epic, GOG et Steam.\n• Chaque jeu récupéré indique sur quel compte il est allé.</string>
     <string name="got_on">Récupéré le %1$s</string>
+    <string name="got_account">compte : %1$s</string>
     <string name="got_by_pc_on">Récupéré par le PC le %1$s</string>
     <string name="got_seen_on">Déjà à toi, vu le %1$s</string>
     <string name="hidden_one">Masqué : %1$s</string>

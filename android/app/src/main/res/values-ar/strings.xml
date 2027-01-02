@@ -619,8 +619,9 @@
     <string name="notif_update_done">تم التحديث إلى %1$s</string>
     <string name="notif_update_done_text">التطبيق محدّث.</string>
     <string name="whats_new">ما الجديد؟</string>
-    <string name="whats_new_text">• لا تُعدّ اللعبة مستلمة إلا عندما يعرضها المتجر في حسابك.\n• عند الشك، يُعاد التحقق تلقائيًا.</string>
+    <string name="whats_new_text">• اعرف أي حساب مسجّل الدخول في Epic وGOG وSteam.\n• كل لعبة مستلمة تُظهر الحساب الذي أُضيفت إليه.</string>
     <string name="got_on">تم الاستلام في %1$s</string>
+    <string name="got_account">الحساب: %1$s</string>
     <string name="got_by_pc_on">استلمها الحاسوب في %1$s</string>
     <string name="got_seen_on">لك بالفعل، شوهدت في %1$s</string>
     <string name="hidden_one">مخفي: %1$s</string>

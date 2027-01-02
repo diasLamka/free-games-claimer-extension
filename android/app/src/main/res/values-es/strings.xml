@@ -619,8 +619,9 @@
     <string name="notif_update_done">Actualizada a %1$s</string>
     <string name="notif_update_done_text">La app está al día.</string>
     <string name="whats_new">¿Qué hay de nuevo?</string>
-    <string name="whats_new_text">• Un juego solo figura como conseguido cuando la tienda lo muestra en su cuenta.\n• En caso de duda, se vuelve a comprobar automáticamente.</string>
+    <string name="whats_new_text">• Vea qué cuenta está conectada en Epic, GOG y Steam.\n• Cada juego conseguido indica a qué cuenta ha ido.</string>
     <string name="got_on">Conseguido el %1$s</string>
+    <string name="got_account">cuenta: %1$s</string>
     <string name="got_by_pc_on">Conseguido por el PC el %1$s</string>
     <string name="got_seen_on">Ya es tuyo, visto el %1$s</string>
     <string name="hidden_one">Oculto: %1$s</string>

@@ -3637,5 +3637,8 @@
   },
   "gotSeenOn": {
     "message": "已归你所有，$1 发现"
+  },
+  "gotAccount": {
+    "message": "账户：$1"
   }
 }
