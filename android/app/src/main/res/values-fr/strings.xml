@@ -618,7 +618,7 @@
     <string name="notif_update_done">Mise à jour %1$s installée</string>
     <string name="notif_update_done_text">L’appli est à jour.</string>
     <string name="whats_new">Quoi de neuf ?</string>
-    <string name="whats_new_text">• Réglages plus courts : touche un titre pour l\'ouvrir.\n• Butin : tes jeux passent devant.</string>
+    <string name="whats_new_text">• Avant de mettre à jour, tu vois ce qui change.\n• Codes : « C\'est fait » marche de nouveau.\n• Epic : la vérification humaine s\'affiche à l\'écran.</string>
     <string name="got_on">Récupéré le %1$s</string>
     <string name="got_by_pc_on">Récupéré par le PC le %1$s</string>
     <string name="got_seen_on">Déjà à toi, vu le %1$s</string>

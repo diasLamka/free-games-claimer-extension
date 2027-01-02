@@ -618,7 +618,7 @@
     <string name="notif_update_done">Aktualizované na %1$s</string>
     <string name="notif_update_done_text">Aplikácia je aktuálna.</string>
     <string name="whats_new">Čo je nové?</string>
-    <string name="whats_new_text">• Kratšie nastavenia: ťuknite na nadpis a otvorí sa.\n• Korisť: najprv vaše hry.</string>
+    <string name="whats_new_text">• Pred aktualizáciou vidíte, čo sa zmení.\n• Kódy: „Hotovo“ znova funguje.\n• Epic: overenie človeka sa už zobrazuje na obrazovke.</string>
     <string name="got_on">Získané %1$s</string>
     <string name="got_by_pc_on">Získané počítačom %1$s</string>
     <string name="got_seen_on">Už vaša, videné %1$s</string>

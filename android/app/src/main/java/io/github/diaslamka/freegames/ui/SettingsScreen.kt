@@ -586,7 +586,12 @@ private fun UpdateGroup(settings: Settings, onSettings: ((Settings) -> Settings)
     )
     Box(Modifier.padding(top = 6.dp)) {
         when (val st = status) {
-            is AppUpdate.Status.Available -> BrutButton(stringResource(R.string.update_install, st.release.version), { install(st.release) })
+            is AppUpdate.Status.Available -> @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class) androidx.compose.foundation.layout.FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                BrutButton(stringResource(R.string.update_install, st.release.version), { install(st.release) })
+                ReleaseNews(st.release) { install(st.release) }
+            }
             is AppUpdate.Status.Checking, is AppUpdate.Status.Downloading, is AppUpdate.Status.Installing -> {}
             else -> BrutButton(stringResource(R.string.update_check), { search() }, primary = false)
         }

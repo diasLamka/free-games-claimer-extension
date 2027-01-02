@@ -4,6 +4,12 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.75.0 -- 2027-01-02
+
+- **« Quoi de neuf ? » avant d'installer** : le bandeau de mise a jour et les Reglages montrent ce qui change dans la version proposee, dans la langue de l'appli. Jusqu'ici, on ne le lisait qu'une fois la version installee.
+- Le texte des nouveautes etait reste a la 1.73.0 : les deux mises a jour suivantes n'ont rien annonce. Un test refuse maintenant une version sans son texte, et la publication aussi.
+- Le meme texte s'affiche sur la page de la version, sur GitHub, en anglais et en francais.
+
 ## Extension 2.161.3 -- 2027-01-01
 
 - **Firefox : nouvel identifiant**, `claimmygames@diaslamka.github.io`. L'ancien, trop generique, etait deja pris chez Mozilla. Une copie chargee a la main dans Firefox repart donc de zero : exporter la sauvegarde avant, l'importer apres. Rien ne change pour Chrome.

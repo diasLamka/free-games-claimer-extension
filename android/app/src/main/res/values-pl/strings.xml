@@ -618,7 +618,7 @@
     <string name="notif_update_done">Zaktualizowano do %1$s</string>
     <string name="notif_update_done_text">Aplikacja jest aktualna.</string>
     <string name="whats_new">Co nowego?</string>
-    <string name="whats_new_text">• Krótsze ustawienia: dotknij tytułu, aby go otworzyć.\n• Łupy: Twoje gry są na początku.</string>
+    <string name="whats_new_text">• Przed aktualizacją widzisz, co się zmienia.\n• Kody: „Gotowe” znów działa.\n• Epic: weryfikacja człowieka jest teraz widoczna na ekranie.</string>
     <string name="got_on">Odebrano: %1$s</string>
     <string name="got_by_pc_on">Odebrane przez komputer: %1$s</string>
     <string name="got_seen_on">Już Twoje, zauważono: %1$s</string>

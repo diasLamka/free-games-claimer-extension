@@ -618,7 +618,7 @@
     <string name="notif_update_done">已更新到 %1$s</string>
     <string name="notif_update_done_text">应用已是最新版本。</string>
     <string name="whats_new">有什么新内容？</string>
-    <string name="whats_new_text">• 设置更简短：点按标题即可展开。\n• 战利品：你的游戏排在最前。</string>
+    <string name="whats_new_text">• 更新前即可查看更改内容。\n• 兑换码：“已完成”恢复正常。\n• Epic：人机验证现在会显示在屏幕上。</string>
     <string name="got_on">于 %1$s 领取</string>
     <string name="got_by_pc_on">电脑于 %1$s 领取</string>
     <string name="got_seen_on">已归你所有，%1$s 发现</string>

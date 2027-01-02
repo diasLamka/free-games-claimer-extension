@@ -618,7 +618,7 @@
     <string name="notif_update_done">Atualizado para %1$s</string>
     <string name="notif_update_done_text">O app está atualizado.</string>
     <string name="whats_new">O que há de novo?</string>
-    <string name="whats_new_text">• Configurações mais curtas: toque em um título para abri-lo.\n• Butim: seus jogos vêm primeiro.</string>
+    <string name="whats_new_text">• Antes de atualizar, você vê o que muda.\n• Códigos: “Já fiz” voltou a funcionar.\n• Epic: a verificação humana agora aparece na tela.</string>
     <string name="got_on">Resgatado em %1$s</string>
     <string name="got_by_pc_on">Resgatado pelo PC em %1$s</string>
     <string name="got_seen_on">Já é seu, visto em %1$s</string>

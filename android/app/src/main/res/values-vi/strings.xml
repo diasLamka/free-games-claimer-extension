@@ -618,7 +618,7 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Cài đặt ngắn hơn: chạm vào tiêu đề để mở.\n• Đã nhận: game của bạn lên đầu.</string>
+    <string name="whats_new_text">• Xem có gì thay đổi trước khi cập nhật.\n• Mã: “Xong rồi” hoạt động trở lại.\n• Epic: bước xác minh con người nay hiện trên màn hình.</string>
     <string name="got_on">Đã nhận ngày %1$s</string>
     <string name="got_by_pc_on">PC đã nhận ngày %1$s</string>
     <string name="got_seen_on">Đã là của bạn, thấy ngày %1$s</string>

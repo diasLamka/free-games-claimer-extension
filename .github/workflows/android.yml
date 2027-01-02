@@ -182,11 +182,14 @@ jobs:
             exit 1
           fi
           sha="$(sha256sum "$apk" | cut -d' ' -f1)"
+          news="$(python3 android/tools/notes-version.py "$v")"
           depot="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/main"
           {
             echo "**ClaimMyGames for Android $v.** Download the \`.apk\` below and open it on your phone. The first time, allow your browser to install apps. It installs over the previous version and keeps your data."
             echo
             echo "**En français :** téléchargez le fichier \`.apk\` ci-dessous et ouvrez-le sur le téléphone. La première fois, autorisez l'installation. Il s'installe par-dessus la version précédente sans rien perdre."
+            echo
+            echo "$news"
             echo
             echo "More, in French: [installation and updates]($depot/android/README.md), [what changed]($depot/CHANGELOG.md)."
             echo

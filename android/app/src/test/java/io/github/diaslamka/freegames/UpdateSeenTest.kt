@@ -228,4 +228,41 @@ class UpdateSeenTest {
         compose.waitForIdle()
         compose.onNodeWithText(context.getString(R.string.notif_update_done, WhatsNew.VERSION), ignoreCase = true).assertDoesNotExist()
     }
+
+    /** Oublie deux fois (1.73.1, 1.74.0) : la mise a jour s'installait sans rien annoncer. */
+    @Test
+    fun theNewsDescribeTheVersionWeShip() = assertEquals(BuildConfig.VERSION_NAME, WhatsNew.VERSION)
+
+    private val notes = "Bonjour\r\n\r\n<!-- whats-new:{\"en\":\"• New \\u003eA\",\"fr\":\"• Neuf\",\"es\":\"• Es\",\"es-419\":\"• Latam\",\"zh\":\"• Hans\",\"zh-Hant\":\"• Hant\"} -->\r\n"
+
+    @Test
+    fun thePublishedNewsFollowTheLanguage() {
+        fun news(vararg tags: String) = WhatsNew.published(notes, tags.map(java.util.Locale::forLanguageTag))
+        assertEquals("• Neuf", news("fr-CA"))
+        assertEquals("• Es", news("es-ES"))
+        assertEquals("• Latam", news("es-MX"))
+        assertEquals("• Hant", news("zh-TW"))
+        assertEquals("• Hans", news("zh-Hans-CN"))
+        assertEquals("la deuxieme langue du telephone passe avant l'anglais", "• Neuf", news("ja-JP", "fr-FR"))
+        assertEquals("• New >A", news("ja-JP"))
+        assertNull(WhatsNew.published("Aucune nouveaute", listOf(java.util.Locale.FRENCH)))
+        assertNull(WhatsNew.published("<!-- whats-new:{pas du json} -->", listOf(java.util.Locale.FRENCH)))
+    }
+
+    @Test
+    fun theNewsAreReadableBeforeInstalling() {
+        AppUpdate.publish(Status.Available(release.copy(notes = notes)))
+        banner()
+        compose.onNodeWithText(context.getString(R.string.whats_new), ignoreCase = true).performClick()
+        compose.onNodeWithText("• New >A").assertExists()
+        compose.onNodeWithText(context.getString(R.string.close), ignoreCase = true).performClick()
+        compose.onNodeWithText("• New >A").assertDoesNotExist()
+    }
+
+    @Test
+    fun aVersionWithoutNewsHasNoButton() {
+        AppUpdate.publish(Status.Available(release.copy(notes = "")))
+        banner()
+        compose.onNodeWithText(context.getString(R.string.whats_new), ignoreCase = true).assertDoesNotExist()
+    }
 }

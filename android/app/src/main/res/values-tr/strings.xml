@@ -618,7 +618,7 @@
     <string name="notif_update_done">%1$s sürümüne güncellendi</string>
     <string name="notif_update_done_text">Uygulama güncel.</string>
     <string name="whats_new">Neler yeni?</string>
-    <string name="whats_new_text">• Daha kısa ayarlar: açmak için bir başlığa dokunun.\n• Ganimet: oyunlarınız önce gelir.</string>
+    <string name="whats_new_text">• Güncellemeden önce neyin değiştiğini görün.\n• Kodlar: “Tamam” yeniden çalışıyor.\n• Epic: insan doğrulaması artık ekranda görünüyor.</string>
     <string name="got_on">Alındı: %1$s</string>
     <string name="got_by_pc_on">PC tarafından alındı: %1$s</string>
     <string name="got_seen_on">Zaten sizin, görüldü: %1$s</string>

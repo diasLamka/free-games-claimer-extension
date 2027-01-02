@@ -618,7 +618,7 @@
     <string name="notif_update_done">Auf %1$s aktualisiert</string>
     <string name="notif_update_done_text">Die App ist aktuell.</string>
     <string name="whats_new">Was ist neu?</string>
-    <string name="whats_new_text">• Kürzere Einstellungen: Tippe auf einen Titel, um ihn zu öffnen.\n• Beute: Deine Spiele stehen vorn.</string>
+    <string name="whats_new_text">• Vor dem Update siehst du, was sich ändert.\n• Codes: „Erledigt“ funktioniert wieder.\n• Epic: Die Prüfung „Ich bin ein Mensch“ wird jetzt angezeigt.</string>
     <string name="got_on">Geholt am %1$s</string>
     <string name="got_by_pc_on">Vom PC geholt am %1$s</string>
     <string name="got_seen_on">Gehört dir schon, gesehen am %1$s</string>

@@ -618,7 +618,7 @@
     <string name="notif_update_done">Posodobljeno na %1$s</string>
     <string name="notif_update_done_text">Aplikacija je posodobljena.</string>
     <string name="whats_new">Kaj je novega?</string>
-    <string name="whats_new_text">• Krajše nastavitve: tapnite naslov, da ga odprete.\n• Plen: najprej vaše igre.</string>
+    <string name="whats_new_text">• Pred posodobitvijo vidite, kaj se spremeni.\n• Kode: »Opravljeno« spet deluje.\n• Epic: preverjanje človeka je zdaj vidno na zaslonu.</string>
     <string name="got_on">Prevzeto %1$s</string>
     <string name="got_by_pc_on">Prevzel računalnik %1$s</string>
     <string name="got_seen_on">Že vaša, opaženo %1$s</string>

@@ -618,7 +618,7 @@
     <string name="notif_update_done">Оновлено до %1$s</string>
     <string name="notif_update_done_text">Застосунок оновлено.</string>
     <string name="whats_new">Що нового?</string>
-    <string name="whats_new_text">• Коротші налаштування: торкніться заголовка, щоб відкрити його.\n• Здобич: спершу ваші ігри.</string>
+    <string name="whats_new_text">• Перед оновленням видно, що зміниться.\n• Коди: «Готово» знову працює.\n• Epic: перевірка «я не робот» тепер видна на екрані.</string>
     <string name="got_on">Забрано %1$s</string>
     <string name="got_by_pc_on">Забрано ПК %1$s</string>
     <string name="got_seen_on">Уже ваша, помічено %1$s</string>

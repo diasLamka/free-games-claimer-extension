@@ -624,7 +624,7 @@ S = {
  'notif_update_done': ('Updated to %1$s', 'Mise à jour %1$s installée', 'Auf %1$s aktualisiert', 'Actualizada a %1$s'),
  'notif_update_done_text': ('The app is up to date.', 'L’appli est à jour.', 'Die App ist aktuell.', 'La app está al día.'),
  'whats_new': ('What’s new?', 'Quoi de neuf ?', 'Was ist neu?', '¿Qué hay de nuevo?'),
- 'whats_new_text': ('• Shorter settings: tap a title to open it.\n• Loot: your games come first.', "• Réglages plus courts : touche un titre pour l'ouvrir.\n• Butin : tes jeux passent devant.", '• Kürzere Einstellungen: Tippe auf einen Titel, um ihn zu öffnen.\n• Beute: Deine Spiele stehen vorn.', '• Ajustes más cortos: toca un título para abrirlo.\n• Botín: tus juegos van primero.'),
+ 'whats_new_text': ('• See what changes before you update.\n• Codes: “Done” works again.\n• Epic: the human check now shows on screen.', "• Avant de mettre à jour, tu vois ce qui change.\n• Codes : « C'est fait » marche de nouveau.\n• Epic : la vérification humaine s'affiche à l'écran.", '• Vor dem Update siehst du, was sich ändert.\n• Codes: „Erledigt“ funktioniert wieder.\n• Epic: Die Prüfung „Ich bin ein Mensch“ wird jetzt angezeigt.', '• Antes de actualizar, ves qué cambia.\n• Códigos: «Ya está» vuelve a funcionar.\n• Epic: la verificación humana ya aparece en pantalla.'),
  'got_on': ('Claimed on %1$s', 'Récupéré le %1$s', 'Geholt am %1$s', 'Conseguido el %1$s'),
  'got_by_pc_on': ('Claimed by the PC on %1$s', 'Récupéré par le PC le %1$s', 'Vom PC geholt am %1$s', 'Conseguido por el PC el %1$s'),
  'got_seen_on': ('Already yours, seen on %1$s', 'Déjà à toi, vu le %1$s', 'Gehört dir schon, gesehen am %1$s', 'Ya es tuyo, visto el %1$s'),

@@ -5,17 +5,41 @@ import android.content.Context
 import android.content.Intent
 import io.github.diaslamka.freegames.BuildConfig
 import io.github.diaslamka.freegames.notify.Notifier
+import io.github.diaslamka.freegames.sources.get
+import io.github.diaslamka.freegames.sources.parseJson
+import io.github.diaslamka.freegames.sources.str
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.util.Locale
 
 /**
  * « Mise a jour 1.59.0 installee » (1.59.0) : une version posee par la veille remplacait l'appli sans un mot. On le dit
  * une fois, en notification et sur l'accueil, avec ce qui change.
  */
 object WhatsNew {
-    /** La version que decrit `R.string.whats_new_text` : pour une autre, on annonce la mise a jour sans nouveautes perimees. */
-    const val VERSION = "1.73.0"
+    /** La version que decrit `R.string.whats_new_text` : pour une autre, on annonce la mise a jour sans nouveautes perimees. Un test la tient a la version de l'appli. */
+    const val VERSION = "1.75.0"
+
+    private val PUBLISHED = Regex("""<!-- whats-new:(\{.*\}) -->""")
+    private const val MAX_NEWS = 1200
+
+    /**
+     * Ce qui change dans une version PAS ENCORE installee (1.75.0) : android/tools/notes-version.py le range, dans toutes les
+     * langues, dans un commentaire invisible du texte de la publication. Null pour une version qui n'en a pas.
+     */
+    fun published(notes: String, locales: List<Locale>): String? {
+        val all = PUBLISHED.find(notes)?.groupValues?.get(1)?.let(::parseJson) ?: return null
+        val tags = locales.flatMap(::tags) + "en"
+        return tags.firstNotNullOfOrNull { all[it].str?.trim()?.takeIf(String::isNotEmpty) }?.take(MAX_NEWS)
+    }
+
+    /** Les cles a essayer pour une langue, comme Android choisit ses `values-...` : la variante, puis la langue. */
+    private fun tags(l: Locale): List<String> = when {
+        l.language == "zh" && (l.script == "Hant" || l.country in setOf("TW", "HK", "MO")) -> listOf("zh-Hant", "zh")
+        l.language == "es" && l.country !in setOf("", "ES") -> listOf("es-419", "es")
+        else -> listOf(l.language)
+    }
 
     private const val KEY_VERSION = "version"
     private const val KEY_UNREAD = "nouveautes"

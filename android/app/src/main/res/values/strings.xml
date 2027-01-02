@@ -619,7 +619,7 @@
     <string name="notif_update_done">Updated to %1$s</string>
     <string name="notif_update_done_text">The app is up to date.</string>
     <string name="whats_new">What’s new?</string>
-    <string name="whats_new_text">• Shorter settings: tap a title to open it.\n• Loot: your games come first.</string>
+    <string name="whats_new_text">• See what changes before you update.\n• Codes: “Done” works again.\n• Epic: the human check now shows on screen.</string>
     <string name="got_on">Claimed on %1$s</string>
     <string name="got_by_pc_on">Claimed by the PC on %1$s</string>
     <string name="got_seen_on">Already yours, seen on %1$s</string>

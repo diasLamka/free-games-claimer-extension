@@ -176,7 +176,9 @@ cd android
 
 Il faut un JDK 17+ et le SDK Android (plateforme 36). Le workflow
 `.github/workflows/android.yml` fait la meme chose a chaque push qui touche
-l'appli ou le moteur. **Publier une version** : changer `versionName` (et
+l'appli ou le moteur. **Publier une version** : ecrire ses
+nouveautes (`whats_new_text` dans `tools/strings*.py`, puis `WhatsNew.VERSION` ;
+un test le verifie), changer `versionName` (et
 `versionCode`, +1) dans `app/build.gradle.kts` et pousser sur `main` : le
 workflow cree la release `app-vX.Y.Z`, tag compris, avec l'APK signe.
 
