@@ -208,3 +208,10 @@ test('le tableau de bord se demande depuis le panneau d\'une page, et de nulle p
   const bg = readFileSync(new URL('../background.js', import.meta.url), 'utf8');
   assert.match(bg, /msg\.type === 'fgc-open-dashboard'\) \{\s*api\.runtime\.openOptionsPage\(\)/, 'aucune adresse lue dans le message');
 });
+
+test('tout ce que le lanceur envoie est admis par le worker : un type oublie echouait en silence', () => {
+  const src = readFileSync(new URL('../content/launcher.js', import.meta.url), 'utf8');
+  const types = [...new Set([...src.matchAll(/sendMessage\(\s*\{ type: '([\w-]+)'/g)].map((m) => m[1]))].sort();
+  assert.deepEqual(types, ['fgc-fonts', 'fgc-lookup', 'fgc-open-dashboard']);
+  for (const t of types) assert.equal(messageAllowed(t, 'content'), true, t);
+});

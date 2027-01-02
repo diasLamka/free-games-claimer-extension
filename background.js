@@ -2345,6 +2345,21 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
     return true;
   }
 
+  /* Les polices du popup, pour le panneau des pages (2.167.0) : leurs octets, et non leur adresse -- ouvrir ces fichiers aux
+     pages (web_accessible_resources) laisserait n'importe quel site reconnaitre l'extension. */
+  if (msg.type === 'fgc-fonts') {
+    Promise.all([
+      ['CMG Mono', '400', 'space-mono-400'], ['CMG Mono', '700', 'space-mono-700'], ['CMG Display', '400 900', 'archivo-black-400'],
+    ].map(async (police) => {
+      const file = police[2];
+      const octets = new Uint8Array(await (await fetch(api.runtime.getURL(`pages/fonts/${file}.woff2`))).arrayBuffer());
+      let brut = '';
+      for (const o of octets) brut += String.fromCharCode(o);
+      return { family: police[0], weight: police[1], data: btoa(brut) };
+    })).then((fonts) => sendResponse({ fonts }), () => sendResponse({ fonts: [] }));
+    return true;
+  }
+
   if (msg.type === 'fgc-lookup') {
     (async () => {
       await langue;

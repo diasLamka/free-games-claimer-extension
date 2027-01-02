@@ -99,9 +99,15 @@
   /* La palette en cours. Chaque couleur est posee a la construction : changer
      de palette, c'est reconstruire (appliquerTheme). */
   var C = SOMBRE;
-  /* Aucune police embarquee : la page n'a pas a voir les fichiers de l'extension. */
-  var POLICE = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
-  var MONO = 'ui-monospace,Consolas,Menlo,monospace';
+  /* Les polices du popup (2.167.0). Leurs fichiers ne sont pas ouverts aux pages : le worker envoie leurs octets, la premiere
+     fois que le panneau ou la bulle se montre. Sans elles, celles du systeme. */
+  var POLICE = '"CMG Mono",ui-monospace,Consolas,Menlo,monospace';
+  var MONO = POLICE;
+  var TITRE = '"CMG Display","Arial Black",system-ui,sans-serif';
+  /* Une carte est un billet blanc dans les deux themes, comme dans le popup. */
+  var PAPIER = '#FFFFFF';
+  var ENCRE = '#000000';
+  var JAUNE = '#E8FF00';
 
   /* Les libelles, par nom. Ceux du worker d'abord : ils suivent la langue
      choisie dans les reglages. Sans reponse, ceux du navigateur. Les cles
@@ -566,7 +572,7 @@
        une ligne forte, une ligne douce --, plus un bandeau de texte. */
     var bulle = el('div', 'position:absolute;top:50%;transform:translateY(-50%);box-sizing:border-box;'
       + 'width:max-content;max-width:300px;padding:8px 12px 8px 8px;cursor:pointer;'
-      + 'background:' + C.fond + ';color:' + C.texte + ';border:2px solid ' + C.bord + ';font:12.5px/1.35 ' + POLICE
+      + 'background:' + PAPIER + ';color:' + ENCRE + ';border:3px solid ' + ENCRE + ';font:11.5px/1.35 ' + POLICE
       + ';box-shadow:4px 4px 0 ' + C.ombre + ';display:none;align-items:center;gap:10px');
     bulle.setAttribute('role', 'status');
     bulle.addEventListener('click', function () { ouvrir(); });
@@ -596,71 +602,90 @@
 
   /* ------------------------------------------------------------ briques */
 
-  /** La vignette d'un jeu, ou sa premiere lettre si l'image manque ou echoue.
+  /* La vignette d'un jeu, ou sa premiere lettre si l'image manque ou echoue.
       `no-referrer` : le CDN d'un magasin n'apprend pas quelle page on lisait. */
+  /** Une image qui echoue laisse la place a `secours`. */
+  function image(url, style, secours) {
+    var img = document.createElement('img');
+    img.alt = '';
+    img.referrerPolicy = 'no-referrer';
+    img.style.cssText = style;
+    img.addEventListener('error', function () { var p = img.parentNode; img.remove(); if (p) p.appendChild(secours()); });
+    img.src = url;
+    return img;
+  }
+
+  /** La petite image d'une ligne, entiere, ou l'initiale du jeu sur fond jaune. */
   function vignette(url, titre, l, h) {
-    var boite = el('span', 'flex:none;position:relative;display:block;width:' + (l ? l + 'px' : '100%') + ';height:' + h
-      + 'px;overflow:hidden;background:' + C.carte);
-    boite.appendChild(el('span', 'position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;'
-      + 'justify-content:center;color:' + C.doux + ';font:600 ' + Math.round(h * 0.42) + 'px/1 ' + POLICE,
-    String(titre || '?').trim().charAt(0).toUpperCase()));
-    if (url) {
-      var img = document.createElement('img');
-      img.alt = '';
-      img.referrerPolicy = 'no-referrer';
-      img.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:' + (l ? 'cover' : 'contain') + ';display:block';
-      img.addEventListener('error', function () { img.remove(); });
-      /* En grand, l'image est entiere -- son titre se lit --, et elle-meme, floutee, remplit les bords. */
-      if (!l) {
-        var flou = img.cloneNode ? img.cloneNode(false) : null;
-        if (flou) {
-          flou.style.objectFit = 'cover';
-          flou.style.filter = 'blur(14px) brightness(.55)';
-          flou.style.transform = 'scale(1.15)';
-          flou.addEventListener('error', function () { flou.remove(); });
-          flou.src = url;
-          boite.appendChild(flou);
-        }
-      }
-      img.src = url;
-      boite.appendChild(img);
-    }
+    var boite = el('span', 'flex:none;align-self:stretch;position:relative;display:block;width:' + l + 'px;min-height:' + h
+      + 'px;overflow:hidden;background:' + ENCRE);
+    var lettre = function () {
+      return el('span', 'position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:'
+        + JAUNE + ';color:' + ENCRE + ';font:900 ' + Math.round(h * 0.42) + 'px/1 ' + TITRE, String(titre || '?').trim().charAt(0).toUpperCase());
+    };
+    boite.appendChild(url ? image(url, 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;display:block', lettre) : lettre());
     return boite;
   }
 
-  /** Le magasin, en petites capitales. */
-  function etiquette(offre) {
-    return el('span', 'flex:none;font:700 10px/1.3 ' + MONO + ';text-transform:uppercase;color:' + C.doux, offre.storeLabel || offre.store);
+  /** L'image de la carte, entiere et sans rien dessus : le titre dessine dedans se lit. Sans image, le titre en grand. */
+  function jaquette(url, titre) {
+    var boite = el('div', 'background:' + ENCRE + ';border-bottom:2px dashed ' + ENCRE);
+    var nom = function () {
+      return el('div', 'padding:22px 12px;background:' + JAUNE + ';color:' + ENCRE + ';font:900 20px/1.1 ' + TITRE
+        + ';text-align:center;text-transform:uppercase;overflow-wrap:anywhere', titre);
+    };
+    boite.appendChild(url ? image(url, 'display:block;width:100%;height:auto;max-height:190px;aspect-ratio:auto 16/9;object-fit:contain', nom) : nom());
+    return boite;
   }
 
-  /** Le tampon du popup (2.166.0) : jaune, bord noir, penche. A cheval sur le bas de l'image, pour ne pas cacher le titre du jeu. */
+  /** Les deux poincons du billet, au bout de la perforation. */
+  function poincon(gauche) {
+    return el('span', 'position:absolute;top:-10px;' + (gauche ? 'left' : 'right') + ':-11px;box-sizing:border-box;width:18px;height:18px;'
+      + 'border-radius:50%;background:' + C.fond + ';border:3px solid ' + ENCRE + ';clip-path:inset(0 ' + (gauche ? '0 0 50%' : '50% 0 0') + ')');
+  }
+
+  /** Le magasin : son logo sur un pave noir, ou son nom faute de logo. */
+  function etiquette(offre) {
+    var t = el('span', 'flex:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:0 5px;background:'
+      + ENCRE + ';color:' + PAPIER + ';font:700 10px/1.2 ' + MONO + ';text-transform:uppercase');
+    var nom = offre.storeLabel || offre.store;
+    if (!offre.logo) { t.textContent = nom; return t; }
+    t.setAttribute('role', 'img');
+    t.setAttribute('aria-label', nom);
+    t.title = nom;
+    var cote = /^epic/.test(offre.store) ? 20 : 14;
+    var s = svg('svg', { viewBox: offre.logo[0], width: cote, height: cote, 'aria-hidden': 'true', focusable: 'false' });
+    s.appendChild(svg('path', { d: offre.logo[1], fill: PAPIER }));
+    t.appendChild(s);
+    return t;
+  }
+
+  /** Le tampon du popup : jaune, bord noir, penche. Jamais sur l'image ni sur le titre : il a sa place en bas de la carte. */
   function tampon(texte, petit) {
-    return el('span', (petit ? 'flex:none;' : 'position:absolute;right:10px;top:-19px;transform:rotate(-4deg);')
-      + 'box-sizing:border-box;padding:' + (petit ? '2px 6px' : '4px 10px') + ';background:' + C.bouton + ';color:' + C.boutonTexte
-      + ';border:' + (petit ? 1 : 3) + 'px solid #000;font:900 ' + (petit ? 10 : 15) + 'px/1.2 ' + POLICE
-      + ';text-transform:uppercase;white-space:nowrap', texte);
+    return el('span', 'flex:none;box-sizing:border-box;padding:' + (petit ? '2px 5px' : '3px 9px') + ';background:' + JAUNE + ';color:' + ENCRE
+      + ';border:' + (petit ? '2px solid ' : '3px double ') + ENCRE + ';font:900 ' + (petit ? 9 : 13) + 'px/1.3 ' + TITRE
+      + ';text-transform:uppercase;white-space:nowrap' + (petit ? '' : ';box-shadow:2px 2px 0 ' + ENCRE + ';transform:rotate(-4deg)'), texte);
   }
 
   /** « DLC », dans une pastille : un DLC se lit comme tel. */
   function pastilleDlc() {
-    return el('span', 'flex:none;font:700 9px/1.3 ' + MONO + ';padding:1px 5px;'
-      + 'border:1px solid ' + C.bord + ';color:' + C.doux, libelle('dlc') || 'DLC');
+    return el('span', 'flex:none;font:700 10px/1.3 ' + MONO + ';padding:1px 5px;border:2px solid ' + ENCRE + ';color:' + ENCRE, libelle('dlc') || 'DLC');
   }
 
   /** Le temps qui reste, colore comme les anneaux du popup. */
   function temps(texte, urgence) {
-    var plein = urgence === 'hot';
-    return el('span', 'flex:none;font:700 11px/1.2 ' + MONO + ';padding:3px 7px;white-space:nowrap;color:'
-      + (plein ? C.boutonTexte : C.texte) + ';background:' + (plein ? C.bouton : 'transparent') + ';border:1px '
-      + (urgence === 'unknown' ? 'dashed ' : 'solid ') + (urgence === 'calm' ? C.doux : C.bord), texte);
+    var inconnue = urgence === 'unknown';
+    return el('span', 'flex:none;box-sizing:border-box;font:700 11px/1.3 ' + MONO + ';padding:3px 6px;white-space:nowrap;'
+      + (inconnue ? 'background:' + PAPIER + ';color:' + ENCRE + ';border:2px dashed ' + ENCRE
+        : 'background:' + ENCRE + ';color:' + (urgence === 'calm' ? PAPIER : JAUNE)), texte);
   }
 
   /** Un titre de section : petites capitales, et un compte a droite. */
   function titreSection(texte, compte) {
-    var t = el('div', 'display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px;'
-      + 'font:700 11px/1.2 ' + MONO + ';text-transform:uppercase;color:' + C.doux);
-    t.appendChild(el('span', '', texte));
-    if (compte) t.appendChild(el('span', 'color:' + C.ambre + '', String(compte)));
+    var t = el('div', 'display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px');
+    t.appendChild(el('span', 'padding:4px 8px;background:' + C.texte + ';color:' + C.fond + ';font:900 11px/1.2 ' + TITRE
+      + ';text-transform:uppercase', texte));
+    if (compte) t.appendChild(el('span', 'font:700 12px/1 ' + MONO + ';color:' + C.ambre, String(compte)));
     return t;
   }
 
@@ -699,16 +724,16 @@
 
   function construirePanneau() {
     var boite = el('div', 'position:absolute;box-sizing:border-box;width:340px;background:' + C.fond
-      + ';color:' + C.texte + ';border:2px solid ' + C.bord + ';font:13px/1.45 ' + POLICE
+      + ';color:' + C.texte + ';border:3px solid ' + C.bord + ';font:12px/1.45 ' + POLICE
       + ';box-shadow:5px 5px 0 ' + C.ombre + ';overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:' + C.bord + ' ' + C.fond + ';color-scheme:' + C.schema + ';text-align:left;display:none');
     boite.setAttribute('role', 'dialog');
     boite.setAttribute('aria-label', 'ClaimMyGames');
 
     /* L'en-tete : l'icone, le nom, le tableau de bord et la fermeture. */
     var tete = el('div', 'position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 12px;'
-      + 'background:' + C.fond + ';border-bottom:2px solid ' + C.bord);
+      + 'background:' + C.fond + ';border-bottom:3px solid ' + C.bord);
     tete.appendChild(miniIcone(22));
-    tete.appendChild(el('span', 'flex:1;min-width:0;font:900 14px/1 ' + POLICE,
+    tete.appendChild(el('span', 'flex:1;min-width:0;font:900 14px/1 ' + TITRE,
       'ClaimMyGames'));
     var grand = boutonIcone(trait('M9.5 2.5h4v4M13.5 2.5 8.5 7.5M6.5 13.5h-4v-4M2.5 13.5l5-5'), ouvrirTableau);
     var fermerBtn = boutonIcone(trait('M4 4l8 8M12 4l-8 8'), function () { fermer(); ui.bouton.focus(); });
@@ -722,7 +747,8 @@
     /* 1. Sur cette page : le jeu en carte, puis les autres faits. */
     var page = el('div', 'display:none');
     var pageTitre = el('div', '');
-    var carte = el('div', 'display:none;flex-direction:column;border:2px solid ' + C.bord + ';margin-bottom:10px');
+    var carte = el('div', 'display:none;flex-direction:column;overflow:hidden;margin:0 4px 14px 0;background:' + PAPIER + ';color:' + ENCRE
+      + ';border:3px solid ' + ENCRE + ';box-shadow:5px 5px 0 ' + C.ombre);
     var faits = el('div', 'display:none');
     page.appendChild(pageTitre);
     page.appendChild(carte);
@@ -737,7 +763,7 @@
     statut.appendChild(statutPoint);
     statut.appendChild(statutTexte);
     var reclamer = el('button', 'all:initial;display:block;box-sizing:border-box;width:100%;padding:10px 12px;'
-      + 'border:2px solid ' + C.bord + ';background:' + C.bouton + ';color:' + C.boutonTexte + ';font:900 13px/1.2 ' + POLICE
+      + 'border:3px solid ' + ENCRE + ';box-shadow:4px 4px 0 ' + (C === SOMBRE ? PAPIER : ENCRE) + ';background:' + C.bouton + ';color:' + C.boutonTexte + ';text-transform:uppercase;font:700 13px/1.2 ' + MONO
       + ';text-align:center;cursor:pointer');
     reclamer.type = 'button';
     reclamer.addEventListener('click', function () {
@@ -880,26 +906,24 @@
     vider(p.carte);
     p.carte.style.display = montre ? 'flex' : 'none';
     if (montre) {
-      var image = vignette(montre.image, montre.title, 0, montre.image ? 150 : 96);
-      p.carte.appendChild(image);
-      var info = el('div', 'position:relative;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:' + (aMoi ? 20 : 10) + 'px 10px 10px;border-top:2px solid ' + C.bord);
-      if (aMoi) info.appendChild(tampon(libelle(aMoi.taken ? 'claimed' : 'owned')));
-      info.appendChild(el('div', 'font:900 15px/1.25 ' + POLICE + ';overflow-wrap:anywhere', montre.title));
+      p.carte.appendChild(jaquette(montre.image, montre.title));
+      var info = el('div', 'position:relative;min-width:0;display:flex;flex-direction:column;gap:6px;padding:11px 12px 10px');
+      info.appendChild(poincon(true));
+      info.appendChild(poincon(false));
+      info.appendChild(el('div', 'font:900 15px/1.2 ' + TITRE + ';text-transform:uppercase;overflow-wrap:anywhere', montre.title));
       if (aMoi) {
-        info.appendChild(el('div', 'font:700 12.5px/1.35 ' + POLICE + ';overflow-wrap:anywhere', aMoi.line));
-        if (aMoi.account) info.appendChild(el('div', 'font:12px/1.35 ' + MONO + ';color:' + C.doux + ';overflow-wrap:anywhere', aMoi.account));
+        info.appendChild(el('div', 'font:700 12px/1.4 ' + MONO + ';overflow-wrap:anywhere', aMoi.line));
+        if (aMoi.account) info.appendChild(el('div', 'font:12px/1.4 ' + MONO + ';overflow-wrap:anywhere', aMoi.account));
       }
-      var meta = el('div', 'display:flex;align-items:center;gap:6px;flex-wrap:wrap');
+      var meta = el('div', 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px');
       meta.appendChild(etiquette(montre));
       if (montre.dlc) meta.appendChild(pastilleDlc());
+      var fin = aMoi ? tampon(libelle(aMoi.taken ? 'claimed' : 'owned')) : temps(ligneGratuit(jeu, true), jeu.urgency);
+      // Jamais hors de la carte : la pastille passe a la ligne plutot.
+      if (!aMoi) { fin.style.flex = '0 1 auto'; fin.style.whiteSpace = 'normal'; }
+      fin.style.marginLeft = 'auto';
+      meta.appendChild(fin);
       info.appendChild(meta);
-      if (!aMoi) {
-        var pilule = temps(ligneGratuit(jeu, true), jeu.urgency);
-        // Jamais hors de la carte : la pastille passe a la ligne plutot.
-        pilule.style.flex = '0 1 auto';
-        pilule.style.whiteSpace = 'normal';
-        info.appendChild(pilule);
-      }
       p.carte.appendChild(info);
     }
 
@@ -963,13 +987,13 @@
     if (offres.length) {
       p.liste.appendChild(titreSection(libelle('freeNow') || '', etat.libre.total));
       for (var j = 0; j < offres.length; j++) p.liste.appendChild(rangee(offres[j]));
-      var tout = el('button', 'all:initial;display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:7px 12px;'
-        + 'border:2px solid ' + C.bord + ';color:' + C.texte + ';font:700 12px/1.2 ' + POLICE
+      var tout = el('button', 'all:initial;display:block;box-sizing:border-box;width:calc(100% - 4px);margin:4px 0 4px;padding:9px 12px;'
+        + 'border:3px solid ' + ENCRE + ';box-shadow:4px 4px 0 ' + C.ombre + ';background:' + PAPIER + ';color:' + ENCRE + ';text-transform:uppercase;font:700 12px/1.2 ' + MONO
         + ';text-align:center;cursor:pointer', libelle('seeAll') || 'See all');
       tout.type = 'button';
       tout.addEventListener('click', ouvrirTableau);
-      survol(tout, function () { tout.style.borderColor = C.ambre; tout.style.color = C.ambre; },
-        function () { tout.style.borderColor = C.bord; tout.style.color = C.texte; });
+      survol(tout, function () { tout.style.background = JAUNE; },
+        function () { tout.style.background = PAPIER; });
       anneauFocus(tout, C.ambre);
       p.liste.appendChild(tout);
     }
@@ -981,32 +1005,57 @@
 
   /** Une offre de la liste : un lien vers sa fiche, dans un nouvel onglet. */
   function rangee(o) {
-    var r = el(o.url ? 'a' : 'div', 'all:initial;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;'
-      + 'padding:6px;margin:0 -6px;color:' + C.texte + ';font:13px/1.3 ' + POLICE + ';cursor:'
-      + (o.url ? 'pointer' : 'default') + ';text-decoration:none');
+    var r = el(o.url ? 'a' : 'div', 'all:initial;box-sizing:border-box;display:flex;align-items:center;width:calc(100% - 4px);margin:0 0 10px;'
+      + 'background:' + PAPIER + ';color:' + ENCRE + ';border:3px solid ' + ENCRE + ';box-shadow:4px 4px 0 ' + C.ombre + ';font:12px/1.3 ' + POLICE
+      + ';cursor:' + (o.url ? 'pointer' : 'default') + ';text-decoration:none');
     if (o.url) {
       r.href = o.url;
       r.target = '_blank';
       r.rel = 'noopener noreferrer';
-      survol(r, function () { r.style.background = C.carte; }, function () { r.style.background = ''; });
+      survol(r, function () { r.style.background = JAUNE; }, function () { r.style.background = PAPIER; });
       anneauFocus(r, C.ambre);
     }
-    r.appendChild(vignette(o.image, o.title, 64, 36));
-    var corps = el('span', 'min-width:0;flex:1;display:flex;flex-direction:column;gap:2px');
-    corps.appendChild(el('span', 'display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600', o.title));
-    var meta = el('span', 'display:flex;align-items:center;gap:6px');
+    var art = vignette(o.image, o.title, 100, 54);
+    art.style.borderRight = '3px solid ' + ENCRE;
+    r.appendChild(art);
+    var corps = el('span', 'min-width:0;flex:1;display:flex;flex-direction:column;gap:5px;padding:6px 7px');
+    corps.appendChild(el('span', 'display:block;overflow-wrap:anywhere;text-transform:uppercase;font:900 11.5px/1.2 ' + TITRE, o.title));
+    var meta = el('span', 'display:flex;align-items:center;gap:5px;flex-wrap:wrap');
     meta.appendChild(etiquette(o));
     if (o.dlc) meta.appendChild(pastilleDlc());
+    var fin = o.owned ? tampon(libelle('owned'), true) : temps(o.left, o.urgency);
+    fin.style.marginLeft = 'auto';
+    meta.appendChild(fin);
     corps.appendChild(meta);
     r.appendChild(corps);
-    r.appendChild(o.owned ? tampon(libelle('owned'), true) : temps(o.left, o.urgency));
     return r;
   }
 
   /* ------------------------------------------------------------ panneau */
 
+  var policesDemandees = false;
+  function chargerPolices() {
+    if (policesDemandees || typeof window.FontFace !== 'function' || !document.fonts) return;
+    policesDemandees = true;
+    try {
+      api.runtime.sendMessage({ type: 'fgc-fonts' }, function (r) {
+        void api.runtime.lastError;
+        var liste = r && Array.isArray(r.fonts) ? r.fonts : [];
+        liste.forEach(function (f) {
+          try {
+            var brut = atob(f.data);
+            var octets = new Uint8Array(brut.length);
+            for (var i = 0; i < brut.length; i++) octets[i] = brut.charCodeAt(i);
+            document.fonts.add(new window.FontFace(f.family, octets.buffer, { weight: f.weight }));
+          } catch (e) { /* celles du systeme suffisent */ }
+        });
+      });
+    } catch (e) { /* contexte invalide apres une mise a jour */ }
+  }
+
   function ouvrir() {
     if (!hote || etat.ouvert) return;
+    chargerPolices();
     cacherBulle(true);
     etat.ouvert = true;
     var boite = ui.panneau.boite;
@@ -1071,6 +1120,7 @@
    */
   function montrerBulle(texte, ton, titre, jeu) {
     if (!hote || etat.ouvert || !texte) return;
+    chargerPolices();
     /* Le bouton d'abord, la bulle ensuite : pas les deux dans le meme geste. */
     var reste = arriveeJusqua - Date.now();
     if (reste > 0) { setTimeout(function () { arriveeJusqua = 0; montrerBulle(texte, ton, titre, jeu); }, reste); return; }
@@ -1079,13 +1129,13 @@
     var gauche = versLaGauche();
     var dispo = gauche ? place.left - ECART - BORD : largeur() - place.left - TAILLE - ECART - BORD;
     vider(b);
-    b.appendChild(jeu ? vignette(jeu.image, jeu.title, 48, 27) : miniIcone(22));
+    b.appendChild(jeu ? vignette(jeu.image, jeu.title, 64, 34) : miniIcone(22));
     var textes = el('span', 'min-width:0;display:flex;flex-direction:column;gap:1px');
     if (titre) {
-      textes.appendChild(el('span', 'display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:700',
+      textes.appendChild(el('span', 'display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-transform:uppercase;font:900 12px/1.3 ' + TITRE,
         titre));
     }
-    var couleur = ton === 'ok' ? C.jade : ton === 'error' ? C.rose : titre ? C.doux : C.texte;
+    var couleur = ton === 'error' ? CLAIR.rose : ENCRE;
     textes.appendChild(el('span', 'display:block;color:' + couleur, texte));
     b.appendChild(textes);
     b.style.left = gauche ? 'auto' : (TAILLE + ECART) + 'px';
@@ -1233,6 +1283,12 @@
     return typeof u === 'string' && /^https:\/\/[^\s"'<>]{1,2000}$/.test(u) ? u : null;
   }
 
+  /** Un logo recu du worker : une boite et un trace, rien d'autre. */
+  function logoSur(l) {
+    return Array.isArray(l) && typeof l[0] === 'string' && /^[\d. -]{7,40}$/.test(l[0]) && typeof l[1] === 'string'
+      && l[1].length < 9000 && /^[MmLlHhVvCcSsQqTtAaZz\d\s,.-]+$/.test(l[1]) ? [l[0], l[1]] : null;
+  }
+
   /** Une offre recue du worker, relue champ par champ. */
   function offreSure(o) {
     if (!o || typeof o.title !== 'string' || !o.title) return null;
@@ -1247,6 +1303,7 @@
       url: https(o.url),
       dlc: o.dlc === true,
       owned: o.owned === true,
+      logo: logoSur(o.logo),
     };
   }
 
@@ -1262,6 +1319,7 @@
       line: o.line.slice(0, 160),
       account: typeof o.account === 'string' ? o.account.slice(0, 80) : '',
       image: https(o.image),
+      logo: logoSur(o.logo),
     };
   }
 

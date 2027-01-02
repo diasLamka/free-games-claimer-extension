@@ -4,6 +4,13 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.167.0 -- 2027-01-02
+
+- **Le panneau des pages de magasin a les cartes du popup** : billets blancs perfores, memes polices, logos des magasins, ombres franches.
+- **Le tampon ne touche plus l'image** : il est en bas de la carte, et le titre du jeu se lit toujours en entier.
+- Les polices arrivent par le worker : leurs fichiers restent fermes aux pages, qui ne peuvent pas s'en servir pour reconnaitre l'extension.
+- **IndieGala** : l'option dit maintenant que le site demande son logiciel, GalaClient, pour installer un jeu.
+
 ## Extension 2.166.0 -- 2027-01-02
 
 - **Le panneau des pages de magasin montre un jeu deja a vous** : son image avec le tampon « Recupere » ou « Deja a vous », la date, le compte. « Tout recuperer » disparait de cette fiche, et le bouton porte une coche sans qu'on l'ouvre.

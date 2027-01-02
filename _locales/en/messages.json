@@ -3645,9 +3645,9 @@
     "message": "IndieGala too"
   },
   "indiegalaAutoHint": {
-    "message": "Off by default: IndieGala's terms forbid it"
+    "message": "Off by default: IndieGala's terms forbid it. To install a game, IndieGala asks for its own program, GalaClient."
   },
   "indiegalaAutoWarn": {
-    "message": "IndieGala's terms forbid automation software, bots and scripts that interact with its services. IndieGala may restrict the account. The risk is yours."
+    "message": "IndieGala's terms forbid automation software, bots and scripts that interact with its services. IndieGala may restrict the account. The risk is yours. To install a game, IndieGala asks for its own program, GalaClient."
   }
 }

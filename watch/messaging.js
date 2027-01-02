@@ -131,6 +131,8 @@ export const CONTENT_MESSAGES = Object.freeze([
   /* Le bouton « tableau de bord » du panneau (2.62.0) : ouvre la page
      d'options, sans adresse dans le message -- rien a detourner. */
   'fgc-open-dashboard',
+  /* Les polices du popup, pour le panneau (2.167.0) : trois fichiers fixes de l'extension, rien du message n'est lu. */
+  'fgc-fonts',
   /* La reponse du moteur a l'essai a blanc (2.64.0) : ce qu'il a vu sur la
      page, jamais un clic. Meme chemin que `fgc-verdict`. */
   'fgc-inspection',

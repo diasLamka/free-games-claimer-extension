@@ -3645,9 +3645,9 @@
     "message": "IndieGala da"
   },
   "indiegalaAutoHint": {
-    "message": "Varsayılan olarak kapalı: IndieGala koşulları bunu yasaklıyor"
+    "message": "Varsayılan olarak kapalı: IndieGala koşulları bunu yasaklıyor. Oyunu yüklemek için IndieGala kendi programı GalaClient'ı ister."
   },
   "indiegalaAutoWarn": {
-    "message": "IndieGala kullanıcı sözleşmesi, hizmetleriyle etkileşen otomasyon yazılımlarını, botları ve betikleri yasaklar. IndieGala hesabı kısıtlayabilir. Risk size aittir."
+    "message": "IndieGala kullanıcı sözleşmesi, hizmetleriyle etkileşen otomasyon yazılımlarını, botları ve betikleri yasaklar. IndieGala hesabı kısıtlayabilir. Risk size aittir. Oyunu yüklemek için IndieGala kendi programı GalaClient'ı ister."
   }
 }

@@ -3645,9 +3645,9 @@
     "message": "Anche IndieGala"
   },
   "indiegalaAutoHint": {
-    "message": "Disattivato di default: le condizioni di IndieGala lo vietano"
+    "message": "Disattivato di default: le condizioni di IndieGala lo vietano. Per installare un gioco, IndieGala richiede il suo programma, GalaClient."
   },
   "indiegalaAutoWarn": {
-    "message": "Le condizioni di IndieGala vietano software di automazione, bot e script che agiscono sui suoi servizi. IndieGala può limitare l’account. Il rischio è a carico dell’utente."
+    "message": "Le condizioni di IndieGala vietano software di automazione, bot e script che agiscono sui suoi servizi. IndieGala può limitare l’account. Il rischio è a carico dell’utente. Per installare un gioco, IndieGala richiede il suo programma, GalaClient."
   }
 }

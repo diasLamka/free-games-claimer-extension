@@ -3645,9 +3645,9 @@
     "message": "IndieGala أيضاً"
   },
   "indiegalaAutoHint": {
-    "message": "متوقف افتراضياً: شروط IndieGala تمنع ذلك"
+    "message": "متوقف افتراضياً: شروط IndieGala تمنع ذلك. لتثبيت اللعبة يطلب IndieGala برنامجه الخاص GalaClient."
   },
   "indiegalaAutoWarn": {
-    "message": "تحظر اتفاقية IndieGala برامج الأتمتة والبوتات والنصوص البرمجية التي تتفاعل مع خدماتها. وقد تقيّد IndieGala الحساب. أنت من يتحمل المخاطرة."
+    "message": "تحظر اتفاقية IndieGala برامج الأتمتة والبوتات والنصوص البرمجية التي تتفاعل مع خدماتها. وقد تقيّد IndieGala الحساب. أنت من يتحمل المخاطرة. لتثبيت اللعبة يطلب IndieGala برنامجه الخاص GalaClient."
   }
 }

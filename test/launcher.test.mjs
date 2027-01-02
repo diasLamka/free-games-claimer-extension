@@ -851,9 +851,11 @@ test('deja recupere ici : la carte le montre, et plus rien ne propose de le recl
   assert.match(bulle.textContent, /MindcopRecupere le 24 dec\./);
   bouton.fire('click');
   const { carte, reclamer, auto, liste } = p.parts();
-  assert.match(carte.textContent, /Recupere.*Mindcop.*Recupere le 24 dec\..*compte : Kira.*Epic Games Store/);
+  assert.match(carte.textContent, /Mindcop.*Recupere le 24 dec\..*compte : Kira.*Epic Games Store.*Recupere$/);
   assert.doesNotMatch(carte.textContent, /6 h 04/, 'aucun compte a rebours sur un jeu a vous');
   assert.ok(carte.childNodes[0].childNodes.some((n) => n.tagName === 'IMG' && n.src === PRIS.image && n.referrerPolicy === 'no-referrer'));
+  const [art] = carte.childNodes;
+  assert.doesNotMatch(art.textContent, /Recupere/, 'aucun tampon sur l\'image : le titre dessine dedans se lit');
   assert.equal(reclamer.style.display, 'none');
   assert.equal(auto.style.display, 'flex', 'la bascule automatique reste');
   assert.doesNotMatch(liste.textContent, /Mindcop/, 'ni repete dans la liste');
@@ -866,6 +868,17 @@ test('a vous ailleurs seulement, ou vu sans avoir ete pris : le bouton reste, le
   assert.match(p.parts().carte.textContent, /Deja a vous/);
   assert.equal(p.parts().reclamer.style.display, 'block');
   assert.notEqual(p.parts().pastille.textContent, '✓');
+});
+
+test('le logo du magasin se dessine, avec son nom pour les lecteurs d\'ecran ; un trace douteux laisse le nom', () => {
+  const tag = (logo) => {
+    const p = charger(FICHE_PRISE({ ...PRIS, logo }));
+    return p.parts().carte.childNodes[1].childNodes.at(-1).childNodes[0];
+  };
+  const bon = tag(['0 0 24 24', 'M0 0h4v4z']);
+  assert.equal(bon.getAttribute('aria-label'), 'Epic Games Store');
+  assert.equal(bon.childNodes[0].tagName, 'SVG');
+  for (const faux of [['0 0 24 24', 'url(javascript:1)'], ['0 0', 'M0 0'], 'x', null]) assert.equal(tag(faux).textContent, 'Epic Games Store');
 });
 
 test('une fiche quittee emporte sa carte ; une possession mal formee ne s\'affiche pas', () => {

@@ -3645,9 +3645,9 @@
     "message": "IndieGala aussi"
   },
   "indiegalaAutoHint": {
-    "message": "Coupé par défaut : les conditions d'IndieGala l'interdisent"
+    "message": "Coupé par défaut : les conditions d'IndieGala l'interdisent. Pour installer un jeu, IndieGala demande son logiciel, GalaClient."
   },
   "indiegalaAutoWarn": {
-    "message": "Les conditions d'IndieGala interdisent les logiciels d'automatisation, robots et scripts qui agissent sur ses services. IndieGala peut restreindre le compte. Le risque est pour vous."
+    "message": "Les conditions d'IndieGala interdisent les logiciels d'automatisation, robots et scripts qui agissent sur ses services. IndieGala peut restreindre le compte. Le risque est pour vous. Pour installer un jeu, IndieGala demande son logiciel, GalaClient."
   }
 }

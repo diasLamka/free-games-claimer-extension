@@ -12,6 +12,7 @@
  * aucune page. Le rendu vit dans content/launcher.js, qui n'a le droit de rien savoir
  * d'autre que ce qui sort d'ici.
  */
+import { LOGOS } from '../lib/store-logos.js';
 import { OUTCOMES } from './outcomes.js';
 import { isExtraContent } from './filters.js';
 import { HOW, claimedGames, claimedLine } from './claimed.js';
@@ -231,6 +232,9 @@ export function urgency(end, now) {
   return 'calm';
 }
 
+/** Le dessin du logo d'un magasin : le lanceur n'a pas de table de logos, comme il n'a pas de traductions. */
+const logoOf = (store) => LOGOS[store === 'epic-mobile' ? 'epic' : store] || null;
+
 const https = (u) => (typeof u === 'string' && /^https:\/\/[^\s"'<>]{1,2000}$/.test(u) ? u : null);
 
 /**
@@ -250,6 +254,7 @@ export function launcherOffer(o, { now, t, storeLabel = (s) => s }) {
     url: https(o.url),
     dlc: isExtraContent(o),
     owned: o.alreadyOwned === true,
+    logo: logoOf(o.store),
   };
 }
 
@@ -302,6 +307,7 @@ export function pageOwned({
     title: String(title).replace(/\s+/g, ' ').trim().slice(0, 140),
     store: ou,
     storeLabel: storeLabel(ou),
+    logo: logoOf(ou),
     here,
     taken,
     line: here && jeu ? t(claimedLine(jeu), dateText(jeu.ts)) : t('overlayOwned', storeLabel(ou)),

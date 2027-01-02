@@ -3645,9 +3645,9 @@
     "message": "Także IndieGala"
   },
   "indiegalaAutoHint": {
-    "message": "Domyślnie wyłączone: zabrania tego umowa IndieGala"
+    "message": "Domyślnie wyłączone: zabrania tego umowa IndieGala. Do instalacji gry IndieGala wymaga swojego programu GalaClient."
   },
   "indiegalaAutoWarn": {
-    "message": "Umowa IndieGala zabrania oprogramowania automatyzującego, botów i skryptów działających na jego usługach. IndieGala może ograniczyć konto. Ryzyko ponosi użytkownik."
+    "message": "Umowa IndieGala zabrania oprogramowania automatyzującego, botów i skryptów działających na jego usługach. IndieGala może ograniczyć konto. Ryzyko ponosi użytkownik. Do instalacji gry IndieGala wymaga swojego programu GalaClient."
   }
 }
