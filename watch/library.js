@@ -27,11 +27,13 @@ export const KEY_LIBRARY = 'veille:bibliotheque';
 /** Statuts qui valent acquisition. Les memes que ceux du bilan. */
 export const ACQUIRED = Object.freeze(['claimed', 'redeemed']);
 
-/** Plateformes du moteur vers identifiants de magasin. */
+/** Plateformes du moteur vers identifiants de magasin. Steam et IndieGala n'ont pas de moteur : c'est la veille qui ecrit leur ligne (2.165.0). */
 export const PLATFORM_STORES = Object.freeze({
   'Epic Games': 'epic',
   GOG: 'gog',
   'Amazon Luna': 'amazon',
+  Steam: 'steam',
+  IndieGala: 'indiegala',
 });
 
 /**

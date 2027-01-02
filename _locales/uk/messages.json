@@ -3640,5 +3640,14 @@
   },
   "gotAccount": {
     "message": "акаунт: $1"
+  },
+  "indiegalaAutoLabel": {
+    "message": "І IndieGala теж"
+  },
+  "indiegalaAutoHint": {
+    "message": "Типово вимкнено: це забороняють умови IndieGala"
+  },
+  "indiegalaAutoWarn": {
+    "message": "Угода IndieGala забороняє програми автоматизації, ботів і скрипти, що взаємодіють з його сервісами. IndieGala може обмежити обліковий запис. Ризик на вас."
   }
 }

@@ -52,6 +52,8 @@ export const HISTORY_KEYS = Object.freeze({
   'Epic Games': 'FGC_history_Epic Games',
   GOG: 'FGC_history_GOG',
   'Amazon Luna': 'FGC_history_Amazon Luna',
+  Steam: 'FGC_history_Steam',
+  IndieGala: 'FGC_history_IndieGala',
 });
 
 /** Le dernier jeudi 18 h (heure locale) qui n'est pas dans le futur. */

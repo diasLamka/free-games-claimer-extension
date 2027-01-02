@@ -48,6 +48,8 @@ export const PLATFORMS = Object.freeze({
   'Epic Games': STORES.EPIC,
   GOG: STORES.GOG,
   'Amazon Luna': STORES.AMAZON,
+  Steam: STORES.STEAM,
+  IndieGala: STORES.INDIEGALA,
 });
 
 /**

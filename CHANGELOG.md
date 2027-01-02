@@ -4,6 +4,21 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.166.0 -- 2027-01-02
+
+- **Le panneau des pages de magasin montre un jeu deja a vous** : son image avec le tampon « Recupere » ou « Deja a vous », la date, le compte. « Tout recuperer » disparait de cette fiche, et le bouton porte une coche sans qu'on l'ouvre.
+- A vous sur un autre magasin seulement : c'est dit, et le jeu reste a prendre ici.
+- Dans « Gratuit en ce moment », ce que vous avez deja porte le tampon et passe en dernier.
+- Le panneau reprend le style du popup (noir, blanc, jaune) et le nom ClaimMyGames : il etait reste a l'ancien.
+- **IndieGala, mesure avec un vrai compte** : une fois le jeu pris, la fiche renvoie a la bibliotheque mais garde un lien vide nomme « login » ; il etait lu « deconnecte », et la prise restait non confirmee.
+
+## Extension 2.165.0 -- 2027-01-02
+
+- **IndieGala, sur option** (« Recuperer sans moi »), coupee par defaut : ses conditions interdisent l'automatisation, l'avertissement le dit.
+- La liste se lit sans cookie : la lire avec la session a fait bloquer un compte chez un autre outil. Le compte n'est touche que par la fiche du jeu, un jeu par cycle, quatre par jour au plus.
+- **Steam et IndieGala dans « Deja recupere »** : les jeux pris sur Steam par l'extension n'y figuraient pas, ni dans le bilan.
+- « Recupere » exige deux preuves : la reponse du site a son propre clic, et une fiche relue qui ne propose plus le jeu.
+
 ## Extension 2.164.0 et appli 1.77.0 -- 2027-01-02
 
 - **Sur quel compte ?** Le pseudo connecte s'affiche a cote de chaque magasin (Epic, GOG, Steam), et chaque jeu recupere dit sur quel compte il est alle.

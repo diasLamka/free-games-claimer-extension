@@ -227,6 +227,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
    * qu'elle faisait (normaliseSettings) ; le moteur, lui, lit FGC_gog_auto_mode.
    */
   gogAutoClaim: false,
+  /** Recuperer aussi les freebies d'IndieGala (2.165.0). COUPE par defaut, apres avertissement : voir watch/indiegala.js. */
+  indiegalaAutoClaim: false,
   /** Prendre aussi la version Android offerte par Epic (2.149.0). */
   mobileAutoClaim: false,
 

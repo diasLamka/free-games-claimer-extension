@@ -42,7 +42,7 @@ import {
   claimAllNow, claimOneNow, isStopped, prioritise, pruneNow, readPlaytime, retryNow,
   sendToBridge, snooze, teach, wish,
 } from './watch/commands.js';
-import { KEY_LIBRARY, PLATFORM_STORES, addedEntries, integrateHistory, falseOwnership, libraryKey, ownedKeys } from './watch/library.js';
+import { KEY_LIBRARY, PLATFORM_STORES, addedEntries, integrateHistory, falseOwnership, libraryKey, ownedKeys, readHistory } from './watch/library.js';
 import {
   KEY_SESSIONS, PROBED_STORES, SESSION, fromImportStatus, recordSession, readSession, dueForProbe, needsPage, settle,
 } from './watch/session.js';
@@ -59,13 +59,13 @@ import { KEY_CODES, mirrorCodes, restoreCodes, hasSync } from './watch/backup.js
 import { mirrorLibrary, restoreLibrary, clearLibraryMirror } from './watch/library-sync.js';
 import { KEY_SENTINEL, writeBeat, clearBeat } from './watch/sentinel.js';
 import { KEY_COLLECTION, IMPORTABLE_STORES, IMPORT_STATUS, applyImport, markRunning, ownedStoreKeys } from './watch/collection.js';
-import { ACCOUNT_KEYS, KEY_TAKEN_ON, accountKey, cleanName, noteTakenOn } from './watch/account-name.js';
+import { ACCOUNT_KEYS, KEY_TAKEN_ON, accountKey, cleanName, noteTakenOn, takenOn } from './watch/account-name.js';
 import { importStore, probeSession } from './watch/collection-import.js';
 import { landOnPage } from './watch/session-page.js';
 import { KEY_COUNTRY, normaliseCountry } from './watch/locale.js';
 import { localizeFor } from './watch/localizer.js';
 import { KEY_INCIDENTS } from './watch/incidents.js';
-import { factLines, freeNowList, launcherLabels, lookup, pageGame } from './watch/lookup.js';
+import { factLines, factsBeside, freeNowList, launcherLabels, lookup, pageGame, pageOwned } from './watch/lookup.js';
 import { ownedElsewhere, guardLines, guardStoreOf, isProductPage } from './watch/owned-guard.js';
 import { assessPage, officialDomains, shieldLines, LEVELS as SHIELD_LEVELS, BRANDS as SHIELD_BRANDS } from './watch/shield.js';
 import { KEY_COLLECTION as KEY_COLLECTION_LOOKUP } from './watch/collection.js';
@@ -84,7 +84,7 @@ import { ALARM_DISK, DISK_PERIOD_MIN, LATEST_ON_OPEN_MS, checkDisk, checkLatest,
 import { rollCaller } from './watch/roll-call.js';
 import { badgeState, effectiveQuiet, inQuietHours, onVacation, readVacation } from './watch/notify-policy.js';
 import { runReturnSummary, planVacation } from './watch/vacation.js';
-import { runRecap } from './watch/recap.js';
+import { HISTORY_KEYS, runRecap } from './watch/recap.js';
 import { runCodeReminders } from './watch/code-reminders.js';
 import { restoreBackup } from './watch/full-backup.js';
 import { KEY_WEEKENDS, nextWeekends, refreshWeekends, weekendsDue } from './watch/steam-weekends.js';
@@ -111,7 +111,7 @@ import {
   KEY_LIBWATCH, due as libWatchDue, missingGames, reconcile as libWatchReconcile, scheduled as libWatchScheduled, storesToImport, trustedStores,
 } from './watch/library-watch.js';
 import { openOffers } from './watch/catalog.js';
-import { KEY_COVERS, coverPlan, mergeCovers, refreshCovers } from './watch/covers.js';
+import { KEY_COVERS, coverFor, coverPlan, mergeCovers, refreshCovers } from './watch/covers.js';
 import { money, moneyInBase } from './lib/money.js';
 import { KEY_RATES } from './watch/rates.js';
 import { DASHBOARD_PAGE } from './lib/dashboard.js';
@@ -2349,10 +2349,11 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
     (async () => {
       await langue;
       const raw = await readKeys(api, [
-        KEYS.OFFERS, KEY_LIBRARY, KEY_COLLECTION_LOOKUP, KEY_OUTCOMES, KEYS.SETTINGS, KEY_UI,
+        KEYS.OFFERS, KEY_LIBRARY, KEY_COLLECTION_LOOKUP, KEY_OUTCOMES, KEYS.SETTINGS, KEY_UI, KEY_COVERS, KEY_TAKEN_ON,
+        ...Object.values(HISTORY_KEYS),
       ]);
       const now = Date.now();
-      const facts = lookup({
+      const tous = lookup({
         title: msg.title,
         store: msg.store || null,
         catalog: raw[KEYS.OFFERS] || {},
@@ -2368,6 +2369,27 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
          titre est vide et seuls eux ont un sens. */
       const dateText = (ts) => new Date(ts).toLocaleDateString(intlLocale(), { day: 'numeric', month: 'long', year: 'numeric' });
       const storeLabel = (s) => STORE_LABELS[s] || s;
+      /* Le jeu de la page, s'il est deja a vous (2.166.0) : il se montre, il ne se reclame plus. Offert ICI et a vous
+         ailleurs seulement, c'est l'offre qui prend la carte ; « a vous sur GOG » reste une phrase dessous. */
+      const game = pageGame(raw[KEYS.OFFERS] || {}, {
+        title: msg.title, store: msg.store || null, normalise: normaliseTitle, now, t, storeLabel,
+      });
+      const aVous = pageOwned({
+        title: msg.title,
+        store: msg.store || null,
+        histories: Object.fromEntries(Object.keys(HISTORY_KEYS).map((p) => [p, readHistory(raw[HISTORY_KEYS[p]])])),
+        catalog: raw[KEYS.OFFERS] || {},
+        library: raw[KEY_LIBRARY] || {},
+        collection: (raw[KEY_COLLECTION_LOOKUP] || {}).items || {},
+        normalise: normaliseTitle,
+        t,
+        storeLabel,
+        dateText,
+        coverOf: (titre) => coverFor(raw[KEY_COVERS] || {}, titre),
+        accountOf: (magasin, titre) => takenOn(raw[KEY_TAKEN_ON], magasin, titre),
+      });
+      const owned = aVous && (aVous.here || !game) ? aVous : null;
+      const facts = factsBeside(tous, aVous, owned);
       /* Le panneau redessine (2.62.0) : le jeu de la page en carte, et ce
          qui est gratuit en ce moment -- les memes offres que la liste du
          popup. Les preferences d'affichage (refus, « masquer ce que je
@@ -2401,9 +2423,8 @@ api.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
         labels: launcherLabels(t),
         /* Les etats du moteur, en modeles : le lanceur les remplit (2.55.0). */
         engine: engineTemplates(t, keysWith('eng')),
-        game: pageGame(catalog, {
-          title: msg.title, store: msg.store || null, normalise: normaliseTitle, now, t, storeLabel,
-        }),
+        game: owned ? null : game,
+        owned,
         free: freeNowList(catalog, {
           now,
           t,

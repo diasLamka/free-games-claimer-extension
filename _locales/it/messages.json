@@ -3640,5 +3640,14 @@
   },
   "gotAccount": {
     "message": "account: $1"
+  },
+  "indiegalaAutoLabel": {
+    "message": "Anche IndieGala"
+  },
+  "indiegalaAutoHint": {
+    "message": "Disattivato di default: le condizioni di IndieGala lo vietano"
+  },
+  "indiegalaAutoWarn": {
+    "message": "Le condizioni di IndieGala vietano software di automazione, bot e script che agiscono sui suoi servizi. IndieGala può limitare l’account. Il rischio è a carico dell’utente."
   }
 }

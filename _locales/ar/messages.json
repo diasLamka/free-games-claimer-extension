@@ -3640,5 +3640,14 @@
   },
   "gotAccount": {
     "message": "الحساب: $1"
+  },
+  "indiegalaAutoLabel": {
+    "message": "IndieGala أيضاً"
+  },
+  "indiegalaAutoHint": {
+    "message": "متوقف افتراضياً: شروط IndieGala تمنع ذلك"
+  },
+  "indiegalaAutoWarn": {
+    "message": "تحظر اتفاقية IndieGala برامج الأتمتة والبوتات والنصوص البرمجية التي تتفاعل مع خدماتها. وقد تقيّد IndieGala الحساب. أنت من يتحمل المخاطرة."
   }
 }

@@ -83,7 +83,7 @@ function outcomeLabel(outcome) {
 const cap = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
 
 /* Les etiquettes de magasin du popup, pour que la page parle pareil. */
-const TAGS = { epic: 'EPIC', 'epic-mobile': 'EPIC MOBILE', fab: 'FAB', gog: 'GOG', amazon: 'LUNA', steam: 'STEAM' };
+const TAGS = { epic: 'EPIC', 'epic-mobile': 'EPIC MOBILE', fab: 'FAB', indiegala: 'INDIEGALA', gog: 'GOG', amazon: 'LUNA', steam: 'STEAM' };
 
 function storeTag(store) {
   const nom = STORE_LABELS[store] || store || '';

@@ -3640,5 +3640,14 @@
   },
   "gotAccount": {
     "message": "account: $1"
+  },
+  "indiegalaAutoLabel": {
+    "message": "IndieGala too"
+  },
+  "indiegalaAutoHint": {
+    "message": "Off by default: IndieGala's terms forbid it"
+  },
+  "indiegalaAutoWarn": {
+    "message": "IndieGala's terms forbid automation software, bots and scripts that interact with its services. IndieGala may restrict the account. The risk is yours."
   }
 }

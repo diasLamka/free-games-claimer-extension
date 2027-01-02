@@ -3640,5 +3640,14 @@
   },
   "gotAccount": {
     "message": "compte : $1"
+  },
+  "indiegalaAutoLabel": {
+    "message": "IndieGala aussi"
+  },
+  "indiegalaAutoHint": {
+    "message": "Coupé par défaut : les conditions d'IndieGala l'interdisent"
+  },
+  "indiegalaAutoWarn": {
+    "message": "Les conditions d'IndieGala interdisent les logiciels d'automatisation, robots et scripts qui agissent sur ses services. IndieGala peut restreindre le compte. Le risque est pour vous."
   }
 }

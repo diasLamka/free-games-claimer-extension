@@ -79,39 +79,29 @@
   var ESSAIS_TITRE = 12;
   var RELECTURE_MS = 2500;
 
+  /* Les couleurs du popup (pages/brut.css, 2.166.0) : noir, blanc, jaune, des bords francs et une ombre dure. Le panneau
+     etait reste au violet et aux arrondis d'avant le changement de style. */
   var SOMBRE = {
-    fond: '#14101F', bord: '#2E2745', texte: '#EDE9F5', doux: '#9A90B8',
-    ambre: '#FFB454', ambreClair: '#FFC47A', encre: '#181128',
-    eteint: '#3A3350', idle: '#9A90B8', running: '#F5A623', ok: '#4CC38A', error: '#E5484D',
-    /* Le panneau redessine (2.62.0) : les cartes, et la couleur de chaque
-       magasin -- les memes que dans le popup. */
-    carte: '#1E1830', carteSurvol: '#262038', rose: '#FF6B81', jade: '#56D6A0',
-    epic: '#E4DDF5', 'epic-mobile': '#E4DDF5', fab: '#E4DDF5', gog: '#A567FF', steam: '#66C0F4', amazon: '#00C2FF',
-    /* Le theme clair (2.70.0) a demande de separer ce que l'ambre faisait
-       seul : le bouton plein, l'accent de texte, la pastille. */
-    bouton: '#FFB454', boutonSurvol: '#FFC47A', boutonTexte: '#181128',
-    pastilleFond: '#EDE9F5', pastilleTexte: '#181128',
-    ombre: 'rgba(0,0,0,.5)', ombreBulle: 'rgba(0,0,0,.4)', schema: 'dark',
+    fond: '#000000', bord: '#FFFFFF', texte: '#FFFFFF', doux: '#B8B8B8', ambre: '#E8FF00',
+    eteint: '#000000', idle: '#B8B8B8', running: '#E8FF00', ok: '#E8FF00', error: '#FF5A5A',
+    carte: '#1C1C1C', rose: '#FF5A5A', jade: '#E8FF00',
+    bouton: '#E8FF00', boutonSurvol: '#FFFFFF', boutonTexte: '#000000',
+    pastilleFond: '#FFFFFF', pastilleTexte: '#000000', ombre: '#E8FF00', schema: 'dark',
   };
-
-  /* Le theme clair (2.70.0) : les couleurs du popup en clair, pour que le
-     panneau suive le theme choisi dans l'extension -- ou celui du systeme.
-     L'icone et le bouton plein gardent leurs couleurs : ce sont la marque. */
   var CLAIR = {
-    fond: '#FBFAFE', bord: '#DCD5EC', texte: '#1B1528', doux: '#6E6488',
-    ambre: '#9E5A00', ambreClair: '#8A4E00', encre: '#181128',
-    eteint: '#CFC7E2', idle: '#6E6488', running: '#D98A00', ok: '#12805B', error: '#D62B47',
-    carte: '#F2EFF9', carteSurvol: '#E8E3F3', rose: '#D62B47', jade: '#12805B',
-    epic: '#3D3459', 'epic-mobile': '#3D3459', fab: '#3D3459', gog: '#7A32E0', steam: '#1872A6', amazon: '#00709C',
-    bouton: '#FFB454', boutonSurvol: '#FFC47A', boutonTexte: '#181128',
-    pastilleFond: '#1B1528', pastilleTexte: '#FBFAFE',
-    ombre: 'rgba(27,21,40,.18)', ombreBulle: 'rgba(27,21,40,.16)', schema: 'light',
+    fond: '#FFFFFF', bord: '#000000', texte: '#000000', doux: '#4D4D4D', ambre: '#000000',
+    eteint: '#FFFFFF', idle: '#4D4D4D', running: '#E8FF00', ok: '#000000', error: '#C21515',
+    carte: '#EDEDED', rose: '#C21515', jade: '#000000',
+    bouton: '#E8FF00', boutonSurvol: '#000000', boutonTexte: '#000000',
+    pastilleFond: '#000000', pastilleTexte: '#FFFFFF', ombre: '#000000', schema: 'light',
   };
 
   /* La palette en cours. Chaque couleur est posee a la construction : changer
      de palette, c'est reconstruire (appliquerTheme). */
   var C = SOMBRE;
+  /* Aucune police embarquee : la page n'a pas a voir les fichiers de l'extension. */
   var POLICE = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+  var MONO = 'ui-monospace,Consolas,Menlo,monospace';
 
   /* Les libelles, par nom. Ceux du worker d'abord : ils suivent la langue
      choisie dans les reglages. Sans reponse, ceux du navigateur. Les cles
@@ -133,6 +123,8 @@
     cardLeft: 'launcherCardLeft',
     cardNoEnd: 'launcherCardNoEnd',
     nothing: 'launcherNothing',
+    claimed: 'stampClaimed',
+    owned: 'stampOwned',
   };
 
   var etat = {
@@ -146,6 +138,8 @@
     /* Le jeu de la page s'il est offert, et ce qui est gratuit en ce moment
        (2.62.0) : voir watch/lookup.js, pageGame et freeNowList. */
     jeu: null,
+    /* Le meme jeu, s'il est deja a vous (2.166.0) : il se montre au lieu de se reclamer. Voir pageOwned. */
+    aMoi: null,
     /* La note Steam du jeu de la fiche (2.82.0) : { text, tone }, ou null. */
     note: null,
     libre: { total: 0, offers: [] },
@@ -545,14 +539,14 @@
     var racine = hote.attachShadow({ mode: 'closed' });
 
     var bouton = el('button', 'all:initial;position:relative;display:block;width:' + TAILLE + 'px;height:' + TAILLE
-      + 'px;border-radius:11px;cursor:pointer;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.35);'
+      + 'px;border-radius:11px;cursor:pointer;touch-action:none;box-shadow:0 0 0 2px #000,0 4px 14px rgba(0,0,0,.35);'
       + 'transition:transform .12s ease,box-shadow .12s ease');
     bouton.type = 'button';
     bouton.setAttribute('aria-haspopup', 'dialog');
     bouton.appendChild(icone());
     survol(bouton,
-      function () { bouton.style.transform = 'scale(1.06)'; bouton.style.boxShadow = '0 6px 18px rgba(0,0,0,.45)'; },
-      function () { bouton.style.transform = ''; bouton.style.boxShadow = '0 4px 14px rgba(0,0,0,.35)'; });
+      function () { bouton.style.transform = 'scale(1.06)'; bouton.style.boxShadow = '0 0 0 2px #000,0 6px 18px rgba(0,0,0,.45)'; },
+      function () { bouton.style.transform = ''; bouton.style.boxShadow = '0 0 0 2px #000,0 4px 14px rgba(0,0,0,.35)'; });
     anneauFocus(bouton, C.ambre);
 
     /* La pastille : combien la fiche a de choses a dire. */
@@ -571,9 +565,9 @@
     /* La bulle (2.62.0) : une petite carte -- la vignette du jeu ou l'icone,
        une ligne forte, une ligne douce --, plus un bandeau de texte. */
     var bulle = el('div', 'position:absolute;top:50%;transform:translateY(-50%);box-sizing:border-box;'
-      + 'width:max-content;max-width:300px;padding:8px 12px 8px 8px;border-radius:12px;cursor:pointer;'
-      + 'background:' + C.fond + ';color:' + C.texte + ';border:1px solid ' + C.bord + ';font:12.5px/1.35 ' + POLICE
-      + ';box-shadow:0 8px 24px ' + C.ombreBulle + ';display:none;align-items:center;gap:10px');
+      + 'width:max-content;max-width:300px;padding:8px 12px 8px 8px;cursor:pointer;'
+      + 'background:' + C.fond + ';color:' + C.texte + ';border:2px solid ' + C.bord + ';font:12.5px/1.35 ' + POLICE
+      + ';box-shadow:4px 4px 0 ' + C.ombre + ';display:none;align-items:center;gap:10px');
     bulle.setAttribute('role', 'status');
     bulle.addEventListener('click', function () { ouvrir(); });
 
@@ -605,8 +599,8 @@
   /** La vignette d'un jeu, ou sa premiere lettre si l'image manque ou echoue.
       `no-referrer` : le CDN d'un magasin n'apprend pas quelle page on lisait. */
   function vignette(url, titre, l, h) {
-    var boite = el('span', 'flex:none;position:relative;display:block;width:' + l + 'px;height:' + h
-      + 'px;border-radius:7px;overflow:hidden;background:' + C.carteSurvol);
+    var boite = el('span', 'flex:none;position:relative;display:block;width:' + (l ? l + 'px' : '100%') + ';height:' + h
+      + 'px;overflow:hidden;background:' + C.carte);
     boite.appendChild(el('span', 'position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;'
       + 'justify-content:center;color:' + C.doux + ';font:600 ' + Math.round(h * 0.42) + 'px/1 ' + POLICE,
     String(titre || '?').trim().charAt(0).toUpperCase()));
@@ -614,47 +608,66 @@
       var img = document.createElement('img');
       img.alt = '';
       img.referrerPolicy = 'no-referrer';
-      img.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block';
+      img.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:' + (l ? 'cover' : 'contain') + ';display:block';
       img.addEventListener('error', function () { img.remove(); });
+      /* En grand, l'image est entiere -- son titre se lit --, et elle-meme, floutee, remplit les bords. */
+      if (!l) {
+        var flou = img.cloneNode ? img.cloneNode(false) : null;
+        if (flou) {
+          flou.style.objectFit = 'cover';
+          flou.style.filter = 'blur(14px) brightness(.55)';
+          flou.style.transform = 'scale(1.15)';
+          flou.addEventListener('error', function () { flou.remove(); });
+          flou.src = url;
+          boite.appendChild(flou);
+        }
+      }
       img.src = url;
       boite.appendChild(img);
     }
     return boite;
   }
 
-  /** Le magasin, en petites capitales de sa couleur. */
+  /** Le magasin, en petites capitales. */
   function etiquette(offre) {
-    return el('span', 'flex:none;font:600 9.5px/1.3 ' + POLICE + ';letter-spacing:.1em;text-transform:uppercase;color:'
-      + (C[offre.store] || C.doux), offre.storeLabel || offre.store);
+    return el('span', 'flex:none;font:700 10px/1.3 ' + MONO + ';text-transform:uppercase;color:' + C.doux, offre.storeLabel || offre.store);
+  }
+
+  /** Le tampon du popup (2.166.0) : jaune, bord noir, penche. A cheval sur le bas de l'image, pour ne pas cacher le titre du jeu. */
+  function tampon(texte, petit) {
+    return el('span', (petit ? 'flex:none;' : 'position:absolute;right:10px;top:-19px;transform:rotate(-4deg);')
+      + 'box-sizing:border-box;padding:' + (petit ? '2px 6px' : '4px 10px') + ';background:' + C.bouton + ';color:' + C.boutonTexte
+      + ';border:' + (petit ? 1 : 3) + 'px solid #000;font:900 ' + (petit ? 10 : 15) + 'px/1.2 ' + POLICE
+      + ';text-transform:uppercase;white-space:nowrap', texte);
   }
 
   /** « DLC », dans une pastille : un DLC se lit comme tel. */
   function pastilleDlc() {
-    return el('span', 'flex:none;font:600 8.5px/1.3 ' + POLICE + ';letter-spacing:.08em;padding:1px 5px;border-radius:4px;'
+    return el('span', 'flex:none;font:700 9px/1.3 ' + MONO + ';padding:1px 5px;'
       + 'border:1px solid ' + C.bord + ';color:' + C.doux, libelle('dlc') || 'DLC');
   }
 
   /** Le temps qui reste, colore comme les anneaux du popup. */
   function temps(texte, urgence) {
-    var teinte = urgence === 'hot' ? C.rose : urgence === 'warm' || urgence === 'unknown' ? C.ambre : C.doux;
-    return el('span', 'flex:none;font:600 11px/1.2 ' + POLICE + ';padding:3px 7px;border-radius:999px;white-space:nowrap;'
-      + 'color:' + teinte + ';background:' + teinte + '1f;border:1px ' + (urgence === 'unknown' ? 'dashed ' : 'solid ')
-      + teinte + '55', texte);
+    var plein = urgence === 'hot';
+    return el('span', 'flex:none;font:700 11px/1.2 ' + MONO + ';padding:3px 7px;white-space:nowrap;color:'
+      + (plein ? C.boutonTexte : C.texte) + ';background:' + (plein ? C.bouton : 'transparent') + ';border:1px '
+      + (urgence === 'unknown' ? 'dashed ' : 'solid ') + (urgence === 'calm' ? C.doux : C.bord), texte);
   }
 
   /** Un titre de section : petites capitales, et un compte a droite. */
   function titreSection(texte, compte) {
     var t = el('div', 'display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px;'
-      + 'font:600 10px/1.2 ' + POLICE + ';letter-spacing:.14em;text-transform:uppercase;color:' + C.doux);
+      + 'font:700 11px/1.2 ' + MONO + ';text-transform:uppercase;color:' + C.doux);
     t.appendChild(el('span', '', texte));
-    if (compte) t.appendChild(el('span', 'color:' + C.ambre + ';letter-spacing:0', String(compte)));
+    if (compte) t.appendChild(el('span', 'color:' + C.ambre + '', String(compte)));
     return t;
   }
 
   /** Un bouton rond a icone, pour l'en-tete. */
   function boutonIcone(dessin, action) {
     var b = el('button', 'all:initial;display:flex;align-items:center;justify-content:center;width:26px;height:26px;'
-      + 'border-radius:8px;cursor:pointer;color:' + C.doux);
+      + 'cursor:pointer;color:' + C.doux);
     b.type = 'button';
     b.appendChild(dessin);
     b.addEventListener('click', action);
@@ -685,18 +698,18 @@
   }
 
   function construirePanneau() {
-    var boite = el('div', 'position:absolute;box-sizing:border-box;width:340px;border-radius:14px;background:' + C.fond
-      + ';color:' + C.texte + ';border:1px solid ' + C.bord + ';font:13px/1.45 ' + POLICE
-      + ';box-shadow:0 14px 40px ' + C.ombre + ';overflow-y:auto;overflow-x:hidden;color-scheme:' + C.schema + ';text-align:left;display:none');
+    var boite = el('div', 'position:absolute;box-sizing:border-box;width:340px;background:' + C.fond
+      + ';color:' + C.texte + ';border:2px solid ' + C.bord + ';font:13px/1.45 ' + POLICE
+      + ';box-shadow:5px 5px 0 ' + C.ombre + ';overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:' + C.bord + ' ' + C.fond + ';color-scheme:' + C.schema + ';text-align:left;display:none');
     boite.setAttribute('role', 'dialog');
     boite.setAttribute('aria-label', 'ClaimMyGames');
 
     /* L'en-tete : l'icone, le nom, le tableau de bord et la fermeture. */
     var tete = el('div', 'position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 12px;'
-      + 'background:' + C.fond + ';border-bottom:1px solid ' + C.bord);
+      + 'background:' + C.fond + ';border-bottom:2px solid ' + C.bord);
     tete.appendChild(miniIcone(22));
-    tete.appendChild(el('span', 'flex:1;min-width:0;font:700 12px/1 ' + POLICE + ';letter-spacing:.09em;text-transform:uppercase',
-      'Free Games'));
+    tete.appendChild(el('span', 'flex:1;min-width:0;font:900 14px/1 ' + POLICE,
+      'ClaimMyGames'));
     var grand = boutonIcone(trait('M9.5 2.5h4v4M13.5 2.5 8.5 7.5M6.5 13.5h-4v-4M2.5 13.5l5-5'), ouvrirTableau);
     var fermerBtn = boutonIcone(trait('M4 4l8 8M12 4l-8 8'), function () { fermer(); ui.bouton.focus(); });
     tete.appendChild(grand);
@@ -709,8 +722,7 @@
     /* 1. Sur cette page : le jeu en carte, puis les autres faits. */
     var page = el('div', 'display:none');
     var pageTitre = el('div', '');
-    var carte = el('div', 'display:none;gap:10px;padding:10px;border-radius:11px;background:' + C.carte
-      + ';border:1px solid ' + C.bord + ';margin-bottom:8px');
+    var carte = el('div', 'display:none;flex-direction:column;border:2px solid ' + C.bord + ';margin-bottom:10px');
     var faits = el('div', 'display:none');
     page.appendChild(pageTitre);
     page.appendChild(carte);
@@ -724,14 +736,15 @@
     var statutTexte = el('span', 'min-width:0;overflow-wrap:anywhere');
     statut.appendChild(statutPoint);
     statut.appendChild(statutTexte);
-    var reclamer = el('button', 'all:initial;display:block;box-sizing:border-box;width:100%;padding:9px 12px;'
-      + 'border-radius:10px;background:' + C.bouton + ';color:' + C.boutonTexte + ';font:700 13px/1.2 ' + POLICE
+    var reclamer = el('button', 'all:initial;display:block;box-sizing:border-box;width:100%;padding:10px 12px;'
+      + 'border:2px solid ' + C.bord + ';background:' + C.bouton + ';color:' + C.boutonTexte + ';font:900 13px/1.2 ' + POLICE
       + ';text-align:center;cursor:pointer');
     reclamer.type = 'button';
     reclamer.addEventListener('click', function () {
       if (etat.moteur) etat.moteur.claim();
     });
-    survol(reclamer, function () { reclamer.style.background = C.boutonSurvol; }, function () { reclamer.style.background = C.bouton; });
+    survol(reclamer, function () { reclamer.style.background = C.boutonSurvol; reclamer.style.color = C.boutonSurvol === '#000000' ? '#FFFFFF' : C.boutonTexte; },
+      function () { reclamer.style.background = C.bouton; reclamer.style.color = C.boutonTexte; });
 
     var auto = el('button', 'all:initial;display:flex;align-items:center;justify-content:space-between;gap:10px;'
       + 'box-sizing:border-box;width:100%;margin-top:10px;padding:2px 0;color:' + C.texte + ';font:13px/1.35 ' + POLICE
@@ -739,9 +752,9 @@
     auto.type = 'button';
     auto.setAttribute('role', 'switch');
     var autoTexte = el('span', 'min-width:0');
-    var rail = el('span', 'flex:none;position:relative;width:32px;height:18px;border-radius:9px;transition:background .15s');
-    var curseur = el('span', 'position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;'
-      + 'background:#fff;transition:transform .15s');
+    var rail = el('span', 'flex:none;position:relative;box-sizing:border-box;width:36px;height:20px;border:2px solid ' + C.bord + ';transition:background .15s');
+    var curseur = el('span', 'position:absolute;top:0;left:0;width:16px;height:16px;'
+      + 'background:' + C.bord + ';transition:transform .15s, background .15s');
     rail.appendChild(curseur);
     auto.appendChild(autoTexte);
     auto.appendChild(rail);
@@ -796,7 +809,7 @@
       || /^store\.steampowered\.com$/.test(h) || /^luna\.amazon\./.test(h) || /^gaming\.amazon\.com$/.test(h);
   }
 
-  function visible() { return !!etat.moteur || etat.lignes.length > 0 || surUnMagasin(); }
+  function visible() { return !!etat.moteur || !!etat.aMoi || etat.lignes.length > 0 || surUnMagasin(); }
 
   function mettreAJour() {
     if (!visible()) { if (hote) detruire(); return; }
@@ -810,9 +823,13 @@
 
     var n = etat.lignes.length;
     var avait = ui.pastille.style.display === 'block';
-    ui.pastille.textContent = n ? String(n) : '';
-    ui.pastille.style.display = n ? 'block' : 'none';
-    if (n && !avait) eclore(ui.pastille, 450);
+    /* Un jeu deja a vous ici : une coche, sans rien ouvrir. Sinon, le nombre de choses a dire. */
+    var pris = !!(etat.aMoi && etat.aMoi.here);
+    ui.pastille.textContent = pris ? '✓' : n ? String(n) : '';
+    ui.pastille.style.display = pris || n ? 'block' : 'none';
+    ui.pastille.style.background = pris ? C.bouton : C.pastilleFond;
+    ui.pastille.style.color = pris ? C.boutonTexte : C.pastilleTexte;
+    if ((pris || n) && !avait) eclore(ui.pastille, 450);
 
     var actif = etat.moteur && etat.statut !== 'idle';
     ui.point.style.display = actif ? 'block' : 'none';
@@ -858,25 +875,31 @@
 
     /* 1. Sur cette page. */
     var jeu = etat.jeu;
+    var aMoi = etat.aMoi;
+    var montre = aMoi || jeu;
     vider(p.carte);
-    p.carte.style.display = jeu ? 'flex' : 'none';
-    if (jeu) {
-      p.carte.appendChild(vignette(jeu.image, jeu.title, 104, 58));
-      var info = el('div', 'min-width:0;flex:1;display:flex;flex-direction:column;gap:5px');
-      info.appendChild(el('div', 'font:700 13.5px/1.3 ' + POLICE + ';overflow:hidden;display:-webkit-box;'
-        + '-webkit-line-clamp:2;-webkit-box-orient:vertical', jeu.title));
+    p.carte.style.display = montre ? 'flex' : 'none';
+    if (montre) {
+      var image = vignette(montre.image, montre.title, 0, montre.image ? 150 : 96);
+      p.carte.appendChild(image);
+      var info = el('div', 'position:relative;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:' + (aMoi ? 20 : 10) + 'px 10px 10px;border-top:2px solid ' + C.bord);
+      if (aMoi) info.appendChild(tampon(libelle(aMoi.taken ? 'claimed' : 'owned')));
+      info.appendChild(el('div', 'font:900 15px/1.25 ' + POLICE + ';overflow-wrap:anywhere', montre.title));
+      if (aMoi) {
+        info.appendChild(el('div', 'font:700 12.5px/1.35 ' + POLICE + ';overflow-wrap:anywhere', aMoi.line));
+        if (aMoi.account) info.appendChild(el('div', 'font:12px/1.35 ' + MONO + ';color:' + C.doux + ';overflow-wrap:anywhere', aMoi.account));
+      }
       var meta = el('div', 'display:flex;align-items:center;gap:6px;flex-wrap:wrap');
-      meta.appendChild(etiquette(jeu));
-      if (jeu.dlc) meta.appendChild(pastilleDlc());
+      meta.appendChild(etiquette(montre));
+      if (montre.dlc) meta.appendChild(pastilleDlc());
       info.appendChild(meta);
-      var statutJeu = el('div', 'display:flex');
-      var pilule = temps(ligneGratuit(jeu, true), jeu.urgency);
-      // Jamais hors de la carte : la pastille passe a la ligne plutot.
-      pilule.style.flex = '0 1 auto';
-      pilule.style.whiteSpace = 'normal';
-      pilule.style.borderRadius = '9px';
-      statutJeu.appendChild(pilule);
-      info.appendChild(statutJeu);
+      if (!aMoi) {
+        var pilule = temps(ligneGratuit(jeu, true), jeu.urgency);
+        // Jamais hors de la carte : la pastille passe a la ligne plutot.
+        pilule.style.flex = '0 1 auto';
+        pilule.style.whiteSpace = 'normal';
+        info.appendChild(pilule);
+      }
       p.carte.appendChild(info);
     }
 
@@ -889,8 +912,7 @@
       var teinte = NOTE_TEINTES[etat.note.tone] || 'doux';
       var ligneNote = el('div', 'display:flex;align-items:flex-start;gap:8px');
       ligneNote.appendChild(el('span', 'flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;display:flex;'
-        + 'align-items:center;justify-content:center;font:700 10px/1 ' + POLICE + ';color:' + C[teinte] + ';background:'
-        + C[teinte] + '22', '★'));
+        + 'align-items:center;justify-content:center;font:700 14px/1 ' + POLICE + ';color:' + C[teinte], '★'));
       ligneNote.appendChild(el('span', 'min-width:0;overflow-wrap:anywhere;font-size:12.5px', etat.note.text));
       p.faits.appendChild(ligneNote);
     }
@@ -901,16 +923,15 @@
       var signe = SIGNES[genre] || ['•', 'doux'];
       var ligne = el('div', 'display:flex;align-items:flex-start;gap:8px' + (montres || avecNote ? ';margin-top:6px' : ''));
       ligne.appendChild(el('span', 'flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;display:flex;'
-        + 'align-items:center;justify-content:center;font:700 10px/1 ' + POLICE + ';color:' + C[signe[1]] + ';background:'
-        + C[signe[1]] + '22', signe[0]));
+        + 'align-items:center;justify-content:center;font:700 14px/1 ' + POLICE + ';color:' + C[signe[1]], signe[0]));
       ligne.appendChild(el('span', 'min-width:0;overflow-wrap:anywhere;font-size:12.5px', etat.lignes[i]));
       p.faits.appendChild(ligne);
       montres++;
     }
     p.faits.style.display = montres || avecNote ? 'block' : 'none';
     vider(p.pageTitre);
-    if (jeu || montres || avecNote) p.pageTitre.appendChild(titreSection(libelle('thisPage') || ''));
-    p.page.style.display = jeu || montres || avecNote ? 'block' : 'none';
+    if (montre || montres || avecNote) p.pageTitre.appendChild(titreSection(libelle('thisPage') || ''));
+    p.page.style.display = montre || montres || avecNote ? 'block' : 'none';
 
     /* 2. Le moteur, sauf au repos : « pret » n'apprend rien. */
     var dire = etat.moteur && etat.statut !== 'idle' && etat.message;
@@ -919,6 +940,8 @@
     p.statutTexte.textContent = dire ? composer(etat.message) : '';
     p.actions.style.display = etat.moteur ? 'block' : 'none';
     p.reclamer.textContent = libelle('claim') || 'Claim';
+    /* Deja a vous ici : il n'y a rien a reclamer sur cette fiche. */
+    p.reclamer.style.display = aMoi && aMoi.here ? 'none' : 'block';
 
     var a = etat.moteur && etat.moteur.auto;
     p.auto.style.display = a ? 'flex' : 'none';
@@ -926,21 +949,22 @@
       var on = !!a.get();
       p.autoTexte.textContent = libelle(a.kind === 'luna' ? 'autoLuna' : 'autoEpic');
       p.auto.setAttribute('aria-checked', on ? 'true' : 'false');
-      p.rail.style.background = on ? C.ok : C.eteint;
-      p.curseur.style.transform = on ? 'translateX(14px)' : '';
+      p.rail.style.background = on ? C.bouton : C.eteint;
+      p.curseur.style.background = on ? '#000000' : C.bord;
+      p.curseur.style.transform = on ? 'translateX(16px)' : '';
     }
 
     /* 3. Gratuit en ce moment, sans le jeu de la page -- la carte le montre. */
     vider(p.liste);
     var offres = (etat.libre.offers || []).filter(function (o) {
-      return !(jeu && o.title === jeu.title && o.store === jeu.store);
+      return !(montre && o.title === montre.title && o.store === montre.store);
     });
     p.liste.style.display = offres.length ? 'block' : 'none';
     if (offres.length) {
       p.liste.appendChild(titreSection(libelle('freeNow') || '', etat.libre.total));
       for (var j = 0; j < offres.length; j++) p.liste.appendChild(rangee(offres[j]));
       var tout = el('button', 'all:initial;display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:7px 12px;'
-        + 'border-radius:999px;border:1px solid ' + C.bord + ';color:' + C.texte + ';font:600 12px/1.2 ' + POLICE
+        + 'border:2px solid ' + C.bord + ';color:' + C.texte + ';font:700 12px/1.2 ' + POLICE
         + ';text-align:center;cursor:pointer', libelle('seeAll') || 'See all');
       tout.type = 'button';
       tout.addEventListener('click', ouvrirTableau);
@@ -950,7 +974,7 @@
       p.liste.appendChild(tout);
     }
 
-    var rien = !jeu && !montres && !etat.moteur && !offres.length;
+    var rien = !montre && !montres && !etat.moteur && !offres.length;
     p.vide.style.display = rien ? 'block' : 'none';
     p.vide.textContent = rien ? (libelle('nothing') || 'No free games right now.') : '';
   }
@@ -958,7 +982,7 @@
   /** Une offre de la liste : un lien vers sa fiche, dans un nouvel onglet. */
   function rangee(o) {
     var r = el(o.url ? 'a' : 'div', 'all:initial;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;'
-      + 'padding:6px;margin:0 -6px;border-radius:9px;color:' + C.texte + ';font:13px/1.3 ' + POLICE + ';cursor:'
+      + 'padding:6px;margin:0 -6px;color:' + C.texte + ';font:13px/1.3 ' + POLICE + ';cursor:'
       + (o.url ? 'pointer' : 'default') + ';text-decoration:none');
     if (o.url) {
       r.href = o.url;
@@ -975,7 +999,7 @@
     if (o.dlc) meta.appendChild(pastilleDlc());
     corps.appendChild(meta);
     r.appendChild(corps);
-    r.appendChild(temps(o.left, o.urgency));
+    r.appendChild(o.owned ? tampon(libelle('owned'), true) : temps(o.left, o.urgency));
     return r;
   }
 
@@ -1155,6 +1179,11 @@
       etat.message = message || '';
       mettreAJour();
       if (etat.moteur && (etat.statut === 'ok' || etat.statut === 'error')) montrerBulle(composer(etat.message), etat.statut);
+      /* Une prise vient de finir ici : la fiche se relit, et le jeu passe a « Recupere ». */
+      if (etat.statut === 'ok') {
+        var page = pageCourante;
+        setTimeout(function () { if (page === pageCourante) ask(); }, RELECTURE_MS + 500);
+      }
     },
   };
 
@@ -1217,6 +1246,22 @@
       image: https(o.image),
       url: https(o.url),
       dlc: o.dlc === true,
+      owned: o.owned === true,
+    };
+  }
+
+  /** Le jeu deja a vous, relu champ par champ lui aussi. */
+  function possessionSure(o) {
+    if (!o || typeof o.title !== 'string' || !o.title || typeof o.line !== 'string' || !o.line) return null;
+    return {
+      title: o.title.slice(0, 140),
+      store: typeof o.store === 'string' ? o.store.slice(0, 30) : '',
+      storeLabel: typeof o.storeLabel === 'string' ? o.storeLabel.slice(0, 60) : '',
+      here: o.here === true,
+      taken: o.taken === true,
+      line: o.line.slice(0, 160),
+      account: typeof o.account === 'string' ? o.account.slice(0, 80) : '',
+      image: https(o.image),
     };
   }
 
@@ -1269,7 +1314,8 @@
           /* Le jeu de la page et la liste (2.62.0). Ce sont les donnees de
              l'extension, mais elles traversent une page tierce : chaque champ
              est relu, et une adresse qui n'est pas https ne sert pas. */
-          etat.jeu = offreSure(reponse.game);
+          etat.aMoi = possessionSure(reponse.owned);
+          etat.jeu = etat.aMoi ? null : offreSure(reponse.game);
           /* La note Steam de la fiche (2.82.0) : une phrase et un ton, relus. */
           var note = reponse.rating || null;
           etat.note = note && typeof note.text === 'string' && note.text && /^(good|mixed|bad)$/.test(note.tone)
@@ -1282,9 +1328,10 @@
           /* La premiere fois qu'une fiche a quelque chose a dire, on le dit
              une fois, brievement ; ensuite la pastille suffit. Un jeu offert
              se dit avec sa vignette et le temps qui reste. */
-          if (etat.lignes.length && !etat.bulleFaits) {
+          if ((etat.aMoi || etat.lignes.length) && !etat.bulleFaits) {
             etat.bulleFaits = true;
-            if (etat.jeu) montrerBulle(ligneGratuit(etat.jeu), 'ambre', etat.jeu.title, etat.jeu);
+            if (etat.aMoi) montrerBulle(etat.aMoi.line, 'ok', etat.aMoi.title, etat.aMoi);
+            else if (etat.jeu) montrerBulle(ligneGratuit(etat.jeu), 'ambre', etat.jeu.title, etat.jeu);
             else montrerBulle(etat.lignes[0], 'ambre');
           }
         },
@@ -1381,6 +1428,7 @@
     clearTimeout(minuterieTitre);
 
     etat.jeu = null;
+    etat.aMoi = null;
     etat.lignes = [];
     etat.faits = [];
     etat.magasinsFaits = [];

@@ -682,7 +682,7 @@ test('les libelles du lanceur : memes cles des deux cotes, presentes dans chaque
     autoEpic: '<epicAutoLabel>', autoLuna: '<lunaAutoLabel>',
     dashboard: '<dashboardOpen>', thisPage: '<launcherThisPage>', freeNow: '<launcherFreeNow>',
     seeAll: '<launcherSeeAll>', dlc: '<tagDlc>', freeLeft: '<launcherFreeLeft>', freeNoEnd: '<launcherFreeNoEnd>',
-    cardLeft: '<launcherCardLeft>', cardNoEnd: '<launcherCardNoEnd>', nothing: '<launcherNothing>',
+    cardLeft: '<launcherCardLeft>', cardNoEnd: '<launcherCardNoEnd>', nothing: '<launcherNothing>', claimed: '<stampClaimed>', owned: '<stampOwned>',
   });
 });
 
@@ -828,6 +828,61 @@ test('gratuit en ce moment : des liens vers les fiches, sans le jeu de la page n
   assert.equal(rangees[1].childNodes[0].childNodes.some((n) => n.tagName === 'IMG'), false);
 });
 
+/* ------------------------------------------------------------ un jeu deja a vous (2.166.0) */
+
+const PRIS = {
+  title: 'Mindcop', store: 'epic', storeLabel: 'Epic Games Store', here: true, taken: true, line: 'Recupere le 24 dec.',
+  account: 'compte : Kira', image: 'https://cdn1.epicgames.com/m.jpg',
+};
+const FICHE_PRISE = (owned) => ({
+  hostname: 'store.epicgames.com', pathname: '/p/mindcop', h1: 'Mindcop',
+  reponse: {
+    facts: [], lines: [], owned, game: { ...JEU, title: 'Mindcop', store: 'epic' }, free: LIBRE,
+    labels: { claimed: 'Recupere', owned: 'Deja a vous', claim: 'Tout recuperer' },
+  },
+});
+
+test('deja recupere ici : la carte le montre, et plus rien ne propose de le reclamer', () => {
+  const p = charger(FICHE_PRISE(PRIS));
+  p.api.engine(moteur().spec);
+  p.jouerJusqua(700);
+  const { bouton, bulle, pastille } = p.parts();
+  assert.equal(pastille.textContent, '✓', 'la coche se lit sans rien ouvrir');
+  assert.match(bulle.textContent, /MindcopRecupere le 24 dec\./);
+  bouton.fire('click');
+  const { carte, reclamer, auto, liste } = p.parts();
+  assert.match(carte.textContent, /Recupere.*Mindcop.*Recupere le 24 dec\..*compte : Kira.*Epic Games Store/);
+  assert.doesNotMatch(carte.textContent, /6 h 04/, 'aucun compte a rebours sur un jeu a vous');
+  assert.ok(carte.childNodes[0].childNodes.some((n) => n.tagName === 'IMG' && n.src === PRIS.image && n.referrerPolicy === 'no-referrer'));
+  assert.equal(reclamer.style.display, 'none');
+  assert.equal(auto.style.display, 'flex', 'la bascule automatique reste');
+  assert.doesNotMatch(liste.textContent, /Mindcop/, 'ni repete dans la liste');
+});
+
+test('a vous ailleurs seulement, ou vu sans avoir ete pris : le bouton reste, le tampon ne ment pas', () => {
+  const p = charger(FICHE_PRISE({ ...PRIS, here: false, taken: false, store: 'gog', storeLabel: 'GOG', line: 'A vous sur GOG.', account: '' }));
+  p.api.engine(moteur().spec);
+  p.parts().bouton.fire('click');
+  assert.match(p.parts().carte.textContent, /Deja a vous/);
+  assert.equal(p.parts().reclamer.style.display, 'block');
+  assert.notEqual(p.parts().pastille.textContent, '✓');
+});
+
+test('une fiche quittee emporte sa carte ; une possession mal formee ne s\'affiche pas', () => {
+  const p = charger(FICHE_PRISE(PRIS));
+  p.naviguer('/p/autre', null);
+  p.evenement('popstate');
+  assert.equal(p.parts().carte.style.display, 'none');
+  const faux = charger(FICHE_PRISE({ ...PRIS, line: 7 }));
+  assert.match(faux.parts().carte.textContent, /launcherCardLeft/, 'l\'offre reprend la carte');
+});
+
+test('dans la liste, un jeu deja a vous porte le tampon, pas un compte a rebours', () => {
+  const p = charger({ ...FICHE_DLC, reponse: { ...FICHE_DLC.reponse, labels: { owned: 'Deja a vous' }, free: { total: 1, offers: [{ ...LIBRE.offers[1], owned: true }] } } });
+  p.parts().bouton.fire('click');
+  assert.match(p.parts().liste.textContent, /MindcopEpic Games StoreDeja a vous/);
+});
+
 test('« Tout voir » et l\'icone en grand demandent le tableau de bord au worker, puis ferment', () => {
   const p = charger(FICHE_DLC);
   p.parts().bouton.fire('click');
@@ -861,13 +916,13 @@ const fondDe = (p) => p.parts().panneau.style.background;
 
 test('le panneau suit le theme choisi dans le popup, sinon celui du systeme', () => {
   const sombre = charger({ hostname: 'store.steampowered.com', pathname: '/', reponse: null });
-  assert.equal(fondDe(sombre), '#14101F', 'par defaut, systeme sombre : sombre');
+  assert.equal(fondDe(sombre), '#000000', 'par defaut, systeme sombre : sombre');
   const systemeClair = charger({ hostname: 'store.steampowered.com', pathname: '/', reponse: null, clair: true });
-  assert.equal(fondDe(systemeClair), '#FBFAFE');
+  assert.equal(fondDe(systemeClair), '#FFFFFF');
   const choisi = charger({ hostname: 'store.steampowered.com', pathname: '/', reponse: null, ui: { theme: 'light' } });
-  assert.equal(fondDe(choisi), '#FBFAFE');
+  assert.equal(fondDe(choisi), '#FFFFFF');
   const texte = charger({ hostname: 'store.steampowered.com', pathname: '/', reponse: null, ui: JSON.stringify({ theme: 'dark' }), clair: true });
-  assert.equal(fondDe(texte), '#14101F', 'le reglage bat le systeme, meme ecrit en texte');
+  assert.equal(fondDe(texte), '#000000', 'le reglage bat le systeme, meme ecrit en texte');
 });
 
 test('changer de theme dans le popup redessine le lanceur, ouvert ou non', () => {
@@ -875,13 +930,13 @@ test('changer de theme dans le popup redessine le lanceur, ouvert ou non', () =>
   p.parts().bouton.fire('click');
   assert.equal(p.parts().panneau.style.display !== 'none', true);
   p.changerUi({ theme: 'light' });
-  assert.equal(fondDe(p), '#FBFAFE');
+  assert.equal(fondDe(p), '#FFFFFF');
   assert.notEqual(p.parts().panneau.style.display, 'none', 'reste ouvert');
-  assert.equal(p.parts().pastille.style.background, '#1B1528', 'la pastille s\'inverse, sinon elle disparait');
+  assert.equal(p.parts().pastille.style.background, '#000000', 'la pastille s\'inverse, sinon elle disparait');
   p.changerUi({ theme: 'dark' });
-  assert.equal(fondDe(p), '#14101F');
+  assert.equal(fondDe(p), '#000000');
   p.changerUi({ density: 'compact' });
-  assert.equal(fondDe(p), '#14101F', 'un autre reglage ne touche a rien');
+  assert.equal(fondDe(p), '#000000', 'un autre reglage ne touche a rien');
 });
 
 test('les deux palettes ont les memes couleurs, et le clair se lit', () => {
@@ -898,7 +953,7 @@ test('les deux palettes ont les memes couleurs, et le clair se lit', () => {
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
   const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
-  for (const cle of ['texte', 'doux', 'ambre', 'rose', 'jade', 'epic', 'gog', 'steam', 'amazon']) {
+  for (const cle of ['texte', 'doux', 'ambre', 'rose', 'jade', 'error']) {
     assert.ok(contraste(clair[cle], clair.fond) >= 4.5, `${cle} sur le fond clair : ${contraste(clair[cle], clair.fond).toFixed(2)}`);
   }
   assert.ok(contraste(clair.pastilleTexte, clair.pastilleFond) >= 4.5);

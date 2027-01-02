@@ -28,6 +28,7 @@ import {
 import {
   describeStep, isSteamAgeCheckUrl, isSteamLoginUrl, steamAppUrl, steamPageStep,
 } from './steam-claim.js';
+import { describeIndiegala, indiegalaPageStep, indiegalaSlug } from './indiegala.js';
 
 /** Le dernier essai, lu par le popup. Espace de la veille. */
 export const KEY_DRY_RUN = 'veille:essai-a-blanc';
@@ -105,7 +106,7 @@ export function pickTestOffer(catalog, store, now) {
     .filter((o) => !isExpired(o, now) && !(typeof o.start === 'number' && o.start > now))
     .filter((o) => (store === STORES.STEAM
       ? /^\d+$/.test(String(o.storeId || '')) && /^\d+$/.test(String(o.packageId || ''))
-      : Boolean(o.url || o.resolveUrl)));
+      : store === STORES.INDIEGALA ? Boolean(indiegalaSlug(o.url)) : Boolean(o.url || o.resolveUrl)));
   const fin = (o) => (typeof o.end === 'number' ? o.end : Infinity);
   candidats.sort((a, b) => (Number(a.state === STATES.RESOLVED) - Number(b.state === STATES.RESOLVED)) || fin(a) - fin(b));
   return candidats[0] || null;
@@ -121,6 +122,14 @@ export function fromSteamStep(step) {
     return { status: DRY.REFUSED, details: describeStep(step) };
   }
   return { status: DRY.NO_BUTTON, visible: Array.isArray(step.labels) ? step.labels : [], details: describeStep(step) };
+}
+
+/** La fiche IndieGala, lue a blanc. « Deja a vous » n'a pas ete vu sur une vraie fiche : sans bouton, on montre la zone. */
+export function fromIndiegalaStep(step) {
+  if (!step) return { status: DRY.ERROR, reason: DRY_ERRORS.NO_ANSWER, details: 'aucune reponse de la page' };
+  if (step.reason === 'bouton-present') return { status: DRY.READY, label: 'Add to library', details: null };
+  if (step.reason === 'non-connecte') return { status: DRY.LOGIN };
+  return { status: DRY.NO_BUTTON, visible: [String(step.seen || '').slice(0, 200)].filter(Boolean), details: describeIndiegala(step) };
 }
 
 /** La reponse du moteur, bornee : elle vient d'une page, elle en garde la forme. */
@@ -180,6 +189,13 @@ export async function inspectOffer(offer, {
         target: { tabId }, func: steamPageStep, args: [String(offer.packageId), true],
       });
       return fromSteamStep(injection ? injection.result : null);
+    }
+
+    if (offer.store === STORES.INDIEGALA) {
+      const [injection] = await chrome.scripting.executeScript({
+        target: { tabId }, world: 'MAIN', func: indiegalaPageStep, args: [true, 0],
+      });
+      return fromIndiegalaStep(injection ? injection.result : null);
     }
 
     /* Une offre de l'agregateur n'a qu'une redirection : l'onglet la suit, et

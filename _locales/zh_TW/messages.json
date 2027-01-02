@@ -3640,5 +3640,14 @@
   },
   "gotAccount": {
     "message": "帳戶：$1"
+  },
+  "indiegalaAutoLabel": {
+    "message": "IndieGala 也自動領取"
+  },
+  "indiegalaAutoHint": {
+    "message": "預設關閉：IndieGala 的協議禁止這樣做"
+  },
+  "indiegalaAutoWarn": {
+    "message": "IndieGala 使用者協議禁止與其服務互動的自動化軟體、機器人和指令碼。IndieGala 可能會限制帳號。風險由您自行承擔。"
   }
 }

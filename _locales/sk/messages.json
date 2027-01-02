@@ -3640,5 +3640,14 @@
   },
   "gotAccount": {
     "message": "účet: $1"
+  },
+  "indiegalaAutoLabel": {
+    "message": "Aj IndieGala"
+  },
+  "indiegalaAutoHint": {
+    "message": "Predvolene vypnuté: podmienky IndieGala to zakazujú"
+  },
+  "indiegalaAutoWarn": {
+    "message": "Podmienky IndieGala zakazujú automatizačný softvér, boty a skripty, ktoré pôsobia na jeho služby. IndieGala môže účet obmedziť. Riziko je na vás."
   }
 }

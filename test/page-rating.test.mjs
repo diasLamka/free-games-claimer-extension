@@ -32,7 +32,7 @@ test('le panneau relit la note, et ne la compte pas', () => {
   assert.match(LANCEUR, /var NOTE_TEINTES = \{ good: 'jade', mixed: 'ambre', bad: 'rose' \};/);
   // La pastille et la bulle lisent etat.lignes : la note n'y est jamais poussee.
   assert.doesNotMatch(LANCEUR, /etat\.lignes\.push\([^)]*note/);
-  assert.match(LANCEUR, /p\.page\.style\.display = jeu \|\| montres \|\| avecNote \? 'block' : 'none';/);
+  assert.match(LANCEUR, /p\.page\.style\.display = montre \|\| montres \|\| avecNote \? 'block' : 'none';/);
   // Au DOM, par textContent : aucun innerHTML dans le lanceur.
   assert.doesNotMatch(LANCEUR.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''), /innerHTML/);
 });

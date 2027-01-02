@@ -206,7 +206,7 @@ test('les phrases de la surcouche viennent de la table, avec les noms de magasin
 
 /* ------------------------------------------------------------ le panneau de la page (2.62.0) */
 
-import { delayText, urgency, freeNowList, pageGame, launcherOffer } from '../watch/lookup.js';
+import { delayText, urgency, freeNowList, pageGame, launcherOffer, pageOwned, factsBeside } from '../watch/lookup.js';
 
 const tt = (k, ...a) => `${k}(${a.join(',')})`;
 const MAINTENANT = Date.parse('2026-09-24T08:00:00Z');
@@ -279,4 +279,34 @@ test('les modeles du lanceur gardent leurs trous : il les remplit lui-meme', asy
     assert.equal(l.freeNoEnd, 'Gratuit sur $1 · fin inconnue');
     assert.equal(l.seeAll, 'Tout voir');
   } finally { setLocale(null); }
+});
+
+/* ------------------------------------------------------------ un jeu deja a vous (2.166.0) */
+
+const aVous = (x) => pageOwned({ title: 'Mindcop', store: 'epic', normalise: normaliseTitle, t: tt, dateText: (ts) => `J${ts}`, ...x });
+const prise = (reason) => ({ 'Epic Games': { 'slug:mindcop': { status: 'claimed', reason, title: 'Mindcop', ts: 5 } } });
+
+test('une prise se dit avec sa date et son compte ; un jeu seulement vu, jamais comme une prise', () => {
+  const pris = aVous({ histories: prise('CLAIMED'), accountOf: () => 'Kira', coverOf: () => 'https://x.test/a.jpg' });
+  assert.deepEqual([pris.here, pris.taken, pris.line, pris.account, pris.image, pris.others],
+    [true, true, 'gotOn(J5)', 'gotAccount(Kira)', 'https://x.test/a.jpg', []]);
+  const vu = aVous({ histories: prise('ALREADY_OWNED'), accountOf: () => 'Kira' });
+  assert.deepEqual([vu.taken, vu.line, vu.account], [false, 'gotSeenOn(J5)', '']);
+  assert.equal(aVous({ coverOf: () => 'http://x.test/a.jpg' }), null, 'rien de connu : pas de carte');
+  assert.equal(aVous({ title: '', histories: prise('CLAIMED') }), null);
+});
+
+test('a vous ailleurs seulement : pas ici, et chaque magasin dit une seule fois', () => {
+  const collection = { a: { title: 'Mindcop', store: 'gog' }, b: { title: 'Mindcop', store: 'steam' } };
+  const r = aVous({ collection });
+  assert.deepEqual([r.here, r.store, r.taken, r.others], [false, 'gog', false, ['steam']]);
+  const pris = aVous({ store: 'steam', histories: prise('CLAIMED'), accountOf: () => 'Kira' });
+  assert.deepEqual([pris.here, pris.taken, pris.line, pris.account], [false, false, 'overlayOwned(epic)', ''], 'pris sur Epic, lu sur Steam');
+  const ici = aVous({ collection, histories: prise('CLAIMED') });
+  assert.deepEqual([ici.here, ici.store, ici.others], [true, 'epic', ['gog', 'steam']]);
+  const faits = [{ kind: FACTS.OWNED, stores: ['gog'] }, { kind: FACTS.CLAIMED, store: 'epic' }, { kind: FACTS.FREE_NOW, store: 'epic' },
+    { kind: FACTS.FREE_NOW, store: 'steam' }, { kind: FACTS.MISSED, store: 'gog' }];
+  assert.deepEqual(factsBeside(faits, ici), [{ kind: FACTS.OWNED, stores: ['gog', 'steam'] }, { kind: FACTS.FREE_NOW, store: 'steam' }]);
+  assert.deepEqual(factsBeside(faits, r, null).map((f) => f.kind), [FACTS.OWNED, FACTS.FREE_NOW, FACTS.FREE_NOW, FACTS.MISSED]);
+  assert.equal(factsBeside(faits, null), faits);
 });

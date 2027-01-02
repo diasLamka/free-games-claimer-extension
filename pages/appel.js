@@ -5,7 +5,7 @@ import { calm } from './tampon.js';
 
 /** Le nom d'une case : court, comme sur l'appli. Une source sans nom court est « Divers » (l'agregateur). */
 const SHORT = Object.freeze({
-  'epic-api': 'EPIC', gog: 'GOG', steam: 'STEAM', luna: 'LUNA', 'epic-mobile': 'MOBILE', fab: 'FAB',
+  'epic-api': 'EPIC', gog: 'GOG', steam: 'STEAM', luna: 'LUNA', 'epic-mobile': 'MOBILE', fab: 'FAB', indiegala: 'INDIEGALA',
 });
 
 /** La reponse bascule comme un volet ; une source muette secoue sa case. Par poses tenues, une seule fois. */

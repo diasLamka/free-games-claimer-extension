@@ -14,6 +14,7 @@
  */
 import { OUTCOMES } from './outcomes.js';
 import { isExtraContent } from './filters.js';
+import { HOW, claimedGames, claimedLine } from './claimed.js';
 import { RECURRENT_AFTER, recurrenceFor, recurrenceIndex } from './recurrence.js';
 
 /** Les faits qu'une fiche peut porter, du plus utile au moins utile. */
@@ -192,6 +193,9 @@ export const LAUNCHER_LABELS = Object.freeze({
   cardNoEnd: 'launcherCardNoEnd',
   /* Le panneau d'une page de magasin sans rien a dire (2.67.0). */
   nothing: 'launcherNothing',
+  /* Un jeu deja a vous (2.166.0). */
+  claimed: 'stampClaimed',
+  owned: 'stampOwned',
 });
 
 export function launcherLabels(t) {
@@ -245,6 +249,7 @@ export function launcherOffer(o, { now, t, storeLabel = (s) => s }) {
     image: https(o.image),
     url: https(o.url),
     dlc: isExtraContent(o),
+    owned: o.alreadyOwned === true,
   };
 }
 
@@ -263,11 +268,60 @@ export function freeNowList(catalog, {
     .filter(([, o]) => !Array.isArray(watched) || watched.includes(o.store))
     .filter(([cle]) => !dismissed.includes(cle))
     .filter(([, o]) => !(hideOwned && o.alreadyOwned === true));
-  lignes.sort(([, a], [, b]) => (typeof a.end === 'number' ? a.end : Infinity) - (typeof b.end === 'number' ? b.end : Infinity));
+  // Ce qui est deja a vous passe en dernier : la liste est courte, et il n'y a rien a y faire.
+  lignes.sort(([, a], [, b]) => (a.alreadyOwned === true) - (b.alreadyOwned === true) || (typeof a.end === 'number' ? a.end : Infinity) - (typeof b.end === 'number' ? b.end : Infinity));
   return {
     total: lignes.length,
     offers: lignes.slice(0, limit).map(([, o]) => launcherOffer(o, { now, t, storeLabel })),
   };
+}
+
+/**
+ * Le jeu de la page, s'il est deja a vous (2.166.0) : de quoi le MONTRER au lieu de proposer de le prendre. null sinon.
+ *
+ * `here` : a vous sur le magasin de la page. Ailleurs seulement, il reste a prendre ici. « Recupere » et sa date viennent
+ * du meme calcul que « Deja recupere » du popup : un jeu seulement vu dans votre compte ne passe jamais pour une prise.
+ */
+export function pageOwned({
+  title, store = null, histories = {}, catalog = {}, library = {}, collection = {}, normalise, t, storeLabel = (s) => s,
+  dateText = (ts) => String(ts), coverOf = () => null, accountOf = () => null,
+}) {
+  const cle = normalise(title);
+  if (!cle) return null;
+  const pris = claimedGames(histories, catalog, library).filter((g) => g.title && normalise(g.title) === cle);
+  const ranges = Object.values(collection || {}).filter((i) => i && i.store && i.title && normalise(i.title) === cle);
+  const stores = [...new Set([...pris.map((g) => g.store), ...ranges.map((i) => i.store)])];
+  if (!stores.length) return null;
+  const here = stores.includes(store);
+  const ou = here ? store : stores[0];
+  const jeu = pris.find((g) => g.store === ou) || null;
+  // Pris ailleurs : « Recupere le... » sur cette page se lirait « recupere ici ». On dit ou il est, rien de plus.
+  const taken = here && Boolean(jeu) && jeu.how === HOW.TAKEN;
+  const compte = taken && !jeu.by ? accountOf(ou, jeu.title) : null;
+  return {
+    title: String(title).replace(/\s+/g, ' ').trim().slice(0, 140),
+    store: ou,
+    storeLabel: storeLabel(ou),
+    here,
+    taken,
+    line: here && jeu ? t(claimedLine(jeu), dateText(jeu.ts)) : t('overlayOwned', storeLabel(ou)),
+    account: compte ? t('gotAccount', compte) : '',
+    image: https((jeu && jeu.image) || coverOf(title) || (ranges.find((i) => i.image) || {}).image),
+    others: stores.filter((s) => s !== ou).sort(),
+  };
+}
+
+/**
+ * Les faits a dire a cote. `aVous` : ce que pageOwned a trouve ; `carte` : le meme s'il a la carte, null si c'est l'offre.
+ * Chaque magasin ou le jeu est a vous se dit une fois. Sous la carte d'un jeu a vous, « rate » et « revient souvent » ne
+ * servent plus a rien.
+ */
+export function factsBeside(facts, aVous, carte = aVous) {
+  if (!aVous) return facts;
+  const ou = carte ? aVous.others : [aVous.store, ...aVous.others];
+  const reste = facts.filter((f) => (carte ? f.kind === FACTS.FREE_NOW && f.store !== aVous.store
+    : f.kind !== FACTS.OWNED && f.kind !== FACTS.CLAIMED));
+  return ou.length ? [{ kind: FACTS.OWNED, stores: ou }, ...reste] : reste;
 }
 
 /**

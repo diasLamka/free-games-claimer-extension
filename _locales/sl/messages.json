@@ -3640,5 +3640,14 @@
   },
   "gotAccount": {
     "message": "račun: $1"
+  },
+  "indiegalaAutoLabel": {
+    "message": "Tudi IndieGala"
+  },
+  "indiegalaAutoHint": {
+    "message": "Privzeto izklopljeno: pogoji IndieGala to prepovedujejo"
+  },
+  "indiegalaAutoWarn": {
+    "message": "Pogoji IndieGala prepovedujejo programe za avtomatizacijo, bote in skripte, ki delujejo na njegovih storitvah. IndieGala lahko omeji račun. Tveganje je vaše."
   }
 }

@@ -51,7 +51,7 @@ export const KEY_UI = 'veille:ui';
 
 /** Les historiques du moteur, en texte JSON sous leurs cles FGC_*. */
 export const HISTORY_KEYS = Object.freeze([
-  'FGC_history_Epic Games', 'FGC_history_GOG', 'FGC_history_Amazon Luna',
+  'FGC_history_Epic Games', 'FGC_history_GOG', 'FGC_history_Amazon Luna', 'FGC_history_Steam', 'FGC_history_IndieGala',
 ]);
 
 /** Les interrupteurs du moteur. */
@@ -217,7 +217,7 @@ export function mergeUi(local, fichier) {
  * chaque cle apporte. Pur : `local` est ce que le stockage contient, `fichier`
  * le bloc `backup` d'une sauvegarde.
  */
-export function planRestore(local, fichier, { now, steamAutoClaim = false, gogAutoClaim = false } = {}) {
+export function planRestore(local, fichier, { now, steamAutoClaim = false, gogAutoClaim = false, indiegalaAutoClaim = false } = {}) {
   const f = objet(fichier) ? fichier : {};
   const l = objet(local) ? local : {};
   const ecrire = {};
@@ -262,7 +262,7 @@ export function planRestore(local, fichier, { now, steamAutoClaim = false, gogAu
 
   /* Les reglages, comme avant la 2.74.0 -- sauf la recuperation Steam, qui ne
      s'active qu'apres l'avertissement qui cite le contrat. */
-  if (objet(f[KEYS.SETTINGS])) ecrire[KEYS.SETTINGS] = { ...f[KEYS.SETTINGS], steamAutoClaim: steamAutoClaim === true, gogAutoClaim: gogAutoClaim === true };
+  if (objet(f[KEYS.SETTINGS])) ecrire[KEYS.SETTINGS] = { ...f[KEYS.SETTINGS], steamAutoClaim: steamAutoClaim === true, gogAutoClaim: gogAutoClaim === true, indiegalaAutoClaim: indiegalaAutoClaim === true };
   if (objet(f[KEYS.FILTERS])) ecrire[KEYS.FILTERS] = f[KEYS.FILTERS];
   if (typeof f[KEY_COUNTRY] === 'string') ecrire[KEY_COUNTRY] = normaliseCountry(f[KEY_COUNTRY]);
   if (typeof f[KEY_LANG] === 'string') ecrire[KEY_LANG] = normaliseLang(f[KEY_LANG], ecrire[KEY_COUNTRY] || l[KEY_COUNTRY]);
@@ -295,7 +295,7 @@ export async function restoreBackup(chrome, data, { now = Date.now() } = {}) {
   if (!bloc) return { ok: false, reason: 'not-ours' };
   const local = await readKeys(chrome, BACKUP_KEYS);
   const reglages = objet(local[KEYS.SETTINGS]) ? local[KEYS.SETTINGS] : {};
-  const plan = planRestore(local, bloc, { now, steamAutoClaim: reglages.steamAutoClaim === true, gogAutoClaim: normaliseSettings(reglages).gogAutoClaim });
+  const plan = planRestore(local, bloc, { now, steamAutoClaim: reglages.steamAutoClaim === true, gogAutoClaim: normaliseSettings(reglages).gogAutoClaim, indiegalaAutoClaim: reglages.indiegalaAutoClaim === true });
   if (Object.keys(plan.write).length) await write(chrome, plan.write);
   return { ok: true, added: plan.added, keys: Object.keys(plan.write) };
 }

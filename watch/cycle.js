@@ -24,6 +24,7 @@ import { STATES, STORES, STORE_LABELS, isExpired, byUrgency, normaliseTitle, dis
 import { journalLines } from './checkout-reading.js';
 import { claimableStoresFor, activeSourcesFor } from './sources/index.js';
 import { steamGate } from './steam-claim.js';
+import { indiegalaGate } from './indiegala.js';
 import {
   schedule,
   afterSuccess,
@@ -1337,6 +1338,7 @@ export async function claimWhatCanBe({
   let canaryNext = canary;
   const claims = [];
   let steamThisRun = 0;
+  let indiegalaThisRun = 0;
   let steamHeld = null;
 
   /* Ce que l'extension possede deja, pour ne pas rouvrir un onglet dessus.
@@ -1455,6 +1457,11 @@ export async function claimWhatCanBe({
       }
       steamThisRun++;
     }
+    if (offer.store === STORES.INDIEGALA) {
+      const gate = indiegalaGate(next, Date.now(), { claimedThisRun: indiegalaThisRun });
+      if (!gate.allowed) { record('info', `${offer.title} : en attente (${gate.reason})`); continue; }
+      indiegalaThisRun++;
+    }
     done++;
 
     const release = reserved ? () => {} : reserveOffer(offer.catalogKey);
@@ -1561,6 +1568,8 @@ export async function claimWhatCanBe({
     const { r, touche } = fin;
     if (touche && breathNext) breathNext = recordAttempt(breathNext, r.store || offer.store, r.verdict === VERDICTS.CHALLENGE, now, zone);
     claims.push({ title: offer.title, catalogKey: offer.catalogKey, verdict: r.verdict, details: r.details });
+    // Steam et IndieGala n'apparaissaient pas dans « Deja recupere » : leur ligne n'etait ecrite par personne (2.165.0).
+    if (r.verdict === VERDICTS.CLAIMED && ENGINELESS.includes(offer.store)) await recordProven(chrome, offer, record, !justTaken(r));
     if (onClaimed && (r.verdict === VERDICTS.CLAIMED || r.verdict === VERDICTS.REDEEMED)) {
       try { await onClaimed(offer, r); } catch { /* idem */ }
     }
@@ -1621,19 +1630,24 @@ export const isUnproven = (o) => Boolean(o) && (o.verdict === VERDICTS.UNDETERMI
 const ALREADY_THERE = /^ALREADY_|deja dans la bibliotheque/;
 export const justTaken = (x) => x.verdict === VERDICTS.CLAIMED && !ALREADY_THERE.test(String(x.details || ''));
 
+/** Les magasins sans moteur dans la page : personne d'autre que la veille n'ecrit leur historique. */
+const ENGINELESS = Object.freeze([STORES.STEAM, STORES.INDIEGALA]);
+
 /**
  * Une prise que le COMPTE a prouvee : la ligne que le moteur n'a pas ecrite, faute de preuve sur la page. Le registre,
  * le bilan et les autres appareils lisent cet historique.
  */
-async function recordProven(chrome, offer, record) {
+async function recordProven(chrome, offer, record, already = false) {
   const platform = Object.keys(PLATFORM_STORES).find((p) => PLATFORM_STORES[p] === offer.store);
   const slug = /\/(?:p|bundles)\/([^/?#]+)/i.exec(String(offer.url || ''));
-  const key = offer.store === STORES.EPIC ? slug && `slug:${slug[1].toLowerCase()}` : offer.title;
+  const key = offer.store === STORES.EPIC ? slug && `slug:${slug[1].toLowerCase()}`
+    : ENGINELESS.includes(offer.store) ? offer.storeId || offer.title : offer.title;
   if (!platform || !key) return;
   const cle = `FGC_history_${platform}`;
   try {
     const history = { ...readHistory((await chrome.storage.local.get(cle))[cle]) };
-    history[key] = { status: VERDICTS.CLAIMED, reason: 'CLAIMED', ts: Date.now(), title: displayTitle(offer.title) };
+    if (already && history[key]) return;
+    history[key] = { status: VERDICTS.CLAIMED, reason: already ? 'ALREADY_OWNED' : 'CLAIMED', ts: Date.now(), title: displayTitle(offer.title) };
     await chrome.storage.local.set({ [cle]: JSON.stringify(history) });
   } catch (e) { record('warn', 'prise confirmee non inscrite', e); }
 }
