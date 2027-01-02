@@ -1,16 +1,20 @@
 /* Les images des fiches Chrome et Firefox.
  *
  *   node store/visuels/faire.mjs
+ *   node store/visuels/faire.mjs --jaquettes <dossier>   les jaquettes en PNG, pour VitrineScreenshotTest (appli Android)
+ *   node store/visuels/faire.mjs --github <dossier>      les images du README, avec les captures rendues par ce test
  *
  * Ecrit docs/images/ (5 captures par langue, 2 tuiles, l'icone de fiche) et store/visuels/visuels.html, la meme chose
  * dans une page autonome avec un bouton par image. Vraie interface, jeux inventes, aucun nom de navigateur : les memes
  * images servent aux deux magasins.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
 import { captures, navigateur } from './captures.mjs';
-import { jaquette } from './jaquettes.mjs';
+import { jaquette, TITRES } from './jaquettes.mjs';
+import { LOGOS } from '../../lib/store-logos.js';
 
 const racine = new URL('../../', import.meta.url);
 const lire = (p) => readFileSync(new URL(p, racine));
@@ -99,6 +103,25 @@ ${pose(800, 52, jaq('star-courier', 310), 'transform:rotate(-6deg)')}${pose(1058
   ];
 }
 
+/** Les images du README et l'apercu des liens : la meme charte, avec le telephone. `tel-1..3` : jeux, grille sombre, butin. */
+function github(l) {
+  const t = { en: ['Free games,<br>claimed for you', 'Browser extension + Android app', 'Your phone<br>does it too', 'Same games, same list, kept in sync with your computers.'],
+    fr: ['Les jeux offerts,<br>pris pour vous', 'Extension + appli Android', 'Le téléphone<br>aussi', 'Les mêmes jeux, la même liste, à jour avec vos ordinateurs.'] }[l];
+  const logo = (m) => `<svg viewBox="${LOGOS[m][0]}" style="width:34px;height:34px;display:block"><path d="${LOGOS[m][1]}" fill="#000"/></svg>`;
+  const magasins = ['epic', 'gog', 'amazon', 'steam'].map((m) => `<span style="display:block;padding:12px;background:#fff;box-shadow:5px 5px 0 #e6ff00">${logo(m)}</span>`).join('');
+  const tel = (n, x, y, k, plus = '') => pose(x, y, '', `width:${400 * k}px;height:${860 * k}px;background-size:cover;border:7px solid #000;box-shadow:0 0 0 4px #fff,16px 16px 0 4px #e6ff00;${plus}`, `tel-${n}`);
+  const haut = (h, y) => `<div class="v noir" style="width:1280px;height:${h}px">${marque(64, y)}${pose(64, y + 100, `<h1 style="font-size:${l === 'en' ? 66 : 60}px;line-height:1.05">${t[0]}</h1>`)}
+${pose(64, y + 260, `<p style="font-size:25px">${t[1]}</p>`)}${pose(64, y + 322, magasins, 'display:flex;gap:20px')}
+${pose(716, 40, jaq('star-courier', 300, 'box-shadow:9px 9px 0 #e6ff00'), 'transform:rotate(-7deg)')}${pose(694, h - 232, jaq('neon-harbor', 300, 'box-shadow:9px 9px 0 #e6ff00'), 'transform:rotate(5deg)')}
+${tel(1, 964, 44, 0.66)}</div>`;
+  return [
+    { nom: `github-banniere-${l}`, l: 1280, h: 500, html: haut(500, 52) },
+    ...(l === 'en' ? [{ nom: 'github-apercu', l: 1280, h: 640, html: haut(640, 112) }] : []),
+    { nom: `github-appli-${l}`, l: 1280, h: 720, html: `<div class="v" style="width:1280px;height:720px">${pose(56, 190, `<h1 style="font-size:${l === 'en' ? 50 : 46}px;line-height:1.08">${t[2]}</h1>`)}${pose(56, 330, `<p style="font-size:23px">${t[3]}</p>`, 'width:320px')}
+${[1, 2, 3].map((n, i) => tel(n, 416 + i * 284, [88, 54, 88][i], 0.66, 'box-shadow:12px 12px 0 #000')).join('')}</div>` },
+  ];
+}
+
 /** Dans la page : dessine le visuel dans un canvas a sa taille exacte, puis l'enregistre en PNG sans couche alpha (Chrome la
     refuse, et `toBlob` en met toujours une) : trois octets par point, compresses par le navigateur. */
 const EXPORT = `async function image(nom){const v=document.querySelector('[data-nom="'+nom+'"]'),n=v.firstElementChild,l=+v.dataset.l,h=+v.dataset.h;
@@ -115,6 +138,29 @@ for(const n of noms){b.textContent=n;const c=await image(n);const a=document.cre
 
 const chrome = await navigateur();
 try {
+  if (process.argv[2] === '--jaquettes') {
+    for (const t of TITRES) {
+      const p = await chrome.page(1280, 720);
+      await p.js(`document.documentElement.innerHTML='<body style="margin:0"><img src="${svg(jaquette(t, { nue: true }))}" style="display:block">';document.images[0].decode()`);
+      writeFileSync(join(process.argv[3], `${t}.png`), Buffer.from(await p.photo({ x: 0, y: 0, width: 1280, height: 720 }), 'base64'));
+    }
+    await chrome.fin();
+    process.exit(0);
+  }
+  if (process.argv[2] === '--github') {
+    for (const l of ['en', 'fr']) {
+      const p = await chrome.page(1280, 800);
+      const fonds = ['star-courier', 'neon-harbor'].map((n) => `.j-${n}{background-image:url(${svg(jaquette(n))})}`)
+        .concat([1, 2, 3].map((n) => `.tel-${n}{background-image:url(data:image/png;base64,${readFileSync(join(process.argv[3], `appli-${n}-${l}.png`)).toString('base64')})}`)).join('');
+      for (const v of github(l)) {
+        await p.js(`document.documentElement.innerHTML=${JSON.stringify(`<head><style>${STYLE}${fonds}</style></head><body style="margin:0">${v.html}</body>`)};document.fonts.ready.then(()=>new Promise(r=>setTimeout(r,1200)))`);
+        writeFileSync(new URL(`docs/images/${v.nom}.png`, racine), Buffer.from(await p.photo({ x: 0, y: 0, width: v.l, height: v.h }), 'base64'));
+        console.log(v.nom);
+      }
+    }
+    await chrome.fin();
+    process.exit(0);
+  }
   const [en, fr] = [await captures(chrome, 'en'), await captures(chrome, 'fr')];
   const fonds = Object.entries({ en, fr }).flatMap(([l, c]) => [`.jeux-${l}{background-image:url(${c.jeux.image})}`, `.reglages-${l}{background-image:url(${c.reglages.image})}`])
     .concat(['neon-harbor', 'star-courier', 'moss-iron', 'deep-lantern', 'tiny-volcano', 'ghost-tram', 'clockwork-orchard'].map((n) => `.j-${n}{background-image:url(${svg(jaquette(n))})}`)).join('\n');

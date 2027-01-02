@@ -95,9 +95,10 @@ ${fois(26, () => `<circle cx="${r(20, 620)}" cy="${r(20, 320)}" r="${r(2, 7)}" f
 
 export const TITRES = Object.keys(SCENES);
 
-export function jaquette(slug) {
+/** `nue` : sans son titre, pour l'appli, qui pose le logo du magasin a cet endroit. */
+export function jaquette(slug, { nue = false } = {}) {
   const faire = SCENES[slug];
   if (!faire) return null;
   const s = faire(hasard(slug.length * 7919 + slug.charCodeAt(0)));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="1280" height="720"><defs><style>@font-face{font-family:J;src:url(data:font/woff2;base64,${police})}text{font-family:J}</style>${s.defs}</defs>${s.corps}${s.titre}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="1280" height="720"><defs><style>@font-face{font-family:J;src:url(data:font/woff2;base64,${police})}text{font-family:J}</style>${s.defs}</defs>${s.corps}${nue ? '' : s.titre}</svg>`;
 }
