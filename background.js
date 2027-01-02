@@ -1565,7 +1565,14 @@ async function settleGog(reason) {
   if (reason !== 'install' && reason !== 'update') return;
   const raw = (await readKeys(api, KEYS.SETTINGS))[KEYS.SETTINGS] || {};
   const on = typeof raw.gogAutoClaim === 'boolean' ? raw.gogAutoClaim : reason === 'update';
-  await write(api, { [KEYS.SETTINGS]: { ...raw, gogAutoClaim: on }, FGC_gog_auto_mode: on });
+  /* IndieGala, retire en 2.168.0 apres deux versions : qui l'avait active retrouve ses magasins d'avant, et l'acces au site est rendu. */
+  const { indiegalaAutoClaim, ...reste } = raw;
+  // Sa case de magasin suivi a disparu aussi : la garder cochee serait un reglage qu'on ne peut plus changer.
+  if (Array.isArray(reste.watchedStores)) reste.watchedStores = reste.watchedStores.filter((s) => s !== 'indiegala');
+  if (indiegalaAutoClaim === true) {
+    await api.permissions.remove({ origins: ['https://freebies.indiegala.com/*'] }).catch(() => false);
+  }
+  await write(api, { [KEYS.SETTINGS]: { ...reste, gogAutoClaim: on }, FGC_gog_auto_mode: on });
 }
 
 /* La langue choisie dans les reglages (Apparence -> Langue).

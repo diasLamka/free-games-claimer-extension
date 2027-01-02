@@ -79,3 +79,9 @@ test('chaque langue a les quatre phrases, avec la date', () => {
     for (const k of ['gotOn', 'gotByPhoneOn', 'gotByPcOn', 'gotSeenOn']) assert.match((table[k] || {}).message || '', /\$1/, `${l} ${k}`);
   }
 });
+
+test('le tampon ne se pose plus sur une image : il cachait le titre dessine dedans', () => {
+  for (const p of ['pages/popup.js', 'pages/historique.js', 'pages/brut.css']) {
+    assert.doesNotMatch(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'), /stamp [^`']*on-art|\.stamp\.on-art|(art|vignette)\.append\(tampon\)/, p);
+  }
+});

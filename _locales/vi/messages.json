@@ -3640,14 +3640,5 @@
   },
   "gotAccount": {
     "message": "tài khoản: $1"
-  },
-  "indiegalaAutoLabel": {
-    "message": "Cả IndieGala"
-  },
-  "indiegalaAutoHint": {
-    "message": "Tắt theo mặc định: điều khoản của IndieGala cấm việc này. Để cài trò chơi, IndieGala yêu cầu phần mềm riêng là GalaClient."
-  },
-  "indiegalaAutoWarn": {
-    "message": "Thỏa thuận của IndieGala cấm phần mềm tự động, bot và tập lệnh tương tác với dịch vụ của họ. IndieGala có thể hạn chế tài khoản. Bạn tự chịu rủi ro. Để cài trò chơi, IndieGala yêu cầu phần mềm riêng là GalaClient."
   }
 }

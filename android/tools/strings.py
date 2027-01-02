@@ -625,7 +625,7 @@ S = {
  'notif_update_done': ('Updated to %1$s', 'Mise à jour %1$s installée', 'Auf %1$s aktualisiert', 'Actualizada a %1$s'),
  'notif_update_done_text': ('The app is up to date.', 'L’appli est à jour.', 'Die App ist aktuell.', 'La app está al día.'),
  'whats_new': ('What’s new?', 'Quoi de neuf ?', 'Was ist neu?', '¿Qué hay de nuevo?'),
- 'whats_new_text': ('• See which account is signed in on Epic, GOG and Steam.\n• Each game you claim shows the account it went to.', '• Tu vois quel compte est connecté sur Epic, GOG et Steam.\n• Chaque jeu récupéré indique sur quel compte il est allé.', '• Sieh, welches Konto bei Epic, GOG und Steam angemeldet ist.\n• Bei jedem abgeholten Spiel steht, auf welches Konto es ging.', '• Vea qué cuenta está conectada en Epic, GOG y Steam.\n• Cada juego conseguido indica a qué cuenta ha ido.'),
+ 'whats_new_text': ("• The stamp now sits under the picture: the game’s title stays readable.", "• Le tampon passe sous l’image : le titre du jeu reste lisible.", "• Der Stempel sitzt jetzt unter dem Bild: Der Spieltitel bleibt lesbar.", "• El sello va ahora debajo de la imagen: el título del juego se lee bien."),
  'got_on': ('Claimed on %1$s', 'Récupéré le %1$s', 'Geholt am %1$s', 'Conseguido el %1$s'),
  'got_account': ('account: %1$s', 'compte : %1$s', 'Konto: %1$s', 'cuenta: %1$s'),
  'got_by_pc_on': ('Claimed by the PC on %1$s', 'Récupéré par le PC le %1$s', 'Vom PC geholt am %1$s', 'Conseguido por el PC el %1$s'),

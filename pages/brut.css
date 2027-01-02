@@ -810,11 +810,12 @@ header.top #open-dashboard { grid-area: dash; }
 /* « Pour vous » : l'inverse de « 2e chance », noir et jaune, pour ne pas se confondre. */
 .kind-tag.for-you { background: #000; color: var(--accent); border-color: #000; }
 
-/* Le tampon SUR l'image (2.153.8), dans un coin et toujours sur fond plein : lisible quelle que soit l'image. */
-.stamp.on-art, .game .stamp.on-art { --s-ink: #000; --s-paper: #FFFFFF; position: absolute; bottom: 9px; inset-inline-end: 12px; margin: 0; z-index: 2; font-size: 12px; padding: 2px 7px; background: #FFFFFF; color: #000; border-color: #000; }
-.stamp.own.on-art, .game .stamp.own.on-art, .stamp.ok.on-art, .game .stamp.ok.on-art { background: var(--accent); }
-.stamp.ko.on-art, .stamp.miss.on-art, .game .stamp.miss.on-art { background: #000; color: #FFFFFF; border-color: #FFFFFF; }
-:root:not([data-vue="onglet"]) .game.mine .stamp.on-art, .got .stamp.on-art, .game .cover .stamp.on-art { bottom: 4px; inset-inline-end: 4px; font-size: 8px; letter-spacing: .04em; padding: 1px 4px; border-width: 2px; border-style: solid; box-shadow: none; }
+/* Le tampon SOUS l'image (2.168.0), au bout de la ligne du magasin : pose sur l'image, il cachait le titre dessine dedans. */
+.stamp.in-card, .game .stamp.in-card { --s-ink: #000; --s-paper: #FFFFFF; margin: 0 2px 0 0; margin-inline-start: auto; font-size: 10.5px; letter-spacing: .04em; padding: 1px 6px; background: #FFFFFF; color: #000; border-color: #000; }
+.stamp.own.in-card, .game .stamp.own.in-card, .stamp.ok.in-card, .game .stamp.ok.in-card { background: var(--accent); transform: rotate(-4deg); }
+.stamp.ko.in-card, .stamp.miss.in-card, .game .stamp.miss.in-card { background: #000; color: #FFFFFF; border-color: #FFFFFF; }
+:root:not([data-vue="onglet"]) .game.mine .stamp.in-card, .got .stamp.in-card { font-size: 8.5px; padding: 1px 4px; border-width: 2px; border-style: solid; box-shadow: none; }
+.game-meta:has(> .in-card), :root:not([data-vue="onglet"]) .game.mine .game-meta:has(> .in-card) { flex-wrap: wrap; }
 
 .g-info .meta { flex-wrap: wrap; }
 /* Les listes d'historique : l'image entiere, assez grande pour porter son tampon. */
@@ -826,7 +827,7 @@ header.top #open-dashboard { grid-area: dash; }
 .game-title, .got .what, .g-info .title { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.2; }
 
 /* Le tampon qui tombe sur une carte (pages/tampon.js). */
-.game .stamp.slam { position: absolute; inset-inline-end: 14px; top: 30%; margin: 0; font-size: 15px; background: var(--block); z-index: 1; pointer-events: none; }
+.game .stamp.slam { position: absolute; inset-inline-end: 14px; bottom: 10px; margin: 0; font-size: 15px; background: var(--block); z-index: 1; pointer-events: none; }
 /* Un chiffre ne bascule que s'il fait une boite. */
 #free-count, #claimed-count, #n-games { display: inline-block; }
 #free-count:empty, #claimed-count:empty, #n-games:empty { display: none; }

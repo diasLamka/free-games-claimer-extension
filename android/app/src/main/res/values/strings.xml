@@ -620,7 +620,7 @@
     <string name="notif_update_done">Updated to %1$s</string>
     <string name="notif_update_done_text">The app is up to date.</string>
     <string name="whats_new">What’s new?</string>
-    <string name="whats_new_text">• See which account is signed in on Epic, GOG and Steam.\n• Each game you claim shows the account it went to.</string>
+    <string name="whats_new_text">• The stamp now sits under the picture: the game’s title stays readable.</string>
     <string name="got_on">Claimed on %1$s</string>
     <string name="got_account">account: %1$s</string>
     <string name="got_by_pc_on">Claimed by the PC on %1$s</string>

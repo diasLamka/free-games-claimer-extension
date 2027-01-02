@@ -3640,14 +3640,5 @@
   },
   "gotAccount": {
     "message": "账户：$1"
-  },
-  "indiegalaAutoLabel": {
-    "message": "IndieGala 也自动领取"
-  },
-  "indiegalaAutoHint": {
-    "message": "默认关闭：IndieGala 的协议禁止这样做. 安装游戏需要 IndieGala 自己的程序 GalaClient。"
-  },
-  "indiegalaAutoWarn": {
-    "message": "IndieGala 用户协议禁止与其服务交互的自动化软件、机器人和脚本。IndieGala 可能会限制账户。风险由您自行承担。安装游戏需要 IndieGala 自己的程序 GalaClient。"
   }
 }

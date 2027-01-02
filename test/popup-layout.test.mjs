@@ -99,10 +99,10 @@ test('la jaquette est un bandeau entier, et les DLC sans jeu de base ont leur se
   assert.ok(HTML.indexOf('id="nobase-section"') > HTML.indexOf('id="free-section"'));
 });
 
-test('le tampon est sur l\'image, survit a une image morte, et le nom du jeu est entier', () => {
+test('le tampon est sous l\'image, jamais dessus, et le nom du jeu est entier', () => {
   const histo = readFileSync(new URL('../pages/historique.js', import.meta.url), 'utf8');
   for (const code of [JS, histo]) {
-    assert.match(code, /vignette\.append\((tampon\)|el\('span', `stamp )/);
+    assert.match(code, /(meta\.append\(tampon\)|bas\.append\(el\('span', `stamp )/);
     assert.match(code, /img\.addEventListener\('error', \(\) => img\.replaceWith\(lettre\(\)\)\);/);
   }
   assert.match(CSS, /\.game-title, \.got \.what, \.g-info \.title \{ white-space: normal;/);

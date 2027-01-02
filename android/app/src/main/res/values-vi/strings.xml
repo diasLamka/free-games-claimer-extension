@@ -619,7 +619,7 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Xem tài khoản nào đang đăng nhập trên Epic, GOG và Steam.\n• Mỗi trò chơi đã nhận ghi rõ nó vào tài khoản nào.</string>
+    <string name="whats_new_text">• Con dấu nay nằm dưới ảnh: tên trò chơi luôn dễ đọc.</string>
     <string name="got_on">Đã nhận ngày %1$s</string>
     <string name="got_account">tài khoản: %1$s</string>
     <string name="got_by_pc_on">PC đã nhận ngày %1$s</string>

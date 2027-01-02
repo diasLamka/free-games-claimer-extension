@@ -10,7 +10,6 @@ import * as epicMobile from './epic-mobile.js';
 import * as fab from './fab.js';
 import * as gamerpower from './gamerpower.js';
 import * as gog from './gog.js';
-import * as indiegala from './indiegala.js';
 import * as luna from './luna.js';
 import * as steam from './steam.js';
 import { STORES } from '../offer.js';
@@ -41,7 +40,7 @@ export const CLAIMABLE_STORES = Object.freeze([
     dans l'application du telephone (2.57.0). Les assets de Fab non plus
     (2.108.0) : la reclamation exige la session Epic et n'a jamais ete observee
     connectee -- un clic ouvre la fiche, l'utilisateur ajoute l'asset lui-meme. */
-export const DETECT_ONLY_STORES = Object.freeze([STORES.STEAM, STORES.EPIC_MOBILE, STORES.FAB, STORES.INDIEGALA]);
+export const DETECT_ONLY_STORES = Object.freeze([STORES.STEAM, STORES.EPIC_MOBILE, STORES.FAB]);
 
 /**
  * Les magasins reclamables pour CES reglages.
@@ -55,8 +54,6 @@ export function claimableStoresFor(settings, base = CLAIMABLE_STORES) {
   if (settings && settings.steamAutoClaim === true) extra.push(STORES.STEAM);
   // Les jeux Android d'Epic, sur option (2.149.0) : leur fiche se prend comme un jeu PC.
   if (settings && settings.mobileAutoClaim === true) extra.push(STORES.EPIC_MOBILE);
-  // IndieGala, sur option (2.165.0) : voir watch/indiegala.js.
-  if (settings && settings.indiegalaAutoClaim === true) extra.push(STORES.INDIEGALA);
   // GOG, sur option aussi (2.158.0) : ses conditions interdisent l'automatisation.
   const gog = Boolean(settings) && settings.gogAutoClaim === true;
   return [...new Set([...base.filter((s) => s !== STORES.GOG || gog), ...extra])];
@@ -83,9 +80,6 @@ export function activeSourcesFor(settings) {
      suit ce magasin. */
   if (suivis.includes(STORES.FAB)) out.add(fab.NAME);
   else out.delete(fab.NAME);
-  /* IndieGala (2.165.0) : son acces n'est accorde qu'avec l'option. Sans elle, l'agregateur continue seul. */
-  if (settings && settings.indiegalaAutoClaim === true && (suivis.length === 0 || suivis.includes(STORES.INDIEGALA))) out.add(indiegala.NAME);
-  else out.delete(indiegala.NAME);
   /* Luna (2.114.0) : pas d'API, donc la veille ouvre la liste dans une fenetre reduite. C'est une
      visite du compte Amazon, du meme ordre qu'une reclamation : seulement si le magasin est suivi ET
      que l'extension recupere seule. Compare a `false`, comme partout : un reglage absent ne coupe rien. */
@@ -214,18 +208,6 @@ export const SOURCES = Object.freeze({
     autoClaim: false,
   }),
 
-  [indiegala.NAME]: Object.freeze({
-    name: indiegala.NAME,
-    libelle: 'IndieGala',
-    discover: indiegala.discover,
-    /** La page est la liste entiere. Elle ne fait pas autorite sur le magasin : l'agregateur annonce aussi d'autres offres IndieGala. */
-    completeList: true,
-    /** Une petite page, qui change une fois par semaine. */
-    minIntervalMs: 3 * 60 * 60 * 1000,
-    onlyWhenActive: true,
-    autoClaim: false,
-  }),
-
   [luna.NAME]: Object.freeze({
     name: luna.NAME,
     libelle: 'Amazon Luna',
@@ -265,4 +247,4 @@ export const SOURCES = Object.freeze({
 
 export const NAMES = Object.freeze(Object.keys(SOURCES));
 
-export { epic, epicMobile, fab, gamerpower, indiegala, luna, steam };
+export { epic, epicMobile, fab, gamerpower, luna, steam };

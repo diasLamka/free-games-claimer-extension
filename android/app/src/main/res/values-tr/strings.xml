@@ -619,7 +619,7 @@
     <string name="notif_update_done">%1$s sürümüne güncellendi</string>
     <string name="notif_update_done_text">Uygulama güncel.</string>
     <string name="whats_new">Neler yeni?</string>
-    <string name="whats_new_text">• Epic, GOG ve Steam’de hangi hesabın açık olduğunu görün.\n• Alınan her oyunda hangi hesaba gittiği yazar.</string>
+    <string name="whats_new_text">• Damga artık resmin altında: oyunun adı okunaklı kalıyor.</string>
     <string name="got_on">Alındı: %1$s</string>
     <string name="got_account">hesap: %1$s</string>
     <string name="got_by_pc_on">PC tarafından alındı: %1$s</string>

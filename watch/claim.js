@@ -22,7 +22,6 @@ import {
   steamAppUrl, steamPageStep, describeStep, ownedFromStep,
   isSteamLoginUrl, isSteamAgeCheckUrl, missingBaseGame, baseGameLabel, steamErrorText,
 } from './steam-claim.js';
-import { describeIndiegala, indiegalaPageStep, indiegalaSlug, judgeIndiegala } from './indiegala.js';
 
 export const BUDGET_MS = 5 * 60 * 1000;
 export const LOAD_WAIT_MS = 45 * 1000;
@@ -610,8 +609,6 @@ export async function claimOffer(offer, {
     return claimSteamOffer(offer, { chrome, now, budgetMs, record, fetch: fetchImpl, timing: steamTiming });
   }
 
-  if (offer.store === STORES.INDIEGALA) return claimIndiegalaOffer(offer, { chrome, now, budgetMs, record });
-
   const target = offer.url || offer.resolveUrl;
   if (!target) return { verdict: VERDICTS.BAD_URL, details: 'aucune page a ouvrir' };
 
@@ -1042,86 +1039,6 @@ export async function claimSteamOffer(offer, {
       details: `${geste}, resultat invisible (${describeStep(second)})${ou}`,
       store,
     };
-  } finally {
-    if (tabId !== null) {
-      expectClosure(tabId);
-      if (windowId !== null) await closeHiddenWindow(chrome, windowId, tabId);
-      else { try { await chrome.tabs.remove(tabId); } catch { /* deja ferme */ } }
-      await forgetPiloted(chrome, tabId);
-    }
-  }
-}
-
-/**
- * Recharge l'onglet et attend la NOUVELLE page. awaitLoad ne convient pas : l'onglet est deja « complete », il rendrait
- * aussitot la page d'avant.
- */
-function reloadTab(chrome, tabId, timeoutMs) {
-  return new Promise((resolve) => {
-    let loading = false;
-    const end = (ok) => { clearTimeout(timer); chrome.tabs.onUpdated.removeListener(seen); resolve(ok); };
-    const seen = (id, info) => {
-      if (id !== tabId) return;
-      if (info.status === 'loading') loading = true;
-      else if (info.status === 'complete' && loading) end(true);
-    };
-    const timer = setTimeout(() => end(false), timeoutMs);
-    chrome.tabs.onUpdated.addListener(seen);
-    chrome.tabs.reload(tabId).catch(() => end(false));
-  });
-}
-
-/** Le temps laisse au site pour repondre a son propre clic. */
-export const INDIEGALA_ANSWER_MS = 15 * 1000;
-
-/** Joue l'etape dans la fiche, dans le monde de la page. Ne jette jamais : null si rien n'en revient. */
-async function indiegalaStep(chrome, tabId, dryRun, answerMs) {
-  try {
-    const [injection] = await chrome.scripting.executeScript({
-      target: { tabId }, world: 'MAIN', func: indiegalaPageStep, args: [dryRun, answerMs],
-    });
-    return (injection && injection.result) || null;
-  } catch { return null; }
-}
-
-/** Recupere un freebie IndieGala. OPTIONNEL : voir watch/indiegala.js pour les conditions du site et la preuve exigee. */
-export async function claimIndiegalaOffer(offer, { chrome, now, budgetMs = BUDGET_MS, record = () => {}, answerMs = INDIEGALA_ANSWER_MS } = {}) {
-  const store = STORES.INDIEGALA;
-  const settings = await readSettings(chrome);
-  if (settings.indiegalaAutoClaim !== true) {
-    return { verdict: VERDICTS.UNDETERMINED, details: 'recuperation IndieGala coupee : rien fait', store, touched: false };
-  }
-  const slug = indiegalaSlug(offer.url);
-  if (!slug) return { verdict: VERDICTS.FAILURE, details: 'pas une fiche de freebie IndieGala', store, touched: false };
-  const url = `https://freebies.indiegala.com/${slug}`;
-
-  let tabId = null;
-  let windowId = null;
-  try {
-    ({ tabId, windowId } = await openHiddenTab(chrome, url));
-    await markPiloted(chrome, tabId, { offer: offer.catalogKey || null, windowId, openedAt: now, expire: now + budgetMs });
-    if (!(await awaitLoad(chrome, tabId, LOAD_WAIT_MS))) {
-      return { verdict: VERDICTS.FAILURE, details: 'la page IndieGala n\'a pas fini de charger', store };
-    }
-    if (indiegalaSlug(await tabUrl(chrome, tabId)) !== slug) {
-      return { verdict: VERDICTS.FAILURE, details: 'IndieGala a ouvert une autre page que la fiche', store };
-    }
-    if (await killSwitch(chrome)) {
-      return { verdict: VERDICTS.UNDETERMINED, details: 'arret d\'urgence : rien envoye', store, touched: false, stopped: true };
-    }
-    const step = await indiegalaStep(chrome, tabId, false, answerMs);
-    record('info', `indiegala : ${describeIndiegala(step)}`);
-
-    /* La seconde preuve : la fiche, rechargee, ne propose plus le jeu. */
-    let after = null;
-    if (step && step.clicked && step.answer === 'ok') {
-      if (await reloadTab(chrome, tabId, LOAD_WAIT_MS) && indiegalaSlug(await tabUrl(chrome, tabId)) === slug) after = await indiegalaStep(chrome, tabId, true, answerMs);
-      record('info', `indiegala : fiche relue, ${describeIndiegala(after)}`);
-    }
-    const ours = /clic fait, achat non confirme/.test(String(offer.details || ''));
-    return { ...judgeIndiegala(step, after, ours), store };
-  } catch (e) {
-    return { verdict: VERDICTS.FAILURE, details: `IndieGala : ${String((e && e.message) || e).slice(0, 160)}`, store };
   } finally {
     if (tabId !== null) {
       expectClosure(tabId);

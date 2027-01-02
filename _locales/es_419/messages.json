@@ -3640,14 +3640,5 @@
   },
   "gotAccount": {
     "message": "cuenta: $1"
-  },
-  "indiegalaAutoLabel": {
-    "message": "También IndieGala"
-  },
-  "indiegalaAutoHint": {
-    "message": "Desactivado de forma predeterminada: las condiciones de IndieGala lo prohíben. Para instalar un juego, IndieGala pide su programa, GalaClient."
-  },
-  "indiegalaAutoWarn": {
-    "message": "Las condiciones de IndieGala prohíben el software de automatización, los bots y los scripts que actúan sobre sus servicios. IndieGala puede restringir la cuenta. El riesgo es suyo. Para instalar un juego, IndieGala pide su programa, GalaClient."
   }
 }

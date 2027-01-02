@@ -619,7 +619,7 @@
     <string name="notif_update_done">Оновлено до %1$s</string>
     <string name="notif_update_done_text">Застосунок оновлено.</string>
     <string name="whats_new">Що нового?</string>
-    <string name="whats_new_text">• Видно, який акаунт відкрито в Epic, GOG і Steam.\n• Біля кожної отриманої гри вказано, на який акаунт вона потрапила.</string>
+    <string name="whats_new_text">• Штамп тепер під зображенням: назва гри лишається читабельною.</string>
     <string name="got_on">Забрано %1$s</string>
     <string name="got_account">акаунт: %1$s</string>
     <string name="got_by_pc_on">Забрано ПК %1$s</string>

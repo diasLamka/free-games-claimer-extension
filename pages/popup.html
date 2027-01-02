@@ -1047,7 +1047,6 @@
   .toggle-label small { display: block; color: var(--mute); font-size: 10.5px; }
   /* GOG et Steam (2.160.0) : le risque se dit en entier au moment d'activer, puis en une ligne tant que c'est actif. */
   #gog-auto:not(:checked) ~ .toggle-label small, #steam-auto:not(:checked) ~ .toggle-label small { display: none; }
-  #indiegala-auto:not(:checked) ~ .toggle-label small { display: none; }
 
   /* --------------------------------------------------------- checkboxes */
   .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
@@ -1752,18 +1751,6 @@
           <div class="risk-actions">
             <button class="primary" id="gog-cancel" data-i18n="steamAutoCancel"></button>
             <button id="gog-accept" data-i18n="steamAutoAccept"></button>
-          </div>
-        </div>
-        <label class="toggle">
-          <input type="checkbox" id="indiegala-auto">
-          <span class="switch"></span>
-          <span class="toggle-label"><span data-i18n="indiegalaAutoLabel"></span><small data-i18n="indiegalaAutoHint"></small></span>
-        </label>
-        <div class="risk" id="indiegala-warn" role="alertdialog" aria-labelledby="indiegala-warn-text" hidden>
-          <p id="indiegala-warn-text" data-i18n="indiegalaAutoWarn"></p>
-          <div class="risk-actions">
-            <button class="primary" id="indiegala-cancel" data-i18n="steamAutoCancel"></button>
-            <button id="indiegala-accept" data-i18n="steamAutoAccept"></button>
           </div>
         </div>
         <label class="toggle">

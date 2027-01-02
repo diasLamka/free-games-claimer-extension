@@ -219,7 +219,7 @@ test('entries rend le registre du plus recent au plus ancien', () => {
 });
 
 test('les trois plateformes du moteur sont couvertes', () => {
-  assert.deepEqual(Object.keys(PLATFORM_STORES).sort(), ['Amazon Luna', 'Epic Games', 'GOG', 'IndieGala', 'Steam']);
+  assert.deepEqual(Object.keys(PLATFORM_STORES).sort(), ['Amazon Luna', 'Epic Games', 'GOG', 'Steam']);
 });
 
 /* ------------------------------------------------------ cles d'acquisition */

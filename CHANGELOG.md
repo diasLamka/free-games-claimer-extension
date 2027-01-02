@@ -4,6 +4,11 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.168.0 et appli 1.78.0 -- 2027-01-02
+
+- **Le tampon passe sous l'image**, dans le popup, le tableau de bord, l'Historique et l'appli : pose dessus, il cachait le titre dessine dans la jaquette.
+- **IndieGala retire** : ses jeux demandent son logiciel, GalaClient, et rien ne s'y prenait utilement. L'option, la case de magasin suivi, la lecture du site et l'acces demande au navigateur disparaissent ; la mise a jour rend cet acces.
+
 ## Extension 2.167.0 -- 2027-01-02
 
 - **Le panneau des pages de magasin a les cartes du popup** : billets blancs perfores, memes polices, logos des magasins, ombres franches.

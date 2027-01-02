@@ -49,7 +49,6 @@ export const PLATFORMS = Object.freeze({
   GOG: STORES.GOG,
   'Amazon Luna': STORES.AMAZON,
   Steam: STORES.STEAM,
-  IndieGala: STORES.INDIEGALA,
 });
 
 /**

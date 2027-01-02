@@ -29,7 +29,6 @@ import { installLinkLocalizer } from '../watch/localizer.js';
 import { claimsMade, tally, mainStore, exportFileName, alreadyYours } from '../watch/tally.js';
 import { band24h, isTrustworthy } from '../watch/schedule/prediction.js';
 import { claimableStoresFor } from '../watch/sources/index.js';
-import { INDIEGALA_HOST } from '../watch/indiegala.js';
 import { DEFAULT_SETTINGS, normaliseSettings } from '../watch/storage.js';
 import { SUPPORT_URL } from '../lib/support.js';
 
@@ -169,7 +168,6 @@ const SECONDARY = [
   { id: STORES.UBISOFT, tag: 'UBI' },
   { id: STORES.EA, tag: 'EA' },
   { id: STORES.BLIZZARD, tag: 'BNET' },
-  { id: STORES.INDIEGALA, tag: 'IG' },
   { id: STORES.FANATICAL, tag: 'FAN' },
   { id: STORES.HUMBLE, tag: 'HUMBLE' },
   { id: STORES.LEGACY, tag: 'LEGACY' },
@@ -183,7 +181,6 @@ const HISTORY_KEYS = {
   GOG: 'FGC_history_GOG',
   'Amazon Luna': 'FGC_history_Amazon Luna',
   Steam: 'FGC_history_Steam',
-  IndieGala: 'FGC_history_IndieGala',
 };
 
 /* Engine verdicts, and the technical reasons it sometimes files under `reason`.
@@ -233,7 +230,7 @@ const DROP_KEYS = {
   [REASONS.AI_DECLARED]: 'dropAi',
 };
 
-const SOURCE_LABELS = { 'epic-api': 'Epic Games', 'epic-mobile': 'Epic Games (mobile)', fab: 'Fab (Epic)', gamerpower: 'GamerPower', gog: 'GOG', indiegala: 'IndieGala', steam: 'Steam' };
+const SOURCE_LABELS = { 'epic-api': 'Epic Games', 'epic-mobile': 'Epic Games (mobile)', fab: 'Fab (Epic)', gamerpower: 'GamerPower', gog: 'GOG', steam: 'Steam' };
 
 /* ------------------------------------------------------------------ storage */
 
@@ -1166,14 +1163,14 @@ function gameCard({ key, offer }, ctx) {
   const verdict = ctx.owned.get(offer.normalisedTitle || String(offer.title || '').toLowerCase()) ? null : bargainTag(ctx, offer);
   if (verdict) actions.append(verdict);
 
-  // Deja a vous : le tampon est sur l'image (2.153.8), le detail (« A vous sur Epic depuis... ») dans son infobulle.
+  // Deja a vous : le tampon est sous l'image (2.168.0), qui porte souvent le titre du jeu ; le detail (« A vous sur Epic depuis... ») dans son infobulle.
   const aVous = quandPris || meta.querySelector('.own');
   if (aVous) {
     // Le meme mot que dans « Deja recupere » : pris, ou seulement deja a vous.
     const recu = pris && pris.how === HOW.TAKEN;
-    const tampon = el('span', `stamp ${recu ? 'ok' : 'own'} on-art`, t(recu ? 'stampClaimed' : 'stampOwned'));
+    const tampon = el('span', `stamp ${recu ? 'ok' : 'own'} in-card`, t(recu ? 'stampClaimed' : 'stampOwned'));
     tampon.title = aVous.textContent;
-    art.append(tampon);
+    meta.append(tampon);
   }
 
   if (quandPris) body.append(quandPris);
@@ -2129,7 +2126,7 @@ function coverTile(src, title) {
   if (!src) { art.append(lettre()); return art; }
   const img = thumb(src, 480);
   fillAround(art, img);
-  img.addEventListener('error', () => img.replaceWith(lettre())); // le tampon pose dessus reste
+  img.addEventListener('error', () => img.replaceWith(lettre()));
   art.append(img);
   return art;
 }
@@ -2170,7 +2167,6 @@ function claimedCard(game, covers, now, aDemander, comptes = {}) {
   }
   const vignette = coverTile(image, nom);
   const vu = game.how === HOW.SEEN;
-  vignette.append(el('span', `stamp ${vu ? 'own' : 'ok'} on-art`, t(vu ? 'stampOwned' : 'stampClaimed')));
   const corps = el('div', 'got-body');
   const compte = game.how === HOW.TAKEN && !game.by && game.title ? takenOn(comptes, game.store, game.title) : null;
   corps.append(el('span', 'what', nom), el('span', 'got-when', claimedText(game)));
@@ -2183,6 +2179,7 @@ function claimedCard(game, covers, now, aDemander, comptes = {}) {
     if (prix.title) n.title = prix.title;
     bas.append(n);
   }
+  bas.append(el('span', `stamp ${vu ? 'own' : 'ok'} in-card`, t(vu ? 'stampOwned' : 'stampClaimed')));
   corps.append(bas);
   li.append(vignette, corps);
   return li;
@@ -3370,7 +3367,6 @@ function renderFilters(all, behaviour) {
   document.getElementById('autonomous').checked = behaviour.autonomousClaim !== false;
   document.getElementById('steam-auto').checked = behaviour.steamAutoClaim === true;
   document.getElementById('gog-auto').checked = behaviour.gogAutoClaim === true;
-  document.getElementById('indiegala-auto').checked = behaviour.indiegalaAutoClaim === true;
   document.getElementById('mobile-auto').checked = behaviour.mobileAutoClaim === true;
 
   // Showing what a setting does BEFORE the slider moves beats letting someone
@@ -3853,28 +3849,6 @@ document.getElementById('gog-accept').addEventListener('click', async () => {
   await load();
 });
 document.getElementById('gog-cancel').addEventListener('click', () => { document.getElementById('gog-warn').hidden = true; });
-
-/* IndieGala (2.165.0) : la meme demande. Son acces n'est pas dans le manifeste, il se demande dans le clic -- et se rend en coupant. */
-document.getElementById('indiegala-auto').addEventListener('change', async (e) => {
-  const on = e.target.checked;
-  document.getElementById('indiegala-warn').hidden = !on;
-  if (on) { e.target.checked = false; return; }
-  await writeBehaviour({ indiegalaAutoClaim: false });
-  try { await api.permissions.remove({ origins: [INDIEGALA_HOST] }); } catch { /* deja retiree */ }
-});
-document.getElementById('indiegala-accept').addEventListener('click', async () => {
-  const granted = await askStoreHost(INDIEGALA_HOST);
-  document.getElementById('indiegala-warn').hidden = true;
-  if (!granted) return;
-  const watched = behaviourCache.watchedStores || [];
-  await writeBehaviour({
-    indiegalaAutoClaim: true,
-    watchedStores: watched.includes(STORES.INDIEGALA) ? watched : [...watched, STORES.INDIEGALA],
-  });
-  await withWorking(requestCycle, { immediate: true });
-  await load();
-});
-document.getElementById('indiegala-cancel').addEventListener('click', () => { document.getElementById('indiegala-warn').hidden = true; });
 
 // Le lien de soutien : absent tant qu'aucune page de don n'existe (lib/support.js).
 document.getElementById('open-support').hidden = !SUPPORT_URL;

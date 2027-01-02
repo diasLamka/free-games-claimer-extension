@@ -179,7 +179,7 @@ test('un code offert ou retire n\'est pas « echange » ; celui que GOG a accept
   assert.equal(verdict(JSON.stringify({ 'code:X': { status: 'redeemed', reason: 'Kiborg', ts: 1 } })), VERDICTS.REDEEMED);
 });
 
-test('Steam et IndieGala n\'ont pas de moteur : la veille ecrit leur ligne, une prise ou un « deja a vous »', async () => {
+test('Steam n\'a pas de moteur : la veille ecrit sa ligne, une prise ou un « deja a vous »', async () => {
   for (const [details, reason] of [[null, 'CLAIMED'], ['deja dans la bibliotheque Steam', 'ALREADY_OWNED']]) {
     const fc = fakeChrome({ now: NOW });
     const o = { ...makeOffer({ source: 'steam', store: 'steam', storeId: '570', title: 'Dota', url: 'https://store.steampowered.com/app/570' }), catalogKey: 'steam:570', packageId: '9' };

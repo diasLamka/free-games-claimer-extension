@@ -97,7 +97,7 @@ test('le popup demande, le worker ecrit ; la commande est reservee aux pages', (
 test('les statuts deviennent des tampons (2.96.0)', () => {
   const popup = lire('pages/popup.js');
   // « Deja recupere » n'a plus que deux etats (2.154.0) : pris, ou deja a vous. La phrase datee dit le reste.
-  assert.match(popup, /`stamp \$\{vu \? 'own' : 'ok'\} on-art`, t\(vu \? 'stampOwned' : 'stampClaimed'\)/);
+  assert.match(popup, /`stamp \$\{vu \? 'own' : 'ok'\} in-card`, t\(vu \? 'stampOwned' : 'stampClaimed'\)/);
   const code = popup.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(code, /innerHTML/, 'jamais d\'innerHTML');
   const css = lire('pages/brut.css');

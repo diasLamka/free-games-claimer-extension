@@ -619,7 +619,7 @@
     <string name="notif_update_done">Atualizado para %1$s</string>
     <string name="notif_update_done_text">O app está atualizado.</string>
     <string name="whats_new">O que há de novo?</string>
-    <string name="whats_new_text">• Veja qual conta está conectada na Epic, na GOG e na Steam.\n• Cada jogo resgatado mostra para qual conta ele foi.</string>
+    <string name="whats_new_text">• O carimbo agora fica abaixo da imagem: o título do jogo continua legível.</string>
     <string name="got_on">Resgatado em %1$s</string>
     <string name="got_account">conta: %1$s</string>
     <string name="got_by_pc_on">Resgatado pelo PC em %1$s</string>

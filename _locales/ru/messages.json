@@ -3640,14 +3640,5 @@
   },
   "gotAccount": {
     "message": "аккаунт: $1"
-  },
-  "indiegalaAutoLabel": {
-    "message": "И IndieGala тоже"
-  },
-  "indiegalaAutoHint": {
-    "message": "По умолчанию выключено: это запрещают условия IndieGala. Для установки игры IndieGala требует свою программу GalaClient."
-  },
-  "indiegalaAutoWarn": {
-    "message": "Соглашение IndieGala запрещает программы автоматизации, ботов и скрипты, взаимодействующие с его сервисами. IndieGala может ограничить аккаунт. Риск на вас. Для установки игры IndieGala требует свою программу GalaClient."
   }
 }

@@ -21,7 +21,7 @@ test('chaque jeu : jaquette (figee, sinon Steam, sinon l\'initiale), magasin, va
   assert.match(CODE, /const vignette = coverTile\(image, nom\);/);
   assert.match(CODE, /meta\.append\(storeTag\(r\.store\)\);/);
   // L'issue en tampon, comme dans le popup (2.97.0) : son mot, et ses mots exacts au survol.
-  assert.match(CODE, /const tampon = el\('span', `stamp \$\{issue\.stamp\} on-art`, issue\.word\);/);
+  assert.match(CODE, /const tampon = el\('span', `stamp \$\{issue\.stamp\} in-card`, issue\.word\);/);
   assert.match(CODE, /tampon\.title = mots;/);
   assert.match(CODE, /stamp: 'ok', word: t\('stampClaimed'\)/);
   assert.match(CODE, /stamp: 'miss', word: t\('stampMissed'\)/);

@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -100,6 +101,7 @@ fun ClaimedScreen(state: AppState, onOpen: (String) -> Unit, now: Long = System.
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun ClaimedRow(state: AppState, e: LibraryEntry, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
     val b = LocalBrut.current
@@ -110,10 +112,6 @@ private fun ClaimedRow(state: AppState, e: LibraryEntry, onOpen: (String) -> Uni
         art = { place ->
             Box(place) {
                 Cover(image, title, e.store, Modifier.fillMaxSize(), letterSize = 26)
-                // Le tampon (1.3.0 ; un par etat depuis la 1.11.0), sur la jaquette.
-                stampOf(e)?.let { kind ->
-                    KindStamp(kind, Modifier.align(Alignment.BottomEnd).padding(end = 7.dp, bottom = 7.dp), small = true)
-                }
             }
         },
         modifier = modifier.fillMaxWidth().padding(end = 5.dp, bottom = 5.dp).brut(Color.White, shadow = b.shadow, offset = 5.dp, shape = CutShape(12.dp))
@@ -122,7 +120,7 @@ private fun ClaimedRow(state: AppState, e: LibraryEntry, onOpen: (String) -> Uni
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title.uppercase(), style = MaterialTheme.typography.titleSmall, color = Color.Black)
             claimedText(e)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Color.Black) }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                 StoreChip(e.store)
                 LocalMoney.current.worth(e.worth)?.let {
                     Text(
@@ -130,6 +128,8 @@ private fun ClaimedRow(state: AppState, e: LibraryEntry, onOpen: (String) -> Uni
                         modifier = Modifier.background(b.accent).padding(horizontal = 6.dp, vertical = 3.dp),
                     )
                 }
+                // Le tampon, un par etat : sous la jaquette depuis la 1.78.0, il en cachait le titre.
+                stampOf(e)?.let { KindStamp(it, small = true) }
             }
             // La capture de la confirmation, quand on l'a gardee.
             if (e.proof != null) {

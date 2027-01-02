@@ -619,7 +619,7 @@
     <string name="notif_update_done">Mise à jour %1$s installée</string>
     <string name="notif_update_done_text">L’appli est à jour.</string>
     <string name="whats_new">Quoi de neuf ?</string>
-    <string name="whats_new_text">• Tu vois quel compte est connecté sur Epic, GOG et Steam.\n• Chaque jeu récupéré indique sur quel compte il est allé.</string>
+    <string name="whats_new_text">• Le tampon passe sous l’image : le titre du jeu reste lisible.</string>
     <string name="got_on">Récupéré le %1$s</string>
     <string name="got_account">compte : %1$s</string>
     <string name="got_by_pc_on">Récupéré par le PC le %1$s</string>

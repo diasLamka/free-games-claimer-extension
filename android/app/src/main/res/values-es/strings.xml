@@ -619,7 +619,7 @@
     <string name="notif_update_done">Actualizada a %1$s</string>
     <string name="notif_update_done_text">La app está al día.</string>
     <string name="whats_new">¿Qué hay de nuevo?</string>
-    <string name="whats_new_text">• Vea qué cuenta está conectada en Epic, GOG y Steam.\n• Cada juego conseguido indica a qué cuenta ha ido.</string>
+    <string name="whats_new_text">• El sello va ahora debajo de la imagen: el título del juego se lee bien.</string>
     <string name="got_on">Conseguido el %1$s</string>
     <string name="got_account">cuenta: %1$s</string>
     <string name="got_by_pc_on">Conseguido por el PC el %1$s</string>

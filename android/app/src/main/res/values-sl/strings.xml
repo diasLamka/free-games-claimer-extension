@@ -619,7 +619,7 @@
     <string name="notif_update_done">Posodobljeno na %1$s</string>
     <string name="notif_update_done_text">Aplikacija je posodobljena.</string>
     <string name="whats_new">Kaj je novega?</string>
-    <string name="whats_new_text">• Oglejte si, kateri račun je prijavljen v Epicu, GOG in Steamu.\n• Pri vsaki prevzeti igri piše, na kateri račun je šla.</string>
+    <string name="whats_new_text">• Žig je zdaj pod sliko: naslov igre ostane berljiv.</string>
     <string name="got_on">Prevzeto %1$s</string>
     <string name="got_account">račun: %1$s</string>
     <string name="got_by_pc_on">Prevzel računalnik %1$s</string>

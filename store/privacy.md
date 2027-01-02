@@ -1,6 +1,6 @@
 # Privacy policy
 
-**ClaimMyGames -- last updated 2027-01-02 (extension 2.167.0)**
+**ClaimMyGames -- last updated 2027-01-02 (extension 2.168.0)**
 
 [Version française](#politique-de-confidentialité)
 
@@ -38,7 +38,6 @@ GOG and Steam claiming is off on a new install.
 - **Wish-list prices**: the title or Steam number of your wishes, to IsThereAnyDeal (with your own key) and CheapShark.
 - **Home Assistant**: the free games, to the address you typed.
 - **Fab**: an anonymous read of its free page.
-- **IndieGala**: an anonymous read of its free games page, and, one game at a time, its page opened with your own session to claim the game.
 - **Scam shield**: looks at the title and password fields of the pages you open, on your machine only. Nothing is sent or kept.
 
 Turning an option off stops its requests.
@@ -65,7 +64,7 @@ The technical detail, request by request, is in `SECURITY.md` (French).
 
 # Politique de confidentialité
 
-**ClaimMyGames -- mise à jour le 2027-01-02 (extension 2.167.0)**
+**ClaimMyGames -- mise à jour le 2027-01-02 (extension 2.168.0)**
 
 ## En une phrase
 
@@ -101,7 +100,6 @@ La récupération sur GOG et Steam est coupée sur une installation neuve.
 - **Prix des souhaits** : le titre ou le numéro Steam de vos souhaits, à IsThereAnyDeal (avec votre clé) et CheapShark.
 - **Home Assistant** : les jeux gratuits, à l'adresse que vous avez saisie.
 - **Fab** : une lecture anonyme de sa page gratuite.
-- **IndieGala** : une lecture anonyme de sa page de jeux offerts et, un jeu à la fois, sa fiche ouverte avec votre propre session pour récupérer le jeu.
 - **Bouclier anti-arnaque** : regarde le titre et les champs de mot de passe des pages ouvertes, sur votre machine seulement. Rien n'est envoyé ni gardé.
 
 Couper une option arrête ses requêtes.

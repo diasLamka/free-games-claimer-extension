@@ -83,7 +83,7 @@ function outcomeLabel(outcome) {
 const cap = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);
 
 /* Les etiquettes de magasin du popup, pour que la page parle pareil. */
-const TAGS = { epic: 'EPIC', 'epic-mobile': 'EPIC MOBILE', fab: 'FAB', indiegala: 'INDIEGALA', gog: 'GOG', amazon: 'LUNA', steam: 'STEAM' };
+const TAGS = { epic: 'EPIC', 'epic-mobile': 'EPIC MOBILE', fab: 'FAB', gog: 'GOG', amazon: 'LUNA', steam: 'STEAM' };
 
 function storeTag(store) {
   const nom = STORE_LABELS[store] || store || '';
@@ -330,10 +330,10 @@ function render() {
          offre est passee a cote. */
       const issue = outcomeLabel(r.outcome);
       const mots = cap(issue.text) + (r.verdict ? ` (${r.verdict})` : '');
-      const tampon = el('span', `stamp ${issue.stamp} on-art`, issue.word);
+      const tampon = el('span', `stamp ${issue.stamp} in-card`, issue.word);
       tampon.title = mots;
       tampon.setAttribute('aria-label', mots);
-      vignette.append(tampon);
+      meta.append(tampon);
 
       /* Le passeport (2.131.0) : tout ce qu'on sait de CE jeu, a la demande. */
       const passages = r.title ? recurrenceFor(index, r.title, normaliseTitle) : null;

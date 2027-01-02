@@ -619,7 +619,7 @@
     <string name="notif_update_done">Auf %1$s aktualisiert</string>
     <string name="notif_update_done_text">Die App ist aktuell.</string>
     <string name="whats_new">Was ist neu?</string>
-    <string name="whats_new_text">• Sieh, welches Konto bei Epic, GOG und Steam angemeldet ist.\n• Bei jedem abgeholten Spiel steht, auf welches Konto es ging.</string>
+    <string name="whats_new_text">• Der Stempel sitzt jetzt unter dem Bild: Der Spieltitel bleibt lesbar.</string>
     <string name="got_on">Geholt am %1$s</string>
     <string name="got_account">Konto: %1$s</string>
     <string name="got_by_pc_on">Vom PC geholt am %1$s</string>

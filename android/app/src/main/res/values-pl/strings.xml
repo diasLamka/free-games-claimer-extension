@@ -619,7 +619,7 @@
     <string name="notif_update_done">Zaktualizowano do %1$s</string>
     <string name="notif_update_done_text">Aplikacja jest aktualna.</string>
     <string name="whats_new">Co nowego?</string>
-    <string name="whats_new_text">• Zobacz, które konto jest zalogowane w Epic, GOG i Steam.\n• Przy każdej odebranej grze widać, na które konto trafiła.</string>
+    <string name="whats_new_text">• Pieczątka jest teraz pod obrazkiem: tytuł gry pozostaje czytelny.</string>
     <string name="got_on">Odebrano: %1$s</string>
     <string name="got_account">konto: %1$s</string>
     <string name="got_by_pc_on">Odebrane przez komputer: %1$s</string>
