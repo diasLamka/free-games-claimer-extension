@@ -146,7 +146,6 @@
     <string name="status_claimed">Alındı</string>
     <string name="free">Ücretsiz</string>
     <string name="until">%1$s tarihine kadar</string>
-    <string name="claimed_on">%1$s tarihinde alındı</string>
     <string name="action_claim">Al</string>
     <string name="action_claim_all">Hepsini al</string>
     <string name="action_open">Aç</string>
@@ -619,11 +618,11 @@
     <string name="notif_update_done">%1$s sürümüne güncellendi</string>
     <string name="notif_update_done_text">Uygulama güncel.</string>
     <string name="whats_new">Neler yeni?</string>
-    <string name="whats_new_text">• Damga artık resmin altında: oyunun adı okunaklı kalıyor.</string>
+    <string name="whats_new_text">• Zaten sahip olduğunuz oyun bunu bir kez söyler: damga ve tarih.\n• Damga artık resmin altında: oyunun adı okunaklı kalıyor.</string>
     <string name="got_on">Alındı: %1$s</string>
     <string name="got_account">hesap: %1$s</string>
     <string name="got_by_pc_on">PC tarafından alındı: %1$s</string>
-    <string name="got_seen_on">Zaten sizin, görüldü: %1$s</string>
+    <string name="got_seen_on">Görüldü: %1$s</string>
     <string name="hidden_one">Gizlendi: %1$s</string>
     <string name="hidden_restore">Gizlenenleri göster (%1$d)</string>
     <string name="verdict_steam_wait">Steam: 20 dakika sonra dene</string>

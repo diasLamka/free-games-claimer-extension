@@ -146,7 +146,6 @@
     <string name="status_claimed">Riscattato</string>
     <string name="free">Gratis</string>
     <string name="until">Fino al %1$s</string>
-    <string name="claimed_on">Riscattato il %1$s</string>
     <string name="action_claim">Riscatta</string>
     <string name="action_claim_all">Riscatta tutto</string>
     <string name="action_open">Apri</string>
@@ -619,11 +618,11 @@
     <string name="notif_update_done">Aggiornata alla %1$s</string>
     <string name="notif_update_done_text">L’app è aggiornata.</string>
     <string name="whats_new">Novità?</string>
-    <string name="whats_new_text">• Il timbro ora è sotto l’immagine: il titolo del gioco resta leggibile.</string>
+    <string name="whats_new_text">• Un gioco che avevi già lo dice una sola volta: il timbro e la data.\n• Il timbro ora è sotto l’immagine: il titolo del gioco resta leggibile.</string>
     <string name="got_on">Riscattato il %1$s</string>
     <string name="got_account">account: %1$s</string>
     <string name="got_by_pc_on">Riscattato dal PC il %1$s</string>
-    <string name="got_seen_on">Già tuo, visto il %1$s</string>
+    <string name="got_seen_on">Visto il %1$s</string>
     <string name="hidden_one">Nascosto: %1$s</string>
     <string name="hidden_restore">Mostra nascosti (%1$d)</string>
     <string name="verdict_steam_wait">Steam: riprova tra 20 minuti</string>

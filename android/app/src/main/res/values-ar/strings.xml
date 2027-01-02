@@ -146,7 +146,6 @@
     <string name="status_claimed">تم الاستلام</string>
     <string name="free">مجاني</string>
     <string name="until">حتى %1$s</string>
-    <string name="claimed_on">استُلمت في %1$s</string>
     <string name="action_claim">استلام</string>
     <string name="action_claim_all">استلام الكل</string>
     <string name="action_open">فتح</string>
@@ -619,11 +618,11 @@
     <string name="notif_update_done">تم التحديث إلى %1$s</string>
     <string name="notif_update_done_text">التطبيق محدّث.</string>
     <string name="whats_new">ما الجديد؟</string>
-    <string name="whats_new_text">• أصبح الختم أسفل الصورة: يبقى اسم اللعبة مقروءًا.</string>
+    <string name="whats_new_text">• اللعبة التي تملكها تذكر ذلك مرة واحدة: الختم والتاريخ.\n• أصبح الختم أسفل الصورة: يبقى اسم اللعبة مقروءًا.</string>
     <string name="got_on">تم الاستلام في %1$s</string>
     <string name="got_account">الحساب: %1$s</string>
     <string name="got_by_pc_on">استلمها الحاسوب في %1$s</string>
-    <string name="got_seen_on">لك بالفعل، شوهدت في %1$s</string>
+    <string name="got_seen_on">شوهدت في %1$s</string>
     <string name="hidden_one">مخفي: %1$s</string>
     <string name="hidden_restore">إظهار المخفي (%1$d)</string>
     <string name="verdict_steam_wait">Steam: أعد المحاولة بعد 20 دقيقة</string>

@@ -186,9 +186,7 @@ fun OfferCard(o: Offer, state: AppState, now: Long, onOpen: (String) -> Unit, mo
             if (l.skipped) skipText(o, state)?.let {
                 Text("✕ " + it, style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            if (l.claimed?.ts != null) {
-                Text("> " + stringResource(R.string.claimed_on, Fmt.date(l.claimed.ts)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
-            } else if (l.attempt?.verdict != null && l.attempt.verdict !in Verdicts.ACQUIRED) {
+            if (l.claimed == null && l.attempt?.verdict != null && l.attempt.verdict !in Verdicts.ACQUIRED) {
                 Text("! " + verdictText(l.attempt.verdict, null), style = MaterialTheme.typography.bodySmall, color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (l.retryAt != null) Text("> " + stringResource(R.string.rec_next_retry, Fmt.left(context, l.retryAt, now)), style = MaterialTheme.typography.bodySmall, color = Color.Black)
             }

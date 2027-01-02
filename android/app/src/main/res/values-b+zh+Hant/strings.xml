@@ -146,7 +146,6 @@
     <string name="status_claimed">已領取</string>
     <string name="free">免費</string>
     <string name="until">截至 %1$s</string>
-    <string name="claimed_on">領取於 %1$s</string>
     <string name="action_claim">領取</string>
     <string name="action_claim_all">全部領取</string>
     <string name="action_open">開啟</string>
@@ -619,11 +618,11 @@
     <string name="notif_update_done">已更新至 %1$s</string>
     <string name="notif_update_done_text">應用程式已是最新版本。</string>
     <string name="whats_new">有什麼新內容？</string>
-    <string name="whats_new_text">• 印章現在位於圖片下方，遊戲名稱清晰可讀。</string>
+    <string name="whats_new_text">• 已擁有的遊戲只提示一次：印章和日期。\n• 印章現在位於圖片下方，遊戲名稱清晰可讀。</string>
     <string name="got_on">於 %1$s 領取</string>
     <string name="got_account">帳戶：%1$s</string>
     <string name="got_by_pc_on">電腦於 %1$s 領取</string>
-    <string name="got_seen_on">已歸你所有，%1$s 發現</string>
+    <string name="got_seen_on">%1$s 發現</string>
     <string name="hidden_one">已隱藏：%1$s</string>
     <string name="hidden_restore">顯示已隱藏（%1$d）</string>
     <string name="verdict_steam_wait">Steam：請 20 分鐘後重試</string>

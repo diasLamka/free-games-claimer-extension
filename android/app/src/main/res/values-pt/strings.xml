@@ -146,7 +146,6 @@
     <string name="status_claimed">Resgatado</string>
     <string name="free">Grátis</string>
     <string name="until">Até %1$s</string>
-    <string name="claimed_on">Resgatado em %1$s</string>
     <string name="action_claim">Resgatar</string>
     <string name="action_claim_all">Resgatar tudo</string>
     <string name="action_open">Abrir</string>
@@ -619,11 +618,11 @@
     <string name="notif_update_done">Atualizado para %1$s</string>
     <string name="notif_update_done_text">O app está atualizado.</string>
     <string name="whats_new">O que há de novo?</string>
-    <string name="whats_new_text">• O carimbo agora fica abaixo da imagem: o título do jogo continua legível.</string>
+    <string name="whats_new_text">• Um jogo que você já tinha diz isso só uma vez: o carimbo e a data.\n• O carimbo agora fica abaixo da imagem: o título do jogo continua legível.</string>
     <string name="got_on">Resgatado em %1$s</string>
     <string name="got_account">conta: %1$s</string>
     <string name="got_by_pc_on">Resgatado pelo PC em %1$s</string>
-    <string name="got_seen_on">Já é seu, visto em %1$s</string>
+    <string name="got_seen_on">Visto em %1$s</string>
     <string name="hidden_one">Oculto: %1$s</string>
     <string name="hidden_restore">Mostrar ocultos (%1$d)</string>
     <string name="verdict_steam_wait">Steam: tente em 20 minutos</string>

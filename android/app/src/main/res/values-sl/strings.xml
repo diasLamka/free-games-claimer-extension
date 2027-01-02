@@ -146,7 +146,6 @@
     <string name="status_claimed">Prevzeto</string>
     <string name="free">Brezplačno</string>
     <string name="until">Do %1$s</string>
-    <string name="claimed_on">Prevzeto %1$s</string>
     <string name="action_claim">Prevzemi</string>
     <string name="action_claim_all">Prevzemi vse</string>
     <string name="action_open">Odpri</string>
@@ -619,11 +618,11 @@
     <string name="notif_update_done">Posodobljeno na %1$s</string>
     <string name="notif_update_done_text">Aplikacija je posodobljena.</string>
     <string name="whats_new">Kaj je novega?</string>
-    <string name="whats_new_text">• Žig je zdaj pod sliko: naslov igre ostane berljiv.</string>
+    <string name="whats_new_text">• Igra, ki ste jo že imeli, to pove le enkrat: žig in datum.\n• Žig je zdaj pod sliko: naslov igre ostane berljiv.</string>
     <string name="got_on">Prevzeto %1$s</string>
     <string name="got_account">račun: %1$s</string>
     <string name="got_by_pc_on">Prevzel računalnik %1$s</string>
-    <string name="got_seen_on">Že vaša, opaženo %1$s</string>
+    <string name="got_seen_on">Opaženo %1$s</string>
     <string name="hidden_one">Skrito: %1$s</string>
     <string name="hidden_restore">Pokaži skrite (%1$d)</string>
     <string name="verdict_steam_wait">Steam: poskusi čez 20 minut</string>

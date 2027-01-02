@@ -146,7 +146,6 @@
     <string name="status_claimed">Đã nhận</string>
     <string name="free">Miễn phí</string>
     <string name="until">Đến %1$s</string>
-    <string name="claimed_on">Đã nhận ngày %1$s</string>
     <string name="action_claim">Nhận</string>
     <string name="action_claim_all">Nhận tất cả</string>
     <string name="action_open">Mở</string>
@@ -619,11 +618,11 @@
     <string name="notif_update_done">Đã cập nhật lên %1$s</string>
     <string name="notif_update_done_text">Ứng dụng đã được cập nhật.</string>
     <string name="whats_new">Có gì mới?</string>
-    <string name="whats_new_text">• Con dấu nay nằm dưới ảnh: tên trò chơi luôn dễ đọc.</string>
+    <string name="whats_new_text">• Trò chơi bạn đã có chỉ báo một lần: con dấu và ngày.\n• Con dấu nay nằm dưới ảnh: tên trò chơi luôn dễ đọc.</string>
     <string name="got_on">Đã nhận ngày %1$s</string>
     <string name="got_account">tài khoản: %1$s</string>
     <string name="got_by_pc_on">PC đã nhận ngày %1$s</string>
-    <string name="got_seen_on">Đã là của bạn, thấy ngày %1$s</string>
+    <string name="got_seen_on">Thấy ngày %1$s</string>
     <string name="hidden_one">Đã ẩn: %1$s</string>
     <string name="hidden_restore">Hiện mục ẩn (%1$d)</string>
     <string name="verdict_steam_wait">Steam: thử lại sau 20 phút</string>

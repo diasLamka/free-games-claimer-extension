@@ -168,7 +168,7 @@ enum class StampKind { CLAIMED, OWNED, SKIPPED, FAILED, WAITING }
 /** Le tampon d'un jeu obtenu : pris, ou seulement vu deja a toi (1.70.0). */
 fun stampOf(e: io.github.diaslamka.freegames.model.LibraryEntry): StampKind? = if (e.seen == true) StampKind.OWNED else stampKindOf(e.status)
 
-/** « Recupere le 24 dec. », par qui, ou « Deja a toi, vu le... » : la date, et ce qu'elle veut dire. */
+/** « Recupere le 24 dec. », par qui, ou « Vu le... » : la date, et ce qu'elle veut dire. Le tampon a cote dit deja « Deja a toi ». */
 @Composable
 fun claimedText(e: io.github.diaslamka.freegames.model.LibraryEntry): String? = e.ts?.let {
     val phrase = when {

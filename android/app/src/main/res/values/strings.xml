@@ -147,7 +147,6 @@
     <string name="status_claimed">Claimed</string>
     <string name="free">Free</string>
     <string name="until">Until %1$s</string>
-    <string name="claimed_on">Claimed on %1$s</string>
     <string name="action_claim">Claim</string>
     <string name="action_claim_all">Claim all</string>
     <string name="action_open">Open</string>
@@ -620,11 +619,11 @@
     <string name="notif_update_done">Updated to %1$s</string>
     <string name="notif_update_done_text">The app is up to date.</string>
     <string name="whats_new">What’s new?</string>
-    <string name="whats_new_text">• The stamp now sits under the picture: the game’s title stays readable.</string>
+    <string name="whats_new_text">• A game you already had says so once: the stamp, and the date it was seen.\n• The stamp now sits under the picture: the game’s title stays readable.</string>
     <string name="got_on">Claimed on %1$s</string>
     <string name="got_account">account: %1$s</string>
     <string name="got_by_pc_on">Claimed by the PC on %1$s</string>
-    <string name="got_seen_on">Already yours, seen on %1$s</string>
+    <string name="got_seen_on">Seen on %1$s</string>
     <string name="hidden_one">Hidden: %1$s</string>
     <string name="hidden_restore">Show hidden (%1$d)</string>
     <string name="verdict_steam_wait">Steam: try again in 20 minutes</string>

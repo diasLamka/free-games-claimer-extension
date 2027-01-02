@@ -146,7 +146,6 @@
     <string name="status_claimed">Забрано</string>
     <string name="free">Безкоштовно</string>
     <string name="until">До %1$s</string>
-    <string name="claimed_on">Забрано %1$s</string>
     <string name="action_claim">Забрати</string>
     <string name="action_claim_all">Забрати все</string>
     <string name="action_open">Відкрити</string>
@@ -619,11 +618,11 @@
     <string name="notif_update_done">Оновлено до %1$s</string>
     <string name="notif_update_done_text">Застосунок оновлено.</string>
     <string name="whats_new">Що нового?</string>
-    <string name="whats_new_text">• Штамп тепер під зображенням: назва гри лишається читабельною.</string>
+    <string name="whats_new_text">• Гра, яку ви вже мали, каже про це один раз: штамп і дата.\n• Штамп тепер під зображенням: назва гри лишається читабельною.</string>
     <string name="got_on">Забрано %1$s</string>
     <string name="got_account">акаунт: %1$s</string>
     <string name="got_by_pc_on">Забрано ПК %1$s</string>
-    <string name="got_seen_on">Уже ваша, помічено %1$s</string>
+    <string name="got_seen_on">Помічено %1$s</string>
     <string name="hidden_one">Приховано: %1$s</string>
     <string name="hidden_restore">Показати приховані (%1$d)</string>
     <string name="verdict_steam_wait">Steam: спробуйте за 20 хвилин</string>

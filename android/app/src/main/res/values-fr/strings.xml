@@ -146,7 +146,6 @@
     <string name="status_claimed">Récupéré</string>
     <string name="free">Gratuit</string>
     <string name="until">Jusqu\'au %1$s</string>
-    <string name="claimed_on">Récupéré le %1$s</string>
     <string name="action_claim">Récupérer</string>
     <string name="action_claim_all">Tout récupérer</string>
     <string name="action_open">Ouvrir</string>
@@ -619,11 +618,11 @@
     <string name="notif_update_done">Mise à jour %1$s installée</string>
     <string name="notif_update_done_text">L’appli est à jour.</string>
     <string name="whats_new">Quoi de neuf ?</string>
-    <string name="whats_new_text">• Le tampon passe sous l’image : le titre du jeu reste lisible.</string>
+    <string name="whats_new_text">• Un jeu que tu avais déjà ne le dit plus qu’une fois : le tampon, et la date où il a été vu.\n• Le tampon passe sous l’image : le titre du jeu reste lisible.</string>
     <string name="got_on">Récupéré le %1$s</string>
     <string name="got_account">compte : %1$s</string>
     <string name="got_by_pc_on">Récupéré par le PC le %1$s</string>
-    <string name="got_seen_on">Déjà à toi, vu le %1$s</string>
+    <string name="got_seen_on">Vu le %1$s</string>
     <string name="hidden_one">Masqué : %1$s</string>
     <string name="hidden_restore">Réafficher (%1$d)</string>
     <string name="verdict_steam_wait">Steam : réessaie dans 20 minutes</string>

@@ -146,7 +146,6 @@
     <string name="status_claimed">Geholt</string>
     <string name="free">Gratis</string>
     <string name="until">Bis %1$s</string>
-    <string name="claimed_on">Geholt am %1$s</string>
     <string name="action_claim">Holen</string>
     <string name="action_claim_all">Alle holen</string>
     <string name="action_open">Öffnen</string>
@@ -619,11 +618,11 @@
     <string name="notif_update_done">Auf %1$s aktualisiert</string>
     <string name="notif_update_done_text">Die App ist aktuell.</string>
     <string name="whats_new">Was ist neu?</string>
-    <string name="whats_new_text">• Der Stempel sitzt jetzt unter dem Bild: Der Spieltitel bleibt lesbar.</string>
+    <string name="whats_new_text">• Ein Spiel, das du schon hattest, sagt es nur noch einmal: der Stempel und das Datum.\n• Der Stempel sitzt jetzt unter dem Bild: Der Spieltitel bleibt lesbar.</string>
     <string name="got_on">Geholt am %1$s</string>
     <string name="got_account">Konto: %1$s</string>
     <string name="got_by_pc_on">Vom PC geholt am %1$s</string>
-    <string name="got_seen_on">Gehört dir schon, gesehen am %1$s</string>
+    <string name="got_seen_on">Gesehen am %1$s</string>
     <string name="hidden_one">Ausgeblendet: %1$s</string>
     <string name="hidden_restore">Wieder anzeigen (%1$d)</string>
     <string name="verdict_steam_wait">Steam: in 20 Minuten erneut versuchen</string>

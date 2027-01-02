@@ -4,6 +4,11 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Appli 1.78.1 -- 2027-01-02
+
+- **« Deja a toi » ne s'affiche plus en double** : le tampon le dit, la ligne d'a cote ne garde que la date (« Vu le 2 janv. »).
+- La grande carte d'un jeu vu deja a toi n'ajoute plus « Recupere le... » : c'etait faux, et la date etait deja au-dessus.
+
 ## Extension 2.168.0 et appli 1.78.0 -- 2027-01-02
 
 - **Le tampon passe sous l'image**, dans le popup, le tableau de bord, l'Historique et l'appli : pose dessus, il cachait le titre dessine dans la jaquette.

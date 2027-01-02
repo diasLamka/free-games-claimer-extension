@@ -146,7 +146,6 @@
     <string name="status_claimed">Odebrana</string>
     <string name="free">Za darmo</string>
     <string name="until">Do %1$s</string>
-    <string name="claimed_on">Odebrano %1$s</string>
     <string name="action_claim">Odbierz</string>
     <string name="action_claim_all">Odbierz wszystko</string>
     <string name="action_open">Otwórz</string>
@@ -619,11 +618,11 @@
     <string name="notif_update_done">Zaktualizowano do %1$s</string>
     <string name="notif_update_done_text">Aplikacja jest aktualna.</string>
     <string name="whats_new">Co nowego?</string>
-    <string name="whats_new_text">• Pieczątka jest teraz pod obrazkiem: tytuł gry pozostaje czytelny.</string>
+    <string name="whats_new_text">• Gra, którą już masz, mówi o tym tylko raz: pieczątka i data.\n• Pieczątka jest teraz pod obrazkiem: tytuł gry pozostaje czytelny.</string>
     <string name="got_on">Odebrano: %1$s</string>
     <string name="got_account">konto: %1$s</string>
     <string name="got_by_pc_on">Odebrane przez komputer: %1$s</string>
-    <string name="got_seen_on">Już Twoje, zauważono: %1$s</string>
+    <string name="got_seen_on">Zauważono: %1$s</string>
     <string name="hidden_one">Ukryto: %1$s</string>
     <string name="hidden_restore">Pokaż ukryte (%1$d)</string>
     <string name="verdict_steam_wait">Steam: spróbuj za 20 minut</string>
