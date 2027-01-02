@@ -566,6 +566,9 @@
   "updatedBody": {
     "message": "Teraz beží verzia $1."
   },
+  "whatsNew": {
+    "message": "Čo je nové?"
+  },
   "rollAsking": {
     "message": "Pýtame sa obchodov"
   },

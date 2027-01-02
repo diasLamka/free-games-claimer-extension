@@ -1402,6 +1402,16 @@
     <span id="update-banner-say" role="status"></span>
     <button class="btn-sm" id="update-banner-now" data-i18n="updateNow"></button>
     <button class="btn-sm" id="update-banner-later" data-i18n="notifyActionSnooze"></button>
+    <button class="btn-sm" id="update-banner-news" aria-expanded="false" aria-controls="update-banner-text" data-i18n="whatsNew" hidden></button>
+    <span class="news" id="update-banner-text" hidden></span>
+  </div>
+
+  <!-- La version qui vient de se mettre en place, et ce qu'elle change (2.162.0) : toutes les installations. -->
+  <div class="stopped update" id="updated-banner" hidden>
+    <span id="updated-banner-say" role="status"></span>
+    <button class="btn-sm" id="updated-banner-news" aria-expanded="false" aria-controls="updated-banner-text" data-i18n="whatsNew" hidden></button>
+    <button class="btn-sm" id="updated-banner-close" data-i18n="sentinelClose"></button>
+    <span class="news" id="updated-banner-text" hidden></span>
   </div>
 
   <div class="stopped" id="stopped-banner" hidden>
@@ -2250,7 +2260,9 @@
         <p class="hint" data-i18n="updateHint"></p>
         <div class="actions">
           <button id="update-now" data-i18n="updateNow"></button>
+          <button id="update-news" aria-expanded="false" aria-controls="update-news-text" data-i18n="whatsNew" hidden></button>
         </div>
+        <p class="hint news" id="update-news-text" hidden></p>
         <p class="hint" id="update-state" role="status"></p>
       </details>
     </section>

@@ -16,7 +16,7 @@
  *     everywhere; the build refuses a key that does not exist in both locales,
  *     which is the only way a missing translation shows up before shipping.
  */
-import { t, translateDocument, setLocale, intlLocale } from '../lib/i18n.js';
+import { t, translateDocument, setLocale, intlLocale, currentLocale } from '../lib/i18n.js';
 import { STORE_LABELS, STORES, normaliseTitle, displayTitle as plainTitle, mysteryNumber, sizedImage } from '../watch/offer.js';
 import {
   preview, judge, REASONS, readWorth, isExtraContent, baseGameMissing, TAG_PRESETS,
@@ -65,6 +65,7 @@ import { KEY_SEASONS, readSeasons, seasonStatus } from '../watch/schedule/season
 import { KEY_HOTTE, readHotte, shelve, setGiven, takeOut, qrText, ownedForCodes, duplicateCodes } from '../watch/hotte.js';
 import { assessPage, officialDomains, shieldLines, LEVELS as SHIELD_LEVELS, BRANDS as SHIELD_BRANDS, SHIELD_SCRIPT_ID, SHIELD_ORIGINS } from '../watch/shield.js';
 import { KEY_LATEST, newerPublished, updateMessage } from '../watch/self-update.js';
+import { KEY_NEWS, NEWS_FILE, NEWS_URL, newsPending, newsText, readNews } from '../watch/news.js';
 import { KEY_ROLL, ROLL_STALE_MS, readRoll, rollView } from '../watch/roll-call.js';
 import { paintRoll } from './appel.js';
 import { coopTitles, compareLists, decodeList, encodeList } from '../watch/together.js';
@@ -3519,6 +3520,7 @@ async function render() {
 
   setLocale(ui.language === 'auto' ? null : ui.language);
   translateDocument();
+  paintNews();
   applyLook();
   if (EN_ONGLET) document.title = t('dashboardTitle');
 
@@ -5010,7 +5012,55 @@ function showLatest(state) {
   document.getElementById('update-version').textContent = [t('updateVersion', running), version && t('updateAvailable', version)].filter(Boolean).join(' ');
   document.getElementById('update-banner').hidden = !version || state.later === version;
   document.getElementById('update-banner-say').textContent = version ? t('updateAvailable', version) : '';
+  if (version) askPublishedNews(version);
 }
+
+/* « Quoi de neuf ? » (2.162.0), voir watch/news.js. Le bouton n'apparait que si le texte de cette version est la. */
+const NEWS_BUTTONS = [['update-banner-news', 'update-banner-text'], ['update-news', 'update-news-text'], ['updated-banner-news', 'updated-banner-text']];
+for (const [bouton, texte] of NEWS_BUTTONS) {
+  document.getElementById(bouton).addEventListener('click', (e) => {
+    const zone = document.getElementById(texte);
+    zone.hidden = !zone.hidden;
+    e.currentTarget.setAttribute('aria-expanded', String(!zone.hidden));
+  });
+}
+
+/* Les textes lus : ceux de la version publiee, ceux de la version qui vient de se mettre en place. Poses a chaque rendu, apres la langue. */
+const news = { asked: null, published: null, updated: null, current: null };
+function paintNews() {
+  const pose = ([bouton, texte], lus, version) => {
+    const contenu = newsText(lus, version, currentLocale());
+    document.getElementById(texte).textContent = contenu || '';
+    document.getElementById(bouton).hidden = !contenu;
+  };
+  pose(NEWS_BUTTONS[0], news.published, news.asked);
+  pose(NEWS_BUTTONS[1], news.published, news.asked);
+  pose(NEWS_BUTTONS[2], news.current, news.updated);
+  document.getElementById('updated-banner').hidden = !news.updated;
+  document.getElementById('updated-banner-say').textContent = news.updated ? t('updatedBody', news.updated) : '';
+}
+
+async function askPublishedNews(version) {
+  if (news.asked === version) return;
+  news.asked = version;
+  const lus = await readNews({ fetch: (u, i) => fetch(u, i), url: NEWS_URL, version });
+  if (news.asked !== version) return;
+  news.published = lus;
+  paintNews();
+}
+
+(async () => {
+  const running = api.runtime.getManifest().version;
+  if (!newsPending((await api.storage.local.get(KEY_NEWS))[KEY_NEWS], running)) return;
+  news.current = await readNews({ fetch: (u, i) => fetch(u, i), url: api.runtime.getURL(NEWS_FILE), version: running });
+  news.updated = running;
+  paintNews();
+})();
+document.getElementById('updated-banner-close').addEventListener('click', () => {
+  news.updated = null;
+  paintNews();
+  api.storage.local.remove(KEY_NEWS);
+});
 
 document.getElementById('update-banner-later').addEventListener('click', async () => {
   const state = (await api.storage.local.get(KEY_LATEST))[KEY_LATEST];

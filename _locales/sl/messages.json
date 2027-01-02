@@ -566,6 +566,9 @@
   "updatedBody": {
     "message": "Zdaj teče različica $1."
   },
+  "whatsNew": {
+    "message": "Kaj je novega?"
+  },
   "rollAsking": {
     "message": "Sprašujemo trgovine"
   },

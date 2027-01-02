@@ -566,6 +566,9 @@
   "updatedBody": {
     "message": "الإصدار $1 قيد التشغيل الآن."
   },
+  "whatsNew": {
+    "message": "ما الجديد؟"
+  },
   "rollAsking": {
     "message": "جارٍ سؤال المتاجر"
   },

@@ -566,6 +566,9 @@
   "updatedBody": {
     "message": "Hiện đang chạy phiên bản $1."
   },
+  "whatsNew": {
+    "message": "Có gì mới?"
+  },
   "rollAsking": {
     "message": "Đang hỏi các cửa hàng"
   },

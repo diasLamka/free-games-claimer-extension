@@ -566,6 +566,9 @@
   "updatedBody": {
     "message": "Теперь работает версия $1."
   },
+  "whatsNew": {
+    "message": "Что нового?"
+  },
   "rollAsking": {
     "message": "Опрашиваем магазины"
   },

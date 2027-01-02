@@ -566,6 +566,9 @@
   "updatedBody": {
     "message": "La versione $1 è ora in esecuzione."
   },
+  "whatsNew": {
+    "message": "Novità?"
+  },
   "rollAsking": {
     "message": "Chiediamo ai negozi"
   },

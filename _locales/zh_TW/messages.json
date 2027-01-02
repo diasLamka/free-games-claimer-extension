@@ -566,6 +566,9 @@
   "updatedBody": {
     "message": "版本 $1 正在執行。"
   },
+  "whatsNew": {
+    "message": "有什麼新內容？"
+  },
   "rollAsking": {
     "message": "正在詢問各商店"
   },

@@ -4,6 +4,12 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.162.0 -- 2027-01-02
+
+- **« Quoi de neuf ? »**, comme dans l'appli : apres une mise a jour, le popup dit quelle version est en place et ce qu'elle change, jusqu'a ce qu'on ferme le bandeau. Valable aussi pour une version venue d'un magasin d'extensions.
+- Dossier charge a la main : le texte se lit aussi AVANT de prendre la version, dans le bandeau et dans les Reglages.
+- Une seule source, `lib/news.json`, dans les dix-sept langues ; un test refuse une version sans son texte.
+
 ## Appli 1.75.0 -- 2027-01-02
 
 - **« Quoi de neuf ? » avant d'installer** : le bandeau de mise a jour et les Reglages montrent ce qui change dans la version proposee, dans la langue de l'appli. Jusqu'ici, on ne le lisait qu'une fois la version installee.

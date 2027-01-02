@@ -187,6 +187,7 @@ export function fichiersDuPaquet(variante) {
     ...referencesManifeste(manifeste),
     ...PAGES_A_L_EXECUTION,
     ...locales(),
+    'lib/news.json', // lu a l'execution par watch/news.js : aucun import ne le cite
   ];
 
   while (aVoir.length) {

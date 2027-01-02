@@ -78,6 +78,7 @@ import { KEY_PHONE, PRIORITY, phoneTarget, pushToPhone } from './watch/phone.js'
 import { EVENTS as HOME_EVENTS, KEY_HOME, homeEvent, homeTarget, pushHome } from './watch/homeassistant.js';
 import { currentLocale, intlLocale, keysWith, setLocale, t } from './lib/i18n.js';
 import { composeEngineText, engineTemplates, engineTitle } from './watch/engine-text.js';
+import { KEY_NEWS } from './watch/news.js';
 import { ALARM_DISK, DISK_PERIOD_MIN, LATEST_ON_OPEN_MS, checkDisk, checkLatest, requestUpdate, updatedNotice } from './watch/self-update.js';
 import { rollCaller } from './watch/roll-call.js';
 import { badgeState, effectiveQuiet, inQuietHours, onVacation, readVacation } from './watch/notify-policy.js';
@@ -1720,6 +1721,8 @@ api.runtime.onInstalled.addListener((details) => {
   const n = updatedNotice(details, api.runtime.getManifest().version);
   if (!n) return;
   record('info', `mise a jour appliquee : ${n.from} -> ${n.to}`);
+  // Le popup le dira, avec ce qui change, jusqu'a ce qu'on ferme le bandeau (2.162.0).
+  api.storage.local.set({ [KEY_NEWS]: { version: n.to } }).catch((e) => record('warn', 'annonce de mise a jour non gardee', e));
   langue
     .then(() => api.notifications.create('fgc-mise-a-jour', {
       type: 'basic', iconUrl: 'icons/icon128.png', title: t('updatedTitle'), message: t('updatedBody', n.to),

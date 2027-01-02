@@ -566,6 +566,9 @@
   "updatedBody": {
     "message": "$1 sürümü çalışıyor."
   },
+  "whatsNew": {
+    "message": "Neler yeni?"
+  },
   "rollAsking": {
     "message": "Mağazalara soruluyor"
   },
