@@ -119,9 +119,6 @@
   "noEndDate": {
     "message": "無截止日期"
   },
-  "alreadyOwned": {
-    "message": "已擁有"
-  },
   "openOfferTitle": {
     "message": "開啟優惠頁面"
   },
@@ -1212,7 +1209,7 @@
     "message": "沒有新內容。檢查於 $1。"
   },
   "alreadyYours": {
-    "message": "自 $2 起已在 $1 擁有"
+    "message": "自 $2 起在 $1"
   },
   "dropUnsupported": {
     "message": "請自行開啟"
@@ -3636,7 +3633,7 @@
     "message": "另一台電腦於 $1 領取"
   },
   "gotSeenOn": {
-    "message": "已歸你所有，$1 發現"
+    "message": "$1 發現"
   },
   "gotAccount": {
     "message": "帳戶：$1"

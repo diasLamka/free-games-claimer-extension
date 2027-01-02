@@ -119,9 +119,6 @@
   "noEndDate": {
     "message": "без дати завершення"
   },
-  "alreadyOwned": {
-    "message": "є у вас"
-  },
   "openOfferTitle": {
     "message": "Відкрити сторінку пропозиції"
   },
@@ -1212,7 +1209,7 @@
     "message": "Нічого нового. Перевірено $1."
   },
   "alreadyYours": {
-    "message": "ваша в $1 з $2"
+    "message": "в $1 з $2"
   },
   "dropUnsupported": {
     "message": "відкрийте самі"
@@ -3636,7 +3633,7 @@
     "message": "Забрано іншим комп’ютером $1"
   },
   "gotSeenOn": {
-    "message": "Уже ваша, помічено $1"
+    "message": "Помічено $1"
   },
   "gotAccount": {
     "message": "акаунт: $1"

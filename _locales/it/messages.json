@@ -119,9 +119,6 @@
   "noEndDate": {
     "message": "nessuna scadenza"
   },
-  "alreadyOwned": {
-    "message": "posseduto"
-  },
   "openOfferTitle": {
     "message": "Apri la pagina dell'offerta"
   },
@@ -1212,7 +1209,7 @@
     "message": "Nulla di nuovo. Controllato $1."
   },
   "alreadyYours": {
-    "message": "tuo su $1 dal $2"
+    "message": "su $1 dal $2"
   },
   "dropUnsupported": {
     "message": "aprilo tu stesso"
@@ -3636,7 +3633,7 @@
     "message": "Riscattato da un altro computer il $1"
   },
   "gotSeenOn": {
-    "message": "Già tuo, visto il $1"
+    "message": "Visto il $1"
   },
   "gotAccount": {
     "message": "account: $1"

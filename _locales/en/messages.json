@@ -119,9 +119,6 @@
   "noEndDate": {
     "message": "no end date"
   },
-  "alreadyOwned": {
-    "message": "owned"
-  },
   "openOfferTitle": {
     "message": "Open the offer page"
   },
@@ -1212,7 +1209,7 @@
     "message": "Nothing new. Checked $1."
   },
   "alreadyYours": {
-    "message": "yours on $1 since $2"
+    "message": "on $1 since $2"
   },
   "dropUnsupported": {
     "message": "open it yourself"
@@ -3636,7 +3633,7 @@
     "message": "Claimed by another computer on $1"
   },
   "gotSeenOn": {
-    "message": "Already yours, seen on $1"
+    "message": "Seen on $1"
   },
   "gotAccount": {
     "message": "account: $1"

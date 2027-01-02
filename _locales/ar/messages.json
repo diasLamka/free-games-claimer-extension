@@ -119,9 +119,6 @@
   "noEndDate": {
     "message": "بلا تاريخ انتهاء"
   },
-  "alreadyOwned": {
-    "message": "مملوكة"
-  },
   "openOfferTitle": {
     "message": "فتح صفحة العرض"
   },
@@ -1212,7 +1209,7 @@
     "message": "لا جديد. آخر فحص $1."
   },
   "alreadyYours": {
-    "message": "ملكك على $1 منذ $2"
+    "message": "على $1 منذ $2"
   },
   "dropUnsupported": {
     "message": "افتحها بنفسك"
@@ -3636,7 +3633,7 @@
     "message": "استلمها حاسوب آخر في $1"
   },
   "gotSeenOn": {
-    "message": "ملكك بالفعل، شوهدت في $1"
+    "message": "شوهدت في $1"
   },
   "gotAccount": {
     "message": "الحساب: $1"

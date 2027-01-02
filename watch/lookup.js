@@ -310,7 +310,8 @@ export function pageOwned({
     logo: logoOf(ou),
     here,
     taken,
-    line: here && jeu ? t(claimedLine(jeu), dateText(jeu.ts)) : t('overlayOwned', storeLabel(ou)),
+    // A vous ici sans date connue : le tampon et le logo disent deja tout.
+    line: !here ? t('overlayOwned', storeLabel(ou)) : jeu ? t(claimedLine(jeu), dateText(jeu.ts)) : '',
     account: compte ? t('gotAccount', compte) : '',
     image: https((jeu && jeu.image) || coverOf(title) || (ranges.find((i) => i.image) || {}).image),
     others: stores.filter((s) => s !== ou).sort(),

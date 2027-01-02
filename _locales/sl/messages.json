@@ -119,9 +119,6 @@
   "noEndDate": {
     "message": "brez datuma poteka"
   },
-  "alreadyOwned": {
-    "message": "v lasti"
-  },
   "openOfferTitle": {
     "message": "Odpri stran ponudbe"
   },
@@ -1212,7 +1209,7 @@
     "message": "Nič novega. Preverjeno $1."
   },
   "alreadyYours": {
-    "message": "vaša v $1 od $2"
+    "message": "v $1 od $2"
   },
   "dropUnsupported": {
     "message": "odprite sami"
@@ -3636,7 +3633,7 @@
     "message": "Prevzel drug računalnik $1"
   },
   "gotSeenOn": {
-    "message": "Že vaša, opaženo $1"
+    "message": "Opaženo $1"
   },
   "gotAccount": {
     "message": "račun: $1"

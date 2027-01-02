@@ -4,6 +4,11 @@ Extrait du bandeau de commentaires de la v2.7.0, sorti du code le 2026-08-27
 lors du decoupage en modules. Le fichier `free-games-claimer.js` est desormais
 genere : voir `build/build.mjs`.
 
+## Extension 2.168.1 -- 2027-01-02
+
+- **« Deja a vous » ne s'affiche plus en double**, comme dans l'appli 1.78.1 : le tampon le dit, le texte d'a cote ne garde que la date (« Vu le 2 janv. ») ou le magasin (« sur GOG depuis dec. 2026 »). « Possede » disparait.
+- Pareil dans le panneau des pages de magasin.
+
 ## Appli 1.78.1 -- 2027-01-02
 
 - **« Deja a toi » ne s'affiche plus en double** : le tampon le dit, la ligne d'a cote ne garde que la date (« Vu le 2 janv. »).

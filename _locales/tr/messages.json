@@ -119,9 +119,6 @@
   "noEndDate": {
     "message": "bitiş tarihi yok"
   },
-  "alreadyOwned": {
-    "message": "sahipsiniz"
-  },
   "openOfferTitle": {
     "message": "Fırsat sayfasını aç"
   },
@@ -1212,7 +1209,7 @@
     "message": "Yeni bir şey yok. Kontrol: $1."
   },
   "alreadyYours": {
-    "message": "$2 tarihinden beri $1'de sizin"
+    "message": "$2 tarihinden beri $1'de"
   },
   "dropUnsupported": {
     "message": "kendiniz açın"
@@ -3636,7 +3633,7 @@
     "message": "Başka bir bilgisayar tarafından alındı: $1"
   },
   "gotSeenOn": {
-    "message": "Zaten sizin, görüldü: $1"
+    "message": "Görüldü: $1"
   },
   "gotAccount": {
     "message": "hesap: $1"

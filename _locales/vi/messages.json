@@ -119,9 +119,6 @@
   "noEndDate": {
     "message": "không có ngày kết thúc"
   },
-  "alreadyOwned": {
-    "message": "đã sở hữu"
-  },
   "openOfferTitle": {
     "message": "Mở trang ưu đãi"
   },
@@ -1212,7 +1209,7 @@
     "message": "Không có gì mới. Đã kiểm tra $1."
   },
   "alreadyYours": {
-    "message": "của bạn trên $1 từ $2"
+    "message": "trên $1 từ $2"
   },
   "dropUnsupported": {
     "message": "hãy tự mở"
@@ -3636,7 +3633,7 @@
     "message": "Máy tính khác đã nhận ngày $1"
   },
   "gotSeenOn": {
-    "message": "Đã là của bạn, thấy ngày $1"
+    "message": "Thấy ngày $1"
   },
   "gotAccount": {
     "message": "tài khoản: $1"

@@ -1002,7 +1002,7 @@ function gameCard({ key, offer }, ctx) {
     const quand = new Date(mine.ts).toLocaleDateString(intlLocale(), { month: 'short', year: 'numeric' });
     meta.append(el('span', 'worth own', t('alreadyYours', STORE_LABELS[mine.store] || mine.store, quand)));
   } else if (offer.alreadyOwned === true) {
-    meta.append(el('span', 'worth own', t('alreadyOwned')));
+    // Rien a ecrire : le tampon le dit deja (2.168.1). La valeur, elle, n'aide plus a choisir.
   } else if (twins && twins.size > 1) {
     const others = [...twins].filter((s) => s !== offer.store).map((s) => TAGS[s] || s);
     meta.append(el('span', 'worth', t('alsoFreeOn', others.join(', '))));
@@ -1163,13 +1163,13 @@ function gameCard({ key, offer }, ctx) {
   const verdict = ctx.owned.get(offer.normalisedTitle || String(offer.title || '').toLowerCase()) ? null : bargainTag(ctx, offer);
   if (verdict) actions.append(verdict);
 
-  // Deja a vous : le tampon est sous l'image (2.168.0), qui porte souvent le titre du jeu ; le detail (« A vous sur Epic depuis... ») dans son infobulle.
+  // Deja a vous : le tampon est sous l'image (2.168.0), qui porte souvent le titre du jeu ; le detail (« Sur Epic depuis... ») dans son infobulle.
   const aVous = quandPris || meta.querySelector('.own');
-  if (aVous) {
+  if (aVous || offer.alreadyOwned === true) {
     // Le meme mot que dans « Deja recupere » : pris, ou seulement deja a vous.
     const recu = pris && pris.how === HOW.TAKEN;
     const tampon = el('span', `stamp ${recu ? 'ok' : 'own'} in-card`, t(recu ? 'stampClaimed' : 'stampOwned'));
-    tampon.title = aVous.textContent;
+    if (aVous) tampon.title = aVous.textContent;
     meta.append(tampon);
   }
 

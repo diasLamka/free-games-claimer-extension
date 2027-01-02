@@ -912,7 +912,7 @@
       info.appendChild(poincon(false));
       info.appendChild(el('div', 'font:900 15px/1.2 ' + TITRE + ';text-transform:uppercase;overflow-wrap:anywhere', montre.title));
       if (aMoi) {
-        info.appendChild(el('div', 'font:700 12px/1.4 ' + MONO + ';overflow-wrap:anywhere', aMoi.line));
+        if (aMoi.line) info.appendChild(el('div', 'font:700 12px/1.4 ' + MONO + ';overflow-wrap:anywhere', aMoi.line));
         if (aMoi.account) info.appendChild(el('div', 'font:12px/1.4 ' + MONO + ';overflow-wrap:anywhere', aMoi.account));
       }
       var meta = el('div', 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px');
@@ -1309,7 +1309,7 @@
 
   /** Le jeu deja a vous, relu champ par champ lui aussi. */
   function possessionSure(o) {
-    if (!o || typeof o.title !== 'string' || !o.title || typeof o.line !== 'string' || !o.line) return null;
+    if (!o || typeof o.title !== 'string' || !o.title || typeof o.line !== 'string') return null;
     return {
       title: o.title.slice(0, 140),
       store: typeof o.store === 'string' ? o.store.slice(0, 30) : '',
@@ -1388,7 +1388,9 @@
              se dit avec sa vignette et le temps qui reste. */
           if ((etat.aMoi || etat.lignes.length) && !etat.bulleFaits) {
             etat.bulleFaits = true;
-            if (etat.aMoi) montrerBulle(etat.aMoi.line, 'ok', etat.aMoi.title, etat.aMoi);
+            // La bulle n'a pas de tampon : elle dit « deja a vous » en toutes lettres, avec la date s'il y en a une.
+            var aMoi = etat.aMoi;
+            if (aMoi) montrerBulle(aMoi.here && !aMoi.taken ? [libelle('owned'), aMoi.line].filter(Boolean).join(' · ') : aMoi.line, 'ok', aMoi.title, aMoi);
             else if (etat.jeu) montrerBulle(ligneGratuit(etat.jeu), 'ambre', etat.jeu.title, etat.jeu);
             else montrerBulle(etat.lignes[0], 'ambre');
           }

@@ -56,6 +56,9 @@ test('une offre gratuite deja prise garde son tampon a cote de sa date', () => {
   const popup = readFileSync(new URL('../pages/popup.js', import.meta.url), 'utf8');
   assert.match(popup, /const aVous = quandPris \|\| meta\.querySelector\('\.own'\);/);
   assert.match(popup, /if \(quandPris\) body\.append\(quandPris\);/);
+  // Vu dans votre compte, sans date : le tampon seul, jamais « possede » a cote (2.168.1).
+  assert.match(popup, /if \(aVous \|\| offer\.alreadyOwned === true\) \{/);
+  assert.doesNotMatch(popup, /t\('alreadyOwned'\)/);
 });
 
 test('le cadre est plein sans couper l\'image : la meme en flou derriere, posee une fois chargee', () => {

@@ -890,6 +890,19 @@ test('une fiche quittee emporte sa carte ; une possession mal formee ne s\'affic
   assert.match(faux.parts().carte.textContent, /launcherCardLeft/, 'l\'offre reprend la carte');
 });
 
+test('a vous ici sans prise : la carte ne le dit qu\'une fois, la bulle le dit en toutes lettres', () => {
+  for (const [line, attendu] of [['', /^M?MindcopDeja a vous$/], ['Vu le 2 janv.', /^M?MindcopDeja a vous · Vu le 2 janv\.$/]]) {
+    const p = charger(FICHE_PRISE({ ...PRIS, taken: false, account: '', line }));
+    p.api.engine(moteur().spec);
+    p.jouerJusqua(700);
+    assert.match(p.parts().bulle.textContent, attendu);
+    p.parts().bouton.fire('click');
+    const { carte, reclamer } = p.parts();
+    assert.equal(carte.textContent.split('Deja a vous').length, 2, 'le tampon, une fois');
+    assert.equal(reclamer.style.display, 'none', 'une ligne vide n\'efface pas la possession');
+  }
+});
+
 test('dans la liste, un jeu deja a vous porte le tampon, pas un compte a rebours', () => {
   const p = charger({ ...FICHE_DLC, reponse: { ...FICHE_DLC.reponse, labels: { owned: 'Deja a vous' }, free: { total: 1, offers: [{ ...LIBRE.offers[1], owned: true }] } } });
   p.parts().bouton.fire('click');

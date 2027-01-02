@@ -119,9 +119,6 @@
   "noEndDate": {
     "message": "bez dátumu konca"
   },
-  "alreadyOwned": {
-    "message": "vlastníte"
-  },
   "openOfferTitle": {
     "message": "Otvoriť stránku ponuky"
   },
@@ -1212,7 +1209,7 @@
     "message": "Nič nové. Skontrolované $1."
   },
   "alreadyYours": {
-    "message": "vaša v $1 od $2"
+    "message": "v $1 od $2"
   },
   "dropUnsupported": {
     "message": "otvorte si ju sami"
@@ -3636,7 +3633,7 @@
     "message": "Získané iným počítačom $1"
   },
   "gotSeenOn": {
-    "message": "Už vaša, videné $1"
+    "message": "Videné $1"
   },
   "gotAccount": {
     "message": "účet: $1"

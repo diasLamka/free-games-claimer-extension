@@ -304,6 +304,7 @@ test('a vous ailleurs seulement : pas ici, et chaque magasin dit une seule fois'
   assert.deepEqual([pris.here, pris.taken, pris.line, pris.account], [false, false, 'overlayOwned(epic)', ''], 'pris sur Epic, lu sur Steam');
   const ici = aVous({ collection, histories: prise('CLAIMED') });
   assert.deepEqual([ici.here, ici.store, ici.others], [true, 'epic', ['gog', 'steam']]);
+  assert.equal(aVous({ store: 'gog', collection }).line, '', 'a vous ici, sans date : le tampon suffit');
   const faits = [{ kind: FACTS.OWNED, stores: ['gog'] }, { kind: FACTS.CLAIMED, store: 'epic' }, { kind: FACTS.FREE_NOW, store: 'epic' },
     { kind: FACTS.FREE_NOW, store: 'steam' }, { kind: FACTS.MISSED, store: 'gog' }];
   assert.deepEqual(factsBeside(faits, ici), [{ kind: FACTS.OWNED, stores: ['gog', 'steam'] }, { kind: FACTS.FREE_NOW, store: 'steam' }]);
